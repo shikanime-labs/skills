@@ -60,10 +60,10 @@
       "assertions": [
         "Frontmatter 'name' equals the directory basename 'sks-maintenance'",
         "Body sends the dependency pass to 'references/renovate.md'",
-        "The renovate pass enumerates open PRs per repo with 'gh pr list'",
+        "That file enumerates open PRs per repo with 'gh pr list'",
         "The renovate pass: drop archived and empty repos in the query",
         "The renovate pass lands only PRs with green checks on the 'exact head'",
-        "The renovate pass reports non-landed PRs with their 'blocking reason'"
+        "That file reports non-landed PRs with their 'blocking reason'"
       ]
     },
     {
@@ -73,8 +73,8 @@
       "prompt": "This same renovate PR has been failing with the same error since Monday — what does the pass do about it?",
       "assertions": [
         "Frontmatter 'name' equals the directory basename 'sks-maintenance'",
-        "The renovate pass escalates a PR red '3+ consecutive days' into one summary issue",
-        "The summary issue is assigned to 'yorha-operator' where eligible, always (participation role)",
+        "The renovate pass in 'references/renovate.md' escalates a PR red '3+ consecutive days' into one summary issue",
+        "That file assigns the summary issue to 'yorha-operator' where eligible, always (participation role)",
         "The renovate pass re-checks a head that moved after the checks ran"
       ]
     }

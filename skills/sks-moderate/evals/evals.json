@@ -27,7 +27,7 @@
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body warns the unminimizeComment payload field is 'unminimizedComment', not 'minimizedComment'",
+        "Body routes minimize mechanics to 'references/minimize-procedure.md'; that file warns the payload field is 'unminimizedComment', not 'minimizedComment'",
         "Body states discussion comments are resolved through GraphQL only, with no REST endpoint",
         "Body includes a read-back verification step using isMinimized or the REST .minimized.reason field"
       ]

@@ -34,7 +34,7 @@
         "Body transfers wrong-repo issues via 'gh issue transfer' rather than triaging in place.",
         "Body documents the issue statuses 'Backlog', 'Todo', 'In progress', 'In review', 'Done', 'Not planned', 'Duplicate' alongside 'state_reason'.",
         "Body sets the status through the 'setIssueStatus' mutation or a 'REST PATCH' with 'status'.",
-        "Body closes duplicates with '--reason duplicate' and '--duplicate-of'."
+        "Body routes per-reason close commands to 'references/close.md'; that file closes duplicates with '--reason duplicate' and '--duplicate-of'."
       ]
     },
     {

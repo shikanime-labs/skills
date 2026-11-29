@@ -45,7 +45,7 @@
         "Body restricts direct push to main to explicit user authorization",
         "Body points to sks-land for stacked landing and merge-state rechecks",
         "Body routes blocked stacked links to sks-land",
-        "Body restacks a conflicting link with 'sks-restack' then rechecks until 'MERGEABLE' and 'CLEAN'"
+        "references/gh-cli-gaps.md documents the live merge-state recheck loop, re-checked until 'MERGEABLE'"
       ]
     },
     {
