@@ -32,8 +32,8 @@
       "prompt": "Duplicate the diff of main onto the v9.24.4 tag as a hotfix branch.",
       "assertions": [
         "Frontmatter 'name' field equals 'cpn-release-patch'.",
-        "The body forbids `jj new BASE_TAG -m '...'` as the duplicate base.",
-        "The body uses `jj goto BASE_TAG` before `jj duplicate --onto @`.",
+        "The body forbids `jj new BASE_TAG -m \"...\"` as the duplicate base.",
+        "The body uses `jj goto BASE_TAG` before `jj duplicate $IDS --onto @`.",
         "The body creates a hotfix/\u003cmilestone\u003e bookmark and pushes it to origin."
       ]
     }

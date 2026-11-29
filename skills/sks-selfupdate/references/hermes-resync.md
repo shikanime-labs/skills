@@ -46,3 +46,15 @@ and confirming the new content landed.
   Prefer the tap/update path for bundled skills.
 - **Profile-aware paths.** Local agents may run under a profile; resolve
   `$HERMES_HOME` instead of assuming `~/.hermes`.
+- **`hermes skills update` is a no-op for local-copy skills.** The tap updater
+  only refreshes hub/tap-installed skills; a skill copied manually into
+  `$HERMES_HOME/skills/` loads as source `local` when its name is not
+  bundled; a copy over a bundled name still shows `builtin`. Either way
+  the updater reports "No updates available" after a fresh copy. Confirm
+  each changed file is live via `hermes skills list` plus a read of
+  `SKILL.md` and every changed `references/` file — `hermes skills diff`
+  cannot see it.
+- **Diff before every manual copy.** Run `diff -rq <src> <dst>` (or a
+  directory hash) before each `cp -r`; copying unconditionally on a
+  no-change run manufactures a false-positive deliverable — the resync
+  report then cites a sync that changed nothing.
