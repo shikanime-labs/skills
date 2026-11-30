@@ -128,11 +128,12 @@ authoring rules, and bulk edits.
 - `sks-bulk` — Use when applying one instruction to many targets — repos,
   issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive
   the batch from a plan file, and verify every result.
-- `sks-audit` — Use when auditing fleet or org health: the umbrella routes
-  each surface to its `sks-audit-<surface>` skill (github-security, redteam,
-  ci-failures, alertmanager, flux, kubernetes-events, fleet-host-health,
-  sdlc-efficiency, security, resource-efficiency) — read the surface, dedup,
-  file findings, fastlane fixes.
+- `sks-audit` — Use when auditing fleet or org health: the umbrella under
+  `skills/audit/` routes each surface to its `sks-audit-<surface>` skill
+  (github-security, redteam, ci-failures, alertmanager, flux,
+  kubernetes-events, fleet-host-health, sdlc-efficiency, security,
+  resource-efficiency) — read the surface, dedup, file findings, fastlane
+  fixes.
 - `sks-maintenance` — Use when maintaining the org's repos, fleet, and runtimes:
   renovate and language dependency bumps, nixpkgs/runtime upgrades, and the
   issue → PR → land → post-merge validation loop.

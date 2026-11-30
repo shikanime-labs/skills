@@ -11,6 +11,8 @@ agents. Each skill lives in its own directory with a `SKILL.md`.
   specifics in per-skill `references/`)
 - `skills/edit/` — the language/authoring family skills; the shared base
   references live in `sks-edit-text/references/`
+- `skills/audit/` — the audit family: `sks-audit` umbrella plus the
+  `sks-audit-<surface>` skills
 - `README.md` — Installation and usage documentation
 
 ## Workflow
@@ -73,7 +75,8 @@ Signed-off-by: Shikanime Deva <william.phetsinorath@shikanime.studio>
 ## Adding a New Skill
 
 1. Create a directory under the appropriate category (`skills/workflow/`
-   for lifecycle skills, `skills/edit/` for authoring families)
+   for lifecycle skills, `skills/edit/` for authoring families,
+   `skills/audit/` for audit surfaces)
 2. Write a `SKILL.md` following the
    [skill authoring](https://hermes-agent.nousresearch.com/docs) format and the
    authoring practices below; a skill shipping a `references/shikanime.md`
@@ -91,9 +94,10 @@ authoring or materially editing any SKILL.md.
 
 ## Skill Categories
 
-Two directories in `skills/`: `workflow/` (lifecycle) and `edit/` (authoring
-families, shared base references in `sks-edit-text/references/`). Bodies
-are generic; org specifics live in per-skill references loaded on demand.
+Three directories in `skills/`: `workflow/` (lifecycle), `edit/` (authoring
+families, shared base references in `sks-edit-text/references/`), and
+`audit/` (audit surfaces around the `sks-audit` umbrella). Bodies are
+generic; org specifics live in per-skill references loaded on demand.
 
 _Each skill must include a valid `SKILL.md` with YAML frontmatter. Test against
 the target agent before submitting_

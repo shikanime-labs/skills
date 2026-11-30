@@ -91,7 +91,7 @@ moved.
 
 ## Surfaces
 
-Each surface has its own skill under `skills/workflow/` â€” load it for the
+Each surface has its own skill under `skills/audit/` — load it for the
 enumerate command, completion check, pitfalls, fastlane scope, and deep-dive
 references:
 
