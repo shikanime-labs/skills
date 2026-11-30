@@ -7,8 +7,10 @@ agents. Each skill lives in its own directory with a `SKILL.md`.
 
 ## Structure
 
-- `skills/` — every catalog skill (org-neutral bodies, org specifics in
-  per-skill `references/`)
+- `skills/workflow/` — the lifecycle skills (org-neutral bodies, org
+  specifics in per-skill `references/`)
+- `skills/edit/` — the language/authoring family skills; the shared base
+  references live in `sks-edit-text/references/`
 - `README.md` — Installation and usage documentation
 
 ## Workflow
@@ -42,7 +44,7 @@ rules — `git tag -s` + `git push origin vX.Y.Z`). Fetch before starting:
     (subfunction, named intermediate) instead; a comment only for facts
     unreachable from the repository (workaround trick, algorithm source,
     external service error quirk, non-obvious invariant), per
-    `sks-edit` references/comment-policy.md.
+    `skills/edit/sks-edit-text/references/comment-policy.md`.
 - Footers mandated by policy:
   - `Signed-off-by:` — required; commits must be signed (see Protect `main`).
   - `Change-Id:` — keep the originating change's id when amending.
@@ -70,7 +72,8 @@ Signed-off-by: Shikanime Deva <william.phetsinorath@shikanime.studio>
 
 ## Adding a New Skill
 
-1. Create a directory under the appropriate category
+1. Create a directory under the appropriate category (`skills/workflow/`
+   for lifecycle skills, `skills/edit/` for authoring families)
 2. Write a `SKILL.md` following the
    [skill authoring](https://hermes-agent.nousresearch.com/docs) format and the
    authoring practices below; a skill shipping a `references/shikanime.md`
@@ -88,8 +91,9 @@ authoring or materially editing any SKILL.md.
 
 ## Skill Categories
 
-One flat catalog in `skills/`. Bodies are generic; org specifics live in
-per-skill references loaded on demand.
+Two directories in `skills/`: `workflow/` (lifecycle) and `edit/` (authoring
+families, shared base references in `sks-edit-text/references/`). Bodies
+are generic; org specifics live in per-skill references loaded on demand.
 
 _Each skill must include a valid `SKILL.md` with YAML frontmatter. Test against
 the target agent before submitting_

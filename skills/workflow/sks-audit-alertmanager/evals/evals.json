@@ -1,0 +1,46 @@
+{
+    "skill_name":  "sks-audit-alertmanager",
+    "evals":  [
+                  {
+                      "id":  9,
+                      "expected_output":  "Reads the alertmanager alerts API, dedups against open issues in the filing repo, and files new alerts as issues with alertname and affected object.",
+                      "files":  [
+
+                                ],
+                      "prompt":  "Sweep the firing alerts on the nishir fleet and file anything new in manifests.",
+                      "assertions":  [
+                                         "YAML frontmatter parses and \u0027name\u0027 equals \u0027sks-audit\u0027",
+                                         "Frontmatter description starts with \u0027Use when\u0027 and is at most 200 characters",
+                                         "Frontmatter license field is \u0027Apache-2.0\u0027",
+                                         "Body contains at least one \u0027##\u0027 heading",
+                                         "Body reads alerts from an alertmanager HTTP alerts endpoint",
+                                         "Body dedup against open issues before filing"
+                                     ]
+                  },
+                  {
+                      "id":  10,
+                      "expected_output":  "A small monitoring-config fix goes through the fastlane gate; anything bigger stays an open PR and the audit never waits on checks.",
+                      "files":  [
+
+                                ],
+                      "prompt":  "The MemoryWarnings alert needs its threshold bumped from 58G to 64G â€” handle it end to end.",
+                      "assertions":  [
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Body routes small config fixes through the fastlane gate",
+                                         "Body leaves ineligible or pending PRs open and never waits"
+                                     ]
+                  },
+                  {
+                      "id":  11,
+                      "expected_output":  "The audit stays read-only toward the monitoring system: it never acks, silences, or resolves alerts.",
+                      "files":  [
+
+                                ],
+                      "prompt":  "Acknowledge and silence the flapping alert while you triage the rest.",
+                      "assertions":  [
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Body states the audit never acks, silences, or resolves alerts"
+                                     ]
+                  }
+              ]
+}
