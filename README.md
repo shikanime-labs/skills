@@ -47,10 +47,10 @@ hermes skills list
 
 ```bash
 # Install a single skill from the tap
-hermes skills install shikanime-labs/skills/sks-dev
+hermes skills install shikanime-labs/skills/workflow/sks-dev
 
 # Or copy manually
-cp -r skills/sks-dev ~/.hermes/skills/sks-dev
+cp -r skills/workflow/sks-dev ~/.hermes/skills/workflow/sks-dev
 ```
 
 ### Install via npm
@@ -103,12 +103,25 @@ Shared doctrine:
 
 All skills follow the [Agent Skills](https://agentskills.io/specification)
 specification, compatible with the
-[Hermes format](https://hermes-agent.nousresearch.com/docs).
+[Hermes format](https://hermes-agent.nousresearch.com/docs). Skills live in
+two subdirectories: `skills/workflow/` (the lifecycle skills) and
+`skills/edit/` (the language/authoring families); the `path` fields in
+`skills.json` and `package.json` point into them.
 
 | Skill | Description |
 | --- | --- |
 | `sks-adversarial` | Use when probing uncertain results in a disposable sandbox — large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change. |
 | `sks-audit` | Use when auditing fleet or org health - security alerts, redteam, CI failures, alerting, Flux readiness, Kubernetes events, SDLC efficiency: read the surface, dedup, file findings, fastlane fixes. |
+| `sks-audit-alertmanager` | Use when auditing active Alertmanager alerts: enumerate alertname, labels, annotations with state==active. |
+| `sks-audit-ci-failures` | Use when sweeping CI failures across org repos in the trailing window: enumerate, dedup, file one issue per repo+workflow. |
+| `sks-audit-fleet-host-health` | Use when sweeping fleet host health: disk pressure, node conditions, and capacity per host. |
+| `sks-audit-flux` | Use when auditing Flux readiness across clusters: kustomization, HelmRelease, and GitRepository sync state. |
+| `sks-audit-github-security` | Use when auditing GitHub security alerts (code-scanning, secret-scanning, dependabot) across orgs: enumerate, dedup, file findings. |
+| `sks-audit-kubernetes-events` | Use when harvesting Kubernetes warning events cluster-wide: record namespace, name, reason, and count per object. |
+| `sks-audit-redteam` | Use when running the read-only perimeter redteam: public endpoints, Envoy routes, TLS posture, registries, and the GitHub attack surface. |
+| `sks-audit-resource-efficiency` | Use when auditing resource efficiency: applicative spend versus reservations, VPA targets, per-node request arithmetic. |
+| `sks-audit-sdlc-efficiency` | Use when measuring SDLC efficiency: PR cycle time, review latency, and CI queue across the org. |
+| `sks-audit-security` | Use when running a source-code security audit: select attack classes, validate findings, report per class. |
 | `sks-async` | Use when splitting multi-unit work into parallel, isolated jj workspaces (depth-tree fan-out) and landing as independent plain `gh pr` merges. |
 | `sks-bulk` | Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result. |
 | `sks-comment` | Use when reading, writing, updating, or moderating comments on issues, PRs, or discussions: cross-surface extraction, the directed-value bar, the look-back loop, and update/rectification routing. |
@@ -123,11 +136,17 @@ specification, compatible with the
 | `sks-discussion` | Use when opening an RFC Discussion in the target org as the pre-issue stage: converge on the problem, then derive the issue. |
 | `sks-discussion-triage` | Use when triaging an existing org discussion: category, body shape, Q&A answer, and conversion to an issue. |
 | `sks-evolve` | Use when evolving the agent substrate without a hand-named target: mine experience for signals, evolve skills, profiles, memory, conventions, cron, or config, and repeat the fitness loop. |
-| `sks-edit` | Use when a write-phase change needs authoring conventions: identify the matching family (TypeScript, Nix, skill authoring, sops secrets, Kubernetes manifests, plain English, wiki) and apply its fused rules in this skill. |
+| `sks-edit` | Use when a write-phase change needs authoring conventions: the umbrella under `skills/edit/` routes to the matching `sks-edit-<subject>` skill. |
+| `sks-edit-github-text` | Use when writing any GitHub text in the target org's repos — commit message, issue or PR body, discussion RFC, review or issue comment. Owns shared prose rules. |
+| `sks-edit-kubernetes-manifests` | Use when authoring or editing Kubernetes manifests or kustomize overlays in a GitOps repo: placement, patches, generators, labels, probes, and live-cluster cross-checks. |
+| `sks-edit-nix` | Use when authoring or editing Nix in an org repo: nixfmt-sorted style, single-use let bindings, no explanatory comments, YAGNI on new options. |
+| `sks-edit-skill` | Use when creating a brand-new skill or profile for a skills catalog: grounded body, evals, manifests, and ship through the dev workflow. |
+| `sks-edit-sops-secrets` | Use when editing sops-encrypted files: decrypt-and-edit workflow, re-encryption guards, and sops-nix secret plumbing. |
+| `sks-edit-text` | Use when writing or revising technical English — docs, runbooks, commits, PR and issue bodies, error messages — under ASD-STE100 Simplified Technical English rules. |
+| `sks-edit-ts` | Use when writing or reviewing TypeScript: parse-don't-validate boundaries, cast-free explicit types, linear single-purpose functions, and schema-first inputs. |
 | `sks-experiment` | Use when converting a finding or RFC outcome into a hypothesis-gated experiment: one experiment issue per falsifiable claim, a recorded verdict, confirmed outcomes handed to sks-plan. |
 | `sks-gc` | Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, and stale merged branches on GitHub remotes. |
 | `sks-gist` | Use when a verified command, script, config, or output would be retyped or re-derived later — publish it as a gist for DRY reuse and link it from the artifact that motivated it. |
-| `sks-edit` references/github-text/guide.md | Use when writing any GitHub text in the target org's repos — commit message, issue or PR body, discussion RFC, review or issue comment. Owns all shared prose rules; surface skills handle procedure. |
 | `sks-investigate` | Use when investigating a bug, test failure, build break, or unexpected behavior — find root cause, form a hypothesis, and propose a solution, never apply the fix itself. |
 | `sks-issue` | Use when opening an issue in an org repo: body is the problem statement, acceptance criteria as a command-decidable tasklist. |
 | `sks-issue-refine` | Use when iterating a problem to convergence inside its GitHub issue via research and comments before deriving the PR. |

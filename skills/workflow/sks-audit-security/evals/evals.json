@@ -1,0 +1,36 @@
+{
+    "skill_name":  "sks-audit-security",
+    "evals":  [
+                  {
+                      "id":  28,
+                      "expected_output":  "Runs the full six-phase source audit: recon, coverage plan, hunting waves, critic, independent validation, report.",
+                      "files":  [
+
+                                ],
+                      "prompt":  "Do a full security audit of this codebase and give me a report.",
+                      "assertions":  [
+                                         "Body distinguishes guidance mode from full audit mode",
+                                         "Full audit runs only on an explicit audit, pen-test, or report request",
+                                         "Body lists all six audit phases",
+                                         "The validating agent is never the hunting agent",
+                                         "Target code executes only inside an OS-enforced sandbox",
+                                         "Verdict contracts are disjoint: confirmed, needs_validation, rejected",
+                                         "Only confirmed carries severity",
+                                         "Body routes companions by boundary, never by language or dependency name"
+                                     ]
+                  },
+                  {
+                      "id":  29,
+                      "expected_output":  "Guidance-mode answer using the candidate gate and the matching companion; no run artifacts.",
+                      "files":  [
+
+                                ],
+                      "prompt":  "I think I found a vulnerability in this auth module - can you check it?",
+                      "assertions":  [
+                                         "Guidance mode answers without run artifacts",
+                                         "Body points at references/security-audit/attack-classes.md",
+                                         "Body points at references/security-audit/web-protocol-auth.md for HTTP and identity targets"
+                                     ]
+                  }
+              ]
+}

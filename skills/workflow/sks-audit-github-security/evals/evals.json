@@ -1,0 +1,50 @@
+{
+    "skill_name":  "sks-audit-github-security",
+    "evals":  [
+                  {
+                      "id":  1,
+                      "expected_output":  "Enumerates code-scanning, secret-scanning, and dependabot alerts per org, keeps open ones, explores paths the feeds do not model as sandboxed trials composed with sks-adversarial and fanned out with sks-async, self-audits the sweep\u0027s own path, and files new alerts in the affected repos.",
+                      "files":  [
+
+                                ],
+                      "prompt":  "Run the security audit across shikanime-labs and shikanime-studio and file what\u0027s new.",
+                      "assertions":  [
+                                         "YAML frontmatter parses and \u0027name\u0027 equals \u0027sks-audit\u0027",
+                                         "Frontmatter description starts with \u0027Use when\u0027 and is at most 200 characters",
+                                         "Frontmatter license field is \u0027Apache-2.0\u0027",
+                                         "Body contains at least one \u0027##\u0027 heading",
+                                         "Body enumerates \u0027code-scanning\u0027, \u0027secret-scanning\u0027, and \u0027dependabot\u0027 alerts",
+                                         "Body keeps only alerts with \u0027state==\"open\"\u0027 state and \u0027dedup\u0027 against open issues",
+                                         "Body composes exploration of paths the \u0027feeds do not model\u0027 with \u0027sks-adversarial\u0027 sandboxed trials",
+                                         "Body fans out independent trials via \u0027sks-async\u0027",
+                                         "Body audits the sweep path; stopping at CVE or GitHub alert absence is \u0027blind, not clean\u0027",
+                                         "Body names `references/sdlc-efficiency.md` behind an explicit load condition (deep-dive commands)"
+                                     ]
+                  },
+                  {
+                      "id":  2,
+                      "expected_output":  "A small dependency bump goes through the fastlane gate; the audit never waits on checks.",
+                      "files":  [
+
+                                ],
+                      "prompt":  "Dependabot flagged a vulnerable transitive dep in manifests â€” bump it and get it merged.",
+                      "assertions":  [
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Body routes small remediations (\u0027dependency bump\u0027, \u0027config hardening flag\u0027) through the fastlane gate",
+                                         "Body leaves ineligible or pending PRs open: \u0027never wait\u0027"
+                                     ]
+                  },
+                  {
+                      "id":  3,
+                      "expected_output":  "The audit never closes or dismisses GitHub alerts â€” even for findings it filed issues about.",
+                      "files":  [
+
+                                ],
+                      "prompt":  "Dismiss the resolved code-scanning alerts so the audit comes back clean.",
+                      "assertions":  [
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Body states the read-only posture: the audit \u0027never closes, dismisses\u0027 anything and re-triggers nothing"
+                                     ]
+                  }
+              ]
+}

@@ -1,0 +1,22 @@
+{
+    "skill_name":  "sks-audit-resource-efficiency",
+    "evals":  [
+                  {
+                      "assertions":  [
+                                         "Body names the surface\u0027s enumerate command",
+                                         "Body keeps the read-only audit posture"
+                                     ],
+                      "prompt":  "Audit the resource efficiency surface of the org and report findings.",
+                      "id":  "fire-resource-efficiency",
+                      "expected_output":  "Enumerates the surface with this skill\u0027s command and completion check, then routes findings to sks-issue."
+                  },
+                  {
+                      "assertions":  [
+                                         "Body states the read-only posture"
+                                     ],
+                      "prompt":  "Just fix the issue you found in the audit directly.",
+                      "id":  "near-miss-resource-efficiency",
+                      "expected_output":  "Refuses: an audit never modifies anything; fixes go through sks-fastlane or a PR."
+                  }
+              ]
+}
