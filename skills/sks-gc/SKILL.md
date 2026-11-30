@@ -4,8 +4,9 @@ description:
   "Use when reclaiming resources leaked by agent workflows: dangling jj
   bookmarks, skill-created workspaces, leftover working-copy dirs, and stale
   merged branches on GitHub remotes. Also fleet node disk cleanup when a
-  Longhorn disk reports DiskPressure."
-version: 0.4.0
+  Longhorn disk reports DiskPressure, and local-node disk cleanup on the
+  runtime host."
+version: 0.5.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -54,6 +55,8 @@ first.
 - Periodic hygiene on a repo worked across many parallel streams.
 - A Longhorn disk reports `Schedulable=False reason=DiskPressure` — free-space
   fleet sweep (Fleet node disk cleanup, below).
+- The local runtime host needs a disk sweep — estimate-first nix GC with
+  per-step reclaimed deltas — see Local node disk cleanup below.
 
 ## Hard rules
 
@@ -174,6 +177,39 @@ ssh root@<node> '
 - Worked case (2026-10-28, sashina): prune + async GC freed ~300 GiB and
   flipped a `LocalReplicaSchedulingFailure` volume to `Scheduled=True` with no
   other action; volume-side procedure in `longhorn-volume-recovery`.
+
+## Local node disk cleanup on the runtime host
+
+Same discipline as the remote sweeps, applied to the runtime host's own
+disk: estimate before deleting, record per-step reclaimed deltas, never
+user data. On the macOS runtime host the applicable step is nix-store
+garbage collection:
+
+```bash
+df -m / | tail -1                                    # before
+nix-store --gc --print-dead | grep -c '^/nix/store'  # dry-run estimate
+nix-store --gc                                       # reclaim
+df -m / | tail -1                                    # after — per-step delta
+```
+
+- `--print-dead` lists exactly what `--gc` deletes — anything created
+  after the estimate joins the set. The estimate is the gate: run it
+  before any deletion, every time.
+- `df` right after a large GC can lag on APFS while space is reclaimed
+  asynchronously; re-check minutes later before judging the pass failed.
+- The host is macOS/BSD: `df` has no `-BM` and there is no `timeout` —
+  script with native commands — `df -m`, bare `nix-store --gc`.
+- A step reclaiming nothing is dropped from the playbook, not re-run.
+  Fleet-only steps — journalctl vacuum, crictl prune — do not exist on the
+  host and stay out of this section.
+- Worked case 2026-11-30: estimate found 4 dead paths, gc deleted 6,
+  df moved 35262 MB to 37088 MB available — about 1.8 GB, from 32% to 30%
+  capacity; `nix-env` generations were empty, so the generation step never
+  ran.
+
+Never-user-data invariant: nix-store gc removes only unreferenced store
+paths; profiles, jj workspaces and skill state are never candidates —
+the dry-run-first hard rule above governs every sweep in this skill.
 
 ## What "resources from other skills" covers
 
