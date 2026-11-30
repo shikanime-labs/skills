@@ -7,247 +7,332 @@
     {
       "name": "cpn-release-patch",
       "description": "Use when backporting the commits between two release tags onto a hotfix branch in \u003corg\u003e/\u003crepo\u003e: find the patch milestone and duplicate those commits onto the tag with jj.",
-      "path": "skills/cpn-release-patch"
+      "path": "skills/workflow/cpn-release-patch"
     },
     {
       "name": "sks-adversarial",
       "description": "Use when probing uncertain results in a disposable sandbox — large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change.",
-      "path": "skills/sks-adversarial"
+      "path": "skills/workflow/sks-adversarial"
     },
     {
       "name": "sks-async",
       "description": "Use when splitting multi-unit work into parallel, isolated jj workspaces (depth-tree fan-out) and landing as independent plain `gh pr` merges.",
-      "path": "skills/sks-async"
+      "path": "skills/workflow/sks-async"
     },
     {
       "name": "sks-audit",
       "description": "Use when auditing fleet or org health - security alerts, redteam, CI failures, alerting, Flux readiness, Kubernetes events, SDLC efficiency: read the surface, dedup, file findings, fastlane fixes.",
-      "path": "skills/sks-audit"
+      "path": "skills/workflow/sks-audit"
+    },
+    {
+      "name": "sks-audit-alertmanager",
+      "description": "Use when auditing active Alertmanager alerts: enumerate alertname, labels, annotations with state==active.",
+      "path": "skills/workflow/sks-audit-alertmanager"
+    },
+    {
+      "name": "sks-audit-ci-failures",
+      "description": "Use when sweeping CI failures across org repos in the trailing window: enumerate, dedup, file one issue per repo+workflow.",
+      "path": "skills/workflow/sks-audit-ci-failures"
+    },
+    {
+      "name": "sks-audit-fleet-host-health",
+      "description": "Use when sweeping fleet host health: disk pressure, node conditions, and capacity per host.",
+      "path": "skills/workflow/sks-audit-fleet-host-health"
+    },
+    {
+      "name": "sks-audit-flux",
+      "description": "Use when auditing Flux readiness across clusters: kustomization, HelmRelease, and GitRepository sync state.",
+      "path": "skills/workflow/sks-audit-flux"
+    },
+    {
+      "name": "sks-audit-github-security",
+      "description": "Use when auditing GitHub security alerts (code-scanning, secret-scanning, dependabot) across orgs: enumerate, dedup, file findings.",
+      "path": "skills/workflow/sks-audit-github-security"
+    },
+    {
+      "name": "sks-audit-kubernetes-events",
+      "description": "Use when harvesting Kubernetes warning events cluster-wide: record namespace, name, reason, and count per object.",
+      "path": "skills/workflow/sks-audit-kubernetes-events"
+    },
+    {
+      "name": "sks-audit-redteam",
+      "description": "Use when running the read-only perimeter redteam: public endpoints, Envoy routes, TLS posture, registries, and the GitHub attack surface.",
+      "path": "skills/workflow/sks-audit-redteam"
+    },
+    {
+      "name": "sks-audit-resource-efficiency",
+      "description": "Use when auditing resource efficiency: applicative spend versus reservations, VPA targets, per-node request arithmetic.",
+      "path": "skills/workflow/sks-audit-resource-efficiency"
+    },
+    {
+      "name": "sks-audit-sdlc-efficiency",
+      "description": "Use when measuring SDLC efficiency: PR cycle time, review latency, and CI queue across the org.",
+      "path": "skills/workflow/sks-audit-sdlc-efficiency"
+    },
+    {
+      "name": "sks-audit-security",
+      "description": "Use when running a source-code security audit: select attack classes, validate findings, report per class.",
+      "path": "skills/workflow/sks-audit-security"
     },
     {
       "name": "sks-bulk",
       "description": "Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result.",
-      "path": "skills/sks-bulk"
+      "path": "skills/workflow/sks-bulk"
     },
     {
       "name": "sks-comment",
       "description": "Use when reading, writing, updating, or moderating comments on issues, PRs, or discussions: cross-surface extraction, the directed-value bar, the look-back loop, and update/rectification routing.",
-      "path": "skills/sks-comment"
+      "path": "skills/workflow/sks-comment"
     },
     {
       "name": "sks-commit",
       "description": "Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks (gitlint, DCO) win.",
-      "path": "skills/sks-commit"
+      "path": "skills/workflow/sks-commit"
     },
     {
       "name": "sks-context",
       "description": "Use when working in a target org's repos: the ecosystem map, environment facts, and shared assumptions every workflow skill builds on.",
-      "path": "skills/sks-context"
+      "path": "skills/workflow/sks-context"
     },
     {
       "name": "sks-converge",
       "description": "Use when jj conflicts or divergent changes block a jj repo after a tree move — resolve conflicted revisions and divergent twins until pushable.",
-      "path": "skills/sks-converge"
+      "path": "skills/workflow/sks-converge"
     },
     {
       "name": "sks-curate",
       "description": "Use when updating, improving, compressing, or token-optimizing a skill or profile in a skills catalog: rework the body, tighten it, refresh evals, and keep it loadable.",
-      "path": "skills/sks-curate"
+      "path": "skills/workflow/sks-curate"
     },
     {
       "name": "sks-delegate",
       "description": "Use when isolating one unit of work in a fresh jj workspace — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and bookmarks/pushes stay scoped.",
-      "path": "skills/sks-delegate"
+      "path": "skills/workflow/sks-delegate"
     },
     {
       "name": "sks-design",
       "description": "Use when designing or redesigning an interface — landing page, app screen, dashboard, deck, or report — with a taste anchor, a real component system, and screenshot verification.",
-      "path": "skills/sks-design"
+      "path": "skills/workflow/sks-design"
     },
     {
       "name": "sks-dev",
       "description": "Use when running the local dev loop in a target org's repos: branching in a fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via plain gh pr merge or direct push.",
-      "path": "skills/sks-dev"
+      "path": "skills/workflow/sks-dev"
     },
     {
       "name": "sks-discussion",
       "description": "Use when opening an RFC Discussion in the target org as the pre-issue stage: converge on the problem, then derive the issue.",
-      "path": "skills/sks-discussion"
+      "path": "skills/workflow/sks-discussion"
     },
     {
       "name": "sks-discussion-triage",
       "description": "Use when triaging an existing org discussion: category, body shape, Q\u0026A answer, and conversion to an issue.",
-      "path": "skills/sks-discussion-triage"
+      "path": "skills/workflow/sks-discussion-triage"
     },
     {
       "name": "sks-edit",
-      "description": "Use when a write-phase change needs authoring conventions: identify the matching family (TypeScript, Nix, skill authoring, sops secrets, Kubernetes manifests, plain English, wiki) and apply its fused rules in this skill.",
-      "path": "skills/sks-edit"
+      "description": "Use when a write-phase change needs authoring conventions: match the files being edited to a `sks-edit-<subject>` skill in the match table and load it.",
+      "path": "skills/edit/sks-edit"
+    },
+    {
+      "name": "sks-edit-github-text",
+      "description": "Use when writing any GitHub text in the target org's repos — commit message, issue or PR body, discussion RFC, review or issue comment. Owns shared prose rules.",
+      "path": "skills/edit/sks-edit-github-text"
+    },
+    {
+      "name": "sks-edit-kubernetes-manifests",
+      "description": "Use when authoring or editing Kubernetes manifests or kustomize overlays in a GitOps repo: placement, patches, generators, labels, probes, and live-cluster cross-checks.",
+      "path": "skills/edit/sks-edit-kubernetes-manifests"
+    },
+    {
+      "name": "sks-edit-nix",
+      "description": "Use when authoring or editing Nix in an org repo: nixfmt-sorted style, single-use let bindings, no explanatory comments, YAGNI on new options.",
+      "path": "skills/edit/sks-edit-nix"
+    },
+    {
+      "name": "sks-edit-skill",
+      "description": "Use when creating a brand-new skill or profile for a skills catalog: grounded body, evals, manifests, and ship through the dev workflow.",
+      "path": "skills/edit/sks-edit-skill"
+    },
+    {
+      "name": "sks-edit-sops-secrets",
+      "description": "Use when editing sops-encrypted files: decrypt-and-edit workflow, re-encryption guards, and sops-nix secret plumbing.",
+      "path": "skills/edit/sks-edit-sops-secrets"
+    },
+    {
+      "name": "sks-edit-text",
+      "description": "Use when writing or revising technical English — docs, runbooks, commits, PR and issue bodies, error messages — under ASD-STE100 Simplified Technical English rules.",
+      "path": "skills/edit/sks-edit-text"
+    },
+    {
+      "name": "sks-edit-ts",
+      "description": "Use when writing or reviewing TypeScript: parse-don't-validate boundaries, cast-free explicit types, linear single-purpose functions, and schema-first inputs.",
+      "path": "skills/edit/sks-edit-ts"
     },
     {
       "name": "sks-experiment",
       "description": "Use when converting a finding or RFC outcome into a hypothesis-gated experiment: one experiment issue per falsifiable claim, a recorded verdict, confirmed outcomes handed to sks-plan.",
-      "path": "skills/sks-experiment"
+      "path": "skills/workflow/sks-experiment"
     },
     {
       "name": "sks-evolve",
       "description": "Use when evolving the agent substrate without a hand-named target: mine experience for signals, evolve skills, profiles, memory, conventions, cron, or config, and repeat the fitness loop.",
-      "path": "skills/sks-evolve"
+      "path": "skills/workflow/sks-evolve"
     },
     {
       "name": "sks-fastlane",
       "description": "Use when the user designates a change as trivial and asks for an expedited merge: run the eligibility gate, then merge once CI is green.",
-      "path": "skills/sks-fastlane"
+      "path": "skills/workflow/sks-fastlane"
     },
     {
       "name": "sks-gc",
       "description": "Use when reclaiming resources leaked by jj-based agent workflows — dangling bookmarks, skill-created jj workspaces, and leftover working-copy dirs from sks-async/sks-dev.",
-      "path": "skills/sks-gc"
+      "path": "skills/workflow/sks-gc"
     },
     {
       "name": "sks-gist",
       "description": "Use when a verified command, script, config, or output would be retyped or re-derived later — publish it as a gist for DRY reuse and link it from the artifact that motivated it.",
-      "path": "skills/sks-gist"
+      "path": "skills/workflow/sks-gist"
     },
     {
       "name": "sks-investigate",
       "description": "Use when investigating a bug, test failure, build break, or unexpected behavior — find root cause, form a hypothesis, and propose a solution, never apply the fix itself.",
-      "path": "skills/sks-investigate"
+      "path": "skills/workflow/sks-investigate"
     },
     {
       "name": "sks-issue",
       "description": "Use when opening an issue in an org repo: body is the problem statement, acceptance criteria as a command-decidable tasklist.",
-      "path": "skills/sks-issue"
+      "path": "skills/workflow/sks-issue"
     },
     {
       "name": "sks-issue-refine",
       "description": "Use when iterating a problem to convergence inside its GitHub issue via research and comments before deriving the PR.",
-      "path": "skills/sks-issue-refine"
+      "path": "skills/workflow/sks-issue-refine"
     },
     {
       "name": "sks-issue-triage",
       "description": "Use when triaging an existing org issue: assign type, labels, assignee, milestone, project, relationships, and fields; close with rationale if not workable.",
-      "path": "skills/sks-issue-triage"
+      "path": "skills/workflow/sks-issue-triage"
     },
     {
       "name": "sks-issues-sweep",
       "description": "Use when sweeping GitHub issues across an org's repos: enumerate open issues, dedup against prior coverage, surface stale or silent ones, and file summary issues for systemic patterns.",
-      "path": "skills/sks-issues-sweep"
+      "path": "skills/workflow/sks-issues-sweep"
     },
     {
       "name": "sks-iterate",
       "description": "Use when running a board-driven work loop across cards: pull the next card, apply the coordination ladder per card, stop on empty column, BLOCKED parking, or budget exhaustion.",
-      "path": "skills/sks-iterate"
+      "path": "skills/workflow/sks-iterate"
     },
     {
       "name": "sks-land",
       "description": "Use when landing a target-org PR after reconciliation (sks-pr-resolve) and review approval gates pass; closes the linked issue deliberately.",
-      "path": "skills/sks-land"
+      "path": "skills/workflow/sks-land"
     },
     {
       "name": "sks-maintenance",
       "description": "Use when maintaining the org's repos, fleet, and runtimes: renovate and language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR → land → post-merge validation loop.",
-      "path": "skills/sks-maintenance"
+      "path": "skills/workflow/sks-maintenance"
     },
     {
       "name": "sks-milestone",
       "description": "Use when provisioning nixpkgs-release-aligned milestones across the org's Nix repos: discover the flake roster, create per-release milestones, assign issues and PRs, audit drift.",
-      "path": "skills/sks-milestone"
+      "path": "skills/workflow/sks-milestone"
     },
     {
       "name": "sks-moderate",
       "description": "Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or discussions, or locking and unlocking conversations: Hide-feature classifiers and GraphQL mutations, REST conversation locks, verification.",
-      "path": "skills/sks-moderate"
+      "path": "skills/workflow/sks-moderate"
     },
     {
       "name": "sks-notif-sweep",
       "description": "Use when sweeping unread GitHub notifications: filter noise, act on the answerable, mark processed threads read, never re-report a thread.",
-      "path": "skills/sks-notif-sweep"
+      "path": "skills/workflow/sks-notif-sweep"
     },
     {
       "name": "sks-plan",
       "description": "Use when planning a milestone from a goal or a single unit: converge direction, decompose into dependency-ordered units, fill the milestone with triaged, boarded issues ready for sks-iterate.",
-      "path": "skills/sks-plan"
+      "path": "skills/workflow/sks-plan"
     },
     {
       "name": "sks-pr",
       "description": "Use when opening a PR in a target-org repo: push to origin, --head org:branch, plain-English title, issue linkage, parity with commit.",
-      "path": "skills/sks-pr"
+      "path": "skills/workflow/sks-pr"
     },
     {
       "name": "sks-pr-ready",
       "description": "Use when switching an org PR from draft to ready for human review: verify CI green on the pushed head, first review done, triage complete, body reconciled with the diff, then gh pr ready.",
-      "path": "skills/sks-pr-ready"
+      "path": "skills/workflow/sks-pr-ready"
     },
     {
       "name": "sks-pr-resolve",
       "description": "Use when resolving a PR's review conversations, including CodeRabbit review comments, checking the DoD ledger, and reconciling before merge (no merge itself).",
-      "path": "skills/sks-pr-resolve"
+      "path": "skills/workflow/sks-pr-resolve"
     },
     {
       "name": "sks-pr-triage",
       "description": "Use when triaging an existing org PR: labels, assignee, milestone, and reviewers.",
-      "path": "skills/sks-pr-triage"
+      "path": "skills/workflow/sks-pr-triage"
     },
     {
       "name": "sks-project",
       "description": "Use when tracking issue/PR advancement on an org board: resolve the board from context or provision one, set Status to the real phase, audit drift.",
-      "path": "skills/sks-project"
+      "path": "skills/workflow/sks-project"
     },
     {
       "name": "sks-release",
       "description": "Use when cutting a release of the skills catalog: verify green main, bump manifest versions, signed tag, published notes, RC pre-release when unproven.",
-      "path": "skills/sks-release"
+      "path": "skills/workflow/sks-release"
     },
     {
       "name": "sks-repo",
       "description": "Use when creating a new org repo: apply the 5-ruleset protection template, bootstrap the devlib devenv scaffold, and tag v0.1.0.",
-      "path": "skills/sks-repo"
+      "path": "skills/workflow/sks-repo"
     },
     {
       "name": "sks-restack",
       "description": "Use when rebasing a jj stack onto moved main leaves conflicts — restack, then resolve each conflicted revision with edit/resolve until pushable.",
-      "path": "skills/sks-restack"
+      "path": "skills/workflow/sks-restack"
     },
     {
       "name": "sks-review",
       "description": "Use when reviewing code, a diff, or a PR: route the org-repo pass (YAGNI lens, security scan, issue cross-check) or the upstream NixOS/nixpkgs PR review strategy.",
-      "path": "skills/sks-review"
+      "path": "skills/workflow/sks-review"
     },
     {
       "name": "sks-selfupdate",
       "description": "Use when updating skills or profiles in a skills catalog: curate every skill by default (or named ones only), land through the dev workflow, and resync to local Hermes agents.",
-      "path": "skills/sks-selfupdate"
+      "path": "skills/workflow/sks-selfupdate"
     },
     {
       "name": "sks-split",
       "description": "Use when one jj commit or in-flight stack has grown multiple responsibilities and must be split into parallel sibling units or a parent/child stack, decided per unit pair by dependency.",
-      "path": "skills/sks-split"
+      "path": "skills/workflow/sks-split"
     },
     {
       "name": "sks-sudo",
       "description": "Use when a gh operation must run under a different org identity: lock, switch to the agent account, confirm the flip, restore the operator.",
-      "path": "skills/sks-sudo"
+      "path": "skills/workflow/sks-sudo"
     },
     {
       "name": "sks-swarm",
       "description": "Use when distributing a task across a cluster of agents over A2A — route by capability need, machine resource, and runner pressure, optionally in a disposable sks-adversarial sandbox.",
-      "path": "skills/sks-swarm"
+      "path": "skills/workflow/sks-swarm"
     },
     {
       "name": "sks-tldr",
       "description": "Use when ending any agent work loop — investigation, dev unit, batch, or delegation fan-out: emit the fixed report block so status, evidence, and handoff stay uniform across parallel tasks.",
-      "path": "skills/sks-tldr"
+      "path": "skills/workflow/sks-tldr"
     },
     {
       "name": "sks-triage",
       "description": "Use when triaging a target org, repo, issue, or PR: sweep the scope for untriaged items, then assign every empty, context-derivable field — type, labels, assignee, fields.",
-      "path": "skills/sks-triage"
+      "path": "skills/workflow/sks-triage"
     },
     {
       "name": "sks-doc",
       "description": "Use when documenting a project's technical knowledge in its in-repo docs/ and GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and syncing both after a behavior-changing PR.",
-      "path": "skills/sks-doc"
+      "path": "skills/workflow/sks-doc"
     }
   ]
 }

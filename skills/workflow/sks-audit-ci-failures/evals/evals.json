@@ -1,0 +1,47 @@
+{
+    "skill_name":  "sks-audit-ci-failures",
+    "evals":  [
+                  {
+                      "id":  21,
+                      "expected_output":  "Enumerates org repos, lists failed runs from the trailing window, drops ignorable classes with reasons, and files one issue per repo+workflow.",
+                      "files":  [
+
+                                ],
+                      "prompt":  "Check what CI failed across shikanime-labs in the last day and file the new failures.",
+                      "assertions":  [
+                                         "YAML frontmatter parses and \u0027name\u0027 equals \u0027sks-audit\u0027",
+                                         "Frontmatter description starts with \u0027Use when\u0027 and is at most 200 characters",
+                                         "Frontmatter license field is \u0027Apache-2.0\u0027",
+                                         "Body contains at least one \u0027##\u0027 heading",
+                                         "Body run list per repo over a trailing window",
+                                         "Body: dropping archived repos and repos without a default branch",
+                                         "Body file one issue per repo+workflow pair in the repo where it failed"
+                                     ]
+                  },
+                  {
+                      "id":  22,
+                      "expected_output":  "A trivial CI yaml fix goes through the fastlane gate; bigger fixes stay open PRs and never wait on checks.",
+                      "files":  [
+
+                                ],
+                      "prompt":  "The devlib CI is red because of a typo in the workflow yaml â€” fix it and get it merged.",
+                      "assertions":  [
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Body routes trivial CI fixes (yaml fix, action pin, typo) through the fastlane gate",
+                                         "Body leaves ineligible or pending PRs open and never waits"
+                                     ]
+                  },
+                  {
+                      "id":  23,
+                      "expected_output":  "Renovate PR checks are out of scope here â€” the skill routes them to the renovate sweep instead of filing them.",
+                      "files":  [
+
+                                ],
+                      "prompt":  "Sweep CI failures including all the renovate dependency PR checks.",
+                      "assertions":  [
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Body excludes renovate PR checks from the audit scope"
+                                     ]
+                  }
+              ]
+}
