@@ -22,57 +22,57 @@
     {
       "name": "sks-audit",
       "description": "Use when auditing fleet or org health - security alerts, redteam, CI failures, alerting, Flux readiness, Kubernetes events, SDLC efficiency: read the surface, dedup, file findings, fastlane fixes.",
-      "path": "skills/workflow/sks-audit"
+      "path": "skills/audit/sks-audit"
     },
     {
       "name": "sks-audit-alertmanager",
       "description": "Use when auditing active Alertmanager alerts: enumerate alertname, labels, annotations with state==active.",
-      "path": "skills/workflow/sks-audit-alertmanager"
+      "path": "skills/audit/sks-audit-alertmanager"
     },
     {
       "name": "sks-audit-ci-failures",
       "description": "Use when sweeping CI failures across org repos in the trailing window: enumerate, dedup, file one issue per repo+workflow.",
-      "path": "skills/workflow/sks-audit-ci-failures"
+      "path": "skills/audit/sks-audit-ci-failures"
     },
     {
       "name": "sks-audit-fleet-host-health",
       "description": "Use when sweeping fleet host health: disk pressure, node conditions, and capacity per host.",
-      "path": "skills/workflow/sks-audit-fleet-host-health"
+      "path": "skills/audit/sks-audit-fleet-host-health"
     },
     {
       "name": "sks-audit-flux",
       "description": "Use when auditing Flux readiness across clusters: kustomization, HelmRelease, and GitRepository sync state.",
-      "path": "skills/workflow/sks-audit-flux"
+      "path": "skills/audit/sks-audit-flux"
     },
     {
       "name": "sks-audit-github-security",
       "description": "Use when auditing GitHub security alerts (code-scanning, secret-scanning, dependabot) across orgs: enumerate, dedup, file findings.",
-      "path": "skills/workflow/sks-audit-github-security"
+      "path": "skills/audit/sks-audit-github-security"
     },
     {
       "name": "sks-audit-kubernetes-events",
       "description": "Use when harvesting Kubernetes warning events cluster-wide: record namespace, name, reason, and count per object.",
-      "path": "skills/workflow/sks-audit-kubernetes-events"
+      "path": "skills/audit/sks-audit-kubernetes-events"
     },
     {
       "name": "sks-audit-redteam",
       "description": "Use when running the read-only perimeter redteam: public endpoints, Envoy routes, TLS posture, registries, and the GitHub attack surface.",
-      "path": "skills/workflow/sks-audit-redteam"
+      "path": "skills/audit/sks-audit-redteam"
     },
     {
       "name": "sks-audit-resource-efficiency",
       "description": "Use when auditing resource efficiency: applicative spend versus reservations, VPA targets, per-node request arithmetic.",
-      "path": "skills/workflow/sks-audit-resource-efficiency"
+      "path": "skills/audit/sks-audit-resource-efficiency"
     },
     {
       "name": "sks-audit-sdlc-efficiency",
       "description": "Use when measuring SDLC efficiency: PR cycle time, review latency, and CI queue across the org.",
-      "path": "skills/workflow/sks-audit-sdlc-efficiency"
+      "path": "skills/audit/sks-audit-sdlc-efficiency"
     },
     {
       "name": "sks-audit-security",
       "description": "Use when running a source-code security audit: select attack classes, validate findings, report per class.",
-      "path": "skills/workflow/sks-audit-security"
+      "path": "skills/audit/sks-audit-security"
     },
     {
       "name": "sks-bulk",

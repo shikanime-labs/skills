@@ -50,7 +50,7 @@ hermes skills list
 hermes skills install shikanime-labs/skills/workflow/sks-dev
 
 # Or copy manually
-cp -r skills/workflow/sks-dev ~/.hermes/skills/workflow/sks-dev
+cp -r skills/workflow/sks-dev ~/.hermes/skills/sks-dev
 ```
 
 ### Install via npm
@@ -104,9 +104,10 @@ Shared doctrine:
 All skills follow the [Agent Skills](https://agentskills.io/specification)
 specification, compatible with the
 [Hermes format](https://hermes-agent.nousresearch.com/docs). Skills live in
-two subdirectories: `skills/workflow/` (the lifecycle skills) and
-`skills/edit/` (the language/authoring families); the `path` fields in
-`skills.json` and `package.json` point into them.
+three subdirectories: `skills/workflow/` (the lifecycle skills),
+`skills/edit/` (the language/authoring families), and `skills/audit/` (the
+audit surfaces); the `path` fields in `skills.json` and `package.json`
+point into them.
 
 | Skill | Description |
 | --- | --- |
