@@ -11,16 +11,20 @@ Categories mirror the Hermes built-in `skills/` folders; every skill
 keeps its `sks-*`/`cpn-*` name and org specifics stay in per-skill
 `references/`:
 
-- `skills/devops/` — repo, release, and GitHub-object lifecycle (issue,
-  PR, discussion, comment, moderation, landing, maintenance)
-- `skills/software-development/` — the authoring family (`sks-edit` and
-  `sks-edit-<subject>`; shared base references in `sks-edit-text/references/`)
-  plus the local code loop (dev, review, commit, jj stack surgery)
+- `skills/devops/` — operates a running system: release cut, patch
+  backport, milestone train, repo bootstrap, landing, maintenance
+- `skills/software-development/` — operates on code: the authoring family
+  (`sks-edit` and `sks-edit-<subject>`, shared base references in
+  `sks-edit-text/references/`), the local code loop (dev, review, commit,
+  jj stack surgery), and the GitHub code-review loop (issue, PR, comment,
+  discussion, triage and its notification sweep) — Hermes files its own
+  `github` skill here
 - `skills/security/` — the audit family: `sks-audit` umbrella plus the
   `sks-audit-<surface>` skills
-- `skills/productivity/` — planning, board loops, reporting, context
+- `skills/productivity/` — operates on information about work: planning,
+  board loops, reporting, context, docs, gists
 - `skills/autonomous-ai-agents/` — agent orchestration and substrate
-  (fan-out, swarm, curation, triage sweeps, identity switching)
+  (fan-out, swarm, curation, identity switching, sandbox)
 - `README.md` — Installation and usage documentation
 
 ## Workflow
@@ -82,9 +86,9 @@ Signed-off-by: Shikanime Deva <william.phetsinorath@shikanime.studio>
 
 ## Adding a New Skill
 
-1. Create a directory under the Hermes category that matches the
-   skill's subject (`devops`, `software-development`, `security`,
-   `productivity`, `autonomous-ai-agents`; see Structure)
+1. Create a directory under the Hermes category matching what the skill
+   operates on — categorization table and tie-breakers in
+   `docs/authoring-practices.md`
 2. Write a `SKILL.md` following the
    [skill authoring](https://hermes-agent.nousresearch.com/docs) format and the
    authoring practices below; a skill shipping a `references/shikanime.md`

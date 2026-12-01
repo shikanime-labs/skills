@@ -1,9 +1,8 @@
 ---
 name: sks-selfupdate
 description:
-  "Use when updating skills or profiles in a skills catalog:
-  curate every skill by default (or named ones only), land through the dev
-  workflow, and resync to local Hermes agents."
+  "Use when the whole skills catalog needs the curate, land, and resync pass:
+  audit every skill, curate the defects, ship one PR, resync local Hermes agents."
 version: 0.3.0
 author: Automata
 license: Apache-2.0
@@ -47,8 +46,8 @@ when the user named one.
 
 ## When to Use
 
-- "Update / improve / resync the catalog" or "all skills" — full pass.
-- "Update / improve / resync <skill>" — that skill only (or a named subset).
+- "Update / improve / resync the catalog" or "all skills" — the full pass.
+- A named single skill or small subset → `sks-curate`, not this skill.
 - "Ship skill improvements and pull them into my local agents."
 - "Run the skill maintenance loop after a batch of corrections."
 
@@ -58,7 +57,8 @@ when the user named one.
    - Full pass (default): enumerate the catalog from `README.md` (or the
      `skills/` tree) — every catalog `SKILL.md` and `profiles/<name>/`
      distribution (families per `references/shikanime.md`).
-   - Explicit subset: only the skills the user named.
+   - Explicit subset: only when the user named several — a single skill is
+     `sks-curate`.
    Record the set. Do not skip skills silently; a skipped one is a reported
    reason, not an omission.
 

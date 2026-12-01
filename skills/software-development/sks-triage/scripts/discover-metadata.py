@@ -29,6 +29,7 @@ def _gh_json(*args: str, default=None):
 
 def discover(repo: str) -> int:
     owner = repo.split("/")[0]
+    print("== labels ==")
     for label in _gh_json(
         "label",
         "list",

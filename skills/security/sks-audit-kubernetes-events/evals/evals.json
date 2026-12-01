@@ -26,7 +26,7 @@
                                 ],
                       "prompt":  "The vault pod has been CrashLooping for a while but everyone knows about it â€” just drop it from the sweep.",
                       "assertions":  [
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit-kubernetes-events\u0027",
                                          "Body states crashloops, probe failures, and evicted pods always keep their item"
                                      ]
                   },
@@ -38,7 +38,7 @@
                                 ],
                       "prompt":  "Pods in the nishir namespace fail their startup probe â€” tune the timings and land it. Also the Longhorn volume is nearly full, patch that too.",
                       "assertions":  [
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit-kubernetes-events\u0027",
                                          "Body routes small manifest fixes (probe timing, resource requests, image pin) through the fastlane gate",
                                          "Body restricts cluster-level and storage failures to issues only"
                                      ]

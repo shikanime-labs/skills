@@ -211,31 +211,15 @@ anchor can get duplicated — remove the stray copy before pushing.
   one already delivers the change; stack on that PR's branch when your change
   depends on it. Inside a jj isolation workspace gh has no git remote — pass
   `-R <org>/<repo>` explicitly.
-- **Stacked work:** one PR per link off `main`; where the `gh stack` extension
-  is installed, land the TOP-most PR with
-  `gh stack merge <top-pr> --yes --squash` — GitHub waterfalls it and every
-  parent below in one action. Never merge links one at a time base first
-  (see `sks-land`). The extension is removed in the shikanime org —
-  `references/shikanime.md`.
-- **Stacked links:** recheck live merge state before and after landing and
-  resolve conflicts per `sks-land`.
 - **Run `sks-review` before requesting merge** — it applies the
   YAGNI lens and flags over-engineering. Deliberate corner-cuts in code carry
   a `ponytail:` comment naming the ceiling and upgrade path. Reports only — a
   human approves.
+- **Merging is `sks-land`.** Stack waterfalls, the `--admin` merge doctrine
+  per org, the watch-is-not-merge rule, and the conflict recheck between
+  links all live there; this skill ends at "PR open, reviewed, green".
 - **Direct push to `main`:** ONLY when the user explicitly says "push to
   main" / "land it".
-- **Merge:** some org repos require `gh pr merge --squash --admin` when
-  the user says "merge the PRs" (org examples: read
-  `references/shikanime.md` when operating in a shikanime org). A red
-  required check or protection
-  rejection is a gate doing its job — surface it, never `--admin` past it
-  unasked.
-- **Watch is not merge.** A CI watch/poll phase (foreground shell or
-  background cron) observes and reports only — never join watch and merge
-  with a shell conjunction, and never give a background watcher merge
-  authority. When the watch reports green, re-verify the gates on the
-  current head and merge as a separate deliberate step.
 
 ## Drafting GitHub messages (family invariants)
 

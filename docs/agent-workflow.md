@@ -60,7 +60,6 @@ set, and track the board.
 - `sks-issue-triage` — Use when triaging an existing org issue: assign type,
   labels, assignee, milestone, project, relationships, and fields; close with
   rationale if not workable.
-- `sks-issues-sweep` — Use when sweeping GitHub issues across an org's repos:
   enumerate open issues, dedup against prior coverage, surface stale or silent
   ones, and file summary issues for systemic patterns.
 - `sks-project` — Use when tracking issue/PR advancement on an org board:
@@ -102,9 +101,9 @@ conflicts, and cleanup.
 - `sks-split` — Use when one jj commit or in-flight stack has grown multiple
   responsibilities and must be split into parallel sibling units or a
   parent/child stack, decided per unit pair by dependency.
-- `sks-gc` — Use when reclaiming resources leaked by jj-based agent workflows —
-  dangling bookmarks, skill-created jj workspaces, and leftover working-copy
-  dirs from sks-async/sks-dev.
+- `sks-gc` — Use when reclaiming resources leaked by agent workflows: dangling
+  jj bookmarks, skill-created workspaces, leftover working-copy dirs, and
+  stale merged branches on GitHub remotes.
 
 ### Investigate and author
 
@@ -169,9 +168,9 @@ PR, review, and the merge gate.
 - `sks-release` — Use when cutting a release of the skills catalog: verify green
   main, bump manifest versions, signed tag, published notes, RC pre-release when
   unproven.
-- `sks-selfupdate` — Use when updating skills or profiles in a skills catalog:
-  curate every skill by default (or named ones only), land through the dev
-  workflow, and resync to local Hermes agents.
+- `sks-selfupdate` — Use when the whole skills catalog needs the curate, land,
+  and resync pass: audit every skill, curate the defects, ship one PR, resync
+  local Hermes agents.
 - `sks-sudo` — Use when a gh operation must run under a different org identity:
   lock, switch to the agent account, confirm the flip, restore the operator.
 
@@ -190,12 +189,12 @@ skills own docs, wiki, and notices.
   issues, PRs, or discussions, or locking and unlocking conversations:
   Hide-feature classifiers and GraphQL mutations, REST conversation locks,
   verification.
-- `sks-notif-sweep` — Use when sweeping unread GitHub notifications: filter
+- `sks-triage-notification` — Use when sweeping unread GitHub notifications: filter
   noise, act on the answerable, mark processed threads read, never re-report a
   thread.
-- `sks-triage` — Use when triaging a target org, repo, issue, or PR: sweep the
-  scope for untriaged items, then assign every empty, context-derivable field —
-  type, labels, assignee, fields.
+- `sks-triage` — Use when sweeping a repo, org, or notification queue for
+  untriaged work: scan, assign empty context-derivable fields, requalify
+  items whose evidence moved, file systemic findings.
 - `sks-gist` — Use when a verified command, script, config, or output would be
   retyped or re-derived later — publish it as a gist for DRY reuse and link it
   from the artifact that motivated it.

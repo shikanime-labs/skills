@@ -143,10 +143,8 @@ Creation is additive only; never delete or edit an existing milestone here.
 
 ### 3. Assign items
 
-```bash
-gh issue edit "$N" --repo "$R" --milestone "26.11"   # by TITLE, not number
-gh pr edit "$N" --repo "$R" --milestone "26.11"
-```
+Assignment is the per-kind triage skill's write (`sks-issue-triage`,
+`sks-pr-triage`), by title; this skill owns the eligibility rule they apply.
 
 Assignable: the item's diff moves `flake.lock`, touches nixpkgs-derived
 packages or modules, or explicitly targets the release. Unrelated work stays
