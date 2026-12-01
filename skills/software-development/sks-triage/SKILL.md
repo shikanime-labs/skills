@@ -72,7 +72,8 @@ directory, not the target repo.
 - Zero untriaged items found → report that and change nothing.
 
 Not for: closing unworkable issues (`sks-issue-triage`), rewording a PR body
-(`sks-pr-triage`), assigning a milestone (`sks-plan` / `sks-milestone`), diagnosing a defect
+(`sks-pr-triage`), assigning a milestone (`sks-plan` / `sks-milestone`),
+diagnosing a defect
 (`sks-investigate`).
 
 ## Prerequisites
