@@ -14,7 +14,8 @@
         "Body caps procedural sentences at 20 words and descriptive sentences at 25",
         "Body requires one word per concept and forbids synonym rotation",
         "Body puts conditions before their commands, divided by a comma",
-        "Body forbids parentheses in authored prose; an aside becomes its own sentence"
+        "Body forbids parentheses in authored prose; an aside becomes its own sentence",
+        "Comment scan scope: 'EVERY file type the diff touches', '`.sql`, templates and shell included', 'scoped to `.ts` paths', 'grep -E'."
       ]
     },
     {

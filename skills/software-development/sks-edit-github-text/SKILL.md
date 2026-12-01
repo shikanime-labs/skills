@@ -72,8 +72,10 @@ update/rectification — and hands its prose rules here.
   is fine when clearer. Placeholder and template URLs (`<org>`, `OWNER/REPO`,
   `<host>`) and URLs that are part of a command or config stay literal.
 - **Terse, conclusion first**: lead with the conclusion, back it with cited
-  evidence, stop. No nested parentheticals — an aside becomes its own
-  sentence. Asides that recur become sections; asides that don't, get cut.
+  evidence, stop. Never wrap an aside in parentheses — prose, bullets, or
+  command comments alike; restate it as its own sentence or cut it. The
+  operator strips parentheticals on sight. Asides that recur become sections;
+  asides that don't, get cut.
 - **Evidence over narration**: cite concrete proof — the exact `- old` →
   `+ new` diff lines, or command output through a fenced block — never a
   prose summary of what the output "shows".
@@ -184,6 +186,13 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
 
 - A body pasted through a formatter arrives hard-wrapped — reflow before
   posting; GitHub renders the breaks literally.
+- A fork or mirror ships its upstream's template tree as its own — the
+  probe finds those forms and reports a template, but they encode the
+  upstream org's language and conventions. The hosting org's convention
+  decides: its language rule wins, and which form to fill when the
+  inherited and org-level forms differ is the operator's call — draft
+  one, state it as a choice in the approval, never conform silently to
+  either.
 - `gh pr merge` message flags are `-t <subject>` / `-b <body>`; `-m` is the
   `--merge` strategy boolean. Two `-m "text"` flags fail with "accepts at
   most 1 arg(s)". Pass the squash-merge message as ONE clean block (subject

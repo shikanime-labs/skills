@@ -46,7 +46,8 @@
         "Body requires reading the live body ledger, comments since last triage, linked PR state, diff and required checks, and board Status before a verdict",
         "Body reports ready, completed, duplicate, not planned and blocked verdicts and points closure to sks-issue-triage",
         "Body permits ledger ticks only from verified diff/check evidence and strikes impossible criteria with a comment instead of dropping them",
-        "Body leaves the ledger untouched when blocked and reports closure candidates during a sweep instead of closing"
+        "Body leaves the ledger untouched when blocked and reports closure candidates during a sweep instead of closing",
+        "Close discipline: 'close \u003cN\u003e', 'Measure the claim live before closing', 'sorted', 'chronologically', 'Close with a criteria table', 'manufacture a grouping', 'actionable'."
       ]
     },
     {

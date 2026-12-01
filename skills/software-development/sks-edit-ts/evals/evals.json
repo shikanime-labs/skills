@@ -12,7 +12,8 @@
         "The body teaches parse-don't-validate: unknown data is parsed into domain types once at the edge, never re-checked inward.",
         "The body prohibits `as` casts and confines `unknown` to edge parsers.",
         "The body derives types from schemas instead of hand-written interfaces.",
-        "The body treats an import alias as a code smell to avoid by fixing the source (rename the export, namespace import, un-export the internal) and allows aliasing only an unfixable collision named in a comment."
+        "The body treats an import alias as a code smell to avoid by fixing the source (rename the export, namespace import, un-export the internal) and allows aliasing only an unfixable collision named in a comment.",
+        "Rename and archaeology: 'grep the whole tree for the OLD symbol name', 'vitest suite-load failure', 'git log -S', 'apps/backend', 'E2E=1'."
       ]
     },
     {
@@ -28,7 +29,8 @@
         "The body requires at least 80 percent coverage on business-critical paths and rejects excessive testing as a YAGNI violation.",
         "The body restricts tests to the module's own responsibility, stubbing dependencies at the boundary instead of testing their behavior.",
         "The body mandates e2e tests against real or containerized external systems instead of additional mock layers.",
-        "The body instructs restoring format and lint changes outside the intended files instead of committing them."
+        "The body instructs restoring format and lint changes outside the intended files instead of committing them.",
+        "Red control: 'red at the assertion under test', 'swallows everything turns every test green', 'promise resolved … instead of rejecting', 'console.error'."
       ]
     },
     {
