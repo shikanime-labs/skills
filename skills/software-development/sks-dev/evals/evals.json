@@ -32,7 +32,7 @@
     },
     {
       "id": 3,
-      "expected_output": "Lands via PR by default, rechecks every stacked link's live merge state and rebases conflicts before a top-first gh stack merge that lands all parent layers in one action, and allows direct push only when authorized.",
+      "expected_output": "Lands via PR by default, hands merging to sks-land for stack waterfalls and merge-state rechecks, and allows direct push only when authorized.",
       "files": [],
       "prompt": "The stack is ready — how do I land these branches in shikanime-studio without bypassing protections?",
       "assertions": [
@@ -41,11 +41,9 @@
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
         "Body makes PR the default landing path",
-        "Body mentions 'gh stack merge' for stacked work",
         "Body restricts direct push to main to explicit user authorization",
         "Body points to sks-land for stacked landing and merge-state rechecks",
-        "Body routes blocked stacked links to sks-land",
-        "references/gh-cli-gaps.md documents the live merge-state recheck loop, re-checked until 'MERGEABLE'"
+        "Body routes blocked stacked links to sks-land"
       ]
     },
     {
