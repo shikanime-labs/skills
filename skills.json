@@ -186,8 +186,7 @@
     },
     {
       "name": "sks-gc",
-      "description": "Use when reclaiming resources leaked by jj-based agent workflows — dangling bookmarks, skill-created jj workspaces, and leftover working-copy dirs from sks-async/sks-dev.",
-      "path": "skills/autonomous-ai-agents/sks-gc"
+      "description": "Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, and stale merged branches on GitHub remotes."
     },
     {
       "name": "sks-gist",
@@ -242,7 +241,7 @@
     {
       "name": "sks-triage-notification",
       "description": "Use when sweeping unread GitHub notifications: filter noise, act on the answerable, mark processed threads read, never re-report a thread.",
-      "path": "skills/autonomous-ai-agents/sks-triage-notification"
+      "path": "skills/software-development/sks-triage-notification"
     },
     {
       "name": "sks-plan",
@@ -296,7 +295,7 @@
     },
     {
       "name": "sks-selfupdate",
-      "description": "Use when updating skills or profiles in a skills catalog: curate every skill by default (or named ones only), land through the dev workflow, and resync to local Hermes agents.",
+      "description": "Use when the whole skills catalog needs the curate, land, and resync pass: audit every skill, curate the defects, ship one PR, resync local Hermes agents.",
       "path": "skills/autonomous-ai-agents/sks-selfupdate"
     },
     {
@@ -321,8 +320,8 @@
     },
     {
       "name": "sks-triage",
-      "description": "Use when triaging an org, repo, issue, PR, or notification queue: assign empty context-derivable fields, sweep issues for staleness, answer notification threads, requalify items whose evidence moved.",
-      "path": "skills/autonomous-ai-agents/sks-triage"
+      "description": "Use when sweeping a repo, org, or notification queue for untriaged work: scan, assign empty context-derivable fields, requalify items whose evidence moved, file systemic findings.",
+      "path": "skills/software-development/sks-triage"
     },
     {
       "name": "sks-doc",

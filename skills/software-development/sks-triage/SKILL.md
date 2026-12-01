@@ -1,7 +1,7 @@
 ---
 name: sks-triage
 description:
-  "Use when triaging an org, repo, issue, PR, or notification queue: assign empty context-derivable fields, sweep issues for staleness, answer notification threads, requalify items whose evidence moved."
+  "Use when sweeping a repo, org, or notification queue for untriaged work: scan, assign empty context-derivable fields, requalify items whose evidence moved, file systemic findings."
 version: 0.10.0
 author: Automata
 license: Apache-2.0
@@ -49,7 +49,7 @@ triaging a cloud-pi-native repo.
 Run them as `<skill-dir>/scripts/...` — paths resolve against the skill
 directory, not the target repo.
 
-- `scripts/discover-metadata.sh REPO` — every triage-relevant value the repo
+- `scripts/discover-metadata.py REPO` — every triage-relevant value the repo
   or its org offers: labels, projects, assignees, enabled issue types, org
   issue fields. The source of truth for step 3; never set a value it does
   not list.
@@ -65,15 +65,14 @@ directory, not the target repo.
 - "Sweep issues across the org" / "what's piling up" — org-scope
   enumeration plus staleness detection; file systemic findings as summary
   issues (step 2b).
-- "Triage issue #N / PR #N" — assign all empty, derivable fields on one item.
-- "Assign metadata (type, labels, assignee, fields, card fields) to #N."
-- "Requalify #N" / "its type is stale" — the item is already triaged but its
-  evidence moved; re-derive from the current evidence (step 4).
+- One item (`Triage #N`, `Assign metadata to #N`, `Requalify #N`) is the
+  per-kind skill's job — `sks-issue-triage`, `sks-pr-triage`,
+  `sks-discussion-triage`; this skill owns the sweep over a repo, an org, or
+  the notification queue.
 - Zero untriaged items found → report that and change nothing.
 
-Not for: discussions (`sks-discussion-triage`), closing unworkable issues
-(`sks-issue-triage`), rewording a PR body (`sks-pr-triage`), assigning a
-milestone (`sks-plan` / `sks-milestone`), diagnosing a defect
+Not for: closing unworkable issues (`sks-issue-triage`), rewording a PR body
+(`sks-pr-triage`), assigning a milestone (`sks-plan` / `sks-milestone`), diagnosing a defect
 (`sks-investigate`).
 
 ## Prerequisites
@@ -148,7 +147,7 @@ recorded with its age.
 
 ### 3. Per item: decide, apply, verify
 
-**Discover first** — `<skill-dir>/scripts/discover-metadata.sh "$R"` is the
+**Discover first** — `<skill-dir>/scripts/discover-metadata.py "$R"` is the
 source of truth. A missing section means that class stays empty; never invent
 a value.
 
@@ -164,9 +163,9 @@ repo's template — is a completeness gap: audit it per `sks-issue-triage`
 step 3, comment asking the author to fill it, and derive no field from
 the absence. Report the gap; never rewrite the body during a sweep.
 
-**Decide** - every field **empty on the item** and **derivable from
+**Decide** — every field **empty on the item** and **derivable from
 its context**; nothing else. Discover first via
-`<skill-dir>/scripts/discover-metadata.sh` - a missing section means
+`<skill-dir>/scripts/discover-metadata.py` — a missing section means
 the class stays empty, never invent a value. The per-field rules
 (type, labels + `risk:*`, assignee, milestone never here, project,
 relationships, issue fields, card fields, pinned, reviewers) live in
@@ -189,6 +188,9 @@ gh pr edit "$N" --repo "$R" --add-label bug --add-assignee "$ASSIGNEE" \
 the read-back. A rejected write is a reported failure, never a silent skip.
 
 ### 4. Requalify a previously triaged item
+
+Per-item procedure lives in the per-kind skill; the invariants below bind
+requalification on every kind and are not restated there.
 
 Fill-empty and requalify are the two modes of steps 2–3. An item already
 carrying metadata re-enters triage when its **evidence moved**: the body

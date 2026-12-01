@@ -111,7 +111,9 @@ families, the local code loop, and the GitHub review loop),
 `skills/security/` (audit surfaces), `skills/productivity/` (operates on
 information about work: planning, reporting, context), and
 `skills/autonomous-ai-agents/` (agent orchestration and substrate); the
-`path` fields in `skills.json` and `package.json` point into them.
+`path` fields in `skills.json` and `package.json` point into them. File by
+what a skill operates on — see Categorization in
+[authoring practices](docs/authoring-practices.md).
 
 | Skill | Description |
 | --- | --- |
@@ -179,7 +181,7 @@ information about work: planning, reporting, context), and
 | `sks-repo` | Use when creating a new org repo: apply the 5-ruleset protection template, bootstrap the devlib devenv scaffold, and tag v0.1.0. |
 | `sks-triage` | Use when triaging a target org, repo, issue, or PR: sweep the scope for untriaged items, then assign every empty, context-derivable field — type, labels, assignee, fields. |
 | `sks-review` | Use when reviewing code, a diff, or a PR: route the org-repo pass (YAGNI lens, security scan, issue cross-check) or the upstream NixOS/nixpkgs PR review strategy. |
-| `sks-selfupdate` | Use when updating skills or profiles in a skills catalog: curate every skill by default (or named ones only), land through the dev workflow, and resync to local Hermes agents. |
+| `sks-selfupdate` | Use when the whole skills catalog needs the curate, land, and resync pass: audit every skill, curate the defects, ship one PR, resync local Hermes agents. |
 
 ### Agent profiles
 

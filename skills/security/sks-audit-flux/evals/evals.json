@@ -25,7 +25,7 @@
                                 ],
                       "prompt":  "The nishir-ingress kustomization keeps failing on an image pin â€” fix it and land it.",
                       "assertions":  [
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit-flux\u0027",
                                          "Body routes small single-overlay fixes through the fastlane gate",
                                          "Body restricts cluster-level failures (node down, storage recovery) to issues only"
                                      ]
@@ -38,7 +38,7 @@
                                 ],
                       "prompt":  "cert-manager is suspended on purpose â€” resume it so the audit comes back clean.",
                       "assertions":  [
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit-flux\u0027",
                                          "Body states suspended objects are never touched or resumed"
                                      ]
                   }

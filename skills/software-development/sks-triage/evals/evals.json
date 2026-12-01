@@ -2,21 +2,6 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Issue-scope triage assigns type, assignee, and org issue fields by reading current values first, merging, and writing; labels stay additive.",
-      "files": [],
-      "prompt": "Triage issue #290 in shikanime-labs/skills \u2014 it has the enhancement label but no type, assignee, or fields.",
-      "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-triage'",
-        "Frontmatter description starts with 'Use when' and is at most 200 characters",
-        "Body sets issue fields through the org issue-fields discovery and the issue-field-values write",
-        "Body requires reading current field values and merging before the write that replaces them",
-        "Body assigns the org default assignee (references/shikanime.md) always (participation role: discuss and co-work, never take over unless asked) when present in the repo's eligible assignee list",
-        "Body uses '--add-label', not '--label'",
-        "Body assigns exactly one risk:* label derived from blast radius (auth/secrets/migration/public API or schema high, shipped behavior change medium, docs or internal-only low), only when the repo offers that label, and defers the fastlane gate to sks-fastlane"
-      ]
-    },
-    {
-      "id": 2,
       "expected_output": "Repo-scale sweep enumerates open items in a single paginated call, computes gaps against supported classes, and applies the per-item flow within a cap.",
       "files": [],
       "prompt": "Sweep shikanime-labs/skills and assign whatever metadata is missing on open issues and PRs.",
@@ -30,7 +15,7 @@
       ]
     },
     {
-      "id": 3,
+      "id": 2,
       "expected_output": "Org-scale triage filters archived and empty repos before scanning each repo and stays bounded.",
       "files": [],
       "prompt": "Go through the shikanime-labs org and triage the backlog across its repos.",
@@ -42,19 +27,7 @@
       ]
     },
     {
-      "id": 4,
-      "expected_output": "PR-scope triage assigns labels, assignee, and the default reviewer, skipping issue-only classes and never requesting the author as reviewer.",
-      "files": [],
-      "prompt": "Triage PR #45 in shikanime-studio/actions: it has no labels, assignee, or reviewers.",
-      "assertions": [
-        "Body applies labels with '--add-label' and assignee additively on PRs",
-        "Body requests the org default reviewer unless they authored the PR",
-        "Body skips type and issue fields on PRs as issue-only",
-        "Body falls back to another collaborator or skips when the default reviewer cannot be requested"
-      ]
-    },
-    {
-      "id": 5,
+      "id": 3,
       "expected_output": "Out-of-scope requests route elsewhere: discussions to the discussion skill, closure to the issue skill.",
       "files": [],
       "prompt": "Triage discussion #12 in shikanime-labs/manifests and also close the issues that will not be worked.",
@@ -65,19 +38,7 @@
       ]
     },
     {
-      "id": 6,
-      "expected_output": "On an already-boarded shikanime item, mirrors the Priority/Effort derivation onto the project card via sks-project mechanics with per-board ids resolved at runtime; skips unboarded items and non-shikanime orgs.",
-      "files": [],
-      "prompt": "Issue #300 in shikanime-labs/machines is on the board with Priority unset on the card. Fill the card fields while triaging.",
-      "assertions": [
-        "Body assigns project card fields only when the item already sits on a Projects V2 board, routing onboarding itself to sks-project",
-        "Body guards card-field assignment to the orgs named in references/shikanime.md (the org set is a reference fact, not body content)",
-        "Body mirrors the org issue-field derivation (Priority from blocking severity, Effort from scope) onto the card rather than inventing values",
-        "Body resolves field and option ids per board at runtime (gh project field-list / sks-project), never hardcoding ids"
-      ]
-    },
-    {
-      "id": 7,
+      "id": 4,
       "expected_output": "Deep triage studies live evidence, maps the verdict to the acceptance ledger, and never closes during a sweep.",
       "files": [],
       "prompt": "Triage an issue whose linked PR merged, whose ledger still has unchecked boxes, and whose comments name a duplicate and a blocker.",
@@ -89,10 +50,10 @@
       ]
     },
     {
-      "id": 8,
+      "id": 5,
       "expected_output": "Org-scope issue sweep enumerates non-archived repos, detects staleness and silence by last activity, files one summary issue per systemic pattern, and hands field assignment to the per-item step.",
       "files": [],
-      "prompt": "Sweep all open GitHub issues across shikanime-labs and shikanime-studio \u2014 the same failing probe pattern shows up as issues in five repos.",
+      "prompt": "Sweep all open GitHub issues across shikanime-labs and shikanime-studio — the same failing probe pattern shows up as issues in five repos.",
       "assertions": [
         "Body enumerates repos and open issues per repo, dropping archived and empty repos in the query",
         "Body detects unlabeled, unanswered, and unassigned issues by age measured on last activity",
@@ -102,7 +63,7 @@
       ]
     },
     {
-      "id": 9,
+      "id": 6,
       "expected_output": "Notification threads are routed to sks-triage-notification, which shares the triage rules and owns the queue.",
       "files": [],
       "prompt": "Triage my unread GitHub notifications for the org.",

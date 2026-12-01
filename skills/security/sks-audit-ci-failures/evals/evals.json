@@ -26,7 +26,7 @@
                                 ],
                       "prompt":  "The devlib CI is red because of a typo in the workflow yaml â€” fix it and get it merged.",
                       "assertions":  [
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit-ci-failures\u0027",
                                          "Body routes trivial CI fixes (yaml fix, action pin, typo) through the fastlane gate",
                                          "Body leaves ineligible or pending PRs open and never waits"
                                      ]
@@ -39,7 +39,7 @@
                                 ],
                       "prompt":  "Sweep CI failures including all the renovate dependency PR checks.",
                       "assertions":  [
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit-ci-failures\u0027",
                                          "Body excludes renovate PR checks from the audit scope"
                                      ]
                   }
