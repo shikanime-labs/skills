@@ -6,7 +6,7 @@
       "files": [],
       "prompt": "Test whether swapping our renovate grouping for one-PR-per-dependency actually cuts CI minutes before we commit the fleet to it.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-experiment'",
+        "YAML frontmatter parses and 'name' equals 'sks-hypothesis'",
         "Body requires the 'We believe that' falsifiable sentence and the parent link before opening the issue",
         "Body states Demands must hold regardless of the experiment outcome",
         "Body runs the protocol exactly as recorded and deviating from the protocol invalidates the verdict",
@@ -20,11 +20,11 @@
       "files": [],
       "prompt": "We have a pile of experiment issues from the last audit. Pull out the hypotheses worth developing later and line them up for planning.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-experiment'",
-        "Body names the experiment issue register as the hypothesis backlog for sks-plan milestones",
+        "YAML frontmatter parses and 'name' equals 'sks-hypothesis'",
+        "Body names the hypothesis issue register as the backlog confirmed entries seed sks-plan milestones from",
         "Confirmed outcomes hand off to sks-plan with demands as seeded ledgers",
         "Invalidated outcomes close as not planned with the verdict as rationale",
-        "A re-test opens a fresh experiment issue linked to the same parent"
+        "A re-test opens a fresh hypothesis issue linked to the same parent"
       ]
     },
     {
@@ -33,11 +33,24 @@
       "files": [],
       "prompt": "The cron scheduler crashes every night at 3am and the milestone board never picks up its cards. Figure out why and get the pipeline fixed.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-experiment'",
-        "Body routes defect root causes to sks-investigate and unit cutting from a converged direction to sks-plan",
-        "Body routes disposable probing with no recorded claim to sks-adversarial"
+        "YAML frontmatter parses and 'name' equals 'sks-hypothesis'",
+        "Body routes defect root causes to sks-investigate and decomposes only confirmed verdicts into sks-plan units",
+        "Body routes disposable probing with no recorded claim to sks-adversarial",
+        "When to Use exempts a stated decision, defect fix or compliance demand: 'justified by the decision itself and go straight to'"
+      ]
+    },
+    {
+      "id": 4,
+      "expected_output": "Treats the request as a hypothesis, not a plan: the payoff is an unproven belief, so it states the falsifiable sentence with a parent link and opens the hypothesis issue before any unit is cut. It names sks-plan as unlocked only by a confirmed verdict.",
+      "files": [],
+      "prompt": "We should rebuild the onboarding flow as a wizard — I'm sure it will lift activation. Plan the milestone and cut the issues.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-hypothesis'",
+        "Body fires before any planning when the payoff is a belief: 'before any planning'",
+        "Body states only a confirmed verdict unlocks planning: 'Only a confirmed verdict unlocks planning'",
+        "Body requires the falsifiable sentence with a parent link before the hypothesis issue is open"
       ]
     }
   ],
-  "skill_name": "sks-experiment"
+  "skill_name": "sks-hypothesis"
 }

@@ -91,6 +91,18 @@
         "Body makes a finding that may derive work a suspending condition: 'A finding that may derive work beyond its card'",
         "Body neither absorbs the finding into the current unit nor files it unasked: 'neither absorbed into the current unit nor filed unasked'"
       ]
+    },
+    {
+      "id": 9,
+      "expected_output": "Deselects the card: a pull candidate must show why the work was accepted on its issue or parent. A card whose justification is missing is routed back to sks-hypothesis, never onto the ladder.",
+      "files": [],
+      "prompt": "The board has a card in Todo with a settled ledger but nothing saying why the work was accepted — no verdict, no root cause, no decision. Take it next.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-iterate'",
+        "Body makes a clear justification a pull condition: 'ledger shows why the work was accepted'",
+        "Body routes a card with a missing justification back to sks-hypothesis, never onto the ladder",
+        "Body treats a card worked without a clear justification as an open loop"
+      ]
     }
   ],
   "skill_name": "sks-iterate"
