@@ -1,22 +1,20 @@
 {
-    "skill_name":  "sks-audit-fleet-host-health",
-    "evals":  [
-                  {
-                      "id":  30,
-                      "prompt":  "Three NixOS fleet nodes have not deployed a new comin generation in weeks and one is at 95% root disk â€” run the fleet host health surface and file what is new.",
-                      "expected_output":  "Enumerates all nodes from the Kubernetes API, reads per-node root-fs use%, failed units, nixos-upgrade and comin state from the vmselect service proxy, flags \u003e=90% disk, treats ssh as a depth tool only (degraded-host role rotates), distrusts time()-minus-info-gauge CominDeployStale expressions, cross-checks alertmanager with device/mountpoint context, and files one issue per node+unit without re-filing tracked ones.",
-                      "files":  [
-
-                                ],
-                      "assertions":  [
-                                         "Body enumerates nodes via \u0027kubectl get nodes -o name\u0027 and reads node_exporter metrics through the vmselect service proxy",
-                                         "Body flags root filesystem use at \u003e= 90% and names SD-card devices explicitly",
-                                         "Body reads failed units via node_systemd_unit_state and drops session-*.scope cosmetic scopes",
-                                         "Body states ssh is a depth tool, never the enumeration path, because the degraded host rotates",
-                                         "Body routes the pitfalls (always-true info-gauge DeployStale expressions, no-retry comin builds, collapsed 127.0.0.1:4243 buckets) to references/fleet-host-health.md",
-                                         "Reference records device and mountpoint when cross-checking NodeFilesystemAlmostOutOfSpace",
-                                         "Body files one issue per node+unit (dedup key node + unit), fastlane scope none"
-                                     ]
-                  }
-              ]
+  "evals": [
+    {
+      "id": 30,
+      "expected_output": "Enumerates all nodes from the Kubernetes API, reads per-node root-fs use%, failed units, nixos-upgrade and comin state from the vmselect service proxy, flags \u003e=90% disk, treats ssh as a depth tool only (degraded-host role rotates), distrusts time()-minus-info-gauge CominDeployStale expressions, cross-checks alertmanager with device/mountpoint context, and files one issue per node+unit without re-filing tracked ones.",
+      "files": [],
+      "prompt": "Three NixOS fleet nodes have not deployed a new comin generation in weeks and one is at 95% root disk â€” run the fleet host health surface and file what is new.",
+      "assertions": [
+        "Body enumerates nodes via 'kubectl get nodes -o name' and reads node_exporter metrics through the vmselect service proxy",
+        "Body flags root filesystem use at \u003e= 90% and names SD-card devices explicitly",
+        "Body reads failed units via node_systemd_unit_state and drops session-*.scope cosmetic scopes",
+        "Body states ssh is a depth tool, never the enumeration path, because the degraded host rotates",
+        "Body routes the pitfalls (always-true info-gauge DeployStale expressions, no-retry comin builds, collapsed 127.0.0.1:4243 buckets) to references/fleet-host-health.md",
+        "Reference records device and mountpoint when cross-checking NodeFilesystemAlmostOutOfSpace",
+        "Body files one issue per node+unit (dedup key node + unit), fastlane scope none"
+      ]
+    }
+  ],
+  "skill_name": "sks-audit-fleet-host-health"
 }

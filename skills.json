@@ -131,7 +131,7 @@
     },
     {
       "name": "sks-edit",
-      "description": "Use when a write-phase change needs authoring conventions: match the files being edited to a `sks-edit-<subject>` skill in the match table and load it.",
+      "description": "Use when a write-phase change needs authoring conventions: match the files being edited to a `sks-edit-\u003csubject\u003e` skill in the match table and load it.",
       "path": "skills/software-development/sks-edit"
     },
     {

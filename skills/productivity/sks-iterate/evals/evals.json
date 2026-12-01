@@ -55,7 +55,7 @@
       "prompt": "continue 1787",
       "assertions": [
         "Body treats a bare number as 'an unresolved reference'",
-        "Body resolves it with the unified issues endpoint: 'issues/<N>'",
+        "Body resolves it with the unified issues endpoint: 'issues/\u003cN\u003e'",
         "Body requires the resolved target named back before acting: 'Name the resolved target back to the user before acting on it'"
       ]
     },
