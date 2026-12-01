@@ -142,6 +142,33 @@ where it belongs, linking its members — body shape per `sks-issue`. Field
 assignment is step 3, not a summary issue. The sweep closes nothing;
 answerable question comments route to `sks-triage-notification` rules.
 
+A verdict of "definition met" is still a report line awaiting the user's
+explicit close; state it as `close <N>` so the decision is one word. When
+the go-ahead comes, close with the evidence that decided it:
+
+- **Measure the claim live before closing.** A criterion that names CI
+  (`a green run after <date>`, `no longer failing continuously`) is
+  settled by reading the workflow's runs
+  (`repos/<R>/actions/workflows/<id>/runs`, filtered on the triggering
+  event), not by the ticket's narrative. Print the full window sorted
+  chronologically — a headline ratio (22 green / 14 red) reads as failure
+  while the ordered view shows every red was a per-item retry gone green
+  within the hour, and the current streak is what the criterion asks for.
+- **Close with a criteria table**: one row per criterion, met / not met,
+  and the measurement; the residual the ticket does *not* cover is a
+  separate line, never read as delivered. Then move the card — closing
+  an issue does not, per `references/project-v2-cards.md`.
+
+When asked what structure is still missing, answer with a measurement:
+count open issues citing another member by number and the milestone-less
+share. One or no citation among the residue is a set of independent
+units — say so and stop; never manufacture a grouping to give the report
+a finding. What stays actionable is a re-parenting onto an existing epic
+or a dependency edge the prose already states, both gated writes, never
+a new epic. Name each unwritten gap with the decision it needs (which
+milestone, which option) so the next message can be the answer — a gap
+called "actionable" without the write is an open promise read as done.
+
 Completion check: every non-archived repo scanned — `--limit 100` silently
 truncates bigger orgs, page with `--paginate` — and every actionable class
 recorded with its age.
@@ -245,6 +272,14 @@ PR-scoped skips, silent reviewer/assignee no-ops, token-scope
 under-reporting, and board-item truncation are catalogued in
 `references/triage-field-rules.md` - read before a sweep, not after
 the first silent no-op.
+
+- **Checked task-list items are measured, not read.** Where an issue
+  or PR body carries a task list and a ticked item names CI, a
+  deployment, or a count, read that system live before issuing a
+  verdict — the ticket body is the claim, the workflow run list is the
+  evidence. Over a wide window a raw success ratio
+  understates a recovered queue; sort chronologically and name the last
+  failure and the streak since it.
 
 ## Verification
 

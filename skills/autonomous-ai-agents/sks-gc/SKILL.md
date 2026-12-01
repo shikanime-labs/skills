@@ -167,6 +167,22 @@ first.
 - The GitHub compare API caps at 250 commits per side; a very long-lived
   branch reports `ahead` even when fully merged — cross-check with the PR
   state (`gh pr list --head <branch> --state merged`) before deleting.
+- **Resolve a head's full PR history, not only its own PR.**
+  `pulls?head=<org>:<branch>&state=all` gives the head's PRs, and
+  `search/issues?q=org:<org>+is:pr+base:<branch>` gives the PRs stacked on
+  it **as base**. Deleting a base branch auto-closes every open PR targeting
+  it — a closed head PR does not make the branch dead.
+- REST `DELETE /repos/{o}/{r}/branches/{b}` and `git/refs/heads/{b}` return
+  404 for a `maintain`-level actor on a non-admined repo — the 404 is a
+  permission mask, not absence. The repo reports `push: true` and the raw
+  protocol accepts the same delete: clone the repo (the commit must be in
+  the local object store), then `git push <url> --delete <branch>`. Read
+  every row back with `branches/{b}` expecting `Branch not found`; a `204`
+  from the REST path proves nothing when the path itself 404s.
+- Restore a wrongly deleted head from its recorded sha with
+  `git push <url> <sha>:refs/heads/<name>` while the commit is still
+  reachable, then read the PR back: `mergeStateStatus` and the compare's
+  `ahead_by` prove the diff survived.
 
 ## Verification
 

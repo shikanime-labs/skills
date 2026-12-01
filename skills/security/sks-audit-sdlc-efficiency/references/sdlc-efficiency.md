@@ -23,7 +23,13 @@ the audit mutates nothing it measures.
   REVIEW_REQUIRED, or `mergeStateStatus` BLOCKED or BEHIND, older than 7
   days; read per repo, since org ruleset endpoints 403 on free-plan orgs.
 - Stale branches — heads fully merged or behind the default branch, older
-  than 7 days, excluding protected and stack-role branches.
+  than 7 days, excluding protected and stack-role branches. Enumerate every
+  non-archived repo in every org in scope; a count from one repo's
+  listing is a floor, and the two-org split hides heads — `websites` and
+  `hakurei` sit in `shikanime-studio`, not `shikanime-labs`, and 404 under
+  the wrong owner. A head with no merge-base against the default branch
+  (compare returns `No common ancestor`) has no defined behind count — list
+  it as orphaned history, never drop it.
 
 ## Gaps
 
@@ -54,3 +60,8 @@ issues.
   or the number lies.
 - Mutating during an audit contaminates the next baseline: label fixes
   belong to `sks-triage`, rewording to `sks-pr-triage`.
+- A search-index PR read can lag a live close by minutes — read state from
+  `gh pr view` before acting on any PR a search returned.
+- Date arithmetic on the committer date must parse the full ISO string with
+  the offset; stripping `Z` before `date -j -f` yields an empty epoch and a
+  false zero count.

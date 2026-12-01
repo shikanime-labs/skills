@@ -69,9 +69,14 @@ doc), not inline.
 
 ## Review enforcement
 
-- `git diff origin/main...HEAD -U0 -- <paths> | grep '^+' | grep '//\|#\|--'`
-  enumerates added comment lines; every hit must pass the bar above
-  or die.
+- Enumerate added comment lines across EVERY file type the diff touches,
+  deriving the comment syntax per extension:
+  `git diff origin/main...HEAD -U0 | grep '^+' | grep -E '//|#|--|/\*|<!--'`
+  over the whole diff — `.sql`, templates and shell included. A pass
+  scoped to `.ts` paths leaves SQL and template comments standing, and
+  each one is read as a claim about behaviour: check it against the code
+  it describes before keeping it. Every hit must pass the bar above or
+  die.
 - A `ponytail:` corner-cut comment (ceiling + upgrade path) is class 4
   plus the `ponytail:` prefix; it stays one line.
 - Verdicts cite the failing class or the passing class number.

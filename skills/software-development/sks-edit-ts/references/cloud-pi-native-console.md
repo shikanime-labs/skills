@@ -33,14 +33,27 @@ repository.
   unrelated file, which then rides into the commit. After every lint run,
   `jj restore --from main@origin --to @ <stray-file>` and re-check
   `jj diff -r 'main@origin..@' --stat` before pushing.
-- The full unit suite needs `apps/server-nestjs/.env` (gitignored; copy it
-  from the main checkout) or `plugin.module.spec` dies on `DB_URL`
-  undefined — environmental, not a diff defect.
+- The full unit suite needs the app's `.env` (gitignored; copy it from the
+  main checkout) or `plugin.module.spec` dies on `DB_URL` undefined —
+  environmental, not a diff defect. The vitest e2e specs under
+  `<app>/test/` need the same file plus `E2E=1` and a live DB, and no
+  workflow exports `E2E` (grep `.github/workflows` to re-check): CI skips
+  them, so their evidence is always a local run.
+- `<app>` is `apps/backend` in a current checkout and `apps/server-nestjs`
+  in an older one — `ls apps` before reusing a path from an older note.
 - Realigning an old PR: grep the current shared packages for existing
   types/schemas first — a PR-local interface re-declaring an existing
   `@cpn-console/shared` type is a review finding. Keep tests in the repo's
   proven pattern (`Test.createTestingModule` plus token `useValue` mocks),
   and keep old behavior only where it matches live parity — verify against
   the legacy source in `apps/server/src/resources/*/business.ts`.
+- Before renaming a method, grep the whole tree for the OLD symbol name
+  (service + spec files in the same grep): renames land in both, and a
+  missed spec reference surfaces only as a vitest suite-load failure.
+- A behavior-parity claim on legacy display logic ("the frontend faked this
+  row before X existed") must be checked with `git log -S '<literal>' --
+  <path>` before repeating it in a PR body or to the user — the construct
+  often predates or postdates the era it is attributed to, and the
+  archaeology changes the correct edit.
 - `apps/server` is frozen: never modernize its TypeScript, including bug
   fixes.
