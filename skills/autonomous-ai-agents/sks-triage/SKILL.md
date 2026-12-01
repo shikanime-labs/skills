@@ -1,9 +1,7 @@
 ---
 name: sks-triage
 description:
-  "Use when triaging a target org, repo, issue, or PR: sweep for untriaged
-  items, assign empty, context-derivable fields, and requalify items whose
-  evidence moved — type, labels, assignee, fields, links."
+  "Use when triaging an org, repo, issue, PR, or notification queue: assign empty context-derivable fields, sweep issues for staleness, answer notification threads, requalify items whose evidence moved."
 version: 0.10.0
 author: Automata
 license: Apache-2.0
@@ -37,8 +35,9 @@ Scope-level entry point for triage: given an **org**, **repo**, **issue**, or
 **PR**, find what lacks metadata and assign every empty, context-derivable
 field — never inventing a value the repo does not offer. Per-kind deep flows
 live in `sks-issue-triage` / `sks-pr-triage`; this skill owns the scopes they
-cannot reach — repo and org — and the org issue fields and project card
-fields they predate.
+cannot reach — repo, org, and the notification queue (`sks-triage-notification`)
+— and the org issue fields and project card fields they predate. Issue
+sweeps are an org-scope pass, step 2b.
 
 Org specifics — target orgs, default assignee, default reviewer — live in
 `references/shikanime.md`; the issue-field mechanics in
@@ -63,6 +62,9 @@ directory, not the target repo.
 
 - "Triage this repo" / "triage the org backlog" — sweep every open item
   missing metadata, then assign what each one is missing.
+- "Sweep issues across the org" / "what's piling up" — org-scope
+  enumeration plus staleness detection; file systemic findings as summary
+  issues (step 2b).
 - "Triage issue #N / PR #N" — assign all empty, derivable fields on one item.
 - "Assign metadata (type, labels, assignee, fields, card fields) to #N."
 - "Requalify #N" / "its type is stale" — the item is already triaged but its
@@ -124,6 +126,25 @@ gh repo list "$ORG" --limit 200 \
 
 Done when the work list exists (number, kind, missing classes per item) and
 its size is recorded; anything above CAP stays reported as untouched.
+
+### 2b. Issue sweep: staleness and silence detection
+
+Run on an org-scope pass, or on request. Read the open issues (PRs are a
+different surface — this step reads issues only) and record per item: repo,
+number, class, age. Classes: unlabeled or unassigned older than 48h (triage
+assigns every unassigned item the default participant); awaiting a first
+reply for 7+ days; duplicate clusters on the same root cause or object
+reference — never on title similarity alone, spot-check each cluster. Age
+gates apply to the LAST activity (`updatedAt`), never to `createdAt` alone.
+
+A pattern spanning issues or repos becomes ONE summary issue in the repo
+where it belongs, linking its members — body shape per `sks-issue`. Field
+assignment is step 3, not a summary issue. The sweep closes nothing;
+answerable question comments route to `sks-triage-notification` rules.
+
+Completion check: every non-archived repo scanned — `--limit 100` silently
+truncates bigger orgs, page with `--paginate` — and every actionable class
+recorded with its age.
 
 ### 3. Per item: decide, apply, verify
 
@@ -248,4 +269,5 @@ durable lesson. Memory-less environments skip this section.
 - `sks-plan` / `sks-milestone` — milestone assignment and planning; triage
   never sets a milestone.
 - `sks-issue` / `sks-pr` — run triage right after creating.
+- `sks-triage-notification` — the notification-queue sweep, same rules.
 - `sks-bulk` — N-repo mutations beyond triage.

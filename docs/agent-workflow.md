@@ -60,7 +60,6 @@ set, and track the board.
 - `sks-issue-triage` — Use when triaging an existing org issue: assign type,
   labels, assignee, milestone, project, relationships, and fields; close with
   rationale if not workable.
-- `sks-issues-sweep` — Use when sweeping GitHub issues across an org's repos:
   enumerate open issues, dedup against prior coverage, surface stale or silent
   ones, and file summary issues for systemic patterns.
 - `sks-project` — Use when tracking issue/PR advancement on an org board:
@@ -190,7 +189,7 @@ skills own docs, wiki, and notices.
   issues, PRs, or discussions, or locking and unlocking conversations:
   Hide-feature classifiers and GraphQL mutations, REST conversation locks,
   verification.
-- `sks-notif-sweep` — Use when sweeping unread GitHub notifications: filter
+- `sks-triage-notification` — Use when sweeping unread GitHub notifications: filter
   noise, act on the answerable, mark processed threads read, never re-report a
   thread.
 - `sks-triage` — Use when triaging a target org, repo, issue, or PR: sweep the

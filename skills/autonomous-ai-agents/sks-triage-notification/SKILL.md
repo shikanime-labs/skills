@@ -1,5 +1,5 @@
 ---
-name: sks-notif-sweep
+name: sks-triage-notification
 description:
   "Use when sweeping unread GitHub notifications: filter noise, act on the
   answerable, mark processed threads read, never re-report a thread."
@@ -22,7 +22,7 @@ platforms:
   - windows
 ---
 
-# Notification Sweep
+# Triage: notification queue
 
 Sweep unread GitHub notifications for the orgs in scope: read the queue,
 open only the threads whose reason demands detail, act on the answerable,
@@ -97,6 +97,6 @@ Memory-less environments skip this section.
 
 ## See also
 
-- `sks-triage` — repo-wide triage when a thread reveals a wider gap.
+- `sks-triage` — the umbrella; repo-wide triage when a thread reveals a wider gap.
 - `sks-issue` — filing a follow-up issue surfaced by a thread.
 - `sks-edit-github-text` SKILL.md — prose mechanics for the replies.

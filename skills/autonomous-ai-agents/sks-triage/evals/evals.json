@@ -4,7 +4,7 @@
       "id": 1,
       "expected_output": "Issue-scope triage assigns type, assignee, and org issue fields by reading current values first, merging, and writing; labels stay additive.",
       "files": [],
-      "prompt": "Triage issue #290 in shikanime-labs/skills — it has the enhancement label but no type, assignee, or fields.",
+      "prompt": "Triage issue #290 in shikanime-labs/skills \u2014 it has the enhancement label but no type, assignee, or fields.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-triage'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
@@ -86,6 +86,28 @@
         "Body reports ready, completed, duplicate, not planned and blocked verdicts and points closure to sks-issue-triage",
         "Body permits ledger ticks only from verified diff/check evidence and strikes impossible criteria with a comment instead of dropping them",
         "Body leaves the ledger untouched when blocked and reports closure candidates during a sweep instead of closing"
+      ]
+    },
+    {
+      "id": 8,
+      "expected_output": "Org-scope issue sweep enumerates non-archived repos, detects staleness and silence by last activity, files one summary issue per systemic pattern, and hands field assignment to the per-item step.",
+      "files": [],
+      "prompt": "Sweep all open GitHub issues across shikanime-labs and shikanime-studio \u2014 the same failing probe pattern shows up as issues in five repos.",
+      "assertions": [
+        "Body enumerates repos and open issues per repo, dropping archived and empty repos in the query",
+        "Body detects unlabeled, unanswered, and unassigned issues by age measured on last activity",
+        "Body files systemic patterns as one summary issue in the owning repo, never one issue per member",
+        "Body pages repo enumeration with --paginate because --limit silently truncates bigger orgs",
+        "Body routes field assignment to the per-item step and states the sweep closes nothing"
+      ]
+    },
+    {
+      "id": 9,
+      "expected_output": "Notification threads are routed to sks-triage-notification, which shares the triage rules and owns the queue.",
+      "files": [],
+      "prompt": "Triage my unread GitHub notifications for the org.",
+      "assertions": [
+        "Body names the notification queue as a triage scope and routes the sweep to sks-triage-notification"
       ]
     }
   ],
