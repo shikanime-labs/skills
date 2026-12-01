@@ -47,10 +47,10 @@ hermes skills list
 
 ```bash
 # Install a single skill from the tap
-hermes skills install shikanime-labs/skills/workflow/sks-dev
+hermes skills install shikanime-labs/skills/software-development/sks-dev
 
 # Or copy manually
-cp -r skills/workflow/sks-dev ~/.hermes/skills/sks-dev
+cp -r skills/software-development/sks-dev ~/.hermes/skills/sks-dev
 ```
 
 ### Install via npm
@@ -104,10 +104,13 @@ Shared doctrine:
 All skills follow the [Agent Skills](https://agentskills.io/specification)
 specification, compatible with the
 [Hermes format](https://hermes-agent.nousresearch.com/docs). Skills live in
-three subdirectories: `skills/workflow/` (the lifecycle skills),
-`skills/edit/` (the language/authoring families), and `skills/audit/` (the
-audit surfaces); the `path` fields in `skills.json` and `package.json`
-point into them.
+five subdirectories named after the Hermes built-in categories:
+`skills/devops/` (repo, release, and GitHub-object lifecycle),
+`skills/software-development/` (authoring families and the local code loop),
+`skills/security/` (audit surfaces), `skills/productivity/` (planning and
+reporting), and `skills/autonomous-ai-agents/` (orchestration and
+substrate); the `path` fields in `skills.json` and `package.json` point
+into them.
 
 | Skill | Description |
 | --- | --- |
@@ -137,7 +140,7 @@ point into them.
 | `sks-discussion` | Use when opening an RFC Discussion in the target org as the pre-issue stage: converge on the problem, then derive the issue. |
 | `sks-discussion-triage` | Use when triaging an existing org discussion: category, body shape, Q&A answer, and conversion to an issue. |
 | `sks-evolve` | Use when evolving the agent substrate without a hand-named target: mine experience for signals, evolve skills, profiles, memory, conventions, cron, or config, and repeat the fitness loop. |
-| `sks-edit` | Use when a write-phase change needs authoring conventions: the umbrella under `skills/edit/` routes to the matching `sks-edit-<subject>` skill. |
+| `sks-edit` | Use when a write-phase change needs authoring conventions: the umbrella under `skills/software-development/` routes to the matching `sks-edit-<subject>` skill. |
 | `sks-edit-github-text` | Use when writing any GitHub text in the target org's repos — commit message, issue or PR body, discussion RFC, review or issue comment. Owns shared prose rules. |
 | `sks-edit-kubernetes-manifests` | Use when authoring or editing Kubernetes manifests or kustomize overlays in a GitOps repo: placement, patches, generators, labels, probes, and live-cluster cross-checks. |
 | `sks-edit-nix` | Use when authoring or editing Nix in an org repo: nixfmt-sorted style, single-use let bindings, no explanatory comments, YAGNI on new options. |
