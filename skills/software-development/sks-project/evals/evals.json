@@ -15,15 +15,15 @@
     },
     {
       "id": 2,
-      "expected_output": "Finds no pertinent board for the new family, clones the org's template board via copyProjectV2 so the copy inherits the kanban views and lifecycle vocabulary, and keeps create-plus-reshape only as the no-template fallback.",
+      "expected_output": "Finds no pertinent board for the new family, provisions it on the GitHub default Kanban template via gh project create, and verifies the Status vocabulary at runtime instead of cloning a template board.",
       "files": [],
       "prompt": "We're starting a new agent-workflow family with no board yet. Give it the same planning surface the other families have.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-project'",
-        "Body states a missing pertinent board is provisioned by cloning the org's template board (identified in references/shikanime.md) via copyProjectV2, which inherits views with real kanban grouping the API cannot set on a fresh project",
-        "Body states a copyProjectV2 clone carries the template's Status option ids verbatim",
-        "Body keeps gh project create plus an updateProjectV2Field option reshape as the fallback only when no template board exists, noting the default Status field cannot be deleted",
-        "Body's board-resolution step and the template-board identity both point at references/shikanime.md as the org fact"
+        "Body states a missing pertinent board is provisioned on the GitHub default Kanban template with gh project create, never by cloning a template board",
+        "Body states the default Kanban template already ships the Priority and Size fields and a Status field matching the lifecycle vocabulary",
+        "Body keeps Status vocabulary resolution at runtime via gh project field-list, noting ids are per board and must never be hardcoded",
+        "Body's board-resolution step points at references/shikanime.md as the org fact for the owner and the per-team default"
       ]
     },
     {
@@ -41,14 +41,14 @@
     },
     {
       "id": 4,
-      "expected_output": "Resolves no pertinent family board and provisions the org's per-team board: copyProjectV2 with the org's node id as ownerId, titled after the team, inheriting the template vocabulary.",
+      "expected_output": "Resolves no pertinent family board and provisions the org's per-team board on the default Kanban template via gh project create with the org as owner, titled after the team, then verifies the Status vocabulary.",
       "files": [],
       "prompt": "shikanime-labs team Core has no board of its own, and units outside the listed families have nowhere to land. Give that team its own board.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-project'",
         "Body's board resolution prefers a family match and otherwise lands the unit on its org's per-team board, provisioning it when absent",
-        "Body provisions via copyProjectV2 with ownerId set to the destination owner's node id (the team's org for a per-team board), never defaulting to viewer",
-        "Body states the per-team destination owner and the template board are org facts in references/shikanime.md"
+        "Body provisions the per-team board with gh project create --owner set to the org, titled after the team, never by resolving a destination node id",
+        "Body states the per-team destination owner and the per-team default are org facts in references/shikanime.md"
       ]
     }
   ],
