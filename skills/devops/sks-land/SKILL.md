@@ -77,7 +77,7 @@ Before that merge, and again after any link lands, recheck every remaining
 link's live state via
 `gh pr view <n> -R <org>/<repo> --json mergeable,mergeStateStatus`.
 A `CONFLICTING` / `DIRTY` link is `BLOCKED`: rebase onto the new base
-(`sks-restack`; if the base was deleted, retarget to `main` first), re-push,
+(`sks-converge`; if the base was deleted, retarget to `main` first), re-push,
 re-approve on the new head, re-run CI, and recheck until `MERGEABLE` / `CLEAN`.
 Never merge links base first. The procedure lives in
 `references/landing-gates.md`.

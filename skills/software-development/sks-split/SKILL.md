@@ -21,7 +21,7 @@ metadata:
       - sks-async
       - sks-commit
       - sks-pr
-      - sks-restack
+      - sks-converge
       - sks-context
 platforms:
   - linux
@@ -45,7 +45,7 @@ shape is settled.
 - Review feedback demands a change land as separate PRs.
 
 Not for: choosing units before any work exists (`sks-async`), moving a whole
-existing stack onto a moved base (`sks-restack`), or isolating one unit you
+existing stack onto a moved base (`sks-converge`), or isolating one unit you
 already know is single (`sks-delegate`).
 
 ## Procedure
@@ -133,5 +133,5 @@ dependency shape matches the table, and each unit has its own bookmark.
 
 - `sks-delegate` — isolate one already-single unit.
 - `sks-async` — fan-out once units and contracts are settled.
-- `sks-restack` — move an existing stack onto a moved base.
+- `sks-converge` — move an existing stack onto a moved base, then resolve.
 - `sks-land` — landing order for stacked PRs.

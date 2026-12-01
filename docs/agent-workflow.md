@@ -75,9 +75,9 @@ set, and track the board.
 - `sks-design` — Use when designing or redesigning an interface — landing page,
   app screen, dashboard, deck, or report — with a taste anchor, a real component
   system, and screenshot verification.
-- `sks-milestone` — Use when provisioning nixpkgs-release-aligned milestones
-  across the org's Nix repos: discover the flake roster, create per-release
-  milestones, assign issues and PRs, audit drift.
+- `sks-milestone` — Use when provisioning, assigning or auditing GitHub
+  milestones: milestone shape and title convention, release planes per org,
+  drift audit, rename backfill.
 
 ### Isolate and work
 
@@ -93,12 +93,9 @@ conflicts, and cleanup.
 - `sks-swarm` — Use when distributing a task across a cluster of agents over A2A
   — route by capability need, machine resource, and runner pressure, optionally
   in a disposable sks-adversarial sandbox.
-- `sks-converge` — Use when jj conflicts or divergent changes block a jj repo
-  after a tree move — resolve conflicted revisions and divergent twins until
-  pushable.
-- `sks-restack` — Use when rebasing a jj stack onto moved main leaves conflicts
-  — restack, then resolve each conflicted revision with edit/resolve until
-  pushable.
+- `sks-converge` — Use when a jj stack needs restacking onto moved main, or
+  conflicts and divergent changes block the repo after a tree move — rebase,
+  resolve each revision until pushable.
 - `sks-split` — Use when one jj commit or in-flight stack has grown multiple
   responsibilities and must be split into parallel sibling units or a
   parent/child stack, decided per unit pair by dependency.
