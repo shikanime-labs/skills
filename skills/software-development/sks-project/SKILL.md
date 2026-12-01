@@ -3,7 +3,7 @@ name: sks-project
 description:
   "Use when tracking issue/PR advancement on an org board: resolve the board
   from context or provision one, set Status to the real phase, audit drift."
-version: 0.4.0
+version: 0.5.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -45,16 +45,14 @@ priority signal updates the card immediately — the board reflects reality
 before other work proceeds.
 
 Rare paths live in `references/provisioning-audit.md` — read it when no
-pertinent board exists for the family (template-board clone via
-`copyProjectV2`) or when auditing Status drift across a whole board.
+pertinent board exists for the family, or when auditing Status drift across a
+whole board.
 
 ## Board resolution (from context)
 
 Pick the board from the unit's family, never by habit. The board-per-family
 table — and the per-team default each org falls back to when no family
-matches — are org facts (read `references/shikanime.md`); the template board
-to clone and the destination owner's node id live with the provisioning
-recipe in `references/provisioning-audit.md`.
+matches — are org facts (read `references/shikanime.md`).
 
 Ambiguous context: `gh project list --owner <board-owner>`, read the titles,
 and ask the user once if still unresolved. A unit lives on exactly one board.
@@ -165,7 +163,7 @@ The printed status equals the intended column, or the move did not happen.
 - **Field/option ids are not names and are per board.** Resolve them with
   `gh project field-list` at runtime; a hardcode rots the moment a column is
   renamed. Boards created independently mint different ids for same-named
-  columns; a `copyProjectV2` clone inherits the template's verbatim.
+  columns.
 - **`item-delete` in scripts** needs the project number positional plus
   `--owner` — omit either and it refuses: "project number is required when
   not running interactively".

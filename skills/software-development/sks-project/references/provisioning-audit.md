@@ -1,33 +1,45 @@
 # Board provisioning and drift audit (rare paths)
 
-Loaded by `sks-project` when no pertinent board exists for a family, when a
-board must be cloned from the org template, or when auditing Status drift
-across a whole board. The main flow (resolve board, onboard item, set Status,
-verify) never needs this file.
+Loaded by `sks-project` when no pertinent board exists for a family, or when
+auditing Status drift across a whole board. The main flow (resolve board,
+onboard item, set Status, verify) never needs this file.
 
 ## Provisioning a board
 
-When no pertinent board exists, clone the org's template board (which one,
-per `references/shikanime.md`). The copy inherits the template's views with
-real kanban grouping (the API cannot set `verticalGroupByFields` on a fresh
-project), the Priority/Size fields, and the lifecycle Status vocabulary:
+When no pertinent board exists, create the board on the GitHub default Kanban
+template — it ships the Priority and Size fields and a Status field whose
+options already match the lifecycle vocabulary. Name it after the family or
+team, on the owner the board-per-family table resolves to:
 
 ```bash
-# ownerId = the destination owner's node id: the ORG node for a per-team
-# board, the user id for a family board (per references/shikanime.md)
-gh api graphql -f query='mutation{ copyProjectV2(input:{
-  projectId:"<template-project-node-id>"
-  ownerId:"<owner-node-id>"
-  title:"<team-or-family>" }){
-  projectV2 { id number } } }'
+gh project create --owner <board-owner> --title "<family-or-team>" \
+  --format json --jq '.id + " " + (.number|tostring)'
 ```
 
-The copy carries the template's Status option ids verbatim. No template
-board in the context: `gh project create --owner <board-owner> --title
-"<family>"` and reshape the default `Todo`/`In Progress`/`Done` options
-with `updateProjectV2Field` (the field itself cannot be deleted;
-`description` is required per option). Either path, resolve the vocabulary
-at runtime in the main flow.
+Status is the only field to verify — read it, then rename any option the
+lifecycle vocabulary uses under another name:
+
+```bash
+gh project field-list <number> --owner <board-owner> --format json \
+  --jq '.fields[] | select(.name == "Status")'
+```
+
+`updateProjectV2Field` replaces the whole option set — pass every option,
+existing ones with their ids so cards keep their column, and give each a
+`name`, `color` and `description` (all three required; the input takes no
+`projectId`):
+
+```bash
+gh api graphql -f query='mutation{ updateProjectV2Field(input:{
+  fieldId:"<status-field-id>", name:"Status", singleSelectOptions:[
+    {id:"<existing-id>", name:"Backlog", color:GREEN,
+     description:"This item hasn't been started"},
+    {name:"Ready", color:BLUE, description:"This is ready to be picked up"}]})
+  { projectV2Field{ ... on ProjectV2SingleSelectField {
+      options{ id name } } } } }'
+```
+
+Either way, resolve the vocabulary at runtime in the main flow.
 
 ## Audit
 
