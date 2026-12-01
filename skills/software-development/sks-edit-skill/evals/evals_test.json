@@ -14,13 +14,13 @@
     },
     {
       "id": 2,
-      "expected_output": "Authors the skill inside a fresh jj workspace with SKILL.md, evals/evals.json, and .skillignore, then registers it in README.md, skills.json, and package.json.",
+      "expected_output": "Authors the skill inside a fresh jj workspace with SKILL.md, evals/evals_test.json, and .skillignore, then registers it in README.md, skills.json, and package.json.",
       "files": [],
       "prompt": "Create a brand-new catalog skill for a workflow we just validated, with evals.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-edit-skill'.",
         "Body isolates the work in a fresh jj workspace per sks-delegate.",
-        "Body lists evals/evals.json with objective assertions as required anatomy.",
+        "Body lists evals/evals_test.json with objective assertions as required anatomy.",
         "Body registers the skill in all three surfaces: README.md, skills.json, and package.json.",
         "Body requires running the same prompt without the skill (or on the previous version) and with the candidate, then comparing before an iteration counts as successful."
       ]

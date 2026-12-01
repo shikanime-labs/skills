@@ -8,7 +8,7 @@ false-to-true flips are the measured gain. An assertion with no checkable
 content is reported ungraded, never silently passed.
 
 Usage:
-    probe.py OLD_BODY.md NEW_BODY.md evals.json
+    probe.py OLD_BODY.md NEW_BODY.md evals_test.json
     probe.py --self-check
 """
 

@@ -65,7 +65,7 @@ place. Four properties decide whether a body is worth its weight:
 ## Curation procedure
 
 1. **Scope.** Confirm the target skill exists and read its current
-   `SKILL.md`, `evals/evals.json`, `.skillignore`, and any `references/`.
+   `SKILL.md`, `evals/evals_test.json`, `.skillignore`, and any `references/`.
    Record a baseline: `wc -l SKILL.md`, a token estimate, and the evals
    assertion list. You cannot judge compression without a number to beat.
 2. **Decide the operation.** From the baseline and the trigger, pick one:
@@ -87,7 +87,7 @@ place. Four properties decide whether a body is worth its weight:
    reference detail into `references/` with an explicit load condition ("read
    `references/api-errors.md` when the API returns a non-200"), never a generic
    "see references/".
-4. **Refresh `evals/evals.json`.** Write the new assertions FIRST, derived
+4. **Refresh `evals/evals_test.json`.** Write the new assertions FIRST, derived
    from the old body plus the intended delta — never after reading the
    reworked body (self-authored exams grade themselves as passing); then
    make them self-consistent with the final body. Re-run the assertions
@@ -99,7 +99,7 @@ place. Four properties decide whether a body is worth its weight:
    Contrastive probe: run the UNCHANGED assertion set over the old
    body (`jj file show -r @- skills/<category>/<skill>/SKILL.md`) and the new body,
    then diff the pass/fail flips — `python3 skills/autonomous-ai-agents/sks-curate/scripts/probe.py
-   old.md new.md evals.json` (exit 1 on any regression). A true-to-false flip
+   old.md new.md evals_test.json` (exit 1 on any regression). A true-to-false flip
    is a regression — fix the
    body before shipping; false-to-true flips are the measured gain.
 5. **Validate.** JSON-parse both manifests touched, run the evals assertions,
@@ -154,7 +154,7 @@ naming the ceiling and the upgrade path.
   body and leaving assertions that now fail or assert stale behavior. Refresh
   them in the same pass, in the same commit.
 - **Eval JSON round-trips widen the diff.** Loading and dumping
-  `evals/evals.json` unescapes `\u003c` and rewrites assertions you never
+  `evals/evals_test.json` unescapes `\u003c` and rewrites assertions you never
   touched. Insert new assertions by raw string replacement after an anchor
   line, then JSON-parse the result to verify.
 - **Budget is per-load, not per-edit.** A skill can grow when improving; the

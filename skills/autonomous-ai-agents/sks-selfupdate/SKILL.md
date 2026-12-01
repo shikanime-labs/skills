@@ -66,7 +66,7 @@ when the user named one.
    record the defects it reports; curation acts on that evidence.
 
 3. **Curate per skill.** Load `sks-curate`; apply improvement/compression/
-   update to each audited defect, and refresh its `evals/evals.json`. Record
+   update to each audited defect, and refresh its `evals/evals_test.json`. Record
    the baseline and before/after delta for each. Do not ship un-curated edits;
    the curation pass is what keeps the catalog lean.
 

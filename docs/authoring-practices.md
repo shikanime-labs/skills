@@ -44,7 +44,7 @@ Source: agentskills.io best practices (`skill-creation/best-practices`,
   contexts where the skill applies, even when the user doesn't name the domain.
   Keep the `Use when` / `À utiliser quand` trigger and the 200-char cap (the
   spec allows 1024).
-- **Evaluate, then iterate.** Ship `evals/evals.json` with 2-3 realistic prompts
+- **Evaluate, then iterate.** Ship `evals/evals_test.json` with 2-3 realistic prompts
   (varied phrasing, one edge case) and objective assertions graded with evidence
   — not "output is good", not exact-phrase brittleness. Run with-skill vs
   baseline, review with a human, fix, rerun. Stop when feedback is empty or

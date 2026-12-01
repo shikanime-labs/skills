@@ -1,0 +1,6 @@
+name: shikanime-skills
+version: "2.0"
+description: >-
+  The shikanime-labs/skills catalog as a Hermes plugin: 65 self-improved agent
+  skills (sks-*/cpn-*) covering the discussion -> issue -> PR lifecycle,
+  bundled and namespaced as shikanime-skills:<name>.

@@ -72,6 +72,6 @@ verification block; this skill only routes to it.
 
 ## evals routing
 
-`evals/evals.json` carries three prompts grading identification routing (two
+`evals/evals_test.json` carries three prompts grading identification routing (two
 trigger phrasings + one no-double-apply edge case). Run with the repository's
 eval harness; assertions check scope routing, not trivia.

@@ -106,7 +106,7 @@ semantics live in `references/loop.md`.
 
 ```bash
 test -f skills/autonomous-ai-agents/sks-evolve/SKILL.md
-python3 -c "import json;json.load(open('skills/autonomous-ai-agents/sks-evolve/evals/evals.json'))"
+python3 -c "import json;json.load(open('skills/autonomous-ai-agents/sks-evolve/evals/evals_test.json'))"
 grep -q sks-evolve README.md && grep -q sks-evolve skills.json
 ```
 

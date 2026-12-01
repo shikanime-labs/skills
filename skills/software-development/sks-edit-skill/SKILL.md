@@ -81,7 +81,7 @@ fails before review.
 - `description`: imperative `Use when …`, at most 200 characters, names the
   real triggers. Quote it when it contains a colon.
 - `related_skills`: every entry resolves to a skill that exists in this repo.
-- `evals/evals.json`: `{"evals": [...], "skill_name": "<name>"}`; each entry
+- `evals/evals_test.json`: `{"evals": [...], "skill_name": "<name>"}`; each entry
   carries `id`, `prompt`, `expected_output`, `files`, and 3-5 objective
   `assertions` gradeable without a human.
 - `.skillignore` containing `evals/` (the scanner skips fixtures).
@@ -126,7 +126,7 @@ fails before review.
      mention IS the link. A convention two skills need lives in its
      owning skill's references; the other links across. Duplication
      between skills is a routing defect: fix by linking, not copying.
-4. **Write `evals/evals.json`.** Three prompts: two varied phrasings of the
+4. **Write `evals/evals_test.json`.** Three prompts: two varied phrasings of the
    trigger, one edge case (adjacent task that should route elsewhere).
    Assertions check the body, not trivia: scope routing, pinned flags, gate
    steps. Never assert the absence of a string that legitimately appears.
