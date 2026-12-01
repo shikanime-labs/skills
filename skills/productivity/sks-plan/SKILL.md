@@ -4,7 +4,7 @@ description:
   "Use when planning a milestone from a goal or a single unit: converge
   direction, decompose into dependency-ordered units, fill the milestone
   with triaged, boarded issues ready for sks-iterate."
-version: 0.3.1
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -15,6 +15,7 @@ metadata:
       - milestone
     related_skills:
       - sks-discussion
+      - sks-hypothesis
       - sks-issue
       - sks-issue-triage
       - sks-milestone
@@ -64,7 +65,12 @@ new milestone; triage → converge → issue → board still apply.
 
 2. **Converge the goal.** Unconverged direction goes to `sks-discussion`
    first; units cut before the direction settles are rework. Converged
-   means the RFC closed or the user stated the goal as fact.
+   means the RFC closed or the user stated the goal as fact. A goal that
+   rests on a belief about the outcome — that a change will pay off, that
+   users want it, that an approach is faster — is not converged until its
+   hypothesis is confirmed: route it to `sks-hypothesis` and decompose
+   only the confirmed verdict. A defect fix, a compliance demand or a
+   stated decision needs no hypothesis.
 
 3. **Decompose into units.** One unit is one issue's worth of work,
    complete in a single `sks-dev` pass. For each unit name its
@@ -72,7 +78,12 @@ new milestone; triage → converge → issue → board still apply.
    groups the loop will route together.
 
 4. **Cut the set.** Drop every unit not required to reach the goal;
-   speculative units are re-planned when they become real. Present the
+   speculative units are re-planned when they become real. Accept into the
+   plan only work whose justification is clear: each unit names the
+   evidence that warrants it (the confirmed verdict, the defect's root
+   cause, the decision). A unit whose justification cannot be stated is
+   not planned work; it is a hypothesis — open it with `sks-hypothesis`
+   or drop it. Present the
    table — unit, depends on, fan-out group — and wait for approval before
    writing anything: opening issues is a gated batch (`sks-bulk` shape).
 

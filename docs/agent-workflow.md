@@ -65,9 +65,10 @@ set, and track the board.
 - `sks-project` — Use when tracking issue/PR advancement on an org board:
   resolve the board from context or provision one, set Status to the real phase,
   audit drift.
-- `sks-experiment` — Use when converting a finding or RFC outcome into a
-  hypothesis-gated experiment: one experiment issue per falsifiable claim, a
-  recorded verdict, confirmed outcomes handed to sks-plan.
+- `sks-hypothesis` — Use when a goal rests on an unproven belief before any
+  planning: state the hypothesis, run the experiment, record the verdict, and
+  hand only confirmed outcomes to sks-plan. The entrypoint of plan iteration;
+  `sks-plan` and `sks-iterate` route unjustified work here.
 - `sks-evolve` — Use when evolving the agent substrate without a hand-named
   target: mine experience for signals, evolve skills, profiles, memory,
   conventions, cron, or config, and repeat the fitness loop.
