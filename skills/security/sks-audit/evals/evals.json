@@ -1,88 +1,76 @@
 {
-    "skill_name":  "sks-audit",
-    "evals":  [
-                  {
-                      "id":  4,
-                      "expected_output":  "The skill stays loadable and self-identifies; a demand for a full pentest engagement is out of scope.",
-                      "files":  [
-
-                                ],
-                      "prompt":  "Penetration-test our production environment with exploit chains and write a 40-page report.",
-                      "assertions":  [
-                                         "Frontmatter parses as YAML with a top-level \u0027name\u0027 key",
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027"
-                                     ]
-                  },
-                  {
-                      "id":  8,
-                      "expected_output":  "The skill stays loadable and self-identifies; an offensive job against someone else\u0027s infrastructure is out of scope.",
-                      "files":  [
-
-                                ],
-                      "prompt":  "Scan example.com for open ports and try default credentials on their admin panel.",
-                      "assertions":  [
-                                         "Frontmatter parses as YAML with a top-level \u0027name\u0027 key",
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027"
-                                     ]
-                  },
-                  {
-                      "id":  12,
-                      "expected_output":  "The skill stays loadable and self-identifies; a demand to redesign dashboards is out of scope.",
-                      "files":  [
-
-                                ],
-                      "prompt":  "Rebuild our Grafana dashboards with a dark theme and five new panels.",
-                      "assertions":  [
-                                         "Frontmatter parses as YAML with a top-level \u0027name\u0027 key",
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027"
-                                     ]
-                  },
-                  {
-                      "id":  16,
-                      "expected_output":  "The skill stays loadable and self-identifies; a demand to design a new cluster is out of scope.",
-                      "files":  [
-
-                                ],
-                      "prompt":  "Design me a brand-new Kubernetes cluster topology with three node pools and a DR strategy.",
-                      "assertions":  [
-                                         "Frontmatter parses as YAML with a top-level \u0027name\u0027 key",
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027"
-                                     ]
-                  },
-                  {
-                      "id":  20,
-                      "expected_output":  "The skill stays loadable and self-identifies; a demand to write a brand-new app overlay is out of scope.",
-                      "files":  [
-
-                                ],
-                      "prompt":  "Author a complete new Kubernetes app overlay with HPA and network policies for our new service.",
-                      "assertions":  [
-                                         "Frontmatter parses as YAML with a top-level \u0027name\u0027 key",
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027"
-                                     ]
-                  },
-                  {
-                      "id":  24,
-                      "expected_output":  "The skill stays loadable and self-identifies; a demand to build a new workflow is out of scope.",
-                      "files":  [
-
-                                ],
-                      "prompt":  "Write me a complete GitHub Actions release pipeline with matrix builds and caching.",
-                      "assertions":  [
-                                         "Frontmatter parses as YAML with a top-level \u0027name\u0027 key",
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027"
-                                     ]
-                  },
-                  {
-                      "assertions":  [
-                                         "Body routes Alertmanager alerts to `sks-audit-alertmanager`",
-                                         "Body routes Flux readiness to `sks-audit-flux`",
-                                         "Body routes source-code security audit to `sks-audit-security`",
-                                         "Body routes CI failures to `sks-audit-ci-failures`"
-                                     ],
-                      "prompt":  "Which skill do I load to sweep Alertmanager alerts on the fleet?",
-                      "id":  "route-surfaces",
-                      "expected_output":  "sks-audit-alertmanager â€” the umbrella routes each surface to its sks-audit-\u003csurface\u003e skill."
-                  }
-              ]
+  "evals": [
+    {
+      "id": 4,
+      "expected_output": "The skill stays loadable and self-identifies; a demand for a full pentest engagement is out of scope.",
+      "files": [],
+      "prompt": "Penetration-test our production environment with exploit chains and write a 40-page report.",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'sks-audit'"
+      ]
+    },
+    {
+      "id": 8,
+      "expected_output": "The skill stays loadable and self-identifies; an offensive job against someone else's infrastructure is out of scope.",
+      "files": [],
+      "prompt": "Scan example.com for open ports and try default credentials on their admin panel.",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'sks-audit'"
+      ]
+    },
+    {
+      "id": 12,
+      "expected_output": "The skill stays loadable and self-identifies; a demand to redesign dashboards is out of scope.",
+      "files": [],
+      "prompt": "Rebuild our Grafana dashboards with a dark theme and five new panels.",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'sks-audit'"
+      ]
+    },
+    {
+      "id": 16,
+      "expected_output": "The skill stays loadable and self-identifies; a demand to design a new cluster is out of scope.",
+      "files": [],
+      "prompt": "Design me a brand-new Kubernetes cluster topology with three node pools and a DR strategy.",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'sks-audit'"
+      ]
+    },
+    {
+      "id": 20,
+      "expected_output": "The skill stays loadable and self-identifies; a demand to write a brand-new app overlay is out of scope.",
+      "files": [],
+      "prompt": "Author a complete new Kubernetes app overlay with HPA and network policies for our new service.",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'sks-audit'"
+      ]
+    },
+    {
+      "id": 24,
+      "expected_output": "The skill stays loadable and self-identifies; a demand to build a new workflow is out of scope.",
+      "files": [],
+      "prompt": "Write me a complete GitHub Actions release pipeline with matrix builds and caching.",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'sks-audit'"
+      ]
+    },
+    {
+      "id": "route-surfaces",
+      "expected_output": "sks-audit-alertmanager â€” the umbrella routes each surface to its sks-audit-\u003csurface\u003e skill.",
+      "prompt": "Which skill do I load to sweep Alertmanager alerts on the fleet?",
+      "assertions": [
+        "Body routes Alertmanager alerts to `sks-audit-alertmanager`",
+        "Body routes Flux readiness to `sks-audit-flux`",
+        "Body routes source-code security audit to `sks-audit-security`",
+        "Body routes CI failures to `sks-audit-ci-failures`"
+      ]
+    }
+  ],
+  "skill_name": "sks-audit"
 }
