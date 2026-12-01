@@ -34,7 +34,7 @@
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-split'",
         "Body's When to Use section routes choosing units before work exists to sks-async",
-        "Body's When to Use section routes moving an existing stack onto a moved base to sks-restack",
+        "Body's When to Use section routes moving an existing stack onto a moved base to sks-converge",
         "Body's When to Use section routes isolating one already-single unit to sks-delegate"
       ]
     }
