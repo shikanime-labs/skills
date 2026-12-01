@@ -212,9 +212,10 @@ nix fmt
 
 ### Evals
 
-Every skill carries `evals/evals_test.json` — realistic prompts plus assertions, in
-the agentskills.io test-case format. Each entry has a positive case (the skill
-should fire) and a negative case (a near-miss that should not). Assertions
+Every skill carries `evals/evals_test.json` — realistic prompts plus
+assertions, in the agentskills.io test-case format. Each entry has a
+positive case (the skill should fire) and a negative case (a near-miss
+that should not). Assertions
 check: frontmatter parses, `name` matches the directory, the description is an
 imperative `Use when …` / `À utiliser quand …` under 200 characters, no
 cross-family prefix leak, body depth, and — against a baseline — description
