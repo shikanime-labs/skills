@@ -33,9 +33,10 @@ repo-lacking value.
 
 ## Available script
 
-- `scripts/discover-metadata.sh REPO` — print every triage-relevant value the
-  repo offers: labels, open milestones, owner projects, assignees, enabled
-  issue types, custom fields. This is the source of truth for Step 3 — every
+- `sks-triage/scripts/discover-metadata.py REPO` — every triage-relevant
+  value the repo or its org offers: labels, owner projects, assignees,
+  enabled issue types, org issue fields. Milestones are not a triage class.
+  The source of truth for Step 3 — every
   value you set must come from its output.
 
 ## When to Use
@@ -45,6 +46,8 @@ repo-lacking value.
   fields)."
 - "Audit whether #N is complete" — compare the body with the repo's issue
   template and report missing sections; never derive fields from gaps.
+- "Triage issue #N" — assign all empty, derivable fields on one issue; "assign
+  metadata to #N".
 - "Requalify issue #N" — the issue is triaged but its body, comments, or
   linked PR moved the evidence since; re-derive the fields (step 7).
 - "Close an issue with a rationale if it will not be worked."
@@ -80,7 +83,7 @@ Run from the skill directory — `scripts/` resolves against the skill dir,
 not the target repo:
 
 ```bash
-bash <skill-dir>/scripts/discover-metadata.sh "$R"
+python3 <sks-triage-dir>/scripts/discover-metadata.py "$R"
 ```
 
 Read the full output before deciding anything: labels, milestones, projects,

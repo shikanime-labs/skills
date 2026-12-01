@@ -25,7 +25,7 @@
                                 ],
                       "prompt":  "The MemoryWarnings alert needs its threshold bumped from 58G to 64G â€” handle it end to end.",
                       "assertions":  [
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit-alertmanager\u0027",
                                          "Body routes small config fixes through the fastlane gate",
                                          "Body leaves ineligible or pending PRs open and never waits"
                                      ]
@@ -38,7 +38,7 @@
                                 ],
                       "prompt":  "Acknowledge and silence the flapping alert while you triage the rest.",
                       "assertions":  [
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit-alertmanager\u0027",
                                          "Body states the audit never acks, silences, or resolves alerts"
                                      ]
                   }

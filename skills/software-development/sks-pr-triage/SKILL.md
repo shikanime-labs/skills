@@ -38,6 +38,7 @@ scope, the default reviewer, and artifact language live there.
 - "Triage an existing org PR."
 - "Assign metadata (labels, assignee, milestone, project, reviewers)."
 - "Link issue ↔ PR."
+- "Triage PR #N" — assign all empty, derivable fields on one PR.
 - "Requalify PR metadata" — new commits or a reconciliation moved the diff
   since triage; re-derive the labels (step 8).
 - A bug-labelled PR's fix cites no root cause → flag for `sks-investigate`

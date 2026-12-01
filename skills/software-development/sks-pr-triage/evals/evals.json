@@ -90,6 +90,18 @@
         "Frontmatter 'name' equals the directory basename 'sks-pr-triage'.",
         "Body does not claim to open new pull requests (that is sks-pr)."
       ]
+    },
+    {
+      "id": 8,
+      "expected_output": "PR-scope triage assigns labels, assignee, and the default reviewer, skipping issue-only classes and never requesting the author as reviewer.",
+      "files": [],
+      "prompt": "Triage PR #45 in shikanime-studio/actions: it has no labels, assignee, or reviewers.",
+      "assertions": [
+        "Body applies labels with '--add-label' and assignee additively on PRs",
+        "Body requests the org default reviewer unless they authored the PR",
+        "Body skips type and issue fields on PRs as issue-only",
+        "Body falls back to another collaborator or skips when the default reviewer cannot be requested"
+      ]
     }
   ],
   "skill_name": "sks-pr-triage"

@@ -29,7 +29,7 @@
                                 ],
                       "prompt":  "Dependabot flagged a vulnerable transitive dep in manifests â€” bump it and get it merged.",
                       "assertions":  [
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit-github-security\u0027",
                                          "Body routes small remediations (\u0027dependency bump\u0027, \u0027config hardening flag\u0027) through the fastlane gate",
                                          "Body leaves ineligible or pending PRs open: \u0027never wait\u0027"
                                      ]
@@ -42,7 +42,7 @@
                                 ],
                       "prompt":  "Dismiss the resolved code-scanning alerts so the audit comes back clean.",
                       "assertions":  [
-                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit\u0027",
+                                         "Frontmatter \u0027name\u0027 equals the directory basename \u0027sks-audit-github-security\u0027",
                                          "Body states the read-only posture: the audit \u0027never closes, dismisses\u0027 anything and re-triggers nothing"
                                      ]
                   }

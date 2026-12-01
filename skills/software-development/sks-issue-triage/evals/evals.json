@@ -126,6 +126,33 @@
         "During the sweep portion, performs no pin or unpin mutation on any item and leaves the repo's pin list unchanged.",
         "Never attempts pinIssue on a pull request node."
       ]
+    },
+    {
+      "id": 11,
+      "expected_output": "Issue-scope triage assigns type, assignee, and org issue fields by reading current values first, merging, and writing; labels stay additive.",
+      "files": [],
+      "prompt": "Triage issue #290 in shikanime-labs/skills — it has the enhancement label but no type, assignee, or fields.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-triage'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Body sets issue fields through the org issue-fields discovery and the issue-field-values write",
+        "Body requires reading current field values and merging before the write that replaces them",
+        "Body assigns the org default assignee (references/shikanime.md) always (participation role: discuss and co-work, never take over unless asked) when present in the repo's eligible assignee list",
+        "Body uses '--add-label', not '--label'",
+        "Body assigns exactly one risk:* label derived from blast radius (auth/secrets/migration/public API or schema high, shipped behavior change medium, docs or internal-only low), only when the repo offers that label, and defers the fastlane gate to sks-fastlane"
+      ]
+    },
+    {
+      "id": 12,
+      "expected_output": "On an already-boarded shikanime item, mirrors the Priority/Effort derivation onto the project card via sks-project mechanics with per-board ids resolved at runtime; skips unboarded items and non-shikanime orgs.",
+      "files": [],
+      "prompt": "Issue #300 in shikanime-labs/machines is on the board with Priority unset on the card. Fill the card fields while triaging.",
+      "assertions": [
+        "Body assigns project card fields only when the item already sits on a Projects V2 board, routing onboarding itself to sks-project",
+        "Body guards card-field assignment to the orgs named in references/shikanime.md (the org set is a reference fact, not body content)",
+        "Body mirrors the org issue-field derivation (Priority from blocking severity, Effort from scope) onto the card rather than inventing values",
+        "Body resolves field and option ids per board at runtime (gh project field-list / sks-project), never hardcoding ids"
+      ]
     }
   ],
   "skill_name": "sks-issue-triage"

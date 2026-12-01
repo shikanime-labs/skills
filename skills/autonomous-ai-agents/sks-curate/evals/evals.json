@@ -54,6 +54,16 @@
       "assertions": [
         "Frontmatter 'name' equals the directory basename 'sks-curate'"
       ]
+    },
+    {
+      "id": 5,
+      "expected_output": "The skill applies its generic procedure; org-specific conventions load from references.",
+      "files": [],
+      "prompt": "Update my console skill the cpn way and push it.",
+      "assertions": [
+        "Frontmatter 'name' equals the directory basename 'sks-curate'",
+        "Frontmatter description does not contain substring 'À utiliser quand'"
+      ]
     }
   ],
   "skill_name": "sks-curate"

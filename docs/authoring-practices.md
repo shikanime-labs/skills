@@ -51,6 +51,36 @@ Source: agentskills.io best practices (`skill-creation/best-practices`,
   improvement plateaus. `skill-creator` automates the loop (run → grade →
   benchmark → eval-viewer).
 
+## Categorization
+
+`skills/` mirrors the Hermes built-in categories. File a skill by what it
+operates on, never by what it touches — a skill that drives `gh` is not a
+devops skill for that reason alone.
+
+| Operates on | Category | Test |
+|---|---|---|
+| a running system | `devops` | ships, cuts, or maintains something in production |
+| code | `software-development` | the artifact is repo content: authoring, review loop, jj surgery |
+| information about work | `productivity` | the artifact is a plan, report, index, or doc about the work |
+| audit surfaces | `security` | the output is a finding on a system's posture |
+| agent orchestration | `autonomous-ai-agents` | fans out to, or evolves, other agents |
+
+The GitHub review loop (issue, PR, comment, discussion, triage and its
+notification sweep) is `software-development`: Hermes files its own `github`
+skill there.
+
+Tie-breakers:
+
+- Two candidates fit → name the artifact the skill leaves behind and file
+  under that row. Still tied → file where Hermes files its nearest builtin.
+- A skill that is one of a family (`sks-edit-<subject>`, `sks-triage-<scope>`)
+  lives where its umbrella lives; the prefix never decides the category.
+- Never add a category to dodge a tie: five rows cover every catalog skill.
+
+Register the path in both `skills.json` and `package.json` in the same
+commit. A move is a directory rename plus both registry rows; no body,
+eval, or reference changes ride along.
+
 ## Tier costs and loading levels
 
 Content loads in three levels with distinct token costs. Design around them,

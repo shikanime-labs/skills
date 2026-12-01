@@ -97,7 +97,7 @@
       {
         "name": "sks-comment",
         "description": "Use when reading, writing, updating, or moderating comments on issues, PRs, or discussions: cross-surface extraction, the directed-value bar, the look-back loop, and update/rectification routing.",
-        "path": "skills/devops/sks-comment"
+        "path": "skills/software-development/sks-comment"
       },
       {
         "name": "sks-commit",
@@ -137,12 +137,12 @@
       {
         "name": "sks-discussion",
         "description": "Use when opening an RFC Discussion in the target org as the pre-issue stage: converge on the problem, then derive the issue.",
-        "path": "skills/devops/sks-discussion"
+        "path": "skills/software-development/sks-discussion"
       },
       {
         "name": "sks-discussion-triage",
         "description": "Use when triaging an existing org discussion: category, body shape, Q&A answer, and conversion to an issue.",
-        "path": "skills/devops/sks-discussion-triage"
+        "path": "skills/software-development/sks-discussion-triage"
       },
       {
         "name": "sks-edit",
@@ -167,7 +167,7 @@
       {
         "name": "sks-edit-skill",
         "description": "Use when creating a brand-new skill or profile for a skills catalog: grounded body, evals, manifests, and ship through the dev workflow.",
-        "path": "skills/autonomous-ai-agents/sks-edit-skill"
+        "path": "skills/software-development/sks-edit-skill"
       },
       {
         "name": "sks-edit-sops-secrets",
@@ -201,8 +201,7 @@
       },
       {
         "name": "sks-gc",
-        "description": "Use when reclaiming resources leaked by jj-based agent workflows — dangling bookmarks, skill-created jj workspaces, and leftover working-copy dirs from sks-async/sks-dev.",
-        "path": "skills/autonomous-ai-agents/sks-gc"
+        "description": "Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, and stale merged branches on GitHub remotes."
       },
       {
         "name": "sks-gist",
@@ -217,22 +216,17 @@
       {
         "name": "sks-issue",
         "description": "Use when opening an issue in an org repo: body is the problem statement, acceptance criteria as a command-decidable tasklist.",
-        "path": "skills/devops/sks-issue"
+        "path": "skills/software-development/sks-issue"
       },
       {
         "name": "sks-issue-refine",
         "description": "Use when iterating a problem to convergence inside its GitHub issue via research and comments before deriving the PR.",
-        "path": "skills/devops/sks-issue-refine"
+        "path": "skills/software-development/sks-issue-refine"
       },
       {
         "name": "sks-issue-triage",
         "description": "Use when triaging an existing org issue: assign type, labels, assignee, milestone, project, relationships, and fields; close with rationale if not workable.",
-        "path": "skills/devops/sks-issue-triage"
-      },
-      {
-        "name": "sks-issues-sweep",
-        "description": "Use when sweeping GitHub issues across an org's repos: enumerate open issues, dedup against prior coverage, surface stale or silent ones, and file summary issues for systemic patterns.",
-        "path": "skills/autonomous-ai-agents/sks-issues-sweep"
+        "path": "skills/software-development/sks-issue-triage"
       },
       {
         "name": "sks-iterate",
@@ -252,17 +246,17 @@
       {
         "name": "sks-milestone",
         "description": "Use when provisioning nixpkgs-release-aligned milestones across the org's Nix repos: discover the flake roster, create per-release milestones, assign issues and PRs, audit drift.",
-        "path": "skills/devops/sks-milestone"
+        "path": "skills/software-development/sks-milestone"
       },
       {
         "name": "sks-moderate",
         "description": "Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or discussions with the Hide feature: classifier choice, GraphQL mutations, verification.",
-        "path": "skills/devops/sks-moderate"
+        "path": "skills/software-development/sks-moderate"
       },
       {
-        "name": "sks-notif-sweep",
+        "name": "sks-triage-notification",
         "description": "Use when sweeping unread GitHub notifications: filter noise, act on the answerable, mark processed threads read, never re-report a thread.",
-        "path": "skills/autonomous-ai-agents/sks-notif-sweep"
+        "path": "skills/software-development/sks-triage-notification"
       },
       {
         "name": "sks-plan",
@@ -292,7 +286,7 @@
       {
         "name": "sks-project",
         "description": "Use when tracking issue/PR advancement on an org board: resolve the board from context or provision one, set Status to the real phase, audit drift.",
-        "path": "skills/devops/sks-project"
+        "path": "skills/software-development/sks-project"
       },
       {
         "name": "sks-release",
@@ -316,7 +310,7 @@
       },
       {
         "name": "sks-selfupdate",
-        "description": "Use when updating skills or profiles in a skills catalog: curate every skill by default (or named ones only), land through the dev workflow, and resync to local Hermes agents.",
+        "description": "Use when the whole skills catalog needs the curate, land, and resync pass: audit every skill, curate the defects, ship one PR, resync local Hermes agents.",
         "path": "skills/autonomous-ai-agents/sks-selfupdate"
       },
       {
@@ -340,8 +334,8 @@
       },
       {
         "name": "sks-triage",
-        "description": "Use when triaging a target org, repo, issue, or PR: sweep the scope for untriaged items, then assign every empty, context-derivable field — type, labels, assignee, fields.",
-        "path": "skills/autonomous-ai-agents/sks-triage"
+        "description": "Use when sweeping a repo, org, or notification queue for untriaged work: scan, assign empty context-derivable fields, requalify items whose evidence moved, file systemic findings.",
+        "path": "skills/software-development/sks-triage"
       },
       {
         "name": "sks-doc",

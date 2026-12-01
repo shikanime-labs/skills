@@ -38,4 +38,6 @@ comin never retries a failed build, and unrelabeled comin targets collapse
 into one `127.0.0.1:4243` bucket.
 
 Deep-dive commands: read `references/fleet-host-health.md` when sweeping
-fleet host health or explaining a flagged host.
+fleet host health, explaining a flagged host, or reclaiming disk on a
+DiskPressure node or the runtime host (the remediation sweep lives there;
+`sks-gc` no longer carries it).
