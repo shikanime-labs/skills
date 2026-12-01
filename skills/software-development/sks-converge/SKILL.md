@@ -1,22 +1,24 @@
 ---
 name: sks-converge
 description:
-  Use when jj conflicts or divergent changes block a jj repo after a
-  tree move — resolve conflicted revisions and divergent twins until pushable.
-version: 0.4.0
+  Use when a jj stack needs restacking onto moved main, or conflicts and
+  divergent changes block the repo after a tree move — rebase, resolve each
+  revision until pushable.
+version: 0.5.1
 author: Automata
 license: Apache-2.0
 metadata:
   hermes:
     tags:
       - jj
+      - rebase
       - conflicts
       - divergence
       - recovery
     related_skills:
-      - sks-restack
       - sks-dev
       - sks-delegate
+      - sks-async
       - sks-gc
       - sks-context
 platforms:
@@ -27,11 +29,11 @@ platforms:
 
 # jj Convergence
 
-Resolve the two states that block a jj repo of the target org after the
-tree moves (rebase, restack, remote rewrite): **conflicted revisions** and
-**divergent changes**. Reusable standalone — `sks-restack` hands off
-here after its rebase; any skill may call this loop directly. Exit condition:
-pushable, i.e. `conflicts()` and `divergent()` empty and bookmarks
+Bring a jj repo of the target org back to pushable after its tree moves:
+**restack** the stack onto the moved trunk, then resolve the two states that
+block it — **conflicted revisions** and **divergent changes**. Reusable
+standalone — any skill may call this loop directly, with or without the
+restack. Exit condition: `conflicts()` and `divergent()` empty and bookmarks
 unconflicted.
 
 For org specifics, read `references/shikanime.md` when operating in
@@ -39,19 +41,68 @@ shikanime repos.
 
 ## When to Use
 
+- Trunk moved (squash-landed PR, cascading rebase) and your stack must
+  follow: "restack and resolve the conflicts".
+- "Rebase my jj stack onto main and fix the conflicts."
 - Any `jj log -r 'conflicts()'` output after moving revisions.
 - `jj log` shows a change ID twice (`ab12cdef/0`, `ab12cdef/1`, tagged
   `(divergent)`), or a bookmark renders `feat??` / `(conflicted)` after a
   fetch.
 - `jj git push` fails `Won't push commit ... since it has conflicts` or
-  `Error: Bookmark <name> is conflicted`.
-- Another checkout rewrote a commit you also rewrote (stacked agents,
-  two machines).
+  `Error: Bookmark <name> is conflicted` — come here before improvising.
+- Another checkout rewrote a commit you also rewrote (stacked agents, two
+  machines).
 
 ## Prerequisites
 
-- jj repo; `jj git fetch --remote origin` FIRST — divergence only becomes
-  visible after the fetch imports the remote rewrite.
+- jj repo; the stack's bookmarks exist (`jj bookmark list`).
+- `jj git fetch --remote origin` FIRST — the trunk must be current or you
+  restack onto a stale `main@origin`, and divergence only becomes visible
+  after the fetch imports the remote rewrite.
+
+## Procedure 0 — restack onto moved main
+
+Skip the rebase when the revisions already sit on the current trunk; Procedures
+A and B work on any tree state. The layout sweep in step 4 applies whenever a
+trunk move relocated a directory, resolved conflicts or not.
+
+1. **Baseline.**
+
+   ```bash
+   cd <local checkout>
+   jj bookmark list && jj log -r 'trunk()..mutable()' --limit 15
+   ```
+
+   Completion: bookmark set known; every stack rev visible.
+
+2. **Restack.** Alias when defined, else scoped per bookmark:
+
+   ```bash
+   jj config get aliases | grep -q restack \
+     && jj restack \
+     || jj rebase -b <branch> --onto main@origin
+   ```
+
+   The alias expands to `jj rebase --onto trunk() --source
+   "roots(trunk()..) & mutable()" --simplify-parents` — every mutable root
+   onto trunk. Rebase auto-moves bookmarks; confirm with `jj bookmark list`
+   after. Completion: no "skipped" lines for your revs.
+
+3. **Converge.** Continue with Procedure A, then B. Resolve bottom-up so each
+   fix's parent stays stable — the oldest conflicted revision first. Procedure
+   A ends with `@` restored, so every later edit below lands in the stack
+   revision it targets, never in a new working-copy child.
+
+4. **Sweep the old layout** when the trunk move relocated a directory your PR
+   also touches. Unconditional on conflicts: trunk commits that ADD files
+   inside it merge cleanly at the old (flat) path, so `conflicts()` can be
+   empty and `jj resolve --list` never shows them. Edit the stack revision that
+   owns the directory (`jj edit <change-id>`), relocate the stragglers into the
+   layer and rewrite their internal relative imports (out-of-layer `../x`
+   becomes `../../x`; `eslint --fix` handles import order). Any move made after
+   `@` was restored snapshots into `@`, which no bookmark pushes — squash it
+   into the owning rev (`jj squash --from @ --into <change-id>`) or redo it
+   under `jj edit`. Restore `@` again before pushing.
 
 ## Procedure A — conflicted revisions
 
@@ -77,7 +128,7 @@ shikanime repos.
       ```text
       <<<<<<< conflict 1 of 1
       %%%%%%% diff from: <base> (parents of rebased revision)
-      \\\\\\\\\        to: <dest> (rebase destination)
+      \\\\\\\\\\\\\\        to: <dest> (rebase destination)
       -old line
       +dest line
       +++++++ <rev> (rebased revision)
@@ -148,20 +199,44 @@ shikanime repos.
    jj bookmark list                       # no (conflicted), no name??
    ```
 
-## Push gate (both procedures)
+## Push gate (all procedures)
 
 ```bash
 jj log -r 'conflicts()' --no-graph    # empty
 jj log -r 'divergent()' --no-graph    # empty
+jj bookmark list                      # bookmarks on the rewritten revs
 jj git push --remote origin -b <branch>
 ```
 
+A restacked bookmark already on origin is rewritten non-FF: the push output
+reads `[move sideways from <old> to <new>]` — expected shape, not an error.
 Where the org's host setup requires it, push with the org's push-signing
 overrides — read `references/shikanime.md` when operating in shikanime
 repos for the exact flags; the host re-signs server-side on squash-merge.
+After a successful push, run `sks-gc`: restacking rewrites commits, so the
+old revs turn up empty (`jj log -r 'empty()'`) and any isolation workspace
+whose unit is finished is now stale. Dry-run first, then forget the finished
+artifacts.
 
 ## Pitfalls
 
+- **Push rejects conflicts.** `Won't push commit ... since it has conflicts`
+  and `Bookmark <name> is conflicted` are the gate doing its job — converge
+  more; resolve, never bypass, never force-push a stack branch.
+- **Stale trunk.** Restacking without `jj git fetch` rebases onto old
+  `main@origin` — wasted resolution work.
+- **Shared working copy.** The alias's `roots(trunk()..) & mutable()` restacks
+  every mutable root, including other sessions' WIP; with concurrent editors,
+  prefer the scoped `jj rebase -b <branch> --onto main@origin`.
+- **Immutable PR-internal history.** A long-lived PR stack can carry commits
+  older than `trunk()` that jj marks immutable (pushed via an earlier remote
+  bookmark position or covered by `tags()`/`untracked_remote_bookmarks()`);
+  `jj rebase -s <root> -d main` then fails `N immutable commits`. Rebasing
+  only the bookmark-visible top commits silently orphans the rest — the PR
+  push then lands a truncated stack missing schema/module commits. Diagnose
+  with `jj log -r '::@ & mutable()'` vs the original depth, then rebase the
+  true root with `jj rebase --ignore-immutable` (this repo's own PR branch —
+  never shared history).
 - **Resurrection by reference.** After abandoning a twin, ANY command that
   references it (`jj new <a> <b>` merge of both twins, `jj show <id>/0`)
   makes it reachable again and re-diverges the change. Abandon, then never
@@ -175,8 +250,6 @@ repos for the exact flags; the host re-signs server-side on squash-merge.
   is the locator.
 - **Marker dialect.** Parsing git-style `<<<<<<<` only mangles the file; the
   real sides live under `%%%%%%%` / `+++++++`.
-- **Push rejection is the gate.** `Won't push ... conflicts` /
-  `Bookmark <name> is conflicted` mean converge more; never bypass.
 - **Twin churn is the failure mode of hand-resolving on the wrong rev.**
   Resolving in a non-child `@` (or a merge of the twins) makes `jj squash`
   fork parallel resolved copies — change ids end up divergent with CONFLICT
@@ -187,23 +260,35 @@ repos for the exact flags; the host re-signs server-side on squash-merge.
   abandoned id again — find survivors via description search
   (`jj log -r 'description("...")'`), not by old ids. `jj new <hidden-twin>
   -d <other>` creates a MERGE, not a revival — use `jj rebase -s` instead.
+- **tsc parity needs built workspace deps.** Diffing `tsc --noEmit` error sets
+  against the old head is meaningless until workspace packages
+  (`@cpn-console/shared`, `hooks`, …) are built: unbuilt deps resolve as
+  TS2307 and silently suppress downstream errors, faking a cleaner baseline.
+  Build them in BOTH trees before comparing; accept an error as pre-existing
+  only after a counterfactual run on pristine trunk shows it.
 
 ## Verification
 
 ```bash
 jj log -r 'conflicts()' --no-graph   # empty
 jj log -r 'divergent()' --no-graph   # empty
-jj bookmark list                     # unconflicted
-jj status                            # @ restored
+jj status                            # @ restored, no stray M files
+jj bookmark list                     # bookmarks on the rewritten revs, unconflicted
+jj git push --remote origin -b <branch>      # accepted, no conflict rejection
 ```
 
 ## See also
 
-- `sks-restack` — the rebase step that precedes this skill.
+- `sks-land` — rewritten stack PRs land there; never force-push stack
+  branches.
 - `sks-pr-resolve` — red required GitHub Actions checks are PR-side
-  state; its Gate 3 owns that convergence loop (`sks-cichecks` holds the
+  state; its Gate 3 owns this convergence loop (`sks-cichecks` holds the
   log-tracing depth).
 - `sks-dev` — landing gates; never force-push stack branches.
-- `sks-delegate` — mandatory fresh-workspace isolation for every
-  implementation unit.
+- `sks-split` — carve the stack into units before resolving when one commit
+  mixes them.
+- `sks-delegate` — isolate before resolving when the main checkout is
+  crowded; mandatory fresh-workspace isolation for every implementation
+  unit.
+- `sks-async` — multi-link stacks whose streams each need this loop.
 - `sks-gc` — reclaim empty revs and stale workspaces afterwards.

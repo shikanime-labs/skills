@@ -96,7 +96,7 @@
     },
     {
       "name": "sks-converge",
-      "description": "Use when jj conflicts or divergent changes block a jj repo after a tree move — resolve conflicted revisions and divergent twins until pushable.",
+      "description": "Use when a jj stack needs restacking onto moved main, or conflicts and divergent changes block the repo after a tree move — rebase, resolve each revision until pushable.",
       "path": "skills/software-development/sks-converge"
     },
     {
@@ -282,11 +282,6 @@
       "name": "sks-repo",
       "description": "Use when creating a new org repo: apply the 5-ruleset protection template, bootstrap the devlib devenv scaffold, and tag v0.1.0.",
       "path": "skills/devops/sks-repo"
-    },
-    {
-      "name": "sks-restack",
-      "description": "Use when rebasing a jj stack onto moved main leaves conflicts — restack, then resolve each conflicted revision with edit/resolve until pushable.",
-      "path": "skills/software-development/sks-restack"
     },
     {
       "name": "sks-review",

@@ -20,7 +20,7 @@ metadata:
       - sks-commit
       - sks-pr
       - sks-land
-      - sks-restack
+      - sks-converge
       - sks-context
 platforms:
   - linux

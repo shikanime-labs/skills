@@ -92,12 +92,9 @@ conflicts, and cleanup.
 - `sks-swarm` — Use when distributing a task across a cluster of agents over A2A
   — route by capability need, machine resource, and runner pressure, optionally
   in a disposable sks-adversarial sandbox.
-- `sks-converge` — Use when jj conflicts or divergent changes block a jj repo
-  after a tree move — resolve conflicted revisions and divergent twins until
-  pushable.
-- `sks-restack` — Use when rebasing a jj stack onto moved main leaves conflicts
-  — restack, then resolve each conflicted revision with edit/resolve until
-  pushable.
+- `sks-converge` — Use when a jj stack needs restacking onto moved main, or
+  conflicts and divergent changes block the repo after a tree move — rebase,
+  resolve each revision until pushable.
 - `sks-split` — Use when one jj commit or in-flight stack has grown multiple
   responsibilities and must be split into parallel sibling units or a
   parent/child stack, decided per unit pair by dependency.
