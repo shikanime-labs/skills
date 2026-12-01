@@ -245,7 +245,7 @@
       },
       {
         "name": "sks-milestone",
-        "description": "Use when provisioning nixpkgs-release-aligned milestones across the org's Nix repos: discover the flake roster, create per-release milestones, assign issues and PRs, audit drift.",
+        "description": "Use when provisioning, assigning or auditing GitHub milestones: milestone shape and title convention, release planes per org, drift audit, rename backfill.",
         "path": "skills/software-development/sks-milestone"
       },
       {

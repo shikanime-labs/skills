@@ -1,10 +1,10 @@
 ---
 name: sks-milestone
 description:
-  "Use when provisioning nixpkgs-release-aligned milestones across the org's
-  Nix repos: discover the flake roster, create per-release milestones, assign
-  issues and PRs, audit drift."
-version: 0.3.0
+  "Use when provisioning, assigning or auditing GitHub milestones: milestone
+  shape and title convention, release planes per org, drift audit, rename
+  backfill."
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -12,7 +12,6 @@ metadata:
     tags:
       - github
       - milestones
-      - nix
       - release-management
     related_skills:
       - sks-triage
@@ -30,38 +29,40 @@ platforms:
 
 # Release Milestones
 
-Milestone plane for the target orgs' Nix repos: one milestone per nixpkgs
-release, titled after the release (`26.11`), due on its ship date, present on
-every Nix repo the orgs ship. Items that move a repo's nixpkgs baseline
-(flake.lock bumps, module fixes for the new release) land on the current
-release milestone; drift is auditable per repo.
-
-Org facts — the target orgs, the Nix repo roster snapshot, and placement
-rules — live in `references/shikanime.md`; the release calendar in
-`references/nixpkgs-calendar.md`. cloud-pi-native repos follow a different
-convention — load `references/cloud-pi-native.md` when the target repo is
-cloud-pi-native.
+Owns GitHub milestone mechanics across the target orgs: the milestone shape,
+the title convention every surface shares, assignment eligibility, drift
+audit and rename backfill. Release planes are org facts — which repos carry
+which cadence — and live in per-org references: `references/shikanime.md`
+for the shikanime orgs' nixpkgs-release plane, `references/cloud-pi-native.md`
+for the semver convention. Load the org reference whenever the target repo is
+known.
 
 ## When to Use
 
-- "Create the 26.11 milestones across our Nix repos" — provision the plane.
-- An issue or PR bumps nixpkgs or targets the release — assign the milestone
-  (also reached from `sks-triage` sweeps).
+- "Create the release milestones across the org's repos" — provision a plane
+  (`references/shikanime.md` for the nixpkgs plane).
+- An issue or PR targets a release — assign the milestone (also reached from
+  `sks-triage` sweeps).
 - "Which repos still lack the current release milestone?" — audit.
 - A release just shipped — close its milestone, provision the next.
+- Standardize or backfill milestone titles.
 
 ## Milestone shape
 
 | Field    | Value                                                       |
 | -------- | ----------------------------------------------------------- |
-| title    | nixpkgs release, `YY.MM` (`26.11`)                          |
-| due_on   | release date from `references/nixpkgs-calendar.md`, ISO UTC |
+| title    | per the Title convention below                              |
+| due_on   | the release's ship date, full ISO UTC timestamp             |
 | state    | open until the release ships, then closed                   |
-| description | `<release> (<code name>)` — e.g. `26.11 (Zokor)`          |
+| description | the release with its code name — e.g. `26.11 (Zokor)`   |
 
-One milestone per release per repo — no patch granulation; the nixpkgs
-cadence is the only cadence. Provisioning the next release closes the
-previous release's milestone on every roster repo.
+The table is the release shape. A goal-class milestone carries `title` and
+`state` only — no `due_on` (there is no ship date to commit to; never invent
+one), `description` optional.
+
+One milestone per release per repo — no patch granulation unless the org's
+plane says otherwise. Provisioning the next release closes the previous
+release's milestone on every roster repo.
 
 ## Title convention
 
@@ -103,13 +104,15 @@ milestone number, old title, new title — approved before the first PATCH.
 
 ## Procedure
 
-### 1. Discover the Nix repo roster
+### 1. Discover the roster
 
-Live enumeration, never the snapshot alone — the roster shifts with renames,
-archives, and new repos:
+Live enumeration, never a snapshot alone — the roster shifts with renames,
+archives, and new repos. The roster test (which repos a plane covers) is an
+org fact; `references/shikanime.md` ships the nixpkgs plane's `flake.nix`
+probe:
 
 ```bash
-# ORGS — the target orgs (org fact, references/shikanime.md)
+# ORGS — the target orgs (org fact)
 for org in $ORGS; do
   gh repo list "$org" --limit 200 --json name,isArchived \
     --jq '.[] | select(.isArch | not) | .name' \
@@ -120,19 +123,18 @@ for org in $ORGS; do
 done
 ```
 
-A repo ships Nix iff it roots a `flake.nix`; archived repos drop out at the
-list step. When the live count disagrees with `references/shikanime.md`,
-the live scan wins — update the snapshot in the same unit.
+When the live count disagrees with the org reference's snapshot, the live
+scan wins — update the snapshot in the same unit.
 
-### 2. Provision (or verify) the release milestone
+### 2. Provision (or verify) the milestone
 
 Idempotent per repo — create only when the title is absent:
 
 ```bash
 gh api repos/<org>/<repo>/milestones --input payload.json
-# payload.json: {"title": "26.11", "state": "open",
-#                "description": "26.11 (Zokor)",
-#                "due_on": "2026-11-23T12:00:00Z"}   # midday UTC — midnight
+# payload.json: {"title": "<title>", "state": "open",
+#                "description": "<release> (<code name>)",
+#                "due_on": "<ISO UTC ship date>"}   # midday UTC — midnight
 #                anchors a day early in western timezones (date-only storage)
 gh api repos/<org>/<repo>/milestones --jq '.[].title'   # read back
 ```
@@ -144,11 +146,9 @@ Creation is additive only; never delete or edit an existing milestone here.
 ### 3. Assign items
 
 Assignment is the per-kind triage skill's write (`sks-issue-triage`,
-`sks-pr-triage`), by title; this skill owns the eligibility rule they apply.
-
-Assignable: the item's diff moves `flake.lock`, touches nixpkgs-derived
-packages or modules, or explicitly targets the release. Unrelated work stays
-milestone-less — an empty milestone is honest, a wrong one is noise.
+`sks-pr-triage`), by title; this skill and the org reference own the
+eligibility rule they apply. Unrelated work stays milestone-less — an empty
+milestone is honest, a wrong one is noise.
 
 ### 4. Audit
 
@@ -158,8 +158,9 @@ gh api repos/<org>/<repo>/milestones \
 ```
 
 Offenders: a roster repo missing the current title; a shipped release whose
-milestone is still open; items whose diff bumps nixpkgs but sit milestone-less
-(`sks-triage` finds those in its scan).
+milestone is still open; items the plane's eligibility rule marks
+assignable but which sit milestone-less (`sks-triage` finds those in its
+scan).
 
 ## Pitfalls
 
@@ -168,14 +169,11 @@ milestone is still open; items whose diff bumps nixpkgs but sit milestone-less
 - **`due_on` needs a full ISO timestamp with timezone**
   (`2026-11-23T00:00:00Z`), not a bare date; a bare date 422s.
 - **The roster is live, not memorized.** Re-run discovery every cycle; the
-  snapshot in `references/shikanime.md` dates fast.
+  org reference's snapshot dates fast.
 - **Closing a milestone does not close its items.** GitHub leaves orphan
   items open with the milestone greyed; sweep them before closing.
-- **cloud-pi-native repos never take release milestones** — a different
-  convention applies (`references/cloud-pi-native.md`), even where the repo
-  roots a `flake.nix`.
-- **A due date is a commitment.** It comes from the calendar reference only;
-  never invent one to fill the field.
+- **A due date is a commitment.** It comes from the org's calendar reference
+  only; never invent one to fill the field.
 - **Version identifiers are titles — never retitle them into prose.** A
   `YY.MM`, `X.Y.Z`, or `vX.Y — <Qualifier>` title already conforms;
   decorating it (`Release 26.03`) breaks the by-title addressing contract
@@ -191,13 +189,13 @@ gh api repos/<org>/<repo>/milestones --jq '.[].title'   # plane present
 gh api repos/<org>/<repo>/issues/<N> --jq .milestone.title   # assignment landed
 ```
 
-Conformance audit — every title across both orgs against the Title
-convention table:
+Conformance audit — every title across the target orgs against the Title
+convention table (`$ORGS` from the org reference):
 
 ```bash
-for org in shikanime-labs shikanime-studio shikanime-x; do
+for org in $ORGS; do
   for r in $(gh repo list "$org" --limit 300 --json name,isArchived \
-      --jq '.[] | select(.isArchived==false) | .name'); do
+      --jq '.[] | select(.isArch | not) | .name'); do
     gh api "repos/$org/$r/milestones?state=all" \
       --jq '.[] | .title
       | select(test("^[a-z]|^Release") and (test("^v[0-9]") | not))' \
@@ -211,11 +209,11 @@ An empty audit output means every title conforms.
 ## See also
 
 - `sks-triage` / `sks-issue-triage` / `sks-pr-triage` — per-item assignment
-  during sweeps; this skill is the provisioning plane behind them.
+  during sweeps; this skill is the plane owner behind them.
 - `sks-commit` / `sks-pr` / `sks-issue` — the family title standard this
   skill's Title convention extends to milestones.
 - `sks-project` — the board plane (cards and Status); milestones track
   releases, boards track work.
 - `sks-plan` — fills a work milestone with planned units; provisioning the
-  release plane stays here.
+  plane stays here.
 - `sks-bulk` — the gated batch shape for a full-roster roll.
