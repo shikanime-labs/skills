@@ -99,9 +99,11 @@ update/rectification — and hands its prose rules here.
   silently truncate or empty. Write to a file, pass `--body-file`, then
   re-read the stored body to verify what landed. First line of every
   issue, PR, discussion, and comment body is
-  `<!-- hermes-session:$HERMES_SESSION_ID v=1 -->` then a blank line —
-  invisible when rendered, and GitHub search on the id finds the body
-  again. It carries no secret; never strip it on edit.
+  `<!-- hermes-session:$(hostname):$HERMES_SESSION_ID v=1 -->` then a
+  blank line — invisible when rendered, and GitHub search on the id
+  finds the body again. The hostname qualifies the key: a session id
+  is unique only inside one instance, so the host routes the lookup.
+  It carries no secret; never strip it on edit.
 
 ## Per-surface structure (the shape, not the prose)
 

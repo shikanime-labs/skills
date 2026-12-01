@@ -61,9 +61,15 @@ shape:
   subfunction or named intermediate instead; a comment passes only the
   unreachable-fact bar (workaround trick, algorithm source, external
   service error quirk, non-obvious invariant) in
-  `skills/software-development/sks-edit-text/references/comment-policy.md`. One
-  trailer ALWAYS, by default:
-  `Co-authored-by: Automata <automata@shikanime.studio>`. One logical fix per
+  `skills/software-development/sks-edit-text/references/comment-policy.md`. Two
+  trailers ALWAYS, by default, in this order:
+  `Hermes-Session: $(hostname):$HERMES_SESSION_ID`, then
+  `Co-authored-by: Automata <automata@shikanime.studio>`. The session
+  trailer maps a landed commit back to the conversation that authored it;
+  the hostname qualifies the key because a session id is unique only
+  inside one instance. GitHub collapses the trailer under the message and
+  indexes it in commit search. Never hand-write the id, read it from the
+  environment. One logical fix per
   commit. Subject ≤ 72 chars — GitHub's `messageHeadline` truncates the first
   line at 72 bytes with `…`, breaking title-parity checks downstream.
   - Good: `Force NFS v4.0 on RWX StorageClasses` + trailer.
@@ -80,7 +86,8 @@ commit/merge:
   one plain-English subject + the correct trailers:
 - Exactly ONE Automata co-author trailer
   (`Co-authored-by: Automata <automata@shikanime.studio>`), always — this is
-  the default, not conditional on the org. The append is idempotent: add the
+  the default, not conditional on the org, and exactly ONE
+  `Hermes-Session:` trailer beside it. Both appends are idempotent: add a
   trailer only when the assembled message does not already carry it — an
   append onto a body that includes it lands two (PR #536). Never a self
   `Co-authored-by:` or repeated `Signed-off-by:`.
@@ -123,7 +130,8 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
 ```bash
 jj describe -m "<subject>" \
   -m "<body: what the atomic change does and why>" \
-  -m "Co-authored-by: Automata <automata@shikanime.studio>"
+  -m "Hermes-Session: $(hostname):$HERMES_SESSION_ID
+Co-authored-by: Automata <automata@shikanime.studio>"
 ```
 
 3. Confirm the hook accepted it: `jj log -1`.
