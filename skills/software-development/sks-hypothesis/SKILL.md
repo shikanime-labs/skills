@@ -1,9 +1,9 @@
 ---
-name: sks-experiment
+name: sks-hypothesis
 description:
-  "Use when converting a finding or RFC outcome into a hypothesis-gated
-  experiment: one experiment issue per falsifiable claim, a recorded
-  verdict, confirmed outcomes handed to sks-plan."
+  "Use when a goal rests on an unproven belief before any planning: state
+  the hypothesis, run the experiment, record the verdict, and hand only
+  confirmed outcomes to sks-plan."
 version: 0.1.0
 author: Automata
 license: Apache-2.0
@@ -11,13 +11,14 @@ metadata:
   hermes:
     tags:
       - workflow
-      - experimentation
       - hypotheses
+      - planning
     related_skills:
       - sks-issue
       - sks-issue-refine
       - sks-discussion
       - sks-plan
+      - sks-iterate
       - sks-investigate
       - sks-adversarial
       - sks-tldr
@@ -27,28 +28,35 @@ platforms:
   - windows
 ---
 
-# Experiment Loop
+# Hypothesis Loop
 
-Every hypothesis-gated change runs as one experiment issue carrying a
-falsifiable claim, outcome-independent demands, and a protocol; the verdict
-is recorded with evidence and only confirmed outcomes flow to the planning
-plane. Build is `sks-dev`, measure is the protocol's checks, learn is the
-verdict comment. This skill sits beside `sks-investigate` (which finds
-defect root causes) and `sks-adversarial` (which probes in a sandbox): an
-experiment decides a belief, not a bug.
+The entrypoint of plan iteration: every goal that rests on an unproven
+belief enters here, not at `sks-plan`. State the belief as a falsifiable
+hypothesis, run the cheapest experiment that can fail it, record the
+verdict with evidence. Only a confirmed verdict unlocks planning; an
+invalidated one closes `not planned` and saved the build. Build is
+`sks-dev`, measure is the protocol's checks, learn is the verdict comment.
+The plane stack runs hypothesis → plan → iterate: `sks-plan` decomposes
+confirmed verdicts into units, `sks-iterate` pulls only cards whose ledger
+carries that justification. This skill sits beside `sks-investigate` (which
+finds defect root causes) and `sks-adversarial` (which probes in a sandbox):
+a hypothesis decides a belief, not a bug.
 
 ## When to Use
 
-- "Test whether <idea> is worth building" / "run an experiment on <X>".
-- A converged RFC, audit finding, incident review, or user hypothesis
-  states a belief a cheap test can confirm or refute before build-out.
+- "Plan <idea>" / "we should build <X>" — before any unit is cut, when the
+  payoff, the need or the approach is a belief rather than a fact.
+- A converged RFC, audit finding, incident review or user goal states a
+  claim a cheap test can confirm or refute before build-out.
 - "Access the hypotheses to develop later with sks-plan" — the standing
-  register of experiment issues is the hypothesis backlog; confirmed
-  entries seed `sks-plan` milestones.
+  register of hypothesis issues is the backlog; confirmed entries seed
+  `sks-plan` milestones.
+- A card or unit whose ledger cannot show why the work was accepted
+  (`sks-iterate` and `sks-plan` route it here).
 - Not for root-causing a known defect — that is `sks-investigate`. Not for
   disposable probing with no recorded claim — that is `sks-adversarial`.
-  Not for cutting build units from a converged direction — that is
-  `sks-plan`.
+  Not for a stated decision, a defect fix or a compliance demand — those
+  are justified by the decision itself and go straight to `sks-plan`.
 
 ## Procedure
 
@@ -56,8 +64,8 @@ experiment decides a belief, not a bug.
    sentence: "We believe that <change> will <measurable outcome>." An
    unfalsifiable sentence is a preference, not a hypothesis — route it to
    `sks-discussion` for convergence first. Name or link the parent context
-   the claim spun off from; experiments never open parentless.
-2. **Open the experiment issue** (`sks-issue` create step, org EXPERIMENT
+   the claim spun off from; hypotheses never open parentless.
+2. **Open the hypothesis issue** (`sks-issue` create step, org EXPERIMENT
    form): Hypothesis carries the claim plus the parent link; Demands lists
    what must hold regardless of the outcome, as a command-decidable
    tasklist; Protocol states the measurement, candidate set, and duration.
@@ -74,13 +82,16 @@ experiment decides a belief, not a bug.
 5. **Close the loop.** Confirmed outcomes hand off to `sks-plan`: the
    verdict comment names the goal and the demands become seeded ledgers.
    Invalidated outcomes close as `not planned` with the verdict comment as
-   rationale; a re-test opens a fresh experiment issue linked to the same
+   rationale; a re-test opens a fresh hypothesis issue linked to the same
    parent.
 
 ## Pitfalls
 
 - **A claim that cannot fail.** "It would be nice if" tests nothing;
   rewrite it as a measurable belief or send it to `sks-discussion`.
+- **Planning before the verdict.** Units cut on an unconfirmed hypothesis
+  are a build on a belief; `sks-plan` routes such goals here, and a plan
+  that skipped this gate is re-planned once the verdict lands.
 - **Missing demands.** Without outcome-independent requirements, an
   experiment that confirms by breaking something proves nothing.
 - **Protocol drift.** Changing the measurement after seeing partial
@@ -100,15 +111,16 @@ gh issue view <N> --repo <org>/<repo> --json comments
 # verdict comment present: confirmed or invalidated, evidence cited
 ```
 
-Done when the experiment issue is triaged and boarded, the protocol ran as
+Done when the hypothesis issue is triaged and boarded, the protocol ran as
 recorded, and the verdict comment states the outcome with cited evidence
 plus the next move.
 
 ## See also
 
+- `sks-plan` — the plane a confirmed verdict unlocks; routes unproven goals here.
+- `sks-iterate` — pulls only cards whose ledger carries a justification.
 - `sks-issue` — creation conventions this skill conforms to.
 - `sks-adversarial` — the sandbox protocols run in when destructive.
 - `sks-investigate` — the root-cause sibling for defects.
 - `sks-discussion` — convergence loop for an unfalsifiable claim.
-- `sks-plan` — the plane confirmed outcomes hand off to.
 - `sks-issue-refine` — convergence loop for a claim still settling.

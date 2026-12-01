@@ -170,11 +170,6 @@
       "path": "skills/software-development/sks-edit-ts"
     },
     {
-      "name": "sks-experiment",
-      "description": "Use when converting a finding or RFC outcome into a hypothesis-gated experiment: one experiment issue per falsifiable claim, a recorded verdict, confirmed outcomes handed to sks-plan.",
-      "path": "skills/software-development/sks-experiment"
-    },
-    {
       "name": "sks-evolve",
       "description": "Use when evolving the agent substrate without a hand-named target: mine experience for signals, evolve skills, profiles, memory, conventions, cron, or config, and repeat the fitness loop.",
       "path": "skills/autonomous-ai-agents/sks-evolve"
@@ -192,6 +187,11 @@
       "name": "sks-gist",
       "description": "Use when a verified command, script, config, or output would be retyped or re-derived later — publish it as a gist for DRY reuse and link it from the artifact that motivated it.",
       "path": "skills/productivity/sks-gist"
+    },
+    {
+      "name": "sks-hypothesis",
+      "description": "Use when a goal rests on an unproven belief before any planning: state the hypothesis, run the experiment, record the verdict, and hand only confirmed outcomes to sks-plan.",
+      "path": "skills/software-development/sks-hypothesis"
     },
     {
       "name": "sks-investigate",

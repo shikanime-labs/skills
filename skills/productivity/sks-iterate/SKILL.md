@@ -4,7 +4,7 @@ description:
   "Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work."
-version: 0.2.0
+version: 0.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -15,6 +15,7 @@ metadata:
       - board
     related_skills:
       - sks-plan
+      - sks-hypothesis
       - sks-project
       - sks-delegate
       - sks-async
@@ -95,7 +96,11 @@ git ls-remote --heads https://github.com/<o>/<r>.git | grep <N>   # branch names
 
 1. **Pull.** Read the board (`sks-project`). Take the next card from the
    rightmost active column — the board is the tactical plan; this skill
-   never picks work another way.
+   never picks work another way. A card is a pull candidate only when its
+   ledger shows why the work was accepted: a confirmed hypothesis verdict,
+   a root cause, or a stated decision on the issue or its parent. A card
+   whose justification is missing is routed back to `sks-hypothesis`,
+   never onto the ladder.
 2. **Route.** Defect cards go through `sks-investigate` first (root cause +
    proposal in issue comments settles the ledger; the investigation emits
    its own summary block). Every card then takes the ladder: one card →
@@ -163,6 +168,12 @@ itself.
   set duplicates writes and can trigger the project board's bulk-mutation gate.
 - **Do not re-derive the lifecycle.** The phase table lives in `sks-dev`;
   restating it here is the wrapper-skill defect the fold precedent rejects.
+- **A card worked without a clear justification is an open loop.** When the
+  loop already ran a card whose ledger never showed a verdict, a root cause
+  or a decision, the unit is not accepted: report the gap in the status
+  block and route the card to `sks-hypothesis` before any further pull.
+  Rebuilding the justification after the build is the waste the gate
+  exists to prevent.
 - **A parent card whose open criteria already live as sub-issues is an
   investigation-only iteration.** Record the split in its comments, reset its
   Status to the phase its ledger supports, then pull the children — opening
