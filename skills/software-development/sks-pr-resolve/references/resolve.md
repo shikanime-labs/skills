@@ -34,6 +34,25 @@ gh api graphql -f query='
   }' -f owner=<org> -f repo=<repo> -F num=<M>
 ```
 
+## Reply to a thread
+
+The evidence comment Gate 4 demands. Pass the body as a variable from a
+file: inline double quotes break the GraphQL string literal, and `-f
+body=...` with a backtick or quote inside is eaten by the shell.
+
+```bash
+gh api graphql \
+  -f query='mutation($t:ID!,$b:String!){
+    addPullRequestReviewThreadReply(
+      input:{pullRequestReviewThreadId:$t, body:$b}){ comment{ url body } }
+  }' \
+  -f t=<threadId> -F b=@/abs/path/reply.md
+```
+
+Variable names must match the query's declarations (`-f t=` for `$t`, not
+`-f threadId=`); `-F` reads `@file` as the raw string and needs an
+absolute path. Under `yorha-operator` reply only — the human resolves.
+
 ## Resolve a reconciled thread
 
 ```bash
