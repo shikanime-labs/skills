@@ -118,7 +118,8 @@ authoring rules, and bulk edits.
   — large investigation, development, debugging, testing, UAT, white-room, or
   data validation before promoting a change.
 - `sks-edit` — Use when a write-phase change needs authoring conventions: the
-  umbrella under `skills/edit/` routes to the matching `sks-edit-<subject>`
+  umbrella under `skills/software-development/` routes to the matching
+  `sks-edit-<subject>`
   skill (`sks-edit-ts`, `sks-edit-nix`, `sks-edit-skill`,
   `sks-edit-sops-secrets`, `sks-edit-kubernetes-manifests`, `sks-edit-text`,
   `sks-edit-github-text`).
@@ -129,7 +130,7 @@ authoring rules, and bulk edits.
   issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive
   the batch from a plan file, and verify every result.
 - `sks-audit` — Use when auditing fleet or org health: the umbrella under
-  `skills/audit/` routes each surface to its `sks-audit-<surface>` skill
+  `skills/security/` routes each surface to its `sks-audit-<surface>` skill
   (github-security, redteam, ci-failures, alertmanager, flux,
   kubernetes-events, fleet-host-health, sdlc-efficiency, security,
   resource-efficiency) — read the surface, dedup, file findings, fastlane

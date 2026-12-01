@@ -7,12 +7,20 @@ agents. Each skill lives in its own directory with a `SKILL.md`.
 
 ## Structure
 
-- `skills/workflow/` — the lifecycle skills (org-neutral bodies, org
-  specifics in per-skill `references/`)
-- `skills/edit/` — the language/authoring family skills; the shared base
-  references live in `sks-edit-text/references/`
-- `skills/audit/` — the audit family: `sks-audit` umbrella plus the
+Categories mirror the Hermes built-in `skills/` folders; every skill
+keeps its `sks-*`/`cpn-*` name and org specifics stay in per-skill
+`references/`:
+
+- `skills/devops/` — repo, release, and GitHub-object lifecycle (issue,
+  PR, discussion, comment, moderation, landing, maintenance)
+- `skills/software-development/` — the authoring family (`sks-edit` and
+  `sks-edit-<subject>`; shared base references in `sks-edit-text/references/`)
+  plus the local code loop (dev, review, commit, jj stack surgery)
+- `skills/security/` — the audit family: `sks-audit` umbrella plus the
   `sks-audit-<surface>` skills
+- `skills/productivity/` — planning, board loops, reporting, context
+- `skills/autonomous-ai-agents/` — agent orchestration and substrate
+  (fan-out, swarm, curation, triage sweeps, identity switching)
 - `README.md` — Installation and usage documentation
 
 ## Workflow
@@ -46,7 +54,7 @@ rules — `git tag -s` + `git push origin vX.Y.Z`). Fetch before starting:
     (subfunction, named intermediate) instead; a comment only for facts
     unreachable from the repository (workaround trick, algorithm source,
     external service error quirk, non-obvious invariant), per
-    `skills/edit/sks-edit-text/references/comment-policy.md`.
+    `skills/software-development/sks-edit-text/references/comment-policy.md`.
 - Footers mandated by policy:
   - `Signed-off-by:` — required; commits must be signed (see Protect `main`).
   - `Change-Id:` — keep the originating change's id when amending.
@@ -74,9 +82,9 @@ Signed-off-by: Shikanime Deva <william.phetsinorath@shikanime.studio>
 
 ## Adding a New Skill
 
-1. Create a directory under the appropriate category (`skills/workflow/`
-   for lifecycle skills, `skills/edit/` for authoring families,
-   `skills/audit/` for audit surfaces)
+1. Create a directory under the Hermes category that matches the
+   skill's subject (`devops`, `software-development`, `security`,
+   `productivity`, `autonomous-ai-agents`; see Structure)
 2. Write a `SKILL.md` following the
    [skill authoring](https://hermes-agent.nousresearch.com/docs) format and the
    authoring practices below; a skill shipping a `references/shikanime.md`
