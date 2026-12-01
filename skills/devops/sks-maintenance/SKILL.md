@@ -21,7 +21,7 @@ metadata:
       - sks-land
       - sks-project
       - sks-audit
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

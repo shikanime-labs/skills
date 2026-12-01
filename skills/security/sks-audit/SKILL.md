@@ -23,7 +23,7 @@ metadata:
       - sks-adversarial
       - sks-async
       - sks-maintenance
-      - sks-context
+      - sks
       - sks-audit-github-security
       - sks-audit-redteam
       - sks-audit-ci-failures

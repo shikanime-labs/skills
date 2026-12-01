@@ -3,7 +3,7 @@ name: sks-land
 description:
   Use when landing a target-org PR after reconciliation (sks-pr-resolve) and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.5.0
+version: 0.4.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -19,7 +19,7 @@ metadata:
       - sks-sudo
       - sks-issue
       - sks-review
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos
@@ -42,11 +42,6 @@ table and dates. The plan owns Start date and Target date; never replace them
 with a guess. If no plan exists, say so and route the item back to `sks-plan`
 before proceeding.
 
-The board is the plan's state: a unit's card carries its lifecycle and its
-dates. Landing a unit is therefore a plan update — flip the card (step 3
-below) and record any slip against the planned Target date; never leave a
-landed unit reading `In progress` or `In review`.
-
 ## When to Use
 
 - "Land an org PR after DoD gates pass."
@@ -61,10 +56,6 @@ approval on the current head (non-bypassable), conversations
 reconciled, commit/PR conventions verified — never eyeballed. The
 checks live in `references/landing-gates.md`; read it before every
 landing and re-verify on the current head.
-
-Gate 1 is a write, not only a read: an untriaged side does not route away
-— run `sks-issue-triage` / `sks-pr-triage` on it here, then re-verify.
-Landing owns the metadata being complete; it does not delegate that upward.
 
 ## Merge
 
@@ -113,27 +104,10 @@ Never merge links base first. The procedure lives in
 
    A ledger that will not reach N/N is a reported defect, not a close.
 
-4. **Update the plan (board card).** Read the card's Status first — closing
-   the issue may have auto-moved it to `Done` and the write is then
-   redundant:
-
-   ```bash
-   gh api graphql -f query='query{ node(id:<itemId>){ ... on ProjectV2Item{
-     s: fieldValueByName(name:"Status"){
-       ... on ProjectV2ItemFieldSingleSelectValue{ name } } } } }'
-   ```
-
-   Not `Done` → set it (`sks-project` Procedure). Then reconcile
-   dates against the unit table: `mergedAt` past the planned Target date is
-   a slip — write the actual landing date and say so in the report, never
-   move Target to match. Under the parent epic, read the sub-issue tree
-   (`sks-plan` step 6): a landed unit closes its node; when every child is
-   closed, surface the epic for `sks-milestone`, do not close it from here.
-
-5. Rebase downstream: if other PRs sit on top of the merged branch, rebase them
+4. Rebase downstream: if other PRs sit on top of the merged branch, rebase them
    onto the new `main` (`jj rebase -d main`).
 
-6. **Sync the wiki (shikanime org: mandatory when the change has a wiki
+5. **Sync the wiki (shikanime org: mandatory when the change has a wiki
    surface).** The repo wiki is the canonical home of technical docs —
    in-repo `docs/` was migrated away (machines/manifests/tailnet); never
    recreate it. If the merged PR changed anything a wiki page documents
@@ -145,7 +119,7 @@ Never merge links base first. The procedure lives in
    Skip only when the change is purely internal to what the wiki does not
    cover. Full mechanics: `sks-doc`.
 
-7. **Teardown the landing bookmark.** A merge deletes the remote branch only
+6. **Teardown the landing bookmark.** A merge deletes the remote branch only
    in some repo configurations — never assume it, and never read a
    "Nothing changed" push as proof: `jj bookmark delete` and `jj git push`
    remove the local bookmark and its tracking ref, and say nothing about the
@@ -163,7 +137,7 @@ Never merge links base first. The procedure lives in
    the deletion runs exactly when it is needed. A stale merged branch feeds
    the stale-branch audit surface.
 
-8. **Drop the isolated workspace** if you used one. Landing is a remote
+7. **Drop the isolated workspace** if you used one. Landing is a remote
    `gh pr merge`; the local checkout that held the change is then dead weight.
    sks-land never auto-deletes a workspace — remove it deliberately:
 
@@ -201,13 +175,12 @@ live in `references/landing-gates.md`.
       in one action, never link by link from the base.
 - [ ] Issue closed deliberately with rationale.
 - [ ] Landing bookmark removed locally and reconciled on origin.
-- [ ] Plan updated: board card reads `Done` (read before write — auto-move),
-      Target-date slip recorded if `mergedAt` ran past plan; epic surfaced
-      when its last child closed.
+- [ ] Board card flipped to `Done` (`sks-project`) after `mergedAt`
+      is confirmed live.
 - [ ] User accepted the deployed change (manual acceptance gate, post-merge
       step 2) — merge alone is not the end state.
 - [ ] Wiki pages synced when the change touched documented behavior
-      (post-merge step 6, shikanime org).
+      (post-merge step 5, shikanime org).
 
 ## Verification
 

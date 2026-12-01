@@ -22,7 +22,7 @@ metadata:
       - sks-async
       - sks-swarm
       - sks-adversarial
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

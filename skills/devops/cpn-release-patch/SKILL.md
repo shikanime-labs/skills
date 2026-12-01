@@ -24,7 +24,7 @@ metadata:
       - sks-dev
       - sks-pr
       - sks-commit
-      - sks-context
+      - sks
 ---
 
 # Release Patch

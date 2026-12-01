@@ -63,7 +63,7 @@ in the base skill `sks-edit-text` — siblings point at them as
 
 ## See also
 
-`sks-dev` (dev loop write phase), `sks-commit`, `sks-pr`, `sks-context`.
+`sks-dev` (dev loop write phase), `sks-commit`, `sks-pr`, `sks`.
 
 ## Verification
 

@@ -22,7 +22,7 @@ metadata:
       - sks-plan
       - sks-milestone
       - sks-bulk
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

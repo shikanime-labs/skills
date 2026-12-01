@@ -14,7 +14,7 @@ metadata:
       - devlib
     related_skills:
       - sks-dev
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

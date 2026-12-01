@@ -21,7 +21,7 @@ metadata:
       - sks-pr
       - sks-land
       - sks-restack
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos
@@ -33,7 +33,7 @@ platforms:
 End-to-end local dev loop for the target org's repos: branching, pushing to
 `origin`, jj bookmark tracking, landing (PR vs direct push). Environment facts
 (org identity, repo paths, toolchain, branch protection, push policy, pre-work
-probes) live in `sks-context` and its org references — read it when
+probes) live in `sks` and its org references — read it when
 operating in any target-org repo. Cloud-pi-native console repo facts live in
 `references/cloud-pi-native.md` — read it when working in the
 cloud-pi-native/console repository. Deep recovery recipes live in
@@ -117,11 +117,11 @@ and never works around it:
 Push working branches to `origin` — the cloned org repo. The gh remote is
 canonical even when the local path says otherwise (the org remote split).
 Operate at the org's standard repo checkout root (org path layout per
-`sks-context`, org references).
+`sks`, org references).
 
 **Agent mode:** agent gh account holds org membership, pushes to `origin`,
 opens PRs `--head <org>:<branch>`, commits carry the org co-author trailer
-(org value in `sks-context`'s org references; `sks-commit`).
+(org value in `sks`'s org references; `sks-commit`).
 
 ## Workspace (every unit) + post-push verification
 
@@ -141,7 +141,7 @@ gh pr view <n> -R <org>/<repo> --json headRefOid   # must equal @
 Probe and RECORD each; an unmet requirement is a reported blocker, never a
 silent scope change:
 
-- `sks-context` owns the gh identity and push-right probes, with the org
+- `sks` owns the gh identity and push-right probes, with the org
   quirks behind them
 - jj repo: `.jj/` / `jj status` → `jj bookmark track` before push
 - issue exists and is triaged (issue-first) — else `sks-issue` then
@@ -155,7 +155,7 @@ surfaced.
 ## Branch discipline
 
 - Branch off `main`: `fix/<slug>`, `feat/...`. Some repos protect `main`
-  (org examples: `sks-context`) — never commit there; land via
+  (org examples: `sks`) — never commit there; land via
   PR.
 - **Detect protection via RULESETS, not classic branch protection** — the
   classic endpoint 404s on ruleset-backed repos and misleadingly reads as

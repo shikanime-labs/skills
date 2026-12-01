@@ -17,7 +17,7 @@ metadata:
       - sks-pr
       - sks-triage
       - sks-investigate
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

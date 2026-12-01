@@ -18,7 +18,7 @@ metadata:
       - sks-commit
       - sks-land
       - sks-milestone
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

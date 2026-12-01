@@ -19,7 +19,7 @@ metadata:
       - sks-commit
       - sks-dev
       - sks-review
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

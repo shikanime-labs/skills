@@ -4,7 +4,7 @@ description:
   Use when resolving a PR's review conversations (incl. CodeRabbit),
   checking the DoD ledger, converging red required checks, and
   reconciling merge conflicts before merge — never merging itself.
-version: 0.2.1
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -21,7 +21,7 @@ metadata:
       - sks-issue
       - sks-investigate
       - sks-converge
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

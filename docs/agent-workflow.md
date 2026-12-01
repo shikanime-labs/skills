@@ -1,9 +1,9 @@
 # Agent Workflow
 
 This catalog ships 49 skills. One of them, cpn-release-patch, serves the cloud-
-pi-native org. The other 48 carry the sks- prefix and share one doctrine from
-sks-context. This document maps those 48 by concern so an agent can reach the
-right skill without loading the whole catalog.
+pi-native org. The other 48 carry the sks- prefix; `sks` routes into them and
+carries their shared doctrine. This document maps those 48 by concern so an
+agent can reach the right skill without loading the whole catalog.
 
 ## Loading levels
 
@@ -29,8 +29,9 @@ description.
 Open here when a task enters the family. These skills own the doctrine and the
 pick-next-step decision.
 
-- `sks-context` — Use when working in a target org's repos: the ecosystem map,
-  environment facts, and shared assumptions every workflow skill builds on.
+- `sks` — Use when entering any sks-* task: route a bare /sks request, an
+  unclear skill choice, or a multi-family task to the one skill that owns it,
+  and probe the org environment before work.
 - `sks-dev` — Use when running the local dev loop in a target org's repos:
   branching in a fresh jj workspace, push-to-origin, jj bookmark tracking, and
   landing via plain gh pr merge or direct push.
@@ -214,4 +215,5 @@ the issue ledger is settled.
 
 - `docs/authoring-practices.md` — the rules for authoring and compressing these
 skills.
-- `sks-context` — the shared doctrine and the environment probes.
+- `sks` — the router into every family, the shared doctrine, and the
+  environment probes.

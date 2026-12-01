@@ -18,7 +18,7 @@ metadata:
       - sks-pr-resolve
       - sks-pr-ready
       - sks-land
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

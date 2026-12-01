@@ -16,7 +16,7 @@ metadata:
       - sks-discussion-triage
       - sks-issue
       - sks-plan
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

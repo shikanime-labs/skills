@@ -3,7 +3,7 @@
 - Scope: work runs against `shikanime-labs/*` / `shikanime-studio/*`
   repos only; outside both, confirm the target repo with the user
   first.
-- Org identity and repo layout: `sks-context`
+- Org identity and repo layout: `sks`
   `references/shikanime.md`.
 - Artifact language: titles, bodies, and close comments are written in
   English; keep repo values (labels, milestones, field options) exactly

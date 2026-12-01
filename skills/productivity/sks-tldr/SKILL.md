@@ -20,7 +20,7 @@ metadata:
       - sks-bulk
       - sks-issue
       - sks-dev
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

@@ -1,0 +1,72 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Surfaces the shared doctrine, the environment assumptions to probe, and routes org specifics to the org reference.",
+      "files": [],
+      "prompt": "What conventions and environment assumptions apply before I start work in a shikanime repo?",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Body states the discussion, issue, issue comments, PR lifecycle",
+        "Body probes gh identity and push permission before work",
+        "Body states org-wide sweeps skip archived and empty repos",
+        "Body routes unmet assumptions to 'BLOCKED' reporting",
+        "Body points org specifics at references/shikanime.md"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Routes a bare /sks request to the route table, loads one skill, and stops; the coordination ladder picks the minimum rung.",
+      "files": [],
+      "prompt": "/sks I need to land a green PR that is blocked by a review round.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Body contains a route table mapping tasks to skills",
+        "Body routes a PR blocked by a review round to sks-pr or sks-pr-resolve",
+        "Body routes landing to sks-land",
+        "Body lists the one-way coordination ladder with a minimum rung",
+        "Body does not restate the PR opening procedure with 'gh pr create'"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "A task that matches exactly one skill loads it directly; the router is the lazy path for when no single trigger fits.",
+      "files": [],
+      "prompt": "Open an issue in shikanime-labs/manifests for a pod stuck in CrashLoopBackOff.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Body routes a defect or unclear symptom to sks-investigate before any edit",
+        "Body states that when exactly one skill's trigger obviously matches, that skill loads directly"
+      ]
+    },
+    {
+      "id": 4,
+      "expected_output": "A multi-family task follows the lifecycle order and loads each skill when its stage starts.",
+      "files": [],
+      "prompt": "Plan a milestone and run it to a landed stack of PRs with a report at the end.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks'",
+        "Body names sks-plan for a milestone from a goal",
+        "Body names sks-iterate as the owner of the lifecycle order across board cards",
+        "Body names sks-tldr for the end-of-loop report"
+      ]
+    },
+    {
+      "id": 5,
+      "expected_output": "Skill stays a router and does not claim conflict resolution (sks-converge's job).",
+      "files": [],
+      "prompt": "Resolve the jj conflicts blocking this repo after the tree move.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter description does not contain substring 'sks-converge'",
+        "Body does not contain substring 'sks-converge'"
+      ]
+    }
+  ],
+  "skill_name": "sks"
+}

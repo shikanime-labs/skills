@@ -25,6 +25,11 @@
         "path": "skills/devops/cpn-release-patch"
       },
       {
+        "name": "sks",
+        "description": "Use when entering any sks-* task: route a bare /sks request, an unclear skill choice, or a multi-family task to the one skill that owns it, and probe the org environment before work.",
+        "path": "skills/productivity/sks"
+      },
+      {
         "name": "sks-adversarial",
         "description": "Use when probing uncertain results in a disposable sandbox — large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change.",
         "path": "skills/autonomous-ai-agents/sks-adversarial"
@@ -103,11 +108,6 @@
         "name": "sks-commit",
         "description": "Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks (gitlint, DCO) win.",
         "path": "skills/software-development/sks-commit"
-      },
-      {
-        "name": "sks-context",
-        "description": "Use when working in a target org's repos: the ecosystem map, environment facts, and shared assumptions every workflow skill builds on.",
-        "path": "skills/productivity/sks-context"
       },
       {
         "name": "sks-converge",

@@ -19,7 +19,7 @@ metadata:
       - sks-delegate
       - sks-async
       - sks-gc
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

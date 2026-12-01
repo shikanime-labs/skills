@@ -22,7 +22,7 @@ metadata:
       - sks-pr-resolve
       - sks-land
       - sks-pr
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

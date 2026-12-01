@@ -19,7 +19,7 @@ metadata:
       - sks-pr
       - sks-land
       - sks-plan
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

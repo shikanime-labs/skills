@@ -21,7 +21,7 @@ metadata:
       - sks-async
       - sks-investigate
       - sks-gc
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

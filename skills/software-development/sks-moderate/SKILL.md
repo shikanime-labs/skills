@@ -20,7 +20,7 @@ metadata:
       - sks-issue-triage
       - sks-discussion-triage
       - sks-commit
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

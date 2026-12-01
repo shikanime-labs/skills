@@ -18,7 +18,7 @@ metadata:
       - sks-issue
       - sks-pr-resolve
       - sks-discussion
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

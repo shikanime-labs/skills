@@ -23,7 +23,7 @@ metadata:
       - sks-delegate
       - sks-issue
       - sks-dev
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

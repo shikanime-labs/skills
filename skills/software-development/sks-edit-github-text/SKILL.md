@@ -19,7 +19,7 @@ metadata:
       - sks-pr
       - sks-discussion
       - sks-dev
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

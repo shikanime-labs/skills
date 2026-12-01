@@ -16,7 +16,7 @@ metadata:
     related_skills:
       - sks-review
       - sks-dev
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

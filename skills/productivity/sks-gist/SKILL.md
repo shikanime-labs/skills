@@ -19,7 +19,7 @@ metadata:
       - sks-discussion
       - sks-bulk
       - sks-adversarial
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

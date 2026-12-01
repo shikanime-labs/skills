@@ -15,7 +15,7 @@ metadata:
     related_skills:
       - sks-issue-refine
       - sks-pr
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

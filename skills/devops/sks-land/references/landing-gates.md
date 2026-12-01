@@ -9,8 +9,7 @@ body carries the routing and the post-merge sequence.
 **Gate 1 — issue and PR triaged.** Both sides carry complete triage
 metadata (`sks-issue-triage` / `sks-pr-triage`): labels, assignee,
 milestone, board card. Normally delivered by the `sks-pr-ready` train;
-an untriaged side is triaged here — run the owning triage skill on
-it and re-verify, never route upward from a landing.
+an untriaged side routes back to its triage skill before any merge.
 
 **Gate 2 — DoD discharged.** Issue criteria (`- [ ]`, `sks-issue`) all checked;
 re-read the ledger (unchecked box blocks merge):

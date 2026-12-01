@@ -22,7 +22,7 @@ metadata:
       - sks-commit
       - sks-pr
       - sks-restack
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

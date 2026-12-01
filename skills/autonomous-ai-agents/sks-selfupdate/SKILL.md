@@ -20,7 +20,7 @@ metadata:
       - sks-commit
       - sks-pr
       - sks-land
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

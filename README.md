@@ -117,6 +117,7 @@ what a skill operates on — see Categorization in
 
 | Skill | Description |
 | --- | --- |
+| `sks` | Use when entering any sks-* task: route a bare /sks request, an unclear skill choice, or a multi-family task to the one skill that owns it, and probe the org environment before work. |
 | `sks-adversarial` | Use when probing uncertain results in a disposable sandbox — large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change. |
 | `sks-audit` | Use when auditing fleet or org health - security alerts, redteam, CI failures, alerting, Flux readiness, Kubernetes events, SDLC efficiency: read the surface, dedup, file findings, fastlane fixes. |
 | `sks-audit-alertmanager` | Use when auditing active Alertmanager alerts: enumerate alertname, labels, annotations with state==active. |
@@ -134,7 +135,6 @@ what a skill operates on — see Categorization in
 | `sks-comment` | Use when reading, writing, updating, or moderating comments on issues, PRs, or discussions: cross-surface extraction, the directed-value bar, the look-back loop, and update/rectification routing. |
 | `sks-commit` | Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks (gitlint, DCO) win. |
 | `sks-doc` | Use when documenting a project's technical knowledge in its in-repo docs/ and GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and syncing both after a behavior-changing PR. |
-| `sks-context` | Use when working in a target org's repos: the ecosystem map, environment facts, and shared assumptions every workflow skill builds on. |
 | `sks-converge` | Use when jj conflicts or divergent changes block a jj repo after a tree move — resolve conflicted revisions and divergent twins until pushable. |
 | `sks-curate` | Use when updating, improving, compressing, or token-optimizing a skill or profile in a skills catalog: rework the body, tighten it, refresh evals, and keep it loadable. |
 | `sks-delegate` | Use when isolating one unit of work in a fresh jj workspace — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and bookmarks/pushes stay scoped. |

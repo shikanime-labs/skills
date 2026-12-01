@@ -18,7 +18,7 @@ metadata:
       - sks-pr
       - sks-commit
       - sks-delegate
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

@@ -19,7 +19,7 @@ metadata:
       - sks-pr-resolve
       - sks-pr-triage
       - sks-land
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos

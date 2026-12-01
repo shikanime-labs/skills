@@ -21,7 +21,7 @@ metadata:
       - sks-edit-nix
       - sks-edit-sops-secrets
       - sks-review
-      - sks-context
+      - sks
 platforms:
   - linux
   - macos
