@@ -18,6 +18,12 @@
   only.
 - Infra deploy step for machine-config repos: `nixos-rebuild switch`
   (Flux reconcile for manifest repos).
+- Skill-repo deploy step: the consumer catalog `~/.hermes/skills` is a
+  detached git checkout, often carrying unlanded WIP. Never fetch over
+  it blind — `git stash push`, `git checkout --detach origin/main`,
+  `git stash pop`; a pop conflict means a WIP hunk overlaps the landed
+  change, resolve by hand. Verify the deployed skill's `version:` line,
+  not the merge SHA.
 - The `gh stack` extension is removed in the org; plain `gh pr` for stacking
   and landing alike.
 - Working doctrine: long-term solutions over short-term fixes — fix the root
