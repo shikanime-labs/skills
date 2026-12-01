@@ -4,7 +4,7 @@ description:
   Use when a jj stack needs restacking onto moved main, or conflicts and
   divergent changes block the repo after a tree move — rebase, resolve each
   revision until pushable.
-version: 0.5.1
+version: 0.5.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -282,8 +282,8 @@ jj git push --remote origin -b <branch>      # accepted, no conflict rejection
 - `sks-land` — rewritten stack PRs land there; never force-push stack
   branches.
 - `sks-pr-resolve` — red required GitHub Actions checks are PR-side
-  state; its Gate 3 owns this convergence loop (`sks-cichecks` holds the
-  log-tracing depth).
+  state; its Gate 3 owns this convergence loop and the per-job log
+  tracing depth.
 - `sks-dev` — landing gates; never force-push stack branches.
 - `sks-split` — carve the stack into units before resolving when one commit
   mixes them.
