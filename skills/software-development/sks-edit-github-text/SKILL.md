@@ -97,7 +97,11 @@ update/rectification — and hands its prose rules here.
 - **Tooling discipline**: NEVER pass a body inline via `--body "..."` /
   `-m "..."` with shell expansion — backticks and `$` get mangled and bodies
   silently truncate or empty. Write to a file, pass `--body-file`, then
-  re-read the stored body to verify what landed.
+  re-read the stored body to verify what landed. First line of every
+  issue, PR, discussion, and comment body is
+  `<!-- hermes-session:$HERMES_SESSION_ID v=1 -->` then a blank line —
+  invisible when rendered, and GitHub search on the id finds the body
+  again. It carries no secret; never strip it on edit.
 
 ## Per-surface structure (the shape, not the prose)
 
