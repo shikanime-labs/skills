@@ -63,15 +63,13 @@ shape:
   service error quirk, non-obvious invariant) in
   `skills/software-development/sks-edit-text/references/comment-policy.md`. Two
   trailers ALWAYS, by default, in this order:
-  `Hermes-Session: $(hostname):$HERMES_SESSION_ID`, then
+  `Hermes-Session: $HERMES_SESSION_ID`, then
   `Co-authored-by: Automata <automata@shikanime.studio>`. The session
   trailer maps a landed commit back to the conversation that authored it;
-  the hostname qualifies the key because a session id is unique only
-  inside one instance. GitHub collapses the trailer under the message and
-  indexes it in commit search. Never hand-write the id, read it from the
-  environment. One logical fix per
-  commit. Subject ≤ 72 chars — GitHub's `messageHeadline` truncates the first
-  line at 72 bytes with `…`, breaking title-parity checks downstream.
+  GitHub collapses the trailer under the message and indexes it in commit
+  search. Never hand-write the id, read it from the environment. One logical
+  fix per commit. Subject ≤ 72 chars — GitHub's `messageHeadline` truncates
+  the first line at 72 bytes with `…`, breaking title-parity checks downstream.
   - Good: `Force NFS v4.0 on RWX StorageClasses` + trailer.
   - Bad: `fix: force nfs v4.0` (conventional prefix not used here).
 - **Doc repos**: `doc:` prefix, else same shape. No `(...)` in titles/labels.
@@ -130,7 +128,7 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
 ```bash
 jj describe -m "<subject>" \
   -m "<body: what the atomic change does and why>" \
-  -m "Hermes-Session: $(hostname):$HERMES_SESSION_ID
+  -m "Hermes-Session: $HERMES_SESSION_ID
 Co-authored-by: Automata <automata@shikanime.studio>"
 ```
 
