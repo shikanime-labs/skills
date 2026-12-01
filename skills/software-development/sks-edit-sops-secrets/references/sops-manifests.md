@@ -43,6 +43,60 @@ rm -f /tmp/plain.env
   HelmRelease / BSP `valuesFrom.name` via the overlay `namereference`
   rewrite).
 
+## Changing ONE key: `sops set`, never decrypt-reencrypt
+
+For a change to one or a few existing keys, do not round-trip through
+plaintext and a hand-typed recipient list — the recipe above is for files
+that must be re-encrypted wholesale. `sops set` edits the ciphertext in
+place and leaves every other value and the recipient list untouched:
+
+```bash
+cp <file>.enc.yaml /tmp/before.enc.yaml
+sops set <file>.enc.yaml '["oauth"]["tokenEndpointAuthMethod"]' '"client_secret_basic"'
+sops -d <file>.enc.yaml >/dev/null; echo "decrypt+MAC rc=$?"
+```
+
+The new value travels inside a JSON document, so quote a scalar as a JSON
+string (`'"value"'`). Prove the edit stayed scoped instead of trusting it:
+decrypt both copies and diff the plaintext (exactly the intended lines),
+and confirm every other `ENC[...]` value plus the age recipient list are
+byte-identical between the two files. A diff of the raw ciphertext proves
+nothing — the `lastmodified` stamp and the file-level MAC always change.
+
+Prove the decrypt check is real before relying on it: copy the file, swap
+one character inside a `MAC` value, and confirm the copy fails to decrypt.
+A decrypt that succeeds on a corrupted MAC shows the check is inert.
+
+Read the exact enum string the consumer expects from that consumer's own
+source at the deployed version before writing it — defaults and accepted
+values drift between releases.
+
+### A changed Secret does not reach a boot-time reader by itself
+
+Editing a Secret changes what the next pod reads, not what the running
+process uses. Before calling a config change a fix, establish how the
+consumer picks it up:
+
+- A Deployment or StatefulSet whose pod template references the Secret by
+  a content-hashed name rolls on every data change — kustomize rewrites the
+  reference when the hash changes.
+- `disableNameSuffixHash: true` on the generator pins the name, so nothing
+  in the pod template changes and no roll happens. Dropping that option is
+  the durable trigger: later edits roll without a manual restart. A
+  `restartedAt` or checksum annotation is the weaker alternative — it needs
+  a bump on every edit and silently stops firing.
+- Before dropping the option, read every reference to the Secret name:
+  kustomize rewrites references it can see, but prose in a README and any
+  name written outside the render keep the fixed name.
+- A consumer that reads its config file only at boot cannot be updated by
+  editing the mounted file; the pod must be replaced.
+
+Check the roll is safe before merging: a StatefulSet with
+`podManagementPolicy: OrderedReady` and one replica removes the old pod
+before the replacement exists, so Flux pruning the old Secret in the same
+reconcile cannot hit a live pod. With several replicas or `Parallel`, verify
+the replacement is fully ready before the old name disappears.
+
 ## Flux emit-format trap (extension-driven, verified PR #2157)
 
 Flux decrypts a Secret field when the data contains a format marker

@@ -23,7 +23,9 @@
         "references/sdlc-efficiency.md drops archived and empty repos before per-repo depth",
         "references/sdlc-efficiency.md census intersected with the repo set",
         "Body reports the median beside any p90",
-        "references/sdlc-efficiency.md lists an already-tracked gap instead of re-filing it"
+        "references/sdlc-efficiency.md lists an already-tracked gap instead of re-filing it",
+        "Stale-branch sources: 'non-archived repo in every', 'shikanime-studio', 'No common ancestor', 'orphaned history', '404 under'.",
+        "Pitfalls: 'search-index PR read can lag a live close', 'parse the full ISO string with', 'stripping `Z` before `date -j -f`', 'false zero count'."
       ]
     },
     {

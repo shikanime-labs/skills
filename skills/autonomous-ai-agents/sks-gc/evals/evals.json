@@ -90,7 +90,9 @@
         "Frontmatter 'name' equals the directory basename 'sks-gc'",
         "Body defines staleness as an ancestor of the default branch or a closed/merged PR",
         "Body states branches with an open PR or a recent push are never deleted",
-        "Body protects the default branch, protected branches, release/* tags, and open ghstack role branches"
+        "Body protects the default branch, protected branches, release/* tags, and open ghstack role branches",
+        "Branch-history: 'full PR history', 'stacked on', 'as base', 'auto-closes every open PR targeting', 'pulls?head=\u003corg\u003e:\u003cbranch\u003e\u0026state=all'.",
+        "Permission-mask delete: 'permission mask, not absence', 'git push \u003curl\u003e --delete \u003cbranch\u003e', 'Branch not found', 'git push \u003curl\u003e \u003csha\u003e:refs/heads/\u003cname\u003e'."
       ]
     },
     {
