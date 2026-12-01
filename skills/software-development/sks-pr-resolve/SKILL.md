@@ -4,7 +4,7 @@ description:
   Use when resolving a PR's review conversations (incl. CodeRabbit),
   checking the DoD ledger, converging red required checks, and
   reconciling merge conflicts before merge — never merging itself.
-version: 0.2.1
+version: 0.2.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -99,8 +99,7 @@ from submitted reviews, not thread state. Org approver and command live in
   block landing.
 - **Red required check — converge, then re-run this gate** (same routing
   shape as Gate 1). Classify from the failing job's log
-  (`gh run view <run> --job <job-id> --log`; per-job depth in
-  `sks-cichecks`), never from the check name:
+  (`gh run view <run> --job <job-id> --log`), never from the check name:
   - **Flake** (network hiccup, runner boot, download timeout) → one
     bounded re-run: `gh run rerun <run> --repo <org>/<repo> --failed`.
     A second identical failure is a real fault, not a flake — trace it.
@@ -215,8 +214,5 @@ gh pr checks "$N" --repo "$R"   # exit 0 — required checks green on the head
 
 ## See also
 
-- `sks-cichecks` — per-job log tracing, `needs`-graph root-cause
-  classification, landability verification for red CI (Gate 3's depth
-  owner).
 - `sks-converge` — the jj-side loop Gate 1 routes through.
 - `sks-investigate` — root-cause research before any fix.
