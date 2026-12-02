@@ -4,7 +4,7 @@ description:
   "Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work."
-version: 0.3.0
+version: 0.3.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -101,6 +101,69 @@ git ls-remote --heads https://github.com/<o>/<r>.git | grep <N>   # branch names
    a root cause, or a stated decision on the issue or its parent. A card
    whose justification is missing is routed back to `sks-hypothesis`,
    never onto the ladder.
+
+   `scripts/board-pull.py <org> <project#> <out.json>` reads every page and
+   prints `cards: N / total M` — exit 0 only when N equals M, exit 3 on a
+   partial read (never pull on one). Run it before every pull and again
+   before closing an iteration, so the status block is bound to the board
+   as it is now, not as it was at entry. `LEDGER=1 scripts/board-pull.py …`
+   adds, for every non-Done card, its last comment, `blockedBy` and
+   ticked/open body boxes in one pass — run that form before naming a next
+   card (its JSON output is page-level JSONL — one full GraphQL document
+   per line, NOT one card per line; parse line by line and merge every
+   page's `nodes`; the `cards: N / total M` summary goes to stdout, not
+   the file — and the ledger text as authoritative). The per-card record
+   carries `status.name` (the column) and `queue.name` (the queue, e.g.
+   `Blocked`/`In review`) — read those keys, not `last`/`boxes`; a `None`
+   from the wrong key is a void read, never "no ledger". **Never hardcode
+   a column name in a reader — print the Status distribution first, then
+   filter on the exact string it prints.** A sibling can rename or
+   restructure columns between pulls (`Todo` → `Backlog`, a `Ready` column
+   added, a lowercase `In progress`); a filter on yesterday's spelling
+   prints zero in every column, which reads as an empty board until the
+   distribution shows every card present. Read the option list fresh when
+   writing a column move — `projectV2(number:N){ field(name:"Status"){ ...
+   on ProjectV2SingleSelectField { options{ id name } } } }` (an `options`
+   field directly on `projectV2` does not exist). A single
+   `items(first: 100)` read on a larger board drops the NEWEST cards (the
+   steered and in-flight ones) and prints a board that ends in `Todo`
+   while `In Progress` is populated; when paginating by hand pass the
+   cursor only from the second page on (`-f end=` with an empty string
+   fails validation), read Status/Queue through aliased
+   `fieldValueByName`, and write with
+   `updateProjectV2ItemFieldValue(input:{... value:{singleSelectOptionId:}})`
+   — never a flat `singleSelectOptionId:` argument. **A closed issue under
+   an active card is a stale card: route it to Done by issue number, then
+   re-pull.** Read the issue's `state` first — a merged PR alone does not
+   make a card stale — write the move through
+   `updateProjectV2ItemFieldValue`, and read the item back through
+   `fieldValueByName(name:"Status")` before naming the next card. The
+   item id comes from the board pull, matched by repo and issue number —
+   never from memory or the previous unit's write: a guessed `PVTI_…` is
+   rejected `NOT_FOUND` (harmless, a wasted call), but a remembered one
+   for a different card moves the wrong card. **When every card in the
+   rightmost column is owned by another session** (a PR or a ledger
+   comment landed under the shared login in the last minutes), that
+   column is not the pull — descend to the next column and ledger-read
+   its candidates in one batch. Deselect out loud: a card with a
+   sibling's open PR is mid-flight and a pull there collides; a card
+   whose boxes are all ticked is a closure gate nobody chose; a card the
+   operator parked ("not now") stays parked. The first Todo candidate
+   whose ledger holds no gate and whose mechanism the live cluster still
+   shows is the pull. Check it for a sibling fix first (`git log -S` on
+   the exact rule or object name against `origin/main`) and read the live
+   object — a half-landed card (one of two named objects already fixed by
+   an earlier PR) is a smaller unit than the body implies. **A card whose
+   ledger holds a decided branch but no unit, or a clock (soak, backup
+   window, 24h restart-free) that has since elapsed, is a
+   ledger-discharge candidate: read the live object BEFORE routing to
+   investigate.** The fix often lands through another vehicle (a node
+   generation, a sibling PR, the operator) and nobody ticks the boxes —
+   the iteration is then one `kubectl` read, boxes ticked from it, issue
+   closed, zero repo changes. Reasoning from the ledger alone routes a
+   fixed defect back through a root-cause investigation that was already
+   done.
+
 2. **Route.** Defect cards go through `sks-investigate` first (root cause +
    proposal in issue comments settles the ledger; the investigation emits
    its own summary block). Every card then takes the ladder: one card →
@@ -110,11 +173,41 @@ git ls-remote --heads https://github.com/<o>/<r>.git | grep <N>   # branch names
    card also needs its root cause and fix decision there. A defect PR opened
    ahead of that record inverts the order (`sks-issue-refine` settles the
    ledger, then `sks-dev`).
+
 3. **Run.** The unit itself is `sks-dev`'s lifecycle, end to end — this
    skill never re-derives it. Milestone-scoped units: `sks-milestone`.
+   **A jj workspace that reports `The working copy is stale` after a
+   sibling's rebase bumped the operation log is not yours to refresh** —
+   `jj workspace update-stale` there rewrites a checkout another session
+   may be mid-push on. Create the unit's workspace from a checkout that
+   reads fresh instead, prove parentage from the revset (`jj log -r @-`
+   prints the main tip; compare on a fixed prefix, the same width both
+   sides), and leave the stale one for its owner.
+   **Write every non-trivial shell command as a script file before running
+   it.** Inline one-liners break on the tool's own quoting three ways that
+   each cost a round trip: double quotes inside `python3 -c` f-strings, a
+   `$(…)` whose inner command carries a quoted revset, and a jj template
+   with an unquoted `()` (a real bash syntax error, not a wrapper quirk).
+   A `.py` or `.sh` in scratch runs first time; `read_file`-verify the
+   template strings are single-quoted.
+   **A verification script under `set -euo pipefail` must not assert
+   expected-zero with `grep -c`.** `grep -c` exits 1 when the count is 0 —
+   the exact outcome a "want 0" check hopes for — and pipefail turns that
+   into a script death between the check and the next step, so the run
+   aborts on success. Count with `awk '/pattern/{n++} END{print n+0}'`, or
+   append `|| true` to the count line only (a count is a read, never a
+   write, so masking it breaks nothing).
+   **Run long remote operations detached on the remote host, not as a
+   foreground ssh command** — `nohup <cmd> >/tmp/<log> 2>&1 & echo pid=$!`,
+   then poll the pid and log from a later call. The local terminal tool
+   kills a foreground command at its timeout cap, and the ssh session
+   teardown takes the remote child down with it — a store GC or rebuild
+   restarted from zero on every retry.
+
 4. **Close the iteration.** One status block per iteration: card taken,
    unit outcome, evidence links (PR, issue). Park BLOCKED cards with the
    rationale on the card, not in prose.
+
 5. **Stop or repeat.** Stop when a stop condition fires (below). Otherwise
    pull again without asking for permission.
 
@@ -192,6 +285,116 @@ itself.
   do not keep working past an unanswered question that gates the next card.
 - **One status block per iteration, not per phase** — mid-loop chatter is
   noise; the block closes the iteration.
+- **A card the read shows `Done`/closed is not in flight — report the
+  retraction and treat the invocation as a fresh pull.** The session's own
+  last report names the card as open; a sibling session or a sweep under
+  the shared login can merge its PR and close it between turns, so the
+  carried state is a claim the board read just falsified. State the
+  retraction by name in the status block (`#N read Done; PR merged by
+  <actor> at <time>`), attribute the merge to its actor, and only then
+  pull — continuing a closed card, or stalling on it, both lose the
+  iteration. Read the issue's `state` and the PR's `mergedAt`, never the
+  card's column alone: a merged PR whose card never moved is the
+  stale-card case, not an in-flight one.
+- **An open PR whose diff contradicts the decision the ledger settled is a
+  design stop, not a dev iteration.** Park the card, post the contradiction
+  with both numbers on the issue, and put rewrite-in-place vs replace to
+  the operator — never reconcile it by silently pushing over a PR head you
+  did not cut in this session.
+- **A next-pull proposal is a claim about a card, so it takes a ledger
+  read.** Before naming the next card in a status block, read that card's
+  own comments and `blockedBy`: a prior investigation recorded there makes
+  the "actionable, unblocked" proposal false on arrival. "To do" is a
+  column, not a readiness verdict. Read the ledger of EVERY candidate in
+  the column you pull from in one batch and deselect out loud. **A merged
+  PR does not make a card stale — a closed issue does.** When the issue is
+  open, the Done proposal is a close question for the operator, not a
+  column write.
+- **A board whose every open active card sits behind an unanswered gate is
+  a suspend, not an empty board.** Report it as suspended with the gates
+  named one per line — do not re-ask a gate, do not develop on an assumed
+  default.
+- **A column move is not an answer to a gate you posted.** When your own
+  earlier comment gated development on an operator decision, re-read the
+  thread before pulling: the card sitting in the active column proves only
+  that someone moved it. No reply to the named question means the gate
+  stands.
+- **A ledger comment is the loop's write when no card can move.** When the
+  only action a card permits is recording a requalification, write it to
+  the issue and read it back by id — a finding left in the conversation
+  dies with the session. **An iteration closes on the ledger read, not on
+  the artifact** — a card is not advanced because a PR was opened. Never
+  tick a box the artifact merely makes tickable: a criterion that needs
+  Flux to apply the merge is ticked from the live read AFTER the
+  reconcile, with a control beside it (the same column read unfiltered
+  must still list objects, or the empty result is void). Close the issue
+  only when every box is forced by live state; tick the body, read the
+  body back from GitHub, then close. **A criterion that names a field the
+  live object does not have is not tickable — leave it open and record
+  why.** An acceptance line written as `conditions[Ready].status == True`
+  against an object whose condition set is `JobCreated`/`Failed` prints
+  empty, not `True`; ticking it claims a string that is not there. When
+  every other box is forced and the criterion is satisfied in substance,
+  close on the decision's own branch with the unticked box and the real
+  condition set named on the ledger, and tell the operator the criterion
+  needs rewriting — never rewrite an acceptance criterion yourself.
+- **A write that went out without a go-ahead is reported before anything
+  else.** Stop, do not undo it on your own, re-read the remote to state
+  exactly what changed, record it, and put keep-or-revert to the user.
+- **A `BEHIND` PR whose CI fails only on the merge takes a merge commit,
+  not a rebase.** Reproduce locally with `jj new <branch-tip> <main-tip>`
+  (both parents positional) and run the suite on that tree; then fix as a
+  child of the branch tip and push fast-forward.
+- **`jj new --no-edit` leaves `@` on the parent.** After any `--no-edit`,
+  read `@` before reading a file, and `jj edit <child>` before patching.
+  Never wrap jj in `cmd || true` — it hides the exit code and turns a
+  refused push into a silent one.
+- **A new branch off main needs three proofs before the first edit.** `git
+  fetch` updates git refs, not jj's view — run `jj git fetch --remote
+  origin --branch main` and use `main`. `jj new <rev>` creates a CHILD of
+  `<rev>`. Then assert the placement from the revset: `jj log -r '@-'`
+  must print the main tip (compare on one fixed prefix width), and
+  `@ & ::<other-open-branch-tip>` must be empty. Create the bookmark only
+  after both pass.
+  - **Never trust a scratch checkout by directory name.** A dir named
+    `<repo>` may be a worktree whose `origin` is another repo, a different
+    branch, or a stale tip: verify `git remote -v` points at the expected
+    repo before any fetch or local check in it. When reusing a checkout
+    for a PR head: `git fetch origin pull/<N>/head` then checkout
+    `FETCH_HEAD^{commit}`. A mislabeled dir burns the fetch plus every
+    `rev-parse` that follows — a fresh `git clone --depth 1` is one call.
+- **Never `|| true` a write command.** A masked `gh pr comment` that was
+  meant as a probe posted a real comment; the exit it hid was the one that
+  would have stopped it. Mask only reads; a write runs bare and its output
+  is read.
+- **`gh pr list --json body` hangs on a large repo.** Body text in a list
+  query is the slow path and took a tool call past its ceiling; list with
+  `number,headRefName,isDraft,updatedAt` and read the one body you need by
+  `gh api repos/<o>/<r>/pulls/<N>`.
+- **`gh pr view --json` has no `merged` field** — it is `mergedAt` (and
+  REST `pulls/<N>` has `merged`); the field list is in the error, read it
+  once.
+- **A go-ahead on a gate binds to the option you recommended, not to the
+  cheapest one.** When the gate named options with a recommendation and
+  the user says `go`, execute the recommended path whole (every part of
+  it) and state which option you took in the status block; a bare `go` on
+  an unstated default is a write the user has not chosen. When the gates
+  were presented as one batch choice table (numbered rows, each with a
+  recommendation), a bare approval ratifies EVERY row: post every verdict
+  comment, run every approved live op, apply every admin batch —
+  re-reading each ledger for a mid-table change before its write, but
+  never re-asking per row.
+- **A CI wait loop's own regex is not a verdict — the state string is.**
+  Counting `pass` lines as "pending" prints `PENDING=9` beside a green
+  run; read `mergeStateStatus` and the per-check states, and treat a loop
+  counter as a hint only.
+- **Project numbers collide across orgs.** Two orgs can both have a
+  project number 4 that are entirely different boards, and the pull script
+  prints a plausible `cards: N / total M` for either. Before trusting a
+  pull, verify the board's `projectV2 id` + title against the board the
+  session recorded — the first cards of the output already give it away
+  (every card in one unrelated repo is a different board, not an empty
+  one).
 
 ## Verification
 
