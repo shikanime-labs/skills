@@ -1,0 +1,43 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "The change adds a third async style next to two existing ones, is classified decohering, and is rewritten to extend the dominant paradigm or finish the migration.",
+      "files": [],
+      "prompt": "Review this PR — it adds a third way to do retries and the codebase already has two.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-coherence'.",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters.",
+        "Body classifies each change as recohering, neutral, or decohering.",
+        "Body requires rewriting decohering changes to extend the dominant paradigm or finish the migration.",
+        "Body keeps a migration ledger of remaining old-paradigm call sites with a finish line."
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Replacing the old config layer one file at a time as files are touched is patch-as-they-break: it manufactures decoherence; the skill demands finishing the transition and never starting a second one while the first is open.",
+      "files": [],
+      "prompt": "We swap out the old config layer one file at a time whenever we happen to touch a file — is that fine?",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-coherence'.",
+        "Body names replace-as-needed / patch-as-they-break as the strategy that manufactures decoherence.",
+        "Body states decoherence grows with change, not time.",
+        "Body forbids starting a second transition while the first is open.",
+        "Body under pressure shrinks change scope instead of cutting the trace short."
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Plain wear-and-tear and a straightforward dependency upgrade are infrastructural and technical-advancement debt, not decoherence; the skill routes them elsewhere.",
+      "files": [],
+      "prompt": "Just routine dependency bumps for old versions, nothing exotic — apply the decoherence gate.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-coherence'.",
+        "Body distinguishes decoherence from infrastructural and technical-advancement debt.",
+        "Body routes plain wear-and-tear or straightforward upgrade debt away from this skill.",
+        "references/decoherence.md exists and defines the three debts."
+      ]
+    }
+  ],
+  "skill_name": "sks-coherence"
+}

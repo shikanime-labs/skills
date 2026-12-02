@@ -80,6 +80,11 @@
       "path": "skills/autonomous-ai-agents/sks-bulk"
     },
     {
+      "name": "sks-coherence",
+      "description": "Use when a change touches a system mid-migration or adds a second way to do something: inventory coexisting paradigms, finish open migrations, and recohere instead of patching around decoherence.",
+      "path": "skills/software-development/sks-coherence"
+    },
+    {
       "name": "sks-comment",
       "description": "Use when reading, writing, updating, or moderating comments on issues, PRs, or discussions: cross-surface extraction, the directed-value bar, the look-back loop, and update/rectification routing.",
       "path": "skills/software-development/sks-comment"
