@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   plain gh pr merge or direct push."
-version: 0.10.7
+version: 0.10.8
 author: Automata
 license: Apache-2.0
 metadata:
@@ -326,6 +326,12 @@ output:
   and a failed parity check is not a passed one. Re-measure the net diff
   after every child commit: a fix pushed on top of a wrong earlier commit
   shows the *sum*, not the intended change, in the PR's file view.
+- **Post-landing coherence check:** the unit leaves the codebase with
+  the same or fewer dominant paradigms than it found; when it cannot
+  (a genuinely new domain), the unit carries the ADR-style
+  justification note in its description. Recoherence work is
+  finished, never parked mid-transition — parking converts one
+  transition into two.
 
 ## Repo class detection
 

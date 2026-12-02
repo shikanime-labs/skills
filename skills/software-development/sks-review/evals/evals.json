@@ -169,6 +169,17 @@
         "Body routes local diffs and org-repo PRs to the PR pass below, steps 1-6",
         "The nixpkgs reference does not instruct opening or merging shikanime org PRs"
       ]
+    },
+    {
+      "id": "rung-2b-coherence",
+      "expected_output": "Rung 2b fires: request changes - extend the existing module or reshape to disjoint scope.",
+      "files": [],
+      "prompt": "Review this PR: it adds a second notifications module beside the existing one, copying half its helpers.",
+      "assertions": [
+        "'(2b) coherence gate'",
+        "'sent back — extend the owner'",
+        "'or reshape to disjoint scope'"
+      ]
     }
   ],
   "skill_name": "sks-review"

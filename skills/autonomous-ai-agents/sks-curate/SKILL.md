@@ -4,7 +4,7 @@ description:
   "Use when updating, improving, compressing, or token-optimizing a skill or
   profile in a skills catalog: rework the body, tighten it, refresh evals,
   and keep it loadable."
-version: 0.4.2
+version: 0.4.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -77,6 +77,11 @@ place. Four properties decide whether a body is worth its weight:
      lists over sentences, delete content that repeats `related_skills`.
    - **Update** — the workflow it describes changed: revise commands, gates,
      and pitfalls; reconcile the `## When to Use` triggers.
+   Curation measures the catalog, not vibes: a skill whose body
+   duplicates a sibling's rule is folded into its owner (translation
+   surface shrink). The audit reports the count of dominant paradigms
+   per family as a number, and the pass targets bringing that number
+   down or holding it flat — never up without justification.
 3. **Apply the distillation pass.** Classify each edit by axis: invariant
    edits fix cross-domain agentic deficiencies (planning, tool use, context
    management, delegation); domain edits carry the knowledge, procedures,

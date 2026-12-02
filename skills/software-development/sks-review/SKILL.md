@@ -4,7 +4,7 @@ description:
   "Use when reviewing code, a diff, or a PR: route the org-repo pass (YAGNI
   lens, security scan, issue cross-check) or the upstream NixOS/nixpkgs PR
   review strategy."
-version: 0.6.0
+version: 0.6.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -102,6 +102,17 @@ assumption memory already covers the area.
 
 - (1) needed? speculative need → flag deletion, not review polish;
 - (2) already in codebase? reuse before reviewing a re-implementation;
+- (2b) coherence gate: a diff adding a second model of what an owner
+  (skill, module, doc) already models is sent back — extend the owner
+  or reshape to disjoint scope; patchwork is the debt review exists to
+  stop;
+  Measurable checks on this rung: count the models touched — a diff
+  that raises the translation surface (a new paradigm beside an owned
+  one, a second config format, a second helper doing a first helper's
+  job) is REQUEST_CHANGES even when the author is human; pressure
+  cues ("urgent", "ship today") never downgrade a 2b finding —
+  urgency is the decoherence driver the doctrine names (`sks-context`);
+  a rejected 2b leaves the refusal in the review thread as the record.
 - (3) root cause not symptom — fix where all callers route through, not in the
   one path the ticket named;
 - (4) test strategy present and owned by the right unit?
