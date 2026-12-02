@@ -5,9 +5,6 @@
   "license": "Apache-2.0",
   "skills": [
     {
-      "name": "cpn-release-patch",
-      "description": "Use when backporting the commits between two release tags onto a hotfix branch in \u003corg\u003e/\u003crepo\u003e: find the patch milestone and duplicate those commits onto the tag with jj.",
-      "path": "skills/devops/cpn-release-patch"
     },
     {
       "name": "sks-adversarial",
