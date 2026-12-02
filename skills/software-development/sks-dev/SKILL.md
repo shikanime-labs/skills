@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   plain gh pr merge or direct push."
-version: 0.10.6
+version: 0.10.7
 author: Automata
 license: Apache-2.0
 metadata:
@@ -99,6 +99,32 @@ tool for the unit you already have.
 Never skip triage (ledger unsettled), review, or the draft→ready flip
 (`sks-pr-ready`).
 
+## Removing a producer: enumerate its consumers first
+
+A deletion that is correct at the source (a seed, an upsert, a hook, a
+column) is not correct until every consumer of the removed data is checked.
+Test the "now-empty" case explicitly: when the removed producer was the
+**only** source, its consumer renders nothing, and a green unit suite will
+not say so — the suites assert the source, not the view.
+
+1. Before deleting, grep the repo for every read of the data (`<field>`,
+   `<table>`, `<event>`), including the client and any reconciler loop.
+2. Classify each consumer: still fed by another source → leave it;
+   now starved → it needs its own change in the same unit.
+3. When a UI element loses its data source, do **not** delete the element to
+   make the symptom disappear — check what it displayed before the
+   producer existed (`jj file show -r '<introducing-commit>-' <file>`,
+   `git log -S'<expression>'`). The historical implementation is the
+   precedent: restoring it beats inventing a new model, and it already
+   handles the look the user expects.
+4. Re-add the one guard history did not need: rows written by the old
+   producer persist in existing records, so the consumer must still filter
+   them or it will render the entity twice.
+
+The tell that this step was skipped is a user report of an empty or
+missing element after a "clean" removal — treat it as a consumer you did
+not enumerate, not as a UI bug to patch over.
+
 ## Pre-existing defects found mid-unit
 
 Implementation sometimes reveals a defect that predates the unit (broken
@@ -111,6 +137,13 @@ and never works around it:
    off `main`; never a hidden hunk inside the current PR's diff.
 3. Do not leave it behind: an issue recorded without the stacked fix is an
    open loop, not a disposition.
+
+A correction to a pushed PR is a **child commit**, never a rewrite — the
+pushed head already carries green checks and a review request. Same PR,
+same bookmark, fast-forward push (`jj bookmark move <b> --to @` → `jj git
+push --bookmark <b>`). Restoring a wrongly-deleted hunk in that child is
+`jj restore --from <base> --to @ <file>`; name the file — a bare `.` resets
+the whole tree (`references/jj-recovery.md`).
 
 ## Core rule: push to the org repo
 
@@ -191,6 +224,12 @@ bookmark and PR head actually moved (`jj bookmark list`; `gh pr view <n> -R
 <org>/<repo> --json headRefOid` vs local `jj log -r @ -T
 'commit_id.short()'`). Recovery: `references/jj-recovery.md`.
 
+An **unpushed** child that went wrong (`jj abandon @`) is the cheapest
+undo — it leaves the parent and bookmark untouched and `@` becomes a fresh
+empty child. Prefer it over `restore` when the whole change is wrong;
+reserve `restore --from <rev> --to @ <file>` for partial undo, and always
+name the file.
+
 Narrowing an already-pushed PR in place (drop a file/hunk, no new PR):
 
 ```bash
@@ -266,6 +305,27 @@ output:
   Narrow title + large stat = scope-creep check against `main@origin`.
 - Surface blocked steps (branch protection, 403 wrong account, jj tracking
   conflict) with recovery — never silently skip.
+- **Quote jj `-T` templates.** `jj log -r @ -T 'commit_id.short()'` — an
+  unquoted `()` is a bash syntax error, not a jj one, and the wrapper gets
+  blamed for it. Same for any `$(…)` whose inner command carries a quoted
+  revset: write the command to a script file instead of nesting quotes.
+- **Compare shas at one fixed width.** A parentage guard that cuts a remote
+  sha to 9 chars and compares it against a 12-char local one fires on every
+  branch; `${PARENT:0:9}` both sides, then assert.
+- **A commits endpoint that 422s with `files: null` right after a push is
+  read-after-write lag**, not a bad push — the compare endpoint is
+  consistent: `gh api "repos/<org>/<repo>/compare/<base>...<head>" --jq
+  '.files[].filename'`.
+- **Size the PR from a stat, never from the push output** — `jj diff -r
+  'main@origin..@' --git --stat` is the number that goes in the PR body.
+- **Prove cross-branch parity with `--from/--to`, not `-r`.** The same fix
+  ported to two branches is done when the net diff against each base is
+  byte-identical: `jj diff --from <base>@origin --to <head> --git <file>`
+  for each side, then `diff` the two outputs. `-r` and `--from` are
+  mutually exclusive — `jj diff -r <rev> --from <base>` is a usage error,
+  and a failed parity check is not a passed one. Re-measure the net diff
+  after every child commit: a fix pushed on top of a wrong earlier commit
+  shows the *sum*, not the intended change, in the PR's file view.
 
 ## Repo class detection
 
@@ -297,7 +357,8 @@ Deep recipes live in `references/`; read the file when its condition fires:
   push no-op, `describe -F`/`checkout`/`add` absent, divergent change, lost
   workspace, rebase onto moved `main`, stale working-copy clobber,
   mine-a-revert backport, re-applying a stale PR diff (reverts newer
-  main as a rider).
+  main as a rider), pathless `restore` wiping the whole tree, discarding an
+  unpushed child, cross-branch parity check.
 - `references/manifests-git-commit-pitfalls.md` — any git-based repo
   (`manifests`): commit envelope (gitlint CC1), DU conflicts, autosquash
   duplicate subjects, polluted PRs, parallel agents on a shared checkout,
@@ -344,7 +405,8 @@ Deep recipes live in `references/`; read the file when its condition fires:
 - `references/cloud-pi-native.md` — working in the
   cloud-pi-native/console repository: French artifacts, checkout path and
   layout, toolchain commands, unsalted-token/ArgoCD/GitLab-409 pitfalls,
-  migration parity, jj/git snapshot desync.
+  migration parity, jj/git snapshot desync, preview deploys on `labeled`
+  only, reading the reference checkout without `update-stale`.
 
 ## Verification
 

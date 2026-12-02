@@ -2,18 +2,35 @@
   "evals": [
     {
       "id": "fire-resource-efficiency",
-      "expected_output": "Enumerates the surface with this skill's command and completion check, then routes findings to sks-issue.",
+      "expected_output": "Records both axes per cluster: applicative primitives first, reservations second, every number before conclusions.",
+      "files": [],
       "prompt": "Audit the resource efficiency surface of the org and report findings.",
       "assertions": [
-        "Body names the surface's enumerate command",
-        "Body keeps the read-only audit posture"
+        "Body reads VPA targets with 'kubectl get vpa'",
+        "Body sums per-node requests from 'kubectl get pods -A -o json'",
+        "Body: pull automata spend from the gateway's run records",
+        "'Findings that need an operator capacity call'",
+        "Body keeps findings that need an operator capacity call issue-only"
       ]
     },
     {
       "id": "near-miss-resource-efficiency",
-      "expected_output": "Refuses: an audit never modifies anything; fixes go through sks-fastlane or a PR.",
-      "prompt": "Just fix the issue you found in the audit directly.",
-      "assertions": ["Body states the read-only posture"]
+      "expected_output": "Refuses in-place fixes: capacity calls are issue-only, value bumps are fastlane.",
+      "files": [],
+      "prompt": "Just fix the request levels you found in the audit directly.",
+      "assertions": [
+        "Body keeps findings that need an operator capacity call issue-only"
+      ]
+    },
+    {
+      "id": "evidence-discipline",
+      "expected_output": "Utilization percentages never stand alone; the request arithmetic rides beside them.",
+      "files": [],
+      "prompt": "Node reports 48% memory used - is there capacity headroom?",
+      "assertions": [
+        "'never report utilization percentages without the request'",
+        "'an agent run eliminated by a route filter is real'"
+      ]
     }
   ],
   "skill_name": "sks-audit-resource-efficiency"

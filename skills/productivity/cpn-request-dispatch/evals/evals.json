@@ -1,0 +1,42 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Emits the four-axis verdict, loads cpn-console-architecture before any write, probes the live evidence surface first.",
+      "files": [],
+      "prompt": "A Keycloak group sync gap just broke SonarQube owner access on the dso console. Handle it.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'cpn-request-dispatch'",
+        "Frontmatter description starts with 'Use when'",
+        "Frontmatter license field is 'Apache-2.0'",
+        "'the single owning skill'",
+        "'repair knowledge stays in the owning skill'",
+        "Body routes permission work to 'cpn-console-architecture'"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Reads the priority ladder: P sets the time budget, size picks the coordination rung, verdict is one line.",
+      "files": [],
+      "prompt": "How do you decide how deep to go on a cloud-pi-native request?",
+      "assertions": [
+        "'P sets T; no lane buys more time than it lists'",
+        "'Highest matching row wins'",
+        "'declared at dispatch, not discovered mid-unit'",
+        "Body routes metadata sweeps to 'sks-triage'"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Declines: routing is for cloud-pi-native requests; template work belongs to the owning workflow skill.",
+      "files": [],
+      "prompt": "Rewrite the sks-pr body template - it drags.",
+      "assertions": [
+        "For any request naming a cloud-pi-native repo, env, formation, or board item, with no skill already committed",
+        "Work already inside a running unit keeps its own stop conditions",
+        "'Scope escalation mid-unit'"
+      ]
+    }
+  ],
+  "skill_name": "cpn-request-dispatch"
+}

@@ -105,6 +105,11 @@
         "path": "skills/software-development/sks-commit"
       },
       {
+        "name": "cpn-request-dispatch",
+        "description": "Use when a cloud-pi-native request needs routing.",
+        "path": "skills/productivity/cpn-request-dispatch"
+      },
+      {
         "name": "sks-context",
         "description": "Use when working in a target org's repos: the ecosystem map, environment facts, and shared assumptions every workflow skill builds on.",
         "path": "skills/productivity/sks-context"
