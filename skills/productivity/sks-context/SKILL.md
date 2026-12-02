@@ -3,7 +3,7 @@ name: sks-context
 description:
   "Use when working in a target org's repos: the ecosystem map, environment
   facts, and shared assumptions every workflow skill builds on."
-version: 0.1.1
+version: 0.1.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -57,10 +57,32 @@ root cause, never land a tactical patch that accrues debt. There is no hard
 SLA — correctness and durability outrank turnaround time, so take the time to
 do it properly.
 
+Coherence is the standing constraint behind that stance, decoherence
+its failure mode: a system decoheres as locally-valid but mutually
+incompatible models accrete,
+until the cost of change is dominated by translating among them. Two
+forces drive it — change rate and un-finished transitions — so a unit
+that re-models what an owning skill already models is refused here and
+routed to its owner; an overlapping skill is folded into its owner or
+split to file-disjoint siblings, never shipped as a parallel dialect.
+
 Skill bodies are org-neutral; org-specific conventions load on demand from
 per-skill `references/<org>.md` files. Read `references/shikanime.md` for
 the shikanime org: identity, checkout layout, remote split, protected
 repos, commit trailers, toolchain.
+
+## Coherence gate
+
+Before any new skill, module or doc, run this gate:
+
+1. What existing model owns this concern? None owns it: proceed.
+2. An owner exists: count the translation surface the proposal adds;
+   a new dialect of an owned model is refused even on explicit human
+   request — state the refusal, offer the fold (extend the owner) or
+   the split (file-disjoint sibling), and log it in the issue.
+3. Sweet Spot bound: tolerate at most a few dominant paradigms plus
+   jitter; a proposal adding a paradigm past that bound needs an
+   ADR-style justification in the unit itself.
 
 ## Environment assumptions
 

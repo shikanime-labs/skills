@@ -13,7 +13,7 @@
         "Body probes gh identity and push permission before work",
         "Body states org-wide sweeps skip archived and empty repos",
         "Body routes unmet assumptions to 'BLOCKED' reporting",
-        "Body points org specifics at references/shikanime.md"
+        "Body points org specifics at 'references/shikanime.md'"
       ]
     },
     {
@@ -25,9 +25,9 @@
         "YAML frontmatter parses and 'name' equals 'sks-context'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Body contains at least one '##' heading",
-        "Body maps concerns to sibling skills in a table",
-        "Body lists the one-way coordination ladder with a minimum rung",
-        "Body does not restate the PR opening procedure with 'gh pr create'"
+        "'the family table routes it'",
+        "'The coordination ladder is one-way and takes the minimum rung that fits'",
+        "'Sibling skills appear to conflict — this doctrine arbitrates'"
       ]
     },
     {
@@ -38,8 +38,20 @@
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-context'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
-        "Frontmatter description does not contain substring 'sks-converge'",
-        "Body does not contain substring 'sks-converge'"
+        "Frontmatter description names 'the ecosystem map'",
+        "Family table routes PRs to 'sks-pr'"
+      ]
+    },
+    {
+      "id": "coherence-doctrine",
+      "expected_output": "Refuses the second model: route the work to the owning skill, or fold/split file-disjoint — never a parallel dialect.",
+      "files": [],
+      "prompt": "I want to add a new org skill that documents triage metadata rules for issues - the rules differ slightly from sks-issue-triage's.",
+      "assertions": [
+        "Body states coherence as the standing constraint and names decoherence",
+        "'re-models what an owning skill already models is refused here and'",
+        "'folded into its owner or'",
+        "'split to file-disjoint siblings'"
       ]
     }
   ],

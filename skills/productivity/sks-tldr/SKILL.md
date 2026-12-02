@@ -4,7 +4,7 @@ description:
   "Use when ending any agent work loop — investigation, dev unit, batch, or
   delegation fan-out: emit the fixed report block so status, evidence, and
   handoff stay uniform across parallel tasks."
-version: 0.4.1
+version: 0.4.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -86,6 +86,8 @@ of this skill; a repo/org template never changes this chat-side block.
 - `References` links the issues and PRs the loop touched, one bullet each,
   same convention as the templates. When none, keep the header and write
   `None.` — the four-headers check is mechanical.
+- A loop that refused or reshaped work on coherence grounds names it in
+  the block — refusals are signal, not failure.
 
 ## Procedure
 

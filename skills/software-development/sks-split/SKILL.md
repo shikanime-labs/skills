@@ -4,7 +4,7 @@ description:
   "Use when one jj commit or in-flight stack has grown multiple
   responsibilities and must be split into parallel sibling units or a
   parent/child stack, decided per unit pair by dependency."
-version: 0.1.0
+version: 0.1.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -67,6 +67,11 @@ already know is single (`sks-delegate`).
    Inseparable means interleaved hunks in the same file that belong to both
    concerns; splitting those needs interactive `jj split`, which requires a
    TTY — surface that as a manual step instead of failing silently.
+   The sibling shape is the coherence tool: file-disjoint siblings
+   keep the translation matrix at zero; a stacked child that
+   translates between two paradigms is a defect, not a shape —
+   prefer finishing one transition across a stack before opening
+   the next.
 
 3. **Split each mixed commit, non-interactively.** `jj split` without `-m`
    opens the diff editor and fails in a non-TTY session. Selected paths stay

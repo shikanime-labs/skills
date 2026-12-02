@@ -4,7 +4,7 @@ description:
   "Use when planning a milestone from a goal or a single unit: converge
   direction, decompose into dependency-ordered units, fill the milestone
   with triaged, boarded issues ready for sks-iterate."
-version: 0.4.0
+version: 0.4.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -76,6 +76,18 @@ new milestone; triage → converge → issue → board still apply.
    complete in a single `sks-dev` pass. For each unit name its
    dependencies and mark the independent ones — they form the fan-out
    groups the loop will route together.
+   Run the incoherence gate on every unit: one that re-models what an
+   existing skill already owns is reshaped to extend that owner or
+   dropped; siblings must stay file-disjoint, or they become a second
+   dialect of one model and the catalog pays for both.
+   Three measurable rules bind the gate: (a) translation-matrix cap —
+   a plan adding a unit that two or more existing units must translate
+   to is re-cut; (b) transition discipline — a plan may carry at most
+   ONE unfinished paradigm transition, and opening a second before the
+   first lands is refused; (c) doom-cycle guard — before planning
+   cleanup work, read the milestone and board for a prior cleanup of
+   the same area: if one exists unfinished, the plan FINISHES it
+   (front-loaded scope) instead of starting a parallel pass.
 
 4. **Cut the set.** Drop every unit not required to reach the goal;
    speculative units are re-planned when they become real. Accept into the
