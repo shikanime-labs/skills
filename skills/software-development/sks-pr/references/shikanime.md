@@ -10,7 +10,10 @@
   owners (`* @shikanime-labs/core` on `skills`); `sks-pr-triage` requests
   one only when a PR carries none.
 - Branch protection blocks self-approval on e.g. `shikanime-labs/skills` —
-  verbal `lgtm` + `--squash --admin`. `main` is protected on e.g.
+  the operator's verbal `lgtm` authorizes an APPROVED review posted from the
+  account that is NOT the commit author, then merge pinned with
+  `--squash --match-head-commit`; `--admin` never satisfies the
+  code-owner rule. `main` is protected on e.g.
   `shikanime-studio/actions` — never commit directly.
 - Required merge trailer: `Co-authored-by: Automata
   <automata@shikanime.studio>`.

@@ -38,8 +38,13 @@ initial semver tag.
 ## Prerequisites (probe first, report blockers)
 
 - `gh api user --jq .login` — org-member account.
-- `gh api repos/<org>/<repo> --jq .permissions.admin` — must be `true`
-  (ruleset create/delete and ref writes need it).
+- Resolve the repo's OWNER ORG before probing anything: a repo name taken
+  from a tracker issue can live in a sibling org (try `GET
+  repos/<org>/<name>` across the orgs the account is in; the first 200
+  wins). Org membership does NOT imply repo admin — `gh api
+  repos/<org>/<repo> --jq .permissions.admin` must be `true` PER REPO
+  (ruleset create/delete and ref writes need it); an admin on other
+  repos of the same org can still read `admin=false` here.
 - jj signing configured (`jj config get signing.backend` → `ssh`); the Main
   protections ruleset enforces `required_signatures`.
 - The repo may already exist (possibly empty). Check
@@ -74,6 +79,14 @@ initial semver tag.
      `^v[0-9]+\.[0-9]+\.[0-9]+$`.
    - `Copilot review for default branch` (branch, `~DEFAULT_BRANCH`):
      `deletion` + `non_fast_forward` + `copilot_code_review`.
+
+   Hand-writing a payload instead of copying a template (e.g. the minimal
+   default-branch variant: `deletion` + `non_fast_forward` with a
+   `RepositoryRole` `actor_id: 5`, `bypass_mode: always` bypass):
+   repository rulesets take `conditions` as an OBJECT —
+   `{"ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}}` — not
+   the array form org-level rulesets use; the array form 422s with
+   "`/conditions` … is not of type `object`".
 
    Verify by re-fetching each id and byte-comparing
    `enforcement`/`conditions`/`rules`/`bypass_actors` against the template.
@@ -199,6 +212,19 @@ initial semver tag.
 - **Ruleset PATCH 404s with a classic PAT** even with `admin:org` —
   update-via-PATCH is denied while POST/DELETE work. Route all ruleset
   changes through delete + recreate.
+- **A 404 or 422 on a ruleset POST has four distinct causes — probe in
+  this order before rewriting the payload.** (1) wrong identity: `gh api
+  user --jq .login`; a second keyring identity that cannot see the repo
+  404s identically to a schema bug. (2) token lacks the repo: GET the
+  repo under that token — a 404 with NO `x-github-sso` response header
+  is plain missing access (an SSO-pending grant shows the header).
+  (3) free-plan private repo (403). (4) payload schema (422 names the
+  offending property — usually the `conditions` object/array mix).
+- **Never build a `--jq` expression by shell interpolation** — a repo
+  name interpolated raw into the expression breaks jq parsing, which
+  surfaces AFTER the write already succeeded and reads like a failed
+  apply. Print the write's id plainly, then verify with single-quoted
+  expressions.
 - **The ruleset LIST endpoint omits `rules`** — fetching the list and
   comparing shows false MISMATCH for everything. Fetch each ruleset by id for
   verification.

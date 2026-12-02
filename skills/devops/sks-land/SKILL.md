@@ -3,7 +3,7 @@ name: sks-land
 description:
   Use when landing a target-org PR after reconciliation (sks-pr-resolve) and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.5.0
+version: 0.6.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -43,7 +43,7 @@ with a guess. If no plan exists, say so and route the item back to `sks-plan`
 before proceeding.
 
 The board is the plan's state: a unit's card carries its lifecycle and its
-dates. Landing a unit is therefore a plan update — flip the card (step 3
+dates. Landing a unit is therefore a plan update — flip the card (step 4
 below) and record any slip against the planned Target date; never leave a
 landed unit reading `In progress` or `In review`.
 
@@ -62,6 +62,16 @@ reconciled, commit/PR conventions verified — never eyeballed. The
 checks live in `references/landing-gates.md`; read it before every
 landing and re-verify on the current head.
 
+Re-verify every gate on the merge instruction itself, even when the PR
+read ready an hour earlier — CodeRabbit and human reviewers file threads
+asynchronously, and a `COMMENTED` review with unresolved inline threads
+blocks `required_review_thread_resolution` exactly like a
+`CHANGES_REQUESTED` one. A thread that lands AFTER the PR was triaged is
+the normal case, not an anomaly: on `land`, read
+`.../pulls/<M>/reviews` and `reviewThreads` first; new unresolved threads
+→ `sks-pr-resolve` Gate 4, fix, re-push, re-run CI, THEN approve and
+merge. Never merge on a green that names a head older than the live one.
+
 Gate 1 is a write, not only a read: an untriaged side does not route away
 — run `sks-issue-triage` / `sks-pr-triage` on it here, then re-verify.
 Landing owns the metadata being complete; it does not delegate that upward.
@@ -69,7 +79,12 @@ Landing owns the metadata being complete; it does not delegate that upward.
 ## Merge
 
 `gh pr merge --squash [--admin]` for a lone PR, base `main` — watch and
-merge are two separate steps, never one chain. For a stacked PR, run the
+merge are two separate steps, never one chain. When `gh pr merge` refuses
+with `the base branch policy prohibits the merge` (or REST `PUT
+pulls/<N>/merge` answers a bare `404`) on a PR whose gates all read
+satisfied, that is the client pre-check, not GitHub: retry once with
+`--auto --squash` — it lands immediately when nothing is actually pending
+(`references/landing-gates.md`, Pitfalls). For a stacked PR, run the
 gates for every PR being landed, then land the TOP-most unmerged PR with
 `gh stack merge <top-pr> --yes --squash`; it waterfalls that PR and every
 parent below in one action.
@@ -77,23 +92,49 @@ Before that merge, and again after any link lands, recheck every remaining
 link's live state via
 `gh pr view <n> -R <org>/<repo> --json mergeable,mergeStateStatus`.
 A `CONFLICTING` / `DIRTY` link is `BLOCKED`: rebase onto the new base
-(`sks-converge`; if the base was deleted, retarget to `main` first), re-push,
-re-approve on the new head, re-run CI, and recheck until `MERGEABLE` / `CLEAN`.
+(`sks-converge` Procedure 0; if the base was deleted, retarget to `main`
+first), re-push, re-approve on the new head, re-run CI, and recheck until
+`MERGEABLE` / `CLEAN`.
 Never merge links base first. The procedure lives in
 `references/landing-gates.md`.
 
+## Reopening a closed PR
+
+An explicit "reopen and merge" is the per-PR landing consent; it covers
+the named PR only — not its siblings, pair, or stack. Restore the branch
+at the exact closed sha from `refs/pull/<N>/head` (fetch the object before
+pushing — see the landing-gates pitfall), `gh pr reopen <N>`, re-run every
+pre-landing gate on the restored head, then merge pinned to it with
+`--match-head-commit`. A PR body that names a paired PR ("these land
+together") keeps its order: land the named one, flag the pair as a
+follow-up, never merge the unnamed one on the same word.
+
 ## Post-merge
+
+Issue requalification after merge (ledger advance, deliberate close, board
+card) is owned here — do not duplicate it as a separate webhook/automation
+route.
 
 1. Verify: `gh pr view <M> --repo <org>/<repo> --json state`.
 
 2. **Run the acceptance gate (deployment gate).** A merged PR is a claim, not a
    verified outcome — the gate runs, it is not assumed. Deploy first: resync
-   for agent/skill repos, apply for infra (the repo's deploy step — org
-   examples in `references/shikanime.md`). Then surface the deployed
+   for agent/skill repos (consumer-catalog recipe, incl. the pop-conflict
+   classification, in `references/shikanime.md`), apply for infra (the
+   repo's deploy step). Then surface the deployed
    state and ask the user to validate it behaves as asked. Do NOT close the
    issue or report the landing complete on merge alone; only the user confirms
    the running change. If the user rejects, treat it as a reported defect: fix
    via a new PR, re-deploy, and re-request acceptance.
+
+   For a comin-deployed change (machine-config repos) the gate has a third
+   outcome besides accepted / rejected: **merged, not yet applicable**. Read
+   Builder and Deployer per host; when the hosts that can apply the change
+   are wedged on an unrelated build fault, the merge is sound and the
+   acceptance is BLOCKED — record the per-host table on the issue, cross-link
+   the blocking fault, and say so; never read a green post-merge run or an
+   agent-role host's Deployer as rollout. Role gating and the comin field
+   semantics: `references/shikanime.md`.
 
 3. Close the issue **deliberately**: re-read the live ledger — the Gate 2
    read went stale the moment it ran —
@@ -111,17 +152,45 @@ Never merge links base first. The procedure lives in
    gh issue close <N> --repo <org>/<repo> -c "Discharged by <PR URL>"
    ```
 
+   Tick a ledger by script, not by hand-editing a fetched body: assert
+   every premise live first (the PR is merged, the artifact on `main`
+   actually changed, the counterfactual status is absent on the new head),
+   match each box by a UNIQUE prefix — two boxes that share a leading
+   backticked token make a `find()` on the wrong one land silently on its
+   sibling — rewrite only the `[ ]`→`[x]` token plus the evidence suffix,
+   assert the untouched lines are byte-identical, PATCH, then read the
+   boxes back from GitHub and compare. Idempotent: a second run must print
+   `already_ticked` and write nothing. A box whose premise the live run
+   falsified is reopened in place with a comment naming why — never left
+   ticked because an earlier read said so.
+
    A ledger that will not reach N/N is a reported defect, not a close.
 
-4. **Update the plan (board card).** Read the card's Status first — closing
-   the issue may have auto-moved it to `Done` and the write is then
-   redundant:
+   Before editing, read `state`, `closed_by` and `closed_at` on the issue:
+   a sibling automation on the shared login may already have closed it on
+   the merge notification with boxes unticked. That close is not a
+   discharge — reopen with a comment naming the undischarged boxes, then
+   proceed.
+
+4. **Update the plan (board card).** Read the card's Status first — a merge
+   or a sibling-automation close may have auto-moved it to `Done` while the
+   issue is still open with unchecked boxes; then move it BACK to
+   `In progress` and say so in the report — a `Done` card over an open,
+   undischarged issue is a stale card, not a landing.
 
    ```bash
    gh api graphql -f query='query{ node(id:<itemId>){ ... on ProjectV2Item{
      s: fieldValueByName(name:"Status"){
        ... on ProjectV2ItemFieldSingleSelectValue{ name } } } } }'
    ```
+
+   Re-read the Status option ids from the live board before every write
+   (`node(id:<projectId>){ ... on ProjectV2{ field(name:"Status"){ ...
+   on ProjectV2SingleSelectField{ options{ id name } } } } }`) and
+   bind the id to the NAME — an id carried from an earlier read or a
+   handoff is positionless memory and lands the card in the wrong column
+   (`In review` and `In progress` are adjacent ids). Read back the name
+   after the write, never the exit code.
 
    Not `Done` → set it (`sks-project` Procedure). Then reconcile
    dates against the unit table: `mergedAt` past the planned Target date is
@@ -160,7 +229,9 @@ Never merge links base first. The procedure lives in
    ```
 
    The first call is the check: it exits 0 only while the branch exists, so
-   the deletion runs exactly when it is needed. A stale merged branch feeds
+   the deletion runs exactly when it is needed. After the remote ref is
+   gone, `jj bookmark list` keeps the tracking ref as `name (deleted)` —
+   `jj bookmark forget <branch>` clears it. A stale merged branch feeds
    the stale-branch audit surface.
 
 8. **Drop the isolated workspace** if you used one. Landing is a remote
@@ -172,13 +243,19 @@ Never merge links base first. The procedure lives in
    rm -rf <path>
    ```
 
-   `forget` takes the workspace _name_ (from `jj workspace list`), not the path.
+   `forget` takes the workspace _name_ (from `jj workspace list`), not the
+   path — strip the trailing `:` the list prints, or the forget silently
+   no-ops. After it, a `jj git fetch` abandons the local-only commit and
+   leaves the bookmark `(deleted)`; `jj bookmark forget <branch>` clears
+   it.
 
 ## Pitfalls
 
 Landing pitfalls — stack async merges, deleted base branches, fetch
-abandonment, queue enrollment hangs, stale approvals after a push —
-live in `references/landing-gates.md`.
+abandonment, queue enrollment hangs, stale approvals after a push, and the
+approval that never clears because the approver once pushed the branch
+(read the push-actor set before the committer) — live in
+`references/landing-gates.md`.
 
 ## Verification Checklist
 
@@ -205,7 +282,12 @@ live in `references/landing-gates.md`.
       Target-date slip recorded if `mergedAt` ran past plan; epic surfaced
       when its last child closed.
 - [ ] User accepted the deployed change (manual acceptance gate, post-merge
-      step 2) — merge alone is not the end state.
+      step 2) — merge alone is not the end state. A comin-deployed change
+      blocked on a host-side fault is recorded as BLOCKED on the issue,
+      never reported as deployed.
+- [ ] Issue read back AFTER the post-merge writes: `state`, `closed_by`,
+      `closed_at` — a close by the shared login minutes after merge is
+      reopened, not accepted; board card matches the issue's real state.
 - [ ] Wiki pages synced when the change touched documented behavior
       (post-merge step 6, shikanime org).
 
