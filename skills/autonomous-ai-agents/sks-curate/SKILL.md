@@ -102,6 +102,16 @@ place. Four properties decide whether a body is worth its weight:
    old.md new.md evals.json` (exit 1 on any regression). A true-to-false flip
    is a regression — fix the
    body before shipping; false-to-true flips are the measured gain.
+   On a rename, the only acceptable regressions are assertions that name
+   the old slug; any other flip is a lost rule.
+   **The probe grades by literal containment:** every word of ≥4 letters
+   minus stopwords, or every `'quoted'` literal, must appear in the body
+   lowercased. Derive each new assertion FROM the body's own sentence —
+   copy its words — and pre-check with `probe.grade(body, assertion)`
+   before writing it; a hand-worded assertion fails on a synonym
+   (`verdict` vs `verdicts`, `sends` vs `go`) and costs a round trip each.
+   Run the pre-check in a script that exits before the write when any
+   assertion misses, never apply-and-hope.
 5. **Validate.** JSON-parse both manifests touched, run the evals assertions,
    and wrap markdown at 80 columns (MD013). Prefer `nix develop -c nix fmt`
    (full formatter set); a bare `nix fmt` outside the devenv skips
@@ -111,7 +121,11 @@ place. Four properties decide whether a body is worth its weight:
    locally-absent `rumdl` binary makes `treefmt` skip it silently and the
    failure only surfaces after push. Confirm the frontmatter `name` still
    matches the directory and the description is still an imperative
-   `Use when …` under 200 characters.
+   `Use when …` under 200 characters. `nix develop` fails inside a jj
+   workspace on a devenv cwd assertion; run the bare `nix fmt` there and
+   attribute its "N changed" count against `jj status` — treefmt re-touches
+   an already-formatted tree, so the committed diff, not that counter, is
+   the proof.
 6. **Report the delta.** State lines and tokens before/after, what you cut or
    added, and whether the evals changed. "Compressed" is a claim — prove it
    with the numbers.
@@ -156,7 +170,15 @@ naming the ceiling and the upgrade path.
 - **Eval JSON round-trips widen the diff.** Loading and dumping
   `evals/evals.json` unescapes `\u003c` and rewrites assertions you never
   touched. Insert new assertions by raw string replacement after an anchor
-  line, then JSON-parse the result to verify.
+  line, then JSON-parse the result to verify. A multi-edit anchor script
+  must be idempotent (skip an edit whose `old` is gone and `new` present)
+  and ordered: an earlier rename rewrites the very lines a later anchor
+  quotes verbatim, so anchors either target post-rename text or the script
+  stops mid-run with half the edits applied.
+- **Importing the probe writes a `__pycache__` into the catalog tree**, and
+  jj snapshot-tracks the `.pyc` as an added file. Run the pre-check with
+  `PYTHONDONTWRITEBYTECODE=1`, or delete the `__pycache__` and re-read
+  `jj status` before describing the commit.
 - **Budget is per-load, not per-edit.** A skill can grow when improving; the
   budget is the final body. Improve-then-compress so the result lands lean.
 - **Don't break the trigger by over-tightening.** Cutting the description to

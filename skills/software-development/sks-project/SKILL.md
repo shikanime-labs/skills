@@ -3,7 +3,7 @@ name: sks-project
 description:
   "Use when tracking issue/PR advancement on an org board: resolve the board
   from context or provision one, set Status to the real phase, audit drift."
-version: 0.5.0
+version: 0.5.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -45,8 +45,9 @@ priority signal updates the card immediately — the board reflects reality
 before other work proceeds.
 
 Rare paths live in `references/provisioning-audit.md` — read it when no
-pertinent board exists for the family, or when auditing Status drift across a
-whole board.
+pertinent board exists for the family, when auditing Status drift across a
+whole board, or when backfilling an owner's existing boards to the template
+(field gaps, option colors, a survey gated on an approved change table).
 
 ## Board resolution (from context)
 
@@ -92,7 +93,13 @@ gh project field-list <number> --owner <board-owner> --format json \
 
 Read `.id` (the Status field id) and `options[].id`/`options[].name` from the
 output; the phase map above tells you which option name the next move needs.
-The command is the source of truth — boards may gain or rename columns.
+The command is the source of truth — boards may gain or rename columns. It
+carries ids and names only — `color` and `description` are dropped from its
+JSON, so read those through GraphQL
+(`references/provisioning-audit.md`) before claiming an option is uncolored.
+Column names differ per board beyond the lifecycle five: some boards encode a
+domain pipeline (production stages, a discovery funnel) and resolve as-is —
+map the phase onto the nearest domain column instead of renaming it.
 
 ## When to Use
 
@@ -128,7 +135,10 @@ gh project item-add <number> --owner <board-owner> \
 ```
 
 An added card lands with Status unset. Set it immediately (step 3) — an unset
-status is invisible on every board view.
+status is invisible on every board view. `item-add` prints the item id
+(`PVTI_…`) in its success output — keep it: on boards over 200 items the
+`item-list` verification can miss the new card (limit truncation), and the
+printed id is the reliable handle for the Status edit.
 
 ### 3. Set Status to the real phase
 
@@ -156,19 +166,66 @@ The printed status equals the intended column, or the move did not happen.
 - **`gh project list --org` is not a flag** — the boards belong to the org's
   board-owner user (an org fact, per `references/shikanime.md`); pass
   `--owner <board-owner>`. The orgs themselves own no boards.
+
 - **Board must match the unit's family.** A card on another family's board
   is misfiled: resolve again, then `item-delete` + re-add if wrong.
+
 - **Item ids are scoped per project.** Never reuse an id resolved on one
   board against another.
+
 - **Field/option ids are not names and are per board.** Resolve them with
   `gh project field-list` at runtime; a hardcode rots the moment a column is
-  renamed. Boards created independently mint different ids for same-named
-  columns.
+  renamed — and an option id retyped by hand from an earlier probe silently
+  lands on the neighboring option (single-select ids differ by a few hex
+  digits); capture the id programmatically at write time, never from reading
+  an earlier output. Boards created independently mint different ids for
+  same-named columns.
+
 - **`item-delete` in scripts** needs the project number positional plus
   `--owner` — omit either and it refuses: "project number is required when
   not running interactively".
+
 - **Unset Status after `item-add`** is silent: no error, no column. Always
   follow an add with an edit.
+
+- **Direct GraphQL probing of ProjectV2 has standing traps — prefer the
+  `gh project` CLI (item-list/field-list), it carries the schema for you.**
+  When GraphQL is unavoidable: (1) `fieldValueItems` does not exist on
+  `ProjectV2Item` — the field values live at `fieldValues { nodes { ... } }`;
+  (2) the query must be brace-balanced — a single dropped `}` dies with
+  `Expected one of SCHEMA, SCALAR, TYPE ...` and reads as a broken server;
+  count braces before sending; (3) break the shape into its own `--jq`
+  filter — piping the raw query through `grep`/`head` hides which of the two
+  failed; (4) **introspect before guessing any name** — invented mutations
+  and doc-era type names each cost a round trip:
+
+  ```bash
+  gh api graphql -f query='{ __type(name:"Mutation"){ fields{ name } } }' \
+    --jq '.data.__type.fields[].name' | grep -i <verb>
+  ```
+
+  The command lists the real mutation names, and
+  `__type(name:"ProjectV2ItemFieldValue"){possibleTypes{name}}` names the
+  field-value union members — schema drift makes copied doc names fail (the
+  single-select member is `ProjectV2ItemFieldSingleSelectValue`). Reading a
+  card's values by node id:
+
+  ```bash
+  gh api graphql -f query='query($i:ID!){ node(id:$i){ ... on ProjectV2Item {
+    fieldValues(first:20){ nodes{ ... on ProjectV2ItemFieldSingleSelectValue {
+      name } } } } } }'
+  ```
+
+  with a `--jq` filter on the non-null nodes — bare `field{name}` on item values
+  comes back null, so assert on the value name (option names distinguish the
+  fields), or select it through the inline fragment
+  `field{... on ProjectV2SingleSelectField{name}}` when you need to filter by
+  field, and the REST route
+  `repos/<owner>/<repo>/projects/<num>/items/<cardId>` 404s: node-id reads
+  are GraphQL, or `gh project item-list` when the number is at hand. Reading
+  a blank mutation echo and linking/unlinking PRs to issues are `sks-pr`
+  pitfalls — the mutation echo is a success, not a no-op.
+
 - **Stale output lies after merge.** `gh pr merge` success lines prove
   nothing; flip to `done` only after re-reading
   `gh pr view <N> --json state,mergedAt`.
@@ -185,6 +242,13 @@ report residual drift. A mid-batch API error stops the phase: report the
 confirmed mutations, re-request approval for the rest — never replay the
 whole batch blindly. A timed-out or failed write may still have committed
 server-side; re-read the item before re-proposing it.
+
+The table is built from a read taken immediately before it is presented, and
+re-read immediately before the write — never from a snapshot taken earlier
+in the session. A column that was null an hour ago may have been set since;
+proposing it as a write asks approval for a no-op, and creating an item that
+was restored meanwhile yields a duplicate. Read the live target, then propose;
+read it again, then write.
 
 ## Verification
 

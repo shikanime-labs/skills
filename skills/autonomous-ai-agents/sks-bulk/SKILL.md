@@ -126,8 +126,38 @@ repo (`sks-async`).
    so track the reason per row. A push command's own success line proves
    nothing.
 
+7. **Landing is a separate consent from opening.** Report the opened batch
+   and stop; on the landing word, re-read every PR from GitHub before any
+   write — a sibling session on the shared login may have merged most of
+   the batch in the meantime, and a carried register is a claim the next
+   read can falsify. Land the remainder per `sks-land` (approval pinned to
+   the head, squash, verify from `main`), then prove the batch from
+   `main`: the artifact changed on every target (`contents?ref=main`),
+   every merge commit is contained in `main` (`compare/<merge>...main`
+   → `identical` or `ahead`), required trailers present by NAME, and the
+   constant branch name deleted on every target.
+
+8. **Self-check before the live push.** Run the mutation script with
+   `DRY=1` against one target per SHAPE the census found (the shapes are
+   the thing a uniform transform gets wrong — a compact one-line form, an
+   expanded form, a single-line block each need their own locate branch),
+   assert the dry run's exit and its `pushed=0`, and only then `DRY=0`. A
+   dry run that reports `locate_failed` on every row is the guard working,
+   not a bug to patch around: the locate is too weak, fix it before any
+   push.
+
 ## Pitfalls
 
+- **A batch script's cwd is a trap after cleanup.** A scratch clone deleted
+  in a prior step leaves the terminal's persisted cwd pointing at a missing
+  directory, and the next call dies with `exit 126` before running a line.
+  Always pass `workdir=<live absolute path>` to the terminal call (or
+  `cd` to one on the first line) for every batch invocation — the exit code
+  reads like a permission error and is easy to misdiagnose.
+- **A `grep -c` over a contents-API read needs a retry loop.** A single TLS
+  handshake timeout yields an empty string, and `[ "$C" = "0" ]` passes an
+  unreadable repo as converged — sweep with `for try in 1 2 3` and report
+  `UNREADABLE` as its own failure class, never as a zero.
 - **The probe's output format must match the query.** Emit plain paths
   (`--jq '.tree[].path'`), never the JSON-array form (`'[.tree[].path]'`):
   grepping quoted names against plain patterns (or the reverse) yields

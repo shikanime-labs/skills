@@ -70,20 +70,32 @@ gh api repos/"$R"/assignees --jq '.[].login'
 - **labels**: match title/body meaning to step-2 list (defect→`bug`,
   capability→`enhancement`, docs→`documentation`); add area label from touched
   paths only if it exists. Never invent; drop anything absent from the list.
+
 - **assignee**: if none, the org default assignee
   (`references/shikanime.md`) when in the repo's eligible list, else
   `ASSIGNEE=$(gh api user --jq .login)` — always assign; the role is
   participation, not machine-routability.
+
 - **milestone**: which convention applies is an org fact
   (`references/shikanime.md`); apply it, never a hardcoded scheme.
-- **project**: if repo boards and PR unboarded, `--add-project <number>`; skip
-  if ambiguous. After onboarding, set Status to the real phase — a freshly
-  opened PR with review requests is `In review`
+
+- **project**: if repo boards and the PR unboarded, add it with:
+
+  ```bash
+  gh project item-add <number> --owner <board-owner> \
+    --url <pr-url> --format json --jq .id
+  ```
+
+  This subcommand takes `--owner` + `--url`, NOT `-R`/`--repo`; a
+  `--add-project` flag on `gh pr edit` does not exist. Board writes ride the
+  identity that owns project scope (`sks-sudo`), then set Status to the real
+  phase — a freshly opened PR with review requests is `In review`
   (`gh project item-edit`, ids in `sks-project`). Then decide EVERY board
   custom field from `gh project field-list <number> --owner <board-owner>`:
   fill when derivable from the PR's content, skip with a named reason when
   human-owned (Size, Estimate, Target date) — decided, never silently
   dropped.
+
 - **reviewers**: if no review requests, request the org default reviewer
   (`references/shikanime.md`) unless they authored the PR — GitHub
   rejects author review requests (422); then another collaborator/team
@@ -94,10 +106,17 @@ gh api repos/"$R"/assignees --jq '.[].login'
 ```bash
 gh pr edit "$N" --repo "$R" --add-label "bug" --add-label "area/..."
 gh pr edit "$N" --repo "$R" --add-assignee "$ASSIGNEE"
-gh pr edit "$N" --repo "$R" --milestone "<title>"
-# milestone by TITLE, not number — the flag matches by name
+# milestone: typed integer on the ISSUES endpoint, then read back
+gh api -X PATCH "repos/$R/issues/$N" -F milestone=<number>
 gh pr edit "$N" --repo "$R" --add-reviewer <login>
 ```
+
+Set the milestone by its **number** from the step-2 milestone list, as a
+typed field (`-F`, not `-f`) on the `issues` endpoint — a PR is an issue
+there. `gh pr edit --milestone "<title>"` and a string-typed `-f` PATCH
+on `pulls` both return success-shaped output while leaving the milestone
+unset; the title-matching flag is not reliable. Read the field back after
+the write rather than trusting either command's output.
 
 ### 5. Link issue ↔ PR (Development metadata)
 
@@ -112,8 +131,13 @@ IDS=$(gh api graphql -f query='{ repository(owner:"'"$ORG"'", name:"'"$REPO"'")
 IID=$(jq -r .data.repository.i.id <<<"$IDS")
 PID=$(jq -r .data.repository.p.id <<<"$IDS")
 gh api graphql -f query='mutation { addCloseIssueReferences(input:
-  {issueId: "'"$IID"'", pullRequestIds: ["'"$PID"'"]}) { issue { number } } }'
+  {issueId: "'"$IID"'", pullRequestIds: ["'"$PID"'"]}) { clientMutationId } }'
 ```
+
+The mutation is issue-side (`issueId` + `pullRequestIds`); select
+`clientMutationId` — a `pullRequest{…}` or `issue{…}` payload selection is
+invalid on it. A blank/`null` result is the success payload; verify through
+the read-back, never retry on silence.
 
 Verify afterward that `closingIssuesReferences` equals the derived set —
 not merely non-empty. Several issues link by passing several issue ids in
@@ -136,6 +160,12 @@ that forced it; relinking without one is a silent metadata edit.
 gh pr view "$N" --repo "$R" --json number,title,labels,assignees,\
 milestone,reviewRequests
 ```
+
+Read back **every** class from one call and compare each field to what you
+wrote. Labels and assignees land through `gh pr edit`; the milestone goes
+through a different endpoint and can silently miss while the others succeed.
+A read-back that shows `milestone=null` means triage is not done — fix it,
+then re-read, before reporting.
 
 ### 7. Reword / body↔diff reconciliation
 
