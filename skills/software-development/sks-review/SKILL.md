@@ -4,7 +4,7 @@ description:
   "Use when reviewing code, a diff, or a PR: route the org-repo pass (YAGNI
   lens, security scan, issue cross-check) or the upstream NixOS/nixpkgs PR
   review strategy."
-version: 0.6.0
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -22,6 +22,7 @@ metadata:
       - sks-pr-resolve
       - sks-land
       - sks-pr
+      - sks-edit
       - sks-context
 platforms:
   - linux
@@ -105,6 +106,18 @@ assumption memory already covers the area.
 - (3) root cause not symptom — fix where all callers route through, not in the
   one path the ticket named;
 - (4) test strategy present and owned by the right unit?
+
+**2b — Decoherence check.** Per change, ask two questions
+(distilled from [The Decoherence Trap](https://maevyn.codes/decoherence)):
+does the diff touch a system with two or more coexisting paradigms for the
+same concern (async styles, config layers, data-access paths), and does it
+add a new way to do something the system already does? Either yes → the
+finding is `important`: extend the dominant paradigm or finish the migration
+in this change — a third way, or a deepened minority patch, raises the cost
+of every later change even when it works locally. A compat shim inside the
+blast radius is the same finding: remove it here, not "later". Not a review
+blocker when the change IS the migration step — judge by whether the count
+of coexisting paradigms goes down.
 
 Apply the laziest-fix-that-works ladder. Deliberate corner-cuts found here
 carry a `ponytail:` comment (ceiling + upgrade path).

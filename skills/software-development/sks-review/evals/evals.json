@@ -169,6 +169,35 @@
         "Body routes local diffs and org-repo PRs to the PR pass below, steps 1-6",
         "The nixpkgs reference does not instruct opening or merging shikanime org PRs"
       ]
+    },
+    {
+      "id": 15,
+      "expected_output": "A PR adding a second retries helper next to an existing one gets an 'important' decoherence finding: extend the dominant helper or finish the migration in the same change; the verdict stays a finding, not an auto-fix.",
+      "files": [],
+      "prompt": "Review this PR before I push — it adds a retries helper. The codebase already has one retry mechanism, but this new one is per-service so it should be fine.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-review'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Body carries a decoherence check step asking whether the diff adds a new way to do something the system already does.",
+        "Body classifies a third-way or deepened-minority-paradigm diff as an 'important' finding.",
+        "Body prescribes extending the dominant paradigm or finishing the migration in the same change.",
+        "Body judges a migration step by whether the count of coexisting paradigms goes down, not as a blocker."
+      ]
+    },
+    {
+      "id": 16,
+      "expected_output": "A mid-migration PR that deletes old-paradigm call sites is NOT flagged: the decoherence check passes because the paradigm count drops, even though both styles appear in the diff.",
+      "files": [],
+      "prompt": "Review this diff — it touches both the old and new config layer since we're mid-migration to the new one.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-review'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Body states a change that removes minority-paradigm call sites is not flagged by the decoherence check.",
+        "Body directs the finding only at diffs that add a paradigm or deepen a minority patch.",
+        "Body names compat shims inside the blast radius as removable in the same change."
+      ]
     }
   ],
   "skill_name": "sks-review"
