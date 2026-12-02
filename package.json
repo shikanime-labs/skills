@@ -20,11 +20,6 @@
   "agents": {
     "skills": [
       {
-        "name": "cpn-release-patch",
-        "description": "Use when backporting the commits between two release tags onto a hotfix branch in <org>/<repo>: find the patch milestone and duplicate those commits onto the tag with jj.",
-        "path": "skills/devops/cpn-release-patch"
-      },
-      {
         "name": "sks-adversarial",
         "description": "Use when probing uncertain results in a disposable sandbox — large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change.",
         "path": "skills/autonomous-ai-agents/sks-adversarial"

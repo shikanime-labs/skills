@@ -1,9 +1,9 @@
 # Agent Workflow
 
-This catalog ships 49 skills. One of them, cpn-release-patch, serves the cloud-
-pi-native org. The other 48 carry the sks- prefix and share one doctrine from
-sks-context. This document maps those 48 by concern so an agent can reach the
-right skill without loading the whole catalog.
+This catalog ships 48 skills. Every one carries the sks- prefix and
+shares one doctrine from sks-context. This document maps those 48 by
+concern so an agent can reach the right skill without loading the
+whole catalog.
 
 ## Loading levels
 
