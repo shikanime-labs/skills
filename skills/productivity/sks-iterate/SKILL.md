@@ -4,7 +4,7 @@ description:
   "Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work."
-version: 0.3.1
+version: 0.3.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -232,6 +232,11 @@ ask, with the evidence gathered so far and the card it holds:
   finding, its evidence and the work it may derive, then ask whether to
   derive it. A steer the user asked for is not a finding: it is already
   decided.
+
+A decoherence signature stops the card, not the budget: when a unit's
+ledger keeps growing because each fix reveals a new locally-valid
+fix, stop and re-scope through `sks-plan`'s incoherence gate instead
+of iterating inside the maze.
 
 Do not stop for anything a read of the board, the plan, or the issue ledger
 can settle: resolve it and continue. A check-in that needs no answer is not
