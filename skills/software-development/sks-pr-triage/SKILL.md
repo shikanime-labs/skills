@@ -140,8 +140,8 @@ invalid on it. A blank/`null` result is the success payload; verify through
 the read-back, never retry on silence.
 
 Verify afterward that `closingIssuesReferences` equals the derived set —
-not merely non-empty. Several issues link by passing several issue ids in
-one `addCloseIssueReferences` call; a link that no longer holds (the PR was
+not merely non-empty. One call links one issue to many PRs; several issues
+link by one call per issue. A link that no longer holds (the PR was
 requalified onto another issue, or duplicates one already covered) unlinks
 with the same input shape:
 
