@@ -2,7 +2,7 @@
 name: sks-audit-alertmanager
 description:
   "Use when auditing active Alertmanager alerts: enumerate alertname, labels, annotations with state==active."
-version: 0.1.0
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -31,4 +31,6 @@ HTTP API is a different surface — when it is OIDC-only with no API-key path,
 read the vm* APIs instead, never scraping dashboards.
 
 Deep-dive commands: read `references/alertmanager.md` when querying
-Alertmanager alerts for the org.
+Alertmanager alerts for the org. The closure-regression read — matching
+recently closed tracking issues against active alerts — lives there too;
+run it whenever the audit enumerates alerts.
