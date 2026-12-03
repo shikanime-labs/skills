@@ -1,0 +1,109 @@
+---
+name: sks-humanize
+description:
+  "Use when prose reads as AI output — strip the tells and restore a
+  human voice."
+version: 0.1.0
+author: Automata
+license: Apache-2.0
+metadata:
+  hermes:
+    tags:
+      - writing
+      - editing
+      - voice
+      - anti-ai-slop
+    related_skills:
+      - sks-edit-text
+      - sks-edit-github-text
+      - sks-comment
+      - sks-pr
+platforms:
+  - linux
+  - macos
+  - windows
+---
+
+# Natural Voice
+
+Remove the signs of AI-generated text from voice-led prose and restore
+a human voice. The tells exist because a language model picks the
+statistically likely completion, so the same patterns show up
+everywhere: inflated significance, formulaic structure, uniform rhythm.
+
+This skill splits scope with `sks-edit-text`: that skill owns sentence
+content under STE, and its AI-tells step carries the content and
+language tell lists — inflated significance, promotional language,
+weasel attribution, negative parallelism, superficial -ing clauses,
+chat artifacts, reassurance kickers, opener tics. This skill owns the
+voice plane: calibration, style, and rhythm, plus the self-audit. Do
+not apply STE and this skill to the same passage.
+
+## When to Use
+
+- Rewrite a draft — release notes, blog post, docs intro, announcement,
+  summary — so it does not read as LLM output.
+- The user asks to humanize, de-slop, or de-AI text.
+- Review prose for AI tells before publishing.
+- Match the author's voice in text you produce, given a sample.
+
+Not for procedural instructions, runbooks, or error messages: those
+belong to `sks-edit-text` under STE rules. Not for code: comments obey
+`sks-edit-text` references/comment-policy.md.
+
+## Procedure
+
+1. **Calibrate the voice first when a sample exists.** Read the sample
+   and note sentence-length rhythm, word-choice register, punctuation
+   habits, and transition style. Swap the sample's patterns in: short
+   sentences stay short, casual words stay casual. No sample: use a
+   plain direct voice.
+2. **Run the tell pass.** Apply `sks-edit-text` step 4, Remove the AI
+   tells, and the vocabulary step's filler substitutions. In this
+   skill's lane sit the style tells: em dashes become commas, periods,
+   or parentheses; mechanical boldface drops to first use or nothing;
+   headings are sentence case; decorative emojis and curly quotes go.
+3. **Fix the rhythm tells.** Drop forced metaphors, punchy fragment
+   kickers, rhetorical questions answered immediately, and a uniform
+   sentence length that survives every other fix.
+4. **Restore voice.** Vary sentence length. Report the facts, then
+   react to them. Use first person where it fits and name the feeling
+   instead of writing concerning. Keep a concrete tangent when it
+   earns its place.
+5. **Run the self-audit.** Reread the draft asking what still reads as
+   AI-generated, fix every answer, then deliver the rewrite. Never
+   overwrite silently: show the changed sections.
+
+Each step is done when its tells are gone from the draft and the
+self-audit pass has run on the final version.
+
+## Pitfalls
+
+- **Clean but voiceless is still a tell.** Uniform sentence length, no
+  opinions, and no first person read as AI even with zero vocabulary
+  tells. Vary rhythm and take a position.
+- **Stripping into telegraph style.** De-slopping is not shortening.
+  Subjectless fragments read as showmanship. Write full sentences with
+  varied length.
+- **Erasing the author instead of the machine.** A sample's tics and
+  tangents are voice, not slop. Keep them; strip the statistically
+  likely phrasing.
+- **Touching the untouchables.** Code, commands, quoted errors, and
+  identifiers stay byte-identical to the source, same as in
+  `sks-edit-text`.
+
+## Verification
+
+- No inflated significance, promotional language, chat wrappers, or
+  reassurance kickers remain; `sks-edit-text` step 4 lists the full
+  set.
+- Sentence lengths vary and every sentence carries a subject and verb.
+- Voice-sample patterns are present when a sample was given.
+- Code, quotes, and identifiers are byte-identical to the source.
+
+## See also
+
+- `sks-edit-text` — STE rules and the AI-tells step this skill routes
+  through.
+- `sks-edit-github-text` — prose mechanics for GitHub surfaces.
+- `sks-pr`, `sks-comment` — the GitHub surfaces where this prose ships.

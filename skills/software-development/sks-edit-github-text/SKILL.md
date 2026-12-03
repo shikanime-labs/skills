@@ -4,7 +4,7 @@ description:
   "Use when writing any GitHub text in the target org's repos — commit
   message, issue or PR body, discussion RFC, review or issue comment. Owns
   shared prose rules."
-version: 0.3.0
+version: 0.3.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -15,6 +15,7 @@ metadata:
     related_skills:
       - sks-commit
       - sks-comment
+      - sks-humanize
       - sks-issue
       - sks-pr
       - sks-discussion
@@ -71,6 +72,12 @@ update/rectification — and hands its prose rules here.
   reference, so the displayed text is clickable; a shorter descriptive label
   is fine when clearer. Placeholder and template URLs (`<org>`, `OWNER/REPO`,
   `<host>`) and URLs that are part of a command or config stay literal.
+- **Voice pass on voice-led prose**: a draft meant to persuade or
+  announce — release notes, announcements, summaries, docs intros —
+  passes through `sks-humanize` before delivery: strip the AI tells,
+  restore a human voice. Every skill's end-of-loop final message runs
+  the same pass through `sks-tldr`. Technical instructions stay under
+  `sks-edit-text`.
 - **Terse, conclusion first**: lead with the conclusion, back it with cited
   evidence, stop. Never wrap an aside in parentheses — prose, bullets, or
   command comments alike; restate it as its own sentence or cut it. The
