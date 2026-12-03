@@ -52,19 +52,13 @@ eviction-floor proximity from vmselect:
 - Floor-class memory audits read `memory.current`/`unevictable` from the
   pod cgroup (or `container_memory_usage_bytes`), never `kubectl top`:
   cgroup workingset (`stats-summary` `workingSetBytes`) excludes locked
-  file-backed memory, so a pod holding 63 GiB of mlock'd mmap'd weights
-  reports 3.6 GiB.
-- amdgpu GTT (~17 GiB per engine on Strix Halo) is charged to no cgroup
-  at all — only the engine self-reports it.
+  file-backed memory. See `references/reserve-efficiency.md` for the
+  worked example and scale.
+- amdgpu GTT is charged to no cgroup at all — only the engine
+  self-reports it.
 - Report reserved-vs-measured drift per node class alongside the
-  existing request-vs-usage drift.
-
-Fleet baseline measured 2026-12-03: Strix Halo GPU hosts (kushira,
-sashina) hold 9 GiB reserved against 1.7-2.5 GiB actual —
-over-provisioned, ~2.5 GiB reclaimable, eviction floor kept (kushira
-breached it at 0.59 GiB); 16 GiB hosts (ashira, manash, nalsha) hold
-2 GiB reserved against 2.3-4.3 GiB actual — under-provisioned, chronic
-0.11-0.65 GiB minima; SD-card hosts run similar drift.
+  existing request-vs-usage drift. The measured fleet baseline lives in
+  `references/reserve-efficiency.md`; refresh it at each audit pass.
 
 Completion check: both axes carry recorded values per cluster, each finding
 stating which axis it attacks and the evidence command behind it. Pitfalls:
