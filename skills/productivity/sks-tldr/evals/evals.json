@@ -2,30 +2,31 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Emits the fixed report block: H1 title, objective summary ending in the status word, four sections, pasted evidence, and a Next Steps line that names every unmet acceptance item instead of a bare ratio.",
+      "expected_output": "Emits the session-reply block: H1 title, objective summary ending in the status word, Result, Evidence, References — and hands the follow-ups to the clarify prompt instead of a Next Steps section.",
       "files": [],
       "prompt": "The sweep over all 14 org repos just finished — give me the wrap-up.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-tldr'",
         "Frontmatter license field is 'Apache-2.0'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
-        "Body states the block as one title with the summary under it, then four sections: Result (a DoD checkbox checkpoint), Evidence, Next Steps, References",
+        "Body decides the block's form by destination: a session reply renders Result, Evidence and References, and the clarify prompt carries the Next Steps",
         "Body restricts the status word to 'DONE', 'PARTIAL', 'BLOCKED', 'FAILED'",
         "Body treats pasted command output or a URL as the Evidence",
         "Result is a checkpoint of the definition of done, one checkbox per item, and unchecked items carry the reason",
-        "Body keeps the References header and writes 'None.' when none",
-        "Body names a loop that refused or reshaped work on coherence grounds in the block"
+        "A landing loop's Result checkpoints the landing gates: CI green, head pinned, merge state read back",
+        "Body reads every Reference link back before the block ships",
+        "Body keeps the References header and writes 'None.' when none"
       ]
     },
     {
       "id": 2,
-      "expected_output": "Lands the block at the right destination for an issue-tied loop, with Next Steps naming the unmet acceptance criteria and BLOCKED carrying a recovery path as the first Next Step.",
+      "expected_output": "Lands the block at the right destination for an issue-tied loop, keeping the Next Steps section because the destination is written.",
       "files": [],
       "prompt": "Wrap up the root-cause loop on the flaky e2e spec and tell me where the finding lands.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-tldr'",
         "Body routes an issue report to an issue comment, a PR report to the body tail, a delegated child report to the task summary, and a report with nothing landed to the session reply",
-        "Body requires Next Steps to name every acceptance item that did not land, and 'BLOCKED' to carry a recovery path as the first Next Step, never filed as 'PARTIAL'"
+        "Body requires Next Steps on a written destination to name every acceptance item that did not land, and 'BLOCKED' to carry a recovery path as the first Next Step"
       ]
     },
     {
@@ -41,15 +42,15 @@
     },
     {
       "id": 4,
-      "expected_output": "Closes the loop by presenting the pending follow-ups as pickable suggestions through the clarify tool, recommended step first, instead of trailing plain-text prose.",
+      "expected_output": "Closes the loop by making the clarify prompt the Next Steps section itself: action-phrased choices with pinned identifiers, recommended first, capped at four.",
       "files": [],
       "prompt": "The batch loop just wrapped with two pending follow-ups — close it out and tell me what to run next.",
       "assertions": [
-        "Body finishes a session reply loop by presenting Next Steps as follow-up suggestions through 'clarify'",
-        "Body presents them as one question, one choice per step, the recommended step first",
-        "Body caps the choices at four and keeps overflow in the block",
+        "On a session reply the clarify prompt is the Next Steps section, not a second copy of it",
+        "Each choice is phrased as the action with its pinned identifiers, the recommended step first",
+        "Body caps the choices at four and keeps overflow in prose",
         "Body leaves the free-text row so the operator can steer anywhere else",
-        "Body ends the loop without a prompt when Next Steps is 'None.'",
+        "Nothing left ends the loop without a prompt",
         "Body requires the handoff to be the tool call, not prose"
       ]
     }
