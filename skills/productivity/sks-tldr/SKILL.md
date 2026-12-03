@@ -4,7 +4,7 @@ description:
   "Use when ending any agent work loop — investigation, dev unit, batch, or
   delegation fan-out: emit the fixed report block so status, evidence, and
   handoff stay uniform across parallel tasks."
-version: 0.4.2
+version: 0.4.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -122,6 +122,13 @@ of this skill; a repo/org template never changes this chat-side block.
    that read as missing data at assembly.
 3. Destination: issue → comment; PR → body tail; delegated child → task
    summary; nothing landed → session reply.
+   A register script that dies MID-RUN (an unquoted heredoc delimiter, a
+   failing command under `set -e`) leaves a partial file on disk — the
+   next run must start from `: > "$OUT"` so every line is from the same
+   pass, and the assembler must treat a file whose line count is short of
+   the DoD walk as a failed run, not a source of partially-cited figures.
+   Tail-only debugging (`| tail -8`) hides WHERE it died — run it bare, or
+   with `bash -x` when silent, and read the full file after.
 4. Fan-out: a child block is a claim, not proof. Re-run the gates yourself,
    then emit one block per unit.
 5. **Run the verification suite before the block leaves scratch**: one
@@ -130,6 +137,13 @@ of this skill; a repo/org template never changes this chat-side block.
    continuation from a bad wrap), zero credential-shaped strings.
    A `DONE` with an unchecked Result item is `PARTIAL` — the status word
    follows the checkbox column, not the headline.
+6. **Finish on the `clarify` tool.** When the destination is a session
+   reply, present the Next Steps as follow-up suggestions through
+   `clarify`: one question, one choice per step, the recommended step
+   first. The tool caps choices at four — longer lists keep the overflow
+   in the block and prompt with the top four; the tool's own free-text
+   row lets the operator steer anywhere else. `Next Steps: None.` ends
+   the loop without a prompt.
 
 ## Pitfalls
 
@@ -146,6 +160,13 @@ of this skill; a repo/org template never changes this chat-side block.
   duplicated trailer) found during the register sweep is an unchecked Result
   item with its name — not a footnote, and not repaired by rewriting
   `main`. Disclose it; the operator decides.
+- "Pushed" is not "landed" until the pushed TREE was read back through the
+  API — a push whose client output says rejected can have landed anyway, and
+  a branch that moved under you can hold a stale or conflict-marked file.
+  Before the block, verify the final tree state per file (content markers
+  absent, expected anchors present, sizes sane), not just the ref sha.
+- A plain-text "what next?" instead of a `clarify` prompt drops the pickable
+  suggestions — the handoff is the tool call, not prose.
 
 ## Verification
 
