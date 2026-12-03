@@ -4,7 +4,7 @@ description:
   "Use when writing or revising technical English — docs, runbooks, commits,
   PR and issue bodies, error messages — under ASD-STE100 Simplified Technical
   English rules."
-version: 0.2.0
+version: 0.2.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -100,6 +100,16 @@ In strict mode, state that full compliance needs the official dictionary.
      deploy, merge. Do not verb a noun or noun a verb: send the event to
      the webhook, never webhook the event.
    - American spelling.
+   - Replace the usual filler before rewriting: leverage and utilize
+     become use, in order to becomes to, prior to becomes before,
+     enables you to becomes you can, due to the fact that becomes
+     because. A word that carries no fact — robust, powerful,
+     comprehensive, seamlessly, it is worth noting that — is deleted,
+     not replaced. Keep the word when the domain uses it as a technical
+     term, as in robust mutex. Gracefully handles becomes a statement
+     of what the thing does: retries three times, then stops. out of
+     the box becomes with no extra configuration, under the hood
+     becomes internally, e.g. becomes for example.
 
 3. **Apply the structural rules.**
 
@@ -127,14 +137,34 @@ In strict mode, state that full compliance needs the official dictionary.
      risk. CAUTION: Do not use the `--force` flag against production.
      The flag deletes rows that do not match the source.
 
-4. **Leave the untouchables exact**, even when they break vocabulary
+4. **Remove the AI tells before delivery.** These patterns mark text
+   as machine-written; each fix states the fact instead.
+
+   - Inflated significance and promotion: serves as, testament,
+     pivotal, underscores its importance, vibrant, boasts, nestled.
+     Write what the thing is with is and has.
+   - Weasel attribution: experts argue, industry reports. Cite one
+     source or drop the claim.
+   - Negative parallelism: not only X but Y becomes one statement. A
+     forced triad keeps its one or two real items.
+   - Superficial -ing clauses: highlighting, reflecting, showcasing.
+     State the fact plainly.
+   - Chat artifacts: I hope this helps, let me know, compliments for
+     the reader. Delete them. A conditional instruction keeps its
+     request: If the build fails, let me know stays.
+   - Reassurance kickers: and that's okay. Make the point and stop.
+   - Opener tics: So, Look, Interestingly, Crucially. Start with the
+     substance.
+   - A generic positive ending becomes the concrete next fact.
+
+5. **Leave the untouchables exact**, even when they break vocabulary
    rules: code, inline code, identifiers, commands, flags, file paths,
    quoted errors and log lines, product names, config keys. In word
    counts, quoted text, numbers with units, identifiers, and hyphenated
    words each count as one word, so a long flag does not blow the
    sentence budget.
 
-5. **Run the self-check before delivery.**
+6. **Run the self-check before delivery.**
 
    - Count words in the longest sentences. Split anything over the
      class limit.
@@ -143,6 +173,8 @@ In strict mode, state that full compliance needs the official dictionary.
    - Search for every if and when. Each opens its sentence, before the
      command.
    - Search for the check verbs you did not pick in step 2.
+   - Search for the tell vocabulary from step 4: serves as, boasts,
+     not only, I hope this helps.
 
 Each step is done when its artifact sits in the draft: the classification
 marked, the vocabulary fixed, the rules applied, the untouchables verified,
