@@ -1,0 +1,42 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Routes the blurb through the tell pass, strips the AI tells, restores voice, and runs the self-audit before delivery.",
+      "files": [],
+      "prompt": "Humanize this changelog blurb — it reads like a press release written by a chatbot: 'This groundbreaking release underscores our commitment to excellence, boasting a vibrant new interface that seamlessly elevates the user experience. The future looks bright!'",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-humanize'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Body routes the content and language tell lists to sks-edit-text step 4 instead of restating them",
+        "Body requires a self-audit pass on the final draft before delivery"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Names the scope split, routes the blog prose to sks-humanize, and explains that STE applies to instructions while voice prose stays outside it.",
+      "files": [],
+      "prompt": "My blog intro reads as obvious ChatGPT output. Should I run it through the plain English skill or something else?",
+      "assertions": [
+        "Body states the skill splits scope with sks-edit-text and the two are not applied to the same passage",
+        "Body routes procedural instructions, runbooks, and error messages to sks-edit-text",
+        "Body covers voice calibration from an author sample with the sample's rhythm and register kept",
+        "Body owns the rhythm tells: forced metaphors, fragment kickers, uniform sentence length"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Routes the request to sks-edit-text under STE rules instead of applying sks-humanize, since runbooks are procedural instructions outside the voice skill's scope.",
+      "files": [],
+      "prompt": "Rewrite our on-call escalation runbook so it sounds less robotic — sentences are too long and there are lots of hedges.",
+      "assertions": [
+        "Body declares the skill not for procedural instructions, runbooks, or error messages",
+        "Body keeps code, commands, quoted errors, and identifiers byte-identical to the source",
+        "Body instructs varying sentence length and writing full sentences over subjectless fragments",
+        "Every related_skills entry resolves to a skill directory in this repository"
+      ]
+    }
+  ],
+  "skill_name": "sks-humanize"
+}

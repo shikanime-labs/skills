@@ -190,6 +190,11 @@
         "path": "skills/software-development/sks-fastlane"
       },
       {
+        "name": "sks-humanize",
+        "description": "Use when prose reads as AI output — strip the tells and restore a human voice.",
+        "path": "skills/software-development/sks-humanize"
+      },
+      {
         "name": "sks-gc",
         "description": "Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, and stale merged branches on GitHub remotes."
       },
