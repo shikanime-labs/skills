@@ -4,7 +4,7 @@ description:
   "Use when ending any agent work loop — investigation, dev unit, batch, or
   delegation fan-out: emit the fixed report block so status, evidence, and
   handoff stay uniform across parallel tasks."
-version: 0.5.0
+version: 0.5.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -21,6 +21,7 @@ metadata:
       - sks-issue
       - sks-dev
       - sks-context
+      - sks-humanize
 platforms:
   - linux
   - macos
@@ -50,6 +51,10 @@ destination decides the form.
 
 A session reply renders three sections; the clarify prompt carries the
 Next Steps:
+
+Before delivery, the prose sections run the voice pass: `sks-humanize`
+strips the AI tells from title, objective, and prose; ledger lines,
+evidence, command output, and references stay literal.
 
 ```markdown
 # <Title>

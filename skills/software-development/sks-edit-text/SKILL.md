@@ -4,7 +4,7 @@ description:
   "Use when writing or revising technical English — docs, runbooks, commits,
   PR and issue bodies, error messages — under ASD-STE100 Simplified Technical
   English rules."
-version: 0.2.2
+version: 0.2.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -14,6 +14,7 @@ metadata:
       - documentation
       - asd-ste100
     related_skills:
+      - sks-humanize
       - sks-comment
       - sks-edit-github-text
       - sks-commit
@@ -62,7 +63,8 @@ references/<file>.md.
 - Check existing text for STE compliance instead of rewriting it.
 
 Not for marketing copy, blog voice, or brand writing: STE deletes
-persuasion by design. Say so and offer it for the docs instead.
+persuasion by design. Say so and offer it for the docs instead; the
+voice-led rewrite itself routes to `sks-humanize`.
 
 Two modes:
 
