@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   plain gh pr merge or direct push."
-version: 0.10.8
+version: 0.10.9
 author: Automata
 license: Apache-2.0
 metadata:
@@ -98,6 +98,12 @@ tool for the unit you already have.
 
 Never skip triage (ledger unsettled), review, or the draft→ready flip
 (`sks-pr-ready`).
+
+Track the unit in the harness todo toolset (`todo_list`): one entry per
+lifecycle phase, marked complete only when the phase's gate has passed and
+the phase's work is done, and marked skipped when the phase does not apply
+(e.g. phase 0 on an already-converged discussion) — the todo list is the
+execution record; status prose only reports outcomes.
 
 ## Removing a producer: enumerate its consumers first
 

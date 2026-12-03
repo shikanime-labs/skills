@@ -12,7 +12,8 @@
         "Body contains at least one '##' heading",
         "Body enforces issue-first discipline before branching",
         "Body lists ordered lifecycle phases with gates",
-        "Body forbids skipping triage or code review"
+        "Body forbids skipping triage or code review",
+        "Body requires tracking lifecycle phases in the harness todo toolset"
       ]
     },
     {
