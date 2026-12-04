@@ -6,8 +6,7 @@ Usage:
     python ghretry.py out.json issue edit 3391 --repo R --type Bug
 
 Success: gh stdout lands in OUTFILE, exit 0. Exhausted: last stderr printed
-to stderr, exit 1 — never silent. Invoke via `python <path>` (may lack the
-execute bit).
+to stderr, exit 1 — never silent.
 """
 
 import subprocess
@@ -23,7 +22,7 @@ def main() -> int:
     gh_args = sys.argv[2:]
     err = b""
     for attempt in range(1, 7):
-        proc = subprocess.run(["gh", *gh_args], capture_output=True)
+        proc = subprocess.run(["gh", *gh_args], check=False, capture_output=True)
         if proc.returncode == 0:
             with open(out, "wb") as f:
                 f.write(proc.stdout)
