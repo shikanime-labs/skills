@@ -1,4 +1,4 @@
-# Extra landing-gate rules
+# Extra Landing-Gate Rules
 
 Deep-dive rules for the pre-merge gates in `landing-gates.md`: the
 last-push approval wall, ruleset and status-check diagnosis, PR-body

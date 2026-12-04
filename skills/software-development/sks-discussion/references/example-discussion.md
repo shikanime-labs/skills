@@ -1,4 +1,4 @@
-# Example discussion body (pre-issue RFC)
+# Example Discussion Body (Pre-Issue RFC)
 
 ```markdown
 ## Context

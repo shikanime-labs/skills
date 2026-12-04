@@ -1,4 +1,4 @@
-# Org stack conventions (shikanime)
+# Org Stack Conventions (Shikanime)
 
 Auth trust-boundary checks to add on top of `security-scan.md` when the
 repo under review uses the org stack:

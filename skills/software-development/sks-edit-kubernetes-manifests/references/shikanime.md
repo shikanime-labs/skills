@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 Read this when authoring manifests in a shikanime-org repo. The skill body
 is generic; these are the org instantiations.

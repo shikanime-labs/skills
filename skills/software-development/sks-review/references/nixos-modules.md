@@ -1,4 +1,4 @@
-# NixOS-module repo checks
+# NixOS-Module Repo Checks
 
 These checks cover the NixOS-module repos (knix, machines, manifests
 class) that dominate the org's review queue; the generic pass misses

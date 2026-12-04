@@ -1,4 +1,4 @@
-# Wiki sync on landing
+# Wiki Sync on Landing
 
 Mechanics for the post-merge wiki step: existence probes, staleness
 discovery, and the author/signing walls on wiki and plain repos.

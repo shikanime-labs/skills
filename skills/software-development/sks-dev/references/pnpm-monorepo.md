@@ -1,4 +1,4 @@
-# pnpm / TypeScript monorepo pitfalls (websites, fade, accounts lineage)
+# pnpm / TypeScript Monorepo Pitfalls (Websites, Fade, Accounts Lineage)
 
 ## devenv is unusable from a `git worktree`
 

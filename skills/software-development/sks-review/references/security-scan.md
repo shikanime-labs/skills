@@ -1,4 +1,4 @@
-# Security Scan (added lines only)
+# Security Scan (Added Lines Only)
 
 Run against the staged/working diff. Any match is `blocking` — reported, not
 fixed (reviewer never patches). The shikanime trust-boundary lessons are

@@ -1,4 +1,4 @@
-# Verify the PR body's repo-state claims
+# Verify the PR Body's Repo-State Claims
 
 Every claim in the body about the repo OUTSIDE the diff ("X no longer
 holds a copy", "callers migrated", "no stale references") is unverified

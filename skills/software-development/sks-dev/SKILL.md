@@ -371,7 +371,7 @@ Deep recipes live in `references/`; read the file when its condition fires:
   mine-a-revert backport, re-applying a stale PR diff (reverts newer
   main as a rider), pathless `restore` wiping the whole tree, discarding an
   unpushed child, cross-branch parity check.
-- `references/manifests-git-commit-pitfalls.md` — any git-based repo
+- `references/git-commit-pitfalls.md` — any git-based repo
   (`manifests`): commit envelope (gitlint CC1), DU conflicts, autosquash
   duplicate subjects, polluted PRs, parallel agents on a shared checkout,
   staging only your hunks.

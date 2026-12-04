@@ -1,4 +1,4 @@
-# Hermes resync (sks-selfupdate companion)
+# Hermes Resync (sks-selfupdate Companion)
 
 Harness-specific resync paths for Hermes agents. The neutral flow lives in
 `SKILL.md` step 5; read this when the target agents run Hermes.

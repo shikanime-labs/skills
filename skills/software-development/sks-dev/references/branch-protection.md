@@ -1,7 +1,9 @@
-# Branch protection detection (rulesets, not classic)
+# Branch Protection Detection (Rulesets, not Classic)
 
 Loaded by `sks-dev` when probing whether `main` is protected, or a push or
-merge is rejected by protection:
+merge is rejected by protection.
+
+## Detect via rulesets
 
 - The classic endpoint
   `gh api repos/<org>/<repo>/branches/main/protection` returns 404 on
@@ -14,6 +16,8 @@ merge is rejected by protection:
   gh api repos/<org>/<repo>/rulesets/<id> -q '.rules[]'
   ```
 
+## Rules that bite
+
 - A `pull_request` rule with `require_code_owner_review` (an org
   "Landing protections" ruleset — org examples: `sks-context`) blocks
   self-approval — that is what forces
@@ -23,4 +27,4 @@ merge is rejected by protection:
 - Gitlint-enforced repos (org classes: `references/shikanime.md` when
   operating in a shikanime org): CC1 rejects any commit without
   `Signed-off-by` (full envelope:
-  `references/manifests-git-commit-pitfalls.md`).
+  `references/git-commit-pitfalls.md`).

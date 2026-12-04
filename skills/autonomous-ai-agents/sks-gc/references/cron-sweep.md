@@ -1,4 +1,4 @@
-# Automata cron sweep: apply pattern, script bugs, backlog
+# Automata Cron Sweep: Apply Pattern, Script Bugs, Backlog
 
 The daily GitHub cleanup cron for `shikanime-labs` / `shikanime-studio` /
 `cloud-pi-native`. The skill forbids deleting on the discovery pass and a
@@ -44,25 +44,12 @@ treat a non-zero rc from the open-PR listing as a repo-level SCANERR
 
 ## Known blocked backlog (re-check each run)
 
-- 2026-12-04: classify 85 rows (5 DELETE / 77 BLOCKED / 3 KEEP, 0
-  SCANERR); pending was EMPTY at start → 0 applied, 5 DELETE queued for
-  12-05 (machines fix/sd-card-hot-state#1792; manifests
-  repin-automata-bw#3487, blocky-nodelevel#3483,
-  blocky-ds-config-patch#3484, blocky-pod-network#3485). BLOCKED mix: 25
-  open-pr, 13 closed-unmerged<30d, 39 pushed<7d.
-- ghstack websites `gh/shikanime/30..45`: fully deleted as of the
-  2026-11-16 scan — no `gh/*` branches remain on websites; backlog
-  closed.
+Live queue state (pending deletes, per-run counts) lives in the operational
+state files, never here. Standing facts:
+
+- ghstack `gh/*` branches on websites were fully deleted 2026-11-16; no
+  `gh/*` backlog remains there.
 - Local git worktrees (plain-git repos use `git worktree add`, not jj):
   tracked in `pending_local_dirs.tsv`, dry-run one day before
-  `git worktree remove`. 2026-12-04 removed 2 queued CLEAN merged
-  worktrees (machines.hermesbump#1844, manifests.repin2#3617). Queue
-  now: manifests.prune-egress (CLEAN, PR#3486 CLOSED-unmerged 12-03 —
-  30d rule, re-check 2027-01-03). `machines.shim` (CLOSED#1836
-  unmerged, created 12-01) left — 30d rule.
-- Local sibling queue: `machines.rm-wakabox` still dirty report-only.
-  `console.main` fork checkout (yorha-operator/console, branch
-  fix/robot-convergence-regressions-main, last commit 11-27, no PR) —
-  recent work, not stale.
-- Local dirty canonicals: knix dirty = 2 untracked `.hermes-probe-a.nix`
-  probe files (report-only).
+  `git worktree remove`. Closed-unmerged worktrees wait the 30d rule
+  before removal; dirty ones stay report-only.

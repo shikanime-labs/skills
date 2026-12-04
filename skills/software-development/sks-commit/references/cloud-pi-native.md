@@ -1,4 +1,4 @@
-# cloud-pi-native commit rules (conventional + commitlint)
+# cloud-pi-native Commit Rules (Conventional + Commitlint)
 
 Load when committing in the cloud-pi-native/console repository.
 

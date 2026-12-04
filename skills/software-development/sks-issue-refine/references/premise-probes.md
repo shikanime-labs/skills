@@ -1,4 +1,4 @@
-# Premise probes (sks-issue-refine)
+# Premise Probes (sks-issue-refine)
 
 Offloaded from SKILL.md. The body's premises are claims to verify, not facts
 to inherit. Each section is the probe to run before accepting a premise or a

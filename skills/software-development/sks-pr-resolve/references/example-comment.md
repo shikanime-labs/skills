@@ -1,4 +1,4 @@
-# Example reconcile comment (concrete evidence)
+# Example Reconcile Comment (Concrete Evidence)
 
 When resolving a pertinent review thread with a fix, cite the diff or command
 output — not a prose summary.

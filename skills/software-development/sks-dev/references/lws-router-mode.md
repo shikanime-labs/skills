@@ -1,4 +1,4 @@
-# LWS (LeaderWorkerSet) + llama.cpp Router Mode
+# LWS (LeaderWorkerSet) + Llama.cpp Router Mode
 
 ## Contents
 

@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 - Scope: issues are opened in `shikanime-labs/*` / `shikanime-studio/*` only.
   Outside both orgs, confirm the target repo with the user first.

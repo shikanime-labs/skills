@@ -1,4 +1,4 @@
-# cloud-pi-native discussion specifics
+# cloud-pi-native Discussion Specifics
 
 Load when working in the cloud-pi-native/console repository.
 

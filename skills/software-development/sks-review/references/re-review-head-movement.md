@@ -1,4 +1,4 @@
-# Re-review requests and head movement
+# Re-Review Requests and Head Movement
 
 Deciding whether a re-requested review needs work: attribute the PR first,
 then compare the notification head sha against what was already reviewed —

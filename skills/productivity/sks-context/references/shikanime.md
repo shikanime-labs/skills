@@ -1,4 +1,4 @@
-# Shikanime org environment facts
+# Shikanime Org Environment Facts
 
 Environment facts for running the workflow family in shikanime repos
 (loaded by `sks-context` when operating in shikanime repos):

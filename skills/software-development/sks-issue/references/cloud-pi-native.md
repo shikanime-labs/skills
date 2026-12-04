@@ -1,4 +1,4 @@
-# Cloud-pi-native issue conventions
+# Cloud-pi-native Issue Conventions
 
 Load when working in the cloud-pi-native/console repository — these override
 the shikanime org defaults (English-only, shikanime templates) while the

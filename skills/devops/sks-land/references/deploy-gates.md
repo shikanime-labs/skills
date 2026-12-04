@@ -1,4 +1,4 @@
-# Deploy gates by landing type
+# Deploy Gates by Landing Type
 
 The post-merge acceptance procedure per landing type for this fleet. Read the
 matching section before claiming a landing deployed — merged is a claim, the

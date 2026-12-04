@@ -1,4 +1,4 @@
-# Plaintext-exposure audit in sops-wrapped files
+# Plaintext-Exposure Audit in sops-Wrapped Files
 
 Use when an issue or report claims plaintext secrets inside `.enc.*` files —
 especially in a public repo. Goal: verify live, root-cause the encryption gap,

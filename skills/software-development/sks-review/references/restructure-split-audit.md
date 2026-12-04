@@ -1,4 +1,4 @@
-# Large restructure/split PR audits
+# Large Restructure/Split PR Audits
 
 For PRs that split, merge, or relocate many skill/config dirs, lint and
 markdown checks do NOT catch the regressions that actually happen. Run

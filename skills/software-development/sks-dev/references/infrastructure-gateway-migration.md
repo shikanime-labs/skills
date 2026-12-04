@@ -1,4 +1,4 @@
-# Infrastructure ingress → Envoy Gateway migration (manifests repo)
+# Infrastructure Ingress → Envoy Gateway Migration (Manifests Repo)
 
 Recipe for replacing a `kind: Ingress` resource with the fleet Gateway plane,
 verified on `nishir-flux-webhook` / `telsha-webhook` (PR #2048).

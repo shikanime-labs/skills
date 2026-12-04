@@ -26,6 +26,8 @@ gh api graphql -f query='mutation($i:ID!,$s:ID!){ setIssueStatus(input:
 gh api repos/<org>/<repo>/issues/<N> --jq '{state, state_reason, status}'
 ```
 
+## Closing commands
+
 - **Not planned** — no milestone fit, out of scope, or explicitly decided
   against:
 

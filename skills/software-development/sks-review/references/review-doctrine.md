@@ -1,4 +1,4 @@
-# Review Doctrine (independent verdict)
+# Review Doctrine (Independent Verdict)
 
 The reviewer never verifies its own work. Two layers, both fail-closed:
 

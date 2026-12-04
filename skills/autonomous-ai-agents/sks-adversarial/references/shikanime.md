@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 Generic probing procedure; shikanime-org specifics:
 

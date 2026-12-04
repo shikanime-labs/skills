@@ -18,6 +18,9 @@ the triage skills route to.
 - Assignment is a role, not a claim of machine-routability: a
   discussion-participant assignee is correct even when the fix needs
   human credentials, hardware, or spending.
+
+## Reviewer and fields
+
 - Reviewer (PRs): fill-empty only — CODEOWNERS auto-assigns at
   opening; when a PR carries no request, `yorha-operator` unless they
   authored it, then another collaborator; skip if none works.

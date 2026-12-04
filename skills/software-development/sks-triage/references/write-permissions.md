@@ -1,4 +1,4 @@
-# Write-Permission Pre-flight
+# Write-Permission Pre-Flight
 
 Probe the account's repo role once per repo before the first write of any
 sweep — role is per-repo and never inferable from the org. A repo that

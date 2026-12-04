@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 Load when operating in a shikanime org (shikanime-labs / shikanime-studio):
 concrete repos, paths, and recipient specifics.

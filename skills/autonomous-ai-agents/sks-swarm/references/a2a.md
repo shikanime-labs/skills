@@ -1,4 +1,4 @@
-# A2A transport (Hermes)
+# A2A Transport (Hermes)
 
 Harness-specific A2A setup for Hermes agents. The routing doctrine lives in
 `SKILL.md`; read this when enabling or debugging A2A delivery.

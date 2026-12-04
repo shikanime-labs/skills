@@ -1,4 +1,4 @@
-# Example commit (repo: shikanime-labs/skills)
+# Example Commit (Repo: shikanime-labs/skills)
 
 ```text
 Document the PR seed mapping in sks-pr

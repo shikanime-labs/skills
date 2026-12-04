@@ -1,4 +1,4 @@
-# sks-async companion reference
+# sks-async Companion Reference
 
 Lazy-loaded detail for `SKILL.md` (not loaded at default skill load). Documents
 the DAG model, pitfalls, and the exact `delegate_task` payload shape for

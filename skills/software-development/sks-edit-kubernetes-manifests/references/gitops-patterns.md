@@ -44,26 +44,16 @@ run them before any CI wiring.
 ## Envoy SecurityPolicy gates (fleet pattern)
 
 Gate every admin-state `*.i.shikanime.studio` HTTPRoute with an Envoy
-`SecurityPolicy` (OIDC, issuer `https://accounts.i.shikanime.studio`):
-`targetRefs` on the app's HTTPRoute, `clientID` = app name,
-`clientSecret.name` = `<app>-oidc-client`, `redirectURL`
-`https://<host>/oauth2/callback`, scopes `openid`+`profile`, and
-`cookieDomain: i.shikanime.studio` — host-scoped cookies break the
-redirect round-trip. Copy the qbittorrent policy unless the backend needs
-forwarded identity claims; copyparty's `forwardIDToken` + `jwt` block is
-the extension template for those.
+`SecurityPolicy` (OIDC, issuer `https://accounts.i.shikanime.studio`).
+A gate is several moving parts and all land in ONE PR: the
+SecurityPolicy, the `<app>-oidc-client` `secretGenerator` in the overlay
+kustomization, and the authelia client registration inside the authelia
+configuration envelope. Forgetting the generator still renders cleanly but
+deploys a SecurityPolicy whose Secret never exists.
 
-A gate is three moving parts and all land in ONE PR: the SecurityPolicy,
-the `<app>-oidc-client` `secretGenerator` (`envs: <dir>/.enc.env`) in the
-overlay kustomization, and the authelia client registration inside the
-authelia configuration envelope. Forgetting the generator still renders
-cleanly but deploys a SecurityPolicy whose Secret never exists.
-
-Render-verify with `kubectl kustomize <overlay>` before committing:
-assert the SecurityPolicy binds the right HTTPRoute AND the generated
-Secret carries the `client-secret` key. Secret `data:` values are base64
-of the plaintext — assert on the base64 (or decode it first); the literal
-`ENC[` prefix only exists pre-encoding.
+Full recipe — SecurityPolicy shape, authelia client entry, envelope
+registration, render verification:
+`sks-edit-sops-secrets/references/authelia-oidc-gate.md`.
 
 ## Reviving an orphaned PR branch
 

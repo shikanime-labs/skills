@@ -1,6 +1,6 @@
 # Command Cheat-Sheet
 
-Scope and read the diff:
+## Scope and read the diff
 
 ```bash
 jj diff --stat                                   # scope + size
@@ -12,7 +12,9 @@ jj log -r '::@' -T 'commit_id ++ " " ++ description'   # commits in range
 
 Security scan (added lines): see `security-scan.md`.
 
-Tests / lint (skip silently if absent; only NEW failures block):
+## Tests and lint
+
+Skip silently if absent; only NEW failures block:
 
 ```bash
 python -m pytest --tb=no -q 2>&1 | tail -5         # Python
@@ -25,9 +27,10 @@ cargo clippy -- -D warnings 2>&1 | tail -10        # Rust lint
 which go && go vet ./... 2>&1 | tail -10            # Go vet
 ```
 
-Independent reviewer dispatch: see `review-doctrine.md`.
+## Post the review
 
-Post the review: see `inline-comments.md`.
+Independent reviewer dispatch: see `review-doctrine.md`.
+The comment payload shape: see `inline-comments.md`.
 
 ```bash
 gh pr view <N> && gh pr diff <N> --name-only       # PR context

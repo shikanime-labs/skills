@@ -50,10 +50,10 @@ never closes, dismisses, silences, acks, resolves, or re-triggers anything
 
 Org targets (orgs in scope, filing repos, cluster context, endpoints) live
 in `references/shikanime.md`; read it before the first sweep and when a
-target moved. The fleet ledger — known flappers, tracked findings,
-confirmed resolutions, unfiled carry-over, and gap candidates — lives in
-`references/fleet-ledger.md`; read it before dedup and append to it after
-every sweep.
+target moved. The fleet ledger — known flappers and standing gap
+candidates — lives in `references/findings-ledger.md`; read it before
+dedup. Live per-sweep findings and resolutions go to the operational
+state dir, never into the catalogued ledger.
 
 ## Procedure
 
@@ -67,7 +67,7 @@ every sweep.
    Every section names its completion check, and a quiet read is not a
    clean surface. A vantage that answers Forbidden or BadRequest on this
    fleet is read from another vantage or declared unreadable — probe once,
-   never retry-loop; `references/fleet-reads.md` lists which proxies are
+   never retry-loop; `references/monitoring-reads.md` lists which proxies are
    dead and what works instead.
 
 3. **Noise-filter conservatively.** Drop a class only when its section
@@ -81,7 +81,7 @@ every sweep.
    (repo+alert, object+reason, namespace/name), never on message text —
    flapping sources re-file every sweep otherwise. Tracked findings are
    listed in the report, never re-filed; known flappers in
-   `references/fleet-ledger.md` are dropped on sight, not re-verified.
+   `references/findings-ledger.md` are dropped on sight, not re-verified.
 
 5. **File each new finding** via `sks-issue`, then `sks-issue-triage` for
    labels and assignment. One issue per stable object, updated by later
@@ -136,7 +136,7 @@ deep-dive references:
   on this fleet (`services/proxy` Forbidden, `:8481` proxy BadRequest);
   org-level `/orgs/<org>/<type>/alerts` endpoints 404 with the current
   token — sweep per repo instead. Working vantages and fallbacks:
-  `references/fleet-reads.md`.
+  `references/monitoring-reads.md`.
 - Sweep-script and `gh` CLI traps (silent zero-sweeps, JSON shapes, cron
   approval blocks, secret scrubbing) and stale-branch remediation
   mechanics: `references/sweep-script-pitfalls.md`.

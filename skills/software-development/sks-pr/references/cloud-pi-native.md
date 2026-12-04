@@ -1,4 +1,4 @@
-# Cloud-pi-native PR conventions
+# Cloud-pi-native PR Conventions
 
 Load when opening a PR in a cloud-pi-native org repo — these override the
 shikanime org defaults (plain-English title, Why/What/References body) while

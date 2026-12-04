@@ -1,4 +1,4 @@
-# Replies on discussions
+# Replies on Discussions
 
 Load when reading, writing, updating, or moderating replies on a
 GitHub discussion — type `DiscussionComment`, node prefix `DC_`,

@@ -1,4 +1,4 @@
-# Fleet runtime notes
+# Fleet Runtime Notes
 
 Runtime quirks of landing on this fleet: DNS outages and the DoH path,
 rate-limit exhaustion, CI watcher scripting, `gh` API traps, clone-free

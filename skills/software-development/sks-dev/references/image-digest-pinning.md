@@ -1,4 +1,4 @@
-# Image digest pinning on a mixed-arch fleet (nishir)
+# Image Digest Pinning on a Mixed-Arch Fleet (Nishir)
 
 ## Contents
 

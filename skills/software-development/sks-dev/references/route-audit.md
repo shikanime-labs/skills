@@ -1,4 +1,4 @@
-# Route audit: hostname dupes, hostname split, forbidden annotations
+# Route Audit: Hostname Dupes, Hostname Split, Forbidden Annotations
 
 Run from the manifests repo root (adjust REPO below). Python 3, stdlib only.
 Detects, across all gateway route/annotation YAML:
@@ -8,6 +8,8 @@ Detects, across all gateway route/annotation YAML:
 2. Hostname split violations: `overlays/nishir/` patches must carry only
    `i.shikanime.studio`; `overlays/nishir-tailnet/` only `taila659a.ts.net`.
 3. Forbidden annotations (e.g. `tailscale.com/auth` added without intent).
+
+## Audit script
 
 ```python
 import re, subprocess, collections

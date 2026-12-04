@@ -1,4 +1,6 @@
-# Discussion create / update detail
+# Discussion Create / Update Detail
+
+## Create envelope
 
 Create or update via the `--input` envelope — **NOT** `-F variables=@file`
 (fails: `invalid value`):
@@ -9,6 +11,8 @@ Create or update via the `--input` envelope — **NOT** `-F variables=@file`
   "variables": { "r": "...", "c": "...", "t": "...", "b": "..." }
 }
 ```
+
+## Body shape
 
 Body shape: short — context, the open question(s), affected repos. No acceptance
 criteria, no tasklist (that is issue scaffolding). A discussion is a clean

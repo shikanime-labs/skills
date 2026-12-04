@@ -1,4 +1,4 @@
-# NixOS kernel option/patch pitfalls (nixos-hardware RPi kernels)
+# NixOS Kernel Option/Patch Pitfalls (nixos-hardware RPi Kernels)
 
 Verified on `shikanime-labs/machines` (fushi/minish RPi4,
 kernel `linux-rpi-6.18.34-stable_20260609`, nixos-hardware `raspberry-pi-4`).

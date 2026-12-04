@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 - `main` is branch-protected: one approval required. The normal landing
   path (`sks-land`) merges `gh pr merge --squash --admin` only after a

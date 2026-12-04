@@ -1,4 +1,4 @@
-# Shikanime org identities
+# Shikanime Org Identities
 
 - Operator identity and default active account: `shikanime`.
 - Agent identity for automation, pushes, and PR posts: `yorha-automata`.

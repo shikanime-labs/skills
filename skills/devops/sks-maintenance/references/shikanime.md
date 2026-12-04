@@ -1,4 +1,4 @@
-# Shikanime maintenance scope — sks-maintenance
+# Shikanime Maintenance Scope — sks-maintenance
 
 - Orgs: `shikanime-labs` and `shikanime-studio`; checkouts at
   `~/Source/Repos/github.com/<org>/<repo>`. The catalog checkout is the live

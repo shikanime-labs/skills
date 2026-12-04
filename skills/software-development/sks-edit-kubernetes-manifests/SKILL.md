@@ -54,7 +54,7 @@ CRDs), read `references/shikanime.md` when operating in a shikanime org.
 - Wiring or proving a schema-validation check (kubeconform) over rendered
   manifests, gating an admin-state HTTPRoute with an Envoy
   SecurityPolicy, reasoning about Flux GC/prune behavior, or reviving an
-  orphaned PR branch — read `references/fleet-patterns.md`.
+  orphaned PR branch — read `references/gitops-patterns.md`.
 
 Don't use for: the Nix side of a render flake — that is
 `sks-edit-nix`. sops-encrypted `.enc.*` files — that is
@@ -198,11 +198,11 @@ audits, image digest pinning, and infrastructure migrations live in `sks-dev`'s
   a port-forward proves nothing about the policy path.
 - **A configMapGenerator hash covers DATA only** — annotations/labels
   leave the suffix unchanged; flip a hash with a `literals:` entry and
-  verify by rendering (`references/fleet-patterns.md`).
+  verify by rendering (`references/gitops-patterns.md`).
 - **Flux GC prunes only inventory-listed objects** — a kubectl-created
   object with flux labels is never garbage-collected; check `spec.prune`
   - inventory before writing new prune plumbing
-  (`references/fleet-patterns.md`).
+  (`references/gitops-patterns.md`).
 - **One secretGenerator per sops envelope** — several `.enc.env` files in
   one generator collide on the `sops_*` metadata keys and the render
   fails; split per envelope and assemble at runtime.

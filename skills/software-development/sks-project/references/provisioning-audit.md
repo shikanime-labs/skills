@@ -1,4 +1,4 @@
-# Board provisioning and drift audit (rare paths)
+# Board Provisioning and Drift Audit (Rare Paths)
 
 Loaded by `sks-project` when no pertinent board exists for a family, or when
 auditing Status drift across a whole board. The main flow (resolve board,
