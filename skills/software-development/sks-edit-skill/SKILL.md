@@ -3,7 +3,7 @@ name: sks-edit-skill
 description:
   "Use when creating a brand-new skill or profile for a skills
   catalog: grounded body, evals, manifests, and ship through the dev workflow."
-version: 0.5.0
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -109,6 +109,24 @@ fails before review.
   carries `id`, `prompt`, `expected_output`, `files`, and 3-5 objective
   `assertions` gradeable without a human.
 - `.skillignore` containing `evals/` (the scanner skips fixtures).
+
+## References Coherence
+
+Every `references/*.md` in the catalog obeys:
+
+- **Header.** A `# Title Case` H1 — the step 3 rule — plus one intro
+  paragraph; give it `##` sections whenever the file carries multiple
+  topics. A short single-topic fact sheet may stay flat.
+- **Filename.** Topic-based kebab-case (`cron-sweep.md`), never host or
+  fleet names (`automata-cron.md`).
+- **No dated operational state.** Per-run queues, sweep logs, and dated
+  resolution lists live in operational state dirs, never in committed
+  skills. Evidence dates ("observed 2026-11-16") are fine.
+- **One recipe, one owner.** One file owns a procedure; a skill that
+  needs it carries a one-line pointer naming the owner — the graph
+  linking rule below, applied at file granularity.
+- **Repo-local skills.** `.agents/skills/<name>/SKILL.md` in an app repo
+  follows these same conventions as catalog skills.
 
 ## Procedure
 
