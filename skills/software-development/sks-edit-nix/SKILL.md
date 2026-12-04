@@ -2,7 +2,8 @@
 name: sks-edit-nix
 description:
   "Use when authoring or editing Nix in an org repo: nixfmt-sorted style,
-  single-use let bindings, no explanatory comments, YAGNI on new options."
+  single-use let bindings, no explanatory comments, YAGNI on new options,
+  flake-input pinning, and nix-eval proof."
 version: 0.3.0
 author: Automata
 license: Apache-2.0
@@ -20,6 +21,7 @@ metadata:
       - sks-dev
       - sks-review
       - sks-context
+      - automata-gh-auth
 platforms:
   - linux
   - macos
@@ -41,6 +43,8 @@ case the defaults already handle.
 - Writing or changing `.nix` in an org repo — profile modules, flake
   outputs, package wraps, kustomization renders, any Nix surface.
 - Deciding whether a new option, wrapper, or helper is worth adding.
+- Bumping, pinning, or overriding a flake input in `flake.lock`.
+- Proving a config change through `nix eval` before or after a PR merges.
 - Applying `nix fmt` and verifying the result did not corrupt a non-Nix file.
 
 Don't use for: editing the YAML/Kubernetes side of a manifests app — that is
@@ -73,7 +77,14 @@ the default stack does not already cover it:
   at the top of the file (`let json = pkgs.formats.json { };`) and reference
   `json.generate` — never an inline `pkgs.formats.json { }` at each use site
   and never a `(pkgs.formats.json { }).generate` parenthesized-access chain;
-  the repo style is `let ... in`, even for a single use site.
+  the repo style is `let ... in`, even for a single use site. This is a hard
+  floor: never drop to `builtins.toFile` + `builtins.toJSON`, even when a
+  module-scoped eval reports `pkgs` undefined. That error means the module
+  header does not bind `pkgs` — add it to the parameter set
+  (`{ config, lib, pkgs, ... }:`) and keep the idiom. The primitives render
+  byte-identical output but skip the format's validation and read as a style
+  regression; the eval failure is a header-args defect, not license to
+  downgrade.
 - **Module/function header** — the top-level parameter is `{ ... }:` when
   anything is bound (ellipsis catch-all, not `_:`), and when a file's
   top-level lambda binds nothing the header is dropped entirely:
@@ -100,7 +111,10 @@ surfaces that may already solve it, top down:
    `environment.etc."tmpfiles.d/*.conf".text`.
 2. **Options beyond the ones already known** — search before inventing:
    `nix eval .#nixosConfigurations.<host>.options`, or grep the nixpkgs
-   module sources for the resource about to be hand-rolled.
+   module sources for the resource about to be hand-rolled. Before adding a
+   raw `services.knix.manifests.<name>.content` entry, grep the pinned
+   input's module tree for an existing typed knob — procedure in
+   `references/pinned-inputs.md`.
 3. **Hand-written units, scripts, and copy logic** — last resort, only
    when no option composes what is needed.
 
@@ -188,13 +202,12 @@ not copy/sync machinery.
    itself violate the convention, and copying it verbatim re-ships the
    drift. Fold convention corrections into the SAME amend as the named
    edit — a second convention-only force-push costs a CI re-run and
-   reopens review for content nobody disputed. The fold itself, in jj: edit
-   in the fresh child (`@`), then `jj squash -u -t <bookmark>` to move `@`
-   into its parent. `-t` is the only form of `--into` this build accepts
-   (the long flag is rejected with a usage error), and `-r` and `-t` are
-   mutually exclusive — `jj squash -r @ -t X` fails, because `-r` means
-   "move only this commit" and `-t` means "move what sits on top". A
-   rebase rewrites the commit id, so re-sign (`jj sign -r <new-id>`) and
+   reopens review for content nobody disputed. The fold itself: machines-
+   class checkouts are plain git — amend the named commit with
+   `git commit --amend` and push with an explicit lease
+   (`git push --force-with-lease=<remote>/<branch>:<expected-sha>`);
+   identity and signing mechanics live in `automata-gh-auth`. An amend or
+   rebase rewrites the commit id, so re-sign the rewritten commit and
    re-verify through `commits/<sha>` `.commit.verification.verified`.
    Deleting a PRE-EXISTING comment that was attached to a line you moved or
    fused is part of the fold, not a regression: a comment that restated the
@@ -217,7 +230,8 @@ not copy/sync machinery.
 
    ```nix
    let
-     nixtar = builtins.head (builtins.filter (p: p.name == "nixtar") workstationPeers);
+     nixtar =
+       builtins.head (builtins.filter (p: p.name == "nixtar") workstationPeers);
      nixtarPeer = nixtar // { url = "https://nixtar.taila659a.ts.net:9900"; };
    in
    ```
@@ -309,6 +323,45 @@ discipline on manifests flakes) live in
 `references/repo-shapes.md` — read it when the repo could be either class
 and the edit touches sops wiring or rendered YAML.
 
+## Running nix on this host
+
+- The execute_code kernel does not carry `nix` on its PATH. Route `nix fmt`,
+  `nix flake lock`, and `nix eval` probes through the terminal tool with
+  the checkout as workdir; keep the file edits themselves in
+  patch/execute_code.
+- When `nix eval` dies with `database or disk is full` on a sqlite/packfile
+  under `~/.cache/nix/`, purge the fetch caches
+  (`rm -rf ~/.cache/nix/tarball-cache-v2`) and retry before investigating
+  the filesystem: the fetcher cache's git-pack writes hit ENOSPC
+  transiently, so `df` shows free space again by the time you look, and
+  the cache is pure cache — nix refetches everything it needs.
+
+## Flake inputs and pins
+
+- **Never hand-edit a `rev` in `flake.lock`.** A hand-edited rev leaves a
+  stale `narHash` that fails at eval time — always run
+  `nix flake update <input>` so rev, narHash, and lastModified move
+  together.
+- **Pins live in `flake.lock`, never in `flake.nix` input URLs.** Keep
+  `flake.nix` input URLs plain (`github:owner/repo`); pinning a rev or ref
+  into the URL string is rejected — the lock is the only place a commit pin
+  belongs, so `nix flake update` semantics stay uniform.
+- **No fork pins.** When a fork of a flake input exists only to carry a
+  small build fix, do not pin the input to the fork — keep the upstream
+  URL and apply the fix locally in the consumer repo: `overrideAttrs`
+  adding the missing input (`buildInputs = prev.buildInputs ++ [ pkgs.zstd ];`),
+  or a patch file. Fork pins silently drift from upstream and hide the
+  fix's real scope.
+- Before deciding whether a fork commit is still needed, verify it is
+  actually upstream — do not trust the compare numbers alone:
+  `gh api repos/<upstream>/<repo>/compare/<forkuser>:<rev>...main` reads
+  base=fork-rev, so `behind_by: 1` means main is MISSING the fork commit
+  (easy to read backwards); settle it by grepping the upstream raw file
+  for the actual change.
+
+To pin the lock to a chosen (possibly older) rev and normalize the lock
+afterwards, see `references/pinned-inputs.md`.
+
 ## Pitfalls
 
 - **`nix fmt` is whole-tree by default in these flakes.** A bare `nix fmt` in a
@@ -323,8 +376,8 @@ and the edit touches sops wiring or rendered YAML.
   needs the shell, such as a devenv task listing) runs the shell's enter hook,
   which regenerates the tree. On one flake repo it rewrote 17 unrelated files
   including `secrets/*.enc.yaml`. Never enter the shell to prove something
-  about a diff. Gate with `jj diff -r @ --summary` straight after, and
-  `jj restore --from @-` every path that is not yours. Prove a
+  about a diff. Gate with `git status --porcelain` straight after, and
+  `git restore` every path that is not yours. Prove a
   workflow-generator change by diffing the rendered `.github/workflows/`
   file against the generator's output, never by comparing block names: a
   step edited inside an existing workflow keeps its name, so a name diff
@@ -338,6 +391,14 @@ and the edit touches sops wiring or rendered YAML.
   contract: someone must document it, someone must test it, and someone must
   retire it if it becomes wrong. Only add it when a non-default value is
   actually in flight.
+- **Never hardcode a runtime-assigned address (ClusterIP, pod IP) into a
+  host or fleet profile** — the operator rejects such PRs outright. Fix at
+  the root in the repo that owns the mechanism (the knix host module, not
+  a machines band-aid), preferring addresses the framework itself
+  guarantees: loopback for hostNetwork DaemonSet metrics, or a
+  chart-documented link-local constant exposed as an overridable option
+  default. The systemd-resolved route-domain deep-dive is in
+  `references/runtime-addresses.md`.
 
 ## Verification
 
@@ -346,19 +407,24 @@ and the edit touches sops wiring or rendered YAML.
 nix fmt -- --check   # or scoped: nix fmt <path>
 
 # no explanatory comments left on the lines you added
-grep -nE '^\s*# ' <file>.nix      # review the survivors; delete the obvious ones
+grep -nE '^ *#' <file>.nix       # review survivors; delete the obvious ones
 
 # new option has a real consumer
 grep -rn "<new-option>" .          # one non-default consumer, or drop it
 
-# staged diff is only the Nix you intended
-jj diff --git | grep -E '^diff --git a/.*\.nix'
+# the staged diff is only the Nix you intended
+git diff --cached --name-only | grep -E '\.nix$'
 ```
+
+When a machines-class consumer needs an option that lives in a pinned
+flake input, prove the wiring before the upstream PR merges with the
+`--override-input` eval recipe in `references/pinned-inputs.md`.
 
 ## See also
 
-- `sks-delegate` — isolate this unit in a fresh jj workspace before editing.
+- `sks-delegate` — isolate this unit in a fresh workspace before editing.
 - `sks-commit` — commit shape with the org co-author trailer.
 - `sks-dev` — branch / push / landing; carries the
   `nix fmt` whole-tree caveat.
 - `sks-review` — the reviewer lens that enforces YAGNI on the PR.
+- `automata-gh-auth` — git identity, signing, and force-push mechanics.

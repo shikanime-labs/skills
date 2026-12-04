@@ -35,18 +35,26 @@ upgrades, and the drift they leave behind. This is not feature work
 (`sks-dev`) — a maintenance change ships no new behavior, and its merge is a
 claim until the running system is re-read.
 
-Two references load on demand: `references/shikanime.md` before the first
-pass (repo paths, runtime roster, boards, landing mechanics, validation
-commands, deeper-diagnosis routing) and `references/renovate.md` when landing
-dependency PRs (the renovate pass, ecosystem by ecosystem).
+References load on demand: `references/shikanime.md` before the first pass
+(repo paths, runtime roster, boards, landing mechanics, validation
+commands, deeper-diagnosis routing), `references/renovate.md` when landing
+dependency PRs (the renovate pass, ecosystem by ecosystem), and
+`references/renovate-fleet-pass.md` for this fleet's landing mechanics,
+known red classes, and gh CLI quirks. `references/flake-input-bump.md`
+covers deploying a merged fix that lives in a repo pinned as a flake input.
 
 ## When to Use
 
-- Renovate (or Dependabot) PRs to land, per language ecosystem.
+- Renovate (or Dependabot) PRs to land, per language ecosystem — the
+  daily pass across `shikanime-labs`, `shikanime-studio`, and
+  `cloud-pi-native`.
+- Judging green/red on renovate PRs with `gh pr checks`.
 - A runtime, pin, or digest to bump: a flake input or nixpkgs pin, a cluster
   runtime (knix/RKE2, kernel, containerd), an OCI image, a vendored source.
 - A pinned dependency misbehaving — read its released changelog before
   touching the repo.
+- A merge refused with "All comments must be resolved" or "Required status
+  check X is expected" despite `--admin`.
 - After any maintenance merge: validate the running state, then close
   tracking.
 
@@ -129,6 +137,9 @@ applied in an isolated workspace (`sks-delegate`).
    - Agent and skill repos: the local mirror resync is the deploy — a merged
      skill or profile is not loaded until the checkout is rebased onto the
      new `main`.
+   - Fix lives in a repo pinned as a flake input (identities, skills
+     catalog): the deploy is a lock-bump PR in the consumer —
+     `references/flake-input-bump.md`.
    - Soak one full reconcile or poll cycle before declaring it done.
 
 9. **Track and close.** Board card: ready, then in progress once the
@@ -140,6 +151,28 @@ applied in an isolated workspace (`sks-delegate`).
     the rollback target that is now the previous good state. A failed
     validation reopens the card, leaves its ledger item unchecked, and lands
     the evidence as a comment.
+
+## Format drift
+
+- Run the repo's `nix fmt` BEFORE drafting a content change; if it
+  reformats files outside the change, land that drift as a standalone PR —
+  never mixed into a content PR (mixed diffs make review and revert
+  impossible).
+- The first `nix fmt` on a repo builds the formatter closure cold and can
+  outlive a foreground window — background it; killing it mid-build leaves
+  the formatter missing and any "tree already clean" verdict premature. A
+  backgrounded fmt job can complete AFTER its session's checks: when the
+  completion notification arrives, re-run `git status` instead of trusting
+  an earlier clean-tree read.
+- In sops-managed repos (manifests), treefmt's global excludes cover
+  `*.enc.xml` but not `*.enc.yaml`, so yaml envelopes get reformatted. The
+  reformat sits outside the encrypted envelope, so decryption survives —
+  but keep envelopes out of the drift commit regardless: verify decrypt,
+  then `git checkout --` them so merged ciphertext stays byte-identical.
+- A `git checkout -B <branch> origin/main` with fmt modifications in the
+  worktree carries them onto the new base unchanged — after such a checkout
+  the drift is already in place for a commit; do not re-apply a saved
+  patch of it (it no longer applies).
 
 ## Rollback
 
@@ -156,6 +189,8 @@ applied in an isolated workspace (`sks-delegate`).
   `references/renovate.md`); runtime upgrades are deliberate, sequential, and
   one component per train, issue, and ledger.
 - Priority by blast radius: control plane > data > workloads > tooling.
+- Before escalating a chronic red as a new summary issue, check the
+  chronic-red trackers in `references/renovate-fleet-pass.md`.
 
 ## Pitfalls
 
@@ -168,6 +203,22 @@ applied in an isolated workspace (`sks-delegate`).
 - Closing the issue on merge leaves its running-state items unproven.
 - A fleet-wide pin bump puts every host on the same closure at once: a slow
   host is contention, not a broken config.
+- `--admin` bypasses approvals and rulesets-with-bypass-actors, never a
+  missing required status check: a required check no workflow emits on PRs
+  makes the PR unmergeable — escalate as an issue, do not retry.
+- "All comments must be resolved" can be your OWN `learning:` inline notes
+  from a prior approval — resolve self-authored threads via GraphQL
+  `resolveReviewThread`, never a foreign reviewer's.
+- Renovate re-creates a PR on the same branch within minutes of a merge:
+  check for an open PR on the branch before any branch teardown.
+- A stateful-DB major renders green, automerges, then crashloops the live
+  pod: the PVC holds the old-major data dir (manifests #3528, postgres
+  17→19). After merging any stateful-DB major, read the pod; recovery is a
+  revert-pin PR of the previous digest, and close the renovate major
+  pointing at the migration issue so it cannot automerge again.
+- A crashlooping pod stalls the statefulset RollingUpdate: the STS spec
+  shows the reverted image but the pod keeps the bad one — `kubectl delete
+  pod` to force the recreated spec, then Flux goes Ready on its own.
 
 ## Verification
 
@@ -192,6 +243,10 @@ section.
 ## See also
 
 - `references/renovate.md` — the dependency pass, folded into this skill.
+- `references/renovate-fleet-pass.md` — fleet landing mechanics, gh CLI
+  quirks, known red classes, chronic-red trackers.
+- `references/flake-input-bump.md` — deploy a merged fix through a
+  consumer's flake-input pin.
 - `sks-issue`, `sks-pr`, `sks-land` — the train each phase delegates to.
 - `sks-project` — the tracking surface the phases mirror.
 - `sks-audit` — the surface that finds maintenance work.

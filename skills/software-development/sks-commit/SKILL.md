@@ -70,6 +70,15 @@ shape:
   - Bad: `fix: force nfs v4.0` (conventional prefix not used here).
 - **Doc repos**: `doc:` prefix, else same shape. No `(...)` in titles/labels.
 
+## shikanime-labs commit envelope
+
+Every commit pushed to a shikanime-labs org repo (machines, manifests,
+tailnet, ...) carries:
+
+- author `Shikanime Deva <22115108+shikanime@users.noreply.github.com>`
+- `Co-authored-by: Automata <automata@shikanime.studio>` trailer
+- `Signed-off-by` trailer
+
 ## Squash / multi-commit hygiene
 
 `jj squash` / `gh pr merge --squash` emit INTERNAL artifacts — strip before
@@ -166,23 +175,57 @@ commit only.
 ## Pitfalls
 
 - Ignoring a repo hook → local commit rejected; detect first.
+
 - **`jj describe` takes no `-F`** — `jj describe -F <file>` is a usage
   error. Feed the file on stdin: `jj describe --stdin < <file>`. Write the
   message to a scratch file first anyway (same reason as `--body-file`):
   inline `-m` strings lose backticks and `$` to the shell.
+
 - **Use `--stdin`, not a string of concatenated `-m`**, when the body is
   French or carries non-ASCII punctuation — guillemets inside a shell
   command line break `eval` before gh/jj even run, and the whole compound
   command silently does nothing.
+
 - Pushing a branch to the wrong remote — `origin` is the single push target.
+
 - Forgetting `jj bookmark track <branch> --remote=origin` → push fails.
+
 - Trailing period / lowercase start in subject — imperative, capitalized.
+
 - Leaving jj `*` / `---------` artifacts or a self `Co-authored-by:` in a
   squashed message.
+
 - **A doubled `Signed-off-by` after `jj sign`** — the hand-written one plus
   the auto-stamped one carry different emails; the push succeeds and only a
   trailer read on the landed commit exposes it. Never type the sign-off
   yourself in a jj repo that signs on commit (`jj sign`/`sign-on-push`).
+
+- **GH007 push rejection: private email in the author.** A push fails with
+  `GH007: Your push would publish a private email address` when the commit
+  author email is the account's private address (the default `user.email`
+  on fresh clones). Fix by rewriting the author, not by touching GitHub
+  email settings:
+
+  ```bash
+  git commit -q --amend \
+    --author="Shikanime Deva <22115108+shikanime@users.noreply.github.com>" \
+    -m "$(git log -1 --pretty=%B)
+  Co-authored-by: Automata <automata@shikanime.studio>"
+  git push origin <branch>
+  ```
+
+  Set the author identity at commit time (via `-c user.name=... -c
+  user.email=...` or the envelope above) to avoid the amend round-trip
+  entirely.
+
+- **Self-authored PRs cannot self-approve.** On repos whose CODEOWNERS
+  gate is an org team (e.g. `* @shikanime-labs/core`), `gh pr review
+  --approve` on your own PR dies with GraphQL `Can not approve your own
+  pull request` even when branch protection is absent (protection API
+  404 ≠ no gate). Park the PR In Progress awaiting a human review; a
+  verbal `lgtm` from the operator authorizes `gh pr merge --squash
+  --admin` — never admin-bypass a security-sensitive change (ACLs,
+  grants) without it.
 
 ## Verification
 

@@ -2,8 +2,9 @@
 name: sks-edit-github-text
 description:
   "Use when writing any GitHub text in the target org's repos — commit
-  message, issue or PR body, discussion RFC, review or issue comment. Owns
-  shared prose rules."
+  message, issue or PR body, discussion RFC, review or issue comment.
+  Owns shared prose rules, fallback body shapes, and where report
+  blocks land."
 version: 0.3.1
 author: Automata
 license: Apache-2.0
@@ -21,6 +22,7 @@ metadata:
       - sks-discussion
       - sks-dev
       - sks-context
+      - sks-tldr
 platforms:
   - linux
   - macos
@@ -31,12 +33,13 @@ platforms:
 
 Single home for the prose rules every GitHub surface repeats: body
 formatting, mention escaping, link hygiene, evidence style, template
-detection, and the org identity envelope. `sks-commit` (commit message),
-`sks-issue` (issue body/comments), `sks-pr` (PR body), and `sks-discussion`
-(RFC) own their surface's structure and procedure; they hand the writing
-rules to this skill instead of restating them. `sks-comment` owns the
-comment mechanism — extraction, the directed-value bar, look-back loop,
-update/rectification — and hands its prose rules here.
+detection, report-block delivery, and the org identity envelope.
+`sks-commit` (commit message), `sks-issue` (issue body/comments),
+`sks-pr` (PR body), and `sks-discussion` (RFC) own their surface's
+structure and procedure; they hand the writing rules to this skill
+instead of restating them. `sks-comment` owns the comment mechanism —
+extraction, the directed-value bar, look-back loop, update/rectification
+— and hands its prose rules here.
 
 ## When to Use
 
@@ -105,24 +108,30 @@ update/rectification — and hands its prose rules here.
   `-m "..."` with shell expansion — backticks and `$` get mangled and bodies
   silently truncate or empty. Write to a file, pass `--body-file`, then
   re-read the stored body to verify what landed.
+- **Generated bodies inherit their generator's defects**: when deriving a
+  body from a sibling script or template, grep the result for `Closes #`,
+  `pulls/`, and `merge <n>` lines before posting and fix stale numbers —
+  old issue/PR/repo references in a landed body misroute auto-close and
+  cross-links.
 
 ## Per-surface structure (the shape, not the prose)
 
-| Surface       | Owner          | Shape                                                        |
-| ------------- | -------------- | ------------------------------------------------------------ |
-| Commit        | `sks-commit`   | Plain-English imperative title + trailers                    |
-| Issue body    | `sks-issue`    | Queried repo/org template; fallback shape in `fallback-templates.md` |
-| Issue comment | `sks-issue`    | One subject per comment; findings, not status chatter        |
-| PR body       | `sks-pr`       | Queried repo/org template; fallback shape in `fallback-templates.md` |
-| Discussion    | `sks-discussion` | Context + open questions; no acceptance criteria           |
+| Surface       | Owner            | Shape                                     |
+| ------------- | ---------------- | ----------------------------------------- |
+| Commit        | `sks-commit`     | Plain-English imperative title + trailers |
+| Issue body    | `sks-issue`      | Repo/org template; fallback otherwise     |
+| Issue comment | `sks-issue`      | One subject; findings, not status chatter |
+| PR body       | `sks-pr`         | Repo/org template; fallback otherwise     |
+| Discussion    | `sks-discussion` | Context + open questions; no criteria     |
 
 Fallback shapes apply only when every probed location comes back empty; a
 template — repo or org — replaces them and is filled with its own headings
 verbatim.
 
 Structure is owned by the surface skill. This skill never merges shapes —
-an issue body never borrows the PR template and vice versa; that leak is a
-defect.
+an issue body never borrows the PR template and vice versa; that leak is
+a defect. A discussion carries context and open questions, never
+acceptance criteria.
 
 ## Templates: query, then conform
 
@@ -153,6 +162,13 @@ label; `blank_issues_enabled: false` forbids bypassing the form.
 No template at any location → `references/fallback-templates.md` in this
 directory.
 
+Machines-class repos ship no PR/issue template at repo, org, or docs
+level. Probe once per repo to confirm, then build bodies from
+`references/machines-pr-body.md`: copy it, fill every field, and keep its
+baked rules — real pasted gate output, one `Related:` line, one co-author
+trailer. Do not re-derive an ad-hoc body shape each time; that template is
+the fleet's answer to the empty probe.
+
 ## Comment etiquette (issues and PRs)
 
 The mechanics of a comment — extraction, the directed-value bar,
@@ -170,6 +186,16 @@ writing rules below apply to every comment posted through it.
 - Review-thread replies follow the same rules: address pertinent points in
   the diff, discard non-pertinent ones with a one-line comment, never
   silently.
+
+## Report blocks land in artifacts
+
+When a loop lands something and `sks-tldr` fires, paste the report block
+into the artifact the loop touched — PR body tail or closing-issue
+comment — and keep the chat copy short. A report block posted only to
+chat is status narration: the handoff must outlive the chat scroll. When
+a tool warning or failed verification follows a "complete" verdict,
+downgrade the report status to PARTIAL and name the unmet item — evidence
+wins over the earlier claim.
 
 ## Org envelope
 
@@ -204,7 +230,12 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
   `--merge` strategy boolean. Two `-m "text"` flags fail with "accepts at
   most 1 arg(s)". Pass the squash-merge message as ONE clean block (subject
   via `-t`, body + trailers via `-b`) or jj `*` bullets and `---------`
-  separators leak into the landed commit.
+  separators leak into the landed commit; an empty `-b` body fails repo
+  AGENTS enforcement post-landing.
+- A CODEOWNERS-gated merge needs an approval pinned to the exact head SHA,
+  and any force-push voids the old approval — say so and ask for a
+  re-approval instead of retrying the merge. Resolve the SHA and merge per
+  `references/codeowners-merge-gate.md`.
 - Mention pings fire on edit too — escaping `@` after posting is too late
   for the notification, only for the rendered text.
 - Auto-generated blocks (CodeRabbit release notes) appended to a body are
@@ -221,12 +252,13 @@ jj log -r @ --no-graph -T description
 ```
 
 Confirm: no hard wraps, standalone refs use `#N` (cross-repo full URL),
-real URLs render as clickable Markdown links, no unescaped `@`, one co-author
-trailer, template headings verbatim, and no
-fact past its color — pasted command output is the usual leak vector.
+real URLs render as clickable Markdown links, no unescaped `@`, one
+co-author trailer, template headings verbatim, and no fact past its
+color — pasted command output is the usual leak vector.
 
 ## See also
 
 `sks-commit`, `sks-issue`, `sks-pr`, `sks-discussion` — surface owners.
 `sks-dev` — drafting invariants (lifecycle-level).
-`sks-tldr` — prose style inside the report sections lives here, not there.
+`sks-tldr` — emits the report block this skill routes into artifacts;
+prose style inside the report sections lives here, not there.

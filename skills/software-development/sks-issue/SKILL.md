@@ -4,7 +4,7 @@ description:
   "Use when opening an issue in an org repo: body is the
   problem statement, acceptance criteria as a command-decidable tasklist;
   owns the create → triage order."
-version: 0.4.1
+version: 0.5.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -137,6 +137,27 @@ to self-triage.
 Use `sks-triage/references/issue-fields.md` for defaults and applicability:
 `Reproduce` belongs to `Bug` only, the other four fields apply to every
 issue type. An empty applicable field is drift.
+
+### 4. Filed but not planned (optional close)
+
+When the operator wants a forensic record kept but the work is explicitly
+rejected ("file an issue but not planned"), create the issue through the
+normal procedure above — problem-statement body, command-decidable
+acceptance tasklist, evidence comments — then close it in the same sweep:
+
+```bash
+gh issue close <N> --repo <org>/<repo> --reason "not planned" \
+  -c "<why closed not planned>"
+```
+
+- Do NOT omit the acceptance tasklist because the issue is born closed —
+  the ledger stays decidable for whoever revisits the decision, and a
+  stripped body loses the forensic value that motivated the filing.
+- The flag value is the literal string `"not planned"`; the API state
+  reads back `stateReason: NOT_PLANNED`.
+- Do not set triage metadata (assignee, milestone, board card) on a
+  close-as-not-planned issue — triage is for work that will happen; only
+  labels ride the create command per step 1.
 
 ## Pitfalls
 

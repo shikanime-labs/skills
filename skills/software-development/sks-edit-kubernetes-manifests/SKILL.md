@@ -4,7 +4,7 @@ description:
   "Use when authoring or editing Kubernetes manifests or kustomize overlays in
   a GitOps repo: placement, patches, generators, labels, probes, and
   live-cluster cross-checks."
-version: 0.3.0
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -51,6 +51,10 @@ CRDs), read `references/shikanime.md` when operating in a shikanime org.
 - Verifying a manifests change against the live cluster before opening the
   PR (read `references/live-cross-check.md` for the sizing and drift
   recipes).
+- Wiring or proving a schema-validation check (kubeconform) over rendered
+  manifests, gating an admin-state HTTPRoute with an Envoy
+  SecurityPolicy, reasoning about Flux GC/prune behavior, or reviving an
+  orphaned PR branch — read `references/fleet-patterns.md`.
 
 Don't use for: the Nix side of a render flake — that is
 `sks-edit-nix`. sops-encrypted `.enc.*` files — that is
@@ -97,6 +101,13 @@ audits, image digest pinning, and infrastructure migrations live in `sks-dev`'s
    itself; `namereference.yaml` entries are only for CRDs. Completion
    check: each patch file appears exactly once under `patches:` and the
    render shows the intended result.
+   **Never use `$patch: delete`.** If a resource should not exist in some
+   scope, do not delete-patch it in that overlay — move the resource
+   itself to the correct scope (base only if universal; otherwise into the
+   components or overlays that actually need it) so no scope ever has to
+   remove it. Delete-patches are also fragile: kustomize hard-fails the
+   whole render when the target is absent (a stale VPA delete entry broke
+   a victoria-metrics overlay exactly this way).
 
 5. **Generate config and secrets in the overlay that consumes them.**
    Generators in a parent overlay are invisible to a child overlay — the
@@ -122,6 +133,16 @@ audits, image digest pinning, and infrastructure migrations live in `sks-dev`'s
    each alert carrying `labels.severity` and `annotations.summary`.
    Monitoring is part of the app, not a follow-up. Completion check: the
    alert rule queries a series the app's scrape emits.
+   Scrape placement: in-cluster wins unless impossible. Keep a host-level
+   vmagent scrape only when in-cluster scraping cannot reach the endpoint
+   — loopback-only targets or endpoints needing host certs (etcd,
+   kube-proxy, node-local DNS). Anything a cluster Service or Pod can
+   reach is scraped in-cluster (VMServiceScrape/VMPodScrape); a host
+   scrape duplicating in-cluster coverage is deleted from the module, not
+   gated behind an opt-out flag. Before choosing a scrape's home, count
+   the nodes/pods each side actually covers: a host scrape gated to a
+   node role cannot replace an in-cluster scrape of a DaemonSet running
+   on every node, and vice versa.
 
 8. **Render, then ship.** `kustomize build` every directory you touched;
    for a wide change, sweep every directory holding a
@@ -164,9 +185,41 @@ audits, image digest pinning, and infrastructure migrations live in `sks-dev`'s
   (`sks-edit-nix` for the Nix case).
 - **Never run a bare whole-tree `nix fmt` in a mixed repo.** It rewrites
   every treefmt-owned file and can corrupt `.enc.*`; scope it to the Nix
-  trees you touched.
+  trees you touched. Where a cold `nix fmt` builds the whole formatter
+  closure (minutes), run it as a tracked background job and judge
+  `git status` ONLY after its completion notification — the formatter can
+  rewrite hundreds of files AFTER an early status check reported the tree
+  clean. Before packaging fmt drift, revert any `.enc.*` file the
+  formatter touched (a reformat around the sops envelope still decrypts,
+  so envelope damage is silent) and verify their absence from the diff;
+  drift clearance ships as its own formatting-only PR, never folded into
+  a content PR.
 - **`kubectl port-forward` bypasses netpols.** Proving connectivity through
   a port-forward proves nothing about the policy path.
+- **A configMapGenerator hash covers DATA only** — annotations/labels
+  leave the suffix unchanged; flip a hash with a `literals:` entry and
+  verify by rendering (`references/fleet-patterns.md`).
+- **Flux GC prunes only inventory-listed objects** — a kubectl-created
+  object with flux labels is never garbage-collected; check `spec.prune`
+  - inventory before writing new prune plumbing
+  (`references/fleet-patterns.md`).
+- **One secretGenerator per sops envelope** — several `.enc.env` files in
+  one generator collide on the `sops_*` metadata keys and the render
+  fails; split per envelope and assemble at runtime.
+- **Never hardcode a runtime cluster IP (ClusterIP / service IP) into
+  host or repo config to make a target reachable.** Fix the root cause —
+  wrong service name, missing host resolver route — in the framework
+  module that owns the dependency. A loopback scrape of a hostNetwork
+  endpoint beats both DNS surgery and an IP literal; when the fix rests
+  on a design decision the operator wants to weigh, split it into its own
+  draft PR carrying the open questions instead of bundling it with the
+  settled correction.
+- **A failed `git checkout -b` leaves you on the current branch** — verify
+  `git branch --show-current` before the next commit or the mutation
+  lands on local main; reset with `git reset --hard origin/main`.
+  Identity/signing failures on fleet repos surface at PUSH time as
+  GH007/email-privacy rejections — recover with
+  `git commit --amend --reset-author`.
 
 ## Verification
 

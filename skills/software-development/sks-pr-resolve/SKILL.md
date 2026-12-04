@@ -4,7 +4,7 @@ description:
   Use when resolving a PR's review conversations (incl. CodeRabbit),
   checking the DoD ledger, converging red required checks, and
   reconciling merge conflicts before merge — never merging itself.
-version: 0.2.2
+version: 0.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -75,6 +75,10 @@ gh pr view <M> --repo <org>/<repo> --json body,state --jq .body
 - Unchecked box ≠ done — report it, never silently mark done.
 - If met, check the box (`gh issue edit` or API) with evidence in a comment
   first.
+- A criterion citing a literal `git grep` command goes stale when the PR
+  refactors the symbol into another file — verify the criterion's
+  **intent** against the tests/diff and report the literal as superseded,
+  never failed on the stale grep alone.
 - No linked issue → stop: link one (`sks-issue`) or get explicit ledger-free
   confirmation.
 - **No merge here** — this gate only reports; `sks-land` acts.
@@ -103,13 +107,27 @@ from submitted reviews, not thread state. Org approver and command live in
   - **Flake** (network hiccup, runner boot, download timeout) → one
     bounded re-run: `gh run rerun <run> --repo <org>/<repo> --failed`.
     A second identical failure is a real fault, not a flake — trace it.
+
   - **Code-caused** (the failure names your diff) → fix at the root cause
     in the PR workspace, `jj describe -m "<same subject>"` (re-signs,
-    re-points the bookmark), re-push, re-review the new head.
+    re-points the bookmark), re-push, re-review the new head. A lint check
+    failing on commit metadata (e.g. commitlint `body-max-line-length`
+    after enforcement recently landed on `main`) is code-caused history,
+    not flake or infra: rewrap the offending commit bodies (`jj describe`
+    re-signs and re-points the bookmark, or `git commit --amend`/rebase
+    per body), re-push, re-query checks. No re-run helps; find the
+    offenders first with:
+
+    ```bash
+    gh pr view <M> --repo <org>/<repo> --json commits \
+      --jq '.commits[] | .messageBody' | awk 'length($0)>100 {print length($0)}'
+    ```
+
   - **Pre-existing/infra** (fails on `main` too, or a non-200/403/
     action-syntax error untouched by your diff) → do not change PR code;
     surface as `BLOCKED: required check <name> — failing on main —
     <recovery>`.
+
   - A fix + re-push moves the head, which invalidates every earlier check
     run — re-query on the current `headRefOid`, never reuse a verdict.
 

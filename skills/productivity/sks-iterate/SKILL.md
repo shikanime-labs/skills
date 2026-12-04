@@ -23,6 +23,7 @@ metadata:
       - sks-dev
       - sks-release
       - sks-context
+      - sks-comment
 platforms:
   - linux
   - macos
@@ -86,10 +87,28 @@ git ls-remote --heads https://github.com/<o>/<r>.git | grep <N>   # branch names
   number, type, title, state. A wrong-repo resolution costs a full round
   trip, and the user's correction is the only signal it was wrong.
 
+## A re-pull is not a re-derivation
+
+Before running a pulled card's ladder, read the card's comments: a prior
+session may already have converged the investigation and parked a decision
+request. The correct re-pull move is to re-verify the premise with cheap
+probes (hash comparisons, grep at current HEAD — never secret material in
+output), bump any pending decision with fresh decision-relevant evidence as
+a comment, and stop at the same gate. Never re-run a converged
+investigation or post duplicate findings — the directed-value bar in
+`sks-comment` fails them.
+
+Signature that a card is in this state: it sits in a parked column
+(`Todo`/`Backlog` depending on the board's live schema), but the issue has
+`yorha-operator` comments ending in a "Decision needed" request — the card
+is parked on the org owner, not on the loop.
+
 ## When to Use
 
 - "Keep working the board" / "take the next cards" — run the loop.
 - One card is done and the session should continue to the next.
+- A re-pull after a session boundary — the card may already be converged
+  (above) or landed (see the stale-card rule in the loop).
 - Not for a single unit — that is `sks-dev` straight, no loop.
 
 ## The loop
@@ -132,11 +151,17 @@ git ls-remote --heads https://github.com/<o>/<r>.git | grep <N>   # branch names
    fails validation), read Status/Queue through aliased
    `fieldValueByName`, and write with
    `updateProjectV2ItemFieldValue(input:{... value:{singleSelectOptionId:}})`
-   — never a flat `singleSelectOptionId:` argument. **A closed issue under
-   an active card is a stale card: route it to Done by issue number, then
-   re-pull.** Read the issue's `state` first — a merged PR alone does not
-   make a card stale — write the move through
-   `updateProjectV2ItemFieldValue`, and read the item back through
+   — never a flat `singleSelectOptionId:` argument. **A merged PR or a
+   closed issue under an active card is stale board state — the unit
+   landed and nobody flipped the card — and it is a verification pass, not
+   a pull.** Resolve each card's linked PRs (`pulls/<n>` state + merged)
+   and its issue state; verify the landed artifacts against the issue's
+   remaining ledger boxes with live probes (never the PR body's own
+   claims), post the discharge evidence, tick the boxes, flip the card to
+   Done, and only then take a real pull. Never re-derive, re-implement, or
+   re-open a landed unit, and never pull fresh work while a
+   verified-complete card still sits in the active column. Write the move
+   through `updateProjectV2ItemFieldValue`, and read the item back through
    `fieldValueByName(name:"Status")` before naming the next card. The
    item id comes from the board pull, matched by repo and issue number —
    never from memory or the previous unit's write: a guessed `PVTI_…` is
@@ -312,9 +337,9 @@ itself.
   the "actionable, unblocked" proposal false on arrival. "To do" is a
   column, not a readiness verdict. Read the ledger of EVERY candidate in
   the column you pull from in one batch and deselect out loud. **A merged
-  PR does not make a card stale — a closed issue does.** When the issue is
-  open, the Done proposal is a close question for the operator, not a
-  column write.
+  PR or a closed issue under an active card is stale board state: run the
+  verification pass — live probes against the remaining ledger boxes, post
+  the discharge evidence, tick the boxes, flip it to Done — then pull.**
 - **A board whose every open active card sits behind an unanswered gate is
   a suspend, not an empty board.** Report it as suspended with the gates
   named one per line — do not re-ask a gate, do not develop on an assumed

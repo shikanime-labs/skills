@@ -4,7 +4,7 @@ description:
   "Use when planning a milestone from a goal or a single unit: converge
   direction, decompose into dependency-ordered units, fill the milestone
   with triaged, boarded issues ready for sks-iterate."
-version: 0.4.2
+version: 0.5.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -71,6 +71,31 @@ new milestone; triage → converge → issue → board still apply.
    hypothesis is confirmed: route it to `sks-hypothesis` and decompose
    only the confirmed verdict. A defect fix, a compliance demand or a
    stated decision needs no hypothesis.
+   Convergence is a research step, not just an RFC check. For an
+   "add support for X" goal on a deployed component, run these probes
+   before cutting units — they often converge the goal on the spot and
+   collapse the plan:
+   - **Upstream may already ship it.** Search the upstream repo's issues:
+     `gh issue list -R <upstream> --search "<feature>" --state all
+     --json number,title,state` — a CLOSED-COMPLETED feature issue means
+     the work is config, not code.
+   - **The deployment may already hold the artifact.** Read the live state
+     (sts env dump, files on the model/data volume via `kubectl exec ...
+     ls`) — a feature present but unflagged reduces the plan to one
+     env-var unit, and the discovered facts (flag name, file already on
+     disk, gateway route already preferring the backend) seed the
+     acceptance ledgers directly.
+   - **The milestone convention is visible in the live milestone list**
+     (`gh api repos/<org>/<repo>/milestones --jq '.[].title'`) — a repo
+     already carrying goal-titled milestones alongside the release train
+     accepts a goal-titled milestone; confirm before minting.
+   One search pass over goal-adjacent issues and board cards in the target
+   repo (`gh issue list --search "<topic>" --state all`) makes the unit cut
+   extend the existing set instead of duplicating it. A goal continuing an
+   already-shipped project usually already has a goal-titled milestone
+   holding the original (closed) unit issues — extend that milestone and
+   continue its U-numbering rather than minting a new one or restarting the
+   numbering.
 
 3. **Decompose into units.** One unit is one issue's worth of work,
    complete in a single `sks-dev` pass. For each unit name its
@@ -98,6 +123,13 @@ new milestone; triage → converge → issue → board still apply.
    or drop it. Present the
    table — unit, depends on, fan-out group — and wait for approval before
    writing anything: opening issues is a gated batch (`sks-bulk` shape).
+   The director reads plans as a decision menu, not an analysis essay.
+   Emit, in this order and nothing before it: one line naming what the work
+   is after; if the direction is not yet converged, a two-option fork with
+   the recommendation and the single axis the choice trades on; the unit
+   table; then one go/no-go question. Analysis prose (audit evidence,
+   tradeoff discussion) belongs in the issue bodies the plan opens, not in
+   the plan message — leading with it gets "what are you after" back.
 
 5. **Fill the milestone.** Org-wide planning skips archived and empty repos
    per `sks-context`. Attach the milestone the user names when one
@@ -138,9 +170,31 @@ new milestone; triage → converge → issue → board still apply.
    triage default when a plan exists. Use
    `sks-triage/references/issue-fields.md` for the write mechanics.
 
+   Firing the approved batch: `gh issue create` differs from `gh issue
+   edit` in two ways that abort the whole batch call — the assignee flag is
+   `--assignee` (`--add-assignee` is edit-only → "unknown flag"), and
+   create accepts no `--json`/`--jq`; the new issue URL prints to stdout,
+   parse it there. Dependencies ride creation itself via `--blocked-by`,
+   so open the chain in dependency order in one pass instead of a second
+   edit round.
+
 7. **Board the set** (`sks-project`): every card Status `Ready` on the
    family board — the board is what `sks-iterate` reads; no board, no
-   loop.
+   loop. Probe the board owner live before filing: `gh project list
+   --owner shikanime-labs` lists the org-owned family boards (infra/fleet/
+   manifests domain → `Nishir`; agent/AI domain → `Automata`) — file infra
+   units on the org-owned domain board. Their Status vocabulary is
+   `Todo` / `In Progress` / `Done`; resolve option ids at runtime with
+   `gh project field-list`. `gh project item-add` + `item-edit` work for
+   these boards even when a metadata probe reports "no accessible projects
+   (needs project scope)" — that probe uses a different auth path and its
+   empty result is not a gate. An infra board may also carry a `Queue`
+   single-select (Ready to land / In review / Blocked / Draft) beside
+   Status: a freshly triaged card is Status `Todo` with Queue UNSET — do
+   not park new units in `Draft`. `gh project item-edit` can set a Queue
+   value but never clear one; clearing needs GraphQL
+   `clearProjectV2ItemFieldValue` with `projectId` = the PROJECT node id
+   and `itemId` = the ITEM id — swapping the two fails NOT_FOUND.
 
 8. **Close the planning loop** with the report block (`sks-tldr`) and
    hand execution to `sks-iterate`.
