@@ -97,7 +97,20 @@ initial semver tag.
    flake-parts,
    `devenv.shells.default` importing `devlib.devenvModules.git`, `.nix`,
    `.shell`, org-specific modules), `.envrc` (`use flake .`), plus org-standard
-   `SECURITY.md` and `CODE_OF_CONDUCT.md` (hand-authored, NOT generated).
+   `SECURITY.md` and `CODE_OF_CONDUCT.md` (hand-authored, NOT generated), and
+  `.github/ISSUE_TEMPLATE/config.yml`:
+
+  ```yaml
+  blank_issues_enabled: false
+  contact_links:
+    - name: Question
+      url: https://github.com/<org>/manifests/discussions
+      about: Ask and answer usage questions in Discussions before opening an issue.
+  ```
+
+  The org-level `.github` default community health file does NOT cascade
+  `blank_issues_enabled` — GitHub reads it only from the repo's own
+  `config.yml`, so a repo without one still accepts blank issues.
 
 3. **Add the devenv.root fix.** devlib's flake module sets
    `devenv.modules = [ ... ]`, which REPLACES devenv's default module list and
