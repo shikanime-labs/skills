@@ -40,6 +40,12 @@ acceptance criteria converge (wayfinder's fog cycle on the thread).
   converges into a statable problem.
 - NOT for implementation (`sks-pr`/branch phase). Refine writes comments, never
   product code.
+- Issue premise cites node resolver state, node_exporter textfile metrics,
+  kubelet-log alerting, or a wiki runbook — probe the premise first
+  (`references/premise-probes.md`).
+- Issue cites a named skill/doc/script that may not exist (phantom forward
+  references, stale See-also entries, citation-count claims).
+- Running ssh node censuses from automata.
 
 ## Model: the issue comment thread is the iteration space
 
@@ -99,6 +105,25 @@ acceptance criteria converge (wayfinder's fog cycle on the thread).
 - Leaking the thinking — fog drafts, classification, status chatter stay
   in-agent; the thread gets only the resolved comment. Interim comments
   deletable once converged.
+- Stale premise — the body's claims are hypotheses to verify, not facts to
+  inherit; probe the live state each premise cites before accepting its
+  criterion (recipes in `references/premise-probes.md`).
+- Vehicle exists ≠ vehicle works — "the config artifact exists" is never the
+  evidence; prove the signal arrives at the scrape/query before accepting the
+  body's metric vehicle (`references/premise-probes.md`).
+- Phantom citation — census a cited artifact token before framing fog around
+  it; the body's carrier list and citation count are usually incomplete
+  (`references/premise-probes.md`).
+- Breadth claim — verify "N citations"/"only X carries Y" by per-file raw
+  fetch + `grep -n`, never by trusting the body's enumeration.
+- Wiki surface split — a PR cannot edit a wiki: state the forced PR/wiki
+  split in the decision comment and prove write capability before declaring
+  wiki criteria executable.
+- Ordered fix — check the body's step order against the fix's mechanism; a
+  re-provision step ordered before the source edit replays the stale source.
+- ssh census — use hostnames, not node IPs (fleet keys are `root@<hostname>`);
+  clean probe files with `mv <file> /tmp/<name>.removed` — unattended guards
+  block `rm -f`.
 - When operating in an org repo, read `references/shikanime.md` for
   the language and template rules; follow them.
 
@@ -117,6 +142,10 @@ References only; convergence passes before `sks-pr` handoff.
   plan-don't-build, failure modes).
 - `references/delegate-research.md` — delegation fan-out snippet +
   read-only/report contract.
+- `references/premise-probes.md` — premise-verification probes: metric
+  vehicles, resolver, log alerting, wiki/docs census, ssh census, port
+  holders, phantom citations, tailscale tags, fix order, auth proxy, audit
+  log.
 
 ## Repo-specific notes
 

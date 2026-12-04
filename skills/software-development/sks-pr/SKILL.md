@@ -3,7 +3,7 @@ name: sks-pr
 description:
   "Use when opening a PR in a target-org repo: push to origin,
   --head branch, plain-English title, issue linkage, parity with commit,
-  pre-submit isolation gate, opens as a draft."
+  pre-submit isolation gate, no verification-only PRs, opens as a draft."
 version: 0.3.2
 author: Automata
 license: Apache-2.0
@@ -45,6 +45,24 @@ before proceeding.
 - "Ensure issue linkage before creating a PR."
 - "Push to origin and land via plain `gh pr` (`gh stack` for stacking, plain
   `gh pr merge` for landing)."
+- The trigger is the act of opening a PR in an org repo, not being asked
+  to "open a PR": when a fix session ends with a push, run this whole
+  procedure unprompted — template-probed body, `--draft`, isolation gate,
+  duplicate check, triage. Retrofitting the gates after the fact (body
+  rewritten to the template late, triage deferred, no draft state) reads
+  as an unmanaged PR and costs an extra edit round per gate.
+
+## Gate: no verification-only PRs
+
+Never open a PR whose only payload is a probe — an inert value flip, a
+test annotation, a canary change — to watch automation (CI, Flux GC,
+webhooks) react. Prove runtime behavior with live cluster/API reads plus
+local render evidence instead, then delete the branch without landing
+anything. A PR must change the repo's intended steady state; if the
+mechanism already exists in-repo, the change is nothing, and "nothing"
+lands as nothing. Close such a branch the same turn
+(`gh pr close --comment <reason> --delete-branch`), and record the
+live-read evidence on the owning issue instead of a merge.
 
 ## Internal policy: push to origin
 
@@ -85,6 +103,10 @@ the repo's own conventions win where they diverge.
 - Feature branch off `main` (e.g. `fix/rwx-nfs-v4.0`). `main` is protected on
   some repos (see `references/shikanime.md`) — never commit directly to
   `main`.
+- Cut every branch from a freshly fetched `origin/main`: `git fetch origin
+  && git reset --hard origin/main` BEFORE `git checkout -b`; a branch cut
+  from stale local main ships an already-merged older commit into the PR
+  as dangling baggage.
 - Commits per `sks-commit` (plain English / `doc:`; repo hook policy wins).
 
 ### 2. Rebase onto `main` + isolation gate (MANDATORY before any push)
@@ -203,6 +225,11 @@ gh pr create --repo "$ORG/<repo>" --base main --head "$branch" \
                                             # triage, not a body line
 ```
 
+Always pass `--head` explicitly: without it `gh pr create` can abort with
+"you must first push the current branch" right after a successful push —
+on a brand-new branch or a `--repo`-addressed repo gh cannot infer the
+head; pass `--head <branch>` instead of re-pushing.
+
 PRs assign no reviewer at opening: the repo's CODEOWNERS auto-requests
 the owners. Only `sks-pr-triage` requests a reviewer, and only when the
 PR carries none (`references/shikanime.md`).
@@ -227,6 +254,10 @@ gh pr view <N> --repo "<org>/<repo>" --json mergeable,mergeStateStatus
 GitHub's `mergeable` is computed lazily — a fresh `jj rebase -d main` + re-push
 forces recompute. Don't declare done on stale `CONFLICTING`.
 
+After the push, `gh pr view <N> --json commits` must list EXACTLY the
+intended commit(s) before `gh pr ready` — a foreign commit in the list
+means rebase the branch, not merge-and-apologize.
+
 Read the pushed commit's signature through the API, not locally:
 `gh api repos/<org>/<repo>/commits/<head-sha> --jq '.commit.verification.verified'`
 must be `true`. Verify the remote head equals the local bookmark head the same
@@ -243,8 +274,11 @@ a one-line comment, never silently; (2) re-run `sks-review` if logic changed;
 
 ### 3. Apply triage metadata
 
-Delegate to `sks-pr-triage` (#N) before this skill is done: it sets every
-empty determinable field (labels, assignee, milestone, project,
+Run `sks-pr-triage` (#N) as part of the same pass, not a follow-up turn:
+the agent opening the PR is also the triager, a PR posted and reported
+done before triage is the failure the operator corrects, and a later
+triage turn may never fire. It sets every empty determinable field
+(labels, assignee, milestone, project,
 reviewers). Rules live in `sks-pr-triage`; don't re-derive here. Labels
 can ride creation — assignee, milestone, project, reviewers exist only
 after this step. A labels-only PR is the known miss, not a triaged one;
@@ -280,8 +314,16 @@ shape.
   separate approving review may be mandatory; don't self-merge if blocked.
 - **Merging**: on self-approval-blocked repos, use
   `gh pr merge --squash --admin -b "<clean body>"` (admin required; no `-m` on
-  current `gh` — pass body via `-b`, see `sks-land`). Other repos: merge per
-  allowed strategy once green + reviewed.
+  current `gh` — pass body via `-b`, see `sks-land`). Land with the merge
+  body, never an empty `-b`: the required merge trailer goes in that
+  body (rule and body-shape conventions in `references/shikanime.md`),
+  and a merge body missing the trailer fails the repo's AGENTS
+  enforcement after landing, which is not fixable in place. Other repos:
+  merge per allowed strategy once green + reviewed.
+- **CODEOWNERS-gated repos** (`machines`, `knix`): agent merges are
+  blocked from every direction and `--admin` does NOT bypass — read
+  `references/landing-protections.md` before attempting any merge
+  variant, and surface the approve link instead of retrying variants.
 - **Direct landing**: user authorizing "push to main" / "land it" overrides the
   PR path — push directly, don't open a PR.
 - **Docs follow-up**: if this PR changes user-facing behavior or adds a feature,
@@ -375,10 +417,43 @@ untriaged — run `sks-pr-triage` before reporting done.
   wrong link is removed it still lists the PR; that is a log, not the live
   edge. Only the PR's `closingIssuesReferences` is the live state.
 
+- **Keep the edited config/code comment-free.** The operator strips
+  explanatory comments from merged manifests/configs (repeated
+  correction); put the rationale in the PR body and commit body instead,
+  and make the cleanup diff pure deletions when removing them after the
+  fact.
+
+- **A branch delete that 403s on the GitHub secondary rate limit is
+  deferred work, not a retry loop** — immediate retries deepen the limit
+  (the merge itself usually still succeeds); schedule a one-shot cron
+  carrying the HTTPS_PROXY requirement + the
+  `gh api -X DELETE .../git/refs/heads/<branch>` command, deliver
+  locally, and verify removal next session.
+
+- **A user-pushed branch may be invisible to local clones**: fleet clones
+  use a main-only fetch refspec, so `git fetch origin` never shows
+  feature branches and an empty `git log origin/main..origin/<branch>`
+  proves nothing. Locate the repo with
+  `gh api repos/<org>/<repo>/branches --jq '.[].name' | grep <branch>`
+  per candidate repo, then `git fetch origin <branch>` and work off
+  `FETCH_HEAD`.
+
+- **`gh pr merge` failure text sits at the TOP of the output** — the
+  GraphQL error precedes the trailing `Learn about ...` help hints, so a
+  tail-truncated read shows only boilerplate while the merge silently
+  did not happen (exit code 0 does not prove landing). Read with `head`,
+  and confirm every merge with a follow-up
+  `gh pr view --json state,mergeCommit`.
+
 ## Repo-specific notes
 
 Read `references/cloud-pi-native.md` when opening a PR in a
 cloud-pi-native repo (origin-only pushes, French title/body, `Refs` block).
+
+Read `references/landing-protections.md` when a merge is blocked on
+`machines`, `knix`, or `manifests`: code-owner/self-approval rules,
+last-push approval, review-thread resolution, unattributed-change
+blocking, and required-checks-vs-runner-queue diagnosis.
 
 ## See also
 

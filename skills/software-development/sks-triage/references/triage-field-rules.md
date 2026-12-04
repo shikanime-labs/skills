@@ -13,13 +13,26 @@ context**; nothing else:
   chore/tracking→`Task`. Issues only: the API exposes no type on PRs. Skip
   when the repo has no enabled types.
 - **labels** — meaning match: defect→`bug`, capability→`enhancement`,
-  doc→`documentation`; area label from touched paths only when it exists. Add
+  doc→`documentation`; area label from touched paths only when it exists.
+  When the item is an issue (no diff to read paths from), derive the area
+  label from the subject matter the body describes, then sanity-check the
+  pick against sibling issues that already carry area labels
+  (`gh search issues --repo <R> "<topic>" --state open
+  --json number,title,labels`) — siblings in the same subject cluster that
+  agree on an area label are the repo's own precedent; follow it. When
+  siblings disagree or none carries an area label, report the skip rather
+  than guessing. Add
   with `--add-label`, never `--label`. Every triaged item also carries exactly
   one `risk:*` label, derived from blast radius: trust boundary, auth,
   secrets, a migration, or a public API/schema change→`risk:high`; behavior
   change in shipped surface→`risk:medium`; docs, comments, typos,
   internal-only→`risk:low`. Only set a risk label when the repo offers it
-  (discover step above) — never invent one. `sks-fastlane` consumes the label
+  (discover step above) — never invent one. Derive the tier from blast
+  radius BEFORE the first write and write it exactly once per run — a
+  revert-and-re-add wastes a call per flip and leaves a noisy timeline;
+  the read-back confirms, it never arbitrates. When re-deriving the tier
+  from a closing PR, read its actual patch, not its title
+  (`references/evidence-grounding.md`). `sks-fastlane` consumes the label
   as an eligibility input; its gate is its own.
 - **assignee** — if none: the org default assignee
   (`references/shikanime.md`) when present in the eligible list; else
@@ -51,6 +64,26 @@ context**; nothing else:
 - **reviewers (PR only)** — none requested → the org default reviewer
   (`references/shikanime.md`) unless they authored the PR (GitHub
   422); then another collaborator; skip if none works.
+
+## Completeness gaps and placeholder bodies
+
+A `body` class from the scan — or a section missing against the repo's
+template — is a completeness gap: audit it per `sks-issue-triage` step 3,
+comment asking the author to fill it, and derive no field from the absence
+itself. Report the gap; never rewrite the body during a sweep.
+
+When the body is empty or a bare placeholder (`-`, whitespace, template
+stub) while other classes are set or derivable, the item is still a fill
+target: post one completeness-gap comment naming the missing sections
+(problem statement, scope, acceptance criteria), and fill the classes
+derivable WITHOUT the body — type/labels from the title's meaning,
+Priority/Effort from title + sibling calibration. "Never derive a field
+from a section that is missing" forbids deriving from the absence itself,
+not from the evidence that does exist (title, siblings, labels). State in
+the gap comment and the report that the field derivations are provisional
+and will be re-derived when the author fills the body — that pre-declares
+the requalification path. Dates stay empty: a placeholder body signals no
+schedule.
 
 ## Pitfalls
 
@@ -89,9 +122,15 @@ context**; nothing else:
 - **The issue-field `PUT` read-back is a bare array** — the write endpoint
   returns `issue_field_values` itself, so `--jq '.issue_field_values[] | ...'`
   fails with "expected an object but got: array" and any `&&` chain after it
-  silently dies. Read back with a `GET` (envelope) or jq the array root.
-- **Skill scripts may ship non-executable** (`Permission denied`) — invoke as
-  `bash <skill-dir>/scripts/foo.sh`.
+  silently dies. jq the array root, or read the envelope off the issue
+  object (`repos/<R>/issues/<N>`); the same bare-array rule applies to the
+  GET on the field-values path — details in `references/issue-fields.md`.
+- **Skill scripts are Python** — invoke as
+  `python <skill-dir>/scripts/foo.py`; `bash foo.py` parses the docstring
+  as shell and dies with misleading errors (see SKILL.md script rules).
+- **Archived repos can report `triage: true` while rejecting every
+  write** — read `archived` in the same probe call as the role
+  (`references/write-permissions.md`).
 - **`repos/<R>/releases` and `/tags` can 404 on private org repos** even with
   repo scope — derive the current minor from `git ls-remote --tags
   --sort=-v:refname` instead.

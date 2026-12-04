@@ -21,9 +21,10 @@ the triage skills route to.
 - Reviewer (PRs): fill-empty only — CODEOWNERS auto-assigns at
   opening; when a PR carries no request, `yorha-operator` unless they
   authored it, then another collaborator; skip if none works.
-- Issue fields on all three orgs: Priority, Effort, Start date, Target date
-  — fetch ids and option names live (`references/issue-fields.md`);
-  never hardcode.
+- Issue fields on all three orgs: Priority, Effort, Reproduce, Start
+  date, Target date — fetch ids and option names live
+  (`references/issue-fields.md`); never hardcode. Treat the live discover
+  output as the exhaustive list — org field sets drift.
 - Project card fields — shikanime orgs only — never on any other org:
   when an item already sits on a Projects V2 board, mirror the same
   Priority/Effort derivation onto the card. Resolve the board, field,

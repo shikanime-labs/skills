@@ -34,6 +34,7 @@ metadata:
       - sks-audit-sdlc-efficiency
       - sks-audit-security
       - sks-audit-resource-efficiency
+      - tailscale-k8s-egress
 platforms:
   - linux
   - macos
@@ -44,56 +45,69 @@ platforms:
 
 Read a fleet or org surface, dedup against the filing repo, file uncovered
 findings as issues, and fastlane small fixes. Read-only posture: an audit
-never closes, dismisses, silences, acks, resolves, or re-triggers anything — resolution
-is an operator decision.
+never closes, dismisses, silences, acks, resolves, or re-triggers anything
+— resolution is an operator decision.
 
-Org targets (orgs in scope, filing repos, cluster context, endpoints) live in
-`references/shikanime.md`; read it before the first sweep and when a target
-moved.
+Org targets (orgs in scope, filing repos, cluster context, endpoints) live
+in `references/shikanime.md`; read it before the first sweep and when a
+target moved. The fleet ledger — known flappers, tracked findings,
+confirmed resolutions, unfiled carry-over, and gap candidates — lives in
+`references/fleet-ledger.md`; read it before dedup and append to it after
+every sweep.
 
 ## Procedure
 
-1. **Read the surface section**, including its pitfalls and fastlane scope.
-   Deepen a read you cannot trust, or a path the feeds do not model, in a
-   disposable sandbox per `sks-adversarial`, fanning out independent trials
-   with `sks-async`: promote findings, never the sandbox.
+1. **Read the surface section**, including its pitfalls and fastlane
+   scope. Deepen a read you cannot trust, or a path the feeds do not
+   model, in a disposable sandbox per `sks-adversarial`, fanning out
+   independent trials with `sks-async`: promote findings, never the
+   sandbox.
 
 2. **Enumerate** with the surface's command and record its listed fields.
-   Every section names its completion check, and a quiet read is not a clean
-   surface.
+   Every section names its completion check, and a quiet read is not a
+   clean surface. A vantage that answers Forbidden or BadRequest on this
+   fleet is read from another vantage or declared unreadable — probe once,
+   never retry-loop; `references/fleet-reads.md` lists which proxies are
+   dead and what works instead.
 
-3. **Noise-filter conservatively.** Drop a class only when its section says
-   so, and record the drop with its reason; an unexplained drop is a finding.
-   Crashloops, probe failures, evicted pods, secret-scanning alerts, and
-   cluster-level failures keep their item no matter how routine they look.
+3. **Noise-filter conservatively.** Drop a class only when its section
+   says so, and record the drop with its reason; an unexplained drop is a
+   finding. Crashloops, probe failures, evicted pods, secret-scanning
+   alerts, and cluster-level failures keep their item no matter how
+   routine they look.
 
-4. **Dedup** against the filing repo: `gh issue list -R <repo> --state open`,
-   matching on object identity (repo+alert, object+reason, namespace/name),
-   never on message text — flapping sources re-file every sweep otherwise.
-   Tracked findings are listed in the report, never re-filed.
+4. **Dedup** against the filing repo and the fleet ledger:
+   `gh issue list -R <repo> --state open`, matching on object identity
+   (repo+alert, object+reason, namespace/name), never on message text —
+   flapping sources re-file every sweep otherwise. Tracked findings are
+   listed in the report, never re-filed; known flappers in
+   `references/fleet-ledger.md` are dropped on sight, not re-verified.
 
 5. **File each new finding** via `sks-issue`, then `sks-issue-triage` for
-   labels and assignment. One issue per stable object, updated by later runs
-   — never one issue per occurrence.
+   labels and assignment. One issue per stable object, updated by later
+   runs — never one issue per occurrence. Filing is capped per sweep;
+   findings past the cap go on the ledger's carry-over list and are
+   re-checked and filed on a later run if still live.
 
 6. **Fastlane small fixes** in the surface's eligible scope through the
-   `sks-fastlane` gate, which applies in full. Ineligible or checks pending
-   leaves the PR open, never waits.
+   `sks-fastlane` gate, which applies in full. Ineligible or checks
+   pending leaves the PR open, never waits.
 
-7. **Note resolutions.** Findings resolved since the last sweep are listed;
-   the audit closes nothing automatically.
+7. **Note resolutions.** Findings resolved since the last sweep are
+   listed and marked resolved in the ledger; the audit closes nothing
+   automatically.
 
-8. **Memory loop.** Before reporting: honcho_search this surface's audit and
-   honcho_context for recurring context (findings that recur, remediations in
-   flight, known flappers), re-verifying the top open items instead of
-   rediscovering them. After reporting: honcho_conclude one line per durable
-   lesson.
+8. **Memory loop.** Before reporting: honcho_search this surface's audit
+   and honcho_context for recurring context (findings that recur,
+   remediations in flight, known flappers), re-verifying the top open
+   items instead of rediscovering them. After reporting: honcho_conclude
+   one line per durable lesson.
 
 ## Surfaces
 
 Each surface has its own skill under `skills/security/` — load it for the
-enumerate command, completion check, pitfalls, fastlane scope, and deep-dive
-references:
+enumerate command, completion check, pitfalls, fastlane scope, and
+deep-dive references:
 
 | Surface | Skill |
 | --- | --- |
@@ -108,20 +122,42 @@ references:
 | Source-code security audit | `sks-audit-security` |
 | Resource efficiency | `sks-audit-resource-efficiency` |
 
+## Fleet runtime
+
+- Never pin a proxy into a script or cron without a liveness check: the
+  legacy `HTTP(S)_PROXY=http://127.0.0.1:8899` DoH/pin bridge is retired
+  — strip `:8899` pins on sight and run bare (a `NO_PROXY` var alone is
+  harmless). With any proxy env set, kubectl against `*.ts.net` dies
+  with a misleading `no A record for …ts.net` unless
+  `NO_PROXY="127.0.0.1,localhost,.ts.net,100.64.0.0/10"`. If egress or
+  DNS actually dies, diagnose the resolver leg node-side per
+  `tailscale-k8s-egress` — do not resurrect scratch proxies.
+- Alertmanager and vmselect reads through the kubectl svc-proxy are dead
+  on this fleet (`services/proxy` Forbidden, `:8481` proxy BadRequest);
+  org-level `/orgs/<org>/<type>/alerts` endpoints 404 with the current
+  token — sweep per repo instead. Working vantages and fallbacks:
+  `references/fleet-reads.md`.
+- Sweep-script and `gh` CLI traps (silent zero-sweeps, JSON shapes, cron
+  approval blocks, secret scrubbing) and stale-branch remediation
+  mechanics: `references/sweep-script-pitfalls.md`.
+
 ## Verification
 
 ```bash
 gh issue list -R <repo> --state open --search "<object identity>"
 ```
 
-Report states: surface(s) read, findings found, drops with reasons, issues
-filed (links), PRs left open, resolutions since last sweep, top open items
-re-verified.
+Report states: surface(s) read, findings found, drops with reasons,
+issues filed (links), PRs left open, resolutions since last sweep, top
+open items re-verified. The ledger is updated in the same run: new tracked
+findings, confirmed resolutions, and carry-over.
 
 ## See also
 
 - `sks-issue` — issue body shape for filed findings.
 - `sks-fastlane` — the full eligibility gate referenced by step 6.
 - `sks-adversarial` — disposable sandbox for uncertain reads (step 1).
-- `sks-maintenance` (`references/renovate.md`) — owns renovate PR checks; the
-  CI surface drops them.
+- `sks-maintenance` (`references/renovate.md`) — owns renovate PR checks;
+  the CI surface drops them.
+- `tailscale-k8s-egress` — node-side resolver diagnosis when egress or
+  DNS dies.

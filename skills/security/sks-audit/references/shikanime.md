@@ -6,7 +6,9 @@
 - Kubectl context `automata` on the VM host, credentials from the projected
   service-account volume at `/var/run/secrets/kubernetes.io/serviceaccount`.
 - Workstation-side reads go through
-  `kubectl get --raw <svc-http:port:port/proxy/...>`.
+  `kubectl get --raw <svc-http:port:port/proxy/...>` — but the
+  `services/proxy` and `:8481` proxies are Forbidden/BadRequest for the
+  automata SA; working vantages are in `fleet-reads.md`.
 - Assignee for filed issues: `yorha-operator` where eligible — always;
   the assignee role is participation, not machine-routability.
 - Fastlane merge mechanics and receipt comment are `sks-fastlane`'s; the
@@ -20,7 +22,9 @@ section (`github-security.md`, `redteam.md`, `ci-failures.md`,
 
 SDLC efficiency surface targets: proposal issues file in
 `shikanime-labs/manifests`; bot identities split out of latency rows are
-`renovate[bot]`, `dependabot[bot]`, and `yorha-automata`.
+`app/renovate` (the Renovate author login — NOT `renovate[bot]`),
+`dependabot[bot]`, and `yorha-automata`; `yorha-operator` stays in the
+human row.
 
 - Working doctrine: long-term solutions over short-term fixes — fix the root
   cause, never land a tactical patch that accrues debt. No hard SLA

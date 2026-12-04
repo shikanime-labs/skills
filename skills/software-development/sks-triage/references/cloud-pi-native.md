@@ -41,3 +41,14 @@ still apply.
 - The repo defines NO `task` label — refactor/internal work is tracked via
   the existing `refactor` + `technical debt` + `internal` labels; never
   invent the missing label (discover-first holds).
+- **shikanime-labs mirror repos are a different case.** The Development
+  link and Socle card requirements above hold on the upstream
+  `cloud-pi-native/*` repos, not on shikanime-labs mirrors (e.g.
+  `cloud-pi-native-console`, whose `parent` is `cloud-pi-native/console`).
+  Mirrors carry `has_projects: false`, so no Socle card can exist there;
+  the write-permission probe already returns `has_projects` and `parent`
+  — no second call needed. On a `has_projects: false` mirror the project
+  outputs degrade to reported skips (the generic exemption resumes) and
+  the French artifact-language rule still applies. Upstream cpn repos
+  probe `triage: false` for the operator — the whole upstream sweep is a
+  blocked report (`references/write-permissions.md`).

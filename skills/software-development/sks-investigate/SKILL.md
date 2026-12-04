@@ -100,6 +100,14 @@ step that would have shown the failure is in the network layer, not the handler.
 - One theory at a time: "X because Y." Test it by changing exactly one variable
   in an isolated repro or spike — never in the production change. Confirmed →
   you have the root cause. Not → new theory; never stack fixes.
+- **A config string found by grep is not itself evidence of a behavior.** An
+  env value, a config field, a URL: open the CONSUMING object before forming
+  the hypothesis — the live pod and its controller spec (does the variable
+  even exist on the serving container?), which process reads it, and which
+  commit introduced the line. A URL in an env var can be a browser-facing
+  constraint (CORS origin, redirect URI) that must stay as-is; rewriting it
+  in response produces a regression-shaped no-op fix and a retraction
+  cascade across every artifact that cited the wrong attribution.
 - Rule of three: three failed theories → STOP. The architecture, not the code,
   is the suspect. Talk to the user.
 - **Do not fan out parallel hypotheses.** The defect is singular; dispatching
@@ -107,6 +115,16 @@ step that would have shown the failure is in the network layer, not the handler.
   produces contradictory evidence. Fan-out is only correct for _attribution_ —
   when you know it fails somewhere across independent components and must learn
   which one (see Multi-component).
+- **Generalize only from plural, live evidence.** One component's verdict is
+  not the system's rule: before declaring a plane-wide or fleet-wide
+  behavior, test at least one known-good AND one suspected-strict member of
+  the class, against the CURRENT deployed state — a prior probe or rig
+  result can predate the rollout it describes. Know each probe's validation
+  limits before citing it (e.g. busybox `wget` skips certificate validation
+  entirely and prints its own note saying so), and re-derive a verdict from
+  evidence that actually exercises the claimed property. A conclusion does
+  not survive a deployment change on authority; it survives by being
+  re-checked.
 
 ### 4. Propose — root cause plus a concrete solution
 

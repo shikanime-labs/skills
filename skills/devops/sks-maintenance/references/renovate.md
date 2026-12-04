@@ -1,7 +1,9 @@
 # Renovate pass
 
 The dependency half of maintenance: a landing pass over open dependency PRs
-across the org's repos. Load this file when landing dependency PRs.
+across the org's repos. Load this file when landing dependency PRs. For
+this fleet's landing mechanics, gh CLI quirks, and known red classes, also
+load `renovate-fleet-pass.md`.
 
 Every PR with green checks on its exact head lands; everything else gets one
 reported line with its blocking reason. Red-for-days PRs become summary
@@ -25,18 +27,24 @@ explicit go-ahead.
    rebases those itself.
 
 3. **Land eligible PRs.** Under standing authorization or explicit go-ahead:
-   `gh pr merge --squash --admin --match-head-commit <sha>` after the human
-   gate. Never merge past a red required check or a stale head — a head sha
+   `gh pr merge --squash --match-head-commit <sha>` after the human gate
+   (the yorha-operator token is push-only — `--admin` is not available).
+   Never merge past a red required check or a stale head — a head sha
    that moved after the checks ran is re-checked, never merged. The
    operator's standing policy treats green renovate PRs as authorized;
-   "merge all renovate" is the explicit go-ahead form.
+   "merge all renovate" is the explicit go-ahead form. If the operator
+   merges first, a later `gh pr merge` returns "already merged" — convert
+   to the retroactive audit (mergedBy, (#N) backref, main CI on the merge
+   sha).
 
 4. **Report the rest**: one line per PR — repo, number, update, check state,
    blocking reason.
 
 5. **Escalate chronic reds.** Red 3+ consecutive days on the same error: one
    summary issue in that repo (`sks-issue`) with the error pattern, assigned
-   `yorha-operator` where eligible — always (participation role).
+   `yorha-operator` where eligible — always (participation role). Check the
+   chronic-red trackers in `renovate-fleet-pass.md` first; an open tracker
+   means no new issue.
 
 ## Ecosystem payloads
 
