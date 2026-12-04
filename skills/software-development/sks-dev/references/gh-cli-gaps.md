@@ -1,4 +1,4 @@
-# gh CLI gaps and envelope pitfalls (installed build)
+# gh CLI Gaps and Envelope Pitfalls (Installed Build)
 
 ## Contents
 

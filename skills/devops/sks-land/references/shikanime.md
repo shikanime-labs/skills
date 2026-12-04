@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 - Scope: `shikanime-labs/*` / `shikanime-studio/*`.
 - Mandatory approver (`$APPROVER` in Gate 3): `yorha-operator`. Locally it is

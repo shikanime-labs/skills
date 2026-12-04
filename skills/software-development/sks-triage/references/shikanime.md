@@ -42,5 +42,5 @@ requalification (trail comment required), not fill.
 
 ## Per-repo calibration
 
-`references/shikanime-labs-skills.md` — sibling calibration set for
+`references/skills-catalog.md` — sibling calibration set for
 skill-doc issues in shikanime-labs/skills.

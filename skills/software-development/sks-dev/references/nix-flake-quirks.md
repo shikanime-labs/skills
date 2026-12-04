@@ -1,4 +1,4 @@
-# Nix flake quirks in shikanime repos (machines, nix-containers, manifests)
+# Nix Flake Quirks in Shikanime Repos (Machines, nix-containers, Manifests)
 
 ## Contents
 

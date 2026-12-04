@@ -1,5 +1,7 @@
 # Alertmanager Alerts
 
+## Endpoints and scope
+
 - Orgs: `shikanime-labs` and `shikanime-studio`.
 - Filing repo for fleet alerts: `shikanime-labs/manifests`.
 - Fleet cluster: nishir. Workstation-side reads go through

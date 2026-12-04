@@ -1,4 +1,4 @@
-# Cloud-pi-native conventions
+# Cloud-pi-native Conventions
 
 cloud-pi-native repos do NOT track the nixpkgs release calendar, even where
 a repo roots a `flake.nix`:

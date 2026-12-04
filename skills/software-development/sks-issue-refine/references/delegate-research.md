@@ -1,4 +1,4 @@
-# Delegation research fan-out (sks-issue-refine)
+# Delegation Research Fan-Out (sks-issue-refine)
 
 Offloaded from SKILL.md step 4. The `research` question kind fans out AFK: one
 delegation child per independent fact (`delegate_task` on Hermes; harness
@@ -7,6 +7,8 @@ read-only and never
 edits product code; it posts only the conclusion as an issue comment — no
 finding dumps or reference lists. Durable References move to the body.
 
+## Child contract
+
 Contract for every child:
 
 - `goal` states the precise question + the report-as-comment contract.
@@ -14,6 +16,8 @@ Contract for every child:
   goal.
 - If it touches the repo, isolate on a `research/<name>` branch per `sks-async`.
 - `toolsets: ["web", "terminal"]`.
+
+## Example call
 
 ```python
 delegate_task(

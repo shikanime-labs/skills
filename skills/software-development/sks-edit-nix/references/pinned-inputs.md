@@ -1,4 +1,4 @@
-# Pinned flake inputs: pinning, normalizing, and proving
+# Pinned Flake Inputs: Pinning, Normalizing, and Proving
 
 Deep-dive procedures for flake inputs whose rev is pinned in
 `flake.lock`. The short rules live in SKILL.md ("Flake inputs and pins").

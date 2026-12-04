@@ -1,4 +1,4 @@
-# Getting the diff unattended
+# Getting the Diff Unattended
 
 For org-repo PR review — especially a review dispatched unattended
 (webhook) from automata — the jj-repo prerequisite does not apply. Clone

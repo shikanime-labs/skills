@@ -1,4 +1,4 @@
-# zod
+# Zod
 
 Load when writing or reviewing zod schemas or env config. These rules are
 the library's discipline, not universal TypeScript law.

@@ -1,4 +1,4 @@
-# Cloud-pi-native console review specifics
+# Cloud-pi-native Console Review Specifics
 
 Load when reviewing a PR in a cloud-pi-native org repo (console in
 particular) — adds console architecture checkpoints, toolchain, and French

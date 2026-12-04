@@ -1,4 +1,4 @@
-# Inference gateway probe (nishir)
+# Inference Gateway Probe (Nishir)
 
 ## Contents
 

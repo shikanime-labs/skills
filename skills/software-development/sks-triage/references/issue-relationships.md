@@ -1,4 +1,4 @@
-# Issue Relationships: Parent, Sub-issue, Blocker, Close-links
+# Issue Relationships: Parent, Sub-Issue, Blocker, Close-Links
 
 GraphQL-only mutations and their read-backs. Call syntax and generic
 schema traps live in `graphql-mechanics.md`; this file owns the

@@ -54,11 +54,11 @@ first.
 - "Delete the merged branches on GitHub" — the org-wide remote-branch sweep.
 - The daily GitHub cleanup cron for `shikanime-labs` / `shikanime-studio` /
   `cloud-pi-native` — the full cron procedure and the current blocked
-  backlog live in `references/automata-cron.md`.
+  backlog live in `references/cron-sweep.md`.
 - Periodic hygiene on a repo worked across many parallel streams.
 - A Longhorn disk reports DiskPressure, or the runtime host needs a disk
   sweep — not this skill: see
-  `sks-audit-fleet-host-health/references/fleet-host-health.md` for the
+  `sks-audit-fleet-host-health/references/host-health.md` for the
   disk-cleanup remediation (it never touches jj or workspace state).
 
 ## Hard rules
@@ -253,8 +253,8 @@ dry-run one day before removal.
   compare says merged-into-default.
 - **Driving the sweep from cron on automata** has more runtime quirks (jq
   paths, scratch dirs, flaky API, background jobs):
-  `references/automata-scripting.md`. The full cron apply pattern and the
-  current blocked backlog: `references/automata-cron.md`.
+  `references/sweep-scripting.md`. The full cron apply pattern and the
+  current blocked backlog: `references/cron-sweep.md`.
 
 ## Verification
 

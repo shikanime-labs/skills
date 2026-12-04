@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 Facts extracted from the SKILL.md body (environment facts live in the
 `sks-context` skill):
@@ -12,7 +12,7 @@ Facts extracted from the SKILL.md body (environment facts live in the
   forces `gh pr merge --squash --admin` after review.
 - Gitlint-enforced repo classes: `manifests` and `skills` (gitlint CC1
   rejects commits without `Signed-off-by`; full envelope in
-  `references/manifests-git-commit-pitfalls.md`).
+  `references/git-commit-pitfalls.md`).
 - Merge: `nix-containers` requires `gh pr merge --squash --admin` when the
   user says "merge the PRs".
 - NixOS/infra repo examples: `machines`, `nix-containers`; fleet practice

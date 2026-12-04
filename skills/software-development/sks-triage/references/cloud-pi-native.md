@@ -1,4 +1,4 @@
-# Cloud-pi-native specifics
+# Cloud-pi-native Specifics
 
 Load when triaging a PR, issue, repo, or org item in a cloud-pi-native org
 repo — overrides the shikanime defaults while the generic steps in SKILL.md

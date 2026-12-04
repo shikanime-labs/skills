@@ -1,4 +1,4 @@
-# Reserve efficiency — measured fleet baseline
+# Reserve Efficiency — Measured Fleet Baseline
 
 Facts backing the reserve-efficiency audit rules in SKILL.md. Measured
 2026-12-03 (30d vmselect history + live

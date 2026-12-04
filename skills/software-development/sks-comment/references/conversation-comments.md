@@ -1,4 +1,4 @@
-# Conversation comments on issues and PRs
+# Conversation Comments on Issues and PRs
 
 Load when reading, writing, updating, or deleting conversation
 comments on an issue or a PR — one GitHub store behind both surfaces:

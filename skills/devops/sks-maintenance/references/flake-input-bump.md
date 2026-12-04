@@ -1,8 +1,10 @@
-# Flake-input pin bump in a consumer repo
+# Flake-Input Pin Bump in a Consumer Repo
 
 Deploy path for a merged fix that lives in a repo `machines` pins as a flake
 input (identities, skills catalog, ...). The deploy is a lock-bump PR in
 the consumer.
+
+## Bump procedure
 
 1. Branch off `origin/main`, then `nix flake lock --update-input <input>` —
    the diff must be lock-only (3 lines: rev, narHash, owner/repo

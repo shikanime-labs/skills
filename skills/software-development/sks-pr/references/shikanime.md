@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 - Scope: `shikanime-labs/*` / `shikanime-studio/*`. The canonical owner is the
   gh remote's, even when the local clone path spells the other org (e.g.

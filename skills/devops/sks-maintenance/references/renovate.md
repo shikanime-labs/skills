@@ -1,9 +1,9 @@
-# Renovate pass
+# Renovate Pass
 
 The dependency half of maintenance: a landing pass over open dependency PRs
 across the org's repos. Load this file when landing dependency PRs. For
 this fleet's landing mechanics, gh CLI quirks, and known red classes, also
-load `renovate-fleet-pass.md`.
+load `renovate-landing-pass.md`.
 
 Every PR with green checks on its exact head lands; everything else gets one
 reported line with its blocking reason. Red-for-days PRs become summary
@@ -43,7 +43,7 @@ explicit go-ahead.
 5. **Escalate chronic reds.** Red 3+ consecutive days on the same error: one
    summary issue in that repo (`sks-issue`) with the error pattern, assigned
    `yorha-operator` where eligible — always (participation role). Check the
-   chronic-red trackers in `renovate-fleet-pass.md` first; an open tracker
+   chronic-red trackers in `renovate-landing-pass.md` first; an open tracker
    means no new issue.
 
 ## Ecosystem payloads

@@ -1,4 +1,4 @@
-# Console review pitfalls
+# Console Review Pitfalls
 
 Cloud-pi-native console-specific gotchas; load with
 `references/cloud-pi-native.md` when reviewing a console PR.
@@ -13,6 +13,9 @@ Cloud-pi-native console-specific gotchas; load with
 - **@ts-rest contracts** — change not mirrored in both client and server breaks
   the build; check both sides.
 - **Husky pre-push** runs unit tests; red CI → PR not mergeable.
+
+## Reviews and migrations
+
 - **Stale bot reviews** — CodeQL / `github-code-quality[bot]` anchored to the
   commit they ran on, not HEAD; re-read file before acting.
 - **Token hash alert EXPECTED** — `apps/server-nestjs/src/utils/crypto.ts` uses

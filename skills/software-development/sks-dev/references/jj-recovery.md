@@ -1,4 +1,4 @@
-# jj recovery recipes (shikanime checkouts)
+# jj Recovery Recipes (Shikanime Checkouts)
 
 ## Contents
 

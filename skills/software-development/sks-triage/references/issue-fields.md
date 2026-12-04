@@ -1,4 +1,4 @@
-# Issue fields
+# Issue Fields
 
 Org-level structured metadata on issues: **Priority**, **Effort**,
 **Reproduce** (single-select) plus **Start date** and **Target date** (dates)

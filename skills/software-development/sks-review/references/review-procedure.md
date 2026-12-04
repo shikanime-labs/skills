@@ -1,4 +1,4 @@
-# Console review procedure detail (Phases 2 & 3)
+# Console Review Procedure Detail (Phases 2 & 3)
 
 Cloud-pi-native console checkpoints. Load when reviewing a console PR; see
 `references/cloud-pi-native.md` for the full org rules.

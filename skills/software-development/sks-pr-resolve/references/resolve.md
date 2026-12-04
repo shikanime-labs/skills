@@ -1,4 +1,4 @@
-# PR resolution commands (deep detail, lazy-loaded)
+# PR Resolution Commands (Deep Detail, Lazy-Loaded)
 
 Reference commands for sks-pr-resolve. Not needed at default skill load; read
 when actually reconciling review threads.

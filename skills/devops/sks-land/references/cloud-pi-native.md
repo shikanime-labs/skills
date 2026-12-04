@@ -1,4 +1,4 @@
-# Cloud-pi-native landing conventions
+# Cloud-pi-native Landing Conventions
 
 Load when landing a PR in a `cloud-pi-native/<repo>` repository (default:
 console; base `main`).

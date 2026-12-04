@@ -1,4 +1,4 @@
-# Review-thread comments on PRs
+# Review-Thread Comments on PRs
 
 Load when reading, replying to, updating, or deleting diff-anchored
 review comments on a PR — type `PullRequestReviewComment`, node prefix

@@ -1,4 +1,4 @@
-# Squash, author/sign, verify, and pitfalls (PR finalize detail)
+# Squash, Author/Sign, Verify, and Pitfalls (PR Finalize Detail)
 
 ## Contents
 

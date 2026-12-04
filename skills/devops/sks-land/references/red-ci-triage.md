@@ -1,4 +1,4 @@
-# Red CI triage at merge time
+# Red CI Triage at Merge Time
 
 Decision ladder for "CI is red at merge time — did the PR cause it?".
 

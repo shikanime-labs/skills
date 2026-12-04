@@ -1,4 +1,4 @@
-# Automata scripting quirks for the GC sweep
+# Automata Scripting Quirks for the GC Sweep
 
 Runtime quirks of the automata cron environment that break the obvious
 scripting choices. The GitHub-API field traps (`.default_branch`,

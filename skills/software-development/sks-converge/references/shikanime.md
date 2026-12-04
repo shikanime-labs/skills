@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 Restack and conflict/divergence convergence; shikanime-org specifics:
 

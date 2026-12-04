@@ -1,4 +1,4 @@
-# nixpkgs release calendar
+# Nixpkgs Release Calendar
 
 Live source of truth — re-read every cycle, dates move:
 

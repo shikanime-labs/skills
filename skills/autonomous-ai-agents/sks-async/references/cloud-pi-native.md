@@ -1,4 +1,4 @@
-# cloud-pi-native specifics for parallel fan-out
+# cloud-pi-native Specifics for Parallel Fan-Out
 
 Load when working in the cloud-pi-native/console repository.
 

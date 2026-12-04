@@ -1,4 +1,4 @@
-# Inline Comments (single review, anchored at line)
+# Inline Comments (Single Review, Anchored at Line)
 
 Post ONE PR review, not a block comment. Each finding is a separate inline
 comment at its `path`/`line`, severity-prefixed. `gh api` gives precise line

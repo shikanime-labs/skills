@@ -1,4 +1,4 @@
-# Manifests repo: git commit and PR pitfalls
+# Manifests Repo: git Commit and PR Pitfalls
 
 ## Contents
 

@@ -1,4 +1,4 @@
-# Authelia OIDC gate for a tailnet service
+# Authelia OIDC Gate for a Tailnet Service
 
 Recipe for gating a `*.i.shikanime.studio` service behind the house authelia
 SSO. Ship ALL FOUR pieces in one PR — every missing piece renders clean and

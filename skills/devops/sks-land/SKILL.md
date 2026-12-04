@@ -140,7 +140,7 @@ bounded watcher firing a merge bound to the frozen head SHA via
 `--match-head-commit` — a new push can never enter that merge, which
 is what makes arming safe. Missing any precondition, keep watch and
 merge separate. Watcher scripting and rate limits:
-`references/fleet-runtime-notes.md`.
+`references/runtime-notes.md`.
 
 ## Reopening a closed PR
 
@@ -277,7 +277,7 @@ route.
    gone, `jj bookmark list` keeps the tracking ref as `name (deleted)` —
    `jj bookmark forget <branch>` clears it. A stale merged branch feeds
    the stale-branch audit surface. Plain-git teardown and the lying
-   `branches/<branch>` probe: `references/fleet-runtime-notes.md`.
+   `branches/<branch>` probe: `references/runtime-notes.md`.
 
 8. **Drop the isolated workspace** if you used one. Landing is a remote
    `gh pr merge`; the local checkout that held the change is then dead weight.
@@ -311,7 +311,7 @@ traps: `references/merge-gates.md`. Red-CI ladder:
 `references/raw-api-merge.md`. DNS outages (DoH path), rate limits,
 watcher scripting, clone-free reads, stale head bindings and the
 close/reopen kick, branch-delete lag:
-`references/fleet-runtime-notes.md`.
+`references/runtime-notes.md`.
 
 ## Verification Checklist
 
