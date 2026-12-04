@@ -50,10 +50,10 @@ never closes, dismisses, silences, acks, resolves, or re-triggers anything
 
 Org targets (orgs in scope, filing repos, cluster context, endpoints) live
 in `references/shikanime.md`; read it before the first sweep and when a
-target moved. The fleet ledger — known flappers, tracked findings,
-confirmed resolutions, unfiled carry-over, and gap candidates — lives in
-`references/findings-ledger.md`; read it before dedup and append to it after
-every sweep.
+target moved. The fleet ledger — known flappers and standing gap
+candidates — lives in `references/findings-ledger.md`; read it before
+dedup. Live per-sweep findings and resolutions go to the operational
+state dir, never into the catalogued ledger.
 
 ## Procedure
 
