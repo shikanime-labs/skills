@@ -1,4 +1,4 @@
-# Runtime-assigned addresses and systemd-resolved coupling
+# Runtime-Assigned Addresses and systemd-Resolved Coupling
 
 Deep-dive behind the SKILL.md pitfall "never hardcode a runtime-assigned
 address into a host or fleet profile".

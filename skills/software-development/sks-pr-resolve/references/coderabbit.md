@@ -1,4 +1,4 @@
-# CodeRabbit review comments
+# CodeRabbit Review Comments
 
 Triage recipe for `coderabbitai[bot]` review comments during Gate 4 of
 `sks-pr-resolve`. Read when the PR carries CodeRabbit review comments.

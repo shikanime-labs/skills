@@ -1,4 +1,4 @@
-# cloud-pi-native discussion-triage specifics
+# cloud-pi-native Discussion-Triage Specifics
 
 Load when working in the cloud-pi-native/console repository.
 

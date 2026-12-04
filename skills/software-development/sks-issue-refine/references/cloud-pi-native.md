@@ -1,4 +1,4 @@
-# Cloud-pi-native refinement conventions
+# Cloud-pi-native Refinement Conventions
 
 Load when refining an issue in the cloud-pi-native/console repository — the
 generic loop in SKILL.md is unchanged; these are the org overrides.

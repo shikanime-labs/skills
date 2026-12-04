@@ -1,4 +1,4 @@
-# Operator-landed PRs and the retroactive audit
+# Operator-Landed PRs and the Retroactive Audit
 
 When the merge already fired — operator click, sibling lane, auto-merge,
 or a connection-error merge that reached the server — the landing converts

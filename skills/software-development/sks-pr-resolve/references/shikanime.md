@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 Load when operating in a shikanime org (shikanime-labs / shikanime-studio):
 repo scope, self-approval quirks, and merge-queue workflow details.

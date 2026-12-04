@@ -1,4 +1,4 @@
-# Live-cluster cross-check
+# Live-Cluster Cross-Check
 
 Read this when a manifests change interacts with live cluster state: sizing
 a volume from measured usage, changing a storage class, or reconciling a

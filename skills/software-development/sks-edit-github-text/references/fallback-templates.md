@@ -1,4 +1,4 @@
-# Fallback body shapes (no template found)
+# Fallback Body Shapes (no Template Found)
 
 Use ONLY when both template probes are empty — the repo `.github/` and the
 org `.github` repo (see the SKILL.md section "Templates: query, then

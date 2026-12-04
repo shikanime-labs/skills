@@ -1,7 +1,9 @@
-# Fallback PR body (machines-class repos)
+# Fallback PR Body (Machines-Class Repos)
 
 Use when the template probe finds no template at repo, org, and docs
 level. Fill every field, keep the order, keep the prose under ~15 lines.
+
+## Rules
 
 Rules baked into the shape:
 
@@ -13,6 +15,8 @@ Rules baked into the shape:
   standalone `#N` refs render rich, do not substitute bare URLs.
 - No parenthetical asides; exactly one org co-author trailer (see
   `references/shikanime.md`).
+
+## Template
 
 ---
 

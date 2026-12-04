@@ -1,4 +1,4 @@
-# shikanime release facts
+# Shikanime Release Facts
 
 Org-specific values for `sks-release` when cutting releases in the
 shikanime orgs (`shikanime-labs`, `shikanime-studio`):

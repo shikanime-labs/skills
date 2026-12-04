@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 Org review-stack specifics (used when the repo under review runs the
 shikanime org stack):

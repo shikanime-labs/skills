@@ -1,4 +1,4 @@
-# SOPS on the manifests repo: recipients, INI store, Flux traps
+# sops on the Manifests Repo: Recipients, INI Store, Flux Traps
 
 Scoped to `shikanime-labs/manifests` secrets (`*.enc.env`, `*.enc.yaml`,
 `*.enc.conf`). The generic sops edit recipe lives in the

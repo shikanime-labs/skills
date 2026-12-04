@@ -1,4 +1,4 @@
-# Ledger and board mechanics
+# Ledger and Board Mechanics
 
 Gate 2 scoping, ledger ticking rules, corpus verification, and the board
 card hold rule.

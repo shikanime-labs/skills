@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 Discussion-surface facts for the shikanime org:
 

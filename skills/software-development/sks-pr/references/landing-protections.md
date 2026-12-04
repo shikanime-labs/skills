@@ -1,4 +1,4 @@
-# Landing protections per repo (machines, knix, manifests)
+# Landing Protections Per Repo (Machines, knix, Manifests)
 
 Deep detail on the repo rulesets that block agent merges, and the only
 paths that clear them. Read before attempting any merge variant on these

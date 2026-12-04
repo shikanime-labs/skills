@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 Generic fan-out procedure; shikanime-org specifics:
 

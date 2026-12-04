@@ -1,4 +1,4 @@
-# Renovate fleet pass — landing mechanics
+# Renovate Fleet Pass — Landing Mechanics
 
 Fleet-specific detail for the daily renovate landing pass across
 `shikanime-labs`, `shikanime-studio`, and `cloud-pi-native`. Load alongside

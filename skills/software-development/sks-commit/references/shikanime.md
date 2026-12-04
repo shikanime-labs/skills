@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 Shikanime-org specifics for `sks-commit`:
 

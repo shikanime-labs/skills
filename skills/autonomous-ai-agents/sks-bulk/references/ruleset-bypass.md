@@ -1,4 +1,4 @@
-# Rare batch pitfalls: ruleset bypass and revived CI
+# Rare Batch Pitfalls: Ruleset Bypass and Revived CI
 
 Loaded by `sks-bulk` when an operator explicitly authorizes bypassing a
 landing ruleset for a batch, or when a backport revives long-dead workflows

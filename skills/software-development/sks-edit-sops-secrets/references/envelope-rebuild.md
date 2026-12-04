@@ -1,4 +1,4 @@
-# Rebuilding sops envelopes from upstream sources
+# Rebuilding sops Envelopes from Upstream Sources
 
 Use when an envelope is cryptographically dead (ENC values with no sops
 metadata — no key anywhere decrypts it, repair is impossible) or when a

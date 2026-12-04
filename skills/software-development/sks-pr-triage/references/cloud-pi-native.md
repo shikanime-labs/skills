@@ -1,4 +1,4 @@
-# Cloud-pi-native PR triage specifics
+# Cloud-pi-native PR Triage Specifics
 
 Load when triaging a PR in a cloud-pi-native org repo — overrides the
 shikanime defaults while the generic steps in SKILL.md still apply.

@@ -1,4 +1,4 @@
-# Discussion fetch query
+# Discussion Fetch Query
 
 Run from `sks-discussion-triage`. The discussion node `id` is required for every
 mutation; `discussionCategories` supplies the `categoryId` targets.

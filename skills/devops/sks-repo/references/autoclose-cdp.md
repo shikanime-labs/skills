@@ -1,4 +1,4 @@
-# Disabling auto-close via CDP
+# Disabling Auto-Close Via CDP
 
 The full procedure for toggling **Auto-close issues with merged linked pull
 requests** (Settings → General → Issues) from the shell. No REST, GraphQL, or

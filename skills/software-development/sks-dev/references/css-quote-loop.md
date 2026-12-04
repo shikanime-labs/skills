@@ -1,4 +1,4 @@
-# treefmt vs antfu-eslint formatter war (websites repo, generalizable)
+# treefmt vs antfu-eslint Formatter War (Websites Repo, Generalizable)
 
 ## Contents
 

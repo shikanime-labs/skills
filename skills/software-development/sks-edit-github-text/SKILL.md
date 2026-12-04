@@ -164,7 +164,7 @@ directory.
 
 Machines-class repos ship no PR/issue template at repo, org, or docs
 level. Probe once per repo to confirm, then build bodies from
-`references/machines-pr-body.md`: copy it, fill every field, and keep its
+`references/fallback-pr-body.md`: copy it, fill every field, and keep its
 baked rules — real pasted gate output, one `Related:` line, one co-author
 trailer. Do not re-derive an ad-hoc body shape each time; that template is
 the fleet's answer to the empty probe.

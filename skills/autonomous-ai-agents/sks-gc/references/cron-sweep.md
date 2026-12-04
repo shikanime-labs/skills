@@ -1,4 +1,4 @@
-# Automata cron sweep: apply pattern, script bugs, backlog
+# Automata Cron Sweep: Apply Pattern, Script Bugs, Backlog
 
 The daily GitHub cleanup cron for `shikanime-labs` / `shikanime-studio` /
 `cloud-pi-native`. The skill forbids deleting on the discovery pass and a

@@ -1,4 +1,4 @@
-# shikanime-labs/skills triage calibration
+# shikanime-labs/skills Triage Calibration
 
 Sibling calibration set for skill-doc issues (re-verified live 2026-12-02):
 Task + Priority=Medium + Effort=Low + risk:low is the repo norm for skill
@@ -8,12 +8,17 @@ tooling surface, no shipped-product blast radius). The open corpus
 carrying any risk label is tiny, so one bulk `/issues?state=open` pass
 filtered on `risk:*` is the cheapest family harvest.
 
+## Field notes
+
 - pinnedFields on this org: Task→Priority+Effort only; Bug adds
   Reproduce; Feature adds Start/Target dates. Task-typed issues must leave
   dates and Reproduce unset — even when a CLOSED Task sibling carries a
   stale Target date (pre-pin or pre-type artifact); the live pin table
   outranks sibling residue, do not treat the stale date as precedent to
   fill dates on a Task.
+
+## Evidence and board
+
 - Issues here commonly carry a connected fix PR at triage time — read
   `pulls/<N>` + `/files` diff stats as the Effort evidence and check
   `closingIssuesReferences` before claiming a link gap.

@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 Load when editing Nix in a shikanime repo: the class names below map to
 these concrete repos.

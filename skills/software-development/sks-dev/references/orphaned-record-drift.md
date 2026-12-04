@@ -1,4 +1,4 @@
-# Orphaned DNS records: why external-dns --policy=sync leaves them forever
+# Orphaned DNS Records: Why external-dns --policy=sync Leaves Them Forever
 
 ## The failure mode
 

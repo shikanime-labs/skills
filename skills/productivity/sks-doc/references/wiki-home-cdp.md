@@ -1,4 +1,4 @@
-# Creating the first wiki page via CDP
+# Creating the First Wiki Page Via CDP
 
 ## Contents
 

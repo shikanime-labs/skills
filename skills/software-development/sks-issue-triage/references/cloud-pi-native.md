@@ -1,4 +1,4 @@
-# Cloud-pi-native triage conventions
+# Cloud-pi-native Triage Conventions
 
 Load when triaging an issue in the cloud-pi-native/console repository — the
 generic procedure in SKILL.md is unchanged; these are the org overrides.

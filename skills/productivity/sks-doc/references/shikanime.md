@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 Repo scoping for docs work: target repos live under `shikanime-labs/*` /
 `shikanime-studio/*`. Validate `R` against both before editing; outside them,

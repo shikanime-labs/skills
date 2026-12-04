@@ -1,4 +1,4 @@
-# Shikanime org conventions
+# Shikanime Org Conventions
 
 Generic discussion triage; shikanime-org specifics:
 

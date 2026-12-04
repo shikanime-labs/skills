@@ -1,4 +1,4 @@
-# wayfinder → sks-issue-refine distillation
+# Wayfinder → sks-issue-refine Distillation
 
 Condensed from aihero.dev/skills-wayfinder (Matt Pocock). This skill is the
 problem-iteration half of that flow, re-skinned onto shikanime's issue-first
