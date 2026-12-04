@@ -2,8 +2,9 @@
 name: sks-gc
 description:
   "Use when reclaiming resources leaked by agent workflows: dangling jj
-  bookmarks, skill-created workspaces, leftover working-copy dirs, and stale
-  merged branches on GitHub remotes."
+  bookmarks, skill-created workspaces, leftover working-copy dirs, stale
+  merged branches on GitHub remotes, and the daily org-wide branch-cleanup
+  cron on automata."
 version: 0.5.0
 author: Automata
 license: Apache-2.0
@@ -42,7 +43,8 @@ first.
 - `scripts/discover.py [REPO_DIR]` — print every GC candidate: dangling
   bookmarks (not trunk, no open PR) and skill workspaces with a clean/dirty
   guard per workspace. Dry-run only; never forgets or removes. Run it first,
-  review the list, then apply manually (steps 2–4).
+  review the list, then apply manually (steps 2–4). It needs `jj`; on
+  hosts without it, the GitHub sweep (step 5) is the whole job.
 
 ## When to Use
 
@@ -50,10 +52,14 @@ first.
   isolation pass: workspaces and bookmarks pile up.
 - "Clean up my dangling branches / orphan jj workspaces."
 - "Delete the merged branches on GitHub" — the org-wide remote-branch sweep.
+- The daily GitHub cleanup cron for `shikanime-labs` / `shikanime-studio` /
+  `cloud-pi-native` — the full cron procedure and the current blocked
+  backlog live in `references/automata-cron.md`.
 - Periodic hygiene on a repo worked across many parallel streams.
-- A Longhorn disk reports DiskPressure, or the runtime host needs a disk sweep
-  — not this skill: `sks-audit-fleet-host-health/references/fleet-host-health.md`
-  holds the disk-cleanup remediation (it never touches jj or workspace state).
+- A Longhorn disk reports DiskPressure, or the runtime host needs a disk
+  sweep — not this skill: see
+  `sks-audit-fleet-host-health/references/fleet-host-health.md` for the
+  disk-cleanup remediation (it never touches jj or workspace state).
 
 ## Hard rules
 
@@ -61,7 +67,8 @@ first.
   that discovers it. Require an explicit apply step after review.
 - **Never drop `main` / `trunk` / `master`** or a bookmark with an OPEN PR.
 - **Never forget a workspace with uncommitted changes.** Skip it and report —
-  losing WIP is data loss.
+  losing WIP is data loss. The same guard covers local dirty checkouts and
+  git worktrees: surface them report-only, never clean them.
 - **Never delete a remote branch with an open PR, a recent push (< 7 days),
   or protected status.** Blocked candidates are listed and re-checked next
   run, never forced.
@@ -71,6 +78,12 @@ first.
   candidate.
 
 ## Procedure
+
+On hosts without a `jj` binary (automata), steps 1–4 are no-ops: local
+checkouts there are plain git with no sibling `<repo>.<unit>` dirs, and
+parallel streams use `git worktree add` instead of jj workspaces. Local
+cleanup on such hosts is `git worktree remove` for merged worktrees,
+dry-run one day before removal.
 
 1. **Discover** — run the dry-run scanner, review its output:
 
@@ -122,8 +135,10 @@ first.
    (`gh api repos/<repo>/compare/<default>...<branch>` with
    `status=="identical"` or `behind`) or its PR is closed/merged. Never touch
    the default branch, protected branches, `release/*` tags, or ghstack role
-   branches (`<prefix>/base|head|orig`) of OPEN ghstack stacks — only
-   fully-landed ones. Delete stale branches older than 7 days:
+   branches (`<prefix>/base|head|orig`) — gate ghstack branches on the stack
+   PR: OPEN ⇒ blocked, MERGED ⇒ the head/base pair is deletable,
+   CLOSED-unmerged follows the 30-day rule. Delete stale branches older
+   than 7 days:
 
    ```bash
    gh api -X DELETE repos/<repo>/git/refs/heads/<branch>
@@ -132,6 +147,16 @@ first.
    ```
 
    Branches of closed-but-unmerged PRs are deleted only after 30 days idle.
+
+   Squash-merged branches report `diverged` in compare (squash rewrites the
+   commit). Cross-check in this order before classifying:
+
+   1. `gh pr list --state all --head <b> --limit 1000` → state MERGED ⇒ stale.
+   2. compare `identical|behind` ⇒ merged.
+   3. reverse compare `<branch>...<default>` with `behind_by==0` ⇒ fully
+      contained.
+
+   Only then treat CLOSED (>30d) / no-PR per the rules above.
 
 ## What "resources from other skills" covers
 
@@ -142,6 +167,9 @@ first.
   auto-`rm` without asking).
 - Parallel-stream chains → branch bookmarks on `origin`; cleared by forgetting
   the bookmark plus `jj git fetch --prune` (step 3).
+- Plain-git repos (no `jj`) → `git worktree add` dirs instead of jj
+  workspaces; same clean/dirty guard, reclaimed with `git worktree remove`
+  after a one-day dry-run.
 
 ## Pitfalls
 
@@ -163,10 +191,29 @@ first.
 - **Remote-branch staleness is per-repo.** The default branch name varies
   (`main`, `master`, `trunk`); read it per repo
   (`gh repo view --json defaultBranchRef`) instead of assuming — comparing
-  against a hardcoded name marks everything stale on the wrong base.
+  against a hardcoded name marks everything stale on the wrong base. In
+  REST responses the field is `.default_branch` (snake_case);
+  `.defaultBranch` is the GraphQL name and renders empty in `gh api` jq
+  filters — an empty default makes every branch compare against "".
+- **The branches LIST endpoint does NOT expose
+  `commit.commit.committer.date`** — `.[] | .commit.commit.committer.date`
+  renders empty for every row, so a `pushed<7d` guard built on it silently
+  never fires (2026-11-07 classify had 0 pushed<7d hits; the 2026-11-08
+  apply re-check found 34/84 pending lines were actually <7d). Read the
+  head date per-branch via the SINGLE-branch endpoint
+  `repos/<org>/<repo>/branches/<name>` (the field exists there). Same trap
+  as `.defaultBranch`: a field present on one endpoint may be absent on the
+  sibling — never assume list and single responses match.
+- **`gh api repos/<r> --jq "{}"` renders `{}` — an EMPTY object, not the
+  repo JSON** — a `default_branch` read through it is always None and every
+  repo SCANERRs identically (2026-11-20 classify pass 1: 22/22 "no
+  default_branch"). Drop `--jq` and parse the raw response in Python.
 - The GitHub compare API caps at 250 commits per side; a very long-lived
   branch reports `ahead` even when fully merged — cross-check with the PR
   state (`gh pr list --head <branch> --state merged`) before deleting.
+  `gh pr list --head <branch>` defaults to `--limit 30`: a repo with >30
+  closed PRs silently returns `[]` for older heads, making merged branches
+  look like no-PR KEEP. Always pass `--limit 1000`.
 - **Resolve a head's full PR history, not only its own PR.**
   `pulls?head=<org>:<branch>&state=all` gives the head's PRs, and
   `search/issues?q=org:<org>+is:pr+base:<branch>` gives the PRs stacked on
@@ -183,13 +230,40 @@ first.
   `git push <url> <sha>:refs/heads/<name>` while the commit is still
   reachable, then read the PR back: `mergeStateStatus` and the compare's
   `ahead_by` prove the diff survived.
+- **`cloud-pi-native` is pull-only** for yorha-operator (not even an org
+  member; `permissions.push=false` spot-checked). The remote-branch sweep
+  is stranded there — report, never retry per-repo. Archived repos
+  (`.archived=true`) are also push=false and out of scope.
+- **Auto-delete-on-merge is NOT universal.** It varies per repo: one run
+  found 18/18 merged heads already gone, the next found 66/78 still present
+  (`machines`, `manifests`, `hakurei`, `websites` all retain merged-PR
+  branches). Expect a mix; `ALREADY-GONE` is success, not failure — still
+  re-validate each line's PR state before trusting it.
+- **Renovate re-opens PRs on the same branch head.** A pending
+  `pr-merged#N` line on a `renovate/*` branch often re-validates as
+  BLOCKED open-pr#M — renovate pushed new commits and opened a fresh PR on
+  the same branch after the old one merged (2026-11-07: 12/78 survivors
+  were exactly this). Keep the survivor line; it resolves when the new PR
+  merges.
+- **Classification precedents (org sweep).** No-PR + diverged branches ⇒
+  KEEP (unmerged work), NOT the noPR>7d delete rule — `push-*`,
+  `sapling-pr-archive-*`, `refactor/*` with no PR and no ancestry
+  containment are all KEEP per precedent. `release-1.0` /
+  `release-unstable` / `release-0.1` ⇒ SKIP (release lines), even when
+  compare says merged-into-default.
+- **Driving the sweep from cron on automata** has more runtime quirks (jq
+  paths, scratch dirs, flaky API, background jobs):
+  `references/automata-scripting.md`. The full cron apply pattern and the
+  current blocked backlog: `references/automata-cron.md`.
 
 ## Verification
 
 ```bash
 jj workspace list && jj bookmark list
-gh pr list --state open   # confirm no protected bm forgotten, canonical wc untouched
-gh api repos/<repo>/branches --paginate --jq '.[].name'   # deleted branches absent
+gh pr list --state open   # no protected bookmark forgotten,
+                          # canonical working copy untouched
+gh api repos/<repo>/branches --paginate --jq '.[].name'
+                          # deleted branches absent
 ```
 
 ## Memory loop

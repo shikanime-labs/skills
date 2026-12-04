@@ -3,7 +3,7 @@ name: sks-sudo
 description:
   "Use when a gh operation must run under a different org identity: lock,
   switch to the agent account, confirm the flip, restore the operator."
-version: 0.3.0
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -103,6 +103,15 @@ Not for git/jj commit identity — `gh auth switch` does not touch
   `GITHUB_TOKEN` before the switched section — either overrides the stored
   credentials — and prove the flip with `gh api user` before operating,
   not only after.
+- **Confirm the target account is logged in BEFORE scripting a flow that
+  needs it** — `gh auth status --hostname github.com` lists every account;
+  discovering mid-procedure that the target identity is missing (approval
+  gate already scripted around it) burns the whole setup. A host that
+  carries only the operator account cannot self-approve its own PRs —
+  request the approval from the user instead of switching.
+- **The reviews API rejects APPROVE from the PR author** (422 "Can not
+  approve your own pull request") — prove `gh api user --jq .login`
+  differs from the PR author before the approve call, not after the 422.
 
 ## Verification
 

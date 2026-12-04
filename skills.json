@@ -4,8 +4,7 @@
   "description": "A curated catalog of self-improved agent skills for Hermes and compatible agents: two parallel org workflows (shikanime sks-*, cloud-pi-native cpn-*) covering the full discussion, issue, and PR lifecycle, with proven-done gates, assumption validation, jj-workspace parallel fan-out, and stacked PR landing.",
   "license": "Apache-2.0",
   "skills": [
-    {
-    },
+    {},
     {
       "name": "sks-adversarial",
       "description": "Use when probing uncertain results in a disposable sandbox — large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change.",
@@ -123,12 +122,12 @@
     },
     {
       "name": "sks-discussion-triage",
-      "description": "Use when triaging an existing org discussion: category, body shape, Q\u0026A answer, and conversion to an issue.",
+      "description": "Use when triaging an existing org discussion: category, body shape, Q&A answer, and conversion to an issue.",
       "path": "skills/software-development/sks-discussion-triage"
     },
     {
       "name": "sks-edit",
-      "description": "Use when a write-phase change needs authoring conventions: match the files being edited to a `sks-edit-\u003csubject\u003e` skill in the match table and load it.",
+      "description": "Use when a write-phase change needs authoring conventions: match the files being edited to a `sks-edit-<subject>` skill in the match table and load it.",
       "path": "skills/software-development/sks-edit"
     },
     {
@@ -324,6 +323,11 @@
       "name": "sks-doc",
       "description": "Use when documenting a project's technical knowledge in its in-repo docs/ and GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and syncing both after a behavior-changing PR.",
       "path": "skills/productivity/sks-doc"
+    },
+    {
+      "name": "hermes-agent-overrides",
+      "description": "Runtime fixes for Hermes Agent on the automata fleet host.",
+      "path": "skills/hermes-agent-overrides"
     }
   ]
 }

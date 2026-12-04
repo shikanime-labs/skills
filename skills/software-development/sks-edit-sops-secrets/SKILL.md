@@ -2,7 +2,9 @@
 name: sks-edit-sops-secrets
 description:
   "Use when editing sops-encrypted files: decrypt-and-edit workflow,
-  re-encryption guards, and sops-nix secret plumbing."
+  re-encryption guards, sops-nix secret plumbing, decrypt-blocked
+  consumer-side fallbacks, plaintext-exposure audits, and fleet key
+  topology."
 version: 0.4.0
 author: Automata
 license: Apache-2.0
@@ -45,6 +47,14 @@ read `references/shikanime.md` when operating in a shikanime org.
   an encrypted file.
 - You must verify the file still decrypts and still carries the right recipient
   set after the edit.
+- You are adding or editing encrypted values (a new `.enc.env` file, an OIDC
+  client registration) and a fleet-held key decrypts the target.
+- You are gating a service behind the house authelia OIDC — full recipe in
+  `references/authelia-oidc-gate.md`.
+- You are auditing `.enc.*` files for plaintext leakage (public-repo exposure
+  triage): `references/plaintext-exposure-audit.md`.
+- `sops` cannot decrypt the target and the desired change is a NON-secret
+  value consumed by a k8s container — see "When decrypt is blocked" below.
 
 Don't use for: editing the Nix module or kustomization that *references* a
 secret path (`sopsFile = ...`, `secretGenerator` key) — that is ordinary Nix /
@@ -57,10 +67,13 @@ The sops toolchain is the same; the recipient set, file shape, and consuming
 side differ. Concrete org repos and recipient key names live in
 `references/shikanime.md`.
 
-|  Repo class         | File shape              | Recipient model                          | Consumer           |
-|  ------------------ | ----------------------- | ---------------------------------------- | ------------------ |
-|  fleet-config       | `secrets/<host>.enc.yaml` | per-host age key; no repo `.sops.yaml` | `sops-nix` on that host |
-|  render             | `*.enc.env`, `*.enc.conf` | multiple fleet age recipients; no repo `.sops.yaml` | Flux `sops` decrypt |
+- **fleet-config** — `secrets/<host>.enc.yaml`, per-host age key,
+  consumed by `sops-nix` on that host.
+- **render** — `*.enc.env` / `*.enc.conf`, multiple fleet age
+  recipients, consumed by Flux `sops` decrypt at reconcile time.
+
+Neither repo carries a `.sops.yaml`; recipients live only in each file's
+own metadata.
 
 The generic edit flow below covers both. The fleet render layer — exact
 recipient keys, the devenv `sops` wrapper trap, INI store rules, the
@@ -75,6 +88,8 @@ the render repo or the file is `*.enc.env` / `*.enc.conf`.
 - An age (or PGP/KMS) key that is a recipient of the file you are editing. If
   `sops` cannot decrypt the file, stop and report
   `BLOCKED: sops cannot decrypt <path>` with the error — not a guessed key.
+  The one exception: a NON-secret value change consumed by a k8s container
+  can skip decryption — see "When decrypt is blocked" below.
 - For fleet render files: the fleet age recipients (exact keys in
   `references/shikanime.md`) and the unwrapped
   `/nix/store/*-sops-*/bin/sops` binary — the devenv `sops` alias is
@@ -105,7 +120,8 @@ longer knows which key covers which subtree.
 ### 1. Inspect before you touch
 
 ```bash
-sops --decrypt secrets/<host>.enc.yaml >/dev/null && echo "decrypts" || echo "BLOCKED"
+sops --decrypt secrets/<host>.enc.yaml >/dev/null \
+  && echo "decrypts" || echo "BLOCKED"
 sops secrets/<host>.enc.yaml | head -40          # metadata + cleartext head
 ```
 
@@ -224,17 +240,134 @@ In the fleet-config repo, hosts consume secrets through `sops-nix`:
    logical change, not a secret commit followed by a plumbing commit that lands
    later and leaves the host between states.
 
-4. No `nix fmt` / treefmt on `.enc.*` files. The formatter doesn't know the file
-   is sops-wrapped and can corrupt the wire encoding or the metadata block.
-   Exclude `secrets/*.enc.*` from formatting. Never run a formatter across a
-   checkout that has a dirty secret file.
+4. treefmt processing `.enc.*` envelopes is intended: do not widen the
+   global excludes to `*.enc.*`, and decrypt-verify after any fmt run.
+   Never run a formatter across a checkout that has a dirty secret file.
+   The full rule and its evidence are in the treefmt pitfall below.
+
+## When decrypt is blocked: override on the consumer
+
+When the BLOCKED-on-decrypt stop fires (no local key is a recipient of a
+render-repo secret) and the goal is a NON-secret value change, there is a
+validated alternative to requesting recipient access:
+
+1. Read the secret's KEYS and its plumbing from plaintext sources only —
+   the kustomization `secretGenerator`/`envFrom` wiring and the live pod
+   spec. Never read secret values you cannot decrypt.
+2. If a container consumes the secret via `envFrom`, add the corrected
+   value as an `env[]` entry on THAT container in the overlay: k8s resolves
+   `env[]` before `envFrom`, so the override wins without touching the
+   ciphertext, the recipient set, or Flux decryption.
+3. Guard duplicate names first: if the base declares the same `env` name,
+   use an openapi-style patch targeting the variable name; a plain JSON6902
+   `add` on `/env/-` is safe only against a base whose `env` list lacks the
+   name (check the live object).
+4. Render-verify with `kustomize build <overlay>` — new variable present,
+   every pre-existing variable still intact — then land through the normal
+   PR gates.
+
+Constraints: the new value must genuinely be non-secret config, and the
+consumer must be a k8s container (`envFrom`/`env` shape). Key rotation,
+re-encryption, and recipient changes are NOT covered — those still require
+a recipient key.
+
+## Render-repo invocation rules
+
+- Encrypting from stdin is refused (`Error: no file specified`) even with
+  `--input-type` set: stage the plaintext in a 0600 temp file, encrypt
+  from that path, verify by decrypting the TARGET and comparing against
+  the intended bytes, then purge the temp in its own command.
+- The footer's shape follows the file: `*.enc.env` carries flat env keys
+  (`sops_encrypted_regex=…`, `sops_age__list_N__map_recipient=…`) while
+  `*.enc.yaml` carries the same data as a YAML `sops:` block
+  (`encrypted_regex: …`, `recipient: age1…`). Parse with the file's own
+  shape — an env-style regex against a YAML footer matches nothing.
+- When a fleet key decrypts the file, re-encrypt with the rule and
+  recipients parsed from THAT file's own footer — the file's metadata
+  governs, not the repo's current creation rules. Pass
+  `--input-type json --output-type yaml` explicitly when the intermediate
+  is a JSON rewrite of a YAML file, and roundtrip-compare the decrypted
+  result to the intended document before touching the working tree.
+- Render verification is decoded and presence-based, never literal or
+  rc-based. `kubectl kustomize` renders secretGenerator Secrets under
+  `data:` with base64-encoded values, so a literal `ENC[` grep over the
+  render false-negatives — decode the value and assert the
+  `ENC[AES256_GCM` prefix. And rc=0 proves nothing about wiring: kustomize
+  does not validate cross-object references, so a Policy referencing a
+  Secret the overlay never generates renders clean and fails at apply.
+  Grep the render for every object a new manifest references.
+- Authelia OIDC client secrets are stored hashed as
+  `$pbkdf2-sha512$310000$<b64-salt>$<b64-digest>` with UNPADDED base64
+  parts (22/86 chars for a 16-byte salt + 64-byte SHA-512 digest).
+  `hashlib.pbkdf2_hmac` reproduces it exactly — strip the `=` padding to
+  match the house format instead of relying on lenient decoding. Full
+  client anatomy in `references/authelia-oidc-gate.md`.
+
+## Envelope health audit
+
+- Classify an envelope from its wire shape before touching it: ENC values
+  WITH a sops footer (mac/recipients/regex) are healthy; ENC values with
+  NO sops metadata are cryptographically dead — no key anywhere decrypts
+  them, repair is impossible, rebuild from the upstream source
+  (`references/envelope-rebuild.md`). Metadata present but a valid fleet
+  key still failing (rc=128) means that key is not a recipient — try the
+  other fleet key sources before declaring the file blocked. Report the
+  audit as "<N> of <N> secrets decrypted".
+- Key-source mapping: automata's mounted `/var/lib/sops-nix/key.txt`
+  opens MACHINES envelopes only; MANIFESTS envelopes decrypt with the flux
+  key from ashira (`ssh root@ashira` →
+  `kubectl -n flux-system get secret sops-age`). A rc=128 against a
+  same-recipient envelope with the wrong key is operator error, not drift
+  — derive which key fits before diagnosing.
+- Retrieving the flux key from a python subprocess: the jsonpath MUST be
+  single-quoted (`-o jsonpath='{.data.age\.agekey}'`). Subprocess argv
+  passes the bare `\.` through, remote bash collapses it to `.`, jsonpath
+  splits `age.agekey` at the dot and kubectl silently returns EMPTY
+  stdout (rc=0) — a 0-length key means quoting, not RBAC.
+- Key topology is per-repo, not global: a host's mounted key file
+  (`SOPS_AGE_KEY_FILE`) opens that host's machines-repo bundle; the render
+  repo opens with the flux key fetched from a control-plane node. A key
+  that decrypts one repo proves nothing about another.
+- sops env-format metadata keys all start `sops_`; filter them from
+  plaintext views with `grep -v '^sops'` and strip the same prefix before
+  any consumer that must not see metadata.
+
+## Plaintext-exposure audits
+
+When verifying a report that plaintext secrets sit inside `.enc.*` files
+(sops leaves regex-unmatched keys in cleartext by design, so ENC siblings
+coexist with plaintext siblings), use
+`references/plaintext-exposure-audit.md`: classify ENC-vs-plaintext BEFORE
+masking values, diff the file's footer `sops.encrypted_regex` against the
+current creation rule (widening a rule does nothing retroactively — a
+mismatch means the file needs re-encryption, not a rule fix), and hand off
+remediation rotate-first: git history keeps plaintext forever, so rotation
+is mandatory even after the file is properly encrypted.
+
+Wire-audit gotchas: a raw `ENC[` count equals one per rule-matched leaf
+PLUS 1 for sops' own `mac:` metadata footer (always ENC-wrapped) —
+equality asserts without the +1 false-fail every file. After merging a
+re-encryption PR, verify flux decrypt health via kustomization
+`lastAppliedRevision` == new main sha + Ready=True; identical-value
+re-encryption keeps Secret `data` byte-identical, so pods never restart.
+
+## Gating a service behind authelia (OIDC)
+
+The full recipe — SecurityPolicy shape with the cookie/jwt blocks, the
+secretGenerator + resources wiring, the authelia client anatomy and its
+exact pbkdf2 hash format, decoded render verification — lives in
+`references/authelia-oidc-gate.md`.
 
 ## Pitfalls
 
-- **`nix fmt` / treefmt on `.enc.*` corrupts the file.** They treat it as an
-  arbitrary file and may reformat the encrypted material or the metadata block.
-  Exclude `secrets/*.enc.*` from formatting. Never `nix fmt` a checkout with a
-  dirty secret file.
+- **`nix fmt` / treefmt processing `.enc.*` envelopes is INTENDED
+  (operator decision, manifests#3644 declined).** Do not widen the global
+  excludes to `*.enc.*` and do not re-propose it: reformatting touches
+  only envelope metadata outside the `ENC[]` payloads (proven — the fmt
+  saga's two touched envelopes decrypt-verified fine), and decrypt
+  verification after fmt is the guard. Only `*.enc.xml` is excluded
+  today. A processed-envelope count drop after an excludes edit is
+  evidence of over-exclusion, not of a fix.
 - **Don't decrypt to a plaintext file and edit that.** The plaintext either gets
   committed by accident or left on disk. Always `sops -e -i` or edit through
   `sops` so the only on-disk artifact is the encrypted file.
@@ -296,6 +429,12 @@ jj diff --git | grep -E '^diff --git a/.*\.enc'
 - `references/sops-manifests.md` — the fleet render layer: recipient
   keys, devenv wrapper trap, INI store rules, the `formatForPath`
   binary-store trap, and the `;` corruption.
+- `references/plaintext-exposure-audit.md` — verify plaintext-leak
+  reports and hand off remediation in the correct order.
+- `references/authelia-oidc-gate.md` — gate a tailnet service behind
+  the house authelia SSO.
+- `references/envelope-rebuild.md` — rebuild dead or revived envelopes
+  from their upstream sources.
 - `sks-pr` — open the PR from the pushed bookmark.
 - `sks-review` — review a secret-swap PR before approving.
 - `sks-delegate` — isolate this unit in a fresh jj workspace before editing.

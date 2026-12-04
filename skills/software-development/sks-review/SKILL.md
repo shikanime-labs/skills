@@ -1,9 +1,10 @@
 ---
 name: sks-review
 description:
-  "Use when reviewing code, a diff, or a PR: route the org-repo pass (YAGNI
-  lens, security scan, issue cross-check) or the upstream NixOS/nixpkgs PR
-  review strategy."
+  "Use when reviewing code, a diff, or a PR — including unattended
+  org-repo reviews: route the org-repo pass (YAGNI lens, security scan,
+  issue cross-check, NixOS-module checks) or the upstream NixOS/nixpkgs
+  PR review strategy."
 version: 0.6.2
 author: Automata
 license: Apache-2.0
@@ -23,6 +24,7 @@ metadata:
       - sks-land
       - sks-pr
       - sks-context
+      - automata-unattended-exec
 platforms:
   - linux
   - macos
@@ -44,7 +46,9 @@ standard stack (auth trust boundaries). Read `references/cloud-pi-native.md`
 when reviewing a cloud-pi-native console PR (console architecture
 checkpoints, French output templates, toolchain). When operating in a
 shikanime org, read `references/shikanime.md` for the org stack
-mapping.
+mapping. An org-repo PR review dispatched unattended (webhook) from
+automata follows `references/unattended-pr-fetch.md` for the diff and
+`references/re-review-head-movement.md` before posting.
 
 The mechanics below (added-line security scan, independent fail-closed reviewer)
 follow the human-gated flow: the agent posts findings and a verdict, a human
@@ -52,10 +56,10 @@ approves.
 
 ## Strategy routing
 
-| Request | Strategy |
-| --- | --- |
-| Local diff or org-repo PR — "review this diff", "review PR #N", check before push/merge | PR pass below, steps 1-6 |
-| Upstream NixOS/nixpkgs PR — "review this nixpkgs PR", "is this package update good to merge" | `references/nixpkgs.md` |
+- Local diff or org-repo PR — "review this diff", "review PR #N", or a
+  check before push/merge → PR pass below, steps 1-6.
+- Upstream NixOS/nixpkgs PR — "review this nixpkgs PR", "is this package
+  update good to merge" → `references/nixpkgs.md`.
 
 Cross-strategy invariants:
 
@@ -65,18 +69,26 @@ Cross-strategy invariants:
 - Findings qualify only under the `## Flag test` and carry severity labels on
   the PR pass (its criteria assume code findings); the nixpkgs strategy
   applies its own convention and build criteria (`references/nixpkgs.md`).
+- Unattended org-repo PR reviews (webhook from automata): fetch per
+  `references/unattended-pr-fetch.md`, then apply
+  `references/re-review-head-movement.md` before posting.
 
 ## When to Use
 
 - "review this diff", "check before pushing", "review PR #N", "look at this PR"
 - "review this nixpkgs PR", "is this package update good to merge" →
   `references/nixpkgs.md`
+- Any org-repo PR review dispatched unattended (webhook) from automata
+- PRs in NixOS-module repos (knix, machines, manifests class) — the
+  generic pass misses them; run `references/nixos-modules.md`
 - After a task touching 2+ files
 - Before opening/merging a PR
 
 ## Prerequisites
 
-- Inside a jj repo (colocated or jj-native)
+- Inside a jj repo (colocated or jj-native) for local diffs; org-repo PR
+  review clones a fresh scratch checkout instead
+  (`references/unattended-pr-fetch.md`)
 - `gh` authenticated for PR-level interaction
 - Optional `ruff`/`eslint`/`tsc`/`go vet`/`pytest` — skipped silently if absent
 
@@ -85,18 +97,31 @@ Cross-strategy invariants:
 **1 — Scope.** Diff + stat. Empty diff → tell user. >15k chars → split by file.
 Command cheat-sheet: `references/commands.md`. Review the diff that would
 merge, not the branch tip: `main@origin..@` locally; a PR's merge-base diff
-against `main`.
+against `main`. Unattended PR fetch, big-PR fallbacks, and the
+merge-base sanity check against `gh pr view --json additions,deletions`:
+`references/unattended-pr-fetch.md`. PRs that split, merge, or relocate
+many skill/config dirs: run the verify script in
+`references/restructure-split-audit.md` before the verdict.
 
 **1b — Issue cross-check.** Before the verdict, search the repo's issues
 and PRs related to the diff. Search by changed file paths, symbols, and the
 subject keyphrase (`gh issue list -R <org>/<repo> --state all --search
-"<symbol or path>" --limit 10`). Verify a recurring bug's fix against the
+"<symbol or path>" --limit 10` — current gh accepts `--state all`; only
+if an older gh rejects it, fall back to `gh api
+"search/issues?q=repo:<org>/<repo>+<terms>"` or run the list twice, open
+then closed, and merge). Verify a recurring bug's fix against the
 issue's root cause, not the symptom it names. Do not re-flag a tradeoff a
 closed issue already accepted. Cite an open issue that covers the same
 change. If the search finds nothing and the diff touches a
 domain-specific area (infra, auth, storage), consult agent memory
 for known pitfalls first. Never skip the search on the
 assumption memory already covers the area.
+
+**1c — PR body claims.** Every body claim about the repo OUTSIDE the diff
+("callers migrated", "no stale references", "CI gates cover it") is
+unverified until checked against the base tree — an additive diff cannot
+have deleted anything. A failing CI check is attributed before it is
+treated as a code signal. `references/verify-pr-claims.md`.
 
 **2 — High-level (Ponytail ladder).** Per change:
 
@@ -126,13 +151,31 @@ match = `blocking`. Covers hard-coded secrets, shell/SQL injection,
 trust-boundary checks for the repo's stack (org-stack specifics:
 `references/conventions.md`).
 
+**3b — NixOS-module repos.** For knix/machines/manifests-class PRs run
+`references/nixos-modules.md`: path literals resolve relative to the
+FILE's own directory — prove them by realizing (`builtins.path`), never
+by eyeballing; "eval-verified with a stub module" claims do not cover
+path literals; `nix flake check` never instantiates `nixosModule`; audit
+sops recipients host by host against the machines checkout.
+
 **4 — Independent verdict.** Self-review checklist + a delegated reviewer
 agent (mapping: `sks-async/references/harness-delegation.md`) with only the
 diff (no shared context, fail-closed on non-JSON):
 `references/review-doctrine.md`. `passed` false on any security/logic finding.
 
 **5 — Line-by-line.** Correctness (edge/error paths), maintainability
-(naming/DRY/no premature abstraction), conventions.
+(naming/DRY/no premature abstraction), conventions. When new code matches
+an id from one subsystem against a collection from another, verify the
+id's declared domain at its SOURCE (proto field comment, event variant's
+type, defining const block) before trusting the match: `winner`-style
+fields are often a faction/class id and the searched collection is often
+filtered (alive-only, cached subset), so the lookup succeeds only by
+numeric coincidence. Grep the producer for how the value is set, not
+just the consumer that reads it, and prefer the producer's canonical
+predicate (e.g. an `is_player_*` helper) over a hand-rolled lookup.
+Port/rewrite PRs (framework port, view rewrite, channel re-routing):
+audit the deleted path's side-effects per
+`references/port-rewrite-audit.md` before the verdict.
 
 **6 — Summary.** Severity-tag findings; post each inline at its line
 (`references/inline-comments.md`), not one block; body = 2-3 sentence verdict +
@@ -184,6 +227,31 @@ no line anchor. No local-only summary — every finding lands on the PR. If
 commits violate conventions, suggest a corrected plain-English message in the
 body (author amends — reviewer never pushes).
 
+The full review payload (`event`, `body`, `comments[]`) goes through
+`gh api --input` on a file written with the file-write tool — `-f`/`-F`
+stringify arrays and the API 422s `"..." is not an array`. Pin
+`commit_id` to the head sha re-fetched immediately before posting
+(`gh api repos/<org>/<repo>/pulls/<N> --jq .head.sha`); a review pinned
+to a superseded head lands on the old-commit view and reads as
+unreviewed on the current files. Verify each inline anchor before
+posting (`references/inline-comments.md`).
+
+Before posting anything on a re-fired review request, compare the current
+head sha against the head your last review covered — same head is NOT a
+new review: re-verify the prior findings against the live branch, report
+status in chat, post nothing
+(`references/re-review-head-movement.md`).
+
+Look back before posting: bot reviews (CodeRabbit) often already flag the
+same bug — cite their agreement as corroboration in your own finding,
+never skip the finding because a bot made it.
+
+When the commit author is the same human who asked for the review (the
+agent identity only opened the PR), post the verdict as `COMMENT` with
+the verified-gates summary instead of `APPROVE` — the comment is the
+audit record and CODEOWNERS still owes the core approval; an approve
+from the opening account is noise, not signal.
+
 When the PR author is a bot that will not act on review feedback
 (Renovate, Dependabot, agent-generated PRs), review comments alone are a
 dead end — hand the PR to `sks-land` when findings are non-blocking, or to
@@ -205,15 +273,26 @@ a human approves.
   blocks later posts (`gh api -X DELETE .../reviews/<id>` to clear). For
   diffs under ~30k chars, reviewing inline is faster and more reliable than
   delegating; verify posted inline comments via
-  `pulls/<N>/comments?sort=created&direction=desc` (default page order hides
-  recent comments on long threads).
+  `pulls/<N>/comments?per_page=100` filtered on the returned review id
+  (default page order hides recent comments on long threads).
 - A reviewer subagent may find the diff file missing (tmp cleanup between
   steps): tell it to regenerate via `gh pr diff` if absent.
+- `gh pr diff` 406s `too_large` past 300 changed files while `gh pr view`
+  works fine — get big-PR diffs from git
+  (`references/unattended-pr-fetch.md`).
+- Git transport can die with `Could not resolve host: github.com` while
+  `gh api` still routes (blocky DNS): retry, or route through the DoH
+  proxy (`references/unattended-pr-fetch.md`).
+- The PR head can move mid-review (author amends/force-pushes): re-fetch
+  the head sha and re-verify every finding at the new head before
+  posting (`references/re-review-head-movement.md`).
 
 ## Verification
 
-Done when: all findings posted inline (severity-prefixed) in one review, body =
-verdict + praise (2-3 sentences), corrected commit message suggested. Mapping:
+Done when: all findings posted inline (severity-prefixed) in one review
+pinned to the current head, body = verdict + praise (2-3 sentences),
+corrected commit message suggested, and the posted review read back
+(`references/inline-comments.md`). Mapping:
 any `blocking` → `REQUEST_CHANGES`; else `APPROVE` if confident, `COMMENT`
 otherwise (`gh pr review <N> --request-changes|--approve|--comment`). A
 request routed to the nixpkgs strategy verifies per `references/nixpkgs.md`.
@@ -221,5 +300,6 @@ request routed to the nixpkgs strategy verifies per `references/nixpkgs.md`.
 ## See also
 
 - `sks-investigate` — root-cause research before any fix.
-- `sks-edit-ts` SKILL.md — the TypeScript conventions these
-findings enforce.
+- `sks-edit-ts` SKILL.md — the TypeScript conventions these findings
+  enforce.
+- `automata-unattended-exec` — scratch-script rules for unattended runs.

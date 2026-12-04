@@ -39,24 +39,49 @@ cannot reach — repo, org, and the notification queue (`sks-triage-notification
 — and the org issue fields and project card fields they predate. Issue
 sweeps are an org-scope pass, step 2b.
 
-Org specifics — target orgs, default assignee, default reviewer — live in
-`references/shikanime.md`; the issue-field mechanics in
-`references/issue-fields.md`. Load `references/cloud-pi-native.md` when
-triaging a cloud-pi-native repo.
+Org specifics — target orgs, default assignee, default reviewer, org
+conventions and per-repo calibration — live in `references/shikanime.md`;
+the issue-field mechanics in `references/issue-fields.md`. Load
+`references/cloud-pi-native.md` when triaging a cloud-pi-native repo,
+`references/write-permissions.md` before the first write of a sweep,
+`references/graphql-mechanics.md` and `references/issue-relationships.md`
+when GraphQL reads or link writes are involved,
+`references/gh-cli-mechanics.md` when `gh` misbehaves or the scripts won't
+run, and `references/evidence-grounding.md` when a verdict leans on cited
+artifacts, linked PRs, or moved evidence.
 
 ## Available scripts
 
-Run them as `<skill-dir>/scripts/...` — paths resolve against the skill
-directory, not the target repo.
+Run them as `python <skill-dir>/scripts/...` — paths resolve against the
+skill directory, not the target repo. The scripts are Python: **never
+`bash <script>.py`** (its failure signature, and the interpreter-PATH
+fallback, are in `references/gh-cli-mechanics.md`).
 
-- `scripts/discover-metadata.py REPO` — every triage-relevant value the repo
-  or its org offers: labels, projects, assignees, enabled issue types, org
-  issue fields. The source of truth for step 3; never set a value it does
-  not list.
-- `scripts/scan-untriaged.py REPO` — open issues and PRs whose metadata is
-  incomplete, including `body` (empty or missing body). Columns: number,
-  kind, missing classes. Milestones are not a triage gap: a missing
-  milestone is `sks-plan`'s signal, never reported here.
+- `scripts/discover-metadata.py REPO` — every triage-relevant value the
+  repo or its org offers: labels, projects, assignees, enabled issue
+  types, org issue fields. The source of truth for step 3; never set a
+  value it does not list. The script swallows failed `gh` calls into
+  empty/default sections — during a transport flake, re-probe each empty
+  section with a direct `gh api` call before treating the class as
+  absent (`references/gh-cli-mechanics.md`).
+- `scripts/scan-untriaged.py REPO` — open issues and PRs whose metadata
+  is incomplete, including `body` (empty or missing body). Columns:
+  number, kind, missing classes. Milestones are not a triage gap: a
+  missing milestone is `sks-plan`'s signal, never reported here. Never
+  trust the scan as the full gap list — its blind spots (header-only
+  output = clean repo, `fields` fires only when entirely empty,
+  open-items-only, useless on a single-item dispatch) are catalogued in
+  `references/gh-cli-mechanics.md`.
+- `scripts/ghretry.py OUTFILE gh-args...` — retry a `gh` call up to 6
+  times with incremental sleeps; stdout lands in OUTFILE, the last error
+  prints on exhaustion. Invoke via `bash`; gh-args start at gh's
+  SUBCOMMAND (`api graphql ...` — bare `graphql` dies with
+  `unknown command`). Use it for every read and write during a
+  transport-flake burst.
+
+When the scripts won't run at all, discover with plain `gh` — the
+verified-equivalent per-class probes and the issue-types 404 trap are in
+`references/gh-cli-mechanics.md`.
 
 ## When to Use
 
@@ -79,6 +104,9 @@ diagnosing a defect
 ## Prerequisites
 
 - `gh` authenticated against the target repo; target it directly.
+- Probe the account's role per repo before the first write — role is
+  per-repo and never inferable from the org
+  (`references/write-permissions.md`).
 - Outside the org's own repos, confirm the target with the user first
   (`references/shikanime.md` names them).
 
@@ -105,7 +133,18 @@ kind=$(gh api "repos/$R/issues/$N" \
 ```
 
 A 404 means the number is not an issue or PR; if the user said discussion,
-route to `sks-discussion-triage`.
+route to `sks-discussion-triage`. On an item-level dispatch, collapse this
+probe and the step-3 item read into ONE envelope call —
+`gh api "repos/$R/issues/$N"` returns kind, `state`, and every current
+metadata class (type, labels, assignees, `issue_field_values`) in one jq.
+
+**Read state before anything else on a single-item dispatch, and re-check
+immediately before applying** — an item can close between enumeration and
+write. A closed item is not a skip — split by closure reason: `completed`
+closures still take fill-empty writes from the closure evidence;
+`not_planned` is the true zero-write case (report the derived values as a
+no-op citing the closure comment); an item closed mid-sweep is a reported
+no-op. Closure-state probes live in `references/evidence-grounding.md`.
 
 ### 2. Enumerate the scope
 
@@ -113,7 +152,7 @@ route to `sks-discussion-triage`.
 - **repo** → one paginated call, keeping only rows with gaps:
 
 ```bash
-<skill-dir>/scripts/scan-untriaged.py "$R"
+python <skill-dir>/scripts/scan-untriaged.py "$R"
 ```
 
 - **org** → enumerate repos (drop archived and empty), then scan each:
@@ -121,11 +160,19 @@ route to `sks-discussion-triage`.
 ```bash
 gh repo list "$ORG" --limit 200 \
   --json name,isArchived,defaultBranchRef \
-  --jq '.[] | select(.isArchived | not) | select(.defaultBranchRef != null) | .name'
+  --jq '.[] | select(.isArchived | not)
+       | select(.defaultBranchRef != null) | .name'
 ```
 
 Done when the work list exists (number, kind, missing classes per item) and
 its size is recorded; anything above CAP stays reported as untouched.
+
+**The scan's labels class only checks label PRESENCE**, so a repo can
+scan 0-untriaged while every open item lacks its `risk:*` tier — the
+dominant real gap on this fleet. Run a risk audit as a mandatory second
+pass after the scan on every repo that offers risk labels: bulk
+`/issues?state=open`, filter `labels[] | startswith("risk:")`, flag
+items without exactly one tier.
 
 ### 2b. Issue sweep: staleness and silence detection
 
@@ -182,14 +229,15 @@ a value.
 **Study in depth before any verdict** — read the live body with its `- [ ]`
 ledger, comments since the last triage, linked issues and PRs with their
 state, the PR diff and required checks when a fix exists, and the board
-card's Status. For a PR the ledger lives on its linked issue. A label, a
+card's Status. For a PR the ledger lives on its linked issue. For an issue,
+read the comments on every item dispatch even when every select field is
+already set — a dated verification comment is often the only signal filling
+an invisible date gap and doubles as the moved-evidence probe. A label, a
 stale memory, or an old comment cannot mark a criterion met or declare an
 item ready, completed, duplicate, blocked, or out of scope; a ledger tick
-needs verified diff/check evidence (`sks-pr-resolve` Gate 2). For an
-issue, a `body` class from the scan — or a section missing against the
-repo's template — is a completeness gap: audit it per `sks-issue-triage`
-step 3, comment asking the author to fill it, and derive no field from
-the absence. Report the gap; never rewrite the body during a sweep.
+needs verified diff/check evidence (`sks-pr-resolve` Gate 2). A missing or
+placeholder `body` is a completeness gap, not a stop signal — the fill
+rules for it are in `references/triage-field-rules.md`.
 
 **Decide** — every field **empty on the item** and **derivable from
 its context**; nothing else. Discover first via
@@ -199,9 +247,17 @@ the class stays empty, never invent a value. The per-field rules
 relationships, issue fields, card fields, pinned, reviewers) live in
 `references/triage-field-rules.md`; card-gap mechanics (detection,
 onboarding, GraphQL shapes) load from `references/project-v2-cards.md`
-when the gap lives on a board card.
+when the gap lives on a board card. Derive the `risk:*` tier from blast
+radius BEFORE the first label write and write it exactly once. When the
+body cites already-triaged siblings (or a meaning-match label family),
+read their field values in the same pass and calibrate against them —
+the calibration mechanics are in `references/issue-fields.md`.
 
-**Apply** (additive only):
+**Apply** (additive only). Probe the account's repo role once per repo
+before any write — a read-only repo gets a blocked-sweep report, never
+one failed write per field (`references/write-permissions.md`). Run
+metadata writes and trail-comment posts as separate calls, each verified
+by its own read-back, never one `&&` pipeline:
 
 ```bash
 # $ASSIGNEE / $REVIEWER from the Decide step (org defaults live in references/)
@@ -214,6 +270,19 @@ gh pr edit "$N" --repo "$R" --add-label bug --add-assignee "$ASSIGNEE" \
 
 **Verify** each item by re-reading it; every assigned value must appear in
 the read-back. A rejected write is a reported failure, never a silent skip.
+Values in the read-back you never wrote (repo automation, a parallel
+dispatch) are reported as automation-applied, never claimed or removed;
+a concurrent pass can overwrite a value between write and verify — the
+fresh GET is the truth, and a still-valid foreign derivation is left
+standing with the discrepancy reported (`references/evidence-grounding.md`).
+
+On an item-level dispatch the Discover reads (envelope,
+`discover-metadata.py`, `orgs/$ORG/issue-fields`) are independent — issue
+them as one parallel batch; the study reads (permission probe, sibling
+calibration, `projectItems` card probe, timeline) form a second batch. A
+clean fill-empty run closes in four rounds: discover, study, writes,
+verify. Report already-set classes as explicit "kept" rows with their
+existing values — the reader must see every class was considered.
 
 ### 4. Requalify a previously triaged item
 
@@ -232,7 +301,9 @@ Two rules distinguish it from fill:
 
 - **Never silent.** Every changed field posts a trail comment on the item —
   field, old → new, and the evidence that forced it. Fill only adds;
-  requalification mutates metadata a reader may have relied on.
+  requalification mutates metadata a reader may have relied on. The trail
+  comment also lists the fields deliberately kept unchanged with the
+  reason — a reader cannot distinguish "re-derived and kept" from "missed".
 
 - **State is a field too.** Study first; the verdict drives the acceptance
   ledger before any close. Ticks come only from verified evidence
@@ -250,11 +321,29 @@ Two rules distinguish it from fill:
   rest: requalification re-derives it from the current evidence — stale
   link removed (`removeCloseIssueReferences`), missing link added
   (`addCloseIssueReferences`), trail comment old → new. Mechanics in
-  `sks-pr-triage` step 5.
+  `sks-pr-triage` step 5 and `references/issue-relationships.md`.
 
 - **Report old → new.** Step 5 lists each requalified field with both
   values and the evidence; items whose evidence did not move are reported
   as untouched no-ops.
+
+**Prove the ordering before re-deriving**: metadata-set events
+timestamped before the newest comment or body edit are the moved-evidence
+signal; when nothing postdates the last metadata event, the item is an
+untouched no-op. The cheapest probe is the envelope itself (`updated_at`
+vs `created_at` vs the newest comment). Three rules from the grounding
+playbook in `references/evidence-grounding.md` bind every requalification:
+
+- **A no-op still cites the evidence** — report the check WITH the moved
+  evidence cited; a silent skip reads as "evidence not looked at". A
+  verification comment that corrects the body's measurements supersedes
+  the body.
+- **A human-decision gate outranks execution** — when the moved evidence
+  defers disposition to a human, the closure is a REPORTED candidate even
+  on an explicit requalify dispatch.
+- **A closure note is not proof the successor lives** — "moved to #M" /
+  "tracked in #M": resolve #M's state in the same pass; only a successor
+  verifiably open counts as the work continuing.
 
 ### 5. Report
 
@@ -280,6 +369,24 @@ the first silent no-op.
   evidence. Over a wide window a raw success ratio
   understates a recovered queue; sort chronologically and name the last
   failure and the streak since it.
+- **Transport flakes are not failed writes.** When every `gh` call dies
+  with `error connecting to api.github.com`, unset a stale `HTTPS_PROXY`
+  first; a flake burst can hit only GraphQL while REST works. Retry with
+  `scripts/ghretry.py`; a write that printed the connect error may have
+  landed — the read-back decides. Recovery playbook in
+  `references/gh-cli-mechanics.md`.
+- **An empty `--jq` output is ambiguous** — a wrong field path and a true
+  absence print the same nothing. Never let a bare empty result or a
+  `grep -c` 0 prove absence; prove negatives with the authoritative
+  endpoint. Mechanics in `references/gh-cli-mechanics.md`.
+- **A negative board-membership claim is unproven until GraphQL
+  `projectItems.totalCount` on the issue node confirms it** —
+  `gh project item-list` truncates and its envelope shape varies. Lookup
+  mechanics in `references/project-v2-cards.md`.
+- **GraphQL call traps** (`-f` vs `-F`, `@file` expansion, the
+  `{"data":...}` jq envelope, pagination bounds, node-type matching) are
+  catalogued in `references/graphql-mechanics.md` — one bad selection
+  aborts the whole query.
 
 ## Verification
 
@@ -297,7 +404,9 @@ In memory-equipped environments, close the loop around the report:
 `honcho_search "GitHub triage"` and `honcho_context` before reporting reuse
 recurring context (systemic findings already filed, items a previous run
 left pending on purpose); `honcho_conclude` after it records one line per
-durable lesson. Memory-less environments skip this section.
+durable lesson. Where the honcho tools are not loaded (automata), use the
+bridge script per the `honcho-memory-bridge` skill — `conclude` takes the
+text inline, never a file path. Memory-less environments skip this section.
 
 ## See also
 

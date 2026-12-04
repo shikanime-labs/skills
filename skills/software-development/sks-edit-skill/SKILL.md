@@ -3,7 +3,7 @@ name: sks-edit-skill
 description:
   "Use when creating a brand-new skill or profile for a skills
   catalog: grounded body, evals, manifests, and ship through the dev workflow."
-version: 0.4.0
+version: 0.5.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -44,6 +44,8 @@ skills catalog; which skill families ship lives there.
 - "Turn the procedure we just ran into a reusable catalog skill."
 - A gap review shows a recurring task with no catalog entry and no user-local
   skill worth promoting.
+- Deciding whether source material is a new skill or an amendment to an
+  existing one.
 
 Don't use for: improving an existing skill (`sks-curate`), the whole-catalog
 pass (`sks-selfupdate`), or skills outside the catalog families (those stay
@@ -58,6 +60,28 @@ Climb in order; stop at the first rung that holds:
    A near-duplicate means extend the existing skill, not create a narrow
    sibling; memory also holds the grounded executions step 3 distills into
    the body.
+   - **Rule or skill?** When the source material is a rule or a lens — a
+     principle distilled from an essay, a recurring review finding, a
+     policy — default to extending the governing skill of the task class it
+     constrains (the review pass, the authoring gate, the commit
+     conventions) as a numbered step or a topical reference there. Do not
+     create a standalone skill for it. A rule hidden in its own skill loses
+     to the governing skill that already loads on every instance of the
+     task; the standalone variant depends on an agent remembering to load
+     it. A standalone skill is right only for material with its own distinct
+     trigger AND procedure that no existing skill governs. Name the change
+     after the enforcing skill ("the decoherence check in `sks-review` step
+     2b"), never after the source essay. If you are about to author a skill
+     whose body is one gate applied inside another skill's flow, patch that
+     other skill instead.
+   - **Does the rule change behavior?** Before patching a rule into a
+     governing skill, diff it against what that skill already enforces. If
+     the existing steps already produce the same behavior, the prose is
+     decoration — drop the distillation entirely, both as a standalone
+     skill and as a step patch. Distill source material ONLY where it
+     forces a decision the substrate would otherwise get wrong, and name
+     that decision in the change description; if you cannot name one,
+     discard the idea. A restatement in fancier words is slop.
 2. **Does it belong here?** The catalog ships only its own families — see
    `sks-edit-text` references/shikanime.md for the family list.
    Anything else
