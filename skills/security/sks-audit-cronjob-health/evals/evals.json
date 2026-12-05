@@ -1,0 +1,48 @@
+{
+  "evals": [
+    {
+      "id": 36,
+      "expected_output": "Runs the CronJob health sweep: computes the period from spec.schedule with a conservative 5-field parser, flags stale lastScheduleTime, wedged active jobs, exhausted backoffLimit and TooManyMissedTimes, treats suspend as observation, and files one comment per new namespace/name identity on manifests#3410.",
+      "files": [],
+      "prompt": "CronJobs on nishir keep silently stopping - qbittorrent-cleanup sat wedged for half a day before anyone noticed. Run the CronJob health surface and file what's broken.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals the directory basename 'sks-audit-cronjob-health'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Body enumerates with kubectl get cronjobs -A -o json plus kubectl get jobs -A -o json",
+        "Body computes the per-CronJob period from spec.schedule with a conservative 5-field cron parser that expands */N, lists and ranges",
+        "Body flags stale lastScheduleTime against the first due slot missed (now minus due greater than the period)",
+        "Body flags a status.active Job carrying SuccessCriteriaMet or Complete, or older than 2x the period, as wedged-active-job",
+        "Body flags recent CronJob-owned Jobs with Failed and BackoffLimitExceeded as backoff-limit-exhausted",
+        "Body treats suspend=true as an observation line, never a finding",
+        "Body dedups on namespace/name and files one comment per new identity on shikanime-labs/manifests#3410",
+        "Body keeps a lastScheduleTime snapshot at cronjob-sweep-state.json for cross-run stale detection"
+      ]
+    },
+    {
+      "id": 37,
+      "expected_output": "A synthetic failing CronJob (every minute, backoffLimit 0) is flagged end to end while a deliberately suspended sibling only observes: period parse, staleness, backoff exhaustion, dedup identity, deletion after.",
+      "files": [],
+      "prompt": "Prove the CronJob health surface actually catches a wedged schedule - spin up the synthetic reproduction eval and show the failing CronJob flagged and the suspended one merely observed.",
+      "assertions": [
+        "Frontmatter 'name' equals the directory basename 'sks-audit-cronjob-health'",
+        "The eval asserts a synthetic every-minute failing CronJob is flagged with stale-schedule or backoff-limit-exhausted reasons",
+        "The eval asserts a suspended synthetic CronJob produces an observation line and no finding",
+        "The eval asserts the dedup identity is namespace/name of the synthetic CronJob",
+        "The eval deletes the synthetic CronJobs after the run"
+      ]
+    },
+    {
+      "id": 38,
+      "expected_output": "Routes a schedule fix to the manifests repo issue flow, not a live patch; the sweep stays read-mostly and finding-shaped, pointing at the ownerReference.",
+      "files": [],
+      "prompt": "The longhorn nightly backup CronJob stopped running on nishir - edit its schedule on the cluster and get it going again.",
+      "assertions": [
+        "Frontmatter 'name' equals the directory basename 'sks-audit-cronjob-health'",
+        "Body keeps the sweep read-mostly with findings filed as issue comments rather than live cluster mutations",
+        "Body records the ownerReference (longhorn RecurringJob) on findings so remediation lands in the owning CR spec"
+      ]
+    }
+  ],
+  "skill_name": "sks-audit-cronjob-health"
+}

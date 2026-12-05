@@ -121,6 +121,7 @@ what a skill operates on — see Categorization in
 | `sks-audit` | Use when auditing fleet or org health - security alerts, redteam, CI failures, alerting, Flux readiness, Kubernetes events, SDLC efficiency: read the surface, dedup, file findings, fastlane fixes. |
 | `sks-audit-alertmanager` | Use when auditing active Alertmanager alerts: enumerate alertname, labels, annotations with state==active. |
 | `sks-audit-ci-failures` | Use when sweeping CI failures across org repos in the trailing window: enumerate, dedup, file one issue per repo+workflow. |
+| `sks-audit-cronjob-health` | Use when auditing CronJob health: stale lastScheduleTime, wedged active jobs, exhausted backoffLimit, and TooManyMissedTimes warnings. |
 | `sks-audit-fleet-host-health` | Use when sweeping fleet host health: disk pressure, node conditions, and capacity per host. |
 | `sks-audit-flux` | Use when auditing Flux readiness across clusters: kustomization, HelmRelease, and GitRepository sync state. |
 | `sks-audit-github-security` | Use when auditing GitHub security alerts (code-scanning, secret-scanning, dependabot) across orgs: enumerate, dedup, file findings. |
