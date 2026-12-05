@@ -45,6 +45,11 @@
         "path": "skills/security/sks-audit-ci-failures"
       },
       {
+        "name": "sks-audit-cronjob-health",
+        "description": "Use when auditing CronJob health: stale lastScheduleTime, wedged active jobs, exhausted backoffLimit, and TooManyMissedTimes warnings.",
+        "path": "skills/security/sks-audit-cronjob-health"
+      },
+      {
         "name": "sks-audit-fleet-host-health",
         "description": "Use when sweeping fleet host health: disk pressure, node conditions, and capacity per host.",
         "path": "skills/security/sks-audit-fleet-host-health"
