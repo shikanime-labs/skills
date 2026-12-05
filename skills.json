@@ -71,6 +71,11 @@
       "path": "skills/security/sks-audit-security"
     },
     {
+      "name": "sks-audit-workload-auth",
+      "description": "Use when auditing workload authentication failures: restartCount deltas checked for phrase-anchored auth markers in previous-container logs.",
+      "path": "skills/security/sks-audit-workload-auth"
+    },
+    {
       "name": "sks-bulk",
       "description": "Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result.",
       "path": "skills/autonomous-ai-agents/sks-bulk"
