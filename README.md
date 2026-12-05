@@ -129,6 +129,7 @@ what a skill operates on — see Categorization in
 | `sks-audit-resource-efficiency` | Use when auditing resource efficiency: applicative spend versus reservations, VPA targets, per-node request arithmetic. |
 | `sks-audit-sdlc-efficiency` | Use when measuring SDLC efficiency: PR cycle time, review latency, and CI queue across the org. |
 | `sks-audit-security` | Use when running a source-code security audit: select attack classes, validate findings, report per class. |
+| `sks-audit-workload-auth` | Use when auditing workload authentication failures: restartCount deltas checked for phrase-anchored auth markers in previous-container logs. |
 | `sks-async` | Use when splitting multi-unit work into parallel, isolated jj workspaces (depth-tree fan-out) and landing as independent plain `gh pr` merges. |
 | `sks-bulk` | Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result. |
 | `sks-comment` | Use when reading, writing, updating, or moderating comments on issues, PRs, or discussions: cross-surface extraction, the directed-value bar, the look-back loop, and update/rectification routing. |
