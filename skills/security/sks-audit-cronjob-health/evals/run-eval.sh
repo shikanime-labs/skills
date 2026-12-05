@@ -128,7 +128,10 @@ echo "== eval stage 2: first sweep — nothing flagged yet, suspended observed =
 ${PY} "${SWEEP}" --state "${STATE}" --dry-run > "${STATE}.first" 2>&1
 cat "${STATE}.first"
 grep "cronjob-eval-susp" "${STATE}.first" | grep -q "parked suspension"
-! grep -q "finding: cronjob health kube-system/${FAIL_CRON}" "${STATE}.first"
+grep -q "finding: cronjob health kube-system/${FAIL_CRON}" "${STATE}.first" && {
+  echo "FAIL: failing cron flagged in sweep 1 (expected not yet)"
+  exit 1
+}
 echo "sweep 1: suspended cron observed, failing cron not yet flagged"
 
 echo "== eval stage 3: wait for a real missed slot + backoff exhaustion =="
@@ -158,7 +161,10 @@ grep -q "finding: cronjob health kube-system/${FAIL_CRON}" "${STATE}.second"
 grep -A2 "finding: cronjob health kube-system/${FAIL_CRON}" "${STATE}.second" | \
   grep -Eq "stale-schedule|backoff-limit-exhausted"
 grep "cronjob-eval-susp" "${STATE}.second" | grep -q "observation:"
-! grep -q "finding: cronjob health kube-system/${SUSP_CRON}" "${STATE}.second"
+grep -q "finding: cronjob health kube-system/${SUSP_CRON}" "${STATE}.second" && {
+  echo "FAIL: suspended cron flagged as a finding"
+  exit 1
+}
 grep -q "cronjobs enumerated" "${STATE}.second"
 
 echo "== eval stage 5: dedup identity =="

@@ -2,9 +2,9 @@
 
 import argparse
 import datetime
+import itertools
 import json
 import os
-import re
 import subprocess
 import tempfile
 
@@ -24,7 +24,7 @@ class Cron:
         self.month = month
         self.dow = dow
         self.dom_wild = dom == list(range(1, 32))
-        self.dow_wild = dow == list(range(0, 7))
+        self.dow_wild = dow == list(range(7))
 
 
 def parse_field(field, lo, hi):
@@ -104,7 +104,7 @@ def parse_ts(text):
     if not text:
         return None
     try:
-        return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
+        return datetime.datetime.fromisoformat(text)
     except ValueError:
         return None
 
@@ -246,7 +246,7 @@ def schedule_report(cronjob, now, window_start):
     matches = match_datetimes(cron, window_start, now + datetime.timedelta(days=2))
     if len(matches) >= 2:
         report["period"] = min(
-            (b - a for a, b in zip(matches, matches[1:])), default=None
+            (b - a for a, b in itertools.pairwise(matches)), default=None
         )
     due = None
     if last is not None:
@@ -264,7 +264,6 @@ def evaluate_cronjob(cronjob, jobs_by_owner, jobs_by_name, events_payload, now):
     namespace = meta.get("namespace", "")
     name = meta.get("name", "")
     identity = f"{namespace}/{name}"
-    spec = cronjob.get("spec", {})
     status = cronjob.get("status", {})
     window_start = now - datetime.timedelta(days=SCAN_BACK_DAYS)
     report = schedule_report(cronjob, now, window_start)
