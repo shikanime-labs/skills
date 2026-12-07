@@ -196,6 +196,9 @@ skills own docs, wiki, and notices.
 - `sks-gist` — Use when a verified command, script, config, or output would be
   retyped or re-derived later — publish it as a gist for DRY reuse and link it
   from the artifact that motivated it.
+- `sks-report` — Use when a body of work needs a durable analytical report —
+  migration, incident, comparison, or architecture decision — measured from
+  real snapshots and closed with gains, costs, and a verdict.
 
 ## Coordination ladder
 

@@ -1,0 +1,71 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Materializes both snapshots from git rather than reading changelogs, states the counting rule and exclusions, picks the last tag carrying the old shape as the baseline and justifies it, and builds a before/after ledger whose reading column is supported by the numbers.",
+      "files": [],
+      "prompt": "Our team spent ten months moving the backend from a custom Fastify server to NestJS. Write up what we actually gained from it.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Body forbids describing the change from changelogs or release notes and requires cloning the two revs",
+        "Body requires the baseline to be the last tag carrying the old shape and the choice to be justified in the report",
+        "Body requires the counting scope and its exclusions to be declared before measuring",
+        "Body requires a ledger with a reading column whose claim the two number columns support",
+        "Body prefers a ratio over a raw total where a denominator exists"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Frames each gain as a mechanism with file-level evidence and writes a real costs section, quoting the project's own documented deltas rather than claiming nothing got worse.",
+      "files": [],
+      "prompt": "The report reads like a sales pitch — everything is an improvement. Make it worth reading for someone who has to maintain the thing.",
+      "assertions": [
+        "Body rejects adjectives as gains and requires a mechanism with a file, symbol, or command as evidence",
+        "Body requires the costs section to be written before the verdict",
+        "Body names concrete cost classes: the test maintenance bill, lost strictness, a dropped middleware, a stale environment variable",
+        "Body reads the project's own architecture docs back as the source of open deltas",
+        "Body states that a gains-only report is incomplete rather than clean"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Treats the deliverable as a self-contained single file, then verifies it by rendering and reading the render at more than one scroll offset, and reports which screenshots were read.",
+      "files": [],
+      "prompt": "Ship it as something I can send to the platform team and open on a plane.",
+      "assertions": [
+        "Body requires a single self-contained file with inline CSS and SVG and no external asset or CDN font",
+        "Body requires reading the render as an image at more than one scroll offset before delivery",
+        "Body names table-layout: fixed with an explicit colgroup as the fix for collapsed columns",
+        "Body treats a linked stylesheet, hero image, or web font as a defect that breaks the artifact offline",
+        "Body states which screenshots were read rather than claiming visual verification"
+      ]
+    },
+    {
+      "id": 4,
+      "expected_output": "Routes away from the status block and the docs skill: a quick wrap-up for the operator is sks-tldr, current-behaviour documentation is sks-doc, and a reusable snippet is sks-gist. The report skill fires only when the claim is quantitative and will be checked.",
+      "files": [],
+      "prompt": "Give me a quick wrap-up of what the team did this sprint, and also document how the new config layer works in docs/.",
+      "assertions": [
+        "Body routes closing a work loop to 'sks-tldr' and states this skill is not the status block",
+        "Body routes current-behaviour documentation to 'sks-doc'",
+        "Body states the skill applies when the claim is quantitative and a reader will check the numbers",
+        "When to Use exempts pure loop closure and repo-resident documentation from this skill"
+      ]
+    },
+    {
+      "id": 5,
+      "expected_output": "Recounts a suspicious figure in the unit the caption names before changing it, and states the counting unit explicitly so a reader recounting in another unit can reconcile.",
+      "files": [],
+      "prompt": "That chart says 24 routing blocks but I only count 23 proxy_pass lines in the file — the number looks inflated to me.",
+      "assertions": [
+        "Body warns that a suspicious number must be re-derived in the caption's unit before being corrected",
+        "Body states that proxy_pass lines and location blocks give different totals for the same file",
+        "Body requires the caption to name the counting unit",
+        "Body requires every ledger row to be re-derivable from the two snapshots by a reader"
+      ]
+    }
+  ],
+  "skill_name": "sks-report"
+}
