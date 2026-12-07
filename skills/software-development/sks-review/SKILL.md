@@ -4,7 +4,7 @@ description:
   "Use when reviewing code, a diff, a PR, or an issue — including
   unattended org-repo reviews: route by surface to the PR, issue,
   nixpkgs, NixOS-module, or catalog-skill topic."
-version: 0.14.2
+version: 0.15.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -40,9 +40,9 @@ tools.
 
 | Review surface | Topic |
 | --- | --- |
-| Pull request (core pass) | `references/pr-review.md` |
-| Local diff, no PR | `references/pr-review.md` (local-diff items only) |
-| Issue | `references/issue-review.md` |
+| Pull request (core pass) | `references/pr.md` |
+| Local diff, no PR | `references/pr.md` (local-diff items only) |
+| Issue | `references/issue.md` |
 | Upstream NixOS/nixpkgs PR | `references/nixpkgs.md` |
 | NixOS-module repo PR (knix, machines, manifests class) | `references/nixos-modules.md` |
 | Catalog or repo-local skill diff | `references/skills.md` |
@@ -60,9 +60,9 @@ mapping.
 Cross-strategy invariants:
 
 - Reports only — never auto-commit, merge, or fix; a human approves.
-- GitHub reviews post only on PRs (`references/pr-review.md`
+- GitHub reviews post only on PRs (`references/pr.md`
   Posting); issue findings post as issue comments
-  (`references/issue-review.md`); session-level findings stay in
+  (`references/issue.md`); session-level findings stay in
   the chat.
 - Findings qualify only under the `## Flag test` below (its
   criteria assume code findings); a surface topic applies its own
@@ -72,9 +72,9 @@ Cross-strategy invariants:
 ## When to Use
 
 - "review this diff", "check before pushing", "review PR #N", "look at this PR"
-  → `references/pr-review.md`
+  → `references/pr.md`
 - "review this issue", "check this bug report" →
-  `references/issue-review.md`
+  `references/issue.md`
 - "review this nixpkgs PR", "is this package update good to merge" →
   `references/nixpkgs.md`
 - PRs in NixOS-module repos (knix, machines, manifests class) — the
@@ -102,7 +102,7 @@ it is discrete and actionable; it was introduced by the reviewed change
 path exists in the code; the author would likely fix it. The test does not
 gate `nit`, `suggestion`, `learning`, or `praise` — those stay reportable
 under Severity Labels and never gate the verdict. It also does not gate
-security-scan matches (pr-review step 3): any added-line match is `blocking`
+security-scan matches (pr.md step 3): any added-line match is `blocking`
 regardless of call path. Confirm each qualifying finding against the tests
 and call sites before posting, and keep traversing
 the whole diff after the first one. Nothing qualifies at any tier → say
@@ -152,7 +152,7 @@ to a surface topic verifies per that topic.
 - `sks-investigate` — root-cause research before any fix.
 - `references/nixpkgs.md` — upstream NixOS/nixpkgs PR strategy.
 - `references/nixos-modules.md` — NixOS-module repo checks.
-- `references/skills.md` — catalog conformance ledger (pr-review step 1d).
+- `references/skills.md` — catalog conformance ledger (pr.md step 1d).
 - `sks-edit` SKILL.md — the TypeScript conventions these findings
   enforce.
 

@@ -2,7 +2,7 @@
 
 Depth for `sks-triage` step 3 when the gap lives on a Projects V2 board
 card: detection, onboarding, and the GraphQL shapes that are safe to
-trust. Complements `triage-field-rules.md` (field decisions) and
+trust. Complements `triage.md` (field decisions) and
 `cloud-pi-native.md` (org board requirements).
 
 ## Detect a missing card

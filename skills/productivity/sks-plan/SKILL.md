@@ -168,7 +168,7 @@ new milestone; triage → converge → issue → board still apply.
    begin, Target date the planned finish. Read both from the unit table
    or the milestone window. Never leave either empty and never inherit a
    triage default when a plan exists. Use
-   `sks-triage/references/issue-fields.md` for the write mechanics.
+   `sks-triage/references/issue.md` for the write mechanics.
 
    Firing the approved batch: `gh issue create` differs from `gh issue
    edit` in two ways that abort the whole batch call — the assignee flag is

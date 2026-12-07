@@ -2,7 +2,7 @@
 name: sks-triage
 description:
   "Use when sweeping a repo, org, or notification queue for untriaged work: scan, assign empty context-derivable fields, requalify items whose evidence moved, file systemic findings."
-version: 0.10.0
+version: 0.11.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -41,10 +41,10 @@ sweeps are an org-scope pass, step 2b.
 
 Org specifics — target orgs, default assignee, default reviewer, org
 conventions and per-repo calibration — live in `references/shikanime.md`;
-the issue-field mechanics in `references/issue-fields.md`. Load
+the issue-field mechanics in `references/issue.md`. Load
 `references/cloud-pi-native.md` when triaging a cloud-pi-native repo,
 `references/write-permissions.md` before the first write of a sweep,
-`references/graphql-mechanics.md` and `references/issue-relationships.md`
+`references/graphql-mechanics.md` and `references/issue.md`
 when GraphQL reads or link writes are involved,
 `references/gh-cli-mechanics.md` when `gh` misbehaves or the scripts won't
 run, and `references/evidence-grounding.md` when a verdict leans on cited
@@ -237,7 +237,7 @@ stale memory, or an old comment cannot mark a criterion met or declare an
 item ready, completed, duplicate, blocked, or out of scope; a ledger tick
 needs verified diff/check evidence (`sks-pr-resolve` Gate 2). A missing or
 placeholder `body` is a completeness gap, not a stop signal — the fill
-rules for it are in `references/triage-field-rules.md`.
+rules for it are in `references/triage.md`.
 
 **Decide** — every field **empty on the item** and **derivable from
 its context**; nothing else. Discover first via
@@ -245,13 +245,13 @@ its context**; nothing else. Discover first via
 the class stays empty, never invent a value. The per-field rules
 (type, labels + `risk:*`, assignee, milestone never here, project,
 relationships, issue fields, card fields, pinned, reviewers) live in
-`references/triage-field-rules.md`; card-gap mechanics (detection,
+`references/triage.md`; card-gap mechanics (detection,
 onboarding, GraphQL shapes) load from `references/project-v2-cards.md`
 when the gap lives on a board card. Derive the `risk:*` tier from blast
 radius BEFORE the first label write and write it exactly once. When the
 body cites already-triaged siblings (or a meaning-match label family),
 read their field values in the same pass and calibrate against them —
-the calibration mechanics are in `references/issue-fields.md`.
+the calibration mechanics are in `references/issue.md`.
 
 **Apply** (additive only). Probe the account's repo role once per repo
 before any write — a read-only repo gets a blocked-sweep report, never
@@ -265,7 +265,7 @@ gh issue edit "$N" --repo "$R" --type Bug --add-label bug \
   --add-assignee "$ASSIGNEE"
 gh pr edit "$N" --repo "$R" --add-label bug --add-assignee "$ASSIGNEE" \
   --add-reviewer "$REVIEWER"
-# issue fields: merge then write — see references/issue-fields.md
+# issue fields: merge then write — see references/issue.md
 ```
 
 **Verify** each item by re-reading it; every assigned value must appear in
@@ -321,7 +321,7 @@ Two rules distinguish it from fill:
   rest: requalification re-derives it from the current evidence — stale
   link removed (`removeCloseIssueReferences`), missing link added
   (`addCloseIssueReferences`), trail comment old → new. Mechanics in
-  `sks-pr-triage` step 5 and `references/issue-relationships.md`.
+  `sks-pr-triage` step 5 and `references/issue.md`.
 
 - **Report old → new.** Step 5 lists each requalified field with both
   values and the evidence; items whose evidence did not move are reported
@@ -359,7 +359,7 @@ closure is deliberate (`sks-issue-triage`).
 Replace-all writes (`--label`, field PUT), retired field endpoints,
 PR-scoped skips, silent reviewer/assignee no-ops, token-scope
 under-reporting, and board-item truncation are catalogued in
-`references/triage-field-rules.md` - read before a sweep, not after
+`references/triage.md` - read before a sweep, not after
 the first silent no-op.
 
 - **Checked task-list items are measured, not read.** Where an issue

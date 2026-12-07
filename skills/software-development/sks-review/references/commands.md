@@ -29,7 +29,7 @@ which go && go vet ./... 2>&1 | tail -10            # Go vet
 
 ## Post the review
 
-Independent reviewer dispatch: see `review-doctrine.md`.
+Independent reviewer dispatch: see `review.md`.
 The comment payload shape: see `inline-comments.md`.
 
 ```bash

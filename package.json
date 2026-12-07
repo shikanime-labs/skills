@@ -251,11 +251,6 @@
         "name": "sks-doc",
         "description": "Use when documenting a project's technical knowledge in its in-repo docs/ and GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and syncing both after a behavior-changing PR.",
         "path": "skills/productivity/sks-doc"
-      },
-      {
-        "name": "hermes-agent-overrides",
-        "description": "Runtime fixes for Hermes Agent on the automata fleet host.",
-        "path": "skills/hermes-agent-overrides"
       }
     ]
   }
