@@ -50,10 +50,11 @@ investigating a finding, filing, or running the synthetic-reproduction eval.
 - NFD worker on fushi precedent: 764 `Unauthorized` exits invisible to the
   events and phase-based surfaces, see shikanime-labs/manifests#3481; root
   cause was host clock skew, remediation is host-side.
-- Synthetic-reproduction eval (vehicle A): run
-  `evals/run-eval.py`; it creates a marker-logging exit pod plus a
-  crash-looping pod in `kube-system` (delete them after), then asserts the
-  delta detection, previous-log grep, dedup identity, and finding text
+- Synthetic-reproduction eval (vehicle A): follow the staged
+  fixture procedure in `sks-review` `references/toolchain.md`; it
+  creates a marker-logging exit pod plus a crash-looping pod in
+  `kube-system` (delete them after), then asserts the delta
+  detection, previous-log grep, dedup identity, and finding text
   against the sweep stages.
 - `kubectl logs` has no all-namespaces flag: always pass `-n <ns> -c
   <container> --previous`; `--previous` errors on containers that never
