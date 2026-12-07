@@ -51,6 +51,10 @@ reusable snippet (`sks-gist`).
   the room.
 - The claim is quantitative. If nobody will check the numbers, a status
   block suffices; if they will, this skill applies.
+- A post-mortem, once the root cause is already known: the report binds an
+  established finding to evidence and costs. While the cause is still
+  unknown, the loop is `sks-investigate` — a report written over a guess
+  documents the guess.
 - Not for closing a work loop — that is `sks-tldr`. Not for docs that
   describe current behaviour — that is `sks-doc`. Not for UI or deck design
   critique — `sks-design` owns the visual pass.
@@ -78,18 +82,24 @@ reusable snippet (`sks-gist`).
    who disagrees can move the baseline and rerun.
 
 3. **Measure inside a stated scope.** Declare what is counted and what is
-   excluded, then keep both states inside it:
+   excluded, then keep both states inside it. The exclusions belong in the
+   command, not only in the prose — a prune that lives in your head is a
+   number nobody can reproduce:
 
    ```bash
-   find <scope> -name '*.ts' ! -name '*.spec.ts' -print0 \
-     | xargs -0 cat | wc -l
+   find <scope> \
+     \( -name node_modules -o -name dist -o -name .git \) -prune -o \
+     -type f \( -name '*.ts' ! -name '*.d.ts' ! -name '*.spec.ts' \) \
+     -print0 | xargs -0 cat | wc -l
    ```
 
-   Exclude `node_modules`, generated clients, and `*.d.ts`; exclude the
-   frontend and shared libraries when the subject is the server, or the
-   comparison silently becomes a repo-size report. A metric that only looks
-   good because of an unrelated addition is a fabricated metric — drop it or
-   label it out of scope.
+   Prune `node_modules`, `dist`, and `.git`; drop `*.d.ts` alongside the
+   spec files. Generated clients are pruned by path, not by pattern — name
+   the directory in the prune list. Exclude the frontend and shared
+   libraries when the subject is the server, or the comparison silently
+   becomes a repo-size report. A metric that only looks good because of an
+   unrelated addition is a fabricated metric — drop it or label it out of
+   scope.
 
 4. **Build a ledger, then argue from it.** One table: dimension | before |
    after | reading. The reading column is where judgement goes, and it must
@@ -171,7 +181,9 @@ reproduces a row without asking.
   and squeeze the rest; set `table-layout: fixed` with an explicit colgroup,
   then look at the render.
 - **The artifact that needs the network.** A linked stylesheet, a hero image,
-  or a web font turns a document into a page that breaks in a year.
+  or a web font turns a document into a page that breaks in a year. A
+  citation hyperlink is not a dependency — the distinction is load-versus-
+  click, and only load matters.
 
 ## Verification
 
@@ -180,8 +192,9 @@ reproduces a row without asking.
 git show <baseline-tag>:<path> | ...        # before
 git show HEAD:<path> | ...                  # after
 
-# the artifact is self-contained
-grep -cE '(src|href)="https?://' report.html # 0
+# the artifact loads nothing: no remote stylesheet, script, image, or import
+grep -nE '<(link|script|img)[^>]+(src|href)="https?://|@import' report.html
+# no output = self-contained; a citation <a href="https://…"> is fine
 ```
 
 Done when every ledger row traces to a command, the costs section has real

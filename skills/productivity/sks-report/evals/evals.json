@@ -65,6 +65,30 @@
         "Body requires the caption to name the counting unit",
         "Body requires every ledger row to be re-derivable from the two snapshots by a reader"
       ]
+    },
+    {
+      "id": 6,
+      "expected_output": "Near-miss: 'wrap up' plus a status vocabulary is the end-of-loop block, not a report artifact. The skill does not fire; the answer is sks-tldr's status block with Result, Evidence, and References.",
+      "files": [],
+      "prompt": "Wrap up the deploy I just finished — what landed, what's still blocked, and where's the handoff?",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "Body routes closing a work loop to 'sks-tldr' and states this skill is not the status block",
+        "Body states the skill applies when the claim is quantitative and a reader will check the numbers",
+        "Expected routing is sks-tldr, not sks-report"
+      ]
+    },
+    {
+      "id": 7,
+      "expected_output": "Near-miss: a wrong result after an upgrade is root-causing, not a report. The skill does not fire; sks-investigate owns the defect loop, and a post-mortem report only follows once the root cause is known.",
+      "files": [],
+      "prompt": "This query started returning wrong rows after the upgrade — figure out why.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "Body routes defect root-causing to 'sks-investigate' rather than claiming the report loop",
+        "Body frames the post-mortem as a report written over an already-known root cause",
+        "Expected routing is sks-investigate, not sks-report"
+      ]
     }
   ],
   "skill_name": "sks-report"
