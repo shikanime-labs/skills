@@ -5,7 +5,7 @@ description:
   re-encryption guards, sops-nix secret plumbing, decrypt-blocked
   consumer-side fallbacks, plaintext-exposure audits, and fleet key
   topology."
-version: 0.4.0
+version: 0.5.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -247,29 +247,10 @@ In the fleet-config repo, hosts consume secrets through `sops-nix`:
 
 ## When decrypt is blocked: override on the consumer
 
-When the BLOCKED-on-decrypt stop fires (no local key is a recipient of a
-render-repo secret) and the goal is a NON-secret value change, there is a
-validated alternative to requesting recipient access:
-
-1. Read the secret's KEYS and its plumbing from plaintext sources only —
-   the kustomization `secretGenerator`/`envFrom` wiring and the live pod
-   spec. Never read secret values you cannot decrypt.
-2. If a container consumes the secret via `envFrom`, add the corrected
-   value as an `env[]` entry on THAT container in the overlay: k8s resolves
-   `env[]` before `envFrom`, so the override wins without touching the
-   ciphertext, the recipient set, or Flux decryption.
-3. Guard duplicate names first: if the base declares the same `env` name,
-   use an openapi-style patch targeting the variable name; a plain JSON6902
-   `add` on `/env/-` is safe only against a base whose `env` list lacks the
-   name (check the live object).
-4. Render-verify with `kustomize build <overlay>` — new variable present,
-   every pre-existing variable still intact — then land through the normal
-   PR gates.
-
-Constraints: the new value must genuinely be non-secret config, and the
-consumer must be a k8s container (`envFrom`/`env` shape). Key rotation,
-re-encryption, and recipient changes are NOT covered — those still require
-a recipient key.
+The validated consumer-override alternative when no local key
+is a recipient: `references/decrypt-blocked-override.md` —
+load when decrypt is blocked and the goal is a non-secret
+value change.
 
 ## Render-repo invocation rules
 
@@ -305,32 +286,9 @@ a recipient key.
 
 ## Envelope health audit
 
-- Classify an envelope from its wire shape before touching it: ENC values
-  WITH a sops footer (mac/recipients/regex) are healthy; ENC values with
-  NO sops metadata are cryptographically dead — no key anywhere decrypts
-  them, repair is impossible, rebuild from the upstream source
-  (`references/envelope-rebuild.md`). Metadata present but a valid fleet
-  key still failing (rc=128) means that key is not a recipient — try the
-  other fleet key sources before declaring the file blocked. Report the
-  audit as "<N> of <N> secrets decrypted".
-- Key-source mapping: automata's mounted `/var/lib/sops-nix/key.txt`
-  opens MACHINES envelopes only; MANIFESTS envelopes decrypt with the flux
-  key from ashira (`ssh root@ashira` →
-  `kubectl -n flux-system get secret sops-age`). A rc=128 against a
-  same-recipient envelope with the wrong key is operator error, not drift
-  — derive which key fits before diagnosing.
-- Retrieving the flux key from a python subprocess: the jsonpath MUST be
-  single-quoted (`-o jsonpath='{.data.age\.agekey}'`). Subprocess argv
-  passes the bare `\.` through, remote bash collapses it to `.`, jsonpath
-  splits `age.agekey` at the dot and kubectl silently returns EMPTY
-  stdout (rc=0) — a 0-length key means quoting, not RBAC.
-- Key topology is per-repo, not global: a host's mounted key file
-  (`SOPS_AGE_KEY_FILE`) opens that host's machines-repo bundle; the render
-  repo opens with the flux key fetched from a control-plane node. A key
-  that decrypts one repo proves nothing about another.
-- sops env-format metadata keys all start `sops_`; filter them from
-  plaintext views with `grep -v '^sops'` and strip the same prefix before
-  any consumer that must not see metadata.
+Wire-shape classification, the per-repo key topology, and the
+subprocess quoting trap: `references/envelope-health-audit.md`
+— load when a fleet key fails (rc=128) or metadata looks off.
 
 ## Plaintext-exposure audits
 
