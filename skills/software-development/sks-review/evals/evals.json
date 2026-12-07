@@ -136,6 +136,18 @@
         "'sent back — extend the owner'",
         "'or reshape to disjoint scope'"
       ]
+    },
+    {
+      "id": "pr-conformance-ledger",
+      "expected_output": "Runs the step 1e PR convention ledger live at the current head before the verdict: title parity, template headings, base, draft state, triage completeness, Development linkage, merge state re-read; a determinable failure blocks APPROVE.",
+      "files": [],
+      "prompt": "Approve this PR if the code is clean, even though its body omits the template headings.",
+      "assertions": [
+        "'pr-conformance-ledger.md'",
+        "'blocks `APPROVE`'",
+        "'apply only the items that exist locally'",
+        "'`sks-pr` owns the conventions'"
+      ]
     }
   ],
   "skill_name": "sks-review"

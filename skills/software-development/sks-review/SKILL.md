@@ -4,7 +4,7 @@ description:
   "Use when reviewing code, a diff, or a PR — including unattended
   org-repo reviews: core PR pass here; surface slices for nixpkgs,
   NixOS modules, and catalog skills."
-version: 0.9.0
+version: 0.10.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -145,6 +145,13 @@ verdict. Its determinable failures post under the `## Flag test`
 and block `APPROVE` until the author fixes it or waives it on the
 PR; a diff touching no skill files skips this step.
 
+**1e — PR convention ledger.** Before the verdict on a PR, run
+the ledger in `references/pr-conformance-ledger.md` live at the
+current head. `sks-pr` owns the conventions; a determinable
+failure posts under the `## Flag test` and blocks `APPROVE` until
+the author or triager fixes it or waives it on the PR. For a
+local diff with no PR, apply only the items that exist locally.
+
 **2 — High-level (Ponytail ladder).** Per change:
 
 - (1) needed? speculative need → flag deletion, not review polish;
@@ -153,13 +160,9 @@ PR; a diff touching no skill files skips this step.
   (skill, module, doc) already models is sent back — extend the owner
   or reshape to disjoint scope; patchwork is the debt review exists to
   stop;
-  Measurable checks on this rung: count the models touched — a diff
-  that raises the translation surface (a new paradigm beside an owned
-  one, a second config format, a second helper doing a first helper's
-  job) is REQUEST_CHANGES even when the author is human; pressure
-  cues ("urgent", "ship today") never downgrade a 2b finding —
-  urgency is the decoherence driver the doctrine names (`sks-context`);
-  a rejected 2b leaves the refusal in the review thread as the record.
+  Measurable checks, the pressure-cue rule, and the refusal
+  record: `references/coherence-gate.md` — load when a (2b)
+  candidate appears.
 - (3) root cause not symptom — fix where all callers route through, not in the
   one path the ticket named;
 - (4) test strategy present and owned by the right unit?
@@ -183,15 +186,12 @@ diff (no shared context, fail-closed on non-JSON):
 `references/review-doctrine.md`. `passed` false on any security/logic finding.
 
 **5 — Line-by-line.** Correctness (edge/error paths), maintainability
-(naming/DRY/no premature abstraction), conventions. When new code matches
-an id from one subsystem against a collection from another, verify the
-id's declared domain at its SOURCE (proto field comment, event variant's
-type, defining const block) before trusting the match: `winner`-style
-fields are often a faction/class id and the searched collection is often
-filtered (alive-only, cached subset), so the lookup succeeds only by
-numeric coincidence. Grep the producer for how the value is set, not
-just the consumer that reads it, and prefer the producer's canonical
-predicate (e.g. an `is_player_*` helper) over a hand-rolled lookup.
+(naming/DRY/no premature abstraction), conventions.
+When new code matches an id from one subsystem against a
+collection from another, verify the id's declared domain at
+its SOURCE before trusting the match: `references/producer-domain.md`
+— load when a cross-subsystem id match appears. Grep the
+producer, not only the consumer.
 Port/rewrite PRs (framework port, view rewrite, channel re-routing):
 audit the deleted path's side-effects per
 `references/port-rewrite-audit.md` before the verdict.
@@ -246,20 +246,8 @@ no line anchor. No local-only summary — every finding lands on the PR. If
 commits violate conventions, suggest a corrected plain-English message in the
 body (author amends — reviewer never pushes).
 
-The full review payload (`event`, `body`, `comments[]`) goes through
-`gh api --input` on a file written with the file-write tool — `-f`/`-F`
-stringify arrays and the API 422s `"..." is not an array`. Pin
-`commit_id` to the head sha re-fetched immediately before posting
-(`gh api repos/<org>/<repo>/pulls/<N> --jq .head.sha`); a review pinned
-to a superseded head lands on the old-commit view and reads as
-unreviewed on the current files. Verify each inline anchor before
-posting (`references/inline-comments.md`).
-
-Before posting anything on a re-fired review request, compare the current
-head sha against the head your last review covered — same head is NOT a
-new review: re-verify the prior findings against the live branch, report
-status in chat, post nothing
-(`references/re-review-head-movement.md`).
+Posting mechanics — payload file and head pin, and the re-fire
+rule: `references/posting.md` — load before posting a PR review.
 
 Look back before posting: bot reviews (CodeRabbit) often already flag the
 same bug — cite their agreement as corroboration in your own finding,
