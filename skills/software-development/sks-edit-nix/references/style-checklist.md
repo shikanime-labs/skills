@@ -97,7 +97,7 @@ For a single-file edit in a repo that is all-Nix (e.g. a profile module),
    let
      nixtar =
        builtins.head (builtins.filter (p: p.name == "nixtar") workstationPeers);
-     nixtarPeer = nixtar // { url = "https://nixtar.taila659a.ts.net:9900"; };
+     nixtarPeer = nixtar // { url = "https://nixtar.<tailnet-domain>:9900"; };
    in
    ```
 

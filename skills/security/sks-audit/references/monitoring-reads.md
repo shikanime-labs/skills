@@ -12,7 +12,7 @@ vantage — never retry-loop.
 - Alertmanager `/api/v2/alerts` via kubectl svc-proxy is dead for automata
   since the read+debug-only role change (Dec 2026): `services/proxy` in
   monitoring-system → `Forbidden` for user
-  `automata-0.taila659a.ts.net`. Alertmanager reads from automata need
+  `automata-0.<tailnet-domain>`. Alertmanager reads from automata need
   another vantage or must be declared unreadable.
 - vmalert rules `:8080/api/v1/rules` proxy was the old fallback — expect
   the same Forbidden; probe once, don't loop. Rules API shape:

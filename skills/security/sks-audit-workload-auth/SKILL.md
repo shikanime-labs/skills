@@ -2,8 +2,8 @@
 name: sks-audit-workload-auth
 description:
   "Use when auditing workload authentication failures: restartCount deltas checked for phrase-anchored auth markers in previous-container logs."
-version: 0.1.0
-author: Shikanime Deva, Hermes Agent
+version: 0.1.1
+author: Automata
 license: Apache-2.0
 metadata:
   hermes:
@@ -25,8 +25,8 @@ platforms:
 `scripts/sweep-auth-failures.py` implements the surface; run it with the
 fleet kubeconfig and `GH_TOKEN` set. Read: `kubectl get pods -A -o json`,
 build a per-container restartCount map, and diff it against the previous
-run's snapshot at
-`/var/lib/hermes/.hermes/triage-state/auth-sweep-state.json` (first run
+run's state snapshot (default path in
+`scripts/sweep-auth-failures.py`; first run
 records the baseline and files nothing). For every container whose delta is
 non-zero, grep `kubectl logs <pod> -n <ns> -c <container> --previous` for
 the phrase-anchored marker set —

@@ -2,7 +2,7 @@
 name: sks-audit-kubernetes-events
 description:
   "Use when harvesting Kubernetes warning events cluster-wide: record namespace, name, reason, and count per object."
-version: 0.1.0
+version: 0.1.1
 author: Automata
 license: Apache-2.0
 metadata:

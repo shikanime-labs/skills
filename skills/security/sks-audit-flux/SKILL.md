@@ -2,7 +2,7 @@
 name: sks-audit-flux
 description:
   "Use when auditing Flux readiness across clusters: kustomization, HelmRelease, and GitRepository sync state."
-version: 0.1.0
+version: 0.1.1
 author: Automata
 license: Apache-2.0
 metadata:

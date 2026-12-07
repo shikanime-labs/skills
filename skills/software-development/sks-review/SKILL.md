@@ -4,7 +4,7 @@ description:
   "Use when reviewing code, a diff, or a PR — including unattended
   org-repo reviews: core PR pass here; surface slices for nixpkgs,
   NixOS modules, and catalog skills."
-version: 0.11.0
+version: 0.11.1
 author: Automata
 license: Apache-2.0
 metadata:

@@ -3,7 +3,7 @@
 - Orgs: `shikanime-labs` and `shikanime-studio`.
 - Filing repo for fleet findings: `shikanime-labs/manifests`.
 - Fleet cluster: nishir. Workstation reads go through
-  `kubectl --context nishir-k8s-operator.taila659a.ts.net get --raw` and the
+  `kubectl --context nishir-k8s-operator.<tailnet-domain> get --raw` and the
   vmselect service proxy
   (`monitoring-system/vmselect-vmks-victoria-metrics-k8s-stack:8481/proxy/select/0/prometheus`).
 - Dedup key: node + unit — one issue per host+unit, updated by later runs.
