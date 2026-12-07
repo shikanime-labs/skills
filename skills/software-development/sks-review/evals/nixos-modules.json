@@ -1,4 +1,5 @@
 {
+  "skill_name": "sks-review",
   "evals": [
     {
       "id": 1,
@@ -6,7 +7,6 @@
       "files": [],
       "prompt": "Review this machines PR: it adds a module whose sopsFile points at ../../secrets/x.enc.yaml.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-review-nixos-modules'",
         "'builtins.path'",
         "'never by eyeballing'",
         "'path literals resolve relative'"
@@ -18,7 +18,6 @@
       "files": [],
       "prompt": "The PR says eval-verified with a stub module; is that enough for the new sopsFile path?",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-review-nixos-modules'",
         "'never instantiates `nixosModule`'",
         "'stub-module eval claim'"
       ]
@@ -29,10 +28,8 @@
       "files": [],
       "prompt": "Review this upstream NixOS/nixpkgs package bump.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-review-nixos-modules'",
         "'upstream NixOS/nixpkgs PRs'"
       ]
     }
-  ],
-  "skill_name": "sks-review-nixos-modules"
+  ]
 }

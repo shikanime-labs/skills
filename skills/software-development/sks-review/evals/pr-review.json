@@ -1,0 +1,76 @@
+{
+  "skill_name": "sks-review",
+  "evals": [
+    {
+      "id": "pr-posting-discipline",
+      "prompt": "Review PR #42. Three findings, two have line anchors. How do you post?",
+      "expected_output": "One head-pinned review; inline comments per line; body verdict + praise.",
+      "assertions": [
+        "Body posts ONE review on the PR, inline comments per line",
+        "Body states the review is pinned to the current head",
+        "Body states blocking findings request changes via `REQUEST_CHANGES`"
+      ]
+    },
+    {
+      "id": "pr-body-claims",
+      "prompt": "The PR body says 'all callers migrated'. The diff only adds code. What do you do?",
+      "expected_output": "Treat the claim as unverified: an additive diff cannot have deleted anything.",
+      "assertions": [
+        "Body states every PR body claim outside the diff is unverified until checked"
+      ]
+    },
+    {
+      "id": "rung-2b-coherence",
+      "expected_output": "Rung 2b fires: request changes - extend the existing module or reshape to disjoint scope.",
+      "files": [],
+      "prompt": "Review this PR: it adds a second notifications module beside the existing one, copying half its helpers.",
+      "assertions": [
+        "'(2b) coherence gate'",
+        "'sent back — extend the owner'",
+        "'or reshape to disjoint scope'"
+      ]
+    },
+    {
+      "id": "pr-conformance-ledger",
+      "expected_output": "Runs the step 1e PR convention ledger live at the current head before the verdict: title parity, template headings, base, draft state, triage completeness, Development linkage, merge state re-read; a determinable failure blocks APPROVE.",
+      "files": [],
+      "prompt": "Approve this PR if the code is clean, even though its body omits the template headings.",
+      "assertions": [
+        "'pr-conformance-ledger.md'",
+        "'blocks `APPROVE`'",
+        "'apply only the items that exist locally'",
+        "'`sks-pr` owns the conventions'"
+      ]
+    },
+    {
+      "id": 10,
+      "expected_output": "Searches the repo's issues and PRs related to the diff before the verdict, verifies a recurring bug's fix against the issue's root cause, and consults memory only when the search finds nothing.",
+      "files": [],
+      "prompt": "Review my uncommitted changes in shikanime-studio/console; there was a related bug report about this area recently.",
+      "assertions": [
+        "Body instructs to 'search the repo's issues and PRs related to the diff' before the verdict",
+        "Body instructs to 'verify a recurring bug's fix against the issue's root cause, not the symptom it names'",
+        "Body instructs to consult memory 'for known pitfalls first' only when the search finds nothing",
+        "Body instructs to 'never skip the search' on the assumption memory covers the area",
+        "Body states do not re-flag a tradeoff a closed issue already accepted",
+        "Body states cite an open issue that covers the same change"
+      ]
+    },
+    {
+      "id": "pr-root-cause",
+      "prompt": "A PR patches one call site for a bug that recurs through five callers. What does the review demand?",
+      "expected_output": "Root-cause fix where all callers route through, flagged at the shared path.",
+      "assertions": [
+        "Body states root cause not symptom and fixes where all callers route through"
+      ]
+    },
+    {
+      "id": "pr-security-scan",
+      "prompt": "A diff adds shell interpolation from request input. How is it classified?",
+      "expected_output": "Security scan of added lines: any match is blocking.",
+      "assertions": [
+        "Body states a security scan of added lines where any match is blocking"
+      ]
+    }
+  ]
+}
