@@ -5,10 +5,10 @@ parsed into typed values once at the code's edge, types flow from schemas,
 functions are small and read top to bottom, and nothing is cast or smuggled
 through `unknown`.
 
-Scope detail lives in `references/ts/`, loaded on demand: `references/ts/nestjs.md`
-for NestJS modules and guards, `references/ts/vitest.md` for vitest with
-`mockDeep`/faker, `references/ts/zod.md` for zod schemas and env config, and
-`references/ts/cloud-pi-native-console.md` when working in the
+Scope detail lives beside this file, loaded on demand: `references/ts-nestjs.md`
+for NestJS modules and guards, `references/ts-vitest.md` for vitest with
+`mockDeep`/faker, `references/ts-zod.md` for zod schemas and env config, and
+`references/ts-cloud-pi-native-console.md` when working in the
 cloud-pi-native/console repository.
 
 ## When to Use
@@ -54,7 +54,7 @@ cloud-pi-native/console repository.
    Comments: prohibited by default — if a comment seems needed, the code
    failed to explain itself; extract a well-named sub-function or
    variable instead. The only survivors are the closed classes in
-   `sks-edit` references/text/comment-policy.md (workaround trick,
+   `sks-edit` references/text-comment-policy.md (workaround trick,
    algorithm source, external service error quirk, non-obvious invariant) —
    facts unreachable from the repository, one line each.
    Check: a new function reads linearly from top to bottom and does one
@@ -113,6 +113,9 @@ cloud-pi-native/console repository.
   callers first (`graft callers` where the graph is indexed).
 
 ## Verification
+
+`evals/run-eval-ts.sh` runs the mutualized procedure (`scripts/verify-topic.sh`:
+rumdl, eval-schema and pointer checks over `evals/ts.json`) before these checks.
 
 ```bash
 grep -rnE '\bas\s+(any|never|[A-Z])' <changed dirs>  # no casts

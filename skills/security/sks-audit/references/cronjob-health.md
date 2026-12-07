@@ -1,6 +1,6 @@
 # CronJob Health
 
-`references/cronjob-health/scripts/sweep-cronjob-health.py` implements the
+`scripts/sweep-cronjob-health.py` implements the
 surface; run it with the fleet kubeconfig and `GH_TOKEN` set. Read: `kubectl get
 cronjobs -A -o json` plus `kubectl get jobs -A -o json`, and one event read
 filtered to `reason=TooManyMissedTimes`. For every CronJob, compute the period
@@ -36,6 +36,6 @@ CronJob mutations, so the synthetic eval objects are created through the
 CP-admin vantage (`ssh root@ashira`,
 `KUBECONFIG=/etc/rancher/rke2/rke2.yaml`) and deleted after.
 
-Deep-dive commands: read `references/cronjob-health/cronjob-health.md` when
+Deep-dive commands: read `references/cronjob-health-detail.md` when
 investigating a finding, filing, or running the synthetic-reproduction
 eval.

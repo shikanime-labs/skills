@@ -31,11 +31,11 @@ eviction-floor proximity from vmselect:
   read `memory.current`/`unevictable` from the pod cgroup (or
   `container_memory_usage_bytes`), never `kubectl top`: cgroup workingset
   (`stats-summary` `workingSetBytes`) excludes locked file-backed memory. See
-  `references/resource-efficiency/reserve-efficiency.md` for the worked example
+  `references/resource-efficiency-reserve-efficiency.md` for the worked example
   and scale. - amdgpu GTT is charged to no cgroup at all — only the engine self-
   reports it. - Report reserved-vs-measured drift per node class alongside the
   existing request-vs-usage drift. The measured fleet baseline lives in
-  `references/resource-efficiency/reserve-efficiency.md`; refresh it at each
+  `references/resource-efficiency-reserve-efficiency.md`; refresh it at each
   audit pass.
 
 Completion check: both axes carry recorded values per cluster, each finding

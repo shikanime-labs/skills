@@ -1,6 +1,6 @@
 # Workload Auth Failures
 
-`references/workload-auth/scripts/sweep-auth-failures.py` implements the
+`scripts/sweep-auth-failures.py` implements the
 surface; run it with the fleet kubeconfig and `GH_TOKEN` set. Read: `kubectl get
 pods -A -o json`, build a per-container restartCount map, and diff it against
 the previous run's state snapshot (default path in `references/workload-
@@ -21,5 +21,5 @@ auth-failing containers emit no Warning events.
 Completion check: every non-zero restart delta carries a marker verdict, and
 the snapshot file reflects the run.
 
-Deep-dive commands: read `references/workload-auth/workload-auth.md` when
+Deep-dive commands: read `references/workload-auth-detail.md` when
 investigating a finding, filing, or running the synthetic-reproduction eval.

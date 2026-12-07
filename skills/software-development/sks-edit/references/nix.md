@@ -1,6 +1,6 @@
 # Nix Authoring
 
-When editing Nix in an org repo, read `references/nix/shikanime.md`
+When editing Nix in an org repo, read `references/nix-shikanime.md`
 for the concrete repo names, paths, and shapes.
 
 Write Nix in an org repo (the machines- and manifests-class repos, and any
@@ -41,7 +41,7 @@ the default stack does not already cover it:
   (see rule 4 below). A comment passes only the unreachable-fact bar —
   workaround trick, algorithm source, external service error quirk,
   non-obvious invariant — stated once in
-  `sks-edit` references/text/comment-policy.md. A comment that restates
+  `sks-edit` references/text-comment-policy.md. A comment that restates
   what the line does is deleted on sight.
 - **JSON output** — when a module needs to emit JSON, bind the format once
   at the top of the file (`let json = pkgs.formats.json { };`) and reference
@@ -84,7 +84,7 @@ surfaces that may already solve it, top down:
    module sources for the resource about to be hand-rolled. Before adding a
    raw `services.knix.manifests.<name>.content` entry, grep the pinned
    input's module tree for an existing typed knob — procedure in
-   `references/nix/pinned-inputs.md`.
+   `references/nix-pinned-inputs.md`.
 3. **Hand-written units, scripts, and copy logic** — last resort, only
    when no option composes what is needed.
 
@@ -116,7 +116,7 @@ not copy/sync machinery.
    ```
 
    Prove the run byte-identical for EVERY host the flake builds
-   (`cmp` the rendered files). Detail: `references/nix/style-checklist.md`.
+   (`cmp` the rendered files). Detail: `references/nix-style-checklist.md`.
 
 2. **Every attrset in a `.nix` file is key-sorted, and dotted assignments
    fuse at their common ancestor.** Sort every record in a file you
@@ -128,19 +128,19 @@ not copy/sync machinery.
    corrections into the same amend (deleting a comment that restated
    the value is part of the fold), re-sign rewritten commits, and
    re-verify through `.commit.verification.verified`. Detail:
-   `references/nix/style-checklist.md`.
+   `references/nix-style-checklist.md`.
 
 3. **`let ... in` over parenthesized access.** Never write an
    `(expr).attr` access chain, and never extend a record with a
    `(record) // { override }` chain — use the two-binding form
    instead. Put distinguishing fields on the master record itself,
    not per-consumer overrides; a `url ? "http://…"` default silently
-   wins. Detail: `references/nix/style-checklist.md`.
+   wins. Detail: `references/nix-style-checklist.md`.
 
 4. **No explanatory comments. Name the intermediate instead.** A
    comment that only labels a chunk is a symptom the chunk should be
    named (`svcAccountResources`, not a comment above the list).
-   Detail: `references/nix/style-checklist.md`.
+   Detail: `references/nix-style-checklist.md`.
 
 5. **Single-responsibility functions and values.** When a derivation, function,
    or let-binding does two things that could be described with two names, split
@@ -182,16 +182,16 @@ yourself doing one, stop and ask whether the default already covers it.
 ## Repo shape differences (machines vs manifests Nix)
 
 The style is the same; the surface differs. Concrete org repos behind the
-"machines"/"manifests" class names live in `references/nix/shikanime.md`; the
+"machines"/"manifests" class names live in `references/nix-shikanime.md`; the
 per-class details (sops-nix wiring on machines flakes, generated-YAML
 discipline on manifests flakes) live in
-`references/nix/repo-shapes.md` — read it when the repo could be either class
+`references/nix-repo-shapes.md` — read it when the repo could be either class
 and the edit touches sops wiring or rendered YAML.
 
 ## Running nix on this host
 
 Host execution routes and the fetcher-cache purge:
-`references/nix/running-nix.md` — load when `nix` is missing from a
+`references/nix-running-nix.md` — load when `nix` is missing from a
 tool PATH or `nix eval` reports disk-full on a cache.
 
 ## Flake inputs and pins
@@ -218,7 +218,7 @@ tool PATH or `nix eval` reports disk-full on a cache.
   for the actual change.
 
 To pin the lock to a chosen (possibly older) rev and normalize the lock
-afterwards, see `references/nix/pinned-inputs.md`.
+afterwards, see `references/nix-pinned-inputs.md`.
 
 ## Pitfalls
 
@@ -256,9 +256,13 @@ afterwards, see `references/nix/pinned-inputs.md`.
   guarantees: loopback for hostNetwork DaemonSet metrics, or a
   chart-documented link-local constant exposed as an overridable option
   default. The systemd-resolved route-domain deep-dive is in
-  `references/nix/runtime-addresses.md`.
+  `references/nix-runtime-addresses.md`.
 
 ## Verification
+
+`evals/run-eval-nix.sh` runs the mutualized procedure (`scripts/verify-
+topic.sh`: rumdl, eval-schema and pointer checks over `evals/nix.json`) before
+these checks.
 
 ```bash
 # Nix files you touched are fmt-clean
@@ -276,7 +280,7 @@ git diff --cached --name-only | grep -E '\.nix$'
 
 When a machines-class consumer needs an option that lives in a pinned
 flake input, prove the wiring before the upstream PR merges with the
-`--override-input` eval recipe in `references/nix/pinned-inputs.md`.
+`--override-input` eval recipe in `references/nix-pinned-inputs.md`.
 
 ## See also
 
