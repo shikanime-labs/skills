@@ -95,11 +95,6 @@
         "path": "skills/software-development/sks-edit"
       },
       {
-        "name": "sks-check",
-        "description": "Use when verifying a knowledge-base skill topic or writing a staged eval runner: topic verification checks, contrastive probe grading, the shared eval harness.",
-        "path": "skills/software-development/sks-check"
-      },
-      {
         "name": "sks-evolve",
         "description": "Use when evolving the agent substrate without a hand-named target: mine experience for signals, evolve skills, profiles, memory, conventions, cron, or config, and repeat the fitness loop.",
         "path": "skills/autonomous-ai-agents/sks-evolve"

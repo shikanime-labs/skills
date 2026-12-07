@@ -110,6 +110,33 @@
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Body contains at least one '##' heading"
       ]
+    },
+    {
+      "id": "toolchain-route-verify-topic",
+      "expected_output": "verify. Run `scripts/verify_topic.py <topic>` over the restructured topic (see `references/verify.md`).",
+      "prompt": "I restructured references/text.md in sks-edit. How do I verify the topic before shipping?",
+      "assertions": [
+        "Body routes topic verification to `references/verify.md`",
+        "Body names `scripts/verify_topic.py`"
+      ]
+    },
+    {
+      "id": "toolchain-route-probe-regression",
+      "expected_output": "probe. Grade old and new bodies over the unchanged assertions with `scripts/probe.py` (see `references/probe.md`); assertions stay judge-graded.",
+      "prompt": "I rewrote a skill body. How do I tell whether my eval assertions regressed?",
+      "assertions": [
+        "Body routes contrastive grading to `references/probe.md`",
+        "Body states assertions are judge-graded and the probe grades literal containment"
+      ]
+    },
+    {
+      "id": "toolchain-route-write-runner",
+      "expected_output": "harness. Write `evals/run-eval-<topic>.py` over `scripts/eval_harness.py` (see `references/harness.md`); fixtures stay per-surface.",
+      "prompt": "I need a staged eval runner for a new audit surface. What shape does it take?",
+      "assertions": [
+        "Body routes staged runners to `references/harness.md`",
+        "Body states runners print `EVAL PASS` and clean up scratch state"
+      ]
     }
   ],
   "skill_name": "sks-review"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verification procedure for one knowledge-base skill topic.
 
-Owned by the sks-check skill (the shared testing toolchain); the
+Owned by the sks-review skill (the shared testing toolchain); the
 default target skill is sks-edit. The CLI runs, in stages: rumdl over
 the topic file, then deterministic checks (topic eval file
 well-formed and naming the base skill, entries carrying
