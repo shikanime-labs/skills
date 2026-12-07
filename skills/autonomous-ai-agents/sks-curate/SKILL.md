@@ -4,7 +4,7 @@ description:
   "Use when updating, improving, compressing, or token-optimizing a skill or
   profile in a skills catalog: rework the body, tighten it, refresh evals,
   and keep it loadable."
-version: 0.4.6
+version: 0.4.7
 author: Automata
 license: Apache-2.0
 metadata:
@@ -103,9 +103,9 @@ place. Four properties decide whether a body is worth its weight:
    you changed.
    Contrastive probe: run the UNCHANGED assertion set over the old
    body (`jj file show -r @- skills/<category>/<skill>/SKILL.md`) and the new body,
-   then diff the pass/fail flips — `python3
-   skills/software-development/sks-review/scripts/probe.py old.md new.md
-   evals.json` (exit 1 on any regression). A true-to-false flip
+   then diff the pass/fail flips per the contrastive grading
+   procedure in `sks-review` `references/toolchain.md` (inline
+   grade snippet there; exit 1 on any regression). A true-to-false flip
    is a regression — fix the
    body before shipping; false-to-true flips are the measured gain.
    On a rename, the only acceptable regressions are assertions that name
@@ -113,7 +113,7 @@ place. Four properties decide whether a body is worth its weight:
    **The probe grades by literal containment:** every word of ≥4 letters
    minus stopwords, or every `'quoted'` literal, must appear in the body
    lowercased. Derive each new assertion FROM the body's own sentence —
-   copy its words — and pre-check with `probe.grade(body, assertion)`
+   copy its words — and pre-check with the grade snippet in `sks-review` `references/toolchain.md`
    before writing it; a hand-worded assertion fails on a synonym
    (`verdict` vs `verdicts`, `sends` vs `go`) and costs a round trip each.
    Run the pre-check in a script that exits before the write when any
@@ -181,8 +181,8 @@ naming the ceiling and the upgrade path.
   and ordered: an earlier rename rewrites the very lines a later anchor
   quotes verbatim, so anchors either target post-rename text or the script
   stops mid-run with half the edits applied.
-- **Importing the probe writes a `__pycache__` into the catalog tree**, and
-  jj snapshot-tracks the `.pyc` as an added file. Run the pre-check with
+- **Running python in the catalog writes `__pycache__` into the tree**, and
+  jj snapshot-tracks the `.pyc` as an added file. Run snippets with
   `PYTHONDONTWRITEBYTECODE=1`, or delete the `__pycache__` and re-read
   `jj status` before describing the commit.
 - **Budget is per-load, not per-edit.** A skill can grow when improving; the

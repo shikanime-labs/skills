@@ -110,7 +110,8 @@ filing, and the synthetic-reproduction eval.
   probe series absent (expecting `leg: probe verdict: silent`), after deleting
   the probe pod. Do not assert a windowed clear live.
 - Synthetic-reproduction eval (vehicle A, manifests#3678 option 1):
-  run `evals/run-eval-remote-write-attribution.py`; it spawns a `pz-probe-*` pod
+  run the staged fixture eval per `sks-review`
+  `references/toolchain.md`; it spawns a `pz-probe-*` pod
   in `kube-system` (`rancher/hardened-flannel:v0.28.9-build20260819`), pushes
   the probe metric without a cluster label through the ingest route, asserts the
   census flags the probe leg end to end (live series read, sweep verdict,
