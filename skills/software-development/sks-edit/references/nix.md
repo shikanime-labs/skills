@@ -260,10 +260,6 @@ afterwards, see `references/nix-pinned-inputs.md`.
 
 ## Verification
 
-`evals/run-eval-nix.sh` runs the mutualized procedure (`scripts/verify-
-topic.sh`: rumdl, eval-schema and pointer checks over `evals/nix.json`) before
-these checks.
-
 ```bash
 # Nix files you touched are fmt-clean
 nix fmt -- --check   # or scoped: nix fmt <path>

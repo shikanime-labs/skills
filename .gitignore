@@ -267,3 +267,4 @@ $RECYCLE.BIN/
 
 .pre-commit-config.yaml
 result
+__pycache__/

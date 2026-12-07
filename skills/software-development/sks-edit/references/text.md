@@ -171,10 +171,6 @@ the self-check findings fixed.
 
 ## Verification
 
-`evals/run-eval-text.sh` runs the mutualized procedure (`scripts/verify-
-topic.sh`: rumdl, eval-schema and pointer checks over `evals/text.json`) before
-these checks.
-
 - Every procedure sentence is imperative, at most 20 words, and leads
   conditions first.
 - No semicolons, no contractions, no present perfect, no parentheses in

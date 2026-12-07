@@ -114,9 +114,6 @@ cloud-pi-native/console repository.
 
 ## Verification
 
-`evals/run-eval-ts.sh` runs the mutualized procedure (`scripts/verify-topic.sh`:
-rumdl, eval-schema and pointer checks over `evals/ts.json`) before these checks.
-
 ```bash
 grep -rnE '\bas\s+(any|never|[A-Z])' <changed dirs>  # no casts
 grep -rn ': unknown' <changed dirs>                   # edge parsers only
