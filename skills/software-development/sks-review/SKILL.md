@@ -4,7 +4,7 @@ description:
   "Use when reviewing code, a diff, a PR, or an issue — including
   unattended org-repo reviews: route by surface to the PR, issue,
   nixpkgs, NixOS-module, or catalog-skill topic."
-version: 0.14.0
+version: 0.14.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -146,6 +146,8 @@ discharged: the PR pass posts its head-pinned review, the issue
 pass reads its comments back, and a surface topic's ledger
 failures are posted as findings in that pass. A request routed
 to a surface topic verifies per that topic.
+
+- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
 
 ## See also
 

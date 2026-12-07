@@ -3,7 +3,7 @@ name: sks-async
 description:
   Use when splitting multi-unit work into parallel, isolated jj workspaces
   (depth-tree fan-out) and landing as independent plain `gh pr` merges.
-version: 0.1.1
+version: 0.1.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -109,6 +109,8 @@ gh pr list --repo <org>/<repo> --state open          # PRs exist per leaf
 
 DAG matches planned tree; every leaf has a PR linked to its issue; every gate
 has in-workspace evidence.
+
+- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
 
 ## See also
 
