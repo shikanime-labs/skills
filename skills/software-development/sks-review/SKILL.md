@@ -5,7 +5,7 @@ description:
   org-repo reviews: route the org-repo pass (YAGNI lens, security scan,
   issue cross-check, NixOS-module checks) or the upstream NixOS/nixpkgs
   PR review strategy."
-version: 0.6.2
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -35,7 +35,8 @@ platforms:
 
 Route a review request to the matching strategy. Two review domains ship
 here: the org-repo PR pass below — the YAGNI lens, the security scan,
-the issue cross-check, and GitHub posting — and the upstream
+the issue cross-check, the skills-conformance ledger, and GitHub posting —
+and the upstream
 NixOS/nixpkgs PR strategy (`references/nixpkgs.md`): build every changed
 package with `nixpkgs-review`, then check the diff against nixpkgs
 conventions. Reports only — never auto-commit/merge/fix. Uses `jj`, `gh`,
@@ -81,6 +82,8 @@ Cross-strategy invariants:
 - Any org-repo PR review dispatched unattended (webhook) from automata
 - PRs in NixOS-module repos (knix, machines, manifests class) — the
   generic pass misses them; run `references/nixos-modules.md`
+- PRs touching catalog skills (`skills/**`, `.agents/skills/**`) — the
+  generic pass misses convention drift; run step 1d
 - After a task touching 2+ files
 - Before opening/merging a PR
 
@@ -122,6 +125,53 @@ assumption memory already covers the area.
 unverified until checked against the base tree — an additive diff cannot
 have deleted anything. A failing CI check is attributed before it is
 treated as a code signal. `references/verify-pr-claims.md`.
+
+**1d — Skills-conformance ledger.** When the diff touches skills —
+`skills/<category>/<name>/SKILL.md`, that skill's `references/`,
+`evals/`, or `.skillignore`, `.agents/skills/**` in an app repo, or
+the registration manifests (`README.md` catalog table, `skills.json`,
+`package.json`) — verify the touched skill against the catalog
+conventions owned by `sks-edit-skill` (its `## Anatomy of a Catalog
+Skill` and `## References Coherence` sections); this step links to
+that owner, it does not restate it. Check, per touched skill:
+
+- Frontmatter parses with every required field (`name`,
+  `description`, `version`, `author`, `license: Apache-2.0`,
+  `platforms`, `metadata.hermes.tags`,
+  `metadata.hermes.related_skills`); `name` equals the directory;
+  `description` is imperative `Use when …`, at most 200 characters,
+  quoted when it contains a colon; every `related_skills` entry
+  resolves to a skill in this repo.
+- Body order `## When to Use`, `## Procedure` (numbered steps, each
+  with a checkable completion criterion), `## Pitfalls`
+  (`## Gotchas` is never used), `## Verification`, `## See also`;
+  H1 is a Title Case noun phrase of at most three words, no
+  punctuation, no em dash, no repeat of the slug.
+- Progressive disclosure and graph linking: detail past ~5,000
+  tokens lives in `references/<topic>.md` with an explicit load
+  condition; a fact stated in a reference is not restated in
+  `SKILL.md`; a process another skill owns is referenced by name,
+  never re-taught inline.
+- References: Title Case H1 plus one intro paragraph (`##` sections
+  when the file carries multiple topics); topic-based kebab-case
+  filenames, never host or fleet names; no dated operational state;
+  one recipe, one owner file — the others carry a one-line pointer.
+- Evals and registration: a new skill carries `evals/evals.json`
+  (`skill_name`; each entry `id`, `prompt`, `expected_output`,
+  `files`, 3-5 objective assertions) and a `.skillignore` containing
+  `evals/`; a touched skill's assertions are refreshed in the same
+  change and pass; a new or renamed skill appears in all three
+  registration surfaces (`README.md` table, `skills.json`,
+  `package.json`).
+- Markdown gate: `rumdl` clean on every touched file, references
+  included (MD013 wrap at 80 columns, MD032 blank line before a
+  list).
+
+Record each item pass/fail. A determinable failure is posted as a
+finding under the `## Flag test` and blocks `APPROVE` until the
+author fixes it or waives it on the PR — the reviewer reports, never
+pushes the fix. A diff touching no skill files marks this step not
+applicable; do not run the ledger on non-skill reviews.
 
 **2 — High-level (Ponytail ladder).** Per change:
 
@@ -290,7 +340,9 @@ a human approves.
 ## Verification
 
 Done when: all findings posted inline (severity-prefixed) in one review
-pinned to the current head, body = verdict + praise (2-3 sentences),
+pinned to the current head, the skills-conformance ledger (step 1d)
+discharged or its failures posted as findings in that review, body =
+verdict + praise (2-3 sentences),
 corrected commit message suggested, and the posted review read back
 (`references/inline-comments.md`). Mapping:
 any `blocking` → `REQUEST_CHANGES`; else `APPROVE` if confident, `COMMENT`
@@ -300,6 +352,8 @@ request routed to the nixpkgs strategy verifies per `references/nixpkgs.md`.
 ## See also
 
 - `sks-investigate` — root-cause research before any fix.
+- `sks-edit-skill` SKILL.md — the catalog conventions step 1d verifies
+  conformance to.
 - `sks-edit-ts` SKILL.md — the TypeScript conventions these findings
   enforce.
 - `automata-unattended-exec` — scratch-script rules for unattended runs.
