@@ -5,7 +5,7 @@ description:
   org-repo reviews: route the org-repo pass (YAGNI lens, security scan,
   issue cross-check, NixOS-module checks) or the upstream NixOS/nixpkgs
   PR review strategy."
-version: 0.7.0
+version: 0.8.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -132,8 +132,13 @@ treated as a code signal. `references/verify-pr-claims.md`.
 the registration manifests (`README.md` catalog table, `skills.json`,
 `package.json`) — verify the touched skill against the catalog
 conventions owned by `sks-edit-skill` (its `## Anatomy of a Catalog
-Skill` and `## References Coherence` sections); this step links to
-that owner, it does not restate it. Check, per touched skill:
+Skill` and `## References Coherence` sections) and, for the
+instruction text itself, every applicable `sks-edit-*` skill for
+the touched surface (`sks-edit-text` pragmatic STE for
+agent-facing prose, `sks-edit-github-text` for GitHub text, the
+surface editor where the skill teaches that surface); this step
+links to those owners, it does not restate them. Check, per
+touched skill:
 
 - Frontmatter parses with every required field (`name`,
   `description`, `version`, `author`, `license: Apache-2.0`,
@@ -147,6 +152,14 @@ that owner, it does not restate it. Check, per touched skill:
   (`## Gotchas` is never used), `## Verification`, `## See also`;
   H1 is a Title Case noun phrase of at most three words, no
   punctuation, no em dash, no repeat of the slug.
+- Instruction text: procedural sentences are imperative, at most
+  20 words, one instruction per sentence; the condition comes
+  before the command, in active voice; one word per concept, no
+  synonym rotation; no semicolons, contractions, or parentheses
+  in authored prose; one default per decision, alternatives named
+  as escape hatches with their scope condition; negations are
+  preserved, never dropped to compress a sentence. Judge only
+  text the diff introduces or changes.
 - Progressive disclosure and graph linking: detail past ~5,000
   tokens lives in `references/<topic>.md` with an explicit load
   condition; a fact stated in a reference is not restated in
