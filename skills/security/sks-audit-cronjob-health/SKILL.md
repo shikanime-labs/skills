@@ -3,8 +3,8 @@ name: sks-audit-cronjob-health
 description:
   "Use when auditing CronJob health: stale lastScheduleTime, wedged active
 jobs, exhausted backoffLimit, and TooManyMissedTimes warnings."
-version: 0.1.0
-author: Shikanime Deva, Hermes Agent
+version: 0.1.1
+author: Automata
 license: Apache-2.0
 metadata:
   hermes:
@@ -44,8 +44,8 @@ prints `observation: parked suspension …` and never files. A schedule the
 parser cannot read prints `observation: unparseable schedule …` and skips
 only that CronJob's time checks. Dedup on namespace/name; findings print
 to stdout (cron delivers) and a manual run files one comment per new
-identity on shikanime-labs/manifests#3410. State snapshot at
-`/var/lib/hermes/.hermes/triage-state/cronjob-sweep-state.json` carries
+identity on shikanime-labs/manifests#3410. The state snapshot
+(default path in `scripts/sweep-cronjob-health.py`) carries
 the `lastScheduleTime` map for cross-run stale detection and the filed
 identity list. Record per finding the ownerReference — longhorn
 `RecurringJob` owns 7 of 9 fleet CronJobs, and the fix lands in the

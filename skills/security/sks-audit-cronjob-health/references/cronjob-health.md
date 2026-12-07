@@ -1,7 +1,7 @@
 # CronJob Health
 
-- Fleet cluster: nishir, kubeconfig at
-  `/var/lib/hermes/.hermes/kubeconfig-nishir` (RBAC read-mostly: cronjob,
+- Fleet cluster: nishir, kubeconfig under the agent home
+  (`kubeconfig-nishir`; RBAC read-mostly: cronjob,
   job, event, pod reads yes cluster-wide; cronjob/job create+delete
   Forbidden — the synthetic eval goes through the CP-admin vantage).
 - CP-admin vantage: `ssh root@ashira` with
@@ -13,10 +13,10 @@
   closed issue routes each new identity to a fresh issue referencing it.
   The manifests issue tracks the surface's own closure; the sweep files
   findings there, it never closes anything.
-- State snapshot:
-  `/var/lib/hermes/.hermes/triage-state/cronjob-sweep-state.json`
-  holds `last_schedule` (namespace/name map), `filed_identities`, and
-  `last_run`; a missing or empty file means first run.
+- State snapshot (default path in
+  `scripts/sweep-cronjob-health.py`) holds `last_schedule`
+  (namespace/name map), `filed_identities`, and `last_run`; a
+  missing or empty file means first run.
 - Cron period, computed not assumed: the parser expands each 5-field
   schedule over a 62-day back window plus 2 days forward and takes the
   minimum gap. Known shapes on this fleet: `*/2 * * * *` = 2m,

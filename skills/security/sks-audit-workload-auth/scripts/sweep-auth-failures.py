@@ -8,7 +8,11 @@ import re
 import subprocess
 import tempfile
 
-DEFAULT_STATE_PATH = "/var/lib/hermes/.hermes/triage-state/auth-sweep-state.json"
+DEFAULT_STATE_PATH = os.path.join(
+    os.environ.get("HERMES_TRIAGE_STATE_DIR")
+    or os.path.expanduser("~/.hermes/triage-state"),
+    "auth-sweep-state.json",
+)
 FILING_REPO = "shikanime-labs/manifests"
 FILING_ISSUE = 3628
 MARKER_PATTERN = re.compile(

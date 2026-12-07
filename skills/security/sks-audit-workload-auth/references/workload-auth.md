@@ -1,12 +1,12 @@
 # Workload Auth
 
-- Fleet cluster: nishir, kubeconfig at
-  `/var/lib/hermes/.hermes/kubeconfig-nishir` (RBAC read-mostly: pod reads
+- Fleet cluster: nishir, kubeconfig under the agent home
+  (`kubeconfig-nishir`; RBAC read-mostly: pod reads
   and logs yes cluster-wide; pod create/delete in `default` is Forbidden,
   in `kube-system` allowed).
 - Filing target: shikanime-labs/manifests#3628 while it stays open; a
   closed issue routes each new identity to a fresh issue referencing it.
-- State snapshot: `/var/lib/hermes/.hermes/triage-state/auth-sweep-state.json`
+- State snapshot (default path in `scripts/sweep-auth-failures.py`)
   holds `restart_counts` (namespace/pod/container map), `filed_identities`,
   and `baseline_recorded`; a missing or empty file means first run.
 - Marker grep, exactly:

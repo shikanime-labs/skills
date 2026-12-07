@@ -4,7 +4,7 @@ description:
   "Use when authoring or editing Kubernetes manifests or kustomize overlays in
   a GitOps repo: placement, patches, generators, labels, probes, and
   live-cluster cross-checks."
-version: 0.4.0
+version: 0.4.1
 author: Automata
 license: Apache-2.0
 metadata:

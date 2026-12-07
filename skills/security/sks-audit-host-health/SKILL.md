@@ -2,7 +2,7 @@
 name: sks-audit-host-health
 description:
   "Use when sweeping fleet host health: disk pressure, node conditions, and capacity per host."
-version: 0.2.0
+version: 0.2.1
 author: Automata
 license: Apache-2.0
 metadata:

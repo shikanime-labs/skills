@@ -4,7 +4,7 @@ description:
   "Use when authoring or editing Nix in an org repo: nixfmt-sorted style,
   single-use let bindings, no explanatory comments, YAGNI on new options,
   flake-input pinning, and nix-eval proof."
-version: 0.4.0
+version: 0.4.1
 author: Automata
 license: Apache-2.0
 metadata:

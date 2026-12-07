@@ -8,7 +8,11 @@ import os
 import subprocess
 import tempfile
 
-DEFAULT_STATE_PATH = "/var/lib/hermes/.hermes/triage-state/cronjob-sweep-state.json"
+DEFAULT_STATE_PATH = os.path.join(
+    os.environ.get("HERMES_TRIAGE_STATE_DIR")
+    or os.path.expanduser("~/.hermes/triage-state"),
+    "cronjob-sweep-state.json",
+)
 FILING_REPO = "shikanime-labs/manifests"
 FILING_ISSUE = 3410
 SCAN_BACK_DAYS = 62

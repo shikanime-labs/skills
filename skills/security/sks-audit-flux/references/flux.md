@@ -10,7 +10,7 @@
 - Assignee for filed issues: `yorha-operator` where eligible — always
   (participation role).
 - Fastlane merge mechanics and receipt comment are `sks-fastlane`'s; the
-  manifests repo adds `Signed-off-by: Shikanime Deva
-  <william.phetsinorath@shikanime.studio>` to commit envelopes.
+  manifests repo adds a `Signed-off-by: <committer-name>
+  <committer-email>` trailer to commit envelopes.
 - No `gotk_*` metrics series exist in this fleet: readiness comes from the
   Kubernetes API, not metrics.
