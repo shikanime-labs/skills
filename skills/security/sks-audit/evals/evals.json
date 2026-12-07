@@ -67,7 +67,7 @@
       "assertions": [
         "Body routes Alertmanager alerts to `sks-audit-alertmanager`",
         "Body routes Flux readiness to `sks-audit-flux`",
-        "Body routes source-code security audit to `sks-audit-security`",
+        "Body routes source-code security audit to `sks-audit-code-security`",
         "Body routes CI failures to `sks-audit-ci-failures`"
       ]
     }

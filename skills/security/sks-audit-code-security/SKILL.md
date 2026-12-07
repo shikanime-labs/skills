@@ -1,8 +1,8 @@
 ---
-name: sks-audit-security
+name: sks-audit-code-security
 description:
   "Use when running a source-code security audit: select attack classes, validate findings, report per class."
-version: 0.1.0
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -19,7 +19,7 @@ platforms:
   - windows
 ---
 
-# Source-code security audit
+# Source-Code Security Audit
 
 Full vulnerability hunt over a codebase — distinct from the sweep surfaces
 above, which read live org/fleet state; this one reads source. Distilled

@@ -121,15 +121,15 @@ what a skill operates on — see Categorization in
 | `sks-audit` | Use when auditing fleet or org health - security alerts, redteam, CI failures, alerting, Flux readiness, Kubernetes events, SDLC efficiency: read the surface, dedup, file findings, fastlane fixes. |
 | `sks-audit-alertmanager` | Use when auditing active Alertmanager alerts: enumerate alertname, labels, annotations with state==active. |
 | `sks-audit-ci-failures` | Use when sweeping CI failures across org repos in the trailing window: enumerate, dedup, file one issue per repo+workflow. |
+| `sks-audit-code-security` | Use when running a source-code security audit: select attack classes, validate findings, report per class. |
 | `sks-audit-cronjob-health` | Use when auditing CronJob health: stale lastScheduleTime, wedged active jobs, exhausted backoffLimit, and TooManyMissedTimes warnings. |
-| `sks-audit-fleet-host-health` | Use when sweeping fleet host health: disk pressure, node conditions, and capacity per host. |
 | `sks-audit-flux` | Use when auditing Flux readiness across clusters: kustomization, HelmRelease, and GitRepository sync state. |
 | `sks-audit-github-security` | Use when auditing GitHub security alerts (code-scanning, secret-scanning, dependabot) across orgs: enumerate, dedup, file findings. |
+| `sks-audit-host-health` | Use when sweeping fleet host health: disk pressure, node conditions, and capacity per host. |
 | `sks-audit-kubernetes-events` | Use when harvesting Kubernetes warning events cluster-wide: record namespace, name, reason, and count per object. |
 | `sks-audit-redteam` | Use when running the read-only perimeter redteam: public endpoints, Envoy routes, TLS posture, registries, and the GitHub attack surface. |
 | `sks-audit-resource-efficiency` | Use when auditing resource efficiency: applicative spend versus reservations, VPA targets, per-node request arithmetic. |
 | `sks-audit-sdlc-efficiency` | Use when measuring SDLC efficiency: PR cycle time, review latency, and CI queue across the org. |
-| `sks-audit-security` | Use when running a source-code security audit: select attack classes, validate findings, report per class. |
 | `sks-audit-workload-auth` | Use when auditing workload authentication failures: restartCount deltas checked for phrase-anchored auth markers in previous-container logs. |
 | `sks-async` | Use when splitting multi-unit work into parallel, isolated jj workspaces (depth-tree fan-out) and landing as independent plain `gh pr` merges. |
 | `sks-bulk` | Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result. |

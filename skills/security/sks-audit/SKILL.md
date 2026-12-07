@@ -30,9 +30,9 @@ metadata:
       - sks-audit-alertmanager
       - sks-audit-flux
       - sks-audit-kubernetes-events
-      - sks-audit-fleet-host-health
+      - sks-audit-host-health
       - sks-audit-sdlc-efficiency
-      - sks-audit-security
+      - sks-audit-code-security
       - sks-audit-resource-efficiency
       - tailscale-k8s-egress
 platforms:
@@ -117,9 +117,9 @@ deep-dive references:
 | Alertmanager alerts | `sks-audit-alertmanager` |
 | Flux readiness | `sks-audit-flux` |
 | Kubernetes warning events | `sks-audit-kubernetes-events` |
-| Fleet host health | `sks-audit-fleet-host-health` |
+| Fleet host health | `sks-audit-host-health` |
 | SDLC efficiency | `sks-audit-sdlc-efficiency` |
-| Source-code security audit | `sks-audit-security` |
+| Source-code security audit | `sks-audit-code-security` |
 | Resource efficiency | `sks-audit-resource-efficiency` |
 
 ## Fleet runtime
