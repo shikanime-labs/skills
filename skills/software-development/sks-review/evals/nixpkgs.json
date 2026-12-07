@@ -1,4 +1,5 @@
 {
+  "skill_name": "sks-review",
   "evals": [
     {
       "id": 1,
@@ -6,7 +7,6 @@
       "files": [],
       "prompt": "Can you review PR #557075 on NixOS/nixpkgs for me? It modernizes the ghstack package.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-review-nixpkgs'",
         "'build every changed package'",
         "'check the diff against'",
         "'nixpkgs conventions'",
@@ -19,7 +19,6 @@
       "files": [],
       "prompt": "Check that the new version of ghstack in NixOS/nixpkgs actually builds and its tests run before I approve.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-review-nixpkgs'",
         "'nixpkgs-review pr <N>'",
         "'built binaries were exercised'"
       ]
@@ -30,10 +29,8 @@
       "files": [],
       "prompt": "Review PR #42 on shikanime-labs/machines.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-review-nixpkgs'",
         "'owns the core pass'"
       ]
     }
-  ],
-  "skill_name": "sks-review-nixpkgs"
+  ]
 }

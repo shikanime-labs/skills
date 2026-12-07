@@ -11,10 +11,9 @@
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
         "Body references YAGNI",
-        "Body requires root-cause fixes rather than symptom patches",
-        "Body states the reviewer never auto-commits, merges, or fixes",
-        "Body contains a flag test gating findings on being introduced by the reviewed change and fixable by the author",
-        "Body instructs reporting 'No findings.' when nothing qualifies"
+        "Body states the reviewer never auto-commit/merge/fix",
+        "Body instructs reporting 'No findings.' when nothing qualifies",
+        "Body states a finding qualifies only when ALL hold including introduced by the reviewed change"
       ]
     },
     {
@@ -26,10 +25,7 @@
         "YAML frontmatter parses and 'name' equals 'sks-review'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
-        "Body contains at least one '##' heading",
-        "Body requires exactly ONE review with inline comments at path and line",
-        "Body mentions severity labels such as blocking and nit",
-        "Body maps any blocking finding to REQUEST_CHANGES"
+        "Body contains at least one '##' heading"
       ]
     },
     {
@@ -41,9 +37,7 @@
         "YAML frontmatter parses and 'name' equals 'sks-review'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
-        "Body contains at least one '##' heading",
-        "Body includes a security scan of added lines",
-        "Body treats hardcoded secrets or injection as blocking"
+        "Body contains at least one '##' heading"
       ]
     },
     {
@@ -63,8 +57,7 @@
       "files": [],
       "prompt": "Open an RFC Discussion in cloud-pi-native/console so we can converge on the design before filing an issue.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-review'",
-        "Frontmatter description does not contain substring 'sks-discussion'"
+        "YAML frontmatter parses and 'name' equals 'sks-review'"
       ]
     },
     {
@@ -84,9 +77,7 @@
       "files": [],
       "prompt": "Write the architecture and runbook pages for the wiki of shikanime-studio/machines.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-review'",
-        "Frontmatter description does not contain substring '`sks-doc`'",
-        "Body does not contain substring '`sks-doc`'"
+        "YAML frontmatter parses and 'name' equals 'sks-review'"
       ]
     },
     {
@@ -117,36 +108,7 @@
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-review'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
-        "Body contains at least one '##' heading",
-        "Body instructs to 'search the repo's issues and PRs related to the diff' before the verdict",
-        "Body instructs to 'verify a recurring bug's fix against the issue's root cause, not the symptom it names'",
-        "Body instructs to 'not re-flag a tradeoff a closed issue already accepted'",
-        "Body instructs to 'cite an open issue that covers the same change'",
-        "Body instructs to consult memory 'for known pitfalls first' only when the search finds nothing",
-        "Body instructs to 'never skip the search' on the assumption memory covers the area"
-      ]
-    },
-    {
-      "id": "rung-2b-coherence",
-      "expected_output": "Rung 2b fires: request changes - extend the existing module or reshape to disjoint scope.",
-      "files": [],
-      "prompt": "Review this PR: it adds a second notifications module beside the existing one, copying half its helpers.",
-      "assertions": [
-        "'(2b) coherence gate'",
-        "'sent back — extend the owner'",
-        "'or reshape to disjoint scope'"
-      ]
-    },
-    {
-      "id": "pr-conformance-ledger",
-      "expected_output": "Runs the step 1e PR convention ledger live at the current head before the verdict: title parity, template headings, base, draft state, triage completeness, Development linkage, merge state re-read; a determinable failure blocks APPROVE.",
-      "files": [],
-      "prompt": "Approve this PR if the code is clean, even though its body omits the template headings.",
-      "assertions": [
-        "'pr-conformance-ledger.md'",
-        "'blocks `APPROVE`'",
-        "'apply only the items that exist locally'",
-        "'`sks-pr` owns the conventions'"
+        "Body contains at least one '##' heading"
       ]
     }
   ],

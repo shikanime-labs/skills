@@ -163,10 +163,7 @@ what a skill operates on — see Categorization in
 | `sks-swarm` | Use when distributing a task across a cluster of agents over A2A — route by capability need, machine resource, and runner pressure, optionally in a disposable sks-adversarial sandbox. |
 | `sks-repo` | Use when creating a new org repo: apply the 5-ruleset protection template, bootstrap the devlib devenv scaffold, and tag v0.1.0. |
 | `sks-triage` | Use when triaging a target org, repo, issue, or PR: sweep the scope for untriaged items, then assign every empty, context-derivable field — type, labels, assignee, fields. |
-| `sks-review` | Use when reviewing code, a diff, or a PR — including unattended org-repo reviews: core PR pass here; surface slices for nixpkgs, NixOS modules, and catalog skills. |
-| `sks-review-nixpkgs` | Use when reviewing an upstream NixOS/nixpkgs PR: build every changed package with nixpkgs-review and check the diff against nixpkgs conventions. |
-| `sks-review-nixos-modules` | Use when reviewing a NixOS-module repo PR (knix, machines, manifests class): file-relative path literals, stub-module claims, sops recipients. |
-| `sks-review-skills` | Use when a diff touches catalog or repo-local skills: verify conformance to the `sks-edit` skill-authoring topic anatomy and to every applicable `sks-edit` topic for the instruction text. |
+| `sks-review` | Use when reviewing code, a diff, a PR, or an issue — including unattended org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or catalog-skill topic. |
 | `sks-selfupdate` | Use when the whole skills catalog needs the curate, land, and resync pass: audit every skill, curate the defects, ship one PR, resync local Hermes agents. |
 | `hermes-agent-overrides` | Runtime fixes for Hermes Agent on the automata fleet host. |
 
