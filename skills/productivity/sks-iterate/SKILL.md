@@ -271,9 +271,9 @@ a stop condition.
 
 ## Durable pull: harness kanban
 
-When the harness has a kanban board, the loop can pull its next item from
-there: a durable work queue that survives restarts while in-process delegation
-does not. This is the durable multi-agent option alongside the `sks-project`
+The loop pulls its next item from the harness kanban board: a durable work
+queue that survives restarts while in-process delegation does not. This is the
+durable multi-agent default alongside the `sks-project`
 board — the existing board mechanism above stays intact; when the harness has
 no kanban, degrade gracefully and keep pulling from it.
 

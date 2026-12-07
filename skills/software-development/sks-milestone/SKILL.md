@@ -4,7 +4,7 @@ description:
   "Use when provisioning, assigning or auditing GitHub milestones: milestone
   shape and title convention, release planes per org, drift audit, rename
   backfill."
-version: 0.4.0
+version: 0.4.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -162,6 +162,16 @@ milestone is still open; items the plane's eligibility rule marks
 assignable but which sit milestone-less (`sks-triage` finds those in its
 scan).
 
+### 5. Kanban drift
+
+Units of a milestone that are in execution mirror onto kanban cards via
+`sks-plan` — the card references the issue, never restates it. Run the
+audit with `kanban_list` (drill in with `kanban_show`) alongside the
+GitHub state: a card stuck `running` or `blocked` whose issue has moved —
+closed, retitled, or off the milestone — is drift between the board and
+GitHub; surface it in the audit report, do not silently re-file the card.
+No kanban in the harness → skip this step; the GitHub state is the state.
+
 ## Pitfalls
 
 - **Milestones are addressed by title.** `--milestone 12` fails with
@@ -216,4 +226,6 @@ An empty audit output means every title conforms.
   releases, boards track work.
 - `sks-plan` — fills a work milestone with planned units; provisioning the
   plane stays here.
+- Harness kanban primitives — `kanban_list` / `kanban_show`: the live
+  execution state of planned units, read beside the milestone audit.
 - `sks-bulk` — the gated batch shape for a full-roster roll.

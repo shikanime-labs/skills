@@ -76,8 +76,8 @@ before proceeding.
 
 2. **Enumerate units** with their requirements — capability tag (model/tool/
    permission), target machine, and a rough resource weight (cpu/mem/io). Record
-   the list in the linked issue before dispatching. With a harness kanban board,
-   also create one card per unit under a parent swarm card
+   the list in the linked issue before dispatching. Create one card per unit
+   under a parent swarm card
    (`kanban_create(title, assignee, body, parents=[...], skills=[...])`) — see
    *Board state*.
 

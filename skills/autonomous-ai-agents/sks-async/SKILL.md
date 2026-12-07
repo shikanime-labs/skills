@@ -105,9 +105,10 @@ the leaf gate. Skeleton: `references/sks-async-delegate.md`.
 
 ## Board state
 
-Mirror the fan-out tree onto the harness kanban board when one exists: one
-card per leaf (`kanban_create(title, assignee, body, parents=[ids], priority,
-skills=[...])`) and `kanban_link(parent, child)` edges reproduce the tree
+Mirror the fan-out tree onto the harness kanban board — the durable live
+state — with one card per leaf
+(`kanban_create(title, assignee, body, parents=[ids], priority,
+skills=[...])`) and `kanban_link(parent, child)` edges reproducing the tree
 exactly — depth (B needs A) and joins (C needs A AND B). The board is durable
 across restarts; delegation fan-out is process-local, so the tree survives a
 crash only if it lives on the board.

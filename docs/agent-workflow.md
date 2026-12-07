@@ -198,6 +198,24 @@ skills own docs, wiki, and notices.
   retyped or re-derived later — publish it as a gist for DRY reuse and link it
   from the artifact that motivated it.
 
+## Board substrate
+
+The harness kanban board is this family's live execution state. Three ledgers,
+one role each: the GitHub issue is the contract (problem statement, acceptance
+criteria), the kanban card is the live state (`todo` → `ready` → `running` →
+`done`/`blocked`), and the PR is the artifact. One card per unit of work —
+the card references the issue, it never restates it.
+
+Cards are created when a unit becomes executable: `sks-plan` fills the board
+from the unit table, `sks-iterate` pulls from it, and the gateway dispatcher
+spawns the assigned profile in an isolated workspace for every `ready` card.
+Dependency edges (`kanban_link`) are the scheduler — a card auto-promotes when
+its parents close — and time- or event-gated units park via `kanban_schedule`
+instead of being polled. A card closes only on verified evidence:
+`kanban_complete` metadata carries the changed files and PR link, and a child
+self-report is never proof. When the harness has no kanban, each skill degrades
+gracefully to the issue/`todo` ledger.
+
 ## Coordination ladder
 
 Use the smallest rung that fits the unit count and the infrastructure.
@@ -205,6 +223,10 @@ Use the smallest rung that fits the unit count and the infrastructure.
 - `sks-delegate` for one unit in one fresh workspace.
 - `sks-async` for N parallel units in one repo.
 - `sks-swarm` for units that need different machines or capabilities.
+
+Every rung runs on the board substrate: units above a single session's
+lifetime exist as cards, so an interrupted wave resumes from board state,
+not from memory.
 
 Escalation is one way. Never spin a swarm for one unit, and never fan out before
 the issue ledger is settled.
