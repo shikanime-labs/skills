@@ -20,8 +20,8 @@ the comment mechanism on those surfaces and routes comment sentence
 content here.
 
 This skill is the base of the `skills/software-development/` authoring
-family: the shared write references live here — `references/text/comment-policy.md`
-(comment bar and prose caps) and `references/text/shikanime.md` (org map and
+family: the shared write references live here — `references/text-comment-policy.md`
+(comment bar and prose caps) and `references/text-shikanime.md` (org map and
 family entry points). Sibling skills point at them as `sks-edit`
 references/<file>.md.
 
@@ -170,6 +170,10 @@ the self-check findings fixed.
   it. Only a strict compliance claim needs the official download.
 
 ## Verification
+
+`evals/run-eval-text.sh` runs the mutualized procedure (`scripts/verify-
+topic.sh`: rumdl, eval-schema and pointer checks over `evals/text.json`) before
+these checks.
 
 - Every procedure sentence is imperative, at most 20 words, and leads
   conditions first.

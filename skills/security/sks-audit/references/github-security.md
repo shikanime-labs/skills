@@ -17,5 +17,5 @@ or security-manager access mean the pair is unreadable for this run.
 Repository-admin access alone does not authorize the organization
 endpoint. Record the pair as unreadable, never as zero alerts.
 
-Deep-dive commands: read `references/github-security/github-security.md` when
+Deep-dive commands: read `references/github-security-detail.md` when
 alert feeds return 404/403 or org and repo counts disagree.

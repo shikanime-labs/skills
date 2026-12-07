@@ -48,7 +48,7 @@ not apply STE and this skill to the same passage.
 
 Not for procedural instructions, runbooks, or error messages: those
 belong to `sks-edit` under STE rules. Not for code: comments obey
-`sks-edit` references/text/comment-policy.md.
+`sks-edit` references/text-comment-policy.md.
 
 ## Procedure
 
