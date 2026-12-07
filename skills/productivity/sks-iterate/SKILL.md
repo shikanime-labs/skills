@@ -4,7 +4,7 @@ description:
   "Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work."
-version: 0.3.3
+version: 0.3.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -438,8 +438,6 @@ Done when: every pulled card is landed, parked BLOCKED with rationale,
 carried as a stacked unit, or the budget expired with the standing report
 stating which.
 
-- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
-
 ## See also
 
 - `sks-project` — the board this loop reads.
@@ -452,3 +450,24 @@ stating which.
 - `sks-investigate` — defect routing before the ladder.
 - `sks-milestone` / `sks-release` — milestone close and the release cut at
   milestone end.
+
+## Cleanup
+
+Resources one loop iteration creates, and their removal.
+
+### Unit workspaces
+
+Units run through `sks-delegate` or `sks-async` workspaces.
+When a unit lands or is abandoned, remove its workspace per
+that skill's cleanup (`jj workspace forget` plus `rm -rf` of
+the directory). A leftover workspace from a finished unit is
+garbage, whatever its name suggests.
+
+### Scratch files and checkouts
+
+Probe scripts and scratch checkouts live in the session scratch
+dir. Remove the ones this iteration created once their verdict
+is recorded. Never trust a scratch checkout by directory name
+when deciding it is yours to delete — confirm from content.
+Commits the loop created are deliverables, not cleanup: they
+leave through the normal landing path or not at all.

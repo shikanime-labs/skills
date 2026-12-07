@@ -3,7 +3,7 @@ name: sks-project
 description:
   "Use when tracking issue/PR advancement on an org board: resolve the board
   from context or provision one, set Status to the real phase, audit drift."
-version: 0.5.5
+version: 0.5.6
 author: Automata
 license: Apache-2.0
 metadata:
@@ -257,8 +257,6 @@ gh project item-list <number> --owner <board-owner> --limit 200 --format json \
   --jq '.items[] | select(.content.number == <N>) | .status'
 ```
 
-- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
-
 ## See also
 
 - `sks-issue-triage` — boards a fresh issue; this skill sets its Status.
@@ -268,3 +266,23 @@ gh project item-list <number> --owner <board-owner> --limit 200 --format json \
 - `sks-plan` — the strategy plane whose approved unit sets this board
   carries.
 - `sks-bulk` — batch shape if a drift audit grows beyond one board.
+
+## Cleanup
+
+Resources board work creates, and their removal. Items the
+board asked for are deliverables; cleanup covers only what
+this session added by mistake or as scaffolding.
+
+### Board items
+
+An item added to the wrong project or duplicated during
+boarding is removed from the project (`gh project
+item-delete`), leaving any underlying issue or PR untouched.
+Verify removal on the board before reporting done.
+
+### Draft issues
+
+Placeholder draft issues created while boarding are closed
+once the real issue exists, or deleted when they were never
+real. A linked issue that carries the work is never a cleanup
+target.

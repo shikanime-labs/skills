@@ -4,7 +4,7 @@ description:
   Use when isolating one unit of work in a fresh jj workspace — the mandatory
   entry to implementation for every unit, so concurrent WIP never folds in
   and bookmarks/pushes stay scoped.
-version: 0.3.1
+version: 0.3.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -139,8 +139,6 @@ jj status && jj log -r @ -T 'bookmarks'
 gh pr view <N> --repo <org>/<repo> --json state,headRefName   # after PR step
 ```
 
-- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
-
 ## See also
 
 - `sks-dev` — full loop; this skill is its stack isolation lane.
@@ -150,3 +148,28 @@ gh pr view <N> --repo <org>/<repo> --json state,headRefName   # after PR step
 - `sks-pr` — open the PR from the pushed bookmark.
 - `sks-pr-ready` — flip that PR from draft to ready once its gates pass.
 - `sks-gc` — reclaim the workspace/bookmark once landed.
+
+## Cleanup
+
+Resources one delegated unit creates, and their removal. Run
+after the unit lands or is abandoned.
+
+### Workspace directory
+
+`jj workspace add ../<repo>.<unit>` creates the directory and
+registers the workspace. `jj workspace forget <name>` removes
+the registration only — the directory stays. Remove both:
+
+```bash
+jj workspace forget <repo>.<unit>
+rm -rf ../<repo>.<unit>
+```
+
+Verify with `jj workspace list`: the unit name must be gone.
+
+### Bookmark
+
+The unit bookmark is a local pointer until pushed. Delete it
+with `jj bookmark delete <unit>` once its commit is merged or
+abandoned. A pushed branch is deleted only per the landing
+rules in `SKILL.md` — never on cleanup instinct.

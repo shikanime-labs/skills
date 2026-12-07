@@ -3,7 +3,7 @@ name: sks-async
 description:
   Use when splitting multi-unit work into parallel, isolated jj workspaces
   (depth-tree fan-out) and landing as independent plain `gh pr` merges.
-version: 0.1.2
+version: 0.1.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -110,8 +110,6 @@ gh pr list --repo <org>/<repo> --state open          # PRs exist per leaf
 DAG matches planned tree; every leaf has a PR linked to its issue; every gate
 has in-workspace evidence.
 
-- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
-
 ## See also
 
 - `sks-dev` — parent; run its assumption-validation gate BEFORE
@@ -120,3 +118,30 @@ has in-workspace evidence.
 - `sks-tldr` — the end-of-loop block each child returns and the parent
   re-emits per unit.
 - Model, pitfalls, dispatch skeleton: `references/sks-async-delegate.md`.
+
+## Cleanup
+
+Resources one fan-out creates, and their removal. Run per
+stream when its unit lands or is abandoned, and once more when
+the whole wave closes.
+
+### Stream workspaces
+
+Each stream gets `jj workspace add ../<repo>.<unit>`.
+`jj workspace forget <name>` removes the registration only —
+the directory stays. Remove both:
+
+```bash
+jj workspace forget <repo>.<unit>
+rm -rf ../<repo>.<unit>
+```
+
+Verify with `jj workspace list` before reporting the wave done.
+
+### Stream bookmarks and sessions
+
+Delete each unit bookmark (`jj bookmark delete <unit>`) once
+its commit merged or was abandoned, per the landing rules.
+Ended child sessions hold no on-disk state beyond the
+workspace; a session still running is stopped, not deleted
+around.
