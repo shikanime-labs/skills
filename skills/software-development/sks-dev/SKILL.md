@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   plain gh pr merge or direct push."
-version: 0.10.10
+version: 0.10.11
 author: Automata
 license: Apache-2.0
 metadata:
@@ -426,8 +426,6 @@ Deep recipes live in `references/`; read the file when its condition fires:
 jj status && jj log -r @ -T 'bookmarks ++ " "'
 ```
 
-- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
-
 ## See also
 
 `sks-issue` / `sks-pr` (issue & PR sides), `sks-commit`,
@@ -437,3 +435,29 @@ before landing), `sks-tldr` (end-of-loop block closes the loop).
 Authoring conventions apply during the write phase via the
 `skills/software-development/` authoring skills (identification per family,
 rules in each SKILL.md).
+
+## Cleanup
+
+Resources the dev loop creates, and their removal. Run when a
+unit lands or is abandoned.
+
+### Isolation workspace
+
+Implementation units run in a fresh workspace
+(`../<repo>.fix`, or per-unit dirs via `sks-delegate`).
+`jj workspace forget <name>` removes the registration only —
+the directory stays. Remove both:
+
+```bash
+jj workspace forget <name>
+rm -rf ../<repo>.fix
+```
+
+Verify with `jj workspace list`.
+
+### Scratch copies
+
+Manual `/tmp/wip*` copies exist outside jj tracking. They are
+removed by hand only when they are yours: list first, confirm
+ownership from content, then delete. Never sweep another
+session's scratch by glob.

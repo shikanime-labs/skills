@@ -4,7 +4,7 @@ description:
   "Use when reviewing code, a diff, a PR, or an issue — including
   unattended org-repo reviews: route by surface to the PR, issue,
   nixpkgs, NixOS-module, or catalog-skill topic."
-version: 0.14.1
+version: 0.14.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -147,8 +147,6 @@ pass reads its comments back, and a surface topic's ledger
 failures are posted as findings in that pass. A request routed
 to a surface topic verifies per that topic.
 
-- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
-
 ## See also
 
 - `sks-investigate` — root-cause research before any fix.
@@ -157,3 +155,21 @@ to a surface topic verifies per that topic.
 - `references/skills.md` — catalog conformance ledger (pr-review step 1d).
 - `sks-edit` SKILL.md — the TypeScript conventions these findings
   enforce.
+
+## Cleanup
+
+Resources a review leaves behind, and their removal.
+
+### Scratch checkouts
+
+Unattended org-repo reviews clone a fresh uniquely-named
+scratch checkout (`references/unattended-pr-fetch.md`). Remove
+the directory after posting (`rm -rf <scratch-dir>`); the
+cloned head ref goes with it. Local reviews create no checkout.
+
+### Review scratch files
+
+Diff dumps and delegated-reviewer inputs live in `/tmp` or the
+scratch dir. Remove the ones this review created once the
+review is posted and read back. Posted comments and reviews
+are records on the PR, never cleanup targets.

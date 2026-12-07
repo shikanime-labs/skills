@@ -4,7 +4,7 @@ description:
   "Use when auditing fleet or org health: security alerts, redteam, CI
   failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
   audits — dedup, file findings, fastlane fixes."
-version: 1.10.4
+version: 1.10.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -146,8 +146,6 @@ issues filed (links), PRs left open, resolutions since last sweep, top
 open items re-verified. The ledger is updated in the same run: new tracked
 findings, confirmed resolutions, and carry-over.
 
-- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
-
 ## See also
 
 - `sks-issue` — issue body shape for filed findings.
@@ -157,3 +155,46 @@ findings, confirmed resolutions, and carry-over.
   the CI surface drops them.
 - `tailscale-k8s-egress` — node-side resolver diagnosis when egress or
   DNS dies.
+
+## Cleanup
+
+Resources an audit run or fixture eval leaves behind, and their
+removal. Findings filed on
+shikanime-labs/manifests#3329 and #3678 are records, never
+cleanup targets.
+
+### State snapshots
+
+Each filing sweep keeps dedup state under the state dir
+(`HERMES_TRIAGE_STATE_DIR`, else `~/.hermes/triage-state`):
+`cronjob-sweep-state.json`, `tls-expiry-sweep-state.json`,
+`remote-write-attribution-sweep-state.json`, and the advisory
+state file. Removing one resets dedup identity: the next run
+re-files every finding as new. Delete only when the surface
+itself retires.
+
+### Sweep workdirs and clones
+
+The advisory cross-check clones repos under its `--workdir`.
+Remove the clones dir after the run (`rm -rf <workdir>`);
+throwaway clones carry no state worth keeping.
+
+### Seeded cluster objects
+
+Fixture evals seed objects through the CP-admin vantage and
+delete them in-run. An interrupted run leaves them behind —
+delete by name and verify `not found`:
+
+- TLS expiry: Certificate `pz-probe-tls-<epoch>` and its secret
+  in `kube-system`.
+- Remote-write attribution: probe pod `pz-probe-attr-<epoch>`
+  in `kube-system`.
+- CronJob health and workload auth: the test CronJobs and
+  marker/crash pods the fixture procedure names, in
+  `kube-system`.
+
+### Scratch dumps
+
+JSON dumps fetched for offline runs (scrapes, routes,
+certificates, series) live in the scratch or work dir. Remove
+them with the dir; they are point-in-time reads, never state.
