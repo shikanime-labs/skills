@@ -4,7 +4,7 @@ description:
   "Use when reviewing code, a diff, or a PR — including unattended
   org-repo reviews: core PR pass here; surface slices for nixpkgs,
   NixOS modules, and catalog skills."
-version: 0.10.0
+version: 0.11.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -61,18 +61,6 @@ mapping. An org-repo PR review dispatched unattended (webhook) from
 automata follows `references/unattended-pr-fetch.md` for the diff and
 `references/re-review-head-movement.md` before posting.
 
-The mechanics below (added-line security scan, independent fail-closed reviewer)
-follow the human-gated flow: the agent posts findings and a verdict, a human
-approves.
-
-## Strategy routing
-
-- Local diff or org-repo PR — "review this diff", "review PR #N", or a
-  check before push/merge → PR pass below, steps 1-6, plus any
-  matched slice.
-- Upstream NixOS/nixpkgs PR — "review this nixpkgs PR", "is this
-  package update good to merge" → `sks-review-nixpkgs`.
-
 Cross-strategy invariants:
 
 - Reports only — never auto-commit, merge, or fix; a human approves.
@@ -120,11 +108,8 @@ many skill/config dirs: run the verify script in
 
 **1b — Issue cross-check.** Before the verdict, search the repo's issues
 and PRs related to the diff. Search by changed file paths, symbols, and the
-subject keyphrase (`gh issue list -R <org>/<repo> --state all --search
-"<symbol or path>" --limit 10` — current gh accepts `--state all`; only
-if an older gh rejects it, fall back to `gh api
-"search/issues?q=repo:<org>/<repo>+<terms>"` or run the list twice, open
-then closed, and merge). Verify a recurring bug's fix against the
+subject keyphrase — search syntax and the older-gh fallback:
+`references/issue-cross-check.md`. Verify a recurring bug's fix against the
 issue's root cause, not the symptom it names. Do not re-flag a tradeoff a
 closed issue already accepted. Cite an open issue that covers the same
 change. If the search finds nothing and the diff touches a
@@ -223,13 +208,9 @@ Inline-anchoring syntax and `gh api` template: `references/inline-comments.md`.
 
 ## Finding format
 
-One line per finding: `<file>:L<line>: <severity>: <problem>. <fix>.` Keep the
-exact line and exact symbol name in backticks, and a concrete fix, not
-"consider refactoring". Drop restating what the line does, hedging ("perhaps"),
-and throat-clearing. If the fix is not obvious from the problem, add the why.
-Cite the full URL of a related issue when it confirms or contradicts the
-finding. Full paragraphs only for security/architecture findings; resume the
-one-line format after.
+One line per finding: `<file>:L<line>: <severity>: <problem>. <fix>.`
+Full format rules: `references/finding-format.md` — load before
+posting findings.
 
 ## Posting (PRs)
 
@@ -249,21 +230,9 @@ body (author amends — reviewer never pushes).
 Posting mechanics — payload file and head pin, and the re-fire
 rule: `references/posting.md` — load before posting a PR review.
 
-Look back before posting: bot reviews (CodeRabbit) often already flag the
-same bug — cite their agreement as corroboration in your own finding,
-never skip the finding because a bot made it.
-
-When the commit author is the same human who asked for the review (the
-agent identity only opened the PR), post the verdict as `COMMENT` with
-the verified-gates summary instead of `APPROVE` — the comment is the
-audit record and CODEOWNERS still owes the core approval; an approve
-from the opening account is noise, not signal.
-
-When the PR author is a bot that will not act on review feedback
-(Renovate, Dependabot, agent-generated PRs), review comments alone are a
-dead end — hand the PR to `sks-land` when findings are non-blocking, or to
-`sks-pr` / `sks-commit` when a fix is needed. The reviewer stays report-only;
-a human approves.
+Verdict-choice rules (look-back corroboration, the
+requested-review COMMENT case, bot-authored PRs):
+`references/posting.md`.
 
 ## Pitfalls
 
@@ -275,15 +244,8 @@ a human approves.
 - In jj workspaces `gh` can fail to resolve the repo; always pass `-R
   <org>/<repo>` to issue and PR queries. Report a failed or empty search;
   it never blocks the review.
-- On flaky/long-latency providers, delegated reviewer fan-outs stall
-  (2+ h, then connection errors) and may leave an empty PENDING review that
-  blocks later posts (`gh api -X DELETE .../reviews/<id>` to clear). For
-  diffs under ~30k chars, reviewing inline is faster and more reliable than
-  delegating; verify posted inline comments via
-  `pulls/<N>/comments?per_page=100` filtered on the returned review id
-  (default page order hides recent comments on long threads).
-- A reviewer subagent may find the diff file missing (tmp cleanup between
-  steps): tell it to regenerate via `gh pr diff` if absent.
+- Flaky/long-latency providers stall delegated reviews, and a
+  subagent can lose its diff file: `references/execution-pitfalls.md`.
 - `gh pr diff` 406s `too_large` past 300 changed files while `gh pr view`
   works fine — get big-PR diffs from git
   (`references/unattended-pr-fetch.md`).
