@@ -4,7 +4,7 @@ description:
   "Use when auditing fleet or org health: security alerts, redteam, CI
   failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
   audits — dedup, file findings, fastlane fixes."
-version: 1.5.0
+version: 1.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -114,6 +114,7 @@ deep-dive references:
 | Resource efficiency | `references/resource-efficiency.md` |
 | CronJob health | `references/cronjob-health.md` |
 | Workload authentication failures | `references/workload-auth.md` |
+| Reachability | `references/reachability.md` |
 
 ## Fleet runtime
 
