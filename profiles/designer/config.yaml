@@ -27,6 +27,10 @@ model:
   base_url: https://inference.i.shikanime.studio/v1
   default: z-ai/glm-5.3-flash
   provider: custom:shikanime
+platform_toolsets:
+  cli:
+    - hermes-cli
+    - kanban
 platforms:
   api_server:
     enabled: false

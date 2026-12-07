@@ -53,6 +53,7 @@ model:
 platform_toolsets:
   cli:
     - hermes-cli
+    - kanban
 plugins:
   enabled:
     - honcho
