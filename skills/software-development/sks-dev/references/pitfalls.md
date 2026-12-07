@@ -205,7 +205,7 @@ Escape (per `sks-issue`, `sks-pr`, `sks-issue`, `sks-pr`):
   80-column wrap that does not belong on GitHub.
 Bodies stay unwrapped natural prose under whatever headings the queried
 template defines; with no template at any location, the fallback shapes in
-`sks-edit-github-text` references/fallback-templates.md are the only
+`sks-edit` references/github-text/fallback-templates.md are the only
 structure, and the paragraph text under them stays unwrapped.
 
 ## Kustomize ConfigMap/Secret not found — generator not in active overlay

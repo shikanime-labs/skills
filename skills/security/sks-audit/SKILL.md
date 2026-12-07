@@ -4,7 +4,7 @@ description:
   "Use when auditing fleet or org health: security alerts, redteam, CI
   failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
   audits — dedup, file findings, fastlane fixes."
-version: 1.3.0
+version: 1.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -24,18 +24,6 @@ metadata:
       - sks-async
       - sks-maintenance
       - sks-context
-      - sks-audit-github-security
-      - sks-audit-redteam
-      - sks-audit-ci-failures
-      - sks-audit-alertmanager
-      - sks-audit-flux
-      - sks-audit-kubernetes-events
-      - sks-audit-host-health
-      - sks-audit-sdlc-efficiency
-      - sks-audit-code-security
-      - sks-audit-resource-efficiency
-      - sks-audit-cronjob-health
-      - sks-audit-workload-auth
       - tailscale-k8s-egress
 platforms:
   - linux
@@ -107,24 +95,24 @@ state dir, never into the catalogued ledger.
 
 ## Surfaces
 
-Each surface has its own skill under `skills/security/` — load it for the
-enumerate command, completion check, pitfalls, fastlane scope, and
+Each surface has its own topic file under `references/` — load it for
+the enumerate command, completion check, pitfalls, fastlane scope, and
 deep-dive references:
 
-| Surface | Skill |
+| Surface | Topic file |
 | --- | --- |
-| GitHub security alerts | `sks-audit-github-security` |
-| Perimeter redteam | `sks-audit-redteam` |
-| CI failures | `sks-audit-ci-failures` |
-| Alertmanager alerts | `sks-audit-alertmanager` |
-| Flux readiness | `sks-audit-flux` |
-| Kubernetes warning events | `sks-audit-kubernetes-events` |
-| Fleet host health | `sks-audit-host-health` |
-| SDLC efficiency | `sks-audit-sdlc-efficiency` |
-| Source-code security audit | `sks-audit-code-security` |
-| Resource efficiency | `sks-audit-resource-efficiency` |
-| CronJob health | `sks-audit-cronjob-health` |
-| Workload authentication failures | `sks-audit-workload-auth` |
+| GitHub security alerts | `references/github-security.md` |
+| Perimeter redteam | `references/redteam.md` |
+| CI failures | `references/ci-failures.md` |
+| Alertmanager alerts | `references/alertmanager.md` |
+| Flux readiness | `references/flux.md` |
+| Kubernetes warning events | `references/kubernetes-events.md` |
+| Fleet host health | `references/host-health.md` |
+| SDLC efficiency | `references/sdlc-efficiency.md` |
+| Source-code security audit | `references/code-security.md` |
+| Resource efficiency | `references/resource-efficiency.md` |
+| CronJob health | `references/cronjob-health.md` |
+| Workload authentication failures | `references/workload-auth.md` |
 
 ## Fleet runtime
 

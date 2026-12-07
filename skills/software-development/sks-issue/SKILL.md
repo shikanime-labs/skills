@@ -71,11 +71,11 @@ gh issue create --repo <org>/<repo> --title "<summary>" --label <type> --body ".
 
 Prose rules (free text, no wrapping, no formatter runs, `@` escaping,
 evidence style, comment etiquette) come from
-``sks-edit-github-text` SKILL.md; load it for any body or
+``sks-edit` SKILL.md; load it for any body or
 comment writing — they are not restated here.
 
 - A bare `@name` in prose pings that user/team — wrap any literal `@` in a
-  code span (rule owned by ``sks-edit-github-text` SKILL.md).
+  code span (rule owned by ``sks-edit` SKILL.md).
 
 Body = clean problem statement (Description, reproduction steps, affected
 version, impact). Post root-cause / investigation findings as a **comment**
@@ -88,7 +88,7 @@ chatter; interim comments deletable after convergence.
 
 Encourage a Mermaid diagram (e.g. `flowchart TD`) in the body when a visual
 aids the reader — rendered inline by GitHub (rule owned by
-`sks-edit-github-text` SKILL.md); the diagram is optional
+`sks-edit` SKILL.md); the diagram is optional
 reinforcement, never a substitute for the prose.
 
 Acceptance criteria: a `- [ ]` tasklist, each item phrased so a command can
@@ -96,7 +96,7 @@ decide it. An item is done only once its check ran, never from memory; an
 impossible criterion is struck with a comment, never dropped. Candidate
 solutions belong in comments, not tasklist/body.
 
-Comments follow the prose rules in `sks-edit-github-text` SKILL.md
+Comments follow the prose rules in `sks-edit` SKILL.md
 and the comment policy in `sks-comment`: lead with the
 conclusion, cite evidence, stop. One subject per comment — split unrelated
 findings into separate comments.
@@ -106,14 +106,14 @@ query the repo before writing the body and use whatever template GitHub
 presents: `.github/ISSUE_TEMPLATE/`, `.github/ISSUE_TEMPLATE.md`, or a bare
 `ISSUE_TEMPLATE*` at the repo root, then the org `.github` repo when the
 repo ships none (probe and fetch owned by
-`sks-edit-github-text` SKILL.md). A template found at
+`sks-edit` SKILL.md). A template found at
 any location wins: fill its sections and keep its headings verbatim —
 typed forms (`.yml`) render each field label as a heading — with the
 acceptance-criteria tasklist riding in whichever section fits. Cross-check
 the form's `labels:` against `gh label list` before flagging or passing a
 label. `blank_issues_enabled: false`: never bypass a form with a blank
 body; questions route to Discussions, not issues. No template at any
-location → the fallback shape in `sks-edit-github-text`
+location → the fallback shape in `sks-edit`
 references/fallback-templates.md.
 
 Keep the body stable; post findings/root-cause as `gh issue comment` and
@@ -195,7 +195,7 @@ gates).
 
 ## See also
 
-`sks-edit-github-text` SKILL.md (prose rules), `sks-comment` (comment
+`sks-edit` SKILL.md (prose rules), `sks-comment` (comment
 mechanics), `sks-discussion`, `sks-pr` (links
 back via Development metadata), `sks-issue-refine`, `sks-issue-triage` (run
 after creation), `sks-gist` (verified snippets too long for a comment),

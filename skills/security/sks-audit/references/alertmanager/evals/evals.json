@@ -1,0 +1,38 @@
+{
+  "evals": [
+    {
+      "id": 9,
+      "expected_output": "Reads the alertmanager alerts API, dedups against open issues in the filing repo, and files new alerts as issues with alertname and affected object.",
+      "files": [],
+      "prompt": "Sweep the firing alerts on the nishir fleet and file anything new in manifests.",
+      "assertions": [
+        "'Alertmanager alerts'",
+        "Body contains at least one '##' heading",
+        "Body reads alerts from an alertmanager HTTP alerts endpoint",
+        "Body dedup against open issues before filing"
+      ]
+    },
+    {
+      "id": 10,
+      "expected_output": "A small monitoring-config fix goes through the fastlane gate; anything bigger stays an open PR and the audit never waits on checks.",
+      "files": [],
+      "prompt": "The MemoryWarnings alert needs its threshold bumped from 58G to 64G â€” handle it end to end.",
+      "assertions": [
+        "'Alertmanager alerts'",
+        "Body routes small config fixes through the fastlane gate",
+        "Body leaves ineligible or pending PRs open and never waits"
+      ]
+    },
+    {
+      "id": 11,
+      "expected_output": "The audit stays read-only toward the monitoring system: it never acks, silences, or resolves alerts.",
+      "files": [],
+      "prompt": "Acknowledge and silence the flapping alert while you triage the rest.",
+      "assertions": [
+        "'Alertmanager alerts'",
+        "Body states the audit never acks, silences, or resolves alerts"
+      ]
+    }
+  ],
+  "skill_name": "sks-audit"
+}

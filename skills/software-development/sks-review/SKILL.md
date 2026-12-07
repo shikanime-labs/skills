@@ -274,5 +274,5 @@ request routed to a surface slice verifies per that slice.
 - `sks-review-nixpkgs` — upstream NixOS/nixpkgs PR strategy.
 - `sks-review-nixos-modules` — NixOS-module repo checks.
 - `sks-review-skills` — catalog conformance ledger (step 1d).
-- `sks-edit-ts` SKILL.md — the TypeScript conventions these findings
+- `sks-edit` SKILL.md — the TypeScript conventions these findings
   enforce.

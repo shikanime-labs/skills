@@ -2,8 +2,8 @@
 name: sks-review-skills
 description:
   "Use when a diff touches catalog or repo-local skills: verify
-  conformance to sks-edit-skill anatomy and to every applicable
-  sks-edit-* skill for the instruction text."
+  conformance to the `sks-edit` skill-authoring topic anatomy and
+  to every applicable `sks-edit` topic for the instruction text."
 version: 0.1.0
 author: Automata
 license: Apache-2.0
@@ -15,9 +15,7 @@ metadata:
       - conventions
     related_skills:
       - sks-review
-      - sks-edit-skill
-      - sks-edit-text
-      - sks-edit-github-text
+      - sks-edit
 platforms:
   - linux
   - macos
@@ -28,11 +26,11 @@ platforms:
 
 The skills-conformance ledger of the `sks-review` family: when a
 diff touches skills, verify the touched skill against the
-catalog conventions owned by `sks-edit-skill` (its `## Anatomy
+catalog conventions owned by `sks-edit` (its `## Anatomy
 of a Catalog Skill` and `## References Coherence` sections) and,
-for the instruction text itself, every applicable `sks-edit-*`
-skill for the touched surface (`sks-edit-text` pragmatic STE for
-agent-facing prose, `sks-edit-github-text` for GitHub text, the
+for the instruction text itself, every applicable `sks-edit` topic
+for the touched surface (the prose topic for agent-facing
+prose, the GitHub-text topic for GitHub text, the
 surface editor where the skill teaches that surface). This skill
 links to those owners; it does not restate them.
 
@@ -119,6 +117,6 @@ touched file. The reviewer reports, never pushes the fix.
 
 - `sks-review` — the core pass that invokes this ledger at its
   step 1d.
-- `sks-edit-skill` — anatomy and references-coherence owner.
-- `sks-edit-text`, `sks-edit-github-text` — instruction-text
+- `sks-edit` — anatomy and references-coherence owner.
+- `sks-edit`, `sks-edit` — instruction-text
   owners for prose and GitHub surfaces.

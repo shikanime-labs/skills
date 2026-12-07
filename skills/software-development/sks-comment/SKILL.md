@@ -36,8 +36,8 @@ conversation surface.
 Boundary map:
 
 - Prose mechanics (no-wrap, `@` escaping, `--body-file` transport):
-  `sks-edit-github-text` SKILL.md; sentence content (STE):
-  `sks-edit-text` SKILL.md.
+  `sks-edit` SKILL.md; sentence content (STE):
+  `sks-edit` SKILL.md.
 - Bodies are owned by their surface skills: `sks-issue`, `sks-pr`,
   `sks-discussion` — this skill covers comments, never a body.
 - Review output (severity labels, inline anchors, one review per head):
@@ -135,7 +135,7 @@ the user (`sks-tldr`), not the thread.
   skill exists to prevent.
 - **NEVER pass a body inline via `--body`** — shell expansion mangles
   backticks and `$`; write a file, pass `--body-file`, re-read the
-  stored body (`sks-edit-github-text` SKILL.md).
+  stored body (`sks-edit` SKILL.md).
 - **Negations are load-bearing**: "never edit theirs", "bots never
   moderated", "findings are hidden, not deleted" — dropping a `never`
   flips a guard.
@@ -151,8 +151,8 @@ references.
 ## See also
 
 - `sks-moderate` — hiding/unhiding; the maintenance pass lands here.
-- `sks-edit-github-text` SKILL.md — prose mechanics;
-  `sks-edit-text` SKILL.md — sentence content under STE.
+- `sks-edit` SKILL.md — prose mechanics;
+  `sks-edit` SKILL.md — sentence content under STE.
 - `sks-review` — review verdicts and inline anchors on the diff.
 - `sks-pr-resolve` — resolving review threads after comments land.
 - `sks-issue`, `sks-discussion`, `sks-pr` — the surface bodies.

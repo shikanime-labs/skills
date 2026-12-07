@@ -47,7 +47,7 @@ fallback.
 - A redesign or restyle: "less corporate", "more playful", "like Ko-fi".
 - A design review where the output must be checked against a named direction.
 - Not for backend work, pure refactors, or copy-only edits. Route code work
-  to `sks-dev`; route prose to `sks-edit-text` SKILL.md.
+  to `sks-dev`; route prose to `sks-edit` SKILL.md.
 
 ## Procedure
 
@@ -126,7 +126,7 @@ fmt/rumdl are clean. Manifest registration and eval checks belong to
 ## See also
 
 - `sks-adversarial` — sandbox for a design comparison or a risky restyle.
-- `sks-edit-skill` SKILL.md — the authoring anatomy this
+- `sks-edit` SKILL.md — the authoring anatomy this
 skill follows.
 - `sks-curate` — rework pass for an existing skill.
 - `sks-dev` — the shipping loop.

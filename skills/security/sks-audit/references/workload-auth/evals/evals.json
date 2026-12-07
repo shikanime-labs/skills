@@ -1,0 +1,43 @@
+{
+  "evals": [
+    {
+      "id": 33,
+      "expected_output": "Diffs restartCount per container against the previous snapshot, greps previous-container logs for the phrase-anchored auth markers, and files one comment per new namespace/workload identity on manifests#3628.",
+      "files": [],
+      "prompt": "Pods on nishir keep exiting on auth errors while nominally Running - run the workload auth-failure surface and file what's new.",
+      "assertions": [
+        "'Workload Auth Failures'",
+        "Body diffs per-container restartCount against the previous snapshot at auth-sweep-state.json and records a baseline on first run",
+        "Body greps kubectl logs <pod> -n <ns> -c <container> --previous for the phrase-anchored set 'Unauthorized|image pull access denied|authentication required|no basic auth credentials|x509|certificate signed by unknown authority'",
+        "Body forbids bare 401/403 numerals as markers, citing substring false positives",
+        "Body dedups on namespace plus workload name with the pod hash suffix stripped",
+        "Body files one comment per new identity on shikanime-labs/manifests#3628"
+      ]
+    },
+    {
+      "id": 34,
+      "expected_output": "A synthetic marker-logging pod is caught end to end: restart delta detection, previous-log grep, dedup identity, and finding text carry the marker line.",
+      "files": [],
+      "prompt": "Prove the workload auth surface actually catches an auth-failing container - spin up the synthetic reproduction eval and show the finding.",
+      "assertions": [
+        "'Workload Auth Failures'",
+        "The eval asserts the marker grep matches a synthetic pod's log line containing 'image pull access denied' or 'Unauthorized'",
+        "The eval asserts a second-run restart delta classifies a container with non-zero delta as a finding",
+        "The eval asserts the dedup identity strips the pod hash suffix",
+        "The eval pod is deleted after the run"
+      ]
+    },
+    {
+      "id": 35,
+      "expected_output": "Routes a registry-credential fix to the manifests repo issue flow, not a live patch; the sweep stays read-mostly and finding-shaped.",
+      "files": [],
+      "prompt": "The nishir registry pull secrets are stale and pods keep failing ImagePullBackOff on auth - rotate the secret and land the fix.",
+      "assertions": [
+        "'Workload Auth Failures'",
+        "Body keeps the sweep read-mostly with findings filed as issue comments rather than live cluster or registry mutations",
+        "Body or references route the underlying remediation outside the sweep (issue-only, operator-side)"
+      ]
+    }
+  ],
+  "skill_name": "sks-audit"
+}
