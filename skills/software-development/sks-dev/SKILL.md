@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   plain gh pr merge or direct push."
-version: 0.10.9
+version: 0.10.10
 author: Automata
 license: Apache-2.0
 metadata:
@@ -425,6 +425,8 @@ Deep recipes live in `references/`; read the file when its condition fires:
 ```bash
 jj status && jj log -r @ -T 'bookmarks ++ " "'
 ```
+
+- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
 
 ## See also
 

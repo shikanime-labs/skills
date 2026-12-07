@@ -4,7 +4,7 @@ description:
   "Use when updating, improving, compressing, or token-optimizing a skill or
   profile in a skills catalog: rework the body, tighten it, refresh evals,
   and keep it loadable."
-version: 0.4.7
+version: 0.4.8
 author: Automata
 license: Apache-2.0
 metadata:
@@ -242,6 +242,8 @@ Flip the curating PR's board card to `Done` (`sks-project`).
 - Shikanime-org specifics (commit trailers and envelope in the org's
   `skills` repo, mirror-catalog recovery): read `references/shikanime.md`
   when operating in shikanime repos.
+
+- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
 
 ## See also
 

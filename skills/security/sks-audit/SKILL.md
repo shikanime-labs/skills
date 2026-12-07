@@ -4,7 +4,7 @@ description:
   "Use when auditing fleet or org health: security alerts, redteam, CI
   failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
   audits — dedup, file findings, fastlane fixes."
-version: 1.10.3
+version: 1.10.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -145,6 +145,8 @@ Report states: surface(s) read, findings found, drops with reasons,
 issues filed (links), PRs left open, resolutions since last sweep, top
 open items re-verified. The ledger is updated in the same run: new tracked
 findings, confirmed resolutions, and carry-over.
+
+- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
 
 ## See also
 
