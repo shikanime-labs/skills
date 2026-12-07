@@ -1,4 +1,4 @@
-# Nixpkgs PR Review — sks-review
+# Nixpkgs Review
 
 ## Contents
 
@@ -170,4 +170,4 @@ test hooks) were introduced.
 
 ## See also
 
-- The PR pass in `SKILL.md` — same severity and verdict discipline.
+- `sks-review` — the core PR pass: same severity and verdict discipline.

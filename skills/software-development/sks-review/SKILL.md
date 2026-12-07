@@ -2,10 +2,9 @@
 name: sks-review
 description:
   "Use when reviewing code, a diff, or a PR — including unattended
-  org-repo reviews: route the org-repo pass (YAGNI lens, security scan,
-  issue cross-check, NixOS-module checks) or the upstream NixOS/nixpkgs
-  PR review strategy."
-version: 0.8.0
+  org-repo reviews: core PR pass here; surface slices for nixpkgs,
+  NixOS modules, and catalog skills."
+version: 0.9.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -24,7 +23,9 @@ metadata:
       - sks-land
       - sks-pr
       - sks-context
-      - automata-unattended-exec
+      - sks-review-nixpkgs
+      - sks-review-nixos-modules
+      - sks-review-skills
 platforms:
   - linux
   - macos
@@ -33,14 +34,23 @@ platforms:
 
 # Review
 
-Route a review request to the matching strategy. Two review domains ship
-here: the org-repo PR pass below — the YAGNI lens, the security scan,
-the issue cross-check, the skills-conformance ledger, and GitHub posting —
-and the upstream
-NixOS/nixpkgs PR strategy (`references/nixpkgs.md`): build every changed
-package with `nixpkgs-review`, then check the diff against nixpkgs
-conventions. Reports only — never auto-commit/merge/fix. Uses `jj`, `gh`,
-and standard Hermes tools.
+Route a review request to the matching slice. This skill is the
+router and the core pass: the YAGNI lens, the security scan, the
+issue cross-check, and GitHub posting. Surface-specific
+strategies live in sibling skills — match the diff to the table
+below, load the slice, and run the core pass with it. Reports
+only — never auto-commit/merge/fix. Uses `jj`, `gh`, and standard
+Hermes tools.
+
+| Diff surface | Skill |
+| --- | --- |
+| Upstream NixOS/nixpkgs PR | `sks-review-nixpkgs` |
+| NixOS-module repo PR (knix, machines, manifests class) | `sks-review-nixos-modules` |
+| Catalog or repo-local skill diff | `sks-review-skills` |
+| Anything else | this skill (core pass) |
+
+If two rows match, load both slices and prefer the most specific
+for the contested surface.
 
 Read `references/conventions.md` when the repo under review uses the org's
 standard stack (auth trust boundaries). Read `references/cloud-pi-native.md`
@@ -58,18 +68,20 @@ approves.
 ## Strategy routing
 
 - Local diff or org-repo PR — "review this diff", "review PR #N", or a
-  check before push/merge → PR pass below, steps 1-6.
-- Upstream NixOS/nixpkgs PR — "review this nixpkgs PR", "is this package
-  update good to merge" → `references/nixpkgs.md`.
+  check before push/merge → PR pass below, steps 1-6, plus any
+  matched slice.
+- Upstream NixOS/nixpkgs PR — "review this nixpkgs PR", "is this
+  package update good to merge" → `sks-review-nixpkgs`.
 
 Cross-strategy invariants:
 
 - Reports only — never auto-commit, merge, or fix; a human approves.
 - GitHub reviews post only on PRs (`## Posting (PRs)`); session-level
   findings stay in the chat.
-- Findings qualify only under the `## Flag test` and carry severity labels on
-  the PR pass (its criteria assume code findings); the nixpkgs strategy
-  applies its own convention and build criteria (`references/nixpkgs.md`).
+- Findings qualify only under the `## Flag test` and carry severity
+  labels on the PR pass (its criteria assume code findings); a
+  surface slice applies its own criteria (`sks-review-nixpkgs`
+  builds and conventions, `sks-review-skills` conformance ledger).
 - Unattended org-repo PR reviews (webhook from automata): fetch per
   `references/unattended-pr-fetch.md`, then apply
   `references/re-review-head-movement.md` before posting.
@@ -78,12 +90,12 @@ Cross-strategy invariants:
 
 - "review this diff", "check before pushing", "review PR #N", "look at this PR"
 - "review this nixpkgs PR", "is this package update good to merge" →
-  `references/nixpkgs.md`
+  `sks-review-nixpkgs`
 - Any org-repo PR review dispatched unattended (webhook) from automata
 - PRs in NixOS-module repos (knix, machines, manifests class) — the
-  generic pass misses them; run `references/nixos-modules.md`
+  generic pass misses them; load `sks-review-nixos-modules`
 - PRs touching catalog skills (`skills/**`, `.agents/skills/**`) — the
-  generic pass misses convention drift; run step 1d
+  generic pass misses convention drift; load `sks-review-skills`
 - After a task touching 2+ files
 - Before opening/merging a PR
 
@@ -126,65 +138,12 @@ unverified until checked against the base tree — an additive diff cannot
 have deleted anything. A failing CI check is attributed before it is
 treated as a code signal. `references/verify-pr-claims.md`.
 
-**1d — Skills-conformance ledger.** When the diff touches skills —
-`skills/<category>/<name>/SKILL.md`, that skill's `references/`,
-`evals/`, or `.skillignore`, `.agents/skills/**` in an app repo, or
-the registration manifests (`README.md` catalog table, `skills.json`,
-`package.json`) — verify the touched skill against the catalog
-conventions owned by `sks-edit-skill` (its `## Anatomy of a Catalog
-Skill` and `## References Coherence` sections) and, for the
-instruction text itself, every applicable `sks-edit-*` skill for
-the touched surface (`sks-edit-text` pragmatic STE for
-agent-facing prose, `sks-edit-github-text` for GitHub text, the
-surface editor where the skill teaches that surface); this step
-links to those owners, it does not restate them. Check, per
-touched skill:
-
-- Frontmatter parses with every required field (`name`,
-  `description`, `version`, `author`, `license: Apache-2.0`,
-  `platforms`, `metadata.hermes.tags`,
-  `metadata.hermes.related_skills`); `name` equals the directory;
-  `description` is imperative `Use when …`, at most 200 characters,
-  quoted when it contains a colon; every `related_skills` entry
-  resolves to a skill in this repo.
-- Body order `## When to Use`, `## Procedure` (numbered steps, each
-  with a checkable completion criterion), `## Pitfalls`
-  (`## Gotchas` is never used), `## Verification`, `## See also`;
-  H1 is a Title Case noun phrase of at most three words, no
-  punctuation, no em dash, no repeat of the slug.
-- Instruction text: procedural sentences are imperative, at most
-  20 words, one instruction per sentence; the condition comes
-  before the command, in active voice; one word per concept, no
-  synonym rotation; no semicolons, contractions, or parentheses
-  in authored prose; one default per decision, alternatives named
-  as escape hatches with their scope condition; negations are
-  preserved, never dropped to compress a sentence. Judge only
-  text the diff introduces or changes.
-- Progressive disclosure and graph linking: detail past ~5,000
-  tokens lives in `references/<topic>.md` with an explicit load
-  condition; a fact stated in a reference is not restated in
-  `SKILL.md`; a process another skill owns is referenced by name,
-  never re-taught inline.
-- References: Title Case H1 plus one intro paragraph (`##` sections
-  when the file carries multiple topics); topic-based kebab-case
-  filenames, never host or fleet names; no dated operational state;
-  one recipe, one owner file — the others carry a one-line pointer.
-- Evals and registration: a new skill carries `evals/evals.json`
-  (`skill_name`; each entry `id`, `prompt`, `expected_output`,
-  `files`, 3-5 objective assertions) and a `.skillignore` containing
-  `evals/`; a touched skill's assertions are refreshed in the same
-  change and pass; a new or renamed skill appears in all three
-  registration surfaces (`README.md` table, `skills.json`,
-  `package.json`).
-- Markdown gate: `rumdl` clean on every touched file, references
-  included (MD013 wrap at 80 columns, MD032 blank line before a
-  list).
-
-Record each item pass/fail. A determinable failure is posted as a
-finding under the `## Flag test` and blocks `APPROVE` until the
-author fixes it or waives it on the PR — the reviewer reports, never
-pushes the fix. A diff touching no skill files marks this step not
-applicable; do not run the ledger on non-skill reviews.
+**1d — Skills slice.** When the diff touches skills (`skills/**`,
+`.agents/skills/**`, registration manifests), load
+`sks-review-skills` and run its conformance ledger before the
+verdict. Its determinable failures post under the `## Flag test`
+and block `APPROVE` until the author fixes it or waives it on the
+PR; a diff touching no skill files skips this step.
 
 **2 — High-level (Ponytail ladder).** Per change:
 
@@ -214,12 +173,9 @@ match = `blocking`. Covers hard-coded secrets, shell/SQL injection,
 trust-boundary checks for the repo's stack (org-stack specifics:
 `references/conventions.md`).
 
-**3b — NixOS-module repos.** For knix/machines/manifests-class PRs run
-`references/nixos-modules.md`: path literals resolve relative to the
-FILE's own directory — prove them by realizing (`builtins.path`), never
-by eyeballing; "eval-verified with a stub module" claims do not cover
-path literals; `nix flake check` never instantiates `nixosModule`; audit
-sops recipients host by host against the machines checkout.
+**3b — NixOS-module repos.** For knix/machines/manifests-class PRs
+load `sks-review-nixos-modules` and run its checks alongside this
+pass.
 
 **4 — Independent verdict.** Self-review checklist + a delegated reviewer
 agent (mapping: `sks-async/references/harness-delegation.md`) with only the
@@ -353,20 +309,20 @@ a human approves.
 ## Verification
 
 Done when: all findings posted inline (severity-prefixed) in one review
-pinned to the current head, the skills-conformance ledger (step 1d)
-discharged or its failures posted as findings in that review, body =
-verdict + praise (2-3 sentences),
+pinned to the current head, the skills ledger (`sks-review-skills`,
+step 1d) discharged or its failures posted as findings in that
+review, body = verdict + praise (2-3 sentences),
 corrected commit message suggested, and the posted review read back
 (`references/inline-comments.md`). Mapping:
 any `blocking` → `REQUEST_CHANGES`; else `APPROVE` if confident, `COMMENT`
 otherwise (`gh pr review <N> --request-changes|--approve|--comment`). A
-request routed to the nixpkgs strategy verifies per `references/nixpkgs.md`.
+request routed to a surface slice verifies per that slice.
 
 ## See also
 
 - `sks-investigate` — root-cause research before any fix.
-- `sks-edit-skill` SKILL.md — the catalog conventions step 1d verifies
-  conformance to.
+- `sks-review-nixpkgs` — upstream NixOS/nixpkgs PR strategy.
+- `sks-review-nixos-modules` — NixOS-module repo checks.
+- `sks-review-skills` — catalog conformance ledger (step 1d).
 - `sks-edit-ts` SKILL.md — the TypeScript conventions these findings
   enforce.
-- `automata-unattended-exec` — scratch-script rules for unattended runs.
