@@ -3,7 +3,7 @@ name: sks-land
 description:
   Use when landing a target-org PR after reconciliation (sks-pr-resolve) and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.6.1
+version: 0.6.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -294,6 +294,19 @@ route.
    leaves the bookmark `(deleted)`; `jj bookmark forget <branch>` clears
    it.
 
+### Close the kanban card
+
+When the harness carries a kanban board, the unit's card lands with the
+PR. After the merge and the deliberate issue close above, close the card
+with `kanban_complete(summary, metadata)` — metadata carries the PR url,
+the squash commit, and the verification evidence; a worker self-report is
+never proof, so complete only from verified state. While landing is
+blocked — unresolved review threads, red CI, a ruleset wall — the card
+goes `kanban_block(kind, reason)`: `kind=dependency` for review or parent
+work, `kind=transient` for CI flake or infra, so the board reflects
+reality instead of a card stuck `running` over a merged PR. No kanban in
+the harness → recorded no-op; the issue ledger above stays the state.
+
 If the merge already fired — operator click, sibling lane, or a
 connection-error merge that reached the server anyway — read `state`
 FIRST: a MERGED read converts the run to a retroactive audit
@@ -340,6 +353,10 @@ close/reopen kick, branch-delete lag:
       or HELD at `In progress` while the issue stays open undischarged;
       Target-date slip recorded if `mergedAt` ran past plan; epic surfaced
       when its last child closed.
+- [ ] Kanban card closed with `kanban_complete` (metadata: PR url, commit,
+      verification evidence) or held with `kanban_block(kind, reason)`
+      while landing is blocked; no-op recorded when the harness has no
+      kanban.
 - [ ] User accepted the deployed change (manual acceptance gate, post-merge
       step 2) — merge alone is not the end state. A comin-deployed change
       blocked on a host-side fault is recorded as BLOCKED on the issue,
