@@ -31,14 +31,14 @@
       "path": "skills/security/sks-audit-ci-failures"
     },
     {
+      "name": "sks-audit-code-security",
+      "description": "Use when running a source-code security audit: select attack classes, validate findings, report per class.",
+      "path": "skills/security/sks-audit-code-security"
+    },
+    {
       "name": "sks-audit-cronjob-health",
       "description": "Use when auditing CronJob health: stale lastScheduleTime, wedged active jobs, exhausted backoffLimit, and TooManyMissedTimes warnings.",
       "path": "skills/security/sks-audit-cronjob-health"
-    },
-    {
-      "name": "sks-audit-fleet-host-health",
-      "description": "Use when sweeping fleet host health: disk pressure, node conditions, and capacity per host.",
-      "path": "skills/security/sks-audit-fleet-host-health"
     },
     {
       "name": "sks-audit-flux",
@@ -49,6 +49,11 @@
       "name": "sks-audit-github-security",
       "description": "Use when auditing GitHub security alerts (code-scanning, secret-scanning, dependabot) across orgs: enumerate, dedup, file findings.",
       "path": "skills/security/sks-audit-github-security"
+    },
+    {
+      "name": "sks-audit-host-health",
+      "description": "Use when sweeping fleet host health: disk pressure, node conditions, and capacity per host.",
+      "path": "skills/security/sks-audit-host-health"
     },
     {
       "name": "sks-audit-kubernetes-events",
@@ -69,11 +74,6 @@
       "name": "sks-audit-sdlc-efficiency",
       "description": "Use when measuring SDLC efficiency: PR cycle time, review latency, and CI queue across the org.",
       "path": "skills/security/sks-audit-sdlc-efficiency"
-    },
-    {
-      "name": "sks-audit-security",
-      "description": "Use when running a source-code security audit: select attack classes, validate findings, report per class.",
-      "path": "skills/security/sks-audit-security"
     },
     {
       "name": "sks-audit-workload-auth",

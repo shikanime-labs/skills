@@ -1,8 +1,8 @@
 ---
-name: sks-audit-fleet-host-health
+name: sks-audit-host-health
 description:
   "Use when sweeping fleet host health: disk pressure, node conditions, and capacity per host."
-version: 0.1.0
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -19,7 +19,7 @@ platforms:
   - windows
 ---
 
-# Fleet host health
+# Host Health
 
 Node-exporter-first, ssh for depth: enumerate `kubectl get nodes -o name`,
 then read per-node root-fs use% (flag >= 90%, SD-card devices named),
