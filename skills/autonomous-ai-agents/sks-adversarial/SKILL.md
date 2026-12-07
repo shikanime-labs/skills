@@ -4,7 +4,7 @@ description:
   Use when probing uncertain results in a disposable sandbox — large
   investigation, development, debugging, testing, UAT, white-room, or data
   validation before promoting a change.
-version: 0.1.0
+version: 0.1.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -108,6 +108,8 @@ jj status && jj log -r @ -T 'bookmarks'
 # promotion path: gh pr view <N> --repo <org>/<repo> --json state,headRefName
 # discard path:   sks-gc reclaimed the workspace + bookmark
 ```
+
+- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
 
 ## See also
 

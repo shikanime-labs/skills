@@ -3,7 +3,7 @@ name: sks-project
 description:
   "Use when tracking issue/PR advancement on an org board: resolve the board
   from context or provision one, set Status to the real phase, audit drift."
-version: 0.5.4
+version: 0.5.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -256,6 +256,8 @@ read it again, then write.
 gh project item-list <number> --owner <board-owner> --limit 200 --format json \
   --jq '.items[] | select(.content.number == <N>) | .status'
 ```
+
+- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
 
 ## See also
 

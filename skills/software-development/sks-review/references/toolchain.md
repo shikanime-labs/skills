@@ -8,8 +8,9 @@ clean up after (`## Cleanup` below).
 
 Before shipping a topic change in a knowledge-base skill:
 
-1. rumdl over the topic file, from the skill root:
-   `uvx rumdl check references/<topic>.md`.
+1. `nix flake check` from the repo root (treefmt runs rumdl
+   over the tree), or `uvx rumdl check references/<topic>.md`
+   for the single topic file.
 2. Eval schema: `evals/<topic>.json` parses, `skill_name` equals
    the base skill frontmatter `name` (which equals its
    directory), entry ids are unique, and prompt,

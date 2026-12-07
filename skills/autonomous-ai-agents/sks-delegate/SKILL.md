@@ -4,7 +4,7 @@ description:
   Use when isolating one unit of work in a fresh jj workspace — the mandatory
   entry to implementation for every unit, so concurrent WIP never folds in
   and bookmarks/pushes stay scoped.
-version: 0.3.0
+version: 0.3.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -138,6 +138,8 @@ jj workspace list                       # new <repo>.<unit> present, clean
 jj status && jj log -r @ -T 'bookmarks'
 gh pr view <N> --repo <org>/<repo> --json state,headRefName   # after PR step
 ```
+
+- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
 
 ## See also
 

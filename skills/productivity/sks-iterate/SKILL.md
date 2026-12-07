@@ -4,7 +4,7 @@ description:
   "Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work."
-version: 0.3.2
+version: 0.3.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -437,6 +437,8 @@ gh pr view <PR> -R <org>/<repo> --json state,url -q '"\(.state) \(.url)"'
 Done when: every pulled card is landed, parked BLOCKED with rationale,
 carried as a stacked unit, or the budget expired with the standing report
 stating which.
+
+- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
 
 ## See also
 
