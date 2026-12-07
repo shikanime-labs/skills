@@ -180,6 +180,21 @@
         "'sent back — extend the owner'",
         "'or reshape to disjoint scope'"
       ]
+    },
+    {
+      "id": "skills-conformance",
+      "expected_output": "Runs the step 1d skills-conformance ledger against the touched skill: frontmatter and name/directory parity, body order, references coherence, evals and registration, rumdl gate; a determinable failure blocks APPROVE.",
+      "files": [],
+      "prompt": "Review this PR adding a new skill to shikanime-labs/skills.",
+      "assertions": [
+        "'skills-conformance ledger'",
+        "'`name` equals the directory'",
+        "'`## Gotchas` is never used'",
+        "'one recipe, one owner file'",
+        "'never host or fleet names'",
+        "'no dated operational state'",
+        "'every `related_skills` entry'"
+      ]
     }
   ],
   "skill_name": "sks-review"
