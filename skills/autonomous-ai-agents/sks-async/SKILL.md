@@ -51,6 +51,20 @@ before proceeding.
 - Parallel agents (delegation fan-out) must not share a working copy.
 - Shape: B needs A → depth (stack); C needs A AND B → join.
 
+## Model: work is a DAG, jj executes it
+
+- **Fan-out** — N children of one trunk commit = parallel independent units.
+- **Depth** — child of a child = dependent unit; each root-to-leaf chain is a
+  DEPENDENT CHAIN, each link its own PR (land the top link; GitHub
+  waterfalls every parent in one stack merge).
+- **Join** — `jj new <a> <b>` (multiple parents) = depends on several units;
+  lands after them.
+- **Isolation** — each stream in its OWN jj workspace (separate working copy +
+  working-copy commit, same repo/graph). No contention by construction.
+- **Independence test**: a unit is independent iff its file set is disjoint
+  from its siblings' and it imports none of their NEW code. Otherwise it is a
+  dependent unit (depth) or a join (merge).
+
 ## Procedure
 
 1. **Tree before work** — decompose vs issue ledger; record tree in plan/`todo`
@@ -101,7 +115,22 @@ workspace before reporting done. Dispatch the harness delegation primitive
 goal carries the contract; never bundle two leaves (defeats isolation).
 With a board, each child works its claimed card (the worker receives
 `HERMES_KANBAN_TASK`) and the parent completes the card only after re-running
-the leaf gate. Skeleton: `references/sks-async-delegate.md`.
+the leaf gate. Dispatch skeleton:
+
+```python
+delegate_task(
+    tasks=[
+        {
+            "goal": "Implement <repo>.<unit>: <contract>. Workspace: "
+            "../<repo>.<unit>. Gates: <N>. Commit plain-English + "
+            "'<org co-author trailer>'.",
+            "context": "repo <org>/<repo>; rooted at trunk; "
+            "one workspace per unit per sks-async.",
+            "toolsets": ["terminal", "file"],
+        },
+    ]
+)
+```
 
 ## Board state
 
@@ -129,6 +158,17 @@ crash only if it lives on the board.
 - `kanban_list` / `kanban_show` show the tree's live shape.
 - No kanban in the harness → keep the issue/`todo` ledger as the tree record.
 
+## Pitfalls
+
+- **Pseudo-independent units** (overlapping file sets) → merge conflicts at
+  join; fix the decomposition, not the conflict.
+- **Workspaces share the repo** — bookmarks and the commit graph are GLOBAL:
+  one bookmark per unit, never two streams on one bookmark.
+- **Fan-out before contracts** — spawning children without fixed gates
+  reproduces the prose-enforcement failure the gates exist to prevent.
+- Forgetting `jj workspace update-stale` on a workspace left idle while the
+  trunk advanced — it does not auto-advance.
+
 ## Verification
 
 ```bash
@@ -151,7 +191,6 @@ only after every leaf gate re-runs in the parent.
 - Harness kanban primitives (`kanban_create` / `kanban_link` /
   `kanban_complete` / `kanban_block` / `kanban_schedule`) — the durable board
   behind *Board state*; fall back to the issue/`todo` ledger when absent.
-- Model, pitfalls, dispatch skeleton: `references/sks-async-delegate.md`.
 
 ## Cleanup
 
