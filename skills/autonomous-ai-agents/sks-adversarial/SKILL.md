@@ -4,7 +4,7 @@ description:
   Use when probing uncertain results in a disposable sandbox — large
   investigation, development, debugging, testing, UAT, white-room, or data
   validation before promoting a change.
-version: 0.1.1
+version: 0.1.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -109,8 +109,6 @@ jj status && jj log -r @ -T 'bookmarks'
 # discard path:   sks-gc reclaimed the workspace + bookmark
 ```
 
-- Cleanup: `references/cleanup.md` — resources this skill creates and their removal.
-
 ## See also
 
 - `sks-delegate` — the single-workspace primitive for one trial.
@@ -119,3 +117,27 @@ jj status && jj log -r @ -T 'bookmarks'
 - `sks-review` — the review gate a promoted change must still pass.
 - `sks-gc` — reclaim the sandbox once the trial is done.
 - `sks-gist` — publish a probe that survived as a reusable artifact.
+
+## Cleanup
+
+Resources one probe creates, and their removal. Probes run in
+disposable workspaces on purpose; the workspace is garbage the
+moment the verdict is recorded.
+
+### Probe workspace
+
+Units run via `sks-delegate` pattern (`jj workspace add -r
+main@origin`). `jj workspace forget <name>` removes the
+registration only — the directory stays. Remove both:
+
+```bash
+jj workspace forget <name>
+rm -rf <probe-dir>
+```
+
+### Seeded artifacts
+
+A probe that seeds files, pods, or other objects enumerates
+them in its ledger before running. Delete exactly those after
+the verdict, and verify each is gone. Anything the probe did
+not seed is not the probe's to remove.
