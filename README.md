@@ -164,7 +164,6 @@ what a skill operates on — see Categorization in
 | `sks-triage` | Use when triaging a target org, repo, issue, or PR: sweep the scope for untriaged items, then assign every empty, context-derivable field — type, labels, assignee, fields. |
 | `sks-review` | Use when reviewing code, a diff, a PR, or an issue — including unattended org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or catalog-skill topic. |
 | `sks-selfupdate` | Use when the whole skills catalog needs the curate, land, and resync pass: audit every skill, curate the defects, ship one PR, resync local Hermes agents. |
-| `hermes-agent-overrides` | Runtime fixes for Hermes Agent on the automata fleet host. |
 
 ### Agent profiles
 
