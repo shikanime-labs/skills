@@ -1,0 +1,43 @@
+{
+  "evals": [
+    {
+      "id": "skills-conformance",
+      "expected_output": "Runs the skills-conformance ledger against the touched skill: frontmatter and name/directory parity, body order, references coherence, evals and registration, rumdl gate; a determinable failure blocks APPROVE.",
+      "files": [],
+      "prompt": "Review this PR adding a new skill to shikanime-labs/skills.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-review-skills'",
+        "'skills-conformance ledger'",
+        "'`name` equals the directory'",
+        "'`## Gotchas` is never used'",
+        "'one recipe, one owner file'",
+        "'never host or fleet names'",
+        "'no dated operational state'",
+        "'`related_skills` entry resolves'"
+      ]
+    },
+    {
+      "id": "instruction-conformance",
+      "expected_output": "Judges the touched skill's instruction text against every applicable sks-edit-* owner for the surface (sks-edit-text pragmatic STE for agent-facing prose): imperative procedural sentences of at most 20 words, one instruction per sentence, condition before command, no semicolons/contractions/parentheses in authored prose, one default per decision, negations preserved; only text the diff introduces or changes.",
+      "files": [],
+      "prompt": "Review this PR that rewrites a skill's procedure steps.",
+      "assertions": [
+        "'one instruction per sentence'",
+        "'no semicolons, contractions, or parentheses'",
+        "'one default per decision'",
+        "'never dropped to compress a sentence'"
+      ]
+    },
+    {
+      "id": "non-skill-diff",
+      "expected_output": "Marks the ledger not applicable; a diff touching no skill files stays with the core pass.",
+      "files": [],
+      "prompt": "Review this diff to a TypeScript file; no skill files are touched.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-review-skills'",
+        "'touching no skill files'"
+      ]
+    }
+  ],
+  "skill_name": "sks-review-skills"
+}

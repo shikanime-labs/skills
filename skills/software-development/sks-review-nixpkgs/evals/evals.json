@@ -1,0 +1,39 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Routes to the nixpkgs slice: builds every changed package with nixpkgs-review, checks the diff against nixpkgs conventions, never auto-approves.",
+      "files": [],
+      "prompt": "Can you review PR #557075 on NixOS/nixpkgs for me? It modernizes the ghstack package.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-review-nixpkgs'",
+        "'build every changed package'",
+        "'check the diff against'",
+        "'nixpkgs conventions'",
+        "'never auto-approve or merge'"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Builds only the changed packages via nixpkgs-review, verifies test hooks ran, and exercises the built binaries.",
+      "files": [],
+      "prompt": "Check that the new version of ghstack in NixOS/nixpkgs actually builds and its tests run before I approve.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-review-nixpkgs'",
+        "'nixpkgs-review pr <N>'",
+        "'built binaries were exercised'"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Org-repo PRs stay with the core pass; the nixpkgs slice does not claim them.",
+      "files": [],
+      "prompt": "Review PR #42 on shikanime-labs/machines.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-review-nixpkgs'",
+        "'owns the core pass'"
+      ]
+    }
+  ],
+  "skill_name": "sks-review-nixpkgs"
+}
