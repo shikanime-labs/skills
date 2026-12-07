@@ -3,7 +3,7 @@ name: sks-async
 description:
   Use when splitting multi-unit work into parallel, isolated jj workspaces
   (depth-tree fan-out) and landing as independent plain `gh pr` merges.
-version: 0.1.3
+version: 0.1.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -54,7 +54,8 @@ before proceeding.
 ## Procedure
 
 1. **Tree before work** — decompose vs issue ledger; record tree in plan/`todo`
-   with leaf gates fixed BEFORE fan-out (contracts before delegation).
+   with leaf gates fixed BEFORE fan-out (contracts before delegation). With a
+   harness kanban board, mirror the tree as cards — see *Board state*.
 
 2. **Fan out** — ALWAYS a NEW jj workspace; never an existing one (default is
    for trunk observation). One workspace per unit, rooted at trunk; name
@@ -98,7 +99,34 @@ co-author trailer). Parent re-verifies every gate via `terminal` in each
 workspace before reporting done. Dispatch the harness delegation primitive
 (mapping: `references/harness-delegation.md`): **one task per leaf**, the
 goal carries the contract; never bundle two leaves (defeats isolation).
-Skeleton: `references/sks-async-delegate.md`.
+With a board, each child works its claimed card (the worker receives
+`HERMES_KANBAN_TASK`) and the parent completes the card only after re-running
+the leaf gate. Skeleton: `references/sks-async-delegate.md`.
+
+## Board state
+
+Mirror the fan-out tree onto the harness kanban board when one exists: one
+card per leaf (`kanban_create(title, assignee, body, parents=[ids], priority,
+skills=[...])`) and `kanban_link(parent, child)` edges reproduce the tree
+exactly — depth (B needs A) and joins (C needs A AND B). The board is durable
+across restarts; delegation fan-out is process-local, so the tree survives a
+crash only if it lives on the board.
+
+- Auto-promotion is the scheduler: a card waits in `todo` until every parent
+  reaches `done`, flips to `ready` on its own, and the gateway dispatcher
+  claims it and spawns the assigned profile in an isolated workspace.
+- Each delegation child works its claimed card, sends
+  `kanban_heartbeat(task)` on long units, and leaves durable notes with
+  `kanban_comment`.
+- The parent re-verifies each leaf gate before closing its card:
+  `kanban_complete(summary, metadata)` with `changed_files`/`findings`; a
+  stall is `kanban_block(kind=dependency|needs_input|capability|transient,
+  reason)`. A child self-report is not proof.
+- A leaf waiting on a time or an external event goes to `kanban_schedule`; it
+  resumes on its own instead of being polled.
+- Note retired workspaces in the card metadata when retiring streams.
+- `kanban_list` / `kanban_show` show the tree's live shape.
+- No kanban in the harness → keep the issue/`todo` ledger as the tree record.
 
 ## Verification
 
@@ -108,7 +136,9 @@ gh pr list --repo <org>/<repo> --state open          # PRs exist per leaf
 ```
 
 DAG matches planned tree; every leaf has a PR linked to its issue; every gate
-has in-workspace evidence.
+has in-workspace evidence. With a board, `kanban_show` each leaf card: `done`
+with evidence metadata or `blocked` with a kind — the parent card completes
+only after every leaf gate re-runs in the parent.
 
 ## See also
 
@@ -117,6 +147,9 @@ has in-workspace evidence.
 - `sks-commit` / `sks-pr` — commit shape (co-author trailer) and PR linkage.
 - `sks-report` — the end-of-loop block each child returns and the parent
   re-emits per unit.
+- Harness kanban primitives (`kanban_create` / `kanban_link` /
+  `kanban_complete` / `kanban_block` / `kanban_schedule`) — the durable board
+  behind *Board state*; fall back to the issue/`todo` ledger when absent.
 - Model, pitfalls, dispatch skeleton: `references/sks-async-delegate.md`.
 
 ## Cleanup
@@ -136,7 +169,8 @@ jj workspace forget <repo>.<unit>
 rm -rf ../<repo>.<unit>
 ```
 
-Verify with `jj workspace list` before reporting the wave done.
+Verify with `jj workspace list` before reporting the wave done; on a board,
+record the retirement in the unit card's metadata.
 
 ### Stream bookmarks and sessions
 

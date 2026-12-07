@@ -4,7 +4,7 @@ description:
   "Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work."
-version: 0.3.4
+version: 0.3.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -119,7 +119,9 @@ is parked on the org owner, not on the loop.
    ledger shows why the work was accepted: a confirmed hypothesis verdict,
    a root cause, or a stated decision on the issue or its parent. A card
    whose justification is missing is routed back to `sks-hypothesis`,
-   never onto the ladder.
+   never onto the ladder. When the harness has a kanban board, the pull is
+   `kanban_list` → the highest-priority `ready` card (see Durable pull); the
+   same ledger gate applies.
 
    `scripts/board-pull.py <org> <project#> <out.json>` reads every page and
    prints `cards: N / total M` — exit 0 only when N equals M, exit 3 on a
@@ -266,6 +268,32 @@ of iterating inside the maze.
 Do not stop for anything a read of the board, the plan, or the issue ledger
 can settle: resolve it and continue. A check-in that needs no answer is not
 a stop condition.
+
+## Durable pull: harness kanban
+
+When the harness has a kanban board, the loop can pull its next item from
+there: a durable work queue that survives restarts while in-process delegation
+does not. This is the durable multi-agent option alongside the `sks-project`
+board — the existing board mechanism above stays intact; when the harness has
+no kanban, degrade gracefully and keep pulling from it.
+
+- **Pull.** `kanban_list` and take the highest-priority `ready` card;
+  `kanban_show` plus its `kanban_comment` history is the ledger read before
+  the ladder. A card stays in `todo` until every parent reaches `done`, then
+  auto-promotes to `ready`; the gateway dispatcher claims ready cards and
+  spawns the assigned profile in an isolated workspace. Inter-unit
+  dependencies are edges: `kanban_link(parent, child)`.
+- **Run.** The worker receives `HERMES_KANBAN_TASK` pointing at its claimed
+  card. Call `kanban_heartbeat(task)` during long units so the dispatcher
+  knows the worker is alive; write notes that must survive across worker runs
+  with `kanban_comment`.
+- **Close.** `kanban_complete(summary, metadata)` with the evidence —
+  changed_files/findings go in metadata — or `kanban_block(kind=dependency|
+  needs_input|capability|transient, reason)` for a structured stall. A child
+  self-report is not proof: verify the artifacts before completing the card.
+- **Time gates.** An item waiting on a time or an external event goes to
+  `kanban_schedule` — it parks in `scheduled` and resumes on its own — instead
+  of being re-polled on every tick of the loop.
 
 ## Stacked work mid-loop
 
@@ -436,7 +464,9 @@ gh pr view <PR> -R <org>/<repo> --json state,url -q '"\(.state) \(.url)"'
 
 Done when: every pulled card is landed, parked BLOCKED with rationale,
 carried as a stacked unit, or the budget expired with the standing report
-stating which.
+stating which. For cards worked from the kanban board, `kanban_show` each one
+and verify its completion metadata against the real artifacts before
+`kanban_complete` — a child self-report is not proof.
 
 ## See also
 
@@ -450,6 +480,9 @@ stating which.
 - `sks-investigate` — defect routing before the ladder.
 - `sks-milestone` / `sks-release` — milestone close and the release cut at
   milestone end.
+- Harness kanban primitives — the durable multi-agent queue the loop pulls
+  from (`kanban_list` / `kanban_complete` / `kanban_schedule`); the board
+  survives restarts, in-process delegation does not.
 
 ## Cleanup
 
