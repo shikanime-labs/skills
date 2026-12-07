@@ -58,7 +58,7 @@ first.
 - Periodic hygiene on a repo worked across many parallel streams.
 - A Longhorn disk reports DiskPressure, or the runtime host needs a disk
   sweep — not this skill: see
-  `sks-audit` references/host-health-detail.md` for the
+  `sks-audit` references/host-health.md` for the
   disk-cleanup remediation (it never touches jj or workspace state).
 
 ## Hard rules

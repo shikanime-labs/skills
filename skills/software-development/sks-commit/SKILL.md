@@ -61,7 +61,7 @@ shape:
   subfunction or named intermediate instead; a comment passes only the
   unreachable-fact bar (workaround trick, algorithm source, external
   service error quirk, non-obvious invariant) in
-  `skills/software-development/sks-edit/references/text-comment-policy.md`. One
+  `skills/software-development/sks-edit/references/text.md`. One
   trailer ALWAYS, by default:
   `Co-authored-by: Automata <automata@shikanime.studio>`. One logical fix per
   commit. Subject ≤ 72 chars — GitHub's `messageHeadline` truncates the first

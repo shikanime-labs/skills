@@ -69,7 +69,6 @@ def check_topic(skill_root, topic):
             failures.append(f"{evals_path.name} eval {eid!r}: no usable assertions")
 
     topic_files = [skill_root / "references" / f"{topic}.md"]
-    topic_files += sorted((skill_root / "references").glob(f"{topic}-*.md"))
     checked = 0
     for path in topic_files:
         for line in path.read_text().splitlines():
@@ -95,10 +94,6 @@ def check_topic(skill_root, topic):
 def stage_rumdl(repo_root, skill_root, topic):
     stage(1, "rumdl over topic files")
     files = [f"references/{topic}.md"]
-    files += [
-        f"references/{p.name}"
-        for p in sorted((skill_root / "references").glob(f"{topic}-*.md"))
-    ]
     rumdl = shutil.which("rumdl")
     cmd = [rumdl, "check", *files] if rumdl else ["uvx", "rumdl", "check", *files]
     result = subprocess.run(

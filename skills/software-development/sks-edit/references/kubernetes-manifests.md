@@ -9,7 +9,7 @@ layout — read it first. This skill carries the authoring discipline and the
 corrections that came from real incidents.
 
 For shikanime-org specifics (hostname zones, tailnet label set, monitoring
-CRDs), read `references/kubernetes-manifests-shikanime.md` when operating in a
+CRDs), read `references/kubernetes-manifests.md` when operating in a
 shikanime org.
 
 ## When to Use
@@ -19,12 +19,12 @@ shikanime org.
   repo. - Deciding where a change belongs: base vs overlay, which patch type,
   which layer owns a generator. - Verifying a manifests change against the live
   cluster before opening the PR (read
-  `references/kubernetes-manifests-live-cross-check.md` for the sizing and
+  `references/kubernetes-manifests.md` for the sizing and
   drift recipes). - Wiring or proving a
   schema-validation check (kubeconform) over rendered manifests, gating an
   admin-state HTTPRoute with an Envoy SecurityPolicy, reasoning about Flux
   GC/prune behavior, or reviving an orphaned PR branch — read
-  `references/kubernetes-manifests-gitops-patterns.md`.
+  `references/kubernetes-manifests.md`.
 
 Don't use for: the Nix side of a render flake — that is
 `sks-edit`. sops-encrypted `.enc.*` files — that is
@@ -128,7 +128,7 @@ load condition.
   `volumeClaimTemplates` must restate every field of the entry; a
   partial patch silently drops the rest. Changing `storageClassName` in an
   existing STS also does nothing to live PVCs — the flip recipe is in
-  `references/kubernetes-manifests-live-cross-check.md`.
+  `references/kubernetes-manifests.md`.
 - **Generator not in the active overlay → `MountVolume.SetUp failed ...
   configmap not found`.** Diagnose which path Flux reconciles
   (`ks.yaml` → `path:`), find the reference in the render, and generate in
@@ -168,11 +168,11 @@ load condition.
   a port-forward proves nothing about the policy path.
 - **A configMapGenerator hash covers DATA only** — annotations/labels
   leave the suffix unchanged; flip a hash with a `literals:` entry and
-  verify by rendering (`references/kubernetes-manifests-gitops-patterns.md`).
+  verify by rendering (`references/kubernetes-manifests.md`).
 - **Flux GC prunes only inventory-listed objects** — a kubectl-created
   object with flux labels is never garbage-collected; check `spec.prune`
   - inventory before writing new prune plumbing
-  (`references/kubernetes-manifests-gitops-patterns.md`).
+  (`references/kubernetes-manifests.md`).
 - **One secretGenerator per sops envelope** — several `.enc.env` files in
   one generator collide on the `sops_*` metadata keys and the render
   fails; split per envelope and assemble at runtime.
@@ -206,7 +206,7 @@ jj diff -r @ --stat
 
 Done when renders succeed, the diff is scoped, and — for changes that
 interact with live state — the live cross-check passed
-(`references/kubernetes-manifests-live-cross-check.md`).
+(`references/kubernetes-manifests.md`).
 
 ## See also
 
@@ -217,3 +217,164 @@ interact with live state — the live cross-check passed
   image-pinning, and migration references.
 - `sks-commit` / `sks-pr` — commit shape and PR envelope.
 - `sks-review` — reviewer lens before merge.
+
+## Shikanime Org Conventions
+
+Read this when authoring manifests in a shikanime-org repo. The skill body
+is generic; these are the org instantiations.
+
+## Hostname zones
+
+- `overlays/<cluster>/` owns `*.i.shikanime.studio`.
+- `overlays/<cluster>-tailnet/` owns `*.<tailnet-domain>`.
+- Hostnames never duplicate across flavors; the tailnet overlay is the
+  flavor overlay for tailnet-only exposure.
+
+## Label set
+
+Tailnet overlays carry the five-key `app.kubernetes.io` label set with
+`includeTemplates: true`.
+
+## Monitoring CRDs
+
+The fleet uses VictoriaMetrics CRDs: `vmservicescrape.yaml` for scrape
+config and `vmrule.yaml` for alert rules, under `components/monitoring/`.
+
+## Sizing
+
+PVC sizes are taken from measured live-cluster usage before the PR
+(`live-cross-check.md`); the user sizes from the live cluster.
+
+## Live-Cluster Cross-Check
+
+Read this when a manifests change interacts with live cluster state: sizing
+a volume from measured usage, changing a storage class, or reconciling a
+running object against the repo before opening the PR. The user sizes from
+the live cluster before PRs; these are the recipes that made that safe.
+
+## Size from live, then write the manifest
+
+Before sizing or expanding a PVC:
+
+```bash
+kubectl --context <cluster> -n <ns> exec <pod> -- df -h /<mount>
+kubectl --context <cluster> -n <ns> exec <pod> -- du -sh /<mount>/*
+```
+
+New size = next power of two above the measured usage (1Gi, 2Gi, 4Gi, 8Gi,
+...). Not a round "looks safe" multiple, not headroom guessed from vibes.
+The PR names the measurement.
+
+## Changing a storage class is not a patch
+
+`storageClassName` is immutable on a PVC. Editing it in an STS base changes
+only future volumes; existing PVCs keep the old class forever. The flip
+recipe (verified):
+
+1. Put the new class in the STS template first (base or owning overlay).
+2. Scale down / delete the pod.
+3. Delete the PVC (and PV for static/retained volumes) of the affected
+   workload — data loss surface: confirm the workload's data is disposable
+   or backed up before this step.
+4. Let the controller recreate pod + PVC on the new class.
+
+For a VCT → hostPath migration: `kubectl delete sts <name>
+--cascade=orphan` so pods survive, then recreate the STS. hostPath
+directories created root:root 0755 deny writes to non-root containers
+(EPERM at uid 65532) — chown via a one-shot alpine container running
+`runAsUser: 0`.
+
+## Drift policy
+
+A running object with no manifest in the repo is drift. The repo is the
+source of truth: delete the live object or adopt it as a manifest — never
+build changes on top of an un-manifested object. A live `kubectl patch` is
+temporary by construction: Flux reverts it at the next reconcile. Suspending
+the Flux `Kustomization` (`spec.suspend: true`) is interim relief only —
+it also freezes the last-applied revision, so dependent Kustomizations
+block until it unsuspends.
+
+## Verify what Flux actually reconciles
+
+The active overlay is what the cluster's `Kustomization` names, not the
+directory you happen to be editing:
+
+```bash
+kubectl --context <cluster> -n flux-system get kustomization <name> \
+  -o jsonpath='{.spec.path}'
+```
+
+A reference that renders in `apps/<app>/base` but not in the reconciled
+overlay path does not exist as far as the cluster is concerned — this is
+the generator-not-found failure mode in the SKILL.md pitfalls.
+
+## Fleet Manifest Patterns
+
+Proven mechanics for fleet manifests-class repos: schema validation, Flux
+GC behavior, admin-auth gates, and reviving orphaned PR branches.
+
+## kubeconform over CRD-heavy renders
+
+Default schemas alone fail with "could not find schema" on CRDs. Validate
+with the datree catalog:
+
+```bash
+kubeconform -strict -ignore-missing-schemas \
+  -schema-location default \
+  -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json'
+```
+
+Cataloged kinds validate strictly; org-internal CRDs pass through.
+Negative-control accordingly: an unknown `apiVersion` falls into
+ignore-missing and stays green; mutate a FIELD (`replicas` → `replicasX`)
+to prove the check can actually fail. Smoke-set renders (app base, app
+overlay, infra base, cluster entrypoint) complete in seconds locally —
+run them before any CI wiring.
+
+## Flux GC and generator mechanics (proven on fleet manifests)
+
+- **A configMapGenerator hash covers DATA only.** `options.annotations`
+  and `options.labels` leave the suffix unchanged — to flip the hash for
+  a prune/live-proof, add a `literals:` entry (an inert key nothing reads
+  is fine). Verify by rendering: same suffix = the change did nothing.
+- **Flux GC prunes only objects listed in the Kustomization's
+  inventory.** A kubectl-created object carrying the flux labels is not
+  in inventory and is never garbage-collected — that is the whole
+  orphan-generation class. Before writing a "prune step" for recurring
+  stale generations, verify the mechanism already exists: `spec.prune:
+  true` on the KS plus `grep <name>` over the KS object. If the live
+  generation is inventory-listed, a source change alone produces
+  new-hash → GC drops the old one on the same reconcile; no new plumbing
+  and no PR for it.
+- **One secretGenerator per sops envelope.** Several `.enc.env` files in
+  a single generator collide on the `sops_*` metadata keys and the render
+  fails — split them per envelope and assemble at runtime (projected
+  volume, entrypoint concatenation).
+
+## Envoy SecurityPolicy gates (fleet pattern)
+
+Gate every admin-state `*.i.shikanime.studio` HTTPRoute with an Envoy
+`SecurityPolicy` (OIDC, issuer `https://accounts.i.shikanime.studio`).
+A gate is several moving parts and all land in ONE PR: the
+SecurityPolicy, the `<app>-oidc-client` `secretGenerator` in the overlay
+kustomization, and the authelia client registration inside the authelia
+configuration envelope. Forgetting the generator still renders cleanly but
+deploys a SecurityPolicy whose Secret never exists.
+
+Full recipe — SecurityPolicy shape, authelia client entry, envelope
+registration, render verification:
+`sks-edit` references/sops-secrets.md`.
+
+## Reviving an orphaned PR branch
+
+Probe `git merge-base origin/main <pr-head>` BEFORE attempting a rebase.
+An empty result means the branch shares no history with main: rebase is
+structurally impossible and will replay unrelated history from the repo's
+first commit. Rebuild instead — fresh branch off `origin/main`,
+`git checkout <pr-ref> -- <paths>` per file tree, re-apply the PR's
+deletions explicitly, reconcile overlap files, then force-push the SAME
+branch name so the PR updates in place.
+
+A rebuilt branch carries none of the original commit's guarantees:
+re-audit embedded secrets, config freshness, RBAC wiring and image
+references from the live system before pushing.
