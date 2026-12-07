@@ -220,23 +220,8 @@
       },
       {
         "name": "sks-review",
-        "description": "Use when reviewing code, a diff, or a PR — including unattended org-repo reviews: core PR pass here; surface slices for nixpkgs, NixOS modules, and catalog skills.",
+        "description": "Use when reviewing code, a diff, a PR, or an issue — including unattended org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or catalog-skill topic.",
         "path": "skills/software-development/sks-review"
-      },
-      {
-        "name": "sks-review-nixpkgs",
-        "description": "Use when reviewing an upstream NixOS/nixpkgs PR: build every changed package with nixpkgs-review and check the diff against nixpkgs conventions.",
-        "path": "skills/software-development/sks-review-nixpkgs"
-      },
-      {
-        "name": "sks-review-nixos-modules",
-        "description": "Use when reviewing a NixOS-module repo PR (knix, machines, manifests class): file-relative path literals, stub-module claims, sops recipients.",
-        "path": "skills/software-development/sks-review-nixos-modules"
-      },
-      {
-        "name": "sks-review-skills",
-        "description": "Use when a diff touches catalog or repo-local skills: verify conformance to the `sks-edit` skill-authoring topic anatomy and to every applicable `sks-edit` topic for the instruction text.",
-        "path": "skills/software-development/sks-review-skills"
       },
       {
         "name": "sks-selfupdate",

@@ -1,0 +1,147 @@
+# PR Review
+
+The core PR pass: scope the merge-base diff, cross-check related
+issues, verify the PR body's claims, run the high-level,
+coherence, and security checks below, and post one head-pinned
+review. Surface topics run alongside this pass when the diff
+matches their surface: `references/nixpkgs.md` (upstream
+nixpkgs), `references/nixos-modules.md` (module repos),
+`references/skills.md` (catalog skill diffs, step 1d). Reports
+only — never auto-commit/merge/fix. Uses `jj`, `gh`, and standard
+Hermes tools.
+
+Unattended org-repo PR review (webhook from automata): fetch per
+`references/unattended-pr-fetch.md`, then apply
+`references/re-review-head-movement.md` before posting.
+
+## Procedure
+
+**1 — Scope.** Diff + stat. Empty diff → tell user. >15k chars → split by file.
+Command cheat-sheet: `references/commands.md`. Review the diff that would
+merge, not the branch tip: `main@origin..@` locally; a PR's merge-base diff
+against `main`. Unattended PR fetch, big-PR fallbacks, and the
+merge-base sanity check against `gh pr view --json additions,deletions`:
+`references/unattended-pr-fetch.md`. PRs that split, merge, or relocate
+many skill/config dirs: run the verify script in
+`references/restructure-split-audit.md` before the verdict.
+
+**1b — Issue cross-check.** Before the verdict, search the repo's issues
+and PRs related to the diff. Search by changed file paths, symbols, and the
+subject keyphrase — search syntax and the older-gh fallback:
+`references/issue-cross-check.md`. Verify a recurring bug's fix against the
+issue's root cause, not the symptom it names. Do not re-flag a tradeoff a
+closed issue already accepted. Cite an open issue that covers the same
+change. If the search finds nothing and the diff touches a
+domain-specific area (infra, auth, storage), consult agent memory
+for known pitfalls first. Never skip the search on the
+assumption memory already covers the area.
+
+**1c — PR body claims.** Every body claim about the repo OUTSIDE the diff
+("callers migrated", "no stale references", "CI gates cover it") is
+unverified until checked against the base tree — an additive diff cannot
+have deleted anything. A failing CI check is attributed before it is
+treated as a code signal. `references/verify-pr-claims.md`.
+
+**1d — Skills slice.** When the diff touches skills (`skills/**`,
+`.agents/skills/**`, registration manifests), load
+`references/skills.md` and run its conformance ledger before the
+verdict. Its determinable failures post under the `## Flag test`
+and block `APPROVE` until the author fixes it or waives it on the
+PR; a diff touching no skill files skips this step.
+
+**1e — PR convention ledger.** Before the verdict on a PR, run
+the ledger in `references/pr-conformance-ledger.md` live at the
+current head. `sks-pr` owns the conventions; a determinable
+failure posts under the `## Flag test` and blocks `APPROVE` until
+the author or triager fixes it or waives it on the PR. For a
+local diff with no PR, apply only the items that exist locally.
+
+**2 — High-level (Ponytail ladder).** Per change:
+
+- (1) needed? speculative need → flag deletion, not review polish;
+- (2) already in codebase? reuse before reviewing a re-implementation;
+- (2b) coherence gate: a diff adding a second model of what an owner
+  (skill, module, doc) already models is sent back — extend the owner
+  or reshape to disjoint scope; patchwork is the debt review exists to
+  stop;
+  Measurable checks, the pressure-cue rule, and the refusal
+  record: `references/coherence-gate.md` — load when a (2b)
+  candidate appears.
+- (3) root cause not symptom — fix where all callers route through, not in the
+  one path the ticket named;
+- (4) test strategy present and owned by the right unit?
+
+Apply the laziest-fix-that-works ladder. Deliberate corner-cuts found here
+carry a `ponytail:` comment (ceiling + upgrade path).
+
+**3 — Security scan (added lines).** Run `references/security-scan.md`. Any
+match = `blocking`. Covers hard-coded secrets, shell/SQL injection,
+`eval`/`exec`, unsafe deserialization, path traversal, XSS; plus auth
+trust-boundary checks for the repo's stack (org-stack specifics:
+`references/conventions.md`).
+
+**3b — NixOS-module repos.** For knix/machines/manifests-class PRs
+load `references/nixos-modules.md` and run its checks alongside this
+pass.
+
+**4 — Independent verdict.** Self-review checklist + a delegated reviewer
+agent (mapping: `sks-async/references/harness-delegation.md`) with only the
+diff (no shared context, fail-closed on non-JSON):
+`references/review-doctrine.md`. `passed` false on any security/logic finding.
+
+**5 — Line-by-line.** Correctness (edge/error paths), maintainability
+(naming/DRY/no premature abstraction), conventions.
+When new code matches an id from one subsystem against a
+collection from another, verify the id's declared domain at
+its SOURCE before trusting the match: `references/producer-domain.md`
+— load when a cross-subsystem id match appears. Grep the
+producer, not only the consumer.
+Port/rewrite PRs (framework port, view rewrite, channel re-routing):
+audit the deleted path's side-effects per
+`references/port-rewrite-audit.md` before the verdict.
+
+**6 — Summary.** Severity-tag findings; post each inline at its line
+(`references/inline-comments.md`), not one block; body = 2-3 sentence verdict +
+praise. Standard doctrine: approve if it improves health even if imperfect;
+request changes only on `blocking`. Never block on polish.
+
+## Posting (PRs)
+
+Review output — severity labels, inline anchoring at the diff line, one
+review per head — is this skill's; the comment mechanics it posts
+through (look-back before posting, directed-value bar, update of stale
+comments) are `sks-comment`'s.
+
+ONE review on the PR, inline comments per line
+(`references/inline-comments.md`), not a block: each at its `path`/`line`,
+severity-prefixed; body = 2-3 sentence verdict + one specific praise. Use a
+top-level review comment (`gh pr review <N> --comment`) only when a finding has
+no line anchor. No local-only summary — every finding lands on the PR. If
+commits violate conventions, suggest a corrected plain-English message in the
+body (author amends — reviewer never pushes).
+
+Posting mechanics — payload file and head pin, and the re-fire
+rule: `references/posting.md` — load before posting a PR review.
+
+Verdict-choice rules (look-back corroboration, the
+requested-review COMMENT case, bot-authored PRs):
+`references/posting.md`.
+
+## Pitfalls
+
+- Flaky/long-latency providers stall delegated reviews, and a
+- `gh pr diff` 406s `too_large` past 300 changed files while `gh pr view`
+- Git transport can die with `Could not resolve host: github.com` while
+- The PR head can move mid-review (author amends/force-pushes): re-fetch
+
+## Verification
+
+Done when: all findings posted inline (severity-prefixed) in one review
+pinned to the current head, the skills ledger (`references/skills.md`,
+step 1d) discharged or its failures posted as findings in that
+review, body = verdict + praise (2-3 sentences),
+corrected commit message suggested, and the posted review read back
+(`references/inline-comments.md`). Mapping:
+any `blocking` → `REQUEST_CHANGES`; else `APPROVE` if confident, `COMMENT`
+otherwise (`gh pr review <N> --request-changes|--approve|--comment`). A
+request routed to a surface slice verifies per that slice.

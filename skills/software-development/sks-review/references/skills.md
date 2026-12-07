@@ -1,27 +1,3 @@
----
-name: sks-review-skills
-description:
-  "Use when a diff touches catalog or repo-local skills: verify
-  conformance to the `sks-edit` skill-authoring topic anatomy and
-  to every applicable `sks-edit` topic for the instruction text."
-version: 0.1.0
-author: Automata
-license: Apache-2.0
-metadata:
-  hermes:
-    tags:
-      - code-review
-      - skills
-      - conventions
-    related_skills:
-      - sks-review
-      - sks-edit
-platforms:
-  - linux
-  - macos
-  - windows
----
-
 # Skills Review
 
 The skills-conformance ledger of the `sks-review` family: when a
