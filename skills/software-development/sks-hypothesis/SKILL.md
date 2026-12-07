@@ -21,7 +21,7 @@ metadata:
       - sks-iterate
       - sks-investigate
       - sks-adversarial
-      - sks-tldr
+      - sks-report
 platforms:
   - linux
   - macos

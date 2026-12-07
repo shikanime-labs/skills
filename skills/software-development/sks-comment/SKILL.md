@@ -87,7 +87,7 @@ Post a comment only when it is a message with a direction:
   body and the commit message; the conversation carries only value.
 
 Fail any of the three → do not post. Status the user asked for goes to
-the user (`sks-tldr`), not the thread.
+the user (`sks-report`), not the thread.
 
 ## Look-back loop (before and after posting)
 

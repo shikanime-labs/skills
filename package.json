@@ -239,13 +239,8 @@
       },
       {
         "name": "sks-report",
-        "description": "Use when a body of work needs a durable analytical report — migration, incident, comparison, or architecture decision — measured from real snapshots and closed with gains, costs, and a verdict.",
+        "description": "Use when closing a work loop with a status block, or when a body of work needs a durable analytical report — migration, incident, comparison, or architecture decision — measured from real snapshots.",
         "path": "skills/productivity/sks-report"
-      },
-      {
-        "name": "sks-tldr",
-        "description": "Use when ending any agent work loop — investigation, dev unit, batch, or delegation fan-out: emit the fixed report block so status, evidence, and handoff stay uniform across parallel tasks.",
-        "path": "skills/productivity/sks-tldr"
       },
       {
         "name": "sks-triage",

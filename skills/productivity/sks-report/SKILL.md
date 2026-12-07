@@ -1,9 +1,9 @@
 ---
 name: sks-report
 description:
-  "Use when a body of work needs a durable analytical report — migration,
-  incident, comparison, or architecture decision — measured from real
-  snapshots and closed with gains, costs, and a verdict."
+  "Use when closing a work loop with a status block, or when a body of work
+  needs a durable analytical report — migration, incident, comparison, or
+  architecture decision — measured from real snapshots."
 version: 0.1.0
 author: Automata
 license: Apache-2.0
@@ -11,204 +11,213 @@ metadata:
   hermes:
     tags:
       - reporting
+      - verification
+      - delegation
+      - status
       - analysis
       - evidence
       - artifact
       - migration
     related_skills:
-      - sks-tldr
+      - sks-async
       - sks-investigate
+      - sks-bulk
+      - sks-issue
+      - sks-dev
+      - sks-context
+      - sks-humanize
       - sks-doc
       - sks-adversarial
       - sks-design
-      - sks-humanize
 platforms:
   - linux
   - macos
   - windows
 ---
 
-# Report Artifact
+# Reporting
 
-A status block closes a loop for the operator who was there. A report explains
-a body of work to a reader who was not — and it has to survive that reader
-checking the numbers. The difference is measurement: every figure is
-re-derived from a snapshot, and every claim names the file or command behind
-it.
+Reporting has two scales, and they answer different questions. A **block**
+closes a loop for the operator who was there: what landed, what did not, what
+is next. An **artifact** explains a body of work to a reader who was not —
+and it has to survive that reader checking the numbers.
 
-This skill owns the durable analytical document: migration assessments,
-incident post-mortems that compare states, architecture decisions,
-before/after evaluations. It does not own the end-of-loop block
-(`sks-tldr`), project knowledge that lives in the repo (`sks-doc`), or a
-reusable snippet (`sks-gist`).
+Both are owned here. The block is the common case and the format below is
+complete for it; the artifact is rarer and its procedure lives in a
+reference. Sharing one owner keeps the figure discipline — re-query, then
+print — in one place instead of two that drift.
 
 ## When to Use
 
+- A loop reaches its end: an investigation, dev unit, batch, or delegated
+  unit. Emit one block per unit; a parent collecting children emits one block
+  each.
 - "Write a report on what we gained from X", "assess this migration",
-  "compare the old and new system", "post-mortem on the incident".
-- A decision is already made and now needs a defensible document — one that
-  a reviewer, an operator, or a future maintainer will read without you in
-  the room.
-- The claim is quantitative. If nobody will check the numbers, a status
-  block suffices; if they will, this skill applies.
-- A post-mortem, once the root cause is already known: the report binds an
-  established finding to evidence and costs. While the cause is still
-  unknown, the loop is `sks-investigate` — a report written over a guess
-  documents the guess.
-- Not for closing a work loop — that is `sks-tldr`. Not for docs that
-  describe current behaviour — that is `sks-doc`. Not for UI or deck design
-  critique — `sks-design` owns the visual pass.
+  "compare the old and new system", "post-mortem on the incident" — the
+  artifact scale.
+- A post-mortem, once the root cause is already known: the artifact binds an
+  established finding to evidence and costs. While the cause is unknown, the
+  loop is `sks-investigate` — a report written over a guess documents the
+  guess.
+
+Not for mid-loop progress notes: one report per loop, at the end. Not for
+docs that describe current behaviour — that is `sks-doc`. Not for UI or deck
+design critique — `sks-design` owns the visual pass.
+
+## Which scale
+
+| Signal | Scale |
+| --- | --- |
+| A loop ended; the reader already knows the work | Block |
+| 3+ sources, or parallel children | Block + `references/block.md` |
+| A decision needs a defensible document a newcomer reads alone | Artifact |
+| The claim is quantitative and a reviewer will check it | Artifact |
+
+When in doubt the block wins: it is cheap, and a reader who wants more will
+ask. An artifact nobody asked to check is a status block with padding.
+
+## The block
+
+One title with the summary under it, then the sections — a fixed format of
+this skill; a repo/org template never changes this chat-side block. The
+destination decides the form.
+
+A session reply renders three sections; the clarify prompt carries the Next
+Steps. A written destination — issue comment, PR body tail, delegated child
+summary — appends the fourth.
+
+```markdown
+# <Title>
+
+<Objective — what this loop set out to do. Status: DONE.>
+
+## Result
+
+- [x] <DoD item — met>
+- [ ] <DoD item — not met, reason>
+
+## Evidence
+
+- `<command>` → <output or URL>
+
+## References
+
+- <issue, PR, or artifact URL>
+```
+
+```markdown
+## Next Steps
+
+<item to do>
+```
+
+- The summary under the title states the loop's objective and ends with the
+  status word. `Status` is one of four words. `DONE` means the evidence
+  below proves it. `PARTIAL` means some acceptance items landed and the
+  unmet ones are named, none a blocker. Stopped work is `BLOCKED` and its
+  recovery path is the first Next Step — on a session reply, the recommended
+  clarify choice; the loop itself failing is `FAILED`.
+- `Result` is a checkpoint of the definition of done, one checkbox per item.
+  Unchecked items carry the reason. Never report "8/10 done" without naming
+  the two. A landing loop's Result checkpoints the landing gates: CI green,
+  head pinned to the approved sha, merge state read back on `main`.
+- `Evidence` is pasted command output or a URL. "Verified" without output is
+  not evidence.
+- `Next Steps` exists on written destinations and names every acceptance
+  item that did not land; when none, keep the header and write `None.` — the
+  header-count check is mechanical; an omitted section fails it. A session
+  reply has no such section: the clarify choices carry the steps, and a loop
+  with nothing left ends without a prompt.
+- `References` links the issues and PRs the loop touched, one bullet each,
+  same convention as the templates. Read every link back before the block
+  ships — a 404 or a wrong-org slug renders as a link all the same and is
+  not evidence. When none, keep the header and write `None.` — the
+  header-count check is mechanical.
+- A loop that refused or reshaped work on coherence grounds names it in the
+  block — refusals are signal, not failure.
+
+Before delivery, the prose sections run the voice pass: `sks-humanize`
+strips the AI tells from title, objective, and prose; ledger lines,
+evidence, command output, and references stay literal.
 
 ## Procedure
 
-1. **Materialize both states before writing a word.** Never describe a change
-   from changelogs, release notes, or memory: they record intent, not what
-   shipped. Clone the target at the two revs and read the trees. Cheap and
-   sufficient for a big history:
+1. Run the loop's gates, then write the block from their outputs — never
+   before.
+2. Re-query every figure the block cites; never write it from carried state.
+   Registers and memories describe the last read, and a sibling session on
+   the shared login may have landed, closed, or reopened things since. A
+   small unit — two sources or fewer, no fan-out — re-queries each figure in
+   one script and asserts it. For three or more sources, or parallel
+   children, read `references/block.md` first: it carries the register file,
+   the per-figure guards, and the failure modes that cost real loops.
+3. Destination: issue → comment; PR → body tail; delegated child → task
+   summary; nothing landed → session reply.
+4. Fan-out: a child block is a claim, not proof. Re-run the gates yourself,
+   then emit one block per unit.
+5. **Run the verification suite before the block leaves scratch**: one
+   `Status:` line, the header count its destination requires — three on a
+   session reply, four on a written destination — every `- [ ]` carrying a
+   reason, zero credential-shaped strings.
+   A `DONE` with an unchecked Result item is `PARTIAL` — the status word
+   follows the checkbox column, not the headline.
+6. **Finish on the `clarify` tool.** On a session reply the prompt is the
+   Next Steps section, not a second copy of it: one question, one choice per
+   step, each phrased as the action with its pinned identifiers
+   (`merge #708 squash pinned to <sha>`), the recommended step first. The
+   tool caps choices at four — longer lists keep the overflow in prose; the
+   free-text row lets the operator steer anywhere else. Nothing left ends the
+   loop without a prompt.
 
-   ```bash
-   gh repo clone <org>/<repo> now -- --depth=1
-   git clone --depth=1 --branch <baseline-tag> <url> before
-   ```
+## The artifact
 
-   For a file that no longer exists at head, read it from the baseline
-   without checking out: `git show <tag>:<path>`.
-
-2. **Pick the baseline that makes the comparison fair, and say why.** The
-   honest baseline for a replacement is the *last* tag carrying the old
-   shape, not the first tag carrying the new one — comparing a mature system
-   against a young one attributes gains to age instead of to the change under
-   review. State the choice in one sentence in the scope section; a reader
-   who disagrees can move the baseline and rerun.
-
-3. **Measure inside a stated scope.** Declare what is counted and what is
-   excluded, then keep both states inside it. The exclusions belong in the
-   command, not only in the prose — a prune that lives in your head is a
-   number nobody can reproduce:
-
-   ```bash
-   find <scope> \
-     \( -name node_modules -o -name dist -o -name .git \) -prune -o \
-     -type f \( -name '*.ts' ! -name '*.d.ts' ! -name '*.spec.ts' \) \
-     -print0 | xargs -0 cat | wc -l
-   ```
-
-   Prune `node_modules`, `dist`, and `.git`; drop `*.d.ts` alongside the
-   spec files. Generated clients are pruned by path, not by pattern — name
-   the directory in the prune list. Exclude the frontend and shared
-   libraries when the subject is the server, or the comparison silently
-   becomes a repo-size report. A metric that only looks good because of an
-   unrelated addition is a fabricated metric — drop it or label it out of
-   scope.
-
-4. **Build a ledger, then argue from it.** One table: dimension | before |
-   after | reading. The reading column is where judgement goes, and it must
-   be a claim the two number columns support. Prefer a ratio or a
-   distribution over a raw total — "test lines per production line: 0.34 →
-   1.00" carries an argument that "7 552 → 24 328 test lines" does not.
-
-5. **Frame each gain as a mechanism, not an adjective.** "Better
-   architecture" is not a gain; "configuration is parsed once at boot by a
-   schema, so a malformed variable blocks startup instead of surfacing as
-   `undefined` in one code path" is. Each gain gets a file, a symbol, or a
-   command as evidence on the spot, not in an appendix the reader never
-   reaches.
-
-6. **Write the costs section before the verdict, and mean it.** A report with
-   only gains is a sales document. The costs rows are the ones you would
-   rather not write: the maintenance bill the new tests create, the
-   strictness that moved backwards, the security header that lost its
-   middleware, the environment variable still documented but no longer read.
-   Then read the project's own docs back — a maintained architecture map with
-   explicit `à porter` / `à arbitrer` labels is the best source of open
-   deltas, and quoting it proves the gaps are known rather than hidden. Check
-   the cheap claims yourself (`gh api` on the npm registry, a `curl` probe);
-   anything with a shelf life gets a date stamp.
-
-7. **Close with a verdict per audience, and one headline number.** Operators,
-   maintainers, and the product owner care about different rows of the same
-   ledger; say what each one gets. End on the single number you want the
-   reader to keep, and make sure it is a ratio you can defend.
-
-8. **Ship the artifact, then verify it by reading it.** A deliverable that
-   leaves the repo is a single self-contained file — inline CSS and SVG, no
-   external asset, no CDN font, opens offline by double-click. Then render
-   it and read the render as an image, at more than one scroll offset:
-   tables that look correct in source collapse into unreadable columns, and
-   a chart label overlaps its neighbour at exactly one width. Fix the render,
-   recapture, and say which screenshots you read. Repo-resident
-   documentation is `sks-doc`'s job, not this artifact.
-
-## Shape
-
-```
-Kicker + title        what this report is
-Lede                  the finding in two sentences, not the agenda
-Scope & method        the two snapshots, the counting rule, the exclusions
-Timeline              how the change actually landed, with dates
-Ledger                dimension | before | after | reading
-Gains                 mechanism + evidence, numbered
-Costs & open deltas   what got worse, what the project itself says is unfinished
-Verdict               per audience, then one headline number
-Evidence base         every artifact the figures came from
-```
-
-The last section is what separates a report from an argument. It lists the
-revs, the pull requests, and the grep families — enough that a reader
-reproduces a row without asking.
+Read `references/artifact.md` when the scale table routes there. It carries
+the two-snapshot method, the baseline rule, the counting scope, the ledger
+shape, the costs section, the audience verdict, and the render check. The
+rule that governs both scales is the same one: every figure is re-derived
+from a source, and every claim names the file or command behind it.
 
 ## Pitfalls
 
-- **A suspicious number that you "fix" before re-deriving.** A chart figure
-  that looks inflated may be correct: recount it from the source in the unit
-  the caption names before touching it. Correcting a true number corrupts the
-  report and is invisible afterwards.
-- **The wrong counting unit.** `proxy_pass` lines and `location` blocks give
-  different totals for the same file, as do "files touched" and "modules".
-  Name the unit in the caption; a reader who recounts in another unit must be
-  able to reconcile, not conclude you erred.
-- **Changelog archaeology instead of a diff.** Release notes describe what
-  the team intended; the tree describes what a user got. The two disagree
-  exactly where it matters — a revert, a hotfix, a feature pulled back.
-- **Raw totals where a ratio belongs.** Bigger code can be the honest
-  outcome of a rewrite. Without a denominator the reader cannot tell growth
-  from bloat.
-- **An evidence line that says "verified".** Not evidence. Paste the command
-  and its output, or link the file at a pinned rev.
-- **A gains-only report.** If the costs table is empty, the analysis is
-  incomplete, not clean.
-- **Auto table layout with code in cells.** Long paths force one column wide
-  and squeeze the rest; set `table-layout: fixed` with an explicit colgroup,
-  then look at the render.
-- **The artifact that needs the network.** A linked stylesheet, a hero image,
-  or a web font turns a document into a page that breaks in a year. A
-  citation hyperlink is not a dependency — the distinction is load-versus-
-  click, and only load matters.
+- "Complete." followed by a tool warning that an edit failed: evidence wins;
+  downgrade the status.
+- An unnamed failure inside "8/10 done" — the two names are the report.
+- `BLOCKED` silently filed as `PARTIAL`.
+- "Pushed" is not "landed" until the pushed TREE was read back through the
+  API — a push whose client output says rejected can have landed anyway, and
+  a branch that moved under you can hold a stale or conflict-marked file.
+  Verify the final tree state per file, not just the ref sha.
+- A plain-text "what next?" instead of a `clarify` prompt drops the pickable
+  suggestions — the handoff is the tool call, not prose.
+- A Reference link that was never fetched — a wrong-org slug renders as a
+  link all the same. Read every URL back before the block ships.
+- A defect a SIBLING's landing left (a squash without the DCO line, a
+  duplicated trailer) found during the register sweep is an unchecked Result
+  item with its name — not a footnote, and not repaired by rewriting `main`.
+  Disclose it; the operator decides.
+- A status block padded into an artifact. Length is not rigor; the block is
+  the honest answer until someone needs the ledger.
 
 ## Verification
 
 ```bash
-# every figure re-derivable from the two snapshots
-git show <baseline-tag>:<path> | ...        # before
-git show HEAD:<path> | ...                  # after
-
-# the artifact loads nothing: no remote stylesheet, script, image, or import
-grep -nE '<(link|script|img)[^>]+(src|href)="https?://|@import' report.html
-# no output = self-contained; a citation <a href="https://…"> is fine
+grep -nE 'Status: (DONE|PARTIAL|BLOCKED|FAILED)' <report.md>
 ```
 
-Done when every ledger row traces to a command, the costs section has real
-rows, the render was read at two offsets, and the evidence base names each
-source. Prose voice inside the sections runs `sks-humanize`; the ledger
-cells, commands, and quotations stay literal.
+One match per block. Three `##` headers on a session reply, four on a written
+destination. An artifact additionally proves its own self-containment — see
+`references/artifact.md`.
 
 ## See also
 
-- `sks-tldr` — the end-of-loop status block this report is not.
-- `sks-investigate` — root cause that a post-mortem report then binds to
-  evidence.
+- `sks-async` — fan-out; the child contract returns this block.
+- `sks-bulk` — N/M batch reporting; the aggregation rule.
+- `sks-investigate` — the finding plus proposal fills the block; its root
+  cause is what an artifact then binds to evidence.
+- `sks-context` — the environment facts a block's figures are re-queried
+  against.
+- `sks-humanize` — the voice pass over the prose sections.
 - `sks-doc` — repo-resident documentation and wiki sync.
-- `sks-design` — the visual pass a report artifact borrows from.
+- `sks-design` — the visual pass an artifact borrows from.
 - `sks-adversarial` — sandbox the comparison in when the measurement is
   destructive.
-- `sks-humanize` — the voice pass over the prose sections.

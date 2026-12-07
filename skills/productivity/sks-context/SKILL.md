@@ -122,7 +122,7 @@ Every family skill assumes, without restating:
 | Landing                    | `sks-land`                                        |
 | Fan-out and swarm          | `sks-async`, `sks-swarm`                          |
 | Board state                | `sks-project`                                     |
-| End-of-loop block          | `sks-tldr`                                        |
+| End-of-loop block          | `sks-report`                                        |
 
 The coordination ladder is one-way and takes the minimum rung that fits:
 `sks-delegate` — one unit; `sks-async` — N parallel units, one repo;
