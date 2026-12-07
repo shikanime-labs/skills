@@ -334,12 +334,8 @@ exact pbkdf2 hash format, decoded render verification — lives in
 
 ## Verification
 
-`evals/run-eval-sops-secrets.sh` runs the mutualized procedure (`scripts/verify-
-topic.sh`: rumdl, eval-schema and pointer checks over `evals/sops-secrets.json`)
-before these checks.
-
 ```bash
-# decrypts cleanly
+# checks: decrypts cleanly
 sops --decrypt secrets/<host>.enc.yaml >/dev/null && echo ok
 
 # no plaintext secret file accidentally on disk

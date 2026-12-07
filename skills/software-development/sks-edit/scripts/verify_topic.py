@@ -1,16 +1,26 @@
-"""Deterministic verification for one sks-edit topic.
+#!/usr/bin/env python3
+"""Verification procedure for one sks-edit topic, and its checks.
 
-Owned by the sks-edit skill topic (the skill-creator toolchain). Checks
-what can be checked without a judge: the topic eval file is well-formed
-and names the base skill, every entry carries prompt/expected_output/
-assertions, assertions are unique, and every own-skill path pointer in
-the topic body and its detail files resolves on disk.
+Owned by the sks-edit skill topic (the skill-creator toolchain). The
+CLI runs, in stages: rumdl over the topic files, then deterministic
+checks (topic eval file well-formed and naming the base skill, entries
+carrying prompt/expected_output/assertions, pointers resolving on
+disk). With --base it also runs the contrastive probe of the topic
+body at that revision against the current body.
+
+Usage: verify_topic.py <topic> [--base <rev>]
 """
 
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import probe as probe_tool
+from eval_harness import fail, passed, stage
 
 POINTER_RE = re.compile(r"`((?:references|scripts|evals)/[A-Za-z0-9_./-]+)`")
 # generic authoring examples that name no real file (skill topic teaches
@@ -18,7 +28,6 @@ POINTER_RE = re.compile(r"`((?:references|scripts|evals)/[A-Za-z0-9_./-]+)`")
 GENERIC_POINTERS = {
     "references/x.md",
     "references/trigger-evals.md",
-    "evals/run-eval.sh",
 }
 ATTRIBUTED_RE = re.compile(r"`sks-[a-z0-9-]+`(?:'s)?\s*$")
 
@@ -29,9 +38,7 @@ def frontmatter_name(skill_md):
     return m.group(1).strip().strip('"') if m else None
 
 
-def main(argv):
-    skill_root = Path(argv[1])
-    topic = argv[2]
+def check_topic(skill_root, topic):
     failures = []
 
     base_name = frontmatter_name(skill_root / "SKILL.md")
@@ -82,7 +89,67 @@ def main(argv):
         f"verify_topic: topic={topic} evals={len(data.get('evals', []))} "
         f"pointers_checked={checked} failures={len(failures)}"
     )
-    return 1 if failures else 0
+    return failures
+
+
+def stage_rumdl(repo_root, skill_root, topic):
+    stage(1, "rumdl over topic files")
+    files = [f"references/{topic}.md"]
+    files += [
+        f"references/{p.name}"
+        for p in sorted((skill_root / "references").glob(f"{topic}-*.md"))
+    ]
+    rumdl = shutil.which("rumdl")
+    cmd = [rumdl, "check", *files] if rumdl else ["uvx", "rumdl", "check", *files]
+    result = subprocess.run(
+        cmd, check=False, cwd=skill_root, capture_output=True, text=True
+    )
+    print(result.stdout, end="")
+    print(result.stderr, end="", file=sys.stderr)
+    if result.returncode != 0:
+        fail(f"rumdl failed for topic {topic}")
+
+
+def stage_contrastive(repo_root, skill_root, topic, base_rev):
+    stage(3, f"contrastive probe against {base_rev}")
+    rel = f"skills/software-development/sks-edit/references/{topic}.md"
+    result = subprocess.run(
+        ["jj", "file", "show", "-r", base_rev, rel], check=False,
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        fail(f"cannot read {topic}.md at {base_rev}: {result.stderr.strip()}")
+    data = json.loads((skill_root / "evals" / f"{topic}.json").read_text())
+    assertions = [a for e in data["evals"] for a in e["assertions"]]
+    new_body = (skill_root / "references" / f"{topic}.md").read_text()
+    r = probe_tool.probe(result.stdout, new_body, assertions)
+    print(
+        f"{r['old_pass']}->{r['new_pass']}/{r['assertions']} "
+        f"regressions={r['regressions']} gains={r['gains']} verdict={r['verdict']}"
+    )
+    if r["regressions"]:
+        fail(f"contrastive probe regressions vs {base_rev}")
+
+
+def main(argv):
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    topic = argv[1]
+    base_rev = argv[3] if len(argv) > 3 and argv[2] == "--base" else ""
+    skill_root = Path(__file__).resolve().parent.parent
+    repo_root = Path(__file__).resolve().parents[4]
+
+    stage_rumdl(repo_root, skill_root, topic)
+    stage(2, "eval schema + pointer checks")
+    if check_topic(skill_root, topic):
+        fail(f"verification checks failed for topic {topic}")
+    if base_rev:
+        stage_contrastive(repo_root, skill_root, topic, base_rev)
+    passed(f"{topic} verified (rumdl clean, eval schema and pointers ok)")
+    return 0
 
 
 if __name__ == "__main__":

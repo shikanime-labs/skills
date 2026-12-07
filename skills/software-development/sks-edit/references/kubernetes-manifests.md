@@ -193,10 +193,6 @@ load condition.
 
 ## Verification
 
-`evals/run-eval-kubernetes-manifests.sh` runs the mutualized procedure
-(`scripts/verify-topic.sh`: rumdl, eval-schema and pointer checks over
-`evals/kubernetes-manifests.json`) before these checks.
-
 ```bash
 # every touched overlay renders
 kustomize build apps/<app>/overlays/<cluster> > /dev/null && echo render-ok
