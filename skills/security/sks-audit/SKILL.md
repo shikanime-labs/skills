@@ -126,6 +126,9 @@ deep-dive references:
 - Sweep-script and `gh` CLI traps (silent zero-sweeps, JSON shapes, cron
   approval blocks, secret scrubbing) and stale-branch remediation
   mechanics: `references/sweep-script-pitfalls.md`.
+- KubeVirt/CDI virtualization surface (VMI Ready, virt-handler
+  desired vs ready, CDI conditions, stuck DataVolumes; node-caused
+  pod wedges cross-referenced, never filed): `references/kubevirt-cdi.md`.
 
 ## Verification
 
