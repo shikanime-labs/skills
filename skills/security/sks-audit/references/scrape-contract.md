@@ -56,7 +56,7 @@ python3 scripts/sweep-scrape-contract.py \
   --aiservices-json aiservices.json --backends-json backends.json \
   --services-json services.json
 # expect: completion check line, exit 0 clean / 1 findings
-python3 evals/run-eval-scrape-contract.py   # offline fixtures, no cluster mutation
+# fixture eval per `sks-review` `references/toolchain.md` (offline fixtures)
 ```
 
 ## See also
@@ -127,7 +127,9 @@ python3 evals/run-eval-scrape-contract.py   # offline fixtures, no cluster mutat
   live (Flux `Applied revision` proves git is live); (3) the fix is the
   manifest whose model id no longer matches the serving model, filed as a
   manifests issue referencing #3686, never a live patch.
-- Eval: `evals/run-eval-scrape-contract.py` builds offline fixtures (clean, mismatch,
-  unrouted) in a temp dir, runs the sweep against each, and asserts exit
+- Eval: the staged fixture procedure in `sks-review`
+  `references/toolchain.md` builds offline fixtures (clean,
+  mismatch, unrouted) in a temp dir, runs the sweep against
+  each, and asserts exit
   codes, reason lines, and that the completion check enumerates every
   fixture scrape — no cluster mutation needed.
