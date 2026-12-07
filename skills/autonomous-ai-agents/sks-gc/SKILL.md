@@ -58,7 +58,7 @@ first.
 - Periodic hygiene on a repo worked across many parallel streams.
 - A Longhorn disk reports DiskPressure, or the runtime host needs a disk
   sweep — not this skill: see
-  `sks-audit-fleet-host-health/references/host-health.md` for the
+  `sks-audit-host-health/references/host-health.md` for the
   disk-cleanup remediation (it never touches jj or workspace state).
 
 ## Hard rules
@@ -285,5 +285,5 @@ Memory-less environments skip this section.
 - `longhorn-volume-recovery` — the volume-side failure modes a
   DiskPressure-blocked disk produces (salvage-orphan pins,
   `LocalReplicaSchedulingFailure`).
-- `sks-audit-fleet-host-health` — disk-pressure remediation for fleet nodes
+- `sks-audit-host-health` — disk-pressure remediation for fleet nodes
   and the runtime host; this skill never sweeps disks.
