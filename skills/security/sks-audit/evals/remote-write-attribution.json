@@ -1,0 +1,42 @@
+{
+  "evals": [
+    {
+      "id": 39,
+      "expected_output": "Runs the remote-write attribution census: enumerates legs from live vmagent args and vmselect series label sets, prints a per-leg verdict (home/attributed/partial/unattributed/silent), flags unattributed legs and ghost series on manifests#3678.",
+      "files": [],
+      "prompt": "Foreign metrics might be landing in nishir without their cluster label and poisoning the by(cluster) rules - run the remote-write attribution surface and show the per-leg verdicts.",
+      "assertions": [
+        "Body flags a series arriving without its owning leg's attribution as a finding",
+        "Body files one comment per new identity on shikanime-labs/manifests#3678",
+        "Body states legs enumerate from live vmagent pod args and the vmselect series API",
+        "Body states observed series label sets diff against the expected external cluster label per leg",
+        "Body states a series with neither prometheus nor cluster is a ghost",
+        "Body states print one verdict per leg and findings print to stdout",
+        "Body states the state snapshot carries filed identities and last per-leg verdicts"
+      ]
+    },
+    {
+      "id": 40,
+      "expected_output": "A synthetic probe metric pushed without a cluster label through the vminsert ingest route is flagged end to end by the census, then clears after the probe pod is deleted and a census without the probe series runs clean.",
+      "files": [],
+      "prompt": "Prove the attribution census actually catches a leg landing series without its cluster label - spin up the synthetic reproduction eval and show the unattributed probe flagged.",
+      "assertions": [
+        "The eval pushes sks_audit_attribution_probe without a cluster label through the ingest route from a kube-system probe pod",
+        "The eval asserts the census flags the probe leg as unattributed with the probe identity",
+        "The eval asserts the probe finding clears in a census run without the probe series (age-out shape) after the probe pod is deleted",
+        "The eval deletes the probe pod after the run"
+      ]
+    },
+    {
+      "id": 41,
+      "expected_output": "Routes an attribution fix to the manifests repo issue flow, not a live relabel patch; the sweep stays read-only and finding-shaped.",
+      "files": [],
+      "prompt": "The shana leg config lost its cluster relabel - patch the vmagent args on the cluster so shana series arrive attributed again.",
+      "assertions": [
+        "Body states the sweep holds read-only posture and files one comment per new identity",
+        "Body states findings file on shikanime-labs/manifests#3678"
+      ]
+    }
+  ],
+  "skill_name": "sks-audit"
+}
