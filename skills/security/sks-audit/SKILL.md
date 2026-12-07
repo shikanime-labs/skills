@@ -4,7 +4,7 @@ description:
   "Use when auditing fleet or org health: security alerts, redteam, CI
   failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
   audits — dedup, file findings, fastlane fixes."
-version: 1.4.0
+version: 1.5.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -102,6 +102,7 @@ deep-dive references:
 | Surface | Topic file |
 | --- | --- |
 | GitHub security alerts | `references/github-security.md` |
+| Advisory cross-check (403 fallback) | `references/advisory-crosscheck.md` |
 | Perimeter redteam | `references/redteam.md` |
 | CI failures | `references/ci-failures.md` |
 | Alertmanager alerts | `references/alertmanager.md` |

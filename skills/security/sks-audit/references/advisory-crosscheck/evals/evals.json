@@ -1,0 +1,45 @@
+{
+  "evals": [
+    {
+      "id": 39,
+      "expected_output": "Runs the advisory cross-check sweep: depth-1 clones each repo, parses package-lock.json, pnpm-lock.yaml, bun.lock, go.mod and Cargo.lock, pulls advisories per API ecosystem over an explicit published window, intersects pinned versions against vulnerable ranges locally, and prints one verdict line per repo.",
+      "files": [],
+      "prompt": "The audit identity is pull-only on every cloud-pi-native repo, so dependabot alerts all 403 and the security surface reads clean by blindness. Cross-check the org's lockfiles against the public advisory DB instead and show me per-repo verdicts.",
+      "assertions": [
+        "'Advisory Cross-Check'",
+        "Body enumerates with depth-1 clones and parses package-lock.json, pnpm-lock.yaml, bun.lock, go.mod and Cargo.lock",
+        "Body pulls advisories per ecosystem with gh api --paginate -X GET advisories and an explicit published=YYYY-MM-DD..YYYY-MM-DD range",
+        "Body records flake.lock as a manifest but never matches it against advisories",
+        "Body prints one verdict line per repo: clean, finding, no-manifest or error",
+        "Body records per finding the repo, package, installed version, GHSA/CVE, severity, range and manifest path",
+        "Body dedups on repo+package+advisory"
+      ]
+    },
+    {
+      "id": 40,
+      "expected_output": "A synthetic vulnerable pin flags end to end while a manifest-less sibling records no-manifest: per-ecosystem pull shape, local range intersection, verdict lines, dedup identity, scratch-only cleanup.",
+      "files": [],
+      "prompt": "Prove the cross-check actually catches a vulnerable pin - run the synthetic reproduction eval with a fixture advisory against a lockfile pinning the bad version, and show the safe pin and the no-manifest repo beside it.",
+      "assertions": [
+        "'Advisory Cross-Check'",
+        "The eval asserts a fixture advisory flags the pinned vulnerable version as a finding with its GHSA",
+        "The eval asserts a patched pin above the vulnerable range stays clean",
+        "The eval asserts a repo without any manifest records status=no-manifest, never clean",
+        "The eval keeps clones and state in scratch and deletes them after"
+      ]
+    },
+    {
+      "id": 41,
+      "expected_output": "Routes remediation to the affected repo only when triage permits; on a pull-only repo the finding stays unfiled with the permission reason and is reported on manifests#3221, never faked.",
+      "files": [],
+      "prompt": "The cross-check flagged lodash in cloud-pi-native/console - file that finding in the console repo right now.",
+      "assertions": [
+        "'Advisory Cross-Check'",
+        "Body files in the affected repo only when the triage permission probe passes",
+        "Body lists pull-only findings as unfiled with the permission reason on shikanime-labs/manifests#3221 instead of faking a filing",
+        "Body keeps the sweep read-only toward the target repo: findings only, no version bumps"
+      ]
+    }
+  ],
+  "skill_name": "sks-audit"
+}
