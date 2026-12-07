@@ -195,6 +195,18 @@
         "'no dated operational state'",
         "'every `related_skills` entry'"
       ]
+    },
+    {
+      "id": "instruction-conformance",
+      "expected_output": "Judges the touched skill's instruction text against every applicable sks-edit-* owner for the surface (sks-edit-text pragmatic STE for agent-facing prose): imperative procedural sentences of at most 20 words, one instruction per sentence, condition before command, no semicolons/contractions/parentheses in authored prose, one default per decision, negations preserved; only text the diff introduces or changes.",
+      "files": [],
+      "prompt": "Review this PR that rewrites a skill's procedure steps.",
+      "assertions": [
+        "'one instruction per sentence'",
+        "'no semicolons, contractions, or parentheses'",
+        "'one default per decision'",
+        "'never dropped to compress a sentence'"
+      ]
     }
   ],
   "skill_name": "sks-review"
