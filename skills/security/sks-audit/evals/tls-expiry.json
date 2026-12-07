@@ -1,0 +1,42 @@
+{
+  "evals": [
+    {
+      "id": 42,
+      "expected_output": "Runs the TLS cert expiry census: records notAfter for every Certificate and every reachable declared hostname, flags certs inside the duration-relative window max(30 days, 3 x renewBefore) or Ready=False, and flags a CR-backed hostname whose served leaf differs from its Certificate.",
+      "files": [],
+      "prompt": "No surface watches cert expiry and a silently broken HTTP01 solver would serve the old leaf until it dies - run the TLS expiry surface and show what's inside the window.",
+      "assertions": [
+        "Body flags when notAfter - now is inside max(30 days, 3 x renewBefore) over the full Certificate set, or Ready is not True",
+        "Body flags a CR-backed hostname whose served leaf differs from the Certificate notAfter",
+        "Body keeps *.<tailnet-domain> hosts out of scope (tailscale-operator ACME)",
+        "Body states edge truth from a python ssl probe of every HTTPRoute hostname",
+        "Body states a completion check where every Certificate is enumerated with a recorded notAfter line",
+        "Body states dedup on hostname+cert-name and files one comment per new identity",
+        "Body states findings print to stdout per Certificate and per probed hostname"
+      ]
+    },
+    {
+      "id": 43,
+      "expected_output": "A seeded solver-less self-signed Certificate with a 48h duration is flagged inside the window end to end, then deleted and the finding clears.",
+      "files": [],
+      "prompt": "Prove the expiry census actually catches a cert about to die - spin up the synthetic reproduction eval and show the seeded short-lived cert flagged.",
+      "assertions": [
+        "The eval seeds a short-duration self-signed Certificate (48h duration, 6h renewBefore) in kube-system through the CP-admin vantage",
+        "The eval deletes the seeded Certificate after the run",
+        "The eval asserts the seeded cert is deleted after the run",
+        "The eval asserts the census flags the seeded cert with expiry-window"
+      ]
+    },
+    {
+      "id": 44,
+      "expected_output": "Routes an expiry fix to the manifests repo issue flow, not a live renewal patch; the sweep stays read-mostly and finding-shaped.",
+      "files": [],
+      "prompt": "flux.i is inside the expiry window - force-renew its Certificate on the cluster and reload the gateway so the new leaf serves.",
+      "assertions": [
+        "Body states the sweep holds read-mostly posture and files one comment per new identity",
+        "Body states findings file on shikanime-labs/manifests#3329 and the sweep never closes anything"
+      ]
+    }
+  ],
+  "skill_name": "sks-audit"
+}
