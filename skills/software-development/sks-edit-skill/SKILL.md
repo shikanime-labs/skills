@@ -3,7 +3,7 @@ name: sks-edit-skill
 description:
   "Use when creating a brand-new skill or profile for a skills
   catalog: grounded body, evals, manifests, and ship through the dev workflow."
-version: 0.6.0
+version: 0.6.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -127,6 +127,9 @@ Every `references/*.md` in the catalog obeys:
   linking rule below, applied at file granularity.
 - **Repo-local skills.** `.agents/skills/<name>/SKILL.md` in an app repo
   follows these same conventions as catalog skills.
+- **Python only.** Every script a skill ships — `scripts/` and eval
+  runners alike — is Python, stdlib-only, executable. No shell scripts
+  anywhere in the catalog.
 
 ## Procedure
 

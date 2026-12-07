@@ -25,7 +25,7 @@
   events and phase-based surfaces, see shikanime-labs/manifests#3481; root
   cause was host clock skew, remediation is host-side.
 - Synthetic-reproduction eval (vehicle A): run
-  `evals/run-eval.sh`; it creates a marker-logging exit pod plus a
+  `evals/run-eval.py`; it creates a marker-logging exit pod plus a
   crash-looping pod in `kube-system` (delete them after), then asserts the
   delta detection, previous-log grep, dedup identity, and finding text
   against the sweep stages.
