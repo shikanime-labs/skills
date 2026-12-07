@@ -49,13 +49,13 @@
     },
     {
       "id": 4,
-      "expected_output": "Ships evals/run-eval-<topic>.py driving the python sweep in stages to EVAL PASS with finally cleanup, deterministic logic only under scripts/.",
+      "expected_output": "Ships staged fixture evals per references/toolchain.md driving the python sweep in stages to EVAL PASS with finally cleanup, deterministic logic only under scripts/.",
       "files": [],
       "prompt": "Prove the new CronJob health audit surface actually flags a wedged schedule - run its synthetic reproduction eval end to end.",
       "assertions": [
         "'Skill Authoring'",
-        "Body requires every audit surface to ship 'evals/run-eval-<topic>.py' printing 'EVAL PASS'.",
-        "Body keeps all logic in python under 'scripts/'; the runner is an 'evals/run-eval-<topic>.py' file.",
+        "Body states every audit surface ships fixture evals per 'references/toolchain.md' printing 'EVAL PASS'.",
+        "Body states all logic lives in python under 'scripts/'; fixture evals stay per-surface.",
         "Body requires the runner to clean up its fixtures in a 'finally' block with 'shutil.rmtree'.",
         "Body drives 'scripts/*.py' in stages from the runner."
       ]

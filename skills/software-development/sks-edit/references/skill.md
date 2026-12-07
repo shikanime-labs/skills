@@ -91,17 +91,16 @@ missing one fails before review.
   carries `id`, `prompt`, `expected_output`, `files`, and 3-5 objective
   `assertions` gradeable without a human.
 - `.skillignore` containing `evals/` (the scanner skips fixtures).
-- Every audit surface ships a python runner at
-  `evals/run-eval-<topic>.py` over the mutualized toolchain in
-  `sks-review` `scripts/`: the runner drives the deterministic logic in
-  `scripts/*.py` in stages — `fail`/`stage`/`passed`/`load_sweep`/
-  `run_sweep` from `eval_harness.py` — printing `EVAL PASS` and
-  cleaning up its own fixtures in a `finally` block (`shutil.rmtree`).
-  Fixtures and assertions stay per-surface. Boundary: all logic lives
-  in python under `scripts/`; a runner that re-implements parsing,
-  matching, or detection outside the sweep it exercises violates the
-  boundary — flag it in the PR, never silently rewrite a sibling
-  skill's runner.
+- Every audit surface ships fixture evals staged per the
+  procedures in `sks-review` `references/toolchain.md`: inline
+  python drives the deterministic logic in `scripts/*.py` in
+  stages, printing `EVAL PASS` and cleaning up its own fixtures
+  in a `finally` block (`shutil.rmtree`). Fixtures and assertions
+  stay per-surface in `evals/<topic>.json`. Boundary: all logic
+  lives in python under `scripts/`; a fixture eval that
+  re-implements parsing, matching, or detection outside the sweep
+  it exercises violates the boundary — flag it in the PR, never
+  silently rewrite a sibling skill's runner.
 
 ## References Coherence
 
@@ -114,7 +113,8 @@ Every `references/*.md` in the catalog obeys:
   fleet names (`automata-cron.md`). One topic owns one file:
   `references/<topic>.md` carries its detail as `##` sections, never
   `<topic>-<detail>.md` fragments; sweeps are `scripts/sweep-<topic>.py`;
-  evals are `evals/<topic>.json` plus `evals/run-eval-<topic>.py`.
+  evals are `evals/<topic>.json`, staged per `sks-review`
+  `references/toolchain.md`.
   Base-level shared references keep bare names (`fleet-runtime.md`).
 - **No dated operational state.** Per-run queues, sweep logs, and dated
   resolution lists live in operational state dirs, never in committed
@@ -196,7 +196,7 @@ Every `references/*.md` in the catalog obeys:
    sufficient: an iteration succeeds only when the candidate demonstrates
    its assertions AND the comparison shows no significant regression; a
    re-read alone never substitutes for the comparison. Every `sks-edit`
-   topic with `sks-review` `scripts/verify_topic.py <topic>` (rumdl +
+   topic per `sks-review` `references/toolchain.md` (rumdl +
    eval-schema/pointer checks over `evals/<topic>.json`); run it before
    shipping a topic change.
 

@@ -91,8 +91,9 @@ filing, and the synthetic-reproduction eval.
   (manifests#3329 premise correction). The census watches `Certificate` CRs and
   served leaves; a Secret with no CR and no listener is a separate scope
   decision.
-- Synthetic-reproduction eval (vehicle A): run
-  `evals/run-eval-tls-expiry.py`; it seeds a solver-less self-signed Certificate
+- Synthetic-reproduction eval (vehicle A): run the staged
+  fixture eval per `sks-review` `references/toolchain.md`; it
+  seeds a solver-less self-signed Certificate
   (`duration: 48h`, `renewBefore: 6h`, ClusterIssuer `nishir-selfsigned`) in
   `kube-system` via the CP-admin vantage, waits for Ready, asserts the sweep
   flags it end to end, deletes it, and proves the finding clears. The seeded
