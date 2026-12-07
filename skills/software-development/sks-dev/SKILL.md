@@ -431,7 +431,7 @@ jj status && jj log -r @ -T 'bookmarks ++ " "'
 `sks-issue` / `sks-pr` (issue & PR sides), `sks-commit`,
 `sks-delegate` (isolation), `sks-async` (stacked PRs), `sks-swarm` (agent
 cluster), `sks-review` (phase 5), `sks-pr-ready` (draft→ready flip
-before landing), `sks-tldr` (end-of-loop block closes the loop).
+before landing), `sks-report` (end-of-loop block closes the loop).
 Authoring conventions apply during the write phase via the
 `skills/software-development/` authoring skills (identification per family,
 rules in each SKILL.md).

@@ -104,6 +104,6 @@ becomes a procedure.
 - `sks-investigate` — common producer of reusable artifacts.
 - `sks-issue` / `sks-discussion` — where gists get linked.
 - `sks-bulk` — batch runs consuming a gist-hosted helper.
-- `sks-tldr` — a stable destination to link a gist from when the loop
+- `sks-report` — a stable destination to link a gist from when the loop
   closes.
 - `sks-adversarial` — sandbox probes; publish only what survives.

@@ -115,7 +115,7 @@ has in-workspace evidence.
 - `sks-dev` — parent; run its assumption-validation gate BEFORE
   fan-out.
 - `sks-commit` / `sks-pr` — commit shape (co-author trailer) and PR linkage.
-- `sks-tldr` — the end-of-loop block each child returns and the parent
+- `sks-report` — the end-of-loop block each child returns and the parent
   re-emits per unit.
 - Model, pitfalls, dispatch skeleton: `references/sks-async-delegate.md`.
 

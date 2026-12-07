@@ -37,9 +37,10 @@ pick-next-step decision.
 - `sks-iterate` — Use when running a board-driven work loop across cards: pull
   the next card, apply the coordination ladder per card, stop on empty column,
   BLOCKED parking, or budget exhaustion.
-- `sks-tldr` — Use when ending any agent work loop — investigation, dev unit,
-  batch, or delegation fan-out: emit the fixed report block so status, evidence,
-  and handoff stay uniform across parallel tasks.
+- `sks-report` — Use when closing a work loop with a status block, or when a
+  body of work needs a durable analytical report: emit the fixed block so
+  status, evidence, and handoff stay uniform, or measure a migration, incident,
+  comparison, or architecture decision from real snapshots.
 
 ### Converge and plan
 
