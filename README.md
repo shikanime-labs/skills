@@ -134,6 +134,7 @@ what a skill operates on — see Categorization in
 | `sks-discussion-triage` | Use when triaging an existing org discussion: category, body shape, Q&A answer, and conversion to an issue. |
 | `sks-evolve` | Use when evolving the agent substrate without a hand-named target: mine experience for signals, evolve skills, profiles, memory, conventions, cron, or config, and repeat the fitness loop. |
 | `sks-edit` | Use when a write-phase change needs authoring conventions: match edited files to a topic in the index and load its reference (TypeScript, Nix, secrets, manifests, prose, GitHub text, skills). |
+| `sks-check` | Use when verifying a knowledge-base skill topic or writing a staged eval runner: topic verification checks, contrastive probe grading, the shared eval harness. |
 | `sks-gc` | Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, and stale merged branches on GitHub remotes. |
 | `sks-gist` | Use when a verified command, script, config, or output would be retyped or re-derived later — publish it as a gist for DRY reuse and link it from the artifact that motivated it. |
 | `sks-hypothesis` | Use when a goal rests on an unproven belief before any planning: state the hypothesis, run the experiment, record the verdict, and hand only confirmed outcomes to sks-plan. |

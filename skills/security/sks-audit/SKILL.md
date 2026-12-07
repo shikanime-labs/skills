@@ -4,7 +4,7 @@ description:
   "Use when auditing fleet or org health: security alerts, redteam, CI
   failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
   audits — dedup, file findings, fastlane fixes."
-version: 1.7.0
+version: 1.7.1
 author: Automata
 license: Apache-2.0
 metadata:

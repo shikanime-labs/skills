@@ -19,7 +19,7 @@ sys.path.insert(
     0,
     str(
         Path(__file__).resolve().parents[3]
-        / "software-development/sks-edit/scripts"
+        / "software-development/sks-check/scripts"
     ),
 )
 from eval_harness import fail, load_sweep, passed, run_sweep, stage

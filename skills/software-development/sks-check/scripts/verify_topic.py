@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Verification procedure for one sks-edit topic, and its checks.
+"""Verification procedure for one knowledge-base skill topic.
 
-Owned by the sks-edit skill topic (the skill-creator toolchain). The
-CLI runs, in stages: rumdl over the topic files, then deterministic
-checks (topic eval file well-formed and naming the base skill, entries
-carrying prompt/expected_output/assertions, pointers resolving on
-disk). With --base it also runs the contrastive probe of the topic
-body at that revision against the current body.
+Owned by the sks-check skill (the shared testing toolchain); the
+default target skill is sks-edit. The CLI runs, in stages: rumdl over
+the topic file, then deterministic checks (topic eval file
+well-formed and naming the base skill, entries carrying
+prompt/expected_output/assertions, pointers resolving on disk).
+With --base it also runs the contrastive probe of the topic body at
+that revision against the current body.
 
-Usage: verify_topic.py <topic> [--base <rev>]
+Usage: verify_topic.py <topic> [--base <rev>] [--skill <path>]
 """
 
 import json
@@ -107,7 +108,7 @@ def stage_rumdl(repo_root, skill_root, topic):
 
 def stage_contrastive(repo_root, skill_root, topic, base_rev):
     stage(3, f"contrastive probe against {base_rev}")
-    rel = f"skills/software-development/sks-edit/references/{topic}.md"
+    rel = (skill_root.relative_to(repo_root) / "references" / f"{topic}.md").as_posix()
     result = subprocess.run(
         ["jj", "file", "show", "-r", base_rev, rel], check=False,
         cwd=repo_root,
@@ -132,10 +133,32 @@ def main(argv):
     if len(argv) < 2:
         print(__doc__)
         return 2
-    topic = argv[1]
-    base_rev = argv[3] if len(argv) > 3 and argv[2] == "--base" else ""
-    skill_root = Path(__file__).resolve().parent.parent
+    topic = ""
+    base_rev = ""
+    skill_arg = ""
+    args = iter(argv[1:])
+    for arg in args:
+        if arg == "--base":
+            base_rev = next(args, "")
+        elif arg == "--skill":
+            skill_arg = next(args, "")
+        elif not topic:
+            topic = arg
+    if not topic:
+        print(__doc__)
+        return 2
     repo_root = Path(__file__).resolve().parents[4]
+    if skill_arg:
+        skill_root = Path(skill_arg)
+        if not skill_root.is_absolute():
+            skill_root = repo_root / skill_root
+        skill_root = skill_root.resolve()
+    else:
+        skill_root = repo_root / "skills/software-development/sks-edit"
+    try:
+        skill_root.relative_to(repo_root)
+    except ValueError:
+        fail(f"skill path outside repo: {skill_root}")
 
     stage_rumdl(repo_root, skill_root, topic)
     stage(2, "eval schema + pointer checks")
