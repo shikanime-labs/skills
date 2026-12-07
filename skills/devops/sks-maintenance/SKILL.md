@@ -4,7 +4,7 @@ description:
   "Use when maintaining the org's repos, fleet, and runtimes: renovate and
   language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR →
   land → post-merge validation loop."
-version: 0.1.2
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -39,7 +39,7 @@ References load on demand: `references/shikanime.md` before the first pass
 (repo paths, runtime roster, boards, landing mechanics, validation
 commands, deeper-diagnosis routing), `references/renovate.md` when landing
 dependency PRs (the renovate pass, ecosystem by ecosystem), and
-`references/renovate-landing-pass.md` for this fleet's landing mechanics,
+`references/renovate.md` for this fleet's landing mechanics,
 known red classes, and gh CLI quirks. `references/flake-input-bump.md`
 covers deploying a merged fix that lives in a repo pinned as a flake input.
 
@@ -190,7 +190,7 @@ applied in an isolated workspace (`sks-delegate`).
   one component per train, issue, and ledger.
 - Priority by blast radius: control plane > data > workloads > tooling.
 - Before escalating a chronic red as a new summary issue, check the
-  chronic-red trackers in `references/renovate-landing-pass.md`.
+  chronic-red trackers in `references/renovate.md`.
 
 ## Pitfalls
 
@@ -243,7 +243,7 @@ section.
 ## See also
 
 - `references/renovate.md` — the dependency pass, folded into this skill.
-- `references/renovate-landing-pass.md` — fleet landing mechanics, gh CLI
+- `references/renovate.md` — fleet landing mechanics, gh CLI
   quirks, known red classes, chronic-red trackers.
 - `references/flake-input-bump.md` — deploy a merged fix through a
   consumer's flake-input pin.

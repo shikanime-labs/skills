@@ -143,7 +143,7 @@ derivation changed.
   content, skip with a named reason when human-owned (Size, Estimate, Target
   date). Decided is the bar, not filled — a silent skip is the defect. Set
   via `gh project item-edit` / GraphQL (`updateProjectV2ItemFieldValue`);
-  org-level issue fields follow `sks-triage/references/issue-fields.md`.
+  org-level issue fields follow `sks-triage/references/issue.md`.
 
 - **pinned** — the repo's pin list is not a metadata field `gh` reads;
   pin only on explicit instruction (the operator names the issue), never

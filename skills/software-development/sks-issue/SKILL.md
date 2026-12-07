@@ -134,7 +134,7 @@ milestone, project, and issue fields exist only after this step. A
 labels-only issue is the known miss, not a triaged one; the verification
 read-back must cover every class or triage did not happen. NEVER FORGET
 to self-triage.
-Use `sks-triage/references/issue-fields.md` for defaults and applicability:
+Use `sks-triage/references/issue.md` for defaults and applicability:
 `Reproduce` belongs to `Bug` only, the other four fields apply to every
 issue type. An empty applicable field is drift.
 
