@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   plain gh pr merge or direct push."
-version: 0.11.0
+version: 0.11.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -99,6 +99,19 @@ tool for the unit you already have.
 Never skip triage (ledger unsettled), review, or the draft→ready flip
 (`sks-pr-ready`).
 
+The kanban card is the state layer around these phases: the issue stays
+the contract, the PR the artifact, card metadata the evidence. At loop
+start, claim the unit's card if it came from the board, or create one
+(`kanban_create` with the issue reference and `parents` for dependencies)
+if the unit became executable without one. Heartbeat long builds
+(`kanban_heartbeat`), park with
+`kanban_block(kind=dependency|needs_input|capability|transient, reason)`,
+and close with `kanban_complete(summary, metadata)` — `changed_files` and
+the PR link in metadata — only after the landing is verified; a
+self-report is never proof. Durable notes across
+worker runs go in `kanban_comment`. When the harness has no kanban,
+degrade gracefully to the todo ledger below.
+
 Track the unit in the harness todo toolset (`todo_list`): one entry per
 lifecycle phase, marked complete only when the phase's gate has passed and
 the phase's work is done, and marked skipped when the phase does not apply
@@ -187,7 +200,8 @@ silent scope change:
   `sks-issue-triage`; an untriaged issue routes there before implementation
 - NixOS repo: `nix` available (build-verify gate)
 
-Report unmet requirements as `BLOCKED: <req> — <evidence> — <recovery>`.
+Report unmet requirements as `BLOCKED: <req> — <evidence> — <recovery>`,
+and park the unit's card with `kanban_block` naming the `kind`.
 Independent unblocked streams may fan out (`sks-async`) while the blocker is
 surfaced.
 
@@ -426,9 +440,15 @@ Deep recipes live in `references/`; read the file when its condition fires:
 jj status && jj log -r @ -T 'bookmarks ++ " "'
 ```
 
+Then verify the card matches reality: `kanban_show` reports the card
+`done` with the summary and metadata (`changed_files`, PR link) the unit
+actually produced — never completed on the worker's own say-so.
+
 ## See also
 
-`sks-issue` / `sks-pr` (issue & PR sides), `sks-commit`,
+`kanban_*` harness primitives — the live execution state around this
+loop (create/claim, heartbeat, complete/block); `sks-context` carries the
+board doctrine. `sks-issue` / `sks-pr` (issue & PR sides), `sks-commit`,
 `sks-delegate` (isolation), `sks-async` (stacked PRs), `sks-swarm` (agent
 cluster), `sks-review` (phase 5), `sks-pr-ready` (draft→ready flip
 before landing), `sks-report` (end-of-loop block closes the loop).

@@ -4,7 +4,7 @@ description:
   "Use when planning a milestone from a goal or a single unit: converge
   direction, decompose into dependency-ordered units, fill the milestone
   with triaged, boarded issues ready for sks-iterate."
-version: 0.5.0
+version: 0.5.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -40,7 +40,11 @@ this skill (strategy) > `sks-iterate` (execution loop) > `sks-milestone`
 what, why of the solution) > `sks-dev` (local mechanics) > `sks-commit`
 (atomic change); `sks-project` is the board where the works of teams are
 organized. Every artifact this plan emits is written by the skill that
-owns its plane; the loop that consumes the result is `sks-iterate`.
+owns its plane; the loop that consumes the result is `sks-iterate`. The
+kanban board is the plan's live execution state — the dispatcher claims
+`ready` cards and spawns the assigned profile in an isolated workspace —
+so the plan document stays the contract and the board is the state the
+dispatcher drives.
 
 ## When to Use
 
@@ -196,7 +200,27 @@ new milestone; triage → converge → issue → board still apply.
    `clearProjectV2ItemFieldValue` with `projectId` = the PROJECT node id
    and `itemId` = the ITEM id — swapping the two fails NOT_FOUND.
 
-8. **Close the planning loop** with the report block (`sks-report`) and
+8. **Project onto the kanban board.** One card per unit:
+   `kanban_create(title, assignee, body, parents, priority, skills)` with
+   the issue link and an acceptance-criteria pointer in the body — the
+   card references the issue, never restates it — assignee set to the
+   profile that will run the unit, priority mirroring the plan ordering.
+   Dependency order rides the graph: `parents=[...]` at create or
+   `kanban_link(parent, child)` after, so a card sits `todo` and
+   auto-promotes to `ready` only when every parent is done; the dispatcher
+   then claims it and spawns the assigned profile in an isolated
+   workspace. Time-gated units are parked with `kanban_schedule` against
+   their Start date instead of being claimed early. Worker lifecycle on
+   the unit: `kanban_heartbeat(task)` on long runs, `kanban_comment` for
+   durable notes across runs, `kanban_complete(summary, metadata)` only as
+   a verified handoff — a child self-report is never proof — and
+   `kanban_block(kind, reason)` (`dependency` / `needs_input` /
+   `capability` / `transient`) on a structured stall. Read board state
+   with `kanban_list` / `kanban_show`; the spawned worker receives
+   `HERMES_KANBAN_TASK`. No kanban in the harness → degrade gracefully:
+   the GitHub board and issue ledger stay the state, record the no-op.
+
+9. **Close the planning loop** with the report block (`sks-report`) and
    hand execution to `sks-iterate`.
 
 ## Pitfalls
@@ -208,6 +232,9 @@ new milestone; triage → converge → issue → board still apply.
   defers its convergence into the loop — the expensive place to settle it.
 - **Dependency order lost.** An order stated only in the plan report is
   gone next session; triage writes it onto the issues as relationships.
+- **Card restates the issue.** A kanban card whose body copies the issue
+  body drifts the day the issue changes; the card links the issue and
+  points at the acceptance ledger, nothing more.
 - **Planning an unconverged goal.** The RFC gate is cheaper than re-cutting
   the unit set after direction shifts.
 - **A goal-titled milestone in a release-train repo.** A repo tracking
@@ -239,8 +266,10 @@ gh project item-list <board> --owner <board-owner> --limit 200 --format json \
 Done when the triage gate passed and every approved unit is an open,
 triaged issue on the milestone,
 boarded `Ready`, dependencies sit on the issues, Start date and Target date
-carry this plan's values, and the report block names the hand-off to
-`sks-iterate`.
+carry this plan's values, `kanban_list` shows one card per approved unit
+linked to its issue with the dependency edges in place (or the no-op is
+recorded when the harness has no kanban), and the report block names the
+hand-off to `sks-iterate`.
 
 ## See also
 
@@ -253,4 +282,8 @@ carry this plan's values, and the report block names the hand-off to
 - `sks-project` — the board the plan loads.
 - `sks-iterate` — the loop that consumes the plan.
 - `sks-dev` — the unit lifecycle each card runs.
+- Harness kanban primitives — `kanban_create` / `kanban_link` /
+  `kanban_list` / `kanban_show` / `kanban_heartbeat` / `kanban_complete` /
+  `kanban_block` / `kanban_schedule` / `kanban_comment`: the live
+  execution state this plan projects onto.
 - `sks-report` — the report block that closes the planning loop.

@@ -3,7 +3,7 @@ name: sks-context
 description:
   "Use when working in a target org's repos: the ecosystem map, environment
   facts, and shared assumptions every workflow skill builds on."
-version: 0.1.3
+version: 0.1.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -71,6 +71,33 @@ per-skill `references/<org>.md` files. Read `references/shikanime.md` for
 the shikanime org: identity, checkout layout, remote split, protected
 repos, commit trailers, toolchain.
 
+## Board substrate
+
+The kanban board is the live execution state of the workflow — not an
+optional add-on. The three surfaces keep distinct roles:
+
+- The **issue** is the external contract: problem statement plus
+  command-decidable acceptance criteria.
+- The **kanban card** is the live execution state: cards move
+  `ready → running → done/blocked`; the gateway dispatcher claims ready
+  cards and spawns the assigned profile in an isolated workspace.
+- The **PR** is the artifact; the card's metadata carries the evidence
+  (changed files, findings, verification output).
+
+A card is created when a unit becomes executable — by `sks-plan` when a
+unit is scheduled, by `sks-iterate` when work is picked up — wired to its
+dependencies with the harness kanban primitives (`kanban_create` with
+`parents`, `kanban_link`; `kanban_schedule` parks a card waiting on a
+time or external event), and closed only on verified evidence
+(`kanban_complete` with the artifacts in metadata; `kanban_block` with a
+`kind` when a unit stalls). One card per unit of work: the card
+references the issue, it never restates it — no duplicate ledgers.
+
+A child self-report is never proof: verify the artifact before the card
+moves to done. When the harness has no kanban, degrade gracefully to the
+existing issue/todo ledger — the doctrine holds, the board is simply
+implicit.
+
 ## Coherence gate
 
 Before any new skill, module or doc, run this gate:
@@ -122,6 +149,7 @@ Every family skill assumes, without restating:
 | Landing                    | `sks-land`                                        |
 | Fan-out and swarm          | `sks-async`, `sks-swarm`                          |
 | Board state                | `sks-project`                                     |
+| Live execution state       | harness kanban primitives (see "Board substrate") |
 | End-of-loop block          | `sks-report`                                        |
 
 The coordination ladder is one-way and takes the minimum rung that fits:

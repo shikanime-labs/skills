@@ -4,7 +4,7 @@ description:
   "Use when applying one instruction to many targets — repos, issues, PRs,
   orgs, or any enumerable agentic batch: enumerate targets, drive the batch
   from a plan file, and verify every result."
-version: 0.2.0
+version: 0.2.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -101,6 +101,19 @@ repo (`sks-async`).
    two garbage args), and `gh issue/pr edit --milestone` takes the milestone
    TITLE, not its number — a numeric column fails "'37' not found" minutes
    into a batch.
+
+   On a harness with kanban primitives, the board is the resumability layer
+   for big batches: one card per target (or per target batch) via
+   `kanban_create(title, assignee, body, parents=[ids], priority,
+   skills=[...])`, so an interrupted sweep resumes from the board instead of
+   re-driving the whole plan file. The plan file stays the enumeration
+   contract — the card references its plan row, never restates it. Long
+   batches send `kanban_heartbeat(task)`; each target's result lands in card
+   metadata via `kanban_complete(summary, metadata)`, and a stalled target
+   calls `kanban_block(kind=dependency|needs_input|capability|transient,
+   reason)` instead of dying silently. A child self-report is never proof —
+   verify the target's live state before completing its card. No kanban in
+   the harness: the plan file alone carries resumability, as before.
 
 5. **Mutate per target kind; never push to the default branch.** Repo
    targets mutate in a throwaway clone:

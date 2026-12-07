@@ -4,7 +4,7 @@ description:
   Use when isolating one unit of work in a fresh jj workspace — the mandatory
   entry to implementation for every unit, so concurrent WIP never folds in
   and bookmarks/pushes stay scoped.
-version: 0.3.2
+version: 0.3.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -63,7 +63,38 @@ before proceeding.
 - A checkout holding concurrent uncommitted WIP you must not lose or mix.
 - One unit only — for N parallel units, use `sks-async`.
 
+## Durable escalation: harness kanban
+
+The default path stays the lightweight in-process delegation: this session
+opens the workspace, works the unit, reports back. Escalate to the harness
+kanban board — a durable work queue that survives restarts while in-process
+delegation does not — when the unit must outlive the current session or needs
+an audit trail.
+
+- Create the card with the full delegation contract in the body:
+  `kanban_create(title, assignee, body, parents=[ids], priority, skills=[...])`.
+  The card stays in `todo` until every parent reaches `done`, then auto-promotes
+  to `ready`; the gateway dispatcher claims ready cards and spawns the assigned
+  profile in an isolated workspace — that workspace is where this skill's jj
+  recipe runs.
+- Express inter-unit dependencies as edges: `kanban_link(parent, child)`.
+  `kanban_heartbeat(task)` keeps a long unit marked live; `kanban_comment`
+  carries notes durable across worker runs.
+- The worker receives `HERMES_KANBAN_TASK` pointing at its claimed card. It
+  closes with `kanban_complete(summary, metadata)` — changed_files/findings go
+  in metadata — or stalls with
+  `kanban_block(kind=dependency|needs_input|capability|transient, reason)`.
+- The delegator verifies the card's completion metadata against the real
+  artifacts before closing the card; the child's self-report is not proof.
+- When the harness has no kanban, degrade gracefully: keep the in-process
+  delegation and the existing ledger.
+
 ## Procedure
+
+0. **Durable escalation check.** If the unit must survive the current session
+   or needs an audit trail, create the kanban card with the contract in the
+   body first (see Durable escalation) — the dispatcher then runs this
+   procedure in a fresh isolated workspace instead of this session.
 
 1. **Snapshot any WIP you must preserve** (outside the isolation dir), then open
    the workspace off a clean rev:
@@ -139,6 +170,10 @@ jj status && jj log -r @ -T 'bookmarks'
 gh pr view <N> --repo <org>/<repo> --json state,headRefName   # after PR step
 ```
 
+For a kanban-delegated unit, `kanban_show` the card and verify its completion
+metadata (`changed_files`/`findings`) against the real artifacts before closing
+it — a child self-report is not proof.
+
 ## See also
 
 - `sks-dev` — full loop; this skill is its stack isolation lane.
@@ -148,6 +183,8 @@ gh pr view <N> --repo <org>/<repo> --json state,headRefName   # after PR step
 - `sks-pr` — open the PR from the pushed bookmark.
 - `sks-pr-ready` — flip that PR from draft to ready once its gates pass.
 - `sks-gc` — reclaim the workspace/bookmark once landed.
+- Harness kanban primitives — the durable escalation path above; the board
+  survives restarts, in-process delegation does not.
 
 ## Cleanup
 

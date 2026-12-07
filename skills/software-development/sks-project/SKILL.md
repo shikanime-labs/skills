@@ -3,7 +3,7 @@ name: sks-project
 description:
   "Use when tracking issue/PR advancement on an org board: resolve the board
   from context or provision one, set Status to the real phase, audit drift."
-version: 0.5.6
+version: 0.5.7
 author: Automata
 license: Apache-2.0
 metadata:
@@ -48,6 +48,40 @@ Rare paths live in `references/provisioning-audit.md` — read it when no
 pertinent board exists for the family, when auditing Status drift across a
 whole board, or when backfilling an owner's existing boards to the template
 (field gaps, option colors, a survey gated on an approved change table).
+
+## Division of labor: reporting board vs execution board
+
+Two boards, two audiences. The GitHub Projects board is the org-facing
+reporting view — humans read Status there. The harness kanban board is the
+agent-facing execution state: the dispatcher claims `ready` cards and spawns
+the assigned profile in an isolated workspace. The GitHub issue is the
+external contract, the PR is the artifact, and card metadata carries the
+evidence. One card per unit of work: the card references the issue, never
+restates it.
+
+Status maps onto card state:
+
+| Projects phase | Kanban card state                          |
+| -------------- | ------------------------------------------ |
+| ready          | `ready` (or `todo` while parents are open) |
+| active/review  | `running`                                  |
+| parked/blocked | `blocked` with a `kind`                    |
+| done           | `done`                                     |
+
+A card created with `kanban_create(title, assignee, body, parents=[ids],
+priority, skills=[...])` sits in `todo` until every parent is done, then
+auto-promotes to `ready`; `kanban_link(parent, child)` encodes the
+dependency edge. The drift audit checks both boards: a `done` card whose
+Projects item still sits in `active` is drift exactly like a merged PR
+whose item never moved.
+
+The two boards must not diverge. When a card completes via
+`kanban_complete(summary, metadata)`, the Projects Status follows in the
+same unit; when a human moves a Projects item, the card follows via
+`kanban_comment` / `kanban_show` reconciliation. A child self-report is
+never proof — verify the live issue/PR state before completing the card or
+flipping the Status. No kanban in the harness: degrade gracefully — the
+Projects board and the existing ledger carry the work state alone.
 
 ## Board resolution (from context)
 
