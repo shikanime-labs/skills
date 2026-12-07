@@ -9,7 +9,7 @@ layout — read it first. This skill carries the authoring discipline and the
 corrections that came from real incidents.
 
 For shikanime-org specifics (hostname zones, tailnet label set, monitoring
-CRDs), read `references/kubernetes-manifests/shikanime.md` when operating in a
+CRDs), read `references/kubernetes-manifests-shikanime.md` when operating in a
 shikanime org.
 
 ## When to Use
@@ -18,19 +18,20 @@ shikanime org.
   objects, or Flux `Kustomization`/`HelmRelease` resources in a manifests-class
   repo. - Deciding where a change belongs: base vs overlay, which patch type,
   which layer owns a generator. - Verifying a manifests change against the live
-  cluster before opening the PR (read `references/kubernetes-manifests/live-
-  cross-check.md` for the sizing and drift recipes). - Wiring or proving a
+  cluster before opening the PR (read
+  `references/kubernetes-manifests-live-cross-check.md` for the sizing and
+  drift recipes). - Wiring or proving a
   schema-validation check (kubeconform) over rendered manifests, gating an
   admin-state HTTPRoute with an Envoy SecurityPolicy, reasoning about Flux
   GC/prune behavior, or reviving an orphaned PR branch — read
-  `references/kubernetes-manifests/gitops-patterns.md`.
+  `references/kubernetes-manifests-gitops-patterns.md`.
 
 Don't use for: the Nix side of a render flake — that is
 `sks-edit`. sops-encrypted `.enc.*` files — that is
 `sks-edit`. Workspace, commit, and PR mechanics
 — `sks-delegate` / `sks-commit` / `sks-pr`. Deep recipes for Gateway route
-audits, image digest pinning, and infrastructure migrations live in `sks-dev`'s
-`references/kubernetes-manifests/` behind explicit load conditions.
+audits live in `sks-dev`'s `references/route-audit.md` behind an explicit
+load condition.
 
 ## Procedure
 
@@ -127,7 +128,7 @@ audits, image digest pinning, and infrastructure migrations live in `sks-dev`'s
   `volumeClaimTemplates` must restate every field of the entry; a
   partial patch silently drops the rest. Changing `storageClassName` in an
   existing STS also does nothing to live PVCs — the flip recipe is in
-  `references/kubernetes-manifests/live-cross-check.md`.
+  `references/kubernetes-manifests-live-cross-check.md`.
 - **Generator not in the active overlay → `MountVolume.SetUp failed ...
   configmap not found`.** Diagnose which path Flux reconciles
   (`ks.yaml` → `path:`), find the reference in the render, and generate in
@@ -167,11 +168,11 @@ audits, image digest pinning, and infrastructure migrations live in `sks-dev`'s
   a port-forward proves nothing about the policy path.
 - **A configMapGenerator hash covers DATA only** — annotations/labels
   leave the suffix unchanged; flip a hash with a `literals:` entry and
-  verify by rendering (`references/kubernetes-manifests/gitops-patterns.md`).
+  verify by rendering (`references/kubernetes-manifests-gitops-patterns.md`).
 - **Flux GC prunes only inventory-listed objects** — a kubectl-created
   object with flux labels is never garbage-collected; check `spec.prune`
   - inventory before writing new prune plumbing
-  (`references/kubernetes-manifests/gitops-patterns.md`).
+  (`references/kubernetes-manifests-gitops-patterns.md`).
 - **One secretGenerator per sops envelope** — several `.enc.env` files in
   one generator collide on the `sops_*` metadata keys and the render
   fails; split per envelope and assemble at runtime.
@@ -192,6 +193,10 @@ audits, image digest pinning, and infrastructure migrations live in `sks-dev`'s
 
 ## Verification
 
+`evals/run-eval-kubernetes-manifests.sh` runs the mutualized procedure
+(`scripts/verify-topic.sh`: rumdl, eval-schema and pointer checks over
+`evals/kubernetes-manifests.json`) before these checks.
+
 ```bash
 # every touched overlay renders
 kustomize build apps/<app>/overlays/<cluster> > /dev/null && echo render-ok
@@ -205,7 +210,7 @@ jj diff -r @ --stat
 
 Done when renders succeed, the diff is scoped, and — for changes that
 interact with live state — the live cross-check passed
-(`references/kubernetes-manifests/live-cross-check.md`).
+(`references/kubernetes-manifests-live-cross-check.md`).
 
 ## See also
 

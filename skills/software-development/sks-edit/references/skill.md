@@ -9,7 +9,7 @@ existing skill). New profile distributions under `profiles/<name>/` are
 authored the same way; registration goes in the README's Agent profiles
 section.
 
-Read `references/skill/shikanime.md` when authoring for the shikanime
+Read `references/skill-shikanime.md` when authoring for the shikanime
 skills catalog; which skill families ship lives there.
 
 ## When to Use
@@ -62,7 +62,7 @@ Climb in order; stop at the first rung that holds:
      that decision in the change description; if you cannot name one,
      discard the idea. A restatement in fancier words is slop.
 2. **Does it belong here?** The catalog ships only its own families — see
-   `sks-edit` references/text/shikanime.md for the family list.
+   `sks-edit` references/text-shikanime.md for the family list.
    Anything else
    is user-local, full stop.
 3. **Is it grounded?** The body must be distilled from a real execution you
@@ -91,13 +91,20 @@ missing one fails before review.
   carries `id`, `prompt`, `expected_output`, `files`, and 3-5 objective
   `assertions` gradeable without a human.
 - `.skillignore` containing `evals/` (the scanner skips fixtures).
-- Every audit surface ships `evals/run-eval.sh`: a bash runner that drives
-  the deterministic logic in `scripts/*.py` in stages, prints `EVAL PASS`,
-  and cleans up its own fixtures via `trap cleanup EXIT`. Boundary: all
-  deterministic logic lives in python under `scripts/`; the shell runner
-  only orchestrates the stages. A runner that re-implements parsing,
-  matching, or detection in shell violates the boundary — flag it in the
-  PR, never silently rewrite a sibling skill's runner.
+- Every audit surface ships a runner in the `evals/run-eval.sh` pattern
+  (one per topic, `evals/run-eval-<topic>.sh`) over the mutualized
+  toolchain in `sks-edit` `scripts/`: a bash runner drives the
+  deterministic logic in `scripts/*.py` in stages, printing `EVAL PASS`,
+  and cleans up its own fixtures via `trap cleanup EXIT` (the harness
+  WORK trap).
+  `eval-harness.sh` owns `eval_init`/`eval_stage`/`eval_pass` and the
+  WORK trap; `eval_harness.py` owns `fail`/`stage`/`passed`/
+  `load_sweep`/`run_sweep` for python runners. Fixtures and assertions
+  stay per-surface. Boundary: all deterministic logic lives in python
+  under `scripts/`; the shell runner only orchestrates the stages. A
+  runner that re-implements parsing, matching, or detection in shell
+  violates the boundary — flag it in the PR, never silently rewrite a
+  sibling skill's runner.
 
 ## References Coherence
 
@@ -187,7 +194,11 @@ Every `references/*.md` in the catalog obeys:
    that legitimately appears. Passing assertions is necessary, not
    sufficient: an iteration succeeds only when the candidate demonstrates
    its assertions AND the comparison shows no significant regression; a
-   re-read alone never substitutes for the comparison.
+   re-read alone never substitutes for the comparison. Every `sks-edit`
+   topic ships a verification procedure: `evals/run-eval-<topic>.sh`
+   wraps `scripts/verify-topic.sh` (rumdl + eval-schema/pointer
+   checks over `evals/<topic>.json`); run it before shipping a topic
+   change.
 
    The loop runs in `<skill>-workspace/iteration-N/eval-M/` per test case,
    with one `eval_metadata.json` per eval carrying the prompt and
@@ -259,6 +270,10 @@ Every `references/*.md` in the catalog obeys:
   resolve it.
 
 ## Verification
+
+`evals/run-eval-skill.sh` runs the mutualized procedure (`scripts/verify-
+topic.sh`: rumdl, eval-schema and pointer checks over `evals/skill.json`) before
+these checks.
 
 ```bash
 nix develop -c nix fmt              # treefmt incl. rumdl-check (MD013)

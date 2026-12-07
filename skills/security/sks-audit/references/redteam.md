@@ -19,5 +19,5 @@ route and port before re-filing; a repo can read as exposed because its
 classic protection endpoint 404s while rulesets still protect it; stopping at
 CVE or advisory absence is blind, not clean — audit the sweep's own path.
 
-Deep-dive commands: read `references/redteam/redteam.md` when classifying a
+Deep-dive commands: read `references/redteam-detail.md` when classifying a
 route or port as exposed.

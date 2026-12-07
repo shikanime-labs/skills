@@ -1,6 +1,6 @@
 # Advisory Cross-Check
 
-`references/advisory-crosscheck/scripts/sweep-advisory-crosscheck.py`
+`scripts/sweep-advisory-crosscheck.py`
 implements the surface; run it with `GH_TOKEN` set and proxies unset
 (`unset HTTPS_PROXY https_proxy`). It is the permission-independent
 `sks-audit`: depth-1 clone each repo, parse its
@@ -47,6 +47,6 @@ verdict line.
   the per-ecosystem counts print on the `advisories:` line;
   reconcile them before trusting `status=clean`
 
-Deep-dive commands: read `references/advisory-crosscheck/advisory-crosscheck.md`
+Deep-dive commands: read `references/advisory-crosscheck-detail.md`
 when investigating a finding, filing, or running the synthetic
 reproduction eval.

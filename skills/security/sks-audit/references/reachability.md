@@ -1,6 +1,6 @@
 # Reachability
 
-`references/reachability/scripts/sweep-reachability.py`
+`scripts/sweep-reachability.py`
 implements the surface; run it from automata (the
 `daily-fleet-health-audit` vantage) with the fleet
 kubeconfig and `GH_TOKEN` set. Read: hostnames from
@@ -33,6 +33,6 @@ Completion check: every declared hostname has exactly one classified
 probe result line — `sweep: N hostnames enumerated` where N covers the
 whole declared surface, not just the flagged subset.
 
-Deep-dive commands: read `references/reachability/reachability.md` when
+Deep-dive commands: read `references/reachability-detail.md` when
 investigating a finding, filing, or running the synthetic
 classification eval.

@@ -5,14 +5,14 @@ org repo without losing encryption coverage or corrupting the wire format
 so `sops-nix` / Flux can still consume it on the target.
 
 For org-specific conventions (repo names, recipient keys, commit trailers),
-read `references/sops-secrets/shikanime.md` when operating in a shikanime org.
+read `references/sops-secrets-shikanime.md` when operating in a shikanime org.
 
 ## When to Use
 
 - A task reaches for a `secrets/*.enc.*` or any `.enc.*` file in the org
   repo — most often the fleet-config repo (per-host
   `secrets/<host>.enc.yaml`) or the render repo (fleet `*.enc.env` /
-  `*.enc.conf`). Concrete repos: `references/sops-secrets/shikanime.md`.
+  `*.enc.conf`). Concrete repos: `references/sops-secrets-shikanime.md`.
 - The diff is a secret-value change, a key add/remove, or a structural edit to
   an encrypted file.
 - You must verify the file still decrypts and still carries the right recipient
@@ -20,9 +20,9 @@ read `references/sops-secrets/shikanime.md` when operating in a shikanime org.
 - You are adding or editing encrypted values (a new `.enc.env` file, an OIDC
   client registration) and a fleet-held key decrypts the target.
 - You are gating a service behind the house authelia OIDC — full recipe in
-  `references/sops-secrets/authelia-oidc-gate.md`.
+  `references/sops-secrets-authelia-oidc-gate.md`.
 - You are auditing `.enc.*` files for plaintext leakage (public-repo exposure
-  triage): `references/sops-secrets/plaintext-exposure-audit.md`.
+  triage): `references/sops-secrets-plaintext-exposure-audit.md`.
 - `sops` cannot decrypt the target and the desired change is a NON-secret
   value consumed by a k8s container — see "When decrypt is blocked" below.
 
@@ -35,7 +35,7 @@ lifecycle.
 
 The sops toolchain is the same; the recipient set, file shape, and consuming
 side differ. Concrete org repos and recipient key names live in
-`references/sops-secrets/shikanime.md`.
+`references/sops-secrets-shikanime.md`.
 
 - **fleet-config** — `secrets/<host>.enc.yaml`, per-host age key,
   consumed by `sops-nix` on that host.
@@ -48,7 +48,7 @@ own metadata.
 The generic edit flow below covers both. The fleet render layer — exact
 recipient keys, the devenv `sops` wrapper trap, INI store rules, the
 `formatForPath` binary-store trap, and the `;` corruption — lives in
-`references/sops-secrets/sops-manifests.md`; read it when the target is
+`references/sops-secrets-sops-manifests.md`; read it when the target is
 the render repo or the file is `*.enc.env` / `*.enc.conf`.
 
 ## Prerequisites
@@ -61,10 +61,10 @@ the render repo or the file is `*.enc.env` / `*.enc.conf`.
   The one exception: a NON-secret value change consumed by a k8s container
   can skip decryption — see "When decrypt is blocked" below.
 - For fleet render files: the fleet age recipients (exact keys in
-  `references/sops-secrets/shikanime.md`) and the unwrapped
+  `references/sops-secrets-shikanime.md`) and the unwrapped
   `/nix/store/*-sops-*/bin/sops` binary — the devenv `sops` alias is
   wrapped and forces a single recipient, breaking Flux. Full recipe in
-  `references/sops-secrets/sops-manifests.md`.
+  `references/sops-secrets-sops-manifests.md`.
 
 ## The object
 
@@ -150,7 +150,7 @@ recipient list must include a key that host/operator holds.
 
 For fleet render files specifically: use the unwrapped sops binary and the
 comma-joined fleet age recipients exactly as in
-`references/sops-secrets/sops-manifests.md` — the devenv wrapper and the
+`references/sops-secrets-sops-manifests.md` — the devenv wrapper and the
 wrong-recipient path break Flux.
 
 ### 4. `.enc.env` and `.enc.conf` are not YAML
@@ -164,7 +164,7 @@ Treating them like YAML leads to brittle rewrites.
 - For INI files (`*.enc.conf`): pass `--input-type ini --output-type ini` on
   encrypt AND decrypt — the flags are symmetric; one-sided flags silently
   round-trip through the JSON store. Full detail in
-  `references/sops-secrets/sops-manifests.md`.
+  `references/sops-secrets-sops-manifests.md`.
 - Deleting a key from an `.enc.env` is not complete until you have checked every
   consumer that reads that variable — a consumer that still references the
   now-missing variable gets an empty string or a mount error, not a loud
@@ -201,10 +201,10 @@ In the fleet-config repo, hosts consume secrets through `sops-nix`:
    For a SHARED file, audit recipient coverage per consumer host — derive
    each host's age recipient from its ssh host key and diff against the
    ciphertext's own recipient list (offline host: its known_hosts entry
-   works too). Recipe: `references/sops-secrets/recipient-coverage-audit.md`.
+   works too). Recipe: `references/sops-secrets-recipient-coverage-audit.md`.
 
 3. Commit per `sks-commit` with the org co-author trailer (org value in
-   `references/sops-secrets/shikanime.md`). A secret edit
+   `references/sops-secrets-shikanime.md`). A secret edit
    often pairs with a module edit (`sopsFile` path, template, systemd unit that
    reads the decrypted path) — keep them in the same commit when they are one
    logical change, not a secret commit followed by a plumbing commit that lands
@@ -218,7 +218,7 @@ In the fleet-config repo, hosts consume secrets through `sops-nix`:
 ## When decrypt is blocked: override on the consumer
 
 The validated consumer-override alternative when no local key
-is a recipient: `references/sops-secrets/decrypt-blocked-override.md` —
+is a recipient: `references/sops-secrets-decrypt-blocked-override.md` —
 load when decrypt is blocked and the goal is a non-secret
 value change.
 
@@ -252,19 +252,19 @@ value change.
   parts (22/86 chars for a 16-byte salt + 64-byte SHA-512 digest).
   `hashlib.pbkdf2_hmac` reproduces it exactly — strip the `=` padding to
   match the house format instead of relying on lenient decoding. Full
-  client anatomy in `references/sops-secrets/authelia-oidc-gate.md`.
+  client anatomy in `references/sops-secrets-authelia-oidc-gate.md`.
 
 ## Envelope health audit
 
 Wire-shape classification, the per-repo key topology, and the
-subprocess quoting trap: `references/sops-secrets/envelope-health-audit.md`
+subprocess quoting trap: `references/sops-secrets-envelope-health-audit.md`
 — load when a fleet key fails (rc=128) or metadata looks off.
 
 ## Plaintext-exposure audits
 
 When verifying a report that plaintext secrets sit inside `.enc.*` files (sops
 leaves regex-unmatched keys in cleartext by design, so ENC siblings coexist with
-plaintext siblings), use `references/sops-secrets/plaintext-exposure-audit.md`:
+plaintext siblings), use `references/sops-secrets-plaintext-exposure-audit.md`:
 classify ENC-vs-plaintext BEFORE masking values, diff the file's footer
 `sops.encrypted_regex` against the current creation rule (widening a rule does
 nothing retroactively — a mismatch means the file needs re-encryption, not a
@@ -283,7 +283,7 @@ re-encryption keeps Secret `data` byte-identical, so pods never restart.
 The full recipe — SecurityPolicy shape with the cookie/jwt blocks, the
 secretGenerator + resources wiring, the authelia client anatomy and its
 exact pbkdf2 hash format, decoded render verification — lives in
-`references/sops-secrets/authelia-oidc-gate.md`.
+`references/sops-secrets-authelia-oidc-gate.md`.
 
 ## Pitfalls
 
@@ -318,7 +318,7 @@ exact pbkdf2 hash format, decoded render verification — lives in
   `sops -d` after. - **fleet render: the devenv `sops` wrapper forces a single
   recipient.** Always locate and use the unwrapped
   `/nix/store/*-sops-*/bin/sops` binary and pass the fleet age recipients
-  exactly once. See `references/sops-secrets/sops-manifests.md`. -
+  exactly once. See `references/sops-secrets-sops-manifests.md`. -
   **Renamed/extension-less files defeat sops format sniffing.** Decrypting
   `file.enc.yaml.new` (any non-canonical extension) with format flags omitted
   yields EMPTY output with exit 0 — a validation that silently "passes" on
@@ -334,6 +334,10 @@ exact pbkdf2 hash format, decoded render verification — lives in
 
 ## Verification
 
+`evals/run-eval-sops-secrets.sh` runs the mutualized procedure (`scripts/verify-
+topic.sh`: rumdl, eval-schema and pointer checks over `evals/sops-secrets.json`)
+before these checks.
+
 ```bash
 # decrypts cleanly
 sops --decrypt secrets/<host>.enc.yaml >/dev/null && echo ok
@@ -348,14 +352,15 @@ jj diff --git | grep -E '^diff --git a/.*\.enc'
 ## See also
 
 - `sks-commit` — commit style with the org co-author trailer (org value in
-  `references/sops-secrets/shikanime.md`). - `sks-dev` — branch / push / landing
-  discipline. - `references/sops-secrets/sops-manifests.md` — the fleet render
+  `references/sops-secrets-shikanime.md`). - `sks-dev` — branch / push / landing
+  discipline. - `references/sops-secrets-sops-manifests.md` — the fleet render
   layer: recipient keys, devenv wrapper trap, INI store rules, the
-  `formatForPath` binary-store trap, and the `;` corruption. - `references/sops-
-  secrets/plaintext-exposure-audit.md` — verify plaintext-leak reports and hand
-  off remediation in the correct order. - `references/sops-secrets/authelia-
-  oidc-gate.md` — gate a tailnet service behind the house authelia SSO. -
-  `references/sops-secrets/envelope-rebuild.md` — rebuild dead or revived
+  `formatForPath` binary-store trap, and the `;` corruption.
+- `references/sops-secrets-plaintext-exposure-audit.md` — verify
+  plaintext-leak reports and hand off remediation in the correct order.
+- `references/sops-secrets-authelia-oidc-gate.md` — gate a tailnet
+  service behind the house authelia SSO. -
+  `references/sops-secrets-envelope-rebuild.md` — rebuild dead or revived
   envelopes from their upstream sources. - `sks-pr` — open the PR from the
   pushed bookmark. - `sks-review` — review a secret-swap PR before approving. -
   `sks-delegate` — isolate this unit in a fresh jj workspace before editing.

@@ -20,7 +20,7 @@ extraction, the directed-value bar, look-back loop, update/rectification
 
 - **Language**: per the org's convention; org specifics (the shikanime
   family's English-everywhere rule and the French console twin) live in
-  `references/github-text/shikanime.md`.
+  `references/github-text-shikanime.md`.
 - **Free text, never wrapped**: GitHub bodies and messages render as-is.
   Never insert hard line breaks at a column width; write natural paragraphs,
   a blank line separates them. NEVER run `nix fmt` / `mdformat` over a body
@@ -128,7 +128,7 @@ add headings it lacks. Typed issue forms (`.yml` files under `ISSUE_TEMPLATE/`)
 render each field's label as a heading — fill them; cross-check the form's
 `labels:` against `gh label list` before passing a label; `blank_issues_enabled:
 false` forbids bypassing the form. No template at any location →
-`references/github-text/fallback-templates.md` in this directory.
+`references/github-text-fallback-templates.md` in this directory.
 
 Machines-class repos ship no PR/issue template at repo, org, or docs level.
 Probe once per repo to confirm, then build bodies from `references/github-
@@ -168,9 +168,9 @@ wins over the earlier claim.
 ## Org envelope
 
 - Language per the org's convention; org-specific language rules live in
-  `references/github-text/shikanime.md`. - Agent-assisted commits and squash
+  `references/github-text-shikanime.md`. - Agent-assisted commits and squash
   merges carry exactly ONE org co-author trailer (the value is an org fact — for
-  shikanime, read `references/github-text/shikanime.md`); never a self `Co-
+  shikanime, read `references/github-text-shikanime.md`); never a self `Co-
   authored-by:`, never a duplicate `Signed-off-by:`. - `Signed-off-by: <user>`
   only where a hook/ruleset requires DCO — detect per repo; hooks always win. -
   Repo-enforced overrides (gitlint, commitlint, PR templates) beat every default
@@ -208,6 +208,10 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
   not yours to edit around — write above them, never restructure them.
 
 ## Verification
+
+`evals/run-eval-github-text.sh` runs the mutualized procedure (`scripts/verify-
+topic.sh`: rumdl, eval-schema and pointer checks over `evals/github-text.json`)
+before these checks.
 
 Re-read the stored body/message after every write:
 

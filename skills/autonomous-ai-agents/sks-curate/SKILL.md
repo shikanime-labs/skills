@@ -4,7 +4,7 @@ description:
   "Use when updating, improving, compressing, or token-optimizing a skill or
   profile in a skills catalog: rework the body, tighten it, refresh evals,
   and keep it loadable."
-version: 0.4.3
+version: 0.4.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -103,8 +103,9 @@ place. Four properties decide whether a body is worth its weight:
    you changed.
    Contrastive probe: run the UNCHANGED assertion set over the old
    body (`jj file show -r @- skills/<category>/<skill>/SKILL.md`) and the new body,
-   then diff the pass/fail flips — `python3 skills/autonomous-ai-agents/sks-curate/scripts/probe.py
-   old.md new.md evals.json` (exit 1 on any regression). A true-to-false flip
+   then diff the pass/fail flips — `python3
+   skills/software-development/sks-edit/scripts/probe.py old.md new.md
+   evals.json` (exit 1 on any regression). A true-to-false flip
    is a regression — fix the
    body before shipping; false-to-true flips are the measured gain.
    On a rename, the only acceptable regressions are assertions that name

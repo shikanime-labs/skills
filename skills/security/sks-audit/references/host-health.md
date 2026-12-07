@@ -16,7 +16,7 @@ percentage. Pitfalls: info-gauge DeployStale expressions are always-true,
 comin never retries a failed build, and unrelabeled comin targets collapse
 into one `127.0.0.1:4243` bucket.
 
-Deep-dive commands: read `references/host-health/host-health.md` when sweeping
+Deep-dive commands: read `references/host-health-detail.md` when sweeping
 fleet host health, explaining a flagged host, or reclaiming disk on a
 DiskPressure node or the runtime host (the remediation sweep lives there;
 `sks-gc` no longer carries it).

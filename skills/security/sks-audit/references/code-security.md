@@ -18,18 +18,18 @@ observed result plus impact across a stated boundary and carries the only
 severity; `needs_validation` carries an exact missing fact and a safe
 check; `rejected` records a disproved claim. Severity anchors and the
 high/medium discriminator live in
-`references/code-security/security-audit/validation-reporting.md`
+`references/code-security-validation-reporting.md`
 — load it, plus
-`references/code-security/security-audit/attack-classes.md`, before any
+`references/code-security-attack-classes.md`, before any
 audit-phase work.
 
 Companion routing under
-`references/code-security/security-audit/` (select by the boundary
+`references/code-security-` (select by the boundary
 reconnaissance finds, never by language or dependency name):
 
 - `memory-safety-binary.md` — memory-unsafe or privileged native code
 - `ai-llm.md` — LLM, agent, RAG, or MCP trust decisions
-- `references/code-security/security-audit/web-protocol-auth.md`
+- `references/code-security-web-protocol-auth.md`
   — HTTP framing, cache, sessions, identity
 - `client-side.md` — browser, extension, service worker
 - `supply-chain-release.md` — dependencies, CI, release, plugins
