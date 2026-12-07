@@ -89,7 +89,8 @@ classification eval.
   external probe. There is no mTLS exclusion class.
 - Record per probe: hostname, resolved IP, HTTP code, classification.
   One classified line per declared hostname is the completion check.
-- Synthetic classification eval (vehicle A): run `evals/run-eval.sh`;
-  it asserts the four-class taxonomy against fixture netmaps and
+- Synthetic classification eval (vehicle A): follow the staged
+  fixture procedure in `sks-review` `references/toolchain.md`; it
+  asserts the four-class taxonomy against fixture netmaps and
   confirms `acl-blocked` hosts never file, using
   `--dry-run` so nothing is created on GitHub.
