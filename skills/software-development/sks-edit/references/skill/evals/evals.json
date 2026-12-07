@@ -7,21 +7,32 @@
       "prompt": "We keep re-running the same release-notes procedure for our org repos. Make it a skill.",
       "assertions": [
         "'Skill Authoring'",
-        "Body requires checking for an existing overlapping skill before creating a new one.",
-        "Body requires the procedure to have been actually executed before writing the SKILL.md."
+        "Body defaults to 'extending the governing skill' for a rule or lens instead of a standalone skill.",
+        "Body requires the procedure ran for real before writing: 'Run the procedure for real'.",
+        "Body requires a table of contents in reference files over 300 lines."
       ]
     },
     {
       "id": 2,
-      "expected_output": "Authors the skill inside a fresh jj workspace with SKILL.md, evals/evals.json, and .skillignore, then registers it in README.md, skills.json, and package.json.",
+      "expected_output": "Authors the skill inside a fresh jj workspace with SKILL.md, evals/evals.json, and .skillignore, runs with-skill and baseline in the same turn, then registers it in README.md, skills.json, and package.json.",
       "files": [],
       "prompt": "Create a brand-new catalog skill for a workflow we just validated, with evals.",
       "assertions": [
         "'Skill Authoring'",
-        "Body isolates the work in a fresh jj workspace per sks-delegate.",
+        "Body isolates via 'sks-delegate' and 'main@origin'.",
         "Body lists evals/evals.json with objective assertions as required anatomy.",
-        "Body registers the skill in all three surfaces: README.md, skills.json, and package.json.",
-        "Body requires running the same prompt without the skill (or on the previous version) and with the candidate, then comparing before an iteration counts as successful."
+        "Body registers in 'README.md', 'skills.json', and 'package.json'.",
+        "Body runs with-skill and baseline 'in the same turn' and requires 'no significant regression' before success.",
+        "Body defines baselines as 'without_skill/outputs/' (new) and 'old_skill/outputs/' from a snapshot (improving).",
+        "Body drafts assertions while runs progress and saves 'timing.json' with 'total_tokens' and 'duration_ms'.",
+        "Body grades runs to 'grading.json' and runs an analyst pass over 'non-discriminating' assertions, variance, and tradeoffs.",
+        "Body generalizes from feedback instead of 'overfitting the 2-3 eval prompts'; repeated helper work moves to 'scripts/'.",
+        "Body keeps outputs in '<skill>-workspace/iteration-N/eval-M/' with 'eval_metadata.json' per eval.",
+        "Body explains the why behind each instruction instead of caps-lock MUSTs in terse house style.",
+        "Body requires an exact output template and Input/Output examples for fixed-shape output.",
+        "Body states the principle of lack of surprise: a skill 'must not contain malware'.",
+        "Body requires should-trigger and should-not-trigger near-miss queries with a train/test split.",
+        "Body selects 'best_description' by test score, never by train score."
       ]
     },
     {
@@ -32,7 +43,21 @@
       "assertions": [
         "'Skill Authoring'",
         "Body routes improving an existing skill to 'sks-curate'.",
-        "Body routes the whole-catalog pass to 'sks-selfupdate'."
+        "Body routes the whole-catalog pass to 'sks-selfupdate'.",
+        "Body asks 'Does the rule change behavior?' before patching a rule into a governing skill."
+      ]
+    },
+    {
+      "id": 4,
+      "expected_output": "Ships evals/run-eval.sh driving the python sweep in stages to EVAL PASS with trap cleanup, deterministic logic only under scripts/.",
+      "files": [],
+      "prompt": "Prove the new CronJob health audit surface actually flags a wedged schedule - run its synthetic reproduction eval end to end.",
+      "assertions": [
+        "'Skill Authoring'",
+        "Body requires every audit surface to ship 'evals/run-eval.sh' printing 'EVAL PASS'.",
+        "Body keeps deterministic logic in python under 'scripts/'; 'evals/run-eval.sh' only orchestrates.",
+        "Body requires the runner to clean up its fixtures via 'trap cleanup EXIT'.",
+        "Body drives 'scripts/*.py' in stages from the runner."
       ]
     }
   ],

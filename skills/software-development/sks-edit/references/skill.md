@@ -2,7 +2,9 @@
 
 Create a NEW skill for the catalog: distill a real execution into a grounded
 `SKILL.md`, give it honest evals, register it, and ship it through the dev
-loop. This is the authoring counterpart to `sks-curate` (which reworks an
+loop. The eval loop is the heart of the workflow: draft the skill, run
+with-skill and baseline in the same turn, grade, analyze, revise, repeat.
+This skill is the authoring counterpart to `sks-curate` (which reworks an
 existing skill). New profile distributions under `profiles/<name>/` are
 authored the same way; registration goes in the README's Agent profiles
 section.
@@ -22,6 +24,11 @@ skills catalog; which skill families ship lives there.
 Don't use for: improving an existing skill (`sks-curate`), the whole-catalog
 pass (`sks-selfupdate`), or skills outside the catalog families (those stay
 user-local in the harness skill mirror and never ship in this repo).
+
+A skill must not contain malware, exploit code, or any content that could
+compromise system security. A skill's contents should not surprise the user
+in their intent if described. Refuse requests for misleading skills or
+skills designed for unauthorized access or data exfiltration.
 
 ## Before You Write
 
@@ -66,8 +73,8 @@ Climb in order; stop at the first rung that holds:
 
 ## Anatomy of a Catalog Skill
 
-The audit gate in `sks-selfupdate` enforces every item below; a skill missing one
-fails before review.
+The audit gate in `sks-selfupdate` enforces every item below; a skill
+missing one fails before review.
 
 - `skills/<category>/<name>/SKILL.md` under the Hermes category that
   matches the subject; frontmatter `name` equals the directory.
@@ -75,12 +82,22 @@ fails before review.
   (`0.1.0` for new skills), `author`, `license: Apache-2.0`, `platforms`,
   `metadata.hermes.tags`, `metadata.hermes.related_skills`.
 - `description`: imperative `Use when …`, at most 200 characters, names the
-  real triggers. Quote it when it contains a colon.
+  real triggers. Make it pushy on trigger phrases, not on length: agents
+  undertrigger skills, so spell out the contexts ("even if the user never
+  names the skill") inside the budget instead of adding words. Quote it
+  when it contains a colon.
 - `related_skills`: every entry resolves to a skill that exists in this repo.
 - `evals/evals.json`: `{"evals": [...], "skill_name": "<name>"}`; each entry
   carries `id`, `prompt`, `expected_output`, `files`, and 3-5 objective
   `assertions` gradeable without a human.
 - `.skillignore` containing `evals/` (the scanner skips fixtures).
+- Every audit surface ships `evals/run-eval.sh`: a bash runner that drives
+  the deterministic logic in `scripts/*.py` in stages, prints `EVAL PASS`,
+  and cleans up its own fixtures via `trap cleanup EXIT`. Boundary: all
+  deterministic logic lives in python under `scripts/`; the shell runner
+  only orchestrates the stages. A runner that re-implements parsing,
+  matching, or detection in shell violates the boundary — flag it in the
+  PR, never silently rewrite a sibling skill's runner.
 
 ## References Coherence
 
@@ -97,6 +114,9 @@ Every `references/*.md` in the catalog obeys:
 - **One recipe, one owner.** One file owns a procedure; a skill that
   needs it carries a one-line pointer naming the owner — the graph
   linking rule below, applied at file granularity.
+- **Table of contents.** A reference file over 300 lines carries a table
+  of contents at the top, so the reader jumps straight to the section
+  instead of scrolling the whole file into context.
 - **Repo-local skills.** `.agents/skills/<name>/SKILL.md` in an app repo
   follows these same conventions as catalog skills.
 - **Python only.** Every script a skill ships — `scripts/` and eval
@@ -108,8 +128,10 @@ Every `references/*.md` in the catalog obeys:
 1. **Run the procedure for real.** Capture commands as executed and every
    correction ("this flag was wrong", "wait for X before Y"). Those
    corrections become the `## Pitfalls` section.
+
 2. **Isolate.** Open a fresh workspace per `sks-delegate`, pinned to
    `main@origin`; never author in a dirty checkout.
+
 3. **Write `SKILL.md`.**
    - Section order: `## When to Use`, `## Procedure` (numbered, each step
      with a checkable completion criterion), `## Pitfalls`,
@@ -138,25 +160,81 @@ Every `references/*.md` in the catalog obeys:
      ("read `references/x.md` when Y happens"); move detail there past
      ~5,000 tokens. A fact stated in a reference is never restated in
      SKILL.md — the body links, the reference states.
+   - Explains the why behind each instruction instead of caps-lock MUSTs in
+     terse house style. Agents follow clear reasoning better than
+     all-caps rules: one clause of purpose beats a louder command, and it
+     generalizes to prompts the examples never showed. House style stays
+     terse — state the reason in a subordinate clause, never a paragraph.
+   - For output of fixed shape, give an exact template and Input/Output
+     examples. Name the headings, the field order, and one worked pair;
+     free-form "write a report" drifts on every run.
+   - Repeated work becomes a bundled helper. When every test run makes
+     the agent write the same script (a `create_docx.py`, a chart
+     builder), write it once under `scripts/` and point the skill at it.
+     That is why deterministic helpers are python-only under `scripts/`:
+     every future invocation runs the proven code instead of
+     reinventing it.
    - Graph linking: a process another skill owns is referenced by name
      (`sks-land` owns the merge gates), never re-taught inline — the
      mention IS the link. A convention two skills need lives in its
      owning skill's references; the other links across. Duplication
      between skills is a routing defect: fix by linking, not copying.
-4. **Write `evals/evals.json`.** Three prompts: two varied phrasings of the
-   trigger, one edge case (adjacent task that should route elsewhere).
-   Assertions check the body, not trivia: scope routing, pinned flags, gate
-   steps. Never assert the absence of a string that legitimately appears.
-   Passing assertions is necessary, not sufficient: run the same prompt in
-   isolated contexts, without the skill (or on the previous version's
-   snapshot) and with the candidate, then compare. An iteration succeeds
-   only when the candidate demonstrates its assertions AND the comparison
-   shows no significant regression; a re-read alone never substitutes for
-   the comparison.
+
+4. **Write `evals/evals.json`, then run the eval loop.** Three prompts:
+   two varied phrasings of the trigger, one edge case (adjacent task that
+   should route elsewhere). Assertions check the body, not trivia: scope
+   routing, pinned flags, gate steps. Never assert the absence of a string
+   that legitimately appears. Passing assertions is necessary, not
+   sufficient: an iteration succeeds only when the candidate demonstrates
+   its assertions AND the comparison shows no significant regression; a
+   re-read alone never substitutes for the comparison.
+
+   The loop runs in `<skill>-workspace/iteration-N/eval-M/` per test case,
+   with one `eval_metadata.json` per eval carrying the prompt and
+   assertions. Create the directories as you go.
+   - **Spawn with-skill AND baseline in the same turn.** Launch every run
+     at once via `delegate_task` subagents: one with the skill path, one
+     baseline. Never run with-skill first and baselines later — they must
+     finish around the same time. Baseline means no skill at all
+     (`without_skill/outputs/`) for a new skill, and a snapshot of the old
+     version (`old_skill/outputs/`, `cp -r <skill> <workspace>/skill-snapshot/`
+     before editing) when improving one.
+   - **Draft assertions while runs progress.** Do not idle waiting for
+     notifications: write or refine the quantitative assertions, keep
+     them objectively verifiable with descriptive names, and sync them
+     into `evals/evals.json` and `eval_metadata.json`. Subjective outputs
+     get qualitative review instead — never force assertions onto them.
+   - **Capture timing per run.** Each completed subagent notification
+     carries `total_tokens` and `duration_ms`; save them at once to
+     `timing.json` in the run directory. That notification is the only
+     record — batching loses it.
+   - **Grade programmatically.** Grade each run against its assertions
+     into `grading.json`; for checkable assertions write a script and run
+     it rather than eyeballing. Then run an analyst pass over the
+     aggregate: a non-discriminating assertion passes with and without
+     the skill and tests nothing, a high-variance eval is flaky, and
+     token/time tradeoffs decide whether the skill earns its context.
+     Fix discriminating failures, revise the skill, and repeat into
+     `iteration-N+1` with fresh baseline runs. Generalize from feedback:
+     a fix tuned to overfitting the 2-3 eval prompts narrowly is useless
+     on the next prompt — when an issue is stubborn, branch to a
+     different metaphor or pattern instead of piling on rules. Review
+     is the PR; a blind A/B comparator agent is optional.
+   - **Optimize the description when triggering is off.** Keep a
+     `references/trigger-evals.md` file of realistic should-trigger and
+     should-not-trigger queries: negatives are near-misses that share
+     keywords but need a different skill, never obviously-irrelevant
+     fillers that test nothing. Split the set into train and test,
+     iterate rewrites against fresh runs, and select `best_description`
+     by test score — never train score, which overfits. The fleet runs
+     this by hand or with an agent judge; no `claude -p` loop script is
+     required.
+
 5. **Register the skill** in all three places:
    - `README.md` catalog table — one row.
    - `skills.json` — `{"name", "description", "path"}` entry.
    - `package.json` — `agents.skills` entry with the same three fields.
+
 6. **Validate locally** (see Verification), then commit per `sks-commit` and
    open the PR per `sks-pr`.
 
@@ -164,13 +242,16 @@ Every `references/*.md` in the catalog obeys:
 
 - **Non-imperative description never fires.** The description is a trigger;
   "Authoring tools for skills" is decorative. "Use when creating …" routes.
+- **Undertriggering description.** A correct but quiet description loses to
+  a pushier one: spell out the trigger contexts inside the 200-char
+  budget instead of lengthening the text.
 - **Description drift kills triggering.** After writing the body, re-read the
   description: if the body covers triggers the description omits, widen it
   (still ≤200 chars).
 - **Evals rot before they run.** Assertions must survive the final body edit;
   re-run them after the last change, in the same commit.
 - **MD013 / MD032 are the common CI failures.** Wrap at 80 columns; a list
-  needs a blank line before it — including inside `references/skill/` files.
+  needs a blank line before it — including inside `references/` files.
 - **Unregistered skill = invisible skill.** A missing `skills.json` or
   `package.json` entry ships a skill the installer never installs; grep all
   three manifests for the name before pushing.
