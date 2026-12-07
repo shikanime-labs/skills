@@ -21,66 +21,6 @@
       "path": "skills/security/sks-audit"
     },
     {
-      "name": "sks-audit-alertmanager",
-      "description": "Use when auditing active Alertmanager alerts: enumerate alertname, labels, annotations with state==active.",
-      "path": "skills/security/sks-audit-alertmanager"
-    },
-    {
-      "name": "sks-audit-ci-failures",
-      "description": "Use when sweeping CI failures across org repos in the trailing window: enumerate, dedup, file one issue per repo+workflow.",
-      "path": "skills/security/sks-audit-ci-failures"
-    },
-    {
-      "name": "sks-audit-code-security",
-      "description": "Use when running a source-code security audit: select attack classes, validate findings, report per class.",
-      "path": "skills/security/sks-audit-code-security"
-    },
-    {
-      "name": "sks-audit-cronjob-health",
-      "description": "Use when auditing CronJob health: stale lastScheduleTime, wedged active jobs, exhausted backoffLimit, and TooManyMissedTimes warnings.",
-      "path": "skills/security/sks-audit-cronjob-health"
-    },
-    {
-      "name": "sks-audit-flux",
-      "description": "Use when auditing Flux readiness across clusters: kustomization, HelmRelease, and GitRepository sync state.",
-      "path": "skills/security/sks-audit-flux"
-    },
-    {
-      "name": "sks-audit-github-security",
-      "description": "Use when auditing GitHub security alerts (code-scanning, secret-scanning, dependabot) across orgs: enumerate, dedup, file findings.",
-      "path": "skills/security/sks-audit-github-security"
-    },
-    {
-      "name": "sks-audit-host-health",
-      "description": "Use when sweeping fleet host health: disk pressure, node conditions, and capacity per host.",
-      "path": "skills/security/sks-audit-host-health"
-    },
-    {
-      "name": "sks-audit-kubernetes-events",
-      "description": "Use when harvesting Kubernetes warning events cluster-wide: record namespace, name, reason, and count per object.",
-      "path": "skills/security/sks-audit-kubernetes-events"
-    },
-    {
-      "name": "sks-audit-redteam",
-      "description": "Use when running the read-only perimeter redteam: public endpoints, Envoy routes, TLS posture, registries, and the GitHub attack surface.",
-      "path": "skills/security/sks-audit-redteam"
-    },
-    {
-      "name": "sks-audit-resource-efficiency",
-      "description": "Use when auditing resource efficiency: applicative spend versus reservations, VPA targets, per-node request arithmetic.",
-      "path": "skills/security/sks-audit-resource-efficiency"
-    },
-    {
-      "name": "sks-audit-sdlc-efficiency",
-      "description": "Use when measuring SDLC efficiency: PR cycle time, review latency, and CI queue across the org.",
-      "path": "skills/security/sks-audit-sdlc-efficiency"
-    },
-    {
-      "name": "sks-audit-workload-auth",
-      "description": "Use when auditing workload authentication failures: restartCount deltas checked for phrase-anchored auth markers in previous-container logs.",
-      "path": "skills/security/sks-audit-workload-auth"
-    },
-    {
       "name": "sks-bulk",
       "description": "Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result.",
       "path": "skills/autonomous-ai-agents/sks-bulk"
@@ -137,43 +77,8 @@
     },
     {
       "name": "sks-edit",
-      "description": "Use when a write-phase change needs authoring conventions: match the files being edited to a `sks-edit-<subject>` skill in the match table and load it.",
+      "description": "Use when a write-phase change needs authoring conventions: match edited files to a topic in the index and load its reference (TypeScript, Nix, secrets, manifests, prose, GitHub text, skills).",
       "path": "skills/software-development/sks-edit"
-    },
-    {
-      "name": "sks-edit-github-text",
-      "description": "Use when writing any GitHub text in the target org's repos — commit message, issue or PR body, discussion RFC, review or issue comment. Owns shared prose rules.",
-      "path": "skills/software-development/sks-edit-github-text"
-    },
-    {
-      "name": "sks-edit-kubernetes-manifests",
-      "description": "Use when authoring or editing Kubernetes manifests or kustomize overlays in a GitOps repo: placement, patches, generators, labels, probes, and live-cluster cross-checks.",
-      "path": "skills/software-development/sks-edit-kubernetes-manifests"
-    },
-    {
-      "name": "sks-edit-nix",
-      "description": "Use when authoring or editing Nix in an org repo: nixfmt-sorted style, single-use let bindings, no explanatory comments, YAGNI on new options.",
-      "path": "skills/software-development/sks-edit-nix"
-    },
-    {
-      "name": "sks-edit-skill",
-      "description": "Use when creating a brand-new skill or profile for a skills catalog: grounded body, evals, manifests, and ship through the dev workflow.",
-      "path": "skills/software-development/sks-edit-skill"
-    },
-    {
-      "name": "sks-edit-sops-secrets",
-      "description": "Use when editing sops-encrypted files: decrypt-and-edit workflow, re-encryption guards, and sops-nix secret plumbing.",
-      "path": "skills/software-development/sks-edit-sops-secrets"
-    },
-    {
-      "name": "sks-edit-text",
-      "description": "Use when writing or revising technical English — docs, runbooks, commits, PR and issue bodies, error messages — under ASD-STE100 Simplified Technical English rules.",
-      "path": "skills/software-development/sks-edit-text"
-    },
-    {
-      "name": "sks-edit-ts",
-      "description": "Use when writing or reviewing TypeScript: parse-don't-validate boundaries, cast-free explicit types, linear single-purpose functions, and schema-first inputs.",
-      "path": "skills/software-development/sks-edit-ts"
     },
     {
       "name": "sks-evolve",
@@ -311,7 +216,7 @@
     },
     {
       "name": "sks-review-skills",
-      "description": "Use when a diff touches catalog or repo-local skills: verify conformance to sks-edit-skill anatomy and to every applicable sks-edit-* skill for the instruction text.",
+      "description": "Use when a diff touches catalog or repo-local skills: verify conformance to the `sks-edit` skill-authoring topic anatomy and to every applicable `sks-edit` topic for the instruction text.",
       "path": "skills/software-development/sks-review-skills"
     },
     {

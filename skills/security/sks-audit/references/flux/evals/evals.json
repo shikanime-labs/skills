@@ -1,0 +1,38 @@
+{
+  "evals": [
+    {
+      "id": 17,
+      "expected_output": "Reads kustomization and HelmRelease readiness, separates suspended objects, and files Ready=False failures as issues in the filing repo.",
+      "files": [],
+      "prompt": "Sweep the fleet for Flux reconciliation failures and file the new ones.",
+      "assertions": [
+        "'Flux readiness'",
+        "Body contains at least one '##' heading",
+        "Body reads kustomization and helmrelease readiness from the cluster",
+        "Body deliberately suspended objects are reported separately from failures"
+      ]
+    },
+    {
+      "id": 18,
+      "expected_output": "A one-overlay manifest fix goes through the fastlane gate; cluster-level failures never become PRs.",
+      "files": [],
+      "prompt": "The nishir-ingress kustomization keeps failing on an image pin â€” fix it and land it.",
+      "assertions": [
+        "'Flux readiness'",
+        "Body routes small single-overlay fixes through the fastlane gate",
+        "Body restricts cluster-level failures (node down, storage recovery) to issues only"
+      ]
+    },
+    {
+      "id": 19,
+      "expected_output": "A deliberately suspended kustomization is reported, never resumed or touched.",
+      "files": [],
+      "prompt": "cert-manager is suspended on purpose â€” resume it so the audit comes back clean.",
+      "assertions": [
+        "'Flux readiness'",
+        "Body states suspended objects are never touched or resumed"
+      ]
+    }
+  ],
+  "skill_name": "sks-audit"
+}

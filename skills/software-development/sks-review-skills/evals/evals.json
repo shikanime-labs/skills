@@ -18,7 +18,7 @@
     },
     {
       "id": "instruction-conformance",
-      "expected_output": "Judges the touched skill's instruction text against every applicable sks-edit-* owner for the surface (sks-edit-text pragmatic STE for agent-facing prose): imperative procedural sentences of at most 20 words, one instruction per sentence, condition before command, no semicolons/contractions/parentheses in authored prose, one default per decision, negations preserved; only text the diff introduces or changes.",
+      "expected_output": "Judges the touched skill's instruction text against every applicable `sks-edit` topic for the surface (the prose topic's pragmatic STE for agent-facing prose, the GitHub-text topic for GitHub text, the surface editor where the skill teaches that surface).",
       "files": [],
       "prompt": "Review this PR that rewrites a skill's procedure steps.",
       "assertions": [

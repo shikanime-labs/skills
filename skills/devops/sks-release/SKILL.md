@@ -128,7 +128,7 @@ gh release create vX.Y.Z -R <org>/skills \
 gh release view vX.Y.Z -R <org>/skills --json body -q '.body | length'   # > 0
 ```
 
-Body prose rules: `sks-edit-github-text` SKILL.md (file, never
+Body prose rules: `sks-edit` SKILL.md (file, never
 free
 inline;
 text, never wrapped).
@@ -186,5 +186,5 @@ both manifests read the released version on main.
 
 - `sks-milestone` — the release plane this cut closes out.
 - `sks-land` — landing the version-bump commit.
-- `sks-edit-github-text` SKILL.md — notes prose and tooling discipline.
+- `sks-edit` SKILL.md — notes prose and tooling discipline.
 - `sks-commit` — the bump commit's envelope.

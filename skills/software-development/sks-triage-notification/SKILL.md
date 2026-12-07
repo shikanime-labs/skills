@@ -144,4 +144,4 @@ Memory-less environments skip this section.
 
 - `sks-triage` — the umbrella; repo-wide triage when a thread reveals a wider gap.
 - `sks-issue` — filing a follow-up issue surfaced by a thread.
-- `sks-edit-github-text` SKILL.md — prose mechanics for the replies.
+- `sks-edit` SKILL.md — prose mechanics for the replies.

@@ -16,7 +16,7 @@ metadata:
       - pull-requests
     related_skills:
       - sks-review
-      - sks-edit-nix
+      - sks-edit
 platforms:
   - linux
   - macos
@@ -70,4 +70,4 @@ a finding under the `sks-review` flag test.
 ## See also
 
 - `sks-review` — the core PR pass this slice supplements.
-- `sks-edit-nix` — the authoring conventions for the same repos.
+- `sks-edit` — the authoring conventions for the same repos.

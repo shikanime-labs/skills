@@ -23,7 +23,7 @@ graph LR
    Signals are the mutation source. Read-only:
    never edit memories or sessions to make a signal go away.
 2. **Decide** — select the next evolution autonomously. One signal maps to one
-   action: author a new skill (`sks-edit-skill` SKILL.md),
+   action: author a new skill (`sks-edit` SKILL.md),
    curate an existing skill or profile (`sks-curate`), run a batch catalog/profile
    refresh (`sks-selfupdate`), author a profile distribution (`sks-curate`), update
    memory, conventions (`AGENTS.md`), cron, harness, or config by their own update

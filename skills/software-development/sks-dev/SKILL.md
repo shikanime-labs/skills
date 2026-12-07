@@ -277,10 +277,10 @@ Exact shapes live in the owning skills:
 | Issue      | `sks-issue`    | stable problem statement + `- [ ]` ledger           |
 | Discussion | `sks-discussion` | RFC: context + open question; no acceptance criteria |
 | Comment    | `sks-comment`  | findings/proofs, cited evidence, one finding per comment; directed-value bar and look-back owned there |
-| PR         | `sks-pr`       | title = commit subject; body = queried repo/org template or fallback shape (`sks-edit-github-text` references/fallback-templates.md); issue link = Development metadata |
+| PR         | `sks-pr`       | title = commit subject; body = queried repo/org template or fallback shape (`sks-edit` references/github-text/fallback-templates.md); issue link = Development metadata |
 
 Prose mechanics (no-wrap, `@` escaping, full URLs, evidence style, template
-detection) are owned by ``sks-edit-github-text` SKILL.md —
+detection) are owned by ``sks-edit` SKILL.md —
 load it when drafting any of the above. A ledger item is
 command-decidable and done only once its
 check ran; close the linked issue deliberately after N-of-N verified.
@@ -295,7 +295,7 @@ When the unit writes code or docs, load `sks-edit` — the umbrella under
 `sks-edit-<subject>` skill for the files being edited; apply that skill's
 rules and its no-double-apply rules. Shared write conventions (comment
 policy, prose caps) live in
-`skills/software-development/sks-edit-text/references/comment-policy.md`.
+`skills/software-development/sks-edit/references/text/comment-policy.md`.
 
 ## Done is proven, not asserted
 
@@ -385,7 +385,7 @@ Deep recipes live in `references/`; read the file when its condition fires:
 - `references/pitfalls.md` — dual-clone discipline (skill mirror vs the
   org repo root), dirty working copies, kustomize generator-not-found,
   two `patches:` blocks, alias-in-prose, body wrapping.
-- `skills/software-development/sks-edit-sops-secrets/references/
+- `skills/software-development/sks-edit/references/sops-secrets/
   sops-manifests.md` — decrypt-editing sops files for Flux: recipient set,
   unwrapped binary, INI store traps, extension-driven format, live-config
   seeding.
