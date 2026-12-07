@@ -29,7 +29,7 @@
       "files": [],
       "prompt": "The runtime host shows DiskPressure - reclaim disk on it now.",
       "assertions": [
-        "Body: read 'references/host-health-detail.md' for sweeping, explaining a flagged host, or reclaiming disk",
+        "Body: read 'references/host-health.md' for sweeping, explaining a flagged host, or reclaiming disk",
         "Body keeps host remediation operator-side and issue-only"
       ]
     }

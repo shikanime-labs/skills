@@ -13,5 +13,22 @@ conditions rather than the summary column; a bare `kubectl get flux` noun
 errors, so use the CRD plural or the flux CLI's server-side print; fastlane
 patches target the source overlay, never rendered output.
 
-Deep-dive commands: read `references/flux-detail.md` when auditing Flux
+Deep-dive commands: read `references/flux.md` when auditing Flux
 Kustomization readiness.
+
+## Flux Readiness (deep dive)
+
+- Orgs: `shikanime-labs` and `shikanime-studio`.
+- Filing repo for fleet GitOps failures: `shikanime-labs/manifests`.
+- Fleet cluster: nishir. Kubectl context `automata` on the VM host, credentials
+  from the projected service-account volume at
+  `/var/run/secrets/kubernetes.io/serviceaccount`.
+- Each app overlay has its own Flux kustomization; rendered manifests exclude
+  certs — fastlane patches target the source overlay, never rendered output.
+- Assignee for filed issues: `yorha-operator` where eligible — always
+  (participation role).
+- Fastlane merge mechanics and receipt comment are `sks-fastlane`'s; the
+  manifests repo adds a `Signed-off-by: <committer-name>
+  <committer-email>` trailer to commit envelopes.
+- No `gotk_*` metrics series exist in this fleet: readiness comes from the
+  Kubernetes API, not metrics.

@@ -9,7 +9,7 @@ existing skill). New profile distributions under `profiles/<name>/` are
 authored the same way; registration goes in the README's Agent profiles
 section.
 
-Read `references/skill-shikanime.md` when authoring for the shikanime
+Read `references/skill.md` when authoring for the shikanime
 skills catalog; which skill families ship lives there.
 
 ## When to Use
@@ -62,7 +62,7 @@ Climb in order; stop at the first rung that holds:
      that decision in the change description; if you cannot name one,
      discard the idea. A restatement in fancier words is slop.
 2. **Does it belong here?** The catalog ships only its own families — see
-   `sks-edit` references/text-shikanime.md for the family list.
+   `sks-edit` references/text.md for the family list.
    Anything else
    is user-local, full stop.
 3. **Is it grounded?** The body must be distilled from a real execution you
@@ -111,7 +111,11 @@ Every `references/*.md` in the catalog obeys:
   paragraph; give it `##` sections whenever the file carries multiple
   topics. A short single-topic fact sheet may stay flat.
 - **Filename.** Topic-based kebab-case (`cron-sweep.md`), never host or
-  fleet names (`automata-cron.md`).
+  fleet names (`automata-cron.md`). One topic owns one file:
+  `references/<topic>.md` carries its detail as `##` sections, never
+  `<topic>-<detail>.md` fragments; sweeps are `scripts/sweep-<topic>.py`;
+  evals are `evals/<topic>.json` plus `evals/run-eval-<topic>.py`.
+  Base-level shared references keep bare names (`fleet-runtime.md`).
 - **No dated operational state.** Per-run queues, sweep logs, and dated
   resolution lists live in operational state dirs, never in committed
   skills. Evidence dates ("observed 2026-11-16") are fine.
@@ -287,3 +291,11 @@ skill appears in all three registration surfaces, and fmt/rumdl are clean.
 - `sks-adversarial` — sandbox to ground the procedure in before writing.
 - `sks-gist` — the snippet-level sibling: gist a verified one-off, promote to
   a catalog skill when reuse recurs.
+
+## Shikanime Org Conventions
+
+## Catalog families
+
+This repo (`shikanime-labs/skills`) ships exactly three families: `sks-*`
+(shikanime-studio), cloud-pi-native console, and upstream nixpkgs. Anything else
+is profile-local and never ships in this repo.

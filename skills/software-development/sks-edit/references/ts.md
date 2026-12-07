@@ -5,10 +5,10 @@ parsed into typed values once at the code's edge, types flow from schemas,
 functions are small and read top to bottom, and nothing is cast or smuggled
 through `unknown`.
 
-Scope detail lives beside this file, loaded on demand: `references/ts-nestjs.md`
-for NestJS modules and guards, `references/ts-vitest.md` for vitest with
-`mockDeep`/faker, `references/ts-zod.md` for zod schemas and env config, and
-`references/ts-cloud-pi-native-console.md` when working in the
+Scope detail lives beside this file, loaded on demand: `references/ts.md`
+for NestJS modules and guards, `references/ts.md` for vitest with
+`mockDeep`/faker, `references/ts.md` for zod schemas and env config, and
+`references/ts.md` when working in the
 cloud-pi-native/console repository.
 
 ## When to Use
@@ -54,7 +54,7 @@ cloud-pi-native/console repository.
    Comments: prohibited by default — if a comment seems needed, the code
    failed to explain itself; extract a well-named sub-function or
    variable instead. The only survivors are the closed classes in
-   `sks-edit` references/text-comment-policy.md (workaround trick,
+   `sks-edit` references/text.md (workaround trick,
    algorithm source, external service error quirk, non-obvious invariant) —
    facts unreachable from the repository, one line each.
    Check: a new function reads linearly from top to bottom and does one
@@ -126,3 +126,126 @@ npx tsc --noEmit                                      # no new errors vs trunk
 
 - `sks-review` — applies these rules as findings during review.
 - `sks-dev` — the shipping loop this content plugs into.
+
+## NestJS
+
+Load when writing or reviewing NestJS modules, controllers, or specs. These
+rules are the framework's discipline, not universal TypeScript law.
+
+## Module wiring
+
+A controller's `@UseGuards` and each service's
+  `@Inject(...KEY)` must resolve from the same module's `imports` and
+  `providers`; config factories register via
+  `ConfigModule.forFeature(factory)`. Unit specs override guards and mock
+  tokens, so missing wiring surfaces at boot, not in the suite.
+  Check: every injected token has a provider in the enclosing module.
+  An `overrideGuard`/token mock HIDES missing wiring: the suite passes
+  while boot resolves nothing. The wiring check is read-the-module, not
+  run-the-spec.
+
+## Guard tests
+
+Guard tests rot. Assertions on `__guards__` and reflect metadata
+  re-assert permission strings that never matched at HEAD. Assert the one
+  decidable check — route metadata set once — and keep `overrideGuard` only
+  because the test module needs it, or drop the test.
+
+## Vitest
+
+Load when writing or reviewing vitest specs that use `mockDeep` or faker,
+or when a fix's proof rests on a control that must go red. The first rules
+are the libraries' discipline, not universal TypeScript law.
+
+## Doubles and fixtures
+
+Doubles are `mockDeep`; fixture values come from faker, never a static
+  `const user = {...}` literal; fixtures are typed against the real
+  exported shapes, never cast; setup lives in `beforeEach` or a util, never
+  at describe scope; `mockResolvedValueOnce` sequencing replaces casts in
+  async tests — queue return values in call order.
+
+## Red controls
+
+A red control has to be red at the assertion under test. When the
+  control is "restore the original code and watch the new spec fail", the
+  original code runs PAST the new guard into reads the fixture never
+  mocked, and fails on a lookup miss (an `undefined` row → "not found")
+  instead. Complete the fixture for that path (`findFirst`, `findUnique`,
+  the relations the original reaches) until the control fails on the
+  exact defect (`promise resolved … instead of rejecting`). Instrument
+  with a temporary `console.error` at the guard — a filtered `console.log`
+  is invisible in the report and reads as "not reached".
+
+- A wrapper that rolls back or cleans up must let real failures through:
+  an error handler that swallows everything turns every test green. Prove
+  the wrapper by making one expectation fail and reading the red report.
+
+## Zod
+
+Load when writing or reviewing zod schemas or env config. These rules are
+the library's discipline, not universal TypeScript law.
+
+- Env config flows through a zod object with `.coerce`, `.default()`, and a
+  final `.transform()` that renames env keys to camelCase domain values;
+  the schema IS the edge parser of Procedure step 1.
+
+## Console TypeScript Rules
+
+Load when applying the TypeScript practices in the cloud-pi-native/console
+repository.
+
+## Where the rules come from
+
+- The no-`as` constraint is a hard review rule on `apps/server-nestjs` new
+  code. Verified removals: fixtures typed against real contract shapes made
+  three `as never` casts in `stage.controller.spec.ts` disappear with no
+  behavior change.
+- `Record<string, string>` on domain data was replaced by zod schemas in the
+  GitLab registry reader; the same pass made the module's types strict.
+
+## Repo-specific shape
+
+- The edge-parse pattern is concrete here: `ZodValidationPipe` plus exported
+  contract schemas parse HTTP input at the controller; services receive
+  typed domain values and never re-validate them.
+- Contracts export named zod schemas plus type aliases; controllers and
+  services import `SomeQuery`/`SomeBody`/`SomeResponse` types and pass the
+  exported schema to `ZodValidationPipe`.
+- Env config: `registerAs` plus a zod object; the module registers the
+  factory with `ConfigModule.forFeature(factory)` and services inject
+  `@Inject(factory.KEY)`.
+- Config transforms: `GITLAB_URL: z.string().url().transform(normalizeUrl)`
+  with `normalizeUrl = (s) => new URL(s).href.replace(/\/+$/, '')` — the
+  CodeQL ReDoS comment attached to the earlier hand-rolled regex version.
+- Frozen zod 3 graph: `apps/server` consumes zod-3 `@ts-rest` contracts, so
+  zod 4 stays isolated to `apps/server-nestjs`. Never bump zod in shared
+  packages as a drive-by.
+- `pnpm lint` is `eslint --fix`: it can auto-delete an unused import in an
+  unrelated file, which then rides into the commit. After every lint run,
+  `jj restore --from main@origin --to @ <stray-file>` and re-check
+  `jj diff -r 'main@origin..@' --stat` before pushing.
+- The full unit suite needs the app's `.env` (gitignored; copy it from the
+  main checkout) or `plugin.module.spec` dies on `DB_URL` undefined —
+  environmental, not a diff defect. The vitest e2e specs under
+  `<app>/test/` need the same file plus `E2E=1` and a live DB, and no
+  workflow exports `E2E` (grep `.github/workflows` to re-check): CI skips
+  them, so their evidence is always a local run.
+- `<app>` is `apps/backend` in a current checkout and `apps/server-nestjs`
+  in an older one — `ls apps` before reusing a path from an older note.
+- Realigning an old PR: grep the current shared packages for existing
+  types/schemas first — a PR-local interface re-declaring an existing
+  `@cpn-console/shared` type is a review finding. Keep tests in the repo's
+  proven pattern (`Test.createTestingModule` plus token `useValue` mocks),
+  and keep old behavior only where it matches live parity — verify against
+  the legacy source in `apps/server/src/resources/*/business.ts`.
+- Before renaming a method, grep the whole tree for the OLD symbol name
+  (service + spec files in the same grep): renames land in both, and a
+  missed spec reference surfaces only as a vitest suite-load failure.
+- A behavior-parity claim on legacy display logic ("the frontend faked this
+  row before X existed") must be checked with `git log -S '<literal>' --
+  <path>` before repeating it in a PR body or to the user — the construct
+  often predates or postdates the era it is attributed to, and the
+  archaeology changes the correct edit.
+- `apps/server` is frozen: never modernize its TypeScript, including bug
+  fixes.

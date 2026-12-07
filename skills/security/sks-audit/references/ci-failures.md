@@ -20,5 +20,19 @@ when precision matters; `--log-failed` returns empty while sibling jobs still
 run, so fall back to `gh api repos/<repo>/actions/jobs/<id>/logs`;
 `--limit 100` silently truncates bigger orgs, so page with `--paginate`.
 
-Deep-dive commands: read `references/ci-failures-detail.md` when a required
+Deep-dive commands: read `references/ci-failures.md` when a required
 check is red and the fix is not obvious.
+
+## CI Failures (deep dive)
+
+- Orgs: `shikanime-labs` and `shikanime-studio`.
+- Failures file in the repo where they failed; assignee `yorha-operator`
+  where eligible — always (participation role).
+- Console quirk (`cloud-pi-native/console`): push branches touching only
+  `apps/server` run no CI — re-arm with
+  `gh workflow run workflow-continuous-integration.yml --ref <branch>`.
+- Draft-PR CI skips are normal on machines (`nix`/`skaffold` jobs skip draft
+  PRs; `gh pr ready <n>` arms them) — not failures.
+- Renovate PR checks belong to `sks-maintenance` (`references/renovate.md`);
+  drop them here.
+- Fastlane merge mechanics and receipt comment are `sks-fastlane`'s.
