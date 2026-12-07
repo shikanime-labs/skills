@@ -4,7 +4,7 @@ description:
   "Use when a write-phase change needs authoring conventions: match edited
   files to a topic in the index and load its reference (TypeScript, Nix,
   secrets, manifests, prose, GitHub text, skills)."
-version: 0.4.0
+version: 0.4.1
 author: Automata
 license: Apache-2.0
 metadata:
