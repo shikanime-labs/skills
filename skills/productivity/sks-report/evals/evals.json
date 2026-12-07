@@ -1,0 +1,147 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Emits the session-reply block: H1 title, objective summary ending in the status word, Result, Evidence, References — and hands the follow-ups to the clarify prompt instead of a Next Steps section.",
+      "files": [],
+      "prompt": "The sweep over all 14 org repos just finished — give me the wrap-up.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Body decides the block's form by destination: a session reply renders Result, Evidence and References, and the clarify prompt carries the Next Steps",
+        "Body restricts the status word to 'DONE', 'PARTIAL', 'BLOCKED', 'FAILED'",
+        "Body treats pasted command output or a URL as the Evidence",
+        "Result is a checkpoint of the definition of done, one checkbox per item, and unchecked items carry the reason",
+        "A landing loop's Result checkpoints the landing gates: CI green, head pinned, merge state read back",
+        "Body reads every Reference link back before the block ships",
+        "Body keeps the References header and writes 'None.' when none"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Lands the block at the right destination for an issue-tied loop, keeping the Next Steps section because the destination is written.",
+      "files": [],
+      "prompt": "Wrap up the root-cause loop on the flaky e2e spec and tell me where the finding lands.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "Body routes an issue report to an issue comment, a PR report to the body tail, a delegated child report to the task summary, and a report with nothing landed to the session reply",
+        "Body requires Next Steps on a written destination to name every acceptance item that did not land, and 'BLOCKED' to carry a recovery path as the first Next Step"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "The skill keeps its end-of-loop scope routing: starting work is sks-dev territory, and a mid-loop progress note is not a report. One report per loop, at the end.",
+      "files": [],
+      "prompt": "Start implementing the suspended-project flag migration.",
+      "assertions": [
+        "Frontmatter 'name' equals the directory basename 'sks-report'",
+        "Body states one report per loop, at the end",
+        "Body forbids mid-loop progress notes"
+      ]
+    },
+    {
+      "id": 4,
+      "expected_output": "Ends on the clarify tool with the Next Steps folded into the prompt: one choice per step, pinned identifiers, recommended first, overflow in prose, free-text row preserved.",
+      "files": [],
+      "prompt": "The batch loop just wrapped with two pending follow-ups — close it out and tell me what to run next.",
+      "assertions": [
+        "On a session reply the clarify prompt is the Next Steps section, not a second copy of it",
+        "Each choice is phrased as the action with its pinned identifiers, the recommended step first",
+        "Body caps the choices at four and keeps overflow in prose",
+        "Body leaves the free-text row so the operator can steer anywhere else",
+        "Nothing left ends the loop without a prompt",
+        "Body requires the handoff to be the tool call, not prose"
+      ]
+    },
+    {
+      "id": 5,
+      "expected_output": "Routes to the artifact scale: materializes both snapshots from git rather than reading changelogs, states the counting rule and exclusions, picks the last tag carrying the old shape as the baseline and justifies it, and builds a before/after ledger whose reading column is supported by the numbers.",
+      "files": [],
+      "prompt": "Our team spent ten months moving the backend from a custom Fastify server to NestJS. Write up what we actually gained from it.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "Body routes the durable report to 'references/artifact.md'",
+        "Body requires materializing both states and forbids changelogs or release notes as a source",
+        "Body requires the baseline to be the last tag carrying the old shape, with the choice justified",
+        "Body requires the counting scope and its exclusions to be declared before measuring",
+        "Body requires each gain to be a mechanism with evidence rather than an adjective"
+      ]
+    },
+    {
+      "id": 6,
+      "expected_output": "Routes to the artifact scale and demands a real costs section quoting the project's own documented deltas, rejecting adjectives as gains.",
+      "files": [],
+      "prompt": "The report reads like a sales pitch — everything is an improvement. Make it worth reading for someone who has to maintain the thing.",
+      "assertions": [
+        "Body rejects adjectives as gains and requires a mechanism with evidence",
+        "Body requires the costs section to be written before the verdict",
+        "Body states that a gains-only report is incomplete rather than clean",
+        "Body names 'references/artifact.md' as the owner of the ledger shape and failure modes",
+        "Body routes this work to the artifact scale rather than the block scale"
+      ]
+    },
+    {
+      "id": 7,
+      "expected_output": "Routes the delivery check to the artifact reference: a self-contained file, verified by rendering and reading the render, with the render procedure and failure modes owned by references/artifact.md.",
+      "files": [],
+      "prompt": "Ship it as something I can send to the platform team and open on a plane.",
+      "assertions": [
+        "Body routes the artifact's render check and failure modes to 'references/artifact.md'",
+        "Body names the render check as part of the artifact procedure",
+        "Body states the rule under both scales: every claim names the file or command behind it",
+        "Body routes the durable document to the artifact scale rather than the block scale"
+      ]
+    },
+    {
+      "id": 8,
+      "expected_output": "Near-miss: 'wrap up' plus a status vocabulary is the block scale, not the artifact. The skill fires, but renders the block — not a multi-section report with a ledger.",
+      "files": [],
+      "prompt": "Wrap up the deploy I just finished — what landed, what's still blocked, and where's the handoff?",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "Body routes loop closure to the block and states that an artifact nobody asked to check is a status block with padding",
+        "The scale table routes an ended loop with a knowing reader to 'Block'",
+        "Body states that when in doubt the block wins"
+      ]
+    },
+    {
+      "id": 9,
+      "expected_output": "Near-miss: a wrong result after an upgrade with an unknown cause is root-causing, not reporting. The skill does not fire; sks-investigate owns the defect loop, and an artifact only follows once the cause is known.",
+      "files": [],
+      "prompt": "This query started returning wrong rows after the upgrade — figure out why.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "Body routes defect root-causing to 'sks-investigate' rather than claiming the loop",
+        "Body frames the post-mortem as an artifact written over an already-known root cause",
+        "Body states that a report written over a guess documents the guess"
+      ]
+    },
+    {
+      "id": 10,
+      "expected_output": "Recounts a suspicious figure in the unit the caption names before changing it, and states the counting unit explicitly so a reader recounting in another unit can reconcile.",
+      "files": [],
+      "prompt": "That chart says 24 routing blocks but I only count 23 proxy_pass lines in the file — the number looks inflated to me.",
+      "assertions": [
+        "Body warns that a suspicious number must be re-derived in the caption's unit before being corrected",
+        "Body states that recounting in the wrong unit makes a true number look wrong",
+        "Body requires every ledger row to be re-derivable from the two snapshots by a reader",
+        "Body routes the counting unit and exclusions to 'references/artifact.md'"
+      ]
+    },
+    {
+      "id": 11,
+      "expected_output": "Reads the register reference for a multi-source block, writes every cited figure into a register file, and guards each figure against the SUMMARY line before assembling.",
+      "files": [],
+      "prompt": "Close out the fan-out across six child workspaces and give me the aggregate block.",
+      "assertions": [
+        "Body routes a block citing three or more sources or parallel children to 'references/block.md'",
+        "Body requires re-querying every figure rather than writing the block from carried state",
+        "Body requires the register file to be truncated before a run so every line is from one pass",
+        "Body anchors each guard to the register's SUMMARY line",
+        "Body treats a register shorter than the DoD walk as a failed run"
+      ]
+    }
+  ],
+  "skill_name": "sks-report"
+}

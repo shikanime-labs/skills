@@ -48,7 +48,7 @@ extraction, the directed-value bar, look-back loop, update/rectification
   announce — release notes, announcements, summaries, docs intros —
   passes through `sks-humanize` before delivery: strip the AI tells,
   restore a human voice. Every skill's end-of-loop final message runs
-  the same pass through `sks-tldr`. Technical instructions stay under
+  the same pass through `sks-report`. Technical instructions stay under
   `sks-edit`.
 - **Terse, conclusion first**: lead with the conclusion, back it with cited
   evidence, stop. Never wrap an aside in parentheses — prose, bullets, or
@@ -157,7 +157,7 @@ writing rules below apply to every comment posted through it.
 
 ## Report blocks land in artifacts
 
-When a loop lands something and `sks-tldr` fires, paste the report block
+When a loop lands something and `sks-report` fires, paste the report block
 into the artifact the loop touched — PR body tail or closing-issue
 comment — and keep the chat copy short. A report block posted only to
 chat is status narration: the handoff must outlive the chat scroll. When
@@ -226,7 +226,7 @@ color — pasted command output is the usual leak vector.
 
 `sks-commit`, `sks-issue`, `sks-pr`, `sks-discussion` — surface owners.
 `sks-dev` — drafting invariants (lifecycle-level).
-`sks-tldr` — emits the report block this skill routes into artifacts;
+`sks-report` — emits the report block this skill routes into artifacts;
 prose style inside the report sections lives here, not there.
 
 ## Shikanime Org Conventions

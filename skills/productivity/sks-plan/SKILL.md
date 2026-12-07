@@ -22,7 +22,7 @@ metadata:
       - sks-project
       - sks-iterate
       - sks-dev
-      - sks-tldr
+      - sks-report
       - sks-context
 platforms:
   - linux
@@ -196,7 +196,7 @@ new milestone; triage → converge → issue → board still apply.
    `clearProjectV2ItemFieldValue` with `projectId` = the PROJECT node id
    and `itemId` = the ITEM id — swapping the two fails NOT_FOUND.
 
-8. **Close the planning loop** with the report block (`sks-tldr`) and
+8. **Close the planning loop** with the report block (`sks-report`) and
    hand execution to `sks-iterate`.
 
 ## Pitfalls
@@ -253,4 +253,4 @@ carry this plan's values, and the report block names the hand-off to
 - `sks-project` — the board the plan loads.
 - `sks-iterate` — the loop that consumes the plan.
 - `sks-dev` — the unit lifecycle each card runs.
-- `sks-tldr` — the report block that closes the planning loop.
+- `sks-report` — the report block that closes the planning loop.
