@@ -4,7 +4,7 @@ description:
   "Use when auditing fleet or org health: security alerts, redteam, CI
   failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
   audits — dedup, file findings, fastlane fixes."
-version: 1.2.0
+version: 1.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -34,6 +34,8 @@ metadata:
       - sks-audit-sdlc-efficiency
       - sks-audit-code-security
       - sks-audit-resource-efficiency
+      - sks-audit-cronjob-health
+      - sks-audit-workload-auth
       - tailscale-k8s-egress
 platforms:
   - linux
@@ -121,21 +123,17 @@ deep-dive references:
 | SDLC efficiency | `sks-audit-sdlc-efficiency` |
 | Source-code security audit | `sks-audit-code-security` |
 | Resource efficiency | `sks-audit-resource-efficiency` |
+| CronJob health | `sks-audit-cronjob-health` |
+| Workload authentication failures | `sks-audit-workload-auth` |
 
 ## Fleet runtime
 
-- Never pin a proxy into a script or cron without a liveness check: the
-  legacy `HTTP(S)_PROXY=http://127.0.0.1:8899` DoH/pin bridge is retired
-  — strip `:8899` pins on sight and run bare (a `NO_PROXY` var alone is
-  harmless). With any proxy env set, kubectl against `*.ts.net` dies
-  with a misleading `no A record for …ts.net` unless
-  `NO_PROXY="127.0.0.1,localhost,.ts.net,100.64.0.0/10"`. If egress or
-  DNS actually dies, diagnose the resolver leg node-side per
-  `tailscale-k8s-egress` — do not resurrect scratch proxies.
-- Alertmanager and vmselect reads through the kubectl svc-proxy are dead
-  on this fleet (`services/proxy` Forbidden, `:8481` proxy BadRequest);
-  org-level `/orgs/<org>/<type>/alerts` endpoints 404 with the current
-  token — sweep per repo instead. Working vantages and fallbacks:
+- Proxy pins: never pin a proxy into a script or cron without a
+  liveness check; strip `:8899` pins on sight and run bare.
+  Detail: `references/fleet-runtime.md`.
+- Dead vantages (svc-proxy Forbidden/BadRequest, org endpoints
+  404): sweep per repo; working vantages and fallbacks in
+  `references/fleet-runtime.md` and
   `references/monitoring-reads.md`.
 - Sweep-script and `gh` CLI traps (silent zero-sweeps, JSON shapes, cron
   approval blocks, secret scrubbing) and stale-branch remediation
