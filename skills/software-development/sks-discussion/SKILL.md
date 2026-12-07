@@ -28,7 +28,7 @@ platforms:
 Pre-issue RFC (lifecycle **discussion → issue → issue comments → PR**, see
 `sks-dev`): converge on the problem, then derive the issue
 (`sks-issue`) and link back — do NOT keep solving here. Prose rules (English
-only, `@` escaping, no-wrap) are owned by ``sks-edit-github-text` SKILL.md.
+only, `@` escaping, no-wrap) are owned by ``sks-edit` SKILL.md.
 
 For shikanime-org specifics (discussion surfaces), read
 `references/shikanime.md` when operating in a shikanime org. For
@@ -104,7 +104,7 @@ milestone, or project surface — labels + category are the whole metadata set.
 
 ## See also
 
-- `sks-edit-github-text` SKILL.md — prose rules this skill delegates.
+- `sks-edit` SKILL.md — prose rules this skill delegates.
 - `sks-issue` — derive the issue once converged.
 - `sks-discussion-triage` — triage, lifecycle routing, closure.
 - `sks-plan` — decomposes the converged direction into a milestone.

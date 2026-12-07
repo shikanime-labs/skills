@@ -34,7 +34,7 @@ One small report block closes every work loop. Parallel loops means the
 operator reads N reports in one sitting; the block keeps that scan cheap.
 
 Prose style inside the sections is owned by
-`sks-edit-github-text` SKILL.md. This skill owns the sections
+`sks-edit` SKILL.md. This skill owns the sections
 and the destination.
 
 ## When to Use
@@ -210,4 +210,4 @@ written destination.
 - `sks-async` — fan-out; the child contract returns this block.
 - `sks-investigate` — the finding plus proposal fills the block.
 - `sks-bulk` — N/M batch reporting; the aggregation rule.
-- `sks-edit-github-text` SKILL.md — prose rules inside the sections.
+- `sks-edit` SKILL.md — prose rules inside the sections.

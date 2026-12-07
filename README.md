@@ -119,18 +119,6 @@ what a skill operates on — see Categorization in
 | --- | --- |
 | `sks-adversarial` | Use when probing uncertain results in a disposable sandbox — large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change. |
 | `sks-audit` | Use when auditing fleet or org health - security alerts, redteam, CI failures, alerting, Flux readiness, Kubernetes events, SDLC efficiency: read the surface, dedup, file findings, fastlane fixes. |
-| `sks-audit-alertmanager` | Use when auditing active Alertmanager alerts: enumerate alertname, labels, annotations with state==active. |
-| `sks-audit-ci-failures` | Use when sweeping CI failures across org repos in the trailing window: enumerate, dedup, file one issue per repo+workflow. |
-| `sks-audit-code-security` | Use when running a source-code security audit: select attack classes, validate findings, report per class. |
-| `sks-audit-cronjob-health` | Use when auditing CronJob health: stale lastScheduleTime, wedged active jobs, exhausted backoffLimit, and TooManyMissedTimes warnings. |
-| `sks-audit-flux` | Use when auditing Flux readiness across clusters: kustomization, HelmRelease, and GitRepository sync state. |
-| `sks-audit-github-security` | Use when auditing GitHub security alerts (code-scanning, secret-scanning, dependabot) across orgs: enumerate, dedup, file findings. |
-| `sks-audit-host-health` | Use when sweeping fleet host health: disk pressure, node conditions, and capacity per host. |
-| `sks-audit-kubernetes-events` | Use when harvesting Kubernetes warning events cluster-wide: record namespace, name, reason, and count per object. |
-| `sks-audit-redteam` | Use when running the read-only perimeter redteam: public endpoints, Envoy routes, TLS posture, registries, and the GitHub attack surface. |
-| `sks-audit-resource-efficiency` | Use when auditing resource efficiency: applicative spend versus reservations, VPA targets, per-node request arithmetic. |
-| `sks-audit-sdlc-efficiency` | Use when measuring SDLC efficiency: PR cycle time, review latency, and CI queue across the org. |
-| `sks-audit-workload-auth` | Use when auditing workload authentication failures: restartCount deltas checked for phrase-anchored auth markers in previous-container logs. |
 | `sks-async` | Use when splitting multi-unit work into parallel, isolated jj workspaces (depth-tree fan-out) and landing as independent plain `gh pr` merges. |
 | `sks-bulk` | Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result. |
 | `sks-comment` | Use when reading, writing, updating, or moderating comments on issues, PRs, or discussions: cross-surface extraction, the directed-value bar, the look-back loop, and update/rectification routing. |
@@ -145,14 +133,7 @@ what a skill operates on — see Categorization in
 | `sks-discussion` | Use when opening an RFC Discussion in the target org as the pre-issue stage: converge on the problem, then derive the issue. |
 | `sks-discussion-triage` | Use when triaging an existing org discussion: category, body shape, Q&A answer, and conversion to an issue. |
 | `sks-evolve` | Use when evolving the agent substrate without a hand-named target: mine experience for signals, evolve skills, profiles, memory, conventions, cron, or config, and repeat the fitness loop. |
-| `sks-edit` | Use when a write-phase change needs authoring conventions: the umbrella under `skills/software-development/` routes to the matching `sks-edit-<subject>` skill. |
-| `sks-edit-github-text` | Use when writing any GitHub text in the target org's repos — commit message, issue or PR body, discussion RFC, review or issue comment. Owns shared prose rules. |
-| `sks-edit-kubernetes-manifests` | Use when authoring or editing Kubernetes manifests or kustomize overlays in a GitOps repo: placement, patches, generators, labels, probes, and live-cluster cross-checks. |
-| `sks-edit-nix` | Use when authoring or editing Nix in an org repo: nixfmt-sorted style, single-use let bindings, no explanatory comments, YAGNI on new options. |
-| `sks-edit-skill` | Use when creating a brand-new skill or profile for a skills catalog: grounded body, evals, manifests, and ship through the dev workflow. |
-| `sks-edit-sops-secrets` | Use when editing sops-encrypted files: decrypt-and-edit workflow, re-encryption guards, and sops-nix secret plumbing. |
-| `sks-edit-text` | Use when writing or revising technical English — docs, runbooks, commits, PR and issue bodies, error messages — under ASD-STE100 Simplified Technical English rules. |
-| `sks-edit-ts` | Use when writing or reviewing TypeScript: parse-don't-validate boundaries, cast-free explicit types, linear single-purpose functions, and schema-first inputs. |
+| `sks-edit` | Use when a write-phase change needs authoring conventions: match edited files to a topic in the index and load its reference (TypeScript, Nix, secrets, manifests, prose, GitHub text, skills). |
 | `sks-gc` | Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, and stale merged branches on GitHub remotes. |
 | `sks-gist` | Use when a verified command, script, config, or output would be retyped or re-derived later — publish it as a gist for DRY reuse and link it from the artifact that motivated it. |
 | `sks-hypothesis` | Use when a goal rests on an unproven belief before any planning: state the hypothesis, run the experiment, record the verdict, and hand only confirmed outcomes to sks-plan. |
@@ -184,7 +165,7 @@ what a skill operates on — see Categorization in
 | `sks-review` | Use when reviewing code, a diff, or a PR — including unattended org-repo reviews: core PR pass here; surface slices for nixpkgs, NixOS modules, and catalog skills. |
 | `sks-review-nixpkgs` | Use when reviewing an upstream NixOS/nixpkgs PR: build every changed package with nixpkgs-review and check the diff against nixpkgs conventions. |
 | `sks-review-nixos-modules` | Use when reviewing a NixOS-module repo PR (knix, machines, manifests class): file-relative path literals, stub-module claims, sops recipients. |
-| `sks-review-skills` | Use when a diff touches catalog or repo-local skills: verify conformance to sks-edit-skill anatomy and to every applicable sks-edit-* skill for the instruction text. |
+| `sks-review-skills` | Use when a diff touches catalog or repo-local skills: verify conformance to the `sks-edit` skill-authoring topic anatomy and to every applicable `sks-edit` topic for the instruction text. |
 | `sks-selfupdate` | Use when the whole skills catalog needs the curate, land, and resync pass: audit every skill, curate the defects, ship one PR, resync local Hermes agents. |
 | `hermes-agent-overrides` | Runtime fixes for Hermes Agent on the automata fleet host. |
 

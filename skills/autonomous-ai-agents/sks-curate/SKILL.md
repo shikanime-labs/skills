@@ -42,7 +42,7 @@ is to make that procedure sharper and cheaper to load.
 - "Curate the catalog before shipping the next batch of skills."
 - A review found the skill wordy, redundant, or drifting from the procedure.
 
-Don't use for authoring a brand-new skill (`sks-edit-skill` SKILL.md);
+Don't use for authoring a brand-new skill (`sks-edit` SKILL.md);
 curation starts from an existing `SKILL.md`.
 
 ## How a skill earns its keep
@@ -247,7 +247,7 @@ Flip the curating PR's board card to `Done` (`sks-project`).
 - `docs/agent-workflow.md` — load when deciding which skill owns a change or
   when curating a skill that other skills point at.
 - `sks-selfupdate` — orchestrates curation → dev-workflow → local resync.
-- `sks-edit-skill` SKILL.md — authoring a new skill
+- `sks-edit` SKILL.md — authoring a new skill
 (curation starts from an existing one).
 - `sks-dev` — the loop curation changes ship through.
 - `sks-review` — review lens that often flags skills worth curating.

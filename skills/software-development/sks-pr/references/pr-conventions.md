@@ -13,10 +13,10 @@ body carries the procedure.
 3. **Body** — no fixed shape in this skill: query the repo for a PR
    template and use whatever GitHub presents — repo `.github/`, then the
    org `.github` repo (probe and fetch owned by
-   `sks-edit-github-text` SKILL.md). Template found → fill every section it
+   `sks-edit` SKILL.md). Template found → fill every section it
    defines, keep its headings verbatim, and leave checklist boxes unchecked
    (`- [ ]`) for the human author. No template at any location → the
-   fallback shape in `sks-edit-github-text`
+   fallback shape in `sks-edit`
    references/fallback-templates.md. Content rules regardless
    of shape: the commit is the source of truth — restate its rationale, do
    NOT invent new; the issue link is NOT a body line — it is Development
@@ -24,7 +24,7 @@ body carries the procedure.
    (`sks-pr-triage` step 5). NEVER borrow the issue side's shape — that
    leak is a defect; reject and rewrite before opening. All prose rules —
    free text no-wrap, no formatter runs, `@` escaping, `#N` for standalone
-   refs, Mermaid — are owned by `sks-edit-github-text` SKILL.md;
+   refs, Mermaid — are owned by `sks-edit` SKILL.md;
    load it when writing the body.
    - Two template rules hold even without loading the reference: (1) the
      probe covers BOTH locations — the repo's `.github/` and the org

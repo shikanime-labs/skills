@@ -49,7 +49,7 @@ repo, never assume.
 
 Prose mechanics for the message (free-text body, full URLs in `Related:`,
 one clean trailer block, no formatter runs) are owned by
-`sks-edit-github-text` SKILL.md. This skill owns the commit-specific
+`sks-edit` SKILL.md. This skill owns the commit-specific
 shape:
 
 - **Subject casing**: sentence case — first word capitalized, the rest lowercase
@@ -61,7 +61,7 @@ shape:
   subfunction or named intermediate instead; a comment passes only the
   unreachable-fact bar (workaround trick, algorithm source, external
   service error quirk, non-obvious invariant) in
-  `skills/software-development/sks-edit-text/references/comment-policy.md`. One
+  `skills/software-development/sks-edit/references/text/comment-policy.md`. One
   trailer ALWAYS, by default:
   `Co-authored-by: Automata <automata@shikanime.studio>`. One logical fix per
   commit. Subject ≤ 72 chars — GitHub's `messageHeadline` truncates the first
@@ -235,7 +235,7 @@ test "$(jj log -r @- --no-graph -T 'description.first_line().len()')" -le 72
 ```
 
 Catalog SKILL.md files are gated by `nix fmt` (MD013, 80 columns) — the
-exception to the never-format rule that `sks-edit-github-text` states for
+exception to the never-format rule that `sks-edit` states for
 GitHub bodies. When an edit changes a line's length:
 
 - Rewrap the WHOLE paragraph in one pass, each line under 80 by character
@@ -259,7 +259,7 @@ lint does not catch a `NameError` on the hit path.
 
 ## See also
 
-- `sks-edit-github-text` SKILL.md — prose mechanics this skill delegates.
+- `sks-edit` SKILL.md — prose mechanics this skill delegates.
 - `sks-pr` — PR title/body derived from this commit (source of truth).
 - `sks-dev` — branch discipline this feeds into.
 - cloud-pi-native commitlint rules (English conventional commits,

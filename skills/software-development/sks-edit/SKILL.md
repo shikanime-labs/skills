@@ -1,9 +1,10 @@
 ---
 name: sks-edit
 description:
-  "Use when a write-phase change needs authoring conventions: match the files
-  being edited to a `sks-edit-<subject>` skill in the table below and load it."
-version: 0.3.0
+  "Use when a write-phase change needs authoring conventions: match edited
+  files to a topic in the index and load its reference (TypeScript, Nix,
+  secrets, manifests, prose, GitHub text, skills)."
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -14,13 +15,6 @@ metadata:
       - conventions
       - identification
     related_skills:
-      - sks-edit-ts
-      - sks-edit-nix
-      - sks-edit-text
-      - sks-edit-github-text
-      - sks-edit-skill
-      - sks-edit-sops-secrets
-      - sks-edit-kubernetes-manifests
       - sks-dev
 platforms:
   - linux
@@ -30,36 +24,36 @@ platforms:
 
 # Authoring Umbrella
 
-`sks-edit` routes a write-phase change (see `sks-dev`) to the matching
-authoring skill under `skills/software-development/`. Match the files being
-edited to the table below, load the matched `sks-edit-<subject>` skill, and
-apply its rules. If several rows match, prefer the most specific.
+`sks-edit` is a knowledge-base skill: this body carries the routing
+index, and each authoring surface lives in one topic file under
+`references/`. Match the files being edited to the table below, load
+the matched topic file, and apply its rules. If several rows match,
+prefer the most specific.
 
-## Identify the authoring skill (match table)
+## Identify the authoring topic (match table)
 
-| File / trigger | Skill |
+| File / trigger | Topic file |
 | --- | --- |
-| `.ts` / `.tsx` under `apps/` or a shared package | `sks-edit-ts` |
-| `.nix` in a flake / module / devshell | `sks-edit-nix` |
-| New skill / profile under `skills/` | `sks-edit-skill` |
-| `secrets/*.enc.*`, `*.enc.env`, `*.enc.conf` | `sks-edit-sops-secrets` |
-| Kubernetes manifests, `kustomization.yaml`, overlays, `Deployment` / `STS` | `sks-edit-kubernetes-manifests` |
-| Docs, runbooks, commit / PR / issue body (STE prose), error messages | `sks-edit-text` |
-| GitHub issue / PR / comment body, review threads | `sks-edit-github-text` |
+| `.ts` / `.tsx` under `apps/` or a shared package | `references/ts.md` |
+| `.nix` in a flake / module / devshell | `references/nix.md` |
+| New skill / profile under `skills/` | `references/skill.md` |
+| `secrets/*.enc.*`, `*.enc.env`, `*.enc.conf` | `references/sops-secrets.md` |
+| Kubernetes manifests, `kustomization.yaml`, overlays, `Deployment` / `STS` | `references/kubernetes-manifests.md` |
+| Docs, runbooks, commit / PR / issue body (STE prose), error messages | `references/text.md` |
+| GitHub issue / PR / comment body, review threads | `references/github-text.md` |
 
 Do not double-apply: if a `.nix` module emits YAML (`sopsFile`,
-`secretGenerator`), it is Nix-only — the generated YAML is
-`sks-edit-kubernetes-manifests`'s surface, not a second edit. If a secret
-file is consumed by a Nix `sopsFile`, the Nix side uses `sks-edit-nix` and
-the secret edit uses `sks-edit-sops-secrets` — two distinct files, two
-distinct skills.
+`secretGenerator`), it is Nix-only — the generated YAML belongs to the
+Kubernetes manifests topic (`references/kubernetes-manifests.md`), not a
+second edit. If a secret file is consumed by a Nix `sopsFile`, the Nix
+side uses `references/nix.md` and the secret edit uses
+`references/sops-secrets.md` — two distinct files, two distinct topics.
 
 ## Shared references
 
 The comment policy (comment bar, prose caps) and the shikanime org map live
-in the base skill `sks-edit-text` — siblings point at them as
-`sks-edit-text` references/comment-policy.md and
-`sks-edit-text` references/shikanime.md.
+in the prose topic: `references/text/comment-policy.md` and
+`references/text/shikanime.md`. Topic files point at them from there.
 
 ## See also
 
@@ -67,8 +61,8 @@ in the base skill `sks-edit-text` — siblings point at them as
 
 ## Verification
 
-No standalone command: each `sks-edit-<subject>` skill carries its own
-verification block; this skill only routes to it.
+No standalone command: each topic file carries its own verification
+block; this skill only routes to it.
 
 ## evals routing
 

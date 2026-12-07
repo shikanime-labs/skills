@@ -62,13 +62,13 @@
     },
     {
       "id": "route-surfaces",
-      "expected_output": "sks-audit-alertmanager â€” the umbrella routes each surface to its sks-audit-\u003csurface\u003e skill.",
+      "expected_output": "The umbrella routes each surface to its topic file under references/.",
       "prompt": "Which skill do I load to sweep Alertmanager alerts on the fleet?",
       "assertions": [
-        "Body routes Alertmanager alerts to `sks-audit-alertmanager`",
-        "Body routes Flux readiness to `sks-audit-flux`",
-        "Body routes source-code security audit to `sks-audit-code-security`",
-        "Body routes CI failures to `sks-audit-ci-failures`"
+        "Body routes Alertmanager alerts to `references/alertmanager.md`",
+        "Body routes Flux readiness to `references/flux.md`",
+        "Body routes source-code security audit to `references/code-security.md`",
+        "Body routes CI failures to `references/ci-failures.md`"
       ]
     }
   ],
