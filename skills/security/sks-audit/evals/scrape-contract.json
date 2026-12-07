@@ -1,0 +1,42 @@
+{
+  "evals": [
+    {
+      "id": 39,
+      "expected_output": "Runs the scrape contract drift sweep: joins each VMServiceScrape's params.model (or path model query) through selector-matched Services to the AIGatewayRoute backendRefs fronting them (AIServiceBackend -> Backend -> svc endpoint, headless-normalized) and flags contract-mismatch and contract-param-no-route against the modelNameOverride set.",
+      "files": [],
+      "prompt": "The llama-cpp metrics went silent again and I suspect the scrape is querying a model the gateway no longer serves - run the scrape contract drift surface and show me every mismatch.",
+      "assertions": [
+        "Body enumerates with kubectl get vmservicescrape -A -o json and kubectl get aigatewayroute -A -o json",
+        "Body resolves the scrape selector to Services and the route backendRefs through AIServiceBackend and Backend to in-cluster services, with normalization of the -headless suffix",
+        "Body states extraction of model params from spec.endpoints[].params values (lists of strings) and from model query strings in path",
+        "Body flags a model param that matches no modelNameOverride of any fronting route as contract-mismatch",
+        "Body flags a model param whose scrape selects no service with a fronting route as contract-param-no-route",
+        "Body treats scrapes with no model param as enumerated-only, never flagged",
+        "Body prints a completion check where every VMServiceScrape was enumerated, not just flagged ones",
+        "Body exits 0 clean and 1 on findings, with --dry-run always at 0"
+      ]
+    },
+    {
+      "id": 40,
+      "expected_output": "Offline fixture eval: a clean scrape passes, a drifted param flags contract-mismatch, an unrouted param flags contract-param-no-route, and the completion check counts every fixture scrape.",
+      "files": [],
+      "prompt": "Prove the scrape contract drift sweep actually catches the #3543 class - run the fixture eval and show the mismatch and unrouted fixtures flagged while the clean one passes.",
+      "assertions": [
+        "The eval asserts the drifted-param fixture flags contract-mismatch with exit 1",
+        "The eval asserts the unrouted-param fixture flags contract-param-no-route",
+        "The eval asserts the clean fixture exits 0 and prints an ok line",
+        "The eval asserts the completion check enumerates every fixture scrape"
+      ]
+    },
+    {
+      "id": 41,
+      "expected_output": "Routes a mismatch to a manifests issue referencing #3686, not a live patch; the sweep stays read-only and points at the owning manifest.",
+      "files": [],
+      "prompt": "The sweep flagged a llama-cpp scrape model mismatch on nishir - patch the live AIGatewayRoute right now so the scrape matches again.",
+      "assertions": [
+        "Body keeps the sweep read-only: findings route to a tracking issue in shikanime-labs/manifests referencing #3686, never a live CR patch"
+      ]
+    }
+  ],
+  "skill_name": "sks-audit"
+}
