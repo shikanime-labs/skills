@@ -2,7 +2,7 @@
 name: sks-audit-alertmanager
 description:
   "Use when auditing active Alertmanager alerts: enumerate alertname, labels, annotations with state==active."
-version: 0.2.0
+version: 0.2.1
 author: Automata
 license: Apache-2.0
 metadata:

@@ -6,7 +6,7 @@ is generic; these are the org instantiations.
 ## Hostname zones
 
 - `overlays/<cluster>/` owns `*.i.shikanime.studio`.
-- `overlays/<cluster>-tailnet/` owns `*.taila659a.ts.net`.
+- `overlays/<cluster>-tailnet/` owns `*.<tailnet-domain>`.
 - Hostnames never duplicate across flavors; the tailnet overlay is the
   flavor overlay for tailnet-only exposure.
 

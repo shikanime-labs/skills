@@ -10,8 +10,7 @@ output rules on top of the generic procedure in SKILL.md.
   `--head cloud-pi-native:<branch>`. With `jj`, track the bookmark:
   `jj bookmark track <branch> --remote=origin`.
 - **Author identity** —
-  `William Phetsinorath <william.phetsinorath-open@interieur.gouv.fr>`,
-  SSH-signed.
+  `<org-author-name> <org-author-email>`, SSH-signed.
 - **Artifact language** — review comments and verdict in **French**; use
   `references/review-output-fr.md` templates; no `(...)` in headings.
 - **Conventional commits** — enforced by commitlint + husky; 7 prefixes.

@@ -18,7 +18,7 @@ it goes stale the next day.
 - telsha APFS (#3445).
 - CominBuildFailed/DeployStale (#3475/#3415/#3416).
 - matrix-discord-media pod-network SLO page (#3433).
-- matrix.taila659a.ts.net pod-network SLO page (#3482).
+- `matrix.<tailnet-domain>` pod-network SLO page (#3482).
 - VPA admission ErrImagePull on fushi when its resolver times out
   (#3480).
 - NFD worker fushi Unauthorized crashloop (#3481).
