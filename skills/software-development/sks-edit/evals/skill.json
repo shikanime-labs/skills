@@ -49,14 +49,14 @@
     },
     {
       "id": 4,
-      "expected_output": "Ships evals/run-eval.sh driving the python sweep in stages to EVAL PASS with trap cleanup, deterministic logic only under scripts/.",
+      "expected_output": "Ships evals/run-eval-<topic>.py driving the python sweep in stages to EVAL PASS with finally cleanup, deterministic logic only under scripts/.",
       "files": [],
       "prompt": "Prove the new CronJob health audit surface actually flags a wedged schedule - run its synthetic reproduction eval end to end.",
       "assertions": [
         "'Skill Authoring'",
-        "Body requires every audit surface to ship 'evals/run-eval.sh' printing 'EVAL PASS'.",
-        "Body keeps deterministic logic in python under 'scripts/'; 'evals/run-eval.sh' only orchestrates.",
-        "Body requires the runner to clean up its fixtures via 'trap cleanup EXIT'.",
+        "Body requires every audit surface to ship 'evals/run-eval-<topic>.py' printing 'EVAL PASS'.",
+        "Body keeps all logic in python under 'scripts/'; the runner is an 'evals/run-eval-<topic>.py' file.",
+        "Body requires the runner to clean up its fixtures in a 'finally' block with 'shutil.rmtree'.",
         "Body drives 'scripts/*.py' in stages from the runner."
       ]
     }

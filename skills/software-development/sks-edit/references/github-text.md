@@ -209,10 +209,6 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
 
 ## Verification
 
-`evals/run-eval-github-text.sh` runs the mutualized procedure (`scripts/verify-
-topic.sh`: rumdl, eval-schema and pointer checks over `evals/github-text.json`)
-before these checks.
-
 Re-read the stored body/message after every write:
 
 ```bash
