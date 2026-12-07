@@ -20,7 +20,7 @@ extraction, the directed-value bar, look-back loop, update/rectification
 
 - **Language**: per the org's convention; org specifics (the shikanime
   family's English-everywhere rule and the French console twin) live in
-  `references/github-text-shikanime.md`.
+  `references/github-text.md`.
 - **Free text, never wrapped**: GitHub bodies and messages render as-is.
   Never insert hard line breaks at a column width; write natural paragraphs,
   a blank line separates them. NEVER run `nix fmt` / `mdformat` over a body
@@ -128,7 +128,7 @@ add headings it lacks. Typed issue forms (`.yml` files under `ISSUE_TEMPLATE/`)
 render each field's label as a heading — fill them; cross-check the form's
 `labels:` against `gh label list` before passing a label; `blank_issues_enabled:
 false` forbids bypassing the form. No template at any location →
-`references/github-text-fallback-templates.md` in this directory.
+`references/github-text.md` in this directory.
 
 Machines-class repos ship no PR/issue template at repo, org, or docs level.
 Probe once per repo to confirm, then build bodies from `references/github-
@@ -168,9 +168,9 @@ wins over the earlier claim.
 ## Org envelope
 
 - Language per the org's convention; org-specific language rules live in
-  `references/github-text-shikanime.md`. - Agent-assisted commits and squash
+  `references/github-text.md`. - Agent-assisted commits and squash
   merges carry exactly ONE org co-author trailer (the value is an org fact — for
-  shikanime, read `references/github-text-shikanime.md`); never a self `Co-
+  shikanime, read `references/github-text.md`); never a self `Co-
   authored-by:`, never a duplicate `Signed-off-by:`. - `Signed-off-by: <user>`
   only where a hook/ruleset requires DCO — detect per repo; hooks always win. -
   Repo-enforced overrides (gitlint, commitlint, PR templates) beat every default
@@ -228,3 +228,120 @@ color — pasted command output is the usual leak vector.
 `sks-dev` — drafting invariants (lifecycle-level).
 `sks-tldr` — emits the report block this skill routes into artifacts;
 prose style inside the report sections lives here, not there.
+
+## Shikanime Org Conventions
+
+## Language
+
+- English everywhere in the shikanime family, including commit titles.
+- French artifacts belong to the cpn (cloud-pi-native) family only — the
+  console repo is the French twin, out of family scope.
+
+## Commit envelope
+
+- Agent-assisted commits and squash merges carry exactly ONE co-author
+  trailer: `Co-authored-by: Automata <automata@shikanime.studio>`.
+- DCO: gitlint CC1 enforces `Signed-off-by` on the `manifests` and `skills`
+  repos; hooks always win over the defaults.
+- Working doctrine: long-term solutions over short-term fixes — fix the root
+  cause, never land a tactical patch that accrues debt. No hard SLA
+  constraints: correctness and durability outrank turnaround time; take the
+  time to do it properly.
+
+## Fallback Body Shapes (no Template Found)
+
+Use ONLY when both template probes are empty — the repo `.github/` and the
+org `.github` repo (see the SKILL.md section "Templates: query, then
+conform"). A template found at either level always wins over these shapes;
+never merge a
+template with them.
+
+## PR body
+
+````markdown
+# Why
+
+<Why now: the drift/risk/pain this closes — one short paragraph.>
+
+## What
+
+<One-line summary, then bullet the delivered scope.>
+
+## Verification
+
+<The exact proving command or check and its outcome. `none` only when
+nothing runs (docs, comments).>
+
+## References
+
+Related: <commits/specs/changelogs proving the solution>
+````
+
+The issue link is Development metadata (`addCloseIssueReferences`,
+`sks-pr-triage` step 5), never a body line.
+
+## Issue body
+
+````markdown
+# Problem
+
+<Problem statement: what is wrong, reproduction steps, affected version,
+impact.>
+
+## Acceptance
+
+- [ ] <each item phrased so a command can decide it>
+
+## References
+
+<Docs, linked issues/PRs, commits, changelogs, specs.>
+````
+
+Keep the body a stable problem statement; findings and candidate solutions
+go in comments. The PR body never borrows the issue shape and vice versa.
+Prose rules: this skill's SKILL.md.
+
+## Fallback PR Body (Machines-Class Repos)
+
+Use when the template probe finds no template at repo, org, and docs
+level. Fill every field, keep the order, keep the prose under ~15 lines.
+
+## Rules
+
+Rules baked into the shape:
+
+- One subject per PR; `Closes #N` resolves exactly one issue.
+- Evidence fences paste REAL gate output captured from your own run,
+  never a paraphrase or an elided-looking line — a fabricated gate line
+  defeats the block.
+- `Related:` carries all sibling refs comma-separated under one label;
+  standalone `#N` refs render rich, do not substitute bare URLs.
+- No parenthetical asides; exactly one org co-author trailer (see
+  `references/github-text.md`).
+
+## Template
+
+---
+
+Closes #<issue>
+
+<One paragraph, conclusion first: what changed, why it is the right
+shape. Cite the upstream default or consumer fact that pins any value
+the diff sets.>
+
+<Optional one-sentence note when the commit folds in mechanical changes
+(sorts, fmt passes): state what was folded and paste the value-identity
+proof, e.g. a rendered-config deep-compare verdict.>
+
+Evidence — gates on head `<head sha>`:
+
+```text
+$ nix eval --raw .#<first gate path>
+<real pasted output>
+$ nix eval --raw .#<second gate path>
+<real pasted output>
+```
+
+Related: #<related issue>, #<related PR>
+
+Co-authored-by: Automata <automata@shikanime.studio>

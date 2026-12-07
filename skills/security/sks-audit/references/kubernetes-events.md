@@ -13,5 +13,20 @@ the event object rotates, so `count` is current pressure rather than lifetime
 totals; cluster-level failures (node down, storage recovery, volume trouble)
 are issue-only, never a PR from an audit run.
 
-Deep-dive commands: read `references/kubernetes-events-detail.md`
+Deep-dive commands: read `references/kubernetes-events.md`
 when harvesting warning events fleet-wide.
+
+## Kubernetes Warning Events (deep dive)
+
+- Orgs: `shikanime-labs` and `shikanime-studio`.
+- Filing repo for fleet findings: `shikanime-labs/manifests`.
+- Fleet cluster: nishir. Kubectl context `automata` on the VM host, credentials
+  from the projected service-account volume at
+  `/var/run/secrets/kubernetes.io/serviceaccount`.
+- Assignee for filed issues: `yorha-operator` where eligible — always
+  (participation role).
+- Fastlane merge mechanics and receipt comment are `sks-fastlane`'s; the
+  manifests repo adds a `Signed-off-by: <committer-name>
+  <committer-email>` trailer to commit envelopes.
+- Longhorn volume pressure is a known recurring class: volume-level trouble is
+  issue-only, never a fastlane patch.

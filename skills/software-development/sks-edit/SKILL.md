@@ -4,7 +4,7 @@ description:
   "Use when a write-phase change needs authoring conventions: match edited
   files to a topic in the index and load its reference (TypeScript, Nix,
   secrets, manifests, prose, GitHub text, skills)."
-version: 0.5.1
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -55,8 +55,8 @@ side uses `references/nix.md` and the secret edit uses
 ## Shared references
 
 The comment policy (comment bar, prose caps) and the shikanime org map live
-in the prose topic: `references/text-comment-policy.md` and
-`references/text-shikanime.md`. Topic files point at them from there.
+in the prose topic: `references/text.md` and
+`references/text.md`. Topic files point at them from there.
 
 ## See also
 
