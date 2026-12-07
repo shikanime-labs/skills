@@ -18,7 +18,7 @@ OUT=.scratch/register.txt
 # one line per figure, each re-queried at write time
 gh pr view "$PR" --json mergedAt,mergeCommit \
   --jq '"merged=\(.mergedAt // "null")"' >> "$OUT"
-git show "HEAD:$PATH" | grep -m1 '^version:' \
+git show "HEAD:$FILE_PATH" | grep -m1 '^version:' \
   | sed 's/^/version=/' >> "$OUT"
 gh api "repos/$ORG/$REPO/milestones/$N" \
   --jq '"milestone_state=\(.state)"' >> "$OUT"

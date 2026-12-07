@@ -62,10 +62,10 @@
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-report'",
         "Body routes the durable report to 'references/artifact.md'",
-        "Body forbids describing the change from changelogs or release notes and requires materializing both snapshots",
-        "Body requires the baseline to be the last tag carrying the old shape and the choice to be justified",
+        "Body requires materializing both states and forbids changelogs or release notes as a source",
+        "Body requires the baseline to be the last tag carrying the old shape, with the choice justified",
         "Body requires the counting scope and its exclusions to be declared before measuring",
-        "Body requires a ledger with a reading column whose claim the two number columns support"
+        "Body requires each gain to be a mechanism with evidence rather than an adjective"
       ]
     },
     {
@@ -74,24 +74,23 @@
       "files": [],
       "prompt": "The report reads like a sales pitch — everything is an improvement. Make it worth reading for someone who has to maintain the thing.",
       "assertions": [
-        "Body rejects adjectives as gains and requires a mechanism with a file, symbol, or command as evidence",
+        "Body rejects adjectives as gains and requires a mechanism with evidence",
         "Body requires the costs section to be written before the verdict",
-        "Body names concrete cost classes: the test maintenance bill, lost strictness, a dropped middleware, a stale environment variable",
-        "Body reads the project's own architecture docs back as the source of open deltas",
-        "Body states that a gains-only report is incomplete rather than clean"
+        "Body states that a gains-only report is incomplete rather than clean",
+        "Body names 'references/artifact.md' as the owner of the ledger shape and failure modes",
+        "Body routes this work to the artifact scale rather than the block scale"
       ]
     },
     {
       "id": 7,
-      "expected_output": "Treats the deliverable as a self-contained single file, then verifies it by rendering and reading the render at more than one scroll offset, and reports which screenshots were read.",
+      "expected_output": "Routes the delivery check to the artifact reference: a self-contained file, verified by rendering and reading the render, with the render procedure and failure modes owned by references/artifact.md.",
       "files": [],
       "prompt": "Ship it as something I can send to the platform team and open on a plane.",
       "assertions": [
-        "Body requires a single self-contained file with inline CSS and SVG and no external asset or CDN font",
-        "Body requires reading the render as an image at more than one scroll offset before delivery",
-        "Body names table-layout: fixed with an explicit colgroup as the fix for collapsed columns",
-        "Body distinguishes a citation hyperlink from a load-bearing dependency",
-        "Body states which screenshots were read rather than claiming visual verification"
+        "Body routes the artifact's render check and failure modes to 'references/artifact.md'",
+        "Body names the render check as part of the artifact procedure",
+        "Body states the rule under both scales: every claim names the file or command behind it",
+        "Body routes the durable document to the artifact scale rather than the block scale"
       ]
     },
     {
@@ -125,9 +124,9 @@
       "prompt": "That chart says 24 routing blocks but I only count 23 proxy_pass lines in the file — the number looks inflated to me.",
       "assertions": [
         "Body warns that a suspicious number must be re-derived in the caption's unit before being corrected",
-        "Body states that proxy_pass lines and location blocks give different totals for the same file",
-        "Body requires the caption to name the counting unit",
-        "Body requires every ledger row to be re-derivable from the two snapshots by a reader"
+        "Body states that recounting in the wrong unit makes a true number look wrong",
+        "Body requires every ledger row to be re-derivable from the two snapshots by a reader",
+        "Body routes the counting unit and exclusions to 'references/artifact.md'"
       ]
     },
     {
