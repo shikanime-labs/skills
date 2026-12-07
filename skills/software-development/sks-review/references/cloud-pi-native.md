@@ -12,7 +12,7 @@ output rules on top of the generic procedure in SKILL.md.
 - **Author identity** —
   `<org-author-name> <org-author-email>`, SSH-signed.
 - **Artifact language** — review comments and verdict in **French**; use
-  `references/review-output-fr.md` templates; no `(...)` in headings.
+  `references/review.md` templates; no `(...)` in headings.
 - **Conventional commits** — enforced by commitlint + husky; 7 prefixes.
 - **Release notes** — consumer-only (Features/Bug Fixes/Docs); drop
   CI/infra/refactor/internal.
@@ -29,7 +29,7 @@ output rules on top of the generic procedure in SKILL.md.
   Prisma multi-file schema, env override chain, NestJS conditional
   enablement).
 - Line-level checklist and per-area pitfalls:
-  `references/review-procedure.md`, `references/pitfalls.md`
+  `references/review.md`, `references/pitfalls.md`
   (Playwright/Docker, env chain, Prisma schema drift, `@ts-rest`
   client/server sync, token-hash CodeQL false positive, migration-sync
   regression).

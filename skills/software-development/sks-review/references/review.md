@@ -1,0 +1,196 @@
+# Review Doctrine (Independent Verdict)
+
+The reviewer never verifies its own work. Two layers, both fail-closed:
+
+1. **Self-review checklist** (the agent that wrote the diff) — a fast pre-scan
+   before an independent pass. Caught issues are fixed by the author, not the
+   reviewer.
+2. **Independent reviewer subagent** — a delegation child (`delegate_task` on
+   Hermes; harness mapping: `sks-async/references/harness-delegation.md`)
+   with ONLY the diff + scan results. No shared context. Returns JSON;
+   unparseable = FAIL.
+
+## Self-review checklist
+
+- [ ] No hard-coded secrets, API keys, credentials (see `security-scan.md`)
+- [ ] Input validation at trust boundaries
+- [ ] SQL/queries parameterized; no f-string/`.format` interpolation
+- [ ] File ops validate paths (no traversal)
+- [ ] External calls have error handling (I/O, network, DB)
+- [ ] No leftover debug `print`/`console.log`
+- [ ] No commented-out code
+- [ ] Tests live with the owning unit (config in config specs, transport in
+      client specs, domain in service specs); names describe behavior/ownership
+- [ ] No AI-marker comments; commit/license/Nix/Go conventions honored
+- [ ] Auth/JWT bound to client+audience; JWKS has timeout + cache strategy
+
+## Independent reviewer contract
+
+Dispatch with the diff inline and the static-scan results. Fail-closed rules:
+
+- `security_concerns` non-empty -> `passed` must be false
+- `logic_errors` non-empty -> `passed` must be false
+- diff unparseable -> `passed` must be false
+- only `passed=true` when BOTH lists empty
+
+```json
+{
+  "passed": true,
+  "security_concerns": [],
+  "logic_errors": [],
+  "suggestions": [],
+  "summary": "one-sentence verdict"
+}
+```
+
+SECURITY (auto-FAIL): hard-coded secrets, backdoors, data exfiltration, shell
+injection, SQL injection, path traversal, `eval()`/`exec()` on user input,
+`pickle.loads()`, obfuscated commands.
+
+LOGIC ERRORS (auto-FAIL): wrong conditional, missing error handling for
+I/O/network/DB, off-by-one, race conditions, code contradicts intent.
+
+SUGGESTIONS (non-blocking): missing tests, style, performance, naming.
+
+## Verdict mapping
+
+`passed` + no blocking -> the human approves. Any blocking -> `REQUEST_CHANGES`.
+The agent posts the review; it never clicks approve/merge on its own authority
+beyond what `sks-pr-resolve` permits.
+
+## Modèles de Revue
+
+Pour les dépôts dont les artefacts de review sont en français. Pas de `(...)`
+dans les titres. Chaque constat est posté en commentaire inline sur SA ligne
+(revue unique via l'API), pas en un seul gros commentaire. Voir
+`references/inline-comments.md` pour les commandes `gh api`.
+
+### Corps de la revue (2-3 phrases max + éloge)
+
+```markdown
+**Verdict :** Changements demandés | Approuvé | Commentaire
+
+<2-3 phrases : synthèse du changement, son effet sur la santé du code, et un
+point positif précis (pourquoi c'est bien).>
+```
+
+### Commentaire inline (un par constat, sur sa ligne)
+
+```markdown
+[🔴 Bloquant] <problème>. Suggestion : <correctif>. [🟠 Important] <problème>.
+[🟡 Nit] <préférence de style>. [⚪ Suggestion] <amélioration optionnelle>. [✨
+Éloge] <bonne pratique — pourquoi.>
+```
+
+### Message de commit suggéré (si commitlint rejette)
+
+```markdown
+Message de commit suggéré :
+
+    fix(<scope>): <description impérative, minuscule, <= 72 car>
+
+    <corps optionnel : pourquoi, pas quoi>
+```
+
+L'auteur amende sa branche (`jj describe` / rebase) ; le réviseur ne pousse
+jamais.
+
+<!-- Legacy block-comment template (local review summary only):
+
+## Revue de code — <titre court>
+
+**Verdict :** Changements demandés | Approuvé | Commentaire
+
+### 🔴 Bloquant (à corriger avant fusion)
+- **<chemin:fichié:ligne>** — <problème>. Suggestion : <correctif>.
+-->
+
+```markdown
+## Revue de code — <titre court>
+
+**Verdict :** Changements demandés | Approuvé | Commentaire
+
+### 🔴 Bloquant (à corriger avant fusion)
+
+- **<chemin:fichié:ligne>** — <problème>. Suggestion : <correctif>.
+
+### 🟠 Important
+
+- **<chemin:fichié:ligne>** — <problème>.
+
+### 🟡 Nit (style)
+
+- **<chemin:fichié:ligne>** — <préférence de style>.
+
+### ⚪ Suggestion
+
+- **<chemin:fichié:ligne>** — <amélioration optionnelle>.
+
+### 📚 Note pédagogique
+
+- <point de connaissances pour l'auteur>.
+
+### ✨ Points positifs
+
+- <ce qui est bien fait>.
+
+### Vérifications effectuées
+
+- [ ] Branche depuis `origin`
+- [ ] Auteur : identité de l'org (cf. conventions d'org)
+- [ ] `pnpm test` (vitest) vert
+- [ ] Conventions : commits conventionnels, pas de commentaire marqueur IA
+- [ ] Contrats `@ts-rest` synchronisés client/serveur
+- [ ] Schéma Prisma + migration cohérents
+- [ ] Pas de secret dans le diff (`.env` ignoré)
+- [ ] SonarQube Quality Gate passed (`gh pr checks <N>` — 0 new issues)
+```
+
+### Règles de ton
+
+- Questions plutôt que commandes ; suggestions plutôt que mandates.
+- Séparer ce que les linters/CI attrapent de ce que la revue humaine doit voir.
+- En cas de doute (PR draft) : `--comment` plutôt que `--request-changes`.
+
+### Publication du verdict
+
+```bash
+# Changements demandés
+gh pr review <N> --request-changes --body "Voir commentaire ci-dessus."
+# Approuvé
+gh pr review <N> --approve --body "Revue OK, pas de point bloquant."
+# Commentaire simple
+gh pr review <N> --comment --body "Quelques suggestions non bloquantes."
+```
+
+## Console Review Procedure Detail (Phases 2 & 3)
+
+Cloud-pi-native console checkpoints. Load when reviewing a console PR; see
+`references/cloud-pi-native.md` for the full org rules.
+
+### Phase 2 — High-level architecture checklist
+
+Run against `references/console-architecture.md`:
+
+- resource 3-file pattern
+- hook lifecycle
+- plugin module augmentation
+- Prisma multi-file schema
+- env override chain
+- NestJS conditional enablement
+
+Flag any deviation from these patterns.
+
+### Phase 3 — Line-by-line checklist
+
+- Strict TS
+- vue-dsfr usage
+- BigInt permission bitmasks
+- `@ts-rest` contract changes (stay in `packages/shared`, keep client/server in
+  sync)
+- secret hygiene (`.env` gitignored)
+- no AI-marker comments
+- conventional commit prefixes: `feat|fix|chore|docs|refactor|revert|build`
+
+Per-area pitfalls: see `references/console-architecture.md` and
+`references/pitfalls.md`.

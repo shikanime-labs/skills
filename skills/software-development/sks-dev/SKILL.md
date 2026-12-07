@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   plain gh pr merge or direct push."
-version: 0.10.11
+version: 0.11.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -379,7 +379,7 @@ Deep recipes live in `references/`; read the file when its condition fires:
   no `--json` on create, no `--head-ref`, head-branch immutability,
   credential-helper account split, `-R` inside jj workspaces, inline review
   comment payloads.
-- `references/cloud-pi-native-core.md` — working in
+- `references/cloud-pi-native.md` — working in
   `shikanime-labs/cloud-pi-native-core` (Alchemy v2 library; NOT the
   cloud-pi-native/console repo): commit envelope, gates, Renovate shape.
 - `references/pitfalls.md` — dual-clone discipline (skill mirror vs the

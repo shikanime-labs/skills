@@ -3,7 +3,7 @@
 Review an issue before anyone acts on it: read the claim, verify
 it against the repo, cross-check related issues and PRs, and
 comment qualifying findings on the issue. Issues take comments,
-not verdicts — `references/pr-review.md` owns verdicts. Reports
+not verdicts — `references/pr.md` owns verdicts. Reports
 only — never edit labels, bodies, or state without being asked.
 
 ## Scope
@@ -17,8 +17,8 @@ until checked (below) — never restate it as fact in a comment.
 
 Before commenting on validity or novelty, search the repo's
 issues and PRs by changed file paths, symbols, and the subject
-keyphrase — search syntax and the older-gh fallback:
-`references/issue-cross-check.md`. Verify a recurring bug's
+keyphrase — search syntax and the older-gh fallback are in the
+Issue Cross-Check section below. Verify a recurring bug's
 reported root cause against the code, not the symptom the issue
 names. Do not re-flag a tradeoff a closed issue already
 accepted. Cite an open issue that covers the same change. If the
@@ -57,3 +57,15 @@ Done when the cross-check search was discharged (results cited
 or an empty result stated), every comment finding qualifies
 under the Flag test, and each posted comment was read back on
 the issue.
+
+## Issue Cross-Check
+
+Search syntax for step 1b in `SKILL.md`. Load when running the
+issue cross-check.
+
+Search by changed file paths, symbols, and the subject keyphrase
+(`gh issue list -R <org>/<repo> --state all --search
+"<symbol or path>" --limit 10` — current gh accepts `--state all`;
+only if an older gh rejects it, fall back to `gh api
+"search/issues?q=repo:<org>/<repo>+<terms>"` or run the list
+twice, open then closed, and merge).

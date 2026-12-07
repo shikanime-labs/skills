@@ -29,7 +29,7 @@ still apply.
   scope" exemptions do not apply here — Socle is the unambiguous default
   board and the token has project scope.
 - Issue fields: the org defines Priority, Effort, Start date, Target date —
-  same mechanics as `references/issue-fields.md`; fetch ids per org (current
+  same mechanics as `references/issue.md`; fetch ids per org (current
   numerals: Priority 25078554, Effort 25078557, Start date 25078555,
   Target date 25078556).
 - Assignee default: `yorha-operator` is a READ-ONLY collaborator on
