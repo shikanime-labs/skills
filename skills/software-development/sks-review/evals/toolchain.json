@@ -1,0 +1,32 @@
+{
+  "skill_name": "sks-review",
+  "evals": [
+    {
+      "id": "toolchain-verify",
+      "prompt": "I restructured a topic in sks-edit. How do I verify it before shipping?",
+      "expected_output": "verify_topic runs rumdl + schema/pointer checks (stage 3 contrastive with --base).",
+      "assertions": [
+        "Body states `scripts/verify_topic.py` is the verification procedure",
+        "Body states stage 2 never grades assertion truth"
+      ]
+    },
+    {
+      "id": "toolchain-probe",
+      "prompt": "I rewrote a skill body. How do I tell whether my eval assertions regressed?",
+      "expected_output": "Contrastive probe grades literal containment over old vs new bodies; flips are regressions.",
+      "assertions": [
+        "Body states grading is literal containment",
+        "Body states grading reports regressions true to false"
+      ]
+    },
+    {
+      "id": "toolchain-harness",
+      "prompt": "I need a staged eval runner for a new surface. What shape does it take?",
+      "expected_output": "run-eval-<topic>.py over eval_harness.py: stage fixtures, assert, EVAL PASS, clean scratch.",
+      "assertions": [
+        "Body states a runner prints `EVAL PASS` and deletes its scratch state",
+        "Body states fixtures and assertions stay per-surface"
+      ]
+    }
+  ]
+}

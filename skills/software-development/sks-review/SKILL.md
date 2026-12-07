@@ -4,7 +4,7 @@ description:
   "Use when reviewing code, a diff, a PR, or an issue — including
   unattended org-repo reviews: route by surface to the PR, issue,
   nixpkgs, NixOS-module, or catalog-skill topic."
-version: 0.13.0
+version: 0.13.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -132,23 +132,21 @@ posting findings.
 
 ## Toolchain
 
-The shared Python verification machinery lives here
-(`scripts/probe.py`, `scripts/verify_topic.py`,
-`scripts/eval_harness.py`): deterministic checks need no
-judgement, assertions are judge-graded by design, and staged
-runners print `EVAL PASS` and clean up scratch state.
+The shared Python verification machinery lives in `scripts/` —
+the scripts are the entrypoint; the references are their
+contracts. Deterministic checks need no judgement, assertions are
+judge-graded by design, and staged runners print `EVAL PASS` and
+clean up scratch state.
 
-| Need | Topic |
-| --- | --- |
-| Verify a topic before shipping | `references/verify.md` |
-| Grade assertions across a rewrite | `references/probe.md` |
-| Write a staged eval runner | `references/harness.md` |
+| Need | Entrypoint | Contract |
+| --- | --- | --- |
+| Verify a topic before shipping | `scripts/verify_topic.py` | `references/toolchain.md` |
+| Grade assertions across a rewrite | `scripts/probe.py` | `references/toolchain.md` |
+| Write a staged eval runner | `scripts/eval_harness.py` | `references/toolchain.md` |
 
 The probe grades literal containment to detect regressions
 between revisions; whether prose satisfies its assertions stays
-a judgement call (`references/probe.md`). Route by need: topic
-verification to `references/verify.md`, contrastive grading to
-`references/probe.md`, staged runners to `references/harness.md`.
+a judgement call.
 
 ## Verification
 
