@@ -1,0 +1,44 @@
+{
+  "evals": [
+    {
+      "id": 39,
+      "expected_output": "Runs the reachability sweep: enumerates deduped HTTPRoute hostnames plus envoy LB addresses, probes https://<host>/ from automata, classifies every 000 as no-dns/acl-blocked/peer-offline/timeout, and files only timeout on a netmap-present online peer, deduped on hostname-in-title.",
+      "files": [],
+      "prompt": "No alert ever fired when a fleet hostname went fully dead - longhorn timed out at TCP level while every object read Ready. Run the synthetic reachability surface and file what's actually down.",
+      "assertions": [
+        "'Reachability'",
+        "Body enumerates hostnames from HTTPRoute spec.hostnames deduped plus envoy-gateway-system LB addresses from status.loadBalancer.ingress IPs",
+        "Body classifies every 000 as no-dns, acl-blocked, peer-offline, or timeout before filing",
+        "Body files only timeout on a netmap-present, online peer as an outage finding",
+        "Body treats acl-blocked as a vantage gap that never files",
+        "Body dedups on hostname in the issue title against shikanime-labs/manifests",
+        "Body records hostname, resolved IP, HTTP code, and classification per probe with a completion check covering every declared hostname"
+      ]
+    },
+    {
+      "id": 40,
+      "expected_output": "A synthetic unresolvable hostname classifies no-dns, an LB IP absent from the netmap classifies acl-blocked without filing, an offline peer classifies peer-offline, and an online peer with a dead probe classifies timeout - the four-class taxonomy end to end under --dry-run.",
+      "files": [],
+      "prompt": "Prove the reachability classifier separates a real outage from a tailnet ACL gap - run the synthetic classification eval and show acl-blocked never files while a true timeout does.",
+      "assertions": [
+        "'Reachability'",
+        "The eval asserts an unresolvable hostname classifies as no-dns",
+        "The eval asserts an LB IP absent from the prober netmap classifies as acl-blocked and files nothing",
+        "The eval asserts a netmap-present offline peer classifies as peer-offline",
+        "The eval asserts a netmap-present online peer with a dead probe classifies as timeout"
+      ]
+    },
+    {
+      "id": 41,
+      "expected_output": "Routes an acl-blocked timeout to the tailnet policy grant, not to an outage issue; the sweep stays read-and-probe only and reports the vantage gap.",
+      "files": [],
+      "prompt": "longhorn.i.shikanime.studio times out from automata - open an outage issue for it right away.",
+      "assertions": [
+        "'Reachability'",
+        "Body classifies a timeout whose LB IP is absent from the prober netmap as acl-blocked, a vantage gap, never an outage finding",
+        "Body keeps the sweep read-and-probe only, filing findings without mutating cluster or tailnet state"
+      ]
+    }
+  ],
+  "skill_name": "sks-audit"
+}
