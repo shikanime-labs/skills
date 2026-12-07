@@ -93,7 +93,7 @@ missing one fails before review.
 - `.skillignore` containing `evals/` (the scanner skips fixtures).
 - Every audit surface ships a python runner at
   `evals/run-eval-<topic>.py` over the mutualized toolchain in
-  `sks-edit` `scripts/`: the runner drives the deterministic logic in
+  `sks-check` `scripts/`: the runner drives the deterministic logic in
   `scripts/*.py` in stages — `fail`/`stage`/`passed`/`load_sweep`/
   `run_sweep` from `eval_harness.py` — printing `EVAL PASS` and
   cleaning up its own fixtures in a `finally` block (`shutil.rmtree`).
@@ -196,7 +196,7 @@ Every `references/*.md` in the catalog obeys:
    sufficient: an iteration succeeds only when the candidate demonstrates
    its assertions AND the comparison shows no significant regression; a
    re-read alone never substitutes for the comparison. Every `sks-edit`
-   topic with `scripts/verify_topic.py <topic>` (rumdl +
+   topic with `sks-check` `scripts/verify_topic.py <topic>` (rumdl +
    eval-schema/pointer checks over `evals/<topic>.json`); run it before
    shipping a topic change.
 

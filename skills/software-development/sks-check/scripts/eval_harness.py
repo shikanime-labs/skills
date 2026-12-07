@@ -1,6 +1,6 @@
 """Shared harness for synthetic-reproduction evals.
 
-Owned by the sks-edit skill topic (the skill-creator toolchain). A
+Owned by the sks-check skill (the shared testing toolchain). A
 per-surface runner imports fail/stage/passed/load_sweep/run_sweep from
 here and keeps only its fixtures, synthetic targets, and assertions.
 """

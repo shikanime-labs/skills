@@ -4,7 +4,7 @@ description:
   "Use when a write-phase change needs authoring conventions: match edited
   files to a topic in the index and load its reference (TypeScript, Nix,
   secrets, manifests, prose, GitHub text, skills)."
-version: 0.6.0
+version: 0.6.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -30,7 +30,7 @@ index, and each authoring surface lives in one topic file under
 the matched topic file, and apply its rules. If several rows match,
 prefer the most specific.
 
-Verify a topic with `scripts/verify_topic.py <topic>` (rumdl +
+Verify a topic with `sks-check` `scripts/verify_topic.py <topic>` (rumdl +
 eval-schema/pointer checks); run it before shipping a topic change.
 
 ## Identify the authoring topic (match table)
