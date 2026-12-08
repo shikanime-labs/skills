@@ -1,4 +1,5 @@
 {
+  "skill_name": "sks-cron",
   "evals": [
     {
       "id": 1,
@@ -36,6 +37,16 @@
         "Body shows run-time python resolution deriving the venv path from 'command -v hermes'",
         "Body requires the failure branch to print even when stdout is non-empty",
         "Body requires hand-running the wrapper once to verify silence on green and a FAILED line on forced failure"
+      ]
+    },
+    {
+      "id": 4,
+      "expected_output": "Routes the request away from sks-cron: a cluster CronJob belongs to the manifests surface, not the Hermes cron store, and the skill's When to Use section draws that boundary.",
+      "files": [],
+      "prompt": "Set up a nightly Kubernetes CronJob in knix that rotates the Loki logs.",
+      "assertions": [
+        "Body's When to Use section excludes kube CronJobs in the cluster",
+        "Body distinguishes the Hermes cron store in jobs.json from the cluster CronJob surface"
       ]
     }
   ]
