@@ -23,7 +23,6 @@ metadata:
       - sks-commit
       - sks-pr
       - sks-converge
-      - sks-context
 platforms:
   - linux
   - macos

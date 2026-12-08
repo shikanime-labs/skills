@@ -22,7 +22,6 @@ metadata:
       - sks-investigate
       - sks-dev
       - sks-release
-      - sks-context
       - sks-comment
 platforms:
   - linux

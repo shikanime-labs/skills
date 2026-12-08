@@ -22,7 +22,6 @@ metadata:
       - sks-pr-resolve
       - sks-land
       - sks-pr
-      - sks-context
       - sks-edit
 platforms:
   - linux

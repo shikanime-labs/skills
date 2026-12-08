@@ -36,11 +36,6 @@
       "path": "skills/software-development/sks-commit"
     },
     {
-      "name": "sks-context",
-      "description": "Use when working in a target org's repos: the ecosystem map, environment facts, and shared assumptions every workflow skill builds on.",
-      "path": "skills/productivity/sks-context"
-    },
-    {
       "name": "sks-converge",
       "description": "Use when a jj stack needs restacking onto moved main, or conflicts and divergent changes block the repo after a tree move — rebase, resolve each revision until pushable.",
       "path": "skills/software-development/sks-converge"

@@ -21,7 +21,6 @@ metadata:
       - sks-investigate
       - sks-review
       - sks-gc
-      - sks-context
 platforms:
   - linux
   - macos

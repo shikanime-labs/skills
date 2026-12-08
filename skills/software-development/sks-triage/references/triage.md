@@ -170,8 +170,8 @@ schedule.
 ## Shikanime Triage Conventions
 
 Org conventions shared by the triage surfaces. Scope, artifact
-language, and working doctrine live in `sks-context`
-`references/shikanime.md`; this file adds the triage-specific rules
+language, and working doctrine live in the agent's SOUL.md workflow
+context; this file adds the triage-specific rules
 the triage skills route to.
 
 ### Defaults

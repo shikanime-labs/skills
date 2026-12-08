@@ -24,7 +24,6 @@ metadata:
       - sks-bulk
       - sks-issue
       - sks-dev
-      - sks-context
       - sks-humanize
       - sks-doc
       - sks-adversarial
@@ -229,8 +228,6 @@ destination. An artifact additionally proves its own self-containment — see
 - `sks-bulk` — N/M batch reporting; the aggregation rule.
 - `sks-investigate` — the finding plus proposal fills the block; its root
   cause is what an artifact then binds to evidence.
-- `sks-context` — the environment facts a block's figures are re-queried
-  against.
 - `sks-humanize` — the voice pass over the prose sections.
 - `sks-doc` — repo-resident documentation and wiki sync.
 - `sks-design` — the visual pass an artifact borrows from.

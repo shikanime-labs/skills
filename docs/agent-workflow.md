@@ -1,9 +1,8 @@
 # Agent Workflow
 
-This catalog ships 48 skills. Every one carries the sks- prefix and
-shares one doctrine from sks-context. This document maps those 48 by
-concern so an agent can reach the right skill without loading the
-whole catalog.
+This catalog ships 47 skills. Every one carries the sks- prefix and
+shares one doctrine. This document maps those 47 by concern so an
+agent can reach the right skill without loading the whole catalog.
 
 ## Loading levels
 
@@ -29,8 +28,6 @@ description.
 Open here when a task enters the family. These skills own the doctrine and the
 pick-next-step decision.
 
-- `sks-context` — Use when working in a target org's repos: the ecosystem map,
-  environment facts, and shared assumptions every workflow skill builds on.
 - `sks-dev` — Use when running the local dev loop in a target org's repos:
   branching in a fresh jj workspace, push-to-origin, jj bookmark tracking, and
   landing via plain gh pr merge or direct push.
@@ -235,4 +232,3 @@ the issue ledger is settled.
 
 - `docs/authoring-practices.md` — the rules for authoring and compressing these
 skills.
-- `sks-context` — the shared doctrine and the environment probes.

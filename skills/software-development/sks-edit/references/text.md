@@ -273,7 +273,7 @@ doc), not inline.
 Org map for the `skills/software-development/` authoring skills, shared via
 this base skill (`sks-edit`) when operating in a shikanime org repo.
 Concrete repos live at `~/Source/Repos/github.com/shikanime-labs/<repo>` (see
-`sks-context` for the ecosystem map).
+the agent's SOUL.md workflow context for the ecosystem map).
 
 ## Commit conventions
 

@@ -21,7 +21,6 @@ metadata:
       - sks-issue
       - sks-investigate
       - sks-converge
-      - sks-context
 platforms:
   - linux
   - macos

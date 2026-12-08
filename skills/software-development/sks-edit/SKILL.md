@@ -60,7 +60,7 @@ in the prose topic: `references/text.md` and
 
 ## See also
 
-`sks-dev` (dev loop write phase), `sks-commit`, `sks-pr`, `sks-context`.
+`sks-dev` (dev loop write phase), `sks-commit`, `sks-pr`.
 
 ## Verification
 

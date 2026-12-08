@@ -23,7 +23,6 @@ metadata:
       - sks-iterate
       - sks-dev
       - sks-report
-      - sks-context
 platforms:
   - linux
   - macos
@@ -135,9 +134,9 @@ new milestone; triage → converge → issue → board still apply.
    tradeoff discussion) belongs in the issue bodies the plan opens, not in
    the plan message — leading with it gets "what are you after" back.
 
-5. **Fill the milestone.** Org-wide planning skips archived and empty repos
-   per `sks-context`. Attach the milestone the user names when one
-   exists; otherwise create one titled after the goal — in every repo
+5. **Fill the milestone.** Org-wide planning skips archived and empty repos.
+   Attach the milestone the user names when one exists; otherwise create
+   one titled after the goal — in every repo
    holding units when the set spans repos — but only where the repo
    tracks no release milestones: a repo on semver release trains takes
    the next minor/major for capacity (the highest open patch of the

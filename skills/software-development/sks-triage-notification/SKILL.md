@@ -15,7 +15,6 @@ metadata:
     related_skills:
       - sks-triage
       - sks-issue
-      - sks-context
 platforms:
   - linux
   - macos

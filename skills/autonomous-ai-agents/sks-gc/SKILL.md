@@ -23,7 +23,6 @@ metadata:
       - sks-dev
       - sks-land
       - sks-triage-notification
-      - sks-context
 platforms:
   - linux
   - macos

@@ -1,7 +1,7 @@
 # Shikanime Org Conventions
 
 Facts extracted from the SKILL.md body (environment facts live in the
-`sks-context` skill):
+agent's SOUL.md workflow context):
 
 - Ruleset-backed repo example: `manifests` reads as unprotected via the
   classic branch-protection endpoint — detect via rulesets (body, Branch

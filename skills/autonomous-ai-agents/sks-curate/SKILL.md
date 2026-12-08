@@ -18,7 +18,6 @@ metadata:
       - sks-selfupdate
       - sks-dev
       - sks-review
-      - sks-context
 platforms:
   - linux
   - macos

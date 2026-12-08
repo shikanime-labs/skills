@@ -23,7 +23,6 @@ metadata:
       - sks-adversarial
       - sks-async
       - sks-maintenance
-      - sks-context
       - tailscale-k8s-egress
 platforms:
   - linux

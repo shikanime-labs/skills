@@ -19,7 +19,6 @@ metadata:
       - sks-sudo
       - sks-issue
       - sks-review
-      - sks-context
       - sks-project-cards
 platforms:
   - linux

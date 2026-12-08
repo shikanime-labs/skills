@@ -19,7 +19,7 @@ merge is rejected by protection.
 ## Rules that bite
 
 - A `pull_request` rule with `require_code_owner_review` (an org
-  "Landing protections" ruleset — org examples: `sks-context`) blocks
+  "Landing protections" ruleset) blocks
   self-approval — that is what forces
   `gh pr merge --squash --admin` once approval is given (org approval
   practice: `references/shikanime.md` when operating in a shikanime org).

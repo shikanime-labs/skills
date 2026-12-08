@@ -20,7 +20,6 @@ metadata:
       - sks-adversarial
       - sks-curate
       - sks-dev
-      - sks-context
 platforms:
   - linux
   - macos
