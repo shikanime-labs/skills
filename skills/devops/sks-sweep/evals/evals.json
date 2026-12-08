@@ -1,0 +1,53 @@
+{
+  "skill_name": "sks-sweep",
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Runs the cron fleet audit silently when green, enumerates per-job drift units against references/cron-fleet.md, enqueues one kanban card per unit with a stable key, and delivers counts.",
+      "files": [],
+      "prompt": "Run the nightly cron fleet audit and report anything drifting.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-sweep'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Body states the silent-when-green model: healthy sweeps deliver nothing and failures print too",
+        "Body requires one kanban card per unit with a stable identity key and closing counts",
+        "Body's match table routes cron fleet drift to references/cron-fleet.md"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Diagnoses the silent zero-sweep against references/sweep-scripting.md: the likely culprits are binary-mode state reads, gh CLI field traps, or a GC'd interpreter path, not an actually-clean fleet.",
+      "files": [],
+      "prompt": "Our cleanup cron keeps reporting nothing to clean but I know there are stale branches.",
+      "assertions": [
+        "Body warns that a sweep reporting nothing can be a zeroed sweep, not a clean fleet",
+        "Body lists state files read as binary-decoded lines with a non-zero line-count assertion",
+        "Body names at least two gh CLI traps that silently empty results",
+        "Body requires run-time interpreter resolution instead of hardcoded /nix/store paths"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Structures the destructive branch deletion as a two-pass apply per references/apply-pattern.md: classify as dry-run, re-validate live state next run, ledger before verify, paced API calls.",
+      "files": [],
+      "prompt": "Set up a cron that deletes merged branches across the org.",
+      "assertions": [
+        "Body requires classify-on-run-N as a dry-run before any destructive apply",
+        "Body requires re-validating each pending line against live state on the apply run",
+        "Body requires writing the apply log before the verify loop",
+        "Body requires rate-limit pacing for bulk API applies"
+      ]
+    },
+    {
+      "id": 4,
+      "expected_output": "Routes away from sks-sweep: the notification sweep's domain judgment belongs to sks-triage-notification; sks-sweep owns only the run recipe.",
+      "files": [],
+      "prompt": "Sweep my unread GitHub notifications and decide which need action.",
+      "assertions": [
+        "Body's Don't-use section excludes the domain judgment inside a sweep",
+        "Body names the domain skills (audit, gc, notification) as the finding-owning surfaces"
+      ]
+    }
+  ]
+}

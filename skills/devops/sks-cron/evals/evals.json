@@ -1,0 +1,52 @@
+{
+  "skill_name": "sks-cron",
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Creates a daily agent job named <frequency>-<verb>-<subject>, writes the three-part prompt ending in the kanban-first block with a stable idempotency key, sets continuity true and the core seven toolsets, then reads the store back to verify.",
+      "files": [],
+      "prompt": "Schedule a job that sweeps our GitHub repos every night for stale branches and dead drafts.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-cron'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Body names the job shape '<frequency>-<verb>-<subject>' with at least two examples",
+        "Body lists the core seven toolsets: terminal, file, web, browser, code_execution, skills, kanban",
+        "Body requires the kanban-first block to derive the idempotency key from the unit's stable identity and deliver counts",
+        "Body requires reading the store back after any mutation"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Renames the job in place and explicitly leaves the idempotency key prefix frozen so existing kanban cards dedupe instead of spawning twins.",
+      "files": [],
+      "prompt": "Rename daily-github-sweep to daily-sweep-github.",
+      "assertions": [
+        "Body states idempotency key prefixes are frozen across renames",
+        "Body warns that rewriting a key prefix spawns twin kanban cards",
+        "Body names cronjob_manage update as the rename mechanism keyed by job_id"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Finds the hardcoded /nix/store python path, replaces it with run-time resolution from the hermes binary with a python3 fallback, and makes the failure branch report even when output is non-empty.",
+      "files": [],
+      "prompt": "Our nightly watchdog stopped alerting after the last rebuild and I cannot see any errors.",
+      "assertions": [
+        "Body identifies a GC'd hardcoded /nix/store interpreter path as the likely root cause",
+        "Body points at sks-sweep references/sweep-scripting.md for the watchdog wrapper recipe",
+        "Body requires hand-running the wrapper once to verify silence on green and a FAILED line on forced failure"
+      ]
+    },
+    {
+      "id": 4,
+      "expected_output": "Routes the request away from sks-cron: a cluster CronJob belongs to the manifests surface, not the Hermes cron store, and the skill's When to Use section draws that boundary.",
+      "files": [],
+      "prompt": "Set up a nightly Kubernetes CronJob in knix that rotates the Loki logs.",
+      "assertions": [
+        "Body's When to Use section excludes kube CronJobs in the cluster",
+        "Body distinguishes the Hermes cron store in jobs.json from the cluster CronJob surface"
+      ]
+    }
+  ]
+}

@@ -72,7 +72,7 @@
     },
     {
       "name": "sks-discussion-triage",
-      "description": "Use when triaging an existing org discussion: category, body shape, Q&A answer, and conversion to an issue.",
+      "description": "Use when triaging an existing org discussion: category, body shape, Q\u0026A answer, and conversion to an issue.",
       "path": "skills/software-development/sks-discussion-triage"
     },
     {
@@ -198,6 +198,16 @@
       "name": "sks-repo",
       "description": "Use when creating a new org repo: apply the 5-ruleset protection template, bootstrap the devlib devenv scaffold, and tag v0.1.0.",
       "path": "skills/devops/sks-repo"
+    },
+    {
+      "name": "sks-cron",
+      "description": "Use when creating, editing, or auditing Hermes cron jobs: job naming, prompt shape, the producer contract, toolsets, continuity, idempotency keys, and one-shot cleanup.",
+      "path": "skills/devops/sks-cron"
+    },
+    {
+      "name": "sks-sweep",
+      "description": "Use when running or authoring a sweep — cron fleet audits, repo hygiene, notification scans: the silent-when-green contract, two-pass applies, and the traps that silently zero a sweep.",
+      "path": "skills/devops/sks-sweep"
     },
     {
       "name": "sks-review",

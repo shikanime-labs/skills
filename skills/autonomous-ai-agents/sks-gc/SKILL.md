@@ -252,9 +252,10 @@ dry-run one day before removal.
   `release-unstable` / `release-0.1` ⇒ SKIP (release lines), even when
   compare says merged-into-default.
 - **Driving the sweep from cron on automata** has more runtime quirks (jq
-  paths, scratch dirs, flaky API, background jobs):
-  `references/sweep-scripting.md`. The full cron apply pattern and the
-  current blocked backlog: `references/cron-sweep.md`.
+  paths, scratch dirs, flaky API, background jobs): `sks-sweep`
+  `references/sweep-scripting.md`. The generic two-pass apply recipe:
+  `sks-sweep` `references/apply-pattern.md`. The full cron apply
+  pattern and the current blocked backlog: `references/cron-sweep.md`.
 
 ## Verification
 
