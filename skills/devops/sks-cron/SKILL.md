@@ -38,7 +38,9 @@ auditing jobs so the fleet stays legible and idempotent.
 
 Don't use for: kube CronJobs in the cluster — that surface belongs to
 the manifests tooling; a cron sweep may audit it as a unit, but each
-world keeps its own store and tooling.
+world keeps its own store and tooling. Running the fleet audit sweep
+is also not this skill: `sks-sweep` owns the sweep recipe and routes
+cron fleet drift via its `references/cron-fleet.md`.
 
 ## The Store and the Tool
 
@@ -95,25 +97,13 @@ world keeps its own store and tooling.
    and continuity flipped true.
 
 5. **For watchdogs, go `no_agent` with a silent-when-green wrapper.**
-   Resolve the python at run time — a hardcoded
+   The wrapper recipe — run-time interpreter resolution, the
+   fail-loud-on-non-empty branch, parked-husk filtering — is owned by
+   `sks-sweep` `references/sweep-scripting.md`; a hardcoded
    `/nix/store/<hash>-env/bin/python3` dies at the next rebuild once
-   the store path is GC'd, and the job rots with rc=127:
-
-   ```bash
-   PY="$(dirname "$(dirname "$(readlink -f "$(command -v hermes)" \
-     2>/dev/null)" 2>/dev/null)")/bin/python3"
-   [ -x "$PY" ] || PY="$(command -v python3 || true)"
-   ```
-
-   The failure branch must report even when output is non-empty — a
-   missing interpreter produces an error message, not empty output, so
-   a wrapper that only reports "no output" turns every failure into
-   silence. Distinguish real findings (line marker) from failures and
-   print the tail of either stdout or stderr on failure. Filter
-   known-parked husks by exact name so only NEW findings page. Exit 0
-   from the wrapper and let the printed text be the delivery.
-   Completes when a hand-run stays silent on green and prints FAILED
-   on a forced failure (bad interpreter path).
+   the store path is GC'd and the job rots with rc=127. Completes when
+   a hand-run stays silent on green and prints FAILED on a forced
+   failure (bad interpreter path).
 
 6. **Remove dead one-shots.** A job whose `repeat` completed and whose
    schedule passed is dead weight — remove it, and remove any draft
@@ -167,3 +157,4 @@ for j in sorted(jobs, key=lambda x: x.get('name') or ''):
 - `sks-curate` — owns the kanban card lifecycle the producer enqueues into.
 - `sks-audit` — the fleet-health audit surface a sweep files findings under.
 - `sks-triage` — triage rules for the GitHub sweep producer.
+- `sks-sweep` — owns the sweep recipe itself: run shape, applies, runtime traps.

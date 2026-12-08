@@ -34,8 +34,7 @@
       "prompt": "Our nightly watchdog stopped alerting after the last rebuild and I cannot see any errors.",
       "assertions": [
         "Body identifies a GC'd hardcoded /nix/store interpreter path as the likely root cause",
-        "Body shows run-time python resolution deriving the venv path from 'command -v hermes'",
-        "Body requires the failure branch to print even when stdout is non-empty",
+        "Body points at sks-sweep references/sweep-scripting.md for the watchdog wrapper recipe",
         "Body requires hand-running the wrapper once to verify silence on green and a FAILED line on forced failure"
       ]
     },
