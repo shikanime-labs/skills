@@ -6,3 +6,5 @@ requires-python = ">=3.11"
 [tool.ruff.lint.per-file-ignores]
 # nix-shell dependency shebangs are line 2 by necessity
 "skills/*/*/scripts/*.py" = ["EXE005"]
+# Hermes plugin modules live in hyphenated dirs; N999 can't take an inline noqa (reported on the docstring)
+"plugins/workflow-context/__init__.py" = ["N999"]

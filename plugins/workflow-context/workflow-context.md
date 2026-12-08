@@ -1,11 +1,11 @@
-## TARGET-ORG WORKFLOW CONTEXT
+# TARGET-ORG WORKFLOW CONTEXT
 
 Shared doctrine, environment facts, and org conventions for every
 workflow skill (folded from the retired `sks-context` skill). Read
 before working in any target-org repo, and when sibling skills seem to
 conflict.
 
-### One doctrine
+## One doctrine
 
 - Lifecycle: discussion → issue → issue comments → PR. The issue body
   is the problem statement; acceptance criteria are a command-decidable

@@ -1,3 +1,4 @@
+# ponytail: hyphenated dir name is the Hermes plugin convention; N999 suppressed per-module
 """Workflow-context plugin — injects the shared workflow doctrine into every provider request.
 
 Wraps whatever context engine the host would otherwise use (LCM on this fleet) and appends the
@@ -37,7 +38,7 @@ def _hermes_home():
         from hermes_cli.config import get_hermes_home
 
         return Path(str(get_hermes_home()))
-    except Exception:
+    except Exception:  # noqa: BLE001
         import os
 
         return Path(os.environ.get("HERMES_HOME", os.path.expanduser("~/.hermes")))
@@ -50,7 +51,7 @@ def _find_lcm_dir():
         from hermes_cli.plugins import get_bundled_plugins_dir
 
         roots = [Path(get_bundled_plugins_dir())]
-    except Exception:
+    except Exception:  # noqa: BLE001
         roots = []
     bundled = Path(plugin_loader.__file__).parent
     roots.append(bundled)
@@ -78,13 +79,13 @@ def _load_inner_engine():
         plugin_loader.load_plugin_module(module_name, lcm_dir, parents=("hermes_plugins",), logger=logger)
         engine_module = importlib.import_module(module_name + ".engine")
         config_module = importlib.import_module(module_name + ".config")
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         logger.warning("workflow-context: failed to import hermes-lcm modules (%s), running as pass-through", exc)
         return None
     try:
         config = config_module.LCMConfig.from_env()
         return engine_module.LCMEngine(config=config, hermes_home=str(_hermes_home()))
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         logger.warning("workflow-context: LCMEngine construction failed (%s), running as pass-through", exc)
         return None
 
