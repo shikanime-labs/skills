@@ -213,6 +213,11 @@
         "description": "Use when creating a new org repo: apply the 5-ruleset protection template, bootstrap the devlib devenv scaffold, and tag v0.1.0.",
         "path": "skills/devops/sks-repo"
       },
+{
+  "name": "sks-cron",
+  "description": "Use when creating, editing, or auditing Hermes cron jobs: job naming, prompt shape, the producer contract, toolsets, continuity, idempotency keys, and one-shot cleanup.",
+  "path": "skills/devops/sks-cron"
+},
       {
         "name": "sks-review",
         "description": "Use when reviewing code, a diff, a PR, or an issue — including unattended org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or catalog-skill topic.",
