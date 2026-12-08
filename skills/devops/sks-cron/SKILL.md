@@ -1,0 +1,160 @@
+---
+name: sks-cron
+description:
+  "Use when creating, editing, or auditing Hermes cron jobs: job naming,
+  prompt shape, the producer contract, toolsets, continuity, idempotency
+  keys, and one-shot cleanup."
+version: 0.1.0
+author: Automata
+license: Apache-2.0
+metadata:
+  hermes:
+    tags:
+      - cron
+      - scheduling
+      - kanban
+      - continuity
+    related_skills:
+      - sks-curate
+      - sks-audit
+      - sks-triage
+platforms:
+  - linux
+---
+
+# Cron Jobs
+
+Hermes cron jobs are the agent's own scheduler, not kube CronJobs: a
+local JSON store fired by the Hermes ticker, delivering into chats or
+kanban. This skill owns the conventions for creating, renaming, and
+auditing jobs so the fleet stays legible and idempotent.
+
+## When to Use
+
+- "Create / edit / rename a scheduled cron job."
+- "Turn the routine we just ran into a scheduled producer."
+- Auditing the fleet for drift: names, toolsets, continuity, dead one-shots.
+- Debugging a watchdog job that stopped reporting.
+
+Don't use for: kube CronJobs in the cluster — that surface belongs to
+the manifests tooling; a cron sweep may audit it as a unit, but each
+world keeps its own store and tooling. Running the fleet audit sweep
+is also not this skill: `sks-sweep` owns the sweep recipe and routes
+cron fleet drift via its `references/cron-fleet.md`.
+
+## The Store and the Tool
+
+- Store: `~/.hermes/cron/jobs.json`. Read it with python for full
+  fields; `hermes cron list` shows the summary.
+- Mutations: the `cronjob_manage` tool, actions `create`, `update`,
+  `remove` keyed by `job_id`. Batched `tool_call` entries must each
+  carry `"name": "cronjob_manage"`, and local tools cannot be batched
+  into one call — one entry per invocation.
+- The `hermes cron edit` CLI has no `--toolsets` flag.
+  `enabled_toolsets` and `continuity` are store-supported but only
+  reachable through `cronjob_manage` `update`.
+- `no_agent: true` jobs ignore prompt and skills entirely; their
+  script's stdout is delivered verbatim, and EMPTY stdout sends
+  nothing at all — that silence is the watchdog contract.
+
+## Procedure
+
+1. **Name it** `<frequency>-<verb>-<subject>`: verb first naming the
+   action the run takes, subject second (`daily-sweep-github`,
+   `daily-audit-fleet-health`, `daily-watch-storage-zombies`).
+   Renames are cheap — `cronjob_manage update` with the new `name`
+   only, id unchanged. Completes when the store readback shows the
+   new name on the same id.
+
+2. **Freeze the idempotency key prefix.** Prompts embed keys like
+   `cron:daily-github-notification-sweep:<unit>`; renaming the job
+   does NOT rewrite them, and must not — existing kanban cards dedupe
+   on the old prefix, so rewriting it spawns twin cards. Completes
+   when the renamed job's prompt still carries the old prefix.
+
+3. **Write the producer prompt** — three parts: an intro naming the
+   surface (matching the job name), numbered steps enumerating
+   concrete work units with unit identity defined (`<job or object
+   id>` plus drift kind), then the kanban-first block:
+
+   ```text
+   hermes kanban create '<title>' \
+     --body '<id, drift found, one-line fix>' \
+     --assignee default --skill sks-curate --priority 55 \
+     --created-by cron \
+     --idempotency-key 'cron:<job-name>:<unit identity>' --json
+   ```
+
+   The key derives from the unit's stable identity so re-sweeps dedupe
+   instead of spawning twins; close the run by delivering counts —
+   units found, cards created, cards deduped. Completes when a fresh
+   run enumerates units and enqueues one card per unit without a twin.
+
+4. **Set the standard agent config**: `continuity: true` and the core
+   seven toolsets `terminal, file, web, browser, code_execution,
+   skills, kanban`. Skip vision, tts, image_gen and friends — token
+   burn, no producer value. Completes when the store lists the seven
+   and continuity flipped true.
+
+5. **For watchdogs, go `no_agent` with a silent-when-green wrapper.**
+   The wrapper recipe — run-time interpreter resolution, the
+   fail-loud-on-non-empty branch, parked-husk filtering — is owned by
+   `sks-sweep` `references/sweep-scripting.md`; a hardcoded
+   `/nix/store/<hash>-env/bin/python3` dies at the next rebuild once
+   the store path is GC'd and the job rots with rc=127. Completes when
+   a hand-run stays silent on green and prints FAILED on a forced
+   failure (bad interpreter path).
+
+6. **Remove dead one-shots.** A job whose `repeat` completed and whose
+   schedule passed is dead weight — remove it, and remove any draft
+   directories it left in the skills repo. Completes when the roster
+   count drops by one and the id is gone from the store.
+
+## Pitfalls
+
+- **Conflating the two cron worlds.** Hermes cron jobs live in
+  `jobs.json`; kube CronJobs live in the cluster. A sweep may cover
+  both, but each surface keeps its own tooling and its own unit identity.
+- **Checkout paths inside scripts.** Sweep scripts that reference a
+  git checkout by absolute path break when the checkout moves or a
+  rebuild prunes the tree — resolve the current checkout at run time.
+- **Guessing job ids.** Always read `jobs.json` for the exact id
+  before an `update`/`remove`; a typo'd id either 404s or — worse —
+  hits a sibling job.
+- **Batching `cronjob_manage`.** Local tools take exactly one call
+  entry; batching 14 renames into one `tool_call` is rejected. Fire
+  them as separate invocations in one message instead.
+- **HTTP 402 Insufficient Balance** on a run is provider-side billing,
+  not a job bug; the job re-fires on its next schedule. Say so and
+  move on.
+- **Paused-without-reason jobs.** `enabled: false` with a null
+  `paused_reason` is drift worth a card; the daily cron sweep owns it.
+
+## Verification
+
+Read the store back and confirm the exact fields after any mutation:
+
+```python
+import json
+jobs = json.load(open('/var/lib/hermes/.hermes/cron/jobs.json'))
+if isinstance(jobs, dict): jobs = jobs.get('jobs', jobs)
+for j in sorted(jobs, key=lambda x: x.get('name') or ''):
+    print(j['id'], j.get('name'), j.get('enabled_toolsets'), j.get('continuity'))
+```
+
+- Rename: the new name appears and the id is unchanged.
+- Toolset/continuity change: `enabled_toolsets` lists the core seven
+  and `continuity` is true — confirm the field actually flipped, not
+  just that the update call returned.
+- Watchdog fix: run the wrapper by hand once; a healthy fleet stays
+  silent, and a forced failure (bad python path) must print the
+  FAILED line, not exit quietly.
+- Removal: the id is gone from the store and the roster count drops
+  by one.
+
+## See also
+
+- `sks-curate` — owns the kanban card lifecycle the producer enqueues into.
+- `sks-audit` — the fleet-health audit surface a sweep files findings under.
+- `sks-triage` — triage rules for the GitHub sweep producer.
+- `sks-sweep` — owns the sweep recipe itself: run shape, applies, runtime traps.
