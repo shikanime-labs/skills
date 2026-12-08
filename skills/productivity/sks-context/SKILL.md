@@ -3,7 +3,7 @@ name: sks-context
 description:
   "Use when working in a target org's repos: the ecosystem map, environment
   facts, and shared assumptions every workflow skill builds on."
-version: 0.1.4
+version: 0.1.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -92,6 +92,16 @@ time or external event), and closed only on verified evidence
 (`kanban_complete` with the artifacts in metadata; `kanban_block` with a
 `kind` when a unit stalls). One card per unit of work: the card
 references the issue, it never restates it — no duplicate ledgers.
+
+Delegation vs cards: `delegate_task` children are in-process — same session,
+results return to the parent directly, and the fan-out dies with the session.
+Cards are out-of-process — the dispatcher spawns the assignee in an isolated
+workspace, state survives restarts, and joins are scheduled by auto-promotion
+instead of by a waiting parent. Delegate when the unit fits inside the
+current work and the parent will verify and fold in the result itself; card
+it when the unit must outlive the session, needs an audit trail, belongs to a
+different profile, or the join must survive the parent crashing. The two
+compose: a delegated parent may mirror its tree to cards (see `sks-async`).
 
 A child self-report is never proof: verify the artifact before the card
 moves to done. When the harness has no kanban, degrade gracefully to the
