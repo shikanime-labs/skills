@@ -1,0 +1,4 @@
+name: workflow-context
+version: 0.1.0
+description: "Wraps the active context engine and injects the TARGET-ORG WORKFLOW CONTEXT block into every provider request"
+author: "YoRHa Operator"
