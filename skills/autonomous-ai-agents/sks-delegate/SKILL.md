@@ -4,7 +4,7 @@ description:
   Use when isolating one unit of work in a fresh jj workspace — the mandatory
   entry to implementation for every unit, so concurrent WIP never folds in
   and bookmarks/pushes stay scoped.
-version: 0.3.3
+version: 0.3.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -68,8 +68,8 @@ before proceeding.
 The default path stays the lightweight in-process delegation: this session
 opens the workspace, works the unit, reports back. Escalate to the harness
 kanban board — a durable work queue that survives restarts while in-process
-delegation does not — when the unit must outlive the current session or needs
-an audit trail.
+delegation does not — when the unit must outlive the current session, needs
+an audit trail, or belongs to a different profile.
 
 - Create the card with the full delegation contract in the body:
   `kanban_create(title, assignee, body, parents=[ids], priority, skills=[...])`.
