@@ -55,8 +55,8 @@
       "files": [],
       "prompt": "Run an at-rest sops integrity sweep over the fleet manifest repos.",
       "assertions": [
-        "Body routes the at-rest sops integrity surface to `references/sops-integrity.md`",
-        "Body states findings record repo, file, and field with the encrypted_regex verdict and never the value"
+        "Body carries a match-table row routing at-rest sops integrity to `references/sops-integrity.md`",
+        "The sops-integrity reference states findings record repo, file, and field with the encrypted_regex verdict and never the value"
       ]
     }
   ]

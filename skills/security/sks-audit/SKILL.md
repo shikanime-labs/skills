@@ -4,7 +4,7 @@ description:
   "Use when auditing fleet or org health: security alerts, redteam, CI
   failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
   audits — dedup, file findings, fastlane fixes."
-version: 1.10.6
+version: 1.10.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -168,10 +168,10 @@ cleanup targets.
 Each filing sweep keeps dedup state under the state dir
 (`HERMES_TRIAGE_STATE_DIR`, else `~/.hermes/triage-state`):
 `cronjob-sweep-state.json`, `tls-expiry-sweep-state.json`,
-`remote-write-attribution-sweep-state.json`, the advisory
-state file. Removing one resets
-dedup identity: the next run re-files every finding as new. Delete only
-when the surface itself retires.
+`remote-write-attribution-sweep-state.json`, and the advisory
+state file. Removing one resets dedup identity: the next run
+re-files every finding as new. Delete only when the surface
+itself retires.
 
 ### Sweep workdirs and clones
 

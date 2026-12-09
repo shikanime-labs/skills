@@ -8,9 +8,9 @@ single-field re-encryption commit). Regex parity is owned by the
 push-time half, the `Check enc plaintext` CI job
 (`scripts/check-enc-plaintext.sh` in manifests, ported to
 machines#1877 and skills#726) — between CI runs nothing re-checked the
-class, and this sweep closes that window.
-`scripts/sweep-sops-integrity.py` implements the surface; run it with
-`gh auth` working (clones use `gh auth git-credential`).
+class, and this sweep closes that window. Run it as a manual or cron
+procedure over depth-1 clones; `gh auth` supplies the clone
+credentials (`gh auth git-credential`).
 
 ## Units
 
@@ -38,7 +38,7 @@ the value.
 
 Depth-1 clone each repo, walk every file whose name carries `.enc.`
 (yaml, env, xml, leading-dot variants), scan line by line. The
-key/value/allowlist regexes are ported byte-identical from the CI
+key/value/allowlist rules are ported byte-identical from the CI
 scanner so a sweep hit and a CI failure agree. `encrypted_regex` is
 read per file: strip quotes, keep the rest verbatim, let `fullmatch`
 decide. Every repo prints one verdict line — `status=clean` or
@@ -47,8 +47,9 @@ have actually happened, so a quiet read is never a clean surface.
 Completion line: `sweep: N sops-managed files enumerated across R
 repos (E errors); F plaintext findings`, where N covers the whole
 `.enc.*` set, not just flagged files. Clones land in a fresh temp dir
-and are deleted after the run. `--self-test` asserts a known fixture
-value never appears in any output.
+and are deleted after the run; rehearse the scan on a fixture file
+before the first live run so no secret-shaped value ever reaches the
+output.
 
 ## Filing
 
