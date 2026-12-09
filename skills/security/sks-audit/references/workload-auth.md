@@ -71,3 +71,24 @@ investigating a finding, filing, or running the synthetic-reproduction eval.
   reproduction keeps the marker instance retrievable by flag-filing on the
   container filesystem (instance 1 logs and exits, instance 2 sleeps) and
   asserts the grep stage directly against `kubectl logs --previous`.
+
+## Scheduled Sweep Wrapper
+
+The daily cadence ran as a Hermes `no_agent` cron whose wrapper script
+owns deployment, not audit logic (the generic silent-when-green recipe
+is `sks-sweep` `references/sweep-scripting.md`):
+
+- Resolve the interpreter at run time: read the launcher with
+  `readlink -f "$(command -v hermes)"`, grep its `HERMES_PYTHON=` export,
+  fall back to `python3` when absent — a hardcoded store path dies at the
+  next rebuild.
+- Refresh the checkout in the wrapper: `git -C <skills checkout> fetch
+  origin main` then `reset --hard origin/main` before every run, so the
+  sweep follows the landed catalog instead of a stale tree.
+- Export `KUBECONFIG` (fleet `kubeconfig-nishir` under the agent home)
+  before exec; the sweep itself never guesses cluster context.
+- Silent when green: exit with empty stdout so the runner delivers
+  nothing on a clean cluster — printing a "findings: 0" line turns every
+  quiet day into a delivery (observed on the daily run of Dec 9).
+- The wrapper holds no state; the sweep's own snapshot file is the only
+  cross-run memory. Deleting a wrapper never loses sweep history.
