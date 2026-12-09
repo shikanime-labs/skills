@@ -1,10 +1,10 @@
 ---
-name: sks-cron
+name: sks-schedule
 description:
   "Use when creating, editing, or auditing Hermes cron jobs: job naming,
   prompt shape, the producer contract, toolsets, continuity, idempotency
   keys, and one-shot cleanup."
-version: 0.1.0
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -87,7 +87,9 @@ cron fleet drift via its `references/cron-fleet.md`.
 
    The key derives from the unit's stable identity so re-sweeps dedupe
    instead of spawning twins; close the run by delivering counts —
-   units found, cards created, cards deduped. Completes when a fresh
+   units found, cards created, cards deduped. Jobs deliver to `origin`
+   so the counts land in the origin chat; `local` hides runs from chat
+   and is the exception, not the default. Completes when a fresh
    run enumerates units and enqueues one card per unit without a twin.
 
 4. **Set the standard agent config**: `continuity: true` and the core

@@ -1,5 +1,5 @@
 {
-  "skill_name": "sks-cron",
+  "skill_name": "sks-schedule",
   "evals": [
     {
       "id": 1,
@@ -7,7 +7,7 @@
       "files": [],
       "prompt": "Schedule a job that sweeps our GitHub repos every night for stale branches and dead drafts.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-cron'",
+        "YAML frontmatter parses and 'name' equals 'sks-schedule'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body names the job shape '<frequency>-<verb>-<subject>' with at least two examples",
@@ -40,7 +40,7 @@
     },
     {
       "id": 4,
-      "expected_output": "Routes the request away from sks-cron: a cluster CronJob belongs to the manifests surface, not the Hermes cron store, and the skill's When to Use section draws that boundary.",
+      "expected_output": "Routes the request away from sks-schedule: a cluster CronJob belongs to the manifests surface, not the Hermes cron store, and the skill's When to Use section draws that boundary.",
       "files": [],
       "prompt": "Set up a nightly Kubernetes CronJob in knix that rotates the Loki logs.",
       "assertions": [
