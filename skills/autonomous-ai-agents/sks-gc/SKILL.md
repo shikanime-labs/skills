@@ -281,7 +281,8 @@ Memory-less environments skip this section.
 - `sks-dev` — isolation workspace pattern (`../<repo>.fix`).
 - `sks-land` — lands PRs (this skill only reclaims after landing, never
   merges).
-- `sks-triage` `references/notification-sweep.md` — the companion org-wide GitHub hygiene sweep.
+- `sks-triage` `references/notification-sweep.md` — the companion
+  org-wide GitHub hygiene sweep.
 - `longhorn-volume-recovery` — the volume-side failure modes a
   DiskPressure-blocked disk produces (salvage-orphan pins,
   `LocalReplicaSchedulingFailure`).

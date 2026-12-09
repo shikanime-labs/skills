@@ -41,7 +41,7 @@ linked-issue conventions live there. Read `references/cloud-pi-native.md`
 when working in the cloud-pi-native/console repository (reconciliation repo,
 French issue language, no-swarm-for-siblings rule).
 
-This skill is a router, not a transport. It decides _what goes where_; A2A and
+This skill is a router, not a transport. It decides *what goes where*; A2A and
 the harness delegation primitive (mapping:
 `sks-async/references/harness-delegation.md`) do the delivery. It does NOT
 replace them.
