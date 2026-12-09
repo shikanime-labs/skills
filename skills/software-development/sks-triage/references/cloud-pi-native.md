@@ -24,14 +24,18 @@ still apply.
   project — abandoned work does not belong on boards.
 - In this org the Development link and the Projects section are REQUIRED
   triage outputs, never skips: a PR ships with its `addCloseIssueReferences`
-  link to the issue and a card on the `Socle` board (project 2); an issue
-  ships with a Socle card. The generic "skip when ambiguous / token lacks
-  scope" exemptions do not apply here — Socle is the unambiguous default
-  board and the token has project scope.
-- Issue fields: the org defines Priority, Effort, Start date, Target date —
-  same mechanics as `references/issue.md`; fetch ids per org (current
-  numerals: Priority 25078554, Effort 25078557, Start date 25078555,
-  Target date 25078556).
+  link to the issue and a card on the `Socle` board (`PVT_kwDOB87hP84ARdN9`,
+  project 2); an issue ships with a Socle card. Socle exists but is
+  INVISIBLE to `yorha-operator` (identity-scoped board state): card reads
+  return NOT_FOUND/empty and card writes run under the `shikanime`
+  identity — under the blocked identity the card output is a reported
+  skip carrying the issue node-id for the delegating pass, and the
+  generic "token lacks scope" exemption stays off because the
+  delegation path is known.
+- Issue fields: the org defines `Effort`, `Priority`, `Start date`,
+  `Target date` — mechanics and known ids in `references/issue-fields.md`;
+  discovery and value writes run under the `shikanime` identity
+  (`references/triage-field-rules.md`).
 - Assignee default: `yorha-operator` is a READ-ONLY collaborator on
   `console` — every `--add-assignee` for it there is a silent no-op (exit
   0, no effect; verify with the `assignees` read-back, never the exit

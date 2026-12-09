@@ -3,7 +3,7 @@ name: sks-project
 description:
   "Use when tracking issue/PR advancement on an org board: resolve the board
   from context or provision one, set Status to the real phase, audit drift."
-version: 0.5.7
+version: 0.5.8
 author: Automata
 license: Apache-2.0
 metadata:
@@ -30,7 +30,8 @@ platforms:
 
 Track issues and PRs on the org's Projects V2 boards (the board owner —
 user, org, or team — is an org fact; for shikanime, read
-`references/shikanime.md`). `sks-project`
+`references/shikanime.md`, for cloud-pi-native,
+`references/cloud-pi-native.md`). `sks-project`
 owns a dedicated board per catalog — reuse a
 pertinent existing board when one covers the context, provision a new one
 when none does. Status is the real phase of the work: advanced once per
