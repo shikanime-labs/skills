@@ -47,7 +47,7 @@
         "Body reports ready, completed, duplicate, not planned and blocked verdicts and points closure to sks-issue-triage",
         "Body permits ledger ticks only from verified diff/check evidence and strikes impossible criteria with a comment instead of dropping them",
         "Body leaves the ledger untouched when blocked and reports closure candidates during a sweep instead of closing",
-        "Close discipline: 'close \u003cN\u003e', 'Measure the claim live before closing', 'sorted', 'chronologically', 'Close with a criteria table', 'manufacture a grouping', 'actionable'."
+        "Close discipline: 'close <N>', 'Measure the claim live before closing', 'sorted', 'chronologically', 'Close with a criteria table', 'manufacture a grouping', 'actionable'."
       ]
     },
     {
@@ -70,6 +70,18 @@
       "prompt": "Triage my unread GitHub notifications for the org.",
       "assertions": [
         "Body names the notification queue as a triage scope and routes the sweep to sks-triage-notification"
+      ]
+    },
+    {
+      "id": 7,
+      "expected_output": "Treats an org issue-fields 404 and an empty projects listing as visibility artifacts: re-run discovery under the identity with org visibility, report the class blocked when none is available, and never retry-loop or fail the sweep.",
+      "files": [],
+      "prompt": "The org issue-fields endpoint returns 404 and the projects listing is empty while I triage cloud-pi-native. What do these mean and how do I proceed?",
+      "assertions": [
+        "Body treats the org issue-fields 404 as a visibility/scope artifact, never proof of absence",
+        "Body instructs re-running discovery under the identity with org visibility and reporting the class as blocked when no such identity is available",
+        "Body keeps a reference-required board such as the cpn Socle as a required output even while the listing reads empty",
+        "Body points to references/issue-fields.md and references/triage-field-rules.md for mechanics"
       ]
     }
   ],

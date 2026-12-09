@@ -53,6 +53,17 @@
         "'folded into its owner or'",
         "'split to file-disjoint siblings'"
       ]
+    },
+    {
+      "id": "cpn-triage-probe",
+      "expected_output": "Surfaces the identity and permission probes including permissions.triage, states the triage:false case delegates writes to the rights-holding identity, and routes cloud-pi-native specifics to references/cloud-pi-native.md.",
+      "files": [],
+      "prompt": "What do I probe before working in a cloud-pi-native repo, and what happens when triage comes back false?",
+      "assertions": [
+        "Body probes 'permissions.triage' alongside 'permissions.push' before work",
+        "Body states a triage:false result delegates the writes to the identity with rights instead of retrying field by field",
+        "Body routes cloud-pi-native repos to references/cloud-pi-native.md"
+      ]
     }
   ],
   "skill_name": "sks-context"
