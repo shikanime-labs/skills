@@ -129,8 +129,10 @@ Every family skill assumes, without restating:
   `gh api user --jq .login` and
   `gh api repos/<org>/<repo> --jq '{push: .permissions.push, triage: .permissions.triage}'`.
   `triage: false` rejects every issue-metadata write class (each with a
-  different misleading error) — report a blocked sweep, never a
-  field-by-field retry (`sks-triage` → `references/write-permissions.md`).
+  different misleading error) — delegate the writes to the identity with
+  rights (`shikanime` on cpn) and report a blocked sweep, never a
+  field-by-field retry; `sks-triage` → `references/write-permissions.md`
+  is the canonical home for the probe and its false case.
 - Org-wide sweeps skip archived and empty repos. Enumerate with
   `gh repo list <org> --json name,isArchived,defaultBranchRef`, and intersect
   `search/issues?q=org:` counts with that filtered set — the search API has

@@ -84,13 +84,13 @@ verified-equivalent per-class probes and the issue-types 404 trap are in
 `references/gh-cli-mechanics.md`.
 
 A 404 from `orgs/<org>/issue-fields` or an empty `projects` listing is a
-valid "feature absent for this viewer" state, not a parse error: an org
-may define no custom issue fields at all, and a scoped token may see no
-projects even when boards exist. Once a direct `gh api` re-probe confirms
-it, record the class as absent and continue — never retry it and never
-fail the sweep on it. Exception: when the org reference carries known
-field ids (cloud-pi-native), the 404 means invisible-to-viewer, not
-nonexistent — trust the reference numerals.
+visibility/scope artifact, never proof of absence: the endpoint answers
+404 to identities without org field visibility even where fields exist,
+and a scoped token may see no projects even when boards exist. Re-run
+that discovery under the identity with org visibility before recording
+the class as absent — mechanics and per-org field sets live in
+`references/issue-fields.md`; write rules live in
+`references/triage-field-rules.md`.
 
 ## When to Use
 

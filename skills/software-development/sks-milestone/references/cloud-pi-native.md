@@ -10,3 +10,7 @@ a repo roots a `flake.nix`:
   the release-patch procedure documented in the cloud-pi-native release notes process.
 - Release alignment is a shikanime-org concern only; a request to
   release-align a cloud-pi-native repo is redirected here, not executed.
+- Milestone creation (and any milestone edit) on a cpn repo requires the
+  triage/push rights `yorha-operator` lacks: it runs under the
+  `shikanime` identity. Under the blocked identity the milestone stays a
+  derived value in the report, never an attempted write.
