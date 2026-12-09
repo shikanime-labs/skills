@@ -29,7 +29,11 @@ generic procedure in SKILL.md is unchanged; these are the org overrides.
 - A Socle card is a REQUIRED output of issue triage in this org, never a
   skip: when `projectItems` shows no Socle card, add one
   (`gh project item-add`); the generic "skip when ambiguous" exemption does
-  not apply — Socle is the unambiguous default board.
+  not apply — Socle is the unambiguous default board. Two probes outrank
+  the requirement: a board the token cannot see (org `projectsV2`
+  `totalCount` 0) makes the card a reported skip, and `triage: false`
+  makes the write a blocked report — both owned by `sks-triage`
+  `references/cloud-pi-native.md`.
 - Fallback assignee is the same `yorha-operator` account (see the generic
   `shikanime.md`), still assigned always — participation role — and only
   when it appears in the repo's assignee list.

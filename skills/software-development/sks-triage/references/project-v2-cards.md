@@ -9,7 +9,10 @@ trust. Complements `triage.md` (field decisions) and
 
 An open issue with zero cards is a fill-empty gap wherever the org's
 reference makes a card a required output (on cpn, every issue carries a
-Socle card):
+Socle card) and the org's boards are visible to the token. Visibility has
+its own probe — the org's `projectsV2.totalCount`; 0 boards visible makes
+the card a reported skip, not an onboarding attempt
+(`cloud-pi-native.md`). Card lookup:
 
 ```graphql
 query{repository(owner:"$ORG",name:"$REPO"){issue(number:$N){

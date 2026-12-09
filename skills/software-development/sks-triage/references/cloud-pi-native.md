@@ -31,14 +31,20 @@ still apply.
   identity — under the blocked identity the card output is a reported
   skip carrying the issue node-id for the delegating pass, and the
   generic "token lacks scope" exemption stays off because the
-  delegation path is known.
+  delegation path is known. Settle visibility cheaply before any card
+  write: GraphQL `organization(login:"cloud-pi-native")
+  {projectsV2(first:20){totalCount}}` returning 0 means no board is
+  visible to the token — report the skip naming the probe, never an
+  `item-add` against a recalled project number.
 - Issue fields: the org defines `Effort`, `Priority`, `Start date`,
   `Target date` — mechanics and known ids in `references/issue-fields.md`;
   discovery and value writes run under the `shikanime` identity
   (`references/triage-field-rules.md`).
 - Assignee default: `yorha-operator` is a READ-ONLY collaborator on
   `console` — every `--add-assignee` for it there is a silent no-op (exit
-  0, no effect; verify with the `assignees` read-back, never the exit
+  0, no effect; a compound edit instead dies with a GraphQL
+  `ReplaceActorsForAssignable` permission error and lands nothing) —
+  verify with the `assignees` read-back, never the exit
   code). Fall back to the operator account (`shikanime`) per the
   current-user rule, and prove eligibility with
   `gh api repos/<R>/collaborators/<login>/permission --jq .permission`.

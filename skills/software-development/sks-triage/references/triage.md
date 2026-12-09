@@ -149,20 +149,25 @@ schedule.
 - **`gh` mutations can exit 0 and change nothing** — `--add-reviewer` /
   `--add-assignee` for a login that is not a collaborator is a silent no-op
   (no error, no effect); the read-back is the only truth.
-- **List endpoints reflect token scopes** — `type` and
+- **List endpoints reflect token visibility** — `type` and
   `issue_field_values` vanish from the issues LIST and
-  `orgs/<org>/issue-fields` 404s without `admin:org`, so the scan prints
-  `fields=0` and under-reports gaps; scan with the highest-scope token.
-  On cpn, `yorha-operator` lacks `admin:org` — export
-  `GH_TOKEN=$(gh auth token --user shikanime)` for discovery/field writes
-  (it carries `admin:org`), and keep it for the whole run.
-  Write permission also splits per token, per repo — verify with one
-  cheap mutation before a loop: on cpn, `yorha-operator` is refused on
-  issue-field writes ("Must have admin rights to Repository") while the
-  shikanime token succeeds, and its label/reviewer/assignee edits
-  silently no-op. Run every mutation of the run as
-  `GH_TOKEN=$(gh auth token --user shikanime)` — switching tokens
-  mid-run to "diagnose" wastes the loop budget.
+  `orgs/<org>/issue-fields` can 404, so the scan prints `fields=0` and
+  under-reports gaps. That 404 is not always a missing `admin:org`:
+  `yorha-operator` carries `admin:org` and `project` and still gets 404 on
+  cloud-pi-native. Treat a missing discover section as unprobed —
+  report the class blocked (delegated), never silently absent
+  (`references/issue-fields.md`) — and never swap tokens to chase
+  it: automata runs one gh account (`yorha-operator`) with no `shikanime`
+  login, so `gh auth token --user shikanime` fails with "no oauth token
+  found"; discovery under the rights-holding identity goes through the
+  delegation path, not a local token.
+- **Write permission splits per token, per repo** — the repo role probe
+  (`references/write-permissions.md`) is the one check before a loop; do
+  not burn a mutation to learn it. On upstream cpn repos `yorha-operator`
+  probes `triage: false`: `gh issue edit` is refused outright (GraphQL
+  `ReplaceActorsForAssignable` on `--add-assignee`) and lands nothing.
+  Probe once, read back, report the derived values as a blocked sweep, and
+  never retry.
 - **Check the repo's `/labels` before every `--add-label`** — label sets
   differ per repo; a name that exists in one repo may not exist in a
   sibling.
