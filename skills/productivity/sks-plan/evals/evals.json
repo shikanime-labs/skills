@@ -57,7 +57,7 @@
     },
     {
       "id": "unit-incoherence-gate",
-      "expected_output": "The unit re-models an existing owner: reshaped to extend sks-triage-notification or dropped from the plan.",
+      "expected_output": "The unit re-models an existing owner: reshaped to extend sks-triage or dropped from the plan.",
       "files": [],
       "prompt": "Plan this milestone: add a skill re-documenting issue triage field rules alongside sks-issue-triage.",
       "assertions": [

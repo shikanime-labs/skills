@@ -19,7 +19,6 @@ metadata:
       - sks-schedule
       - sks-gc
       - sks-audit
-      - sks-triage-notification
 platforms:
   - linux
 ---
@@ -29,7 +28,7 @@ platforms:
 A sweep is a scheduled read-only discovery pass: enumerate concrete
 work units, deliver only exceptions, enqueue one kanban card per unit
 for the humans who decide. Domain skills own what counts as a finding
-(`sks-audit`, `sks-gc`, `sks-triage-notification`); this skill owns
+(`sks-audit`, `sks-gc`, `sks-triage` and its notification-sweep reference); this skill owns
 how a sweep runs, reports, and applies — and the runtime traps that
 make a sweep report success while finding nothing.
 
@@ -82,4 +81,4 @@ This skill is the recipe, not the palate.
 - `sks-schedule` — owns cron job creation, naming, and idempotency keys.
 - `sks-gc` — owns what makes a branch/workspace garbage.
 - `sks-audit` — owns the fleet-health finding surfaces.
-- `sks-triage-notification` — owns the GitHub notification sweep.
+- `sks-triage` `references/notification-sweep.md` — owns the GitHub notification sweep.

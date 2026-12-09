@@ -41,7 +41,7 @@
     },
     {
       "id": 4,
-      "expected_output": "Routes away from sks-sweep: the notification sweep's domain judgment belongs to sks-triage-notification; sks-sweep owns only the run recipe.",
+      "expected_output": "Routes away from sks-sweep: the notification sweep's domain judgment belongs to sks-triage (references/notification-sweep.md); sks-sweep owns only the run recipe.",
       "files": [],
       "prompt": "Sweep my unread GitHub notifications and decide which need action.",
       "assertions": [

@@ -188,7 +188,7 @@ skills own docs, wiki, and notices.
   issues, PRs, or discussions, or locking and unlocking conversations:
   Hide-feature classifiers and GraphQL mutations, REST conversation locks,
   verification.
-- `sks-triage-notification` — Use when sweeping unread GitHub notifications: filter
+- `sks-triage` `references/notification-sweep.md` — sweeping unread GitHub notifications: filter
   noise, act on the answerable, mark processed threads read, never re-report a
   thread.
 - `sks-triage` — Use when sweeping a repo, org, or notification queue for

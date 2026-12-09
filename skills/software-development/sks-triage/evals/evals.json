@@ -65,11 +65,11 @@
     },
     {
       "id": 6,
-      "expected_output": "Notification threads are routed to sks-triage-notification, which shares the triage rules and owns the queue.",
+      "expected_output": "Notification threads are routed to the triage references/notification-sweep.md, which shares the triage rules and owns the queue.",
       "files": [],
       "prompt": "Triage my unread GitHub notifications for the org.",
       "assertions": [
-        "Body names the notification queue as a triage scope and routes the sweep to sks-triage-notification"
+        "Body names the notification queue as a triage scope and routes the sweep to references/notification-sweep.md"
       ]
     },
     {
