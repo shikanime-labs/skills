@@ -48,6 +48,16 @@
         "Body's Don't-use section excludes the domain judgment inside a sweep",
         "Body names the domain skills (audit, gc, notification) as the finding-owning surfaces"
       ]
+    },
+    {
+      "id": 5,
+      "expected_output": "Routes the at-rest sops integrity sweep to references/sops-integrity.md: enumerate `.enc.` files, flag plaintext secret-shaped values with the encrypted_regex verdict, record repo/file/field and never the value.",
+      "files": [],
+      "prompt": "Run an at-rest sops integrity sweep over the fleet manifest repos.",
+      "assertions": [
+        "Body carries a match-table row routing at-rest sops integrity to `references/sops-integrity.md`",
+        "The sops-integrity reference states findings record repo, file, and field with the encrypted_regex verdict and never the value"
+      ]
     }
   ]
 }
