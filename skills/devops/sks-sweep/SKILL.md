@@ -4,7 +4,7 @@ description:
   "Use when running or authoring a sweep — cron fleet audits, repo
   hygiene, notification scans: the silent-when-green contract, two-pass
   applies, and the traps that silently zero a sweep."
-version: 0.1.0
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -60,6 +60,7 @@ make a sweep report success while finding nothing.
 | Auditing the cron fleet (`jobs.json` drift, naming, toolsets) | `references/cron-fleet.md` |
 | A destructive sweep that applies (delete branches, remove jobs) | `references/apply-pattern.md` |
 | A sweep silently reports nothing, or the cron runtime fights the script | `references/sweep-scripting.md` |
+| At-rest sops integrity: plaintext secret-shaped values in `.enc.` files | `references/sops-integrity.md` |
 
 Load the matched topic file and apply its rules; several rows may
 match a destructive cron sweep — read both.
