@@ -5,7 +5,7 @@ scheduler (`~/.hermes/cron/jobs.json`, fired by the Hermes ticker —
 not kube CronJobs). Read-only: enumerate drift, enqueue cards, deliver
 counts; never edit, pause, or remove a job inline. Mutation
 conventions (naming, toolsets, renames, idempotency keys) are owned by
-`sks-cron` — this sweep only sees them.
+`sks-schedule` — this sweep only sees them.
 
 ## Units
 
