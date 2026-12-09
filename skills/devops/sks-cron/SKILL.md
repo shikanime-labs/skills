@@ -94,7 +94,16 @@ cron fleet drift via its `references/cron-fleet.md`.
    seven toolsets `terminal, file, web, browser, code_execution,
    skills, kanban`. Skip vision, tts, image_gen and friends — token
    burn, no producer value. Completes when the store lists the seven
-   and continuity flipped true.
+   and continuity is set.
+
+   Store shape drift: current hermes builds persist continuity as
+   `context_from: ['self']` and carry no `continuity` key at all,
+   while the `cronjob_manage` response still echoes
+   `"continuity": true`. Verify against
+   `context_from == ['self']` on the raw store — a guard asserting
+   `continuity is true` fails on a correct config. Pass
+   `continuity: true` to create/update as before; the tool
+   translates.
 
 5. **For watchdogs, go `no_agent` with a silent-when-green wrapper.**
    The wrapper recipe — run-time interpreter resolution, the
@@ -112,6 +121,10 @@ cron fleet drift via its `references/cron-fleet.md`.
 
 ## Pitfalls
 
+- **A rebuild wipes imperative jobs.** The store holds only
+  declaratively provisioned jobs across a hermes rebuild; imperative
+  producer jobs vanish silently. After any rebuild, diff the roster
+  against the expected fleet before assuming health.
 - **Conflating the two cron worlds.** Hermes cron jobs live in
   `jobs.json`; kube CronJobs live in the cluster. A sweep may cover
   both, but each surface keeps its own tooling and its own unit identity.
@@ -144,8 +157,9 @@ for j in sorted(jobs, key=lambda x: x.get('name') or ''):
 
 - Rename: the new name appears and the id is unchanged.
 - Toolset/continuity change: `enabled_toolsets` lists the core seven
-  and `continuity` is true — confirm the field actually flipped, not
-  just that the update call returned.
+  and continuity is set — on current builds that is
+  `context_from == ['self']`, not a `continuity` key; confirm the
+  field actually flipped, not just that the update call returned.
 - Watchdog fix: run the wrapper by hand once; a healthy fleet stays
   silent, and a forced failure (bad python path) must print the
   FAILED line, not exit quietly.
