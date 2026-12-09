@@ -87,8 +87,11 @@ A 404 from `orgs/<org>/issue-fields` or an empty `projects` listing is a
 visibility/scope artifact, never proof of absence: the endpoint answers
 404 to identities without org field visibility even where fields exist,
 and a scoped token may see no projects even when boards exist. Re-run
-that discovery under the identity with org visibility before recording
-the class as absent — mechanics and per-org field sets live in
+that discovery under the identity with org visibility; when none is
+available, report the class as blocked, never absent. Known org
+reference ids are not live values, and a reference-required board
+(cpn → `Socle`) stays a required output — as a blocked/delegated entry —
+while the listing reads empty. Mechanics and per-org field sets live in
 `references/issue-fields.md`; write rules live in
 `references/triage-field-rules.md`.
 
