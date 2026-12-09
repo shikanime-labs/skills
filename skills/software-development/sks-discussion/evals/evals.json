@@ -111,6 +111,17 @@
         "Frontmatter description does not contain substring 'sks-discussion'",
         "Body does not contain substring 'console discussion conventions'"
       ]
+    },
+    {
+      "id": 10,
+      "expected_output": "States cloud-pi-native/.github has has_discussions false, so the org-level cpn RFC lands in the console repository Discussions under the General category instead of .github.",
+      "files": [],
+      "prompt": "Open an org-level RFC discussion for cloud-pi-native.",
+      "assertions": [
+        "Body states cloud-pi-native/.github has 'has_discussions: false'",
+        "Body routes cross-repo and org-level cpn topics to the console Discussions General category",
+        "Body never proposes the .github repo as a discussion surface for cloud-pi-native"
+      ]
     }
   ],
   "skill_name": "sks-discussion"
