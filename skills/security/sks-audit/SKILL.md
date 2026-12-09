@@ -118,7 +118,6 @@ deep-dive references:
 | TLS certificate expiry | `references/tls-expiry.md` |
 | Scrape contract drift | `references/scrape-contract.md` |
 | Remote-write attribution | `references/remote-write-attribution.md` |
-| Sops integrity | `references/sops-integrity.md` |
 
 ## Fleet runtime
 
@@ -170,7 +169,7 @@ Each filing sweep keeps dedup state under the state dir
 (`HERMES_TRIAGE_STATE_DIR`, else `~/.hermes/triage-state`):
 `cronjob-sweep-state.json`, `tls-expiry-sweep-state.json`,
 `remote-write-attribution-sweep-state.json`, the advisory
-state file, and `sops-integrity-sweep-state.json`. Removing one resets
+state file. Removing one resets
 dedup identity: the next run re-files every finding as new. Delete only
 when the surface itself retires.
 

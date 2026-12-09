@@ -194,7 +194,7 @@ def file_finding(finding, state, dry_run):
         f"- file: `{finding['file']}` line {finding['line']}\n"
         f"- field: `{finding['field']}` (value never recorded)\n"
         f"- encrypted_regex: {finding['encrypted_regex']}\n\n"
-        f"Surface: sks-audit sops-integrity sweep. Re-encrypt the field "
+        f"Surface: sks-sweep sops-integrity sweep. Re-encrypt the field "
         f"(`ENC[...]`) or widen the `encrypted_regex` so it is matched, "
         f"then re-run the sweep to clear."
     )

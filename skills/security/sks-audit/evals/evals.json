@@ -70,6 +70,16 @@
         "Body routes source-code security audit to `references/code-security.md`",
         "Body routes CI failures to `references/ci-failures.md`"
       ]
+    },
+    {
+      "id": 8,
+      "expected_output": "The audit umbrella does not claim the sops integrity surface: that sweep lives in sks-sweep, and sks-audit only carries its own fleet-health surfaces.",
+      "files": [],
+      "prompt": "Which skill owns the sops integrity sweep?",
+      "assertions": [
+        "Body does not list a 'Sops integrity' row in its surface table",
+        "Body does not reference `references/sops-integrity.md`"
+      ]
     }
   ],
   "skill_name": "sks-audit"
