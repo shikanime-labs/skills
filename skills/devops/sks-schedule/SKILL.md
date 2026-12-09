@@ -4,7 +4,7 @@ description:
   "Use when creating, editing, or auditing Hermes cron jobs: job naming,
   prompt shape, the producer contract, toolsets, continuity, idempotency
   keys, and one-shot cleanup."
-version: 0.2.0
+version: 0.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -91,6 +91,27 @@ cron fleet drift via its `references/cron-fleet.md`.
    so the counts land in the origin chat; `local` hides runs from chat
    and is the exception, not the default. Completes when a fresh
    run enumerates units and enqueues one card per unit without a twin.
+
+3b. **Choose the dispatch lane per unit type.** Kanban-first is the
+   default, not the only lane. For each work unit the producer decides:
+
+   - **Card lane (default)** — the fix needs judgment, touches
+     anything destructive, or depends on a decision the producer
+     cannot make. Wrong action needs a human to undo → card.
+   - **Async lane** — the fix is mechanical, safe, reversible, and
+     fully codified in the producer's context. Dispatch an isolated
+     worker per unit via `sks-async` (delegate fan-out, plain git
+     worktrees on jj-less hosts); the worker implements and lands
+     through the owning skill's PR contract, re-verifying the drift
+     still exists before writing anything.
+
+   The async lane replaces card dedupe with a dispatch ledger: an
+   append-only JSONL in the job's state dir recording unit key plus
+   dispatch date; the producer skips keys already present. Report
+   dispatch counts the same way (units found, dispatched,
+   skipped-by-ledger). When a unit is borderline, card it — a stale
+   card is cheap, a wrong async write is not. Completes when the
+   prompt names its lane rule and the ledger path, if async.
 
 4. **Set the standard agent config**: `continuity: true` and the core
    seven toolsets `terminal, file, web, browser, code_execution,
