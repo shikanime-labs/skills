@@ -11,17 +11,6 @@ Dated noise classes and known-red CI signatures live in
 `references/known-noise.md` — match a thread against them before spending
 a report bullet.
 
-## When to Use
-
-- "Sweep my GitHub notifications" / "what's unread across the orgs".
-- A recurring inbox-zero pass for agent-operated org accounts — as a cron,
-  run it DAILY at most (a daily pass only needs to catch time-sensitive
-  pings: mentions, review requests, direct questions; triage/landing jobs
-  cover the rest, so keep the report short).
-- A backlog of unread threads after time away — same rules, bigger batch.
-
-
-
 Sweep unread GitHub notifications for the orgs in scope: read the queue,
 open only the threads whose reason demands detail, act on the answerable,
 report the human-gated, mark processed threads read. Pure noise gets nothing.
