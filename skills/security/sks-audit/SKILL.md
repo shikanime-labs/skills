@@ -4,7 +4,7 @@ description:
   "Use when auditing fleet or org health: security alerts, redteam, CI
   failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
   audits — dedup, file findings, fastlane fixes."
-version: 1.10.5
+version: 1.11.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -23,6 +23,8 @@ metadata:
       - sks-adversarial
       - sks-async
       - sks-maintenance
+      - sks-cron
+      - sks-sweep
       - sks-context
       - tailscale-k8s-egress
 platforms:
@@ -118,6 +120,7 @@ deep-dive references:
 | TLS certificate expiry | `references/tls-expiry.md` |
 | Scrape contract drift | `references/scrape-contract.md` |
 | Remote-write attribution | `references/remote-write-attribution.md` |
+| Inference model drift | `references/inference-models.md` |
 
 ## Fleet runtime
 
