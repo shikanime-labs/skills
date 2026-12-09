@@ -1,28 +1,15 @@
----
-name: sks-triage-notification
-description:
-  "Use when sweeping unread GitHub notifications: filter noise, act on the
-  answerable, mark processed threads read, never re-report a thread."
-version: 0.2.0
-author: Automata
-license: Apache-2.0
-metadata:
-  hermes:
-    tags:
-      - github
-      - notifications
-      - triage
-    related_skills:
-      - sks-triage
-      - sks-issue
-      - sks-context
-platforms:
-  - linux
-  - macos
-  - windows
----
+# Notification Sweep
 
-# Triage: notification queue
+The unread-GitHub-notifications sweep, absorbed from the former
+`sks-triage-notification` skill. The umbrella owns triage decisions;
+this reference owns the notification queue: org scope, noise classes,
+act rules, and the traps that zero a sweep.
+
+Org-specific scope (org names, reply identity) live in
+`references/shikanime.md`; read it when operating in a shikanime org.
+Dated noise classes and known-red CI signatures live in
+`references/known-noise.md` — match a thread against them before spending
+a report bullet.
 
 Sweep unread GitHub notifications for the orgs in scope: read the queue,
 open only the threads whose reason demands detail, act on the answerable,

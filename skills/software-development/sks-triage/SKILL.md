@@ -2,7 +2,7 @@
 name: sks-triage
 description:
   "Use when sweeping a repo, org, or notification queue for untriaged work: scan, assign empty context-derivable fields, requalify items whose evidence moved, file systemic findings."
-version: 0.11.1
+version: 0.12.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -35,7 +35,7 @@ Scope-level entry point for triage: given an **org**, **repo**, **issue**, or
 **PR**, find what lacks metadata and assign every empty, context-derivable
 field — never inventing a value the repo does not offer. Per-kind deep flows
 live in `sks-issue-triage` / `sks-pr-triage`; this skill owns the scopes they
-cannot reach — repo, org, and the notification queue (`sks-triage-notification`)
+cannot reach — repo, org, and the notification queue (`references/notification-sweep.md`)
 — and the org issue fields and project card fields they predate. Issue
 sweeps are an org-scope pass, step 2b.
 
@@ -199,7 +199,7 @@ gates apply to the LAST activity (`updatedAt`), never to `createdAt` alone.
 A pattern spanning issues or repos becomes ONE summary issue in the repo
 where it belongs, linking its members — body shape per `sks-issue`. Field
 assignment is step 3, not a summary issue. The sweep closes nothing;
-answerable question comments route to `sks-triage-notification` rules.
+answerable question comments route to `references/notification-sweep.md` rules.
 
 A verdict of "definition met" is still a report line awaiting the user's
 explicit close; state it as `close <N>` so the decision is one word. When
@@ -428,5 +428,5 @@ text inline, never a file path. Memory-less environments skip this section.
 - `sks-plan` / `sks-milestone` — milestone assignment and planning; triage
   never sets a milestone.
 - `sks-issue` / `sks-pr` — run triage right after creating.
-- `sks-triage-notification` — the notification-queue sweep, same rules.
+- `references/notification-sweep.md` — the notification-queue sweep, same rules.
 - `sks-bulk` — N-repo mutations beyond triage.
