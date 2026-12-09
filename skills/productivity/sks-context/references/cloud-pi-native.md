@@ -7,8 +7,8 @@ Environment facts for running the workflow family in cloud-pi-native repos
   for user-facing text (issues, discussions, PRs) is French; commits are
   English.
 - Effective permissions: `yorha-operator` holds `pull` only on cpn repos —
-  `.permissions.triage: false` and `.permissions.push: false` (probed
-  2026-12-09 on `console` and `.github`). No push, no issue-metadata
+  `.permissions.triage: false` and `.permissions.push: false`.
+  No push, no issue-metadata
   writes; milestone creation returns 404 without the triage right (reported
   during the console#3203 template migration). PRs are authored under
   `shikanime`; metadata writes go to a human with triage.

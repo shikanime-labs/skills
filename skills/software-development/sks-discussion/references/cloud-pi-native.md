@@ -19,8 +19,8 @@ Load when working in a cloud-pi-native org repo.
 
 ## Org-level surface
 
-- `cloud-pi-native/.github` has `has_discussions: false` (probed
-  2026-12-09) — unlike the shikanime org, there is **no org-level RFC
+- `cloud-pi-native/.github` has `has_discussions: false` — unlike the
+  shikanime org, there is **no org-level RFC
   surface** here. Cross-repo / org-level topics go to `console`
   Discussions, `General` category; never propose `.github` as a
   discussion surface in this org.
