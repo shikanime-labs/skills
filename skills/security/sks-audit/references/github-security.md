@@ -30,6 +30,13 @@ alert feeds return 404/403 or org and repo counts disagree.
 - Probe fallback: a secret-scanning 404 from an identity without organization
   administrator or security-manager access means unreadable. Report it per
   org as unreadable, never as zero alerts.
+- Dependabot fallback: when `/orgs/<org>/dependabot/alerts` 404s (needs
+  organization owner or security-manager role), read
+  `/repos/<org>/<repo>/dependabot/alerts?state=open` per repo. The legacy
+  hyphenated `/dependabot-alerts` route is removed and 404s everywhere;
+  use the slash path.
+- Dependabot alerts pause on repos inactive for a year, which turns the
+  per-repo endpoint 404: record the repo as paused, never as zero alerts.
 - Fastlane merge mechanics and receipt comment are `sks-fastlane`'s.
 - Findings already proven or tracked by the perimeter redteam surface of
   `sks-audit` are cross-referenced, not re-filed.
