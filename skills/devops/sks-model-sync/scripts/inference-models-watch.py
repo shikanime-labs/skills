@@ -43,9 +43,7 @@ def fetch():
 def main():
     try:
         out = fetch()
-    except Exception:
-        # Network blip: replay the last snapshot so a transient failure
-        # never looks like the whole catalog vanished.
+    except (OSError, ValueError, RuntimeError):
         try:
             with open(STATE) as f:
                 print(f.read())
