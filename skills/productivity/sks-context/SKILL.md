@@ -3,7 +3,7 @@ name: sks-context
 description:
   "Use when working in a target org's repos: the ecosystem map, environment
   facts, and shared assumptions every workflow skill builds on."
-version: 0.1.5
+version: 0.1.6
 author: Automata
 license: Apache-2.0
 metadata:
@@ -127,7 +127,12 @@ Every family skill assumes, without restating:
 
 - Work runs as an agent account with org membership. Probe before work:
   `gh api user --jq .login` and
-  `gh api repos/<org>/<repo> --jq .permissions.push`.
+  `gh api repos/<org>/<repo> --jq '{push: .permissions.push, triage: .permissions.triage}'`.
+  `triage: false` rejects every issue-metadata write class (each with a
+  different misleading error) — delegate the writes to the identity with
+  rights (`shikanime` on cpn) and report a blocked sweep, never a
+  field-by-field retry; `sks-triage` → `references/write-permissions.md`
+  is the canonical home for the probe and its false case.
 - Org-wide sweeps skip archived and empty repos. Enumerate with
   `gh repo list <org> --json name,isArchived,defaultBranchRef`, and intersect
   `search/issues?q=org:` counts with that filtered set — the search API has
@@ -169,7 +174,8 @@ The coordination ladder is one-way and takes the minimum rung that fits:
 ## Procedure
 
 1. Read the org reference for the org in play — for shikanime repos,
-   `references/shikanime.md`.
+   `references/shikanime.md`; for cloud-pi-native repos,
+   `references/cloud-pi-native.md`.
 2. Run the assumption probes above before any unit; report unmet ones as
    blockers.
 3. Route the work through the family table; when a sibling skill's
@@ -189,7 +195,7 @@ The coordination ladder is one-way and takes the minimum rung that fits:
 
 ```bash
 gh api user --jq .login
-gh api repos/<org>/<repo> --jq .permissions.push
+gh api repos/<org>/<repo> --jq '{push: .permissions.push, triage: .permissions.triage}'
 test -d .jj && jj log -r 'main@origin' -n 1 --no-graph -T 'commit_id.short()'
 ```
 
