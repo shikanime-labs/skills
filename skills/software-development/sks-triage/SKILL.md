@@ -2,7 +2,7 @@
 name: sks-triage
 description:
   "Use when sweeping a repo, org, or notification queue for untriaged work: scan, assign empty context-derivable fields, requalify items whose evidence moved, file systemic findings."
-version: 0.11.0
+version: 0.11.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -82,6 +82,15 @@ fallback, are in `references/gh-cli-mechanics.md`).
 When the scripts won't run at all, discover with plain `gh` — the
 verified-equivalent per-class probes and the issue-types 404 trap are in
 `references/gh-cli-mechanics.md`.
+
+A 404 from `orgs/<org>/issue-fields` or an empty `projects` listing is a
+valid "feature absent for this viewer" state, not a parse error: an org
+may define no custom issue fields at all, and a scoped token may see no
+projects even when boards exist. Once a direct `gh api` re-probe confirms
+it, record the class as absent and continue — never retry it and never
+fail the sweep on it. Exception: when the org reference carries known
+field ids (cloud-pi-native), the 404 means invisible-to-viewer, not
+nonexistent — trust the reference numerals.
 
 ## When to Use
 
