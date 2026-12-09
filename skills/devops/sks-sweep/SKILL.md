@@ -16,7 +16,7 @@ metadata:
       - kanban
       - automation
     related_skills:
-      - sks-cron
+      - sks-schedule
       - sks-gc
       - sks-audit
       - sks-triage-notification
@@ -78,7 +78,7 @@ This skill is the recipe, not the palate.
 
 ## See also
 
-- `sks-cron` — owns cron job creation, naming, and idempotency keys.
+- `sks-schedule` — owns cron job creation, naming, and idempotency keys.
 - `sks-gc` — owns what makes a branch/workspace garbage.
 - `sks-audit` — owns the fleet-health finding surfaces.
 - `sks-triage-notification` — owns the GitHub notification sweep.

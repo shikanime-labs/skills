@@ -214,9 +214,9 @@
         "path": "skills/devops/sks-repo"
       },
       {
-        "name": "sks-cron",
+        "name": "sks-schedule",
         "description": "Use when creating, editing, or auditing Hermes cron jobs: job naming, prompt shape, the producer contract, toolsets, continuity, idempotency keys, and one-shot cleanup.",
-        "path": "skills/devops/sks-cron"
+        "path": "skills/devops/sks-schedule"
       },
       {
         "name": "sks-sweep",
