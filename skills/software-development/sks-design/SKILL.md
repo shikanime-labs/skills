@@ -51,46 +51,46 @@ fallback.
 
 ## Procedure
 
-1. **Name the surface archetype.** Choose one: Monitor, Operate, Compare,
+1. Name the surface archetype. Choose one: Monitor, Operate, Compare,
    Configure, Decide/Learn, Explore, or Command/Inspect. Write one sentence:
    "This is a [archetype] surface because [user job]."
    Monitor surfaces use dense rows, sparklines, and status pills.
    Decide/Learn surfaces can use a hero. Check: the archetype is named
    before any color or type token.
 
-2. **Anchor taste.** If the user gave a reference, extract 6-10 tokens:
+2. Anchor taste. If the user gave a reference, extract 6-10 tokens:
    palette, type pair, spacing scale, radii, elevation, motion, and density.
    If not, offer three named directions from `references/design-loop.md` and
    pick one. Load `claude-design`, `popular-web-designs`, and `design-md`
    when installed. Check: a one-paragraph direction plus a token table
    exists.
 
-3. **Choose the project system.** Use the real component library and theme
+3. Choose the project system. Use the real component library and theme
    tokens. Theme Astryx, shadcn, Chakra, or the repo's system; do not build a
    parallel CSS system for primitives. Check: the component imports and theme
    file are named, and no new global CSS re-implements a primitive.
 
-4. **Compose before decorating.** Lay out one primary action, one reading
+4. Compose before decorating. Lay out one primary action, one reading
    path, and one visual anchor. For a redesign, state what must be preserved,
    choose `Refinement`, `Layout Restructure`, or `Full Redesign`, and name
    the single biggest source of mediocrity. Check: the layout reads in
    grayscale, before color.
 
-5. **Run the anti-slop audit.** Apply `references/anti-slop.md`: no default
+5. Run the anti-slop audit. Apply `references/anti-slop.md`: no default
    indigo, no purple-blue hero gradient, no emoji icons, no left-border
    cards, no invented metrics, no filler copy, and no hero plus three cards
    on a non-Decide surface. Fix composition first, then
    color and type, then decoration. Check: zero tells remain in the audit
    table.
 
-6. **Verify visually.** Run the app and capture 1440 desktop and 390 mobile,
+6. Verify visually. Run the app and capture 1440 desktop and 390 mobile,
    light and dark. Read the screenshots as images, compare with the brief,
    fix, and recapture. If the model cannot see images, say so and request a
    screenshot review instead of claiming visual verification. Check: loading,
    empty, error, and happy-path states exist for data surfaces; the final
    pass has no overlap, clipping, or contrast failure.
 
-7. **Close the loop.** Run build, lint, and test. Write `DESIGN.md` with the
+7. Close the loop. Run build, lint, and test. Write `DESIGN.md` with the
    tokens, type, component layer, and rules. Report the evidence and any
    unverified item in the final response. Check: the build is green,
    `DESIGN.md` exists, and the report names the screenshots and commands.

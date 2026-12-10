@@ -113,7 +113,7 @@ is parked on the org owner, not on the loop.
 
 ## The loop
 
-1. **Pull.** Read the board (`sks-project`) and pass its admission gate
+1. Pull. Read the board (`sks-project`) and pass its admission gate
    before taking any card. Take the next card from the rightmost active
    column — the board is the tactical plan; this skill never picks work
    another way. A card is a pull candidate only when its
@@ -196,7 +196,7 @@ is parked on the org owner, not on the loop.
    fixed defect back through a root-cause investigation that was already
    done.
 
-2. **Route.** Defect cards go through `sks-investigate` first (root cause +
+2. Route. Defect cards go through `sks-investigate` first (root cause +
    proposal in issue comments settles the ledger; the investigation emits
    its own summary block). Every card then takes the ladder: one card →
    `sks-delegate`; independent cards run together → `sks-async`. The gate
@@ -206,7 +206,7 @@ is parked on the org owner, not on the loop.
    ahead of that record inverts the order (`sks-issue-refine` settles the
    ledger, then `sks-dev`).
 
-3. **Run.** The unit itself is `sks-dev`'s lifecycle, end to end — this
+3. Run. The unit itself is `sks-dev`'s lifecycle, end to end — this
    skill never re-derives it. Milestone-scoped units: `sks-milestone`.
    **A jj workspace that reports `The working copy is stale` after a
    sibling's rebase bumped the operation log is not yours to refresh** —
@@ -236,11 +236,11 @@ is parked on the org owner, not on the loop.
    teardown takes the remote child down with it — a store GC or rebuild
    restarted from zero on every retry.
 
-4. **Close the iteration.** One status block per iteration: card taken,
+4. Close the iteration. One status block per iteration: card taken,
    unit outcome, evidence links (PR, issue). Park BLOCKED cards with the
    rationale on the card, not in prose.
 
-5. **Stop or repeat.** Stop when a stop condition fires (below). Otherwise
+5. Stop or repeat. Stop when a stop condition fires (below). Otherwise
    pull again without asking for permission.
 
 ## Stop conditions

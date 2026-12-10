@@ -60,26 +60,26 @@ a hypothesis decides a belief, not a bug.
 
 ## Procedure
 
-1. **Extract the hypothesis.** Phrase the belief falsifiably in one
+1. Extract the hypothesis. Phrase the belief falsifiably in one
    sentence: "We believe that <change> will <measurable outcome>." An
    unfalsifiable sentence is a preference, not a hypothesis — route it to
    `sks-discussion` for convergence first. Name or link the parent context
    the claim spun off from; hypotheses never open parentless.
-2. **Open the hypothesis issue** (`sks-issue` create step, org EXPERIMENT
+2. Open the hypothesis issue (`sks-issue` create step, org EXPERIMENT
    form): Hypothesis carries the claim plus the parent link; Demands lists
    what must hold regardless of the outcome, as a command-decidable
    tasklist; Protocol states the measurement, candidate set, and duration.
    Keep the form's `question` label; triage still runs
    (`sks-triage`).
-3. **Run the protocol exactly as recorded** — in the `sks-adversarial`
+3. Run the protocol exactly as recorded — in the `sks-adversarial`
    sandbox when the checks are destructive. Deviating from the protocol
    invalidates the verdict: amend the issue first, then run. Every demand
    check runs once with its output captured as evidence.
-4. **Record the verdict** as an issue comment (`sks-comment` shape):
+4. Record the verdict as an issue comment (`sks-comment` shape):
    confirmed or invalidated, the evidence lines that decide it, and the
    next move — build-out via `sks-plan`, a re-test with an amended claim,
    or drop. The issue body stays stable; findings live in comments.
-5. **Close the loop.** Confirmed outcomes hand off to `sks-plan`: the
+5. Close the loop. Confirmed outcomes hand off to `sks-plan`: the
    verdict comment names the goal and the demands become seeded ledgers.
    Invalidated outcomes close as `not planned` with the verdict comment as
    rationale; a re-test opens a fresh hypothesis issue linked to the same

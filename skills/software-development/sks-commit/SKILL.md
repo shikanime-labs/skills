@@ -180,7 +180,7 @@ commit only.
 
 - Ignoring a repo hook → local commit rejected; detect first.
 
-- **`jj describe` takes no `-F`** — `jj describe -F <file>` is a usage
+- `jj describe` takes no `-F` — `jj describe -F <file>` is a usage
   error. Feed the file on stdin: `jj describe --stdin < <file>`. Write the
   message to a scratch file first anyway, same reason as `--body-file`:
   inline `-m` strings lose backticks and `$` to the shell.
@@ -199,7 +199,7 @@ commit only.
 - Leaving jj `*` / `---------` artifacts or a self `Co-authored-by:` in a
   squashed message.
 
-- **A doubled `Signed-off-by` after `jj sign`** — the hand-written one plus
+- A doubled `Signed-off-by` after `jj sign` — the hand-written one plus
   the auto-stamped one carry different emails; the push succeeds and only a
   trailer read on the landed commit exposes it. Never type the sign-off
   yourself in a jj repo that signs on commit with `jj sign` or `sign-on-push`.

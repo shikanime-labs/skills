@@ -183,7 +183,7 @@ route.
 
 1. Verify: `gh pr view <M> --repo <org>/<repo> --json state`.
 
-2. **Run the acceptance gate, the deployment gate.** A merged PR is a
+2. Run the acceptance gate, the deployment gate. A merged PR is a
 claim, not a
    verified outcome — the gate runs, it is not assumed. Deploy first: resync
    for agent/skill repos (consumer-catalog recipe, incl. the pop-conflict
@@ -235,7 +235,7 @@ claim, not a
    discharge — reopen with a comment naming the undischarged boxes, then
    proceed.
 
-4. **Update the plan on the board card.** Read the card's Status first — a merge
+4. Update the plan on the board card. Read the card's Status first — a merge
    or a sibling-automation close may have auto-moved it to `Done` while the
    issue is still open with unchecked boxes; then move it BACK to
    `In progress` and say so in the report — a `Done` card over an open,
@@ -267,12 +267,12 @@ claim, not a
 5. Rebase downstream: if other PRs sit on top of the merged branch, rebase them
    onto the new `main` with `jj rebase -d main`.
 
-6. **Sync the wiki when the org's docs doctrine says the change has a
-   wiki surface** (org fact — canonical-docs home, VERIFIED-skip rule, the
+6. Sync the wiki when the org's docs doctrine says the change has a
+   wiki surface (org fact — canonical-docs home, VERIFIED-skip rule, the
    lying REST API: `references/shikanime.md` for the shikanime org,
    mechanical steps in `references/wiki-sync.md`).
 
-7. **Teardown the landing bookmark.** A merge deletes the remote branch only
+7. Teardown the landing bookmark. A merge deletes the remote branch only
    in some repo configurations — never assume it, and never read a
    "Nothing changed" push as proof: `jj bookmark delete` and `jj git push`
    remove the local bookmark and its tracking ref, and say nothing about the
@@ -293,7 +293,7 @@ claim, not a
    the stale-branch audit surface. Plain-git teardown and the lying
    `branches/<branch>` probe: `references/runtime-notes.md`.
 
-8. **Drop the isolated workspace** if you used one. Landing is a remote
+8. Drop the isolated workspace if you used one. Landing is a remote
    `gh pr merge`; the local checkout that held the change is then dead weight.
    sks-land never auto-deletes a workspace — remove it deliberately:
 

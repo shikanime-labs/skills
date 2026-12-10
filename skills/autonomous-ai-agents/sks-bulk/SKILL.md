@@ -58,7 +58,7 @@ Track the batch in the harness todo toolset (`todo_list`): one entry per target
 is verified after the batch, and marked skipped when a target drops out of the
 set — the todo list is the execution record; status prose only reports outcomes.
 
-1. **Enumerate and filter targets in the query, not afterwards.** Empty
+1. Enumerate and filter targets in the query, not afterwards. Empty
    repos carry no default branch, so every later branch or commit step fails
    on them:
 
@@ -75,7 +75,7 @@ set — the todo list is the execution record; status prose only reports outcome
    Done when the target list drops archived and empty repos; record its size
    as N.
 
-2. **Detect gaps from ground truth per target**, never from a cached summary
+2. Detect gaps from ground truth per target, never from a cached summary
    endpoint — the community-profile endpoint serves a stale cache, reporting
    files that exist as missing and health percentages that contradict the
    tree:
@@ -86,14 +86,14 @@ set — the todo list is the execution record; status prose only reports outcome
 
    Done when the probe agrees with one real clone.
 
-3. **Source canonical content from a target that already has it** rather
+3. Source canonical content from a target that already has it rather
    than inventing boilerplate per target:
 
    ```bash
    gh api repos/<org>/<repo>/contents/<file> --jq .content | base64 -d
    ```
 
-4. **Drive the loop from a tab-separated plan file**, one row per target,
+4. Drive the loop from a tab-separated plan file, one row per target,
    read with `while IFS=$'\t' read` — `xargs` splits on whitespace, so a
    multiword argument list (file names per target) flattens into garbage
    invocations that no-op silently. Keep the script re-entrant —
@@ -120,7 +120,7 @@ set — the todo list is the execution record; status prose only reports outcome
    verify the target's live state before completing its card. No kanban in
    the harness: the plan file alone carries resumability, as before.
 
-5. **Mutate per target kind; never push to the default branch.** Repo
+5. Mutate per target kind; never push to the default branch. Repo
    targets mutate in a throwaway clone:
 
    ```bash
@@ -138,13 +138,13 @@ set — the todo list is the execution record; status prose only reports outcome
    `--head <org>:<branch>`. Done when the plan file records the applied
    state per row.
 
-6. **Verify after the batch**: re-query every target for the expected state
+6. Verify after the batch: re-query every target for the expected state
    and report N/M success plus the named failures — an empty target, a
    denied push, and a bad default branch name have different remediations,
    so track the reason per row. A push command's own success line proves
    nothing.
 
-7. **Landing is a separate consent from opening.** Report the opened batch
+7. Landing is a separate consent from opening. Report the opened batch
    and stop; on the landing word, re-read every PR from GitHub before any
    write — a sibling session on the shared login may have merged most of
    the batch in the meantime, and a carried register is a claim the next
@@ -155,7 +155,7 @@ set — the todo list is the execution record; status prose only reports outcome
    → `identical` or `ahead`), required trailers present by NAME, and the
    constant branch name deleted on every target.
 
-8. **Self-check before the live push.** Run the mutation script with
+8. Self-check before the live push. Run the mutation script with
    `DRY=1` against one target per SHAPE the census found (the shapes are
    the thing a uniform transform gets wrong — a compact one-line form, an
    expanded form, a single-line block each need their own locate branch),

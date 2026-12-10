@@ -157,13 +157,13 @@ evidence, command output, and references stay literal.
    summary; nothing landed → session reply.
 4. Fan-out: a child block is a claim, not proof. Re-run the gates yourself,
    then emit one block per unit.
-5. **Run the verification suite before the block leaves scratch**: one
+5. Run the verification suite before the block leaves scratch: one
    `Status:` line, the header count its destination requires — three on a
    session reply, four on a written destination — every `- [ ]` carrying a
    reason, zero credential-shaped strings.
    A `DONE` with an unchecked Result item is `PARTIAL` — the status word
    follows the checkbox column, not the headline.
-6. **Finish on the `clarify` tool.** On a session reply the prompt is the
+6. Finish on the `clarify` tool. On a session reply the prompt is the
    Next Steps section, not a second copy of it: one question, one choice per
    step, each phrased as the action with its pinned identifiers
    (`merge #708 squash pinned to <sha>`), the recommended step first. The
@@ -177,19 +177,19 @@ Read `references/artifact.md` when the scale table routes there; it carries
 the ledger shape, the exclusions, the render check, and the failure modes.
 Five rules govern any artifact, and they hold before the reference does:
 
-1. **Materialize both states.** Never describe a change from changelogs,
+1. Materialize both states. Never describe a change from changelogs,
    release notes, or memory — they record intent, not what shipped. Clone or
    `git show` the two revs and read the trees.
-2. **Baseline on the last tag carrying the old shape**, not the first tag
+2. Baseline on the last tag carrying the old shape, not the first tag
    carrying the new one, and say why in the scope section. Comparing a mature
    system against a young one credits age, not the change.
-3. **Declare the counting scope before measuring**, exclusions included, and
+3. Declare the counting scope before measuring, exclusions included, and
    put the exclusions in the command rather than the prose.
-4. **Every gain is a mechanism with evidence**, never an adjective, and the
+4. Every gain is a mechanism with evidence, never an adjective, and the
    **costs section is written before the verdict**. A gains-only report is
    incomplete, not clean.
-5. **Recount a suspicious figure in the caption's unit before correcting
-   it.** A true number "fixed" by mistake is invisible afterwards.
+5. Recount a suspicious figure in the caption's unit before correcting
+   it. A true number "fixed" by mistake is invisible afterwards.
 
 The rule under both scales is one: every figure is re-derived from a source,
 and every claim names the file or command behind it.

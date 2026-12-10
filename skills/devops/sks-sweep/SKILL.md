@@ -35,21 +35,21 @@ make a sweep report success while finding nothing.
 
 ## Mental models
 
-1. **Silent when green.** A healthy sweep delivers nothing. Findings
+1. Silent when green. A healthy sweep delivers nothing. Findings
    print; failures print too — a missing interpreter produces an error
    message, not empty output, so a wrapper that only reports "no
    output" turns every failure into silence.
-2. **Enumerate, enqueue, deliver counts.** Units carry a stable
+2. Enumerate, enqueue, deliver counts. Units carry a stable
    identity (`<job or object id>` plus drift kind); each becomes one
    kanban card keyed for dedupe; the run closes with counts — found,
    enqueued, deduped, deferred.
-3. **Two-pass apply.** A destructive sweep classifies on run N as a
+3. Two-pass apply. A destructive sweep classifies on run N as a
    dry-run and re-validates before applying on run N+1: the world
    moved between runs, and a cron has no reviewer.
-4. **Re-measure before acting.** Daily sweeps churn the fleet
+4. Re-measure before acting. Daily sweeps churn the fleet
    continuously; a stale roster overcounts. Act on what the fresh
    pass returns, never on the issue body's list.
-5. **Budget the pass.** Check `/rate_limit` before bulk API sweeps,
+5. Budget the pass. Check `/rate_limit` before bulk API sweeps,
    pace calls, and wrap flaky calls in retry-with-backoff — a
    single-pass result with SCANERR lines is not a result.
 

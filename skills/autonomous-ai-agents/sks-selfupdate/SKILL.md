@@ -59,7 +59,7 @@ acceptance gate has passed, and marked skipped with a reason when a skill is out
 of scope — the todo list is the execution record; status prose only reports
 outcomes.
 
-1. **Scope.** Decide the target set:
+1. Scope. Decide the target set:
    - Full pass (default): enumerate the catalog from `README.md` (or the
      `skills/` tree) — every catalog `SKILL.md` and `profiles/<name>/`
      distribution (families per `references/shikanime.md`).
@@ -68,15 +68,15 @@ outcomes.
    Record the set. Do not skip skills silently; a skipped one is a reported
    reason, not an omission.
 
-2. **Audit every skill in scope.** Run `sks-curate`'s audit per skill and
+2. Audit every skill in scope. Run `sks-curate`'s audit per skill and
    record the defects it reports; curation acts on that evidence.
 
-3. **Curate per skill.** Load `sks-curate`; apply improvement/compression/
+3. Curate per skill. Load `sks-curate`; apply improvement/compression/
    update to each audited defect, and refresh its `evals/evals.json`. Record
    the baseline and before/after delta for each. Do not ship un-curated edits;
    the curation pass is what keeps the catalog lean.
 
-4. **Ship through the dev workflow** — Follow `sks-dev` for the
+4. Ship through the dev workflow — Follow `sks-dev` for the
    branch/commit/PR/land path:
    - Isolate in a fresh workspace at `main@origin` (`sks-delegate`) so foreign
      WIP is never folded in.
@@ -88,7 +88,7 @@ outcomes.
      (or `sks-dev` landing rules). Verify the merge:
      `gh pr view <N> --json state,url`.
 
-5. **Resync to local agents** — After the change lands on `main`, pull
+5. Resync to local agents — After the change lands on `main`, pull
    every updated skill into local agents so future sessions load the new body:
 
    - Use your harness's skill-manager update. Standard registry path:
@@ -100,7 +100,7 @@ outcomes.
    - Verify the resync: list the installed skills and diff one against the
      repo (or read the stored file) to confirm the new body landed.
 
-6. **Manual user acceptance (deployment gate).** A green merge plus a
+6. Manual user acceptance (deployment gate). A green merge plus a
    successful resync is a claim, not a verified outcome. After the resync
    lands in local agents, surface the deployed change for inspection — the
    stored body of each updated skill (a diff or file read) — and ask the user

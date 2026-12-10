@@ -113,7 +113,7 @@ the repo's own conventions win where they diverge.
 
 Every PR carries ONLY its own change set. Before pushing, verify both:
 
-1. **Isolation** — the change set is exactly the intended files, no
+1. Isolation — the change set is exactly the intended files, no
    foreign/dangling files from parallel agents or interrupted sessions.
    - jj: `jj diff -r @ --stat` is the gate; `jj file list -r @` prints the
      WHOLE tree, not the change set, so filtering it yields every file and a
@@ -124,7 +124,7 @@ Every PR carries ONLY its own change set. Before pushing, verify both:
      `git diff --stat origin/main..HEAD`). Orphan commits from other sessions
      that sit on no remote branch must not ride the PR: `jj new main@origin`
      and build there, never on top of an unpushed sibling.
-2. **Conflict-free base** — the branch descends from the PR base with no
+2. Conflict-free base — the branch descends from the PR base with no
    conflict markers.
 
 ```bash
@@ -203,7 +203,7 @@ gh pr list --repo "$ORG/<repo>" --state open --json number,title,headRefName \
   --jq '.[] | "\(.number)\t\(.title)\t\(.headRefName)"'
 ```
 
-- **Duplicate (halt)** — an open PR with a near-identical title already
+- Duplicate (halt) — an open PR with a near-identical title already
   delivers this change (same files/intent): HALT, report the `#N`, do NOT
   open a second PR. Push your revision onto that PR's branch or comment
   instead. A recently-closed PR with an identical title+body means the work
@@ -427,8 +427,8 @@ untriaged — run `sks-triage` before reporting done.
   and make the cleanup diff pure deletions when removing them after the
   fact.
 
-- **A branch delete that 403s on the GitHub secondary rate limit is
-  deferred work, not a retry loop** — immediate retries deepen the limit
+- A branch delete that 403s on the GitHub secondary rate limit is
+  deferred work, not a retry loop — immediate retries deepen the limit
   (the merge itself usually still succeeds); schedule a one-shot cron
   carrying the HTTPS_PROXY requirement + the
   `gh api -X DELETE .../git/refs/heads/<branch>` command, deliver
@@ -442,7 +442,7 @@ untriaged — run `sks-triage` before reporting done.
   per candidate repo, then `git fetch origin <branch>` and work off
   `FETCH_HEAD`.
 
-- **`gh pr merge` failure text sits at the TOP of the output** — the
+- `gh pr merge` failure text sits at the TOP of the output — the
   GraphQL error precedes the trailing `Learn about ...` help hints, so a
   tail-truncated read shows only boilerplate while the merge silently
   did not happen (exit code 0 does not prove landing). Read with `head`,

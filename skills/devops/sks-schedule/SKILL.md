@@ -69,20 +69,20 @@ not apply (e.g. the watchdog wrapper on a producer that is not a
 watchdog) — the todo list is the execution record; status prose only
 reports outcomes.
 
-1. **Name it** `<frequency>-<verb>-<subject>`: verb first naming the
+1. Name it `<frequency>-<verb>-<subject>`: verb first naming the
    action the run takes, subject second (`daily-sweep-github`,
    `daily-audit-fleet-health`, `daily-watch-storage-zombies`).
    Renames are cheap — `cronjob_manage update` with the new `name`
    only, id unchanged. Completes when the store readback shows the
    new name on the same id.
 
-2. **Freeze the idempotency key prefix.** Prompts embed keys like
+2. Freeze the idempotency key prefix. Prompts embed keys like
    `cron:daily-github-notification-sweep:<unit>`; renaming the job
    does NOT rewrite them, and must not — existing kanban cards dedupe
    on the old prefix, so rewriting it spawns twin cards. Completes
    when the renamed job's prompt still carries the old prefix.
 
-3. **Write the producer prompt** — three parts: an intro naming the
+3. Write the producer prompt — three parts: an intro naming the
    surface (matching the job name), numbered steps enumerating
    concrete work units with unit identity defined (`<job or object
    id>` plus drift kind), then the kanban-first block:
@@ -109,11 +109,11 @@ reports outcomes.
 3b. **Choose the dispatch lane per unit type.** Kanban-first is the
    default, not the only lane. For each work unit the producer decides:
 
-- **Card lane (default)** — the fix needs judgment, touches
+- Card lane (default) — the fix needs judgment, touches
   anything destructive, or depends on a decision the producer
   cannot make. Wrong action needs a human to undo → card.
 
-- **Async lane** — the fix is mechanical, safe, reversible, and
+- Async lane — the fix is mechanical, safe, reversible, and
   fully codified in the producer's context. Dispatch an isolated
   worker per unit via `sks-async` (delegate fan-out, plain git
   worktrees on jj-less hosts); the worker implements and lands
@@ -129,7 +129,7 @@ reports outcomes.
   prompt names its lane rule and the ledger path, if async, and its deferral
   rule for a producer at the admission limit.
 
-4. **Defer in-session work through a job, never through prose.** A tracked
+4. Defer in-session work through a job, never through prose. A tracked
    todo step that cannot complete now — a gate still running, an external
    event pending, a window that opens later — is deferred by creating a
    Hermes cron job via `cronjob_manage`: one-shot (`schedule` for the
@@ -141,7 +141,7 @@ reports outcomes.
    Completes when the store lists the job, the job id is recorded on the
    tracker entry, and a `hermes cron list` read-back shows it.
 
-5. **Set the standard agent config**: `continuity: true` and the core
+5. Set the standard agent config: `continuity: true` and the core
    seven toolsets `terminal, file, web, browser, code_execution,
    skills, kanban`. Skip vision, tts, image_gen and friends — token
    burn, no producer value. Completes when the store lists the seven
@@ -156,7 +156,7 @@ reports outcomes.
    `continuity: true` to create/update as before; the tool
    translates.
 
-6. **For watchdogs, go `no_agent` with a silent-when-green wrapper.**
+6. For watchdogs, go `no_agent` with a silent-when-green wrapper.
    The wrapper recipe — run-time interpreter resolution, the
    fail-loud-on-non-empty branch, parked-husk filtering — is owned by
    `sks-sweep` `references/sweep-scripting.md`; a hardcoded
@@ -165,7 +165,7 @@ reports outcomes.
    a hand-run stays silent on green and prints FAILED on a forced
    failure (bad interpreter path).
 
-7. **Remove dead one-shots.** A job whose `repeat` completed and whose
+7. Remove dead one-shots. A job whose `repeat` completed and whose
    schedule passed is dead weight — remove it, and remove any draft
    directories it left in the skills repo. Completes when the roster
    count drops by one and the id is gone from the store.

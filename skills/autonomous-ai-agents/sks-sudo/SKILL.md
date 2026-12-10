@@ -50,7 +50,7 @@ user` for the flip, `gh auth status` for the restore), and marked skipped when a
 step does not apply — the todo list is the execution record; status prose only
 reports outcomes.
 
-1. **Acquire the identity lock** — a switched section without it races every
+1. Acquire the identity lock — a switched section without it races every
    concurrent `gh` call:
 
    ```bash
@@ -68,13 +68,13 @@ reports outcomes.
    trap cleanup EXIT
    ```
 
-2. **Record the active identity** — restoration is checked, not guessed:
+2. Record the active identity — restoration is checked, not guessed:
 
    ```bash
    gh auth status --hostname github.com
    ```
 
-3. **Switch explicitly, verify the flip, operate:**
+3. Switch explicitly, verify the flip, operate:
 
    ```bash
    gh auth switch --hostname github.com --user <target identity>
@@ -82,7 +82,7 @@ reports outcomes.
    # ... the scoped operation, and only that ...
    ```
 
-4. **Restore immediately and verify** — the trap is crash insurance, not the
+4. Restore immediately and verify — the trap is crash insurance, not the
    excuse:
 
    ```bash

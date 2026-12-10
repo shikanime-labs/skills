@@ -50,21 +50,21 @@ curation starts from an existing `SKILL.md`.
 A skill loads into a context budget; every token it costs should earn its
 place. Four properties decide whether a body is worth its weight:
 
-1. **Grounding** — the steps are distilled from a real execution (a task you
+1. Grounding — the steps are distilled from a real execution (a task you
    actually ran, corrections you made, the input/output formats you hit), not
    generic advice. If a section could apply to any repo, it is not grounded.
-2. **Gap-filling** — it adds exactly what the agent lacks: project
+2. Gap-filling — it adds exactly what the agent lacks: project
    conventions, non-obvious edge cases, exact commands. It omits what the
    agent already knows (how git works, what a PR is).
-3. **Decisiveness** — one default tool/approach per decision. Alternatives are
+3. Decisiveness — one default tool/approach per decision. Alternatives are
    an escape hatch, not a menu.
-4. **Self-sufficiency** — templates for fixed output formats, checklists for
+4. Self-sufficiency — templates for fixed output formats, checklists for
    multi-step flows, validation loops (do → check → fix → repeat) for fragile
    or destructive operations.
 
 ## Curation procedure
 
-1. **Scope.** Confirm the target skill exists and read its current
+1. Scope. Confirm the target skill exists and read its current
    `SKILL.md`, `evals/evals.json`, `.skillignore`, and any `references/`.
    Record a baseline: `wc -l SKILL.md`, a token estimate, and the evals
    assertion list. You cannot judge compression without a number to beat.
@@ -75,14 +75,14 @@ place. Four properties decide whether a body is worth its weight:
    Position is free — placement follows the body's own flow. A procedural
    skill without the line fails the audit; the fix is to add it in the
    catalog-standard wording.
-2. **Decide the operation.** From the baseline and the trigger, pick one:
-   - **Improve** — the procedure is right but guidance is thin: add pitfalls,
+2. Decide the operation. From the baseline and the trigger, pick one:
+   - Improve — the procedure is right but guidance is thin: add pitfalls,
      exact commands, a template, a checklist. Expect the body to grow, then
      re-compress the rest to hold the budget.
-   - **Compress** — the body is over budget, wordy, or padded with what the
+   - Compress — the body is over budget, wordy, or padded with what the
      agent already knows: cut prose, merge duplicate phases, prefer tables and
      lists over sentences, delete content that repeats `related_skills`.
-   - **Update** — the workflow it describes changed: revise commands, gates,
+   - Update — the workflow it describes changed: revise commands, gates,
      and pitfalls; reconcile the `## When to Use` triggers.
    Curation measures the catalog, not vibes: a skill whose body
    duplicates a sibling's rule is folded into its owner (translation
@@ -95,7 +95,7 @@ holds and its output is verified, and marked skipped when the step does not
 apply — the todo list is the execution record; status prose only reports
 outcomes.
 
-3. **Apply the distillation pass.** Classify each edit by axis: invariant
+3. Apply the distillation pass. Classify each edit by axis: invariant
    edits fix cross-domain agentic deficiencies (planning, tool use, context
    management, delegation); domain edits carry the knowledge, procedures,
    and constraints of the skill's own domain. Rework the body against the four
@@ -105,7 +105,7 @@ outcomes.
    reference detail into `references/` with an explicit load condition ("read
    `references/api-errors.md` when the API returns a non-200"), never a generic
    "see references/".
-4. **Refresh `evals/evals.json`.** Write the new assertions FIRST, derived
+4. Refresh `evals/evals.json`. Write the new assertions FIRST, derived
    from the old body plus the intended delta — never after reading the
    reworked body (self-authored exams grade themselves as passing); then
    make them self-consistent with the final body. Re-run the assertions
@@ -131,7 +131,7 @@ outcomes.
    (`verdict` vs `verdicts`, `sends` vs `go`) and costs a round trip each.
    Run the pre-check in a script that exits before the write when any
    assertion misses, never apply-and-hope.
-5. **Validate.** JSON-parse both manifests touched, run the evals assertions,
+5. Validate. JSON-parse both manifests touched, run the evals assertions,
    and wrap markdown at 80 columns (MD013). Prefer `nix develop -c nix fmt`
    (full formatter set); a bare `nix fmt` outside the devenv skips
    rumdl-check. **Also run `rumdl` directly** over every file you touched,
@@ -145,7 +145,7 @@ outcomes.
    attribute its "N changed" count against `jj status` — treefmt re-touches
    an already-formatted tree, so the committed diff, not that counter, is
    the proof.
-6. **Report the delta.** State lines and tokens before/after, what you cut or
+6. Report the delta. State lines and tokens before/after, what you cut or
    added, and whether the evals changed. "Compressed" is a claim — prove it
    with the numbers.
 
@@ -153,7 +153,7 @@ outcomes.
 
 Delete or rewrite anything that matches:
 
-- **Restating the obvious** — how git/PRs/`gh` work, generic repo hygiene.
+- Restating the obvious — how git/PRs/`gh` work, generic repo hygiene.
 - **Repeating a sibling skill** — content already owned by a
   `related_skills` entry (say "see `sks-commit`", don't re-teach it).
 - **Two ways to do one thing** — keep the default, drop the alternatives

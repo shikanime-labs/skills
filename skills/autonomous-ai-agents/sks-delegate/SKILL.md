@@ -96,12 +96,12 @@ isolation unit, marked complete only when the unit's gates have passed and been
 re-read, and marked skipped when a phase does not apply — the todo list is the
 execution record; status prose only reports outcomes.
 
-0. **Durable escalation check.** If the unit must survive the current session
+0. Durable escalation check. If the unit must survive the current session
    or needs an audit trail, create the kanban card with the contract in the
    body first (see Durable escalation) — the dispatcher then runs this
    procedure in a fresh isolated workspace instead of this session.
 
-1. **Snapshot any WIP you must preserve** (outside the isolation dir), then open
+1. Snapshot any WIP you must preserve (outside the isolation dir), then open
    the workspace off a clean rev:
 
    ```bash
@@ -116,7 +116,7 @@ execution record; status prose only reports outcomes.
    `<unit>` is a short slug for this work (`fix`, `feat-x`). Prefer this over
    `jj restore`/`jj split` to peel subsets — those can drop the sibling WIP.
 
-2. **Copy in ONLY your change files**, then commit per `sks-commit` (org
+2. Copy in ONLY your change files, then commit per `sks-commit` (org
    co-author trailer — value per `references/shikanime.md`). Current jj has
    no `add` subcommand: edited files already tracked in the parent
    auto-snapshot into `@`; `jj file track <path>` for brand-new files
@@ -130,7 +130,7 @@ execution record; status prose only reports outcomes.
    Isolation created = the unit is being worked: set the issue's board card
    to `In progress` (`sks-project`) right after this step.
 
-3. **Bookmark + push** (jj does not auto-track — `track` is mandatory):
+3. Bookmark + push (jj does not auto-track — `track` is mandatory):
 
    ```bash
    jj bookmark create <branch> -r @
@@ -138,7 +138,7 @@ execution record; status prose only reports outcomes.
    jj git push --remote origin -b <branch>
    ```
 
-4. **Hand off to `sks-pr`** to open the PR and run its duplicate/stack check.
+4. Hand off to `sks-pr` to open the PR and run its duplicate/stack check.
    Do NOT merge here.
 
 ## Pitfalls
