@@ -100,7 +100,7 @@ investigation or post duplicate findings — the directed-value bar in
 
 Signature that a card is in this state: it sits in a parked column
 (`Todo`/`Backlog` depending on the board's live schema), but the issue has
-`yorha-operator` comments ending in a "Decision needed" request — the card
+reviewer-bot comments ending in a "Decision needed" request — the card
 is parked on the org owner, not on the loop.
 
 ## When to Use

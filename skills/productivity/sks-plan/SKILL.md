@@ -185,7 +185,7 @@ new milestone; triage → converge → issue → board still apply.
 7. **Board the set** (`sks-project`): every card Status `Ready` on the
    family board — the board is what `sks-iterate` reads; no board, no
    loop. Probe the board owner live before filing: `gh project list
-   --owner shikanime-labs` lists the org-owned family boards (infra/fleet/
+   --owner <org>` lists the org-owned family boards (infra/fleet/
    manifests domain → `Nishir`; agent/AI domain → `Automata`) — file infra
    units on the org-owned domain board. Their Status vocabulary is
    `Todo` / `In Progress` / `Done`; resolve option ids at runtime with

@@ -18,3 +18,23 @@ Shikanime-org specifics for `sks-commit`:
   cause, never land a tactical patch that accrues debt. No hard SLA
   constraints: correctness and durability outrank turnaround time; take the
   time to do it properly.
+
+## Commit envelope (moved from SKILL.md)
+
+Every commit pushed to a shikanime-labs org repo (machines, manifests,
+tailnet, ...) carries:
+
+- author `Shikanime Deva <22115108+shikanime@users.noreply.github.com>`
+- `Co-authored-by: Automata <automata@shikanime.studio>` trailer
+- `Signed-off-by` trailer
+
+## Squash-merge identity hazard (org-repo default)
+
+With the repo default `squash_merge_commit_message=COMMIT_MESSAGES`, GitHub
+rebuilds the trailer block from the MERGING identity: the branch commit's
+`Co-authored-by: Automata` line is dropped and the approver is stamped as
+BOTH `Signed-off-by` and `Co-authored-by` on the landed commit — the
+approver ends up inside the author set of a protected `main`
+(`non_fast_forward` + `required_linear_history`), unrepairable. The PR body
+does not rescue it (the setting reads commit messages, not the body) — only
+an explicit `-t`/`--body-file` passes the trailers clean.

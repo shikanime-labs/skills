@@ -15,8 +15,8 @@ metadata:
       - split
       - stacked-prs
       - single-responsibility
-      - shikanime-labs
-      - shikanime-studio
+      - <org-a>
+      - <org-b>
     related_skills:
       - sks-delegate
       - sks-async

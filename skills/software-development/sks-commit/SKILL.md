@@ -61,23 +61,19 @@ shape:
   subfunction or named intermediate instead; a comment passes only the
   unreachable-fact bar (workaround trick, algorithm source, external
   service error quirk, non-obvious invariant) in
-  `skills/software-development/sks-edit/references/text.md`. One
-  trailer ALWAYS, by default:
-  `Co-authored-by: Automata <automata@shikanime.studio>`. One logical fix per
-  commit. Subject ≤ 72 chars — GitHub's `messageHeadline` truncates the first
-  line at 72 bytes with `…`, breaking title-parity checks downstream.
+  `skills/software-development/sks-edit/references/text.md`. One co-author
+  trailer ALWAYS, by default (the org's value: `references/shikanime.md`).
+  One logical fix per commit. Subject ≤ 72 chars — GitHub's
+  `messageHeadline` truncates the first line at 72 bytes with `…`, breaking
+  title-parity checks downstream.
   - Good: `Force NFS v4.0 on RWX StorageClasses` + trailer.
   - Bad: `fix: force nfs v4.0` (conventional prefix not used here).
 - **Doc repos**: `doc:` prefix, else same shape. No `(...)` in titles/labels.
 
-## shikanime-labs commit envelope
+## Org commit envelope
 
-Every commit pushed to a shikanime-labs org repo (machines, manifests,
-tailnet, ...) carries:
-
-- author `Shikanime Deva <22115108+shikanime@users.noreply.github.com>`
-- `Co-authored-by: Automata <automata@shikanime.studio>` trailer
-- `Signed-off-by` trailer
+Org fact (author identity, trailers, the squash-merge default that can
+stamp the approver into the author set): `references/shikanime.md`.
 
 ## Squash / multi-commit hygiene
 
@@ -87,11 +83,11 @@ commit/merge:
 - `*` bullet lines separating former descriptions.
 - `---------` separators where descriptions overlapped. Final message = exactly
   one plain-English subject + the correct trailers:
-- Exactly ONE Automata co-author trailer
-  (`Co-authored-by: Automata <automata@shikanime.studio>`), always — this is
-  the default, not conditional on the org. The append is idempotent: add the
-  trailer only when the assembled message does not already carry it — an
-  append onto a body that includes it lands two (PR #536). Never a self
+- Exactly ONE org co-author trailer (value: `references/shikanime.md`),
+  always — this is the default, not conditional on the org. The append is
+  idempotent: add the trailer only when the assembled message does not
+  already carry it — an append onto a body that includes it lands two
+  (PR #536). Never a self
   `Co-authored-by:` or repeated `Signed-off-by:`.
 - `Signed-off-by: <user>` only where a hook/ruleset requires DCO.
 - Never rely on GitHub's auto-concatenation of branch commits — pass it clean.
@@ -143,7 +139,7 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
 ```bash
 jj describe -m "<subject>" \
   -m "<body: what the atomic change does and why>" \
-  -m "Co-authored-by: Automata <automata@shikanime.studio>"
+  -m "<org co-author trailer>"
 ```
 
    `jj sign -r <rev>` stamps its own `Signed-off-by` from the repo's
@@ -213,9 +209,9 @@ commit only.
 
   ```bash
   git commit -q --amend \
-    --author="Shikanime Deva <22115108+shikanime@users.noreply.github.com>" \
+    --author="<Org Author Name> <org-author@users.noreply.github.com>" \
     -m "$(git log -1 --pretty=%B)
-  Co-authored-by: Automata <automata@shikanime.studio>"
+  <org co-author trailer>"
   git push origin <branch>
   ```
 
@@ -224,7 +220,7 @@ commit only.
   entirely.
 
 - **Self-authored PRs cannot self-approve.** On repos whose CODEOWNERS
-  gate is an org team (e.g. `* @shikanime-labs/core`), `gh pr review
+  gate is an org team (e.g. `* @<org>/core`), `gh pr review
   --approve` on your own PR dies with GraphQL `Can not approve your own
   pull request` even when branch protection is absent (protection API
   404 ≠ no gate). Park the PR In Progress awaiting a human review; a

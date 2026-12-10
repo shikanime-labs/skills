@@ -14,3 +14,11 @@ PR first (`gh pr list --head <branch>`).
   cause, never land a tactical patch that accrues debt. No hard SLA
   constraints: correctness and durability outrank turnaround time; take the
   time to do it properly.
+
+## Sweep scope (moved from SKILL.md)
+
+- The daily cleanup cron covers `shikanime-labs`, `shikanime-studio`, and
+  `cloud-pi-native`.
+- `cloud-pi-native` is pull-only for yorha-operator (not even an org
+  member; `permissions.push=false` spot-checked) — the remote-branch sweep
+  is stranded there; report, never retry per-repo.
