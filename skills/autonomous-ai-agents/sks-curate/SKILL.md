@@ -220,7 +220,17 @@ naming the ceiling and the upgrade path.
   CLONES first and consolidate
   the mirror's learnings into the repo (body or `references/`); otherwise the
   next harness sync silently deletes them (Hermes mirror specifics:
-  `sks-selfupdate/references/hermes-resync.md`).
+  `sks-selfupdate/references/hermes-resync.md`). Consolidate by CONTENT, not
+  by line: parse the mirror-only hunks into rules (bullets, paragraphs,
+  frontmatter version), assert each lands (`'phrase' in body` per rule —
+  line-level diffs stay nonzero after a reflow), and reconcile the version
+  bump (take the mirror's higher version, never downgrade).
+- **Bulk-append passes must assert per rule, not per run.** When consolidating
+  mirror-only bullets into a section, extract each bullet from the mirror,
+  verify it is absent before inserting and present after (`count >= 1` per
+  bullet); a block-level insert can silently drop or duplicate siblings on a
+  reflowed target. Sweep `` `\n{3,}` `` to a single blank line after block
+  inserts — rumdl MD012 fires on the double blank lines they leave.
 - **Curate in a workspace, never `cp` over it.** When the user's tree is dirty,
   check the PR commit out in a fresh `jj workspace add ../<name> -r <rev>` (git
   checkouts: `git worktree`) and edit there. Never copy the user's on-disk

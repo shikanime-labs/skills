@@ -91,6 +91,10 @@ if new commits landed after the last review. Check approval via the query in
 
 After resolving threads or pushing a fix, re-request the reviewer: remove
 then re-add with `gh pr edit`, then re-verify approval on the new head.
+Read the request back via REST (`gh api repos/$R/pulls/$N/requested_reviewers
+--jq '.users[].login, .teams[].slug'`) — the GraphQL `reviewRequests` field
+breaks on team spreads, and the REST payload is `{users:[], teams:[]}`, not
+a bare list.
 Resolving threads alone does not clear `CHANGES_REQUESTED` — that state comes
 from submitted reviews, not thread state. Org approver and command live in
 `references/shikanime.md` and `sks-land`.
@@ -110,7 +114,15 @@ from submitted reviews, not thread state. Org approver and command live in
 
   - **Code-caused** (the failure names your diff) → fix at the root cause
     in the PR workspace, `jj describe -m "<same subject>"` (re-signs,
-    re-points the bookmark), re-push, re-review the new head. A lint check
+    re-points the bookmark), re-push, re-review the new head.
+    **`gh pr checks` verdicts apply to the merge commit, not your branch
+    head** — compare the run's `headSha` against the PR's
+    `merge_commit_sha` before reading a failure as branch-caused: a
+    failing type/build check that passes on your head verbatim means base
+    drift introduced the break in the merged tree (a main change widening
+    a shared type back to optional is the recurring shape). Fix by
+    restoring the guard for the union shape, not by re-deriving a
+    local-only green. A lint check
     failing on commit metadata (e.g. commitlint `body-max-line-length`
     after enforcement recently landed on `main`) is code-caused history,
     not flake or infra: rewrap the offending commit bodies (`jj describe`
@@ -143,6 +155,14 @@ legitimately carry multiple commits, but each must be **relevant** — a logical
 unit of the PR's change, not stray WIP. Route history cleanup to `sks-commit`
 / `sks-split` before Gates 2–4 run; a dirty or incoherent history makes every
 downstream verification ambiguous.
+
+**Review snapshot first.** A submitted review is a snapshot of a past head,
+not the current one. Before writing any fix, date-compare the review against
+the branch's commits and verify every review point against the CURRENT head
+tree — post-review commits often already deliver it (reply at PR level citing
+the commit + tree evidence, re-request, done). Only points still open at the
+head get new work; a review body is also a task list — mine every point in
+it, threads are not the only carrier.
 
 For each **unresolved** thread:
 
@@ -220,6 +240,32 @@ Then stop — merging is `sks-land`'s job.
 - Unbounded re-runs — one `--failed` re-run per failure; the second
   identical failure gets traced, not re-rolled.
 - Merging from this skill — it only reconciles; defer to `sks-land`.
+- Amend then verify the COMMIT TREE, not the working copy — `git show
+  <sha>:<file> | grep` the exact fix lines and re-read the remote head
+  sha after every push. A workspace snapshot layer (jj auto-snapshot on
+  each command, stale caches) can silently drop uncommitted file edits,
+  and force-pushes shipping a stale tree have shipped before: the tree
+  read-back is the only evidence.
+- Scope-of-work corrections pull PRs back to their stated scope — when a
+  review thread says a feature belongs in another PR, revert the whole
+  hunk chain (component changes AND the utils they import) to the base
+  state, verify no other file still imports a removed util, then push.
+  And stage every file edit (`git add -A`) before amending: an unstaged
+  working-copy edit is not in the commit, and the push ships the stale
+  tree.
+- Reading `FETCH_HEAD:<path>` after fetching several branches in one
+  workspace — FETCH_HEAD is the LAST fetched ref, silently a different
+  tree. Verify `git rev-parse FETCH_HEAD` matches the expected PR head
+  before any tree read, or pin each PR to a local branch and read through
+  that ref.
+- Proving "the migration keeps the guards" by narrative — diff the
+  migrated file against the base branch's version
+  (`diff <(git show <base>:<file>) <(git show <head>:<file>)`); identity,
+  or a named and explained delta, is the evidence.
+- Assuming a reviewer-requested doc belongs in the PR's repo — locate the
+  repo that owns the guide first; when it lives in a separate docs repo
+  the deliverable is a companion PR there, referenced from the code PR,
+  not a doc file smuggled into the code diff.
 
 ## Verification
 

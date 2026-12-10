@@ -399,6 +399,11 @@ the first silent no-op.
   `{"data":...}` jq envelope, pagination bounds, node-type matching) are
   catalogued in `references/graphql-mechanics.md` — one bad selection
   aborts the whole query.
+- **A check-runs 404 can be a wrong path, not an absent run.** The
+  endpoint path must carry the repo segment —
+  `repos/ORG/REPO/commits/<full-sha>/check-runs`; `repos/ORG/commits/…`
+  404s identically, and a shortened sha behaves the same. Read
+  `pulls/N` for the full head sha first, then probe.
 
 ## Verification
 

@@ -148,6 +148,21 @@ is what makes arming safe. Missing any precondition, keep watch and
 merge separate. Watcher scripting and rate limits:
 `references/runtime-notes.md`.
 
+## Dropping a PR on operator direction
+
+An explicit "drop <PR>" is operator consent to abandon, not to merge — the
+landing gates do not run. Read the linked issue's LIVE close state FIRST
+(`gh issue view <N> --json state,stateReason,closedByPullRequestsReferences`
+plus its last comments): a `NOT_PLANNED` operator close that names a
+superseding PR or a parked fix is the recorded direction — cite it in the
+close comment, never reopen it, and never close an open linked issue on
+your own word. Then `gh pr close <M>` with a trail comment naming why,
+tear down the head branch with the same probe-then-delete as post-merge
+step 7 (a close deletes the remote branch only in some configurations),
+and read the close back (`--json state,closedAt`) before reporting. A
+dropped PR closes nothing: the linked issue keeps whatever state the
+operator gave it.
+
 ## Reopening a closed PR
 
 An explicit "reopen and merge" is the per-PR landing consent; it covers
@@ -260,7 +275,10 @@ route.
    `git ls-remote` HEAD (guard stdin with `</dev/null`; wiki remotes
    default to `master`). Wiki pushes bypass review — accepted trade-off.
    Skip only when the change is purely internal to what the wiki does not
-   cover. The REST wiki API lies about existence — only a failed
+   cover. A wiki page that already names the in-repo doc canonical and its
+   claims match the landed content is a VERIFIED skip, not an edit: read
+   the page back and check each claim against the landed doc instead of
+   committing a no-op change. The REST wiki API lies about existence — only a failed
    `git ls-remote <repo>.wiki.git` makes the step a skip
    (`references/wiki-sync.md`).
 

@@ -3,7 +3,7 @@ name: sks-async
 description:
   Use when splitting multi-unit work into parallel, isolated jj workspaces
   (depth-tree fan-out) and landing as independent plain `gh pr` merges.
-version: 0.1.4
+version: 0.1.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -118,7 +118,10 @@ co-author trailer). Parent re-verifies every gate via `terminal` in each
 workspace before reporting done. Dispatch the harness delegation primitive
 (mapping: `references/harness-delegation.md`): **one task per leaf**, the
 goal carries the contract; never bundle two leaves (defeats isolation).
-With a board, each child works its claimed card (the worker receives
+Course-correct a RUNNING child with the delegation steer (the text lands
+on its next tool result) — use it for contract-bound corrections such as
+an upstream defect found mid-pass; never re-dispatch a finished leaf to
+add scope. With a board, each child works its claimed card (the worker receives
 `HERMES_KANBAN_TASK`) and the parent completes the card only after re-running
 the leaf gate. Dispatch skeleton:
 
@@ -173,6 +176,23 @@ crash only if it lives on the board.
   reproduces the prose-enforcement failure the gates exist to prevent.
 - Forgetting `jj workspace update-stale` on a workspace left idle while the
   trunk advanced — it does not auto-advance.
+- **A child's "committed" status is not evidence.** Read each workspace
+  before landing: `git status --porcelain` must be empty and `git log -1`
+  must show the intended subject and co-author trailer — a child that dies
+  mid-pass (provider error, timeout) leaves its edits uncommitted, and one
+  that snapshots mid-flight counts a raw undescribed commit as done.
+- **Run the formatter on the unit's file set, never the tree.** A repo with
+  pre-existing format drift reformats unrelated files on a full run and
+  committing them ships churn: after any formatter pass, `git checkout --`
+  every touched file outside the unit's scope before the commit.
+- **A repo hook can refuse a child's commit** (Signed-off-by demands, lint
+  hooks): bypass with `git -c core.hooksPath=/dev/null commit` only when
+  the gate is enforced elsewhere (signing at push) — never skip the
+  substantive gate.
+- **An upstream defect found during one stream's pass is steered into that
+  stream's edit set** when it lives inside the stream's scope — one PR
+  carries the fix; opening a parallel fix PR forks the same hunk into two
+  landings.
 
 ## Verification
 
