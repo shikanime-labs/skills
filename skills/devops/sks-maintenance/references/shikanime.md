@@ -26,8 +26,7 @@
   disabled repo-wide.
 - Boards (owner `shikanime`): `Skills` (9) for this catalog, `Shikanime
   Studio` (6) for `sks-*` ops units such as `machines`, `manifests`, `knix`.
-- Commit envelope: `Signed-off-by: Shikanime Deva
-  <william.phetsinorath@shikanime.studio>` (gitlint CC1 on `manifests` and
+- Commit envelope: `Signed-off-by` (gitlint CC1 on `manifests` and
   `skills`).
 - Post-merge validation, by layer:
   - host: `comin status` (Deployer sha == the merged commit),
