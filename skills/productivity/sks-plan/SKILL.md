@@ -62,12 +62,12 @@ dispatcher drives.
 For a single unit, steps 3–4 collapse to the one unit and step 5 creates no
 new milestone; triage → converge → issue → board still apply.
 
-1. **Triage the target first if not done.** Before cutting units, run
+1. Triage the target first if not done. Before cutting units, run
    `sks-triage` on the target repo or org unless its scan already reports
    zero gaps. Planning on an untriaged backlog re-cuts units around stale
    metadata. Field rules stay in `sks-triage`; never restate them here.
 
-2. **Converge the goal.** Unconverged direction goes to `sks-discussion`
+2. Converge the goal. Unconverged direction goes to `sks-discussion`
    first; units cut before the direction settles are rework. Converged
    means the RFC closed or the user stated the goal as fact. A goal that
    rests on a belief about the outcome — that a change will pay off, that
@@ -101,7 +101,7 @@ new milestone; triage → converge → issue → board still apply.
    continue its U-numbering rather than minting a new one or restarting the
    numbering.
 
-3. **Decompose into units.** One unit is one issue's worth of work,
+3. Decompose into units. One unit is one issue's worth of work,
    complete in a single `sks-dev` pass. For each unit name its
    dependencies and mark the independent ones — they form the fan-out
    groups the loop will route together.
@@ -118,7 +118,7 @@ new milestone; triage → converge → issue → board still apply.
    the same area: if one exists unfinished, the plan FINISHES it
    (front-loaded scope) instead of starting a parallel pass.
 
-4. **Cut the set.** Drop every unit not required to reach the goal;
+4. Cut the set. Drop every unit not required to reach the goal;
    speculative units are re-planned when they become real. Accept into the
    plan only work whose justification is clear: each unit names the
    evidence that warrants it (the confirmed verdict, the defect's root
@@ -135,7 +135,7 @@ new milestone; triage → converge → issue → board still apply.
    tradeoff discussion) belongs in the issue bodies the plan opens, not in
    the plan message — leading with it gets "what are you after" back.
 
-5. **Fill the milestone.** Org-wide planning skips archived and empty repos
+5. Fill the milestone. Org-wide planning skips archived and empty repos
    per `sks-context`. Attach the milestone the user names when one
    exists; otherwise create one titled after the goal — in every repo
    holding units when the set spans repos — but only where the repo
@@ -151,7 +151,7 @@ new milestone; triage → converge → issue → board still apply.
    No `due_on` unless a real deadline exists: a due date is a commitment,
    never invented to fill the field (rule owned by `sks-milestone`).
 
-6. **Open and triage every issue** (`sks-issue` then `sks-triage`):
+6. Open and triage every issue (`sks-issue` then `sks-triage`):
    body is the problem statement, the acceptance ledger already seeded
    command-decidable; dependencies recorded as issue relationships at
    triage, never only in the plan prose. This step owns the milestone
@@ -182,7 +182,7 @@ new milestone; triage → converge → issue → board still apply.
    so open the chain in dependency order in one pass instead of a second
    edit round.
 
-7. **Board the set** (`sks-project`): every card Status `Ready` on the
+7. Board the set (`sks-project`): every card Status `Ready` on the
    family board — the board is what `sks-iterate` reads; no board, no
    loop. Probe the board owner live before filing: `gh project list
    --owner <org>` lists the org-owned family boards (infra/fleet/
@@ -200,7 +200,7 @@ new milestone; triage → converge → issue → board still apply.
    `clearProjectV2ItemFieldValue` with `projectId` = the PROJECT node id
    and `itemId` = the ITEM id — swapping the two fails NOT_FOUND.
 
-8. **Project onto the kanban board.** One card per unit:
+8. Project onto the kanban board. One card per unit:
    `kanban_create(title, assignee, body, parents, priority, skills)` with
    the issue link and an acceptance-criteria pointer in the body — the
    card references the issue, never restates it — assignee set to the
@@ -220,7 +220,7 @@ new milestone; triage → converge → issue → board still apply.
    `HERMES_KANBAN_TASK`. No kanban in the harness → degrade gracefully:
    the GitHub board and issue ledger stay the state, record the no-op.
 
-9. **Close the planning loop** with the report block (`sks-report`) and
+9. Close the planning loop with the report block (`sks-report`) and
    hand execution to `sks-iterate`.
 
 ## Pitfalls

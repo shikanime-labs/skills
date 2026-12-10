@@ -53,7 +53,7 @@ before proceeding.
 
 ## Model: work is a DAG, jj executes it
 
-- **Fan-out** — N children of one trunk commit = parallel independent units.
+- Fan-out — N children of one trunk commit = parallel independent units.
 - **Depth** — child of a child = dependent unit; each root-to-leaf chain is a
   DEPENDENT CHAIN, each link its own PR (land the top link; GitHub
   waterfalls every parent in one stack merge).
@@ -72,11 +72,11 @@ unit in the fan-out, marked complete only when the leaf's gate has re-run in the
 parent and the stream is retired, and marked skipped when a unit does not apply
 — the todo list is the execution record; status prose only reports outcomes.
 
-1. **Tree before work** — decompose vs issue ledger; record tree in plan/`todo`
+1. Tree before work — decompose vs issue ledger; record tree in plan/`todo`
    with leaf gates fixed BEFORE fan-out (contracts before delegation). With a
    harness kanban board, mirror the tree as cards — see *Board state*.
 
-2. **Fan out** — ALWAYS a NEW jj workspace; never an existing one (default is
+2. Fan out — ALWAYS a NEW jj workspace; never an existing one (default is
    for trunk observation). One workspace per unit, rooted at trunk; name
    `<repo-name>.<unit>` (repo-global, dot-qualified):
 
@@ -87,14 +87,14 @@ parent and the stream is retired, and marked skipped when a unit does not apply
    New workspace's working copy is a child of `@`; for depth > 1 root with
    `jj new <parent>`.
 
-3. **Work each stream** in its dir; commit per `sks-commit` — every commit
+3. Work each stream in its dir; commit per `sks-commit` — every commit
    carries the Automata co-author trailer:
 
    ```bash
    jj describe -m "<subject>" -m "<co-author trailer>"
    ```
 
-4. **Land** (push to `origin`, PRs with `--head <org>:<branch>`; see
+4. Land (push to `origin`, PRs with `--head <org>:<branch>`; see
    `sks-dev`):
    - Independent unit → own bookmark + standalone PR (or single-member stack).
    - Dependent chain → one bookmark per link; open each PR per `sks-pr`
@@ -106,7 +106,7 @@ parent and the stream is retired, and marked skipped when a unit does not apply
    - PR↔issue linkage and duplicate/stack checks belong to `sks-pr`;
      Development-link mechanics to `sks-triage/references/pr-scope.md`.
 
-5. **Verify bottom-up** — each leaf's checks run IN its workspace; dispatcher
+5. Verify bottom-up — each leaf's checks run IN its workspace; dispatcher
    re-runs them (subagent self-reports aren't evidence). Retire with
    `jj workspace forget <name>`; refresh idle with `jj workspace update-stale`.
 

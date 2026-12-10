@@ -70,19 +70,19 @@ skill in the pass, marked complete only when the cycle's fitness numbers are
 recorded for it, and marked skipped with a reason when a target is dropped — the
 todo list is the execution record; status prose only reports outcomes.
 
-1. **Harvest signals** — sweep memory, recent sessions, and the results
+1. Harvest signals — sweep memory, recent sessions, and the results
    recent skill-governed work produced (the retrospective); list each signal
    with its evidence (what recurred, how often, what it cost).
-2. **Rank by expected fitness gain** — frequency x cost of the friction vs.
+2. Rank by expected fitness gain — frequency x cost of the friction vs.
    size of the change. Take the top of the backlog.
-3. **Pick the action** per the Decide mapping; open the issue
+3. Pick the action per the Decide mapping; open the issue
    (`sks-issue`) unless one exists.
-4. **Execute** through the delegated skill in a fresh jj workspace
+4. Execute through the delegated skill in a fresh jj workspace
    (`sks-delegate`); fan out only when targets are provably independent.
-5. **Record fitness** — measure before/after (line/token counts of the
+5. Record fitness — measure before/after (line/token counts of the
    changed skill, eval pass rate, failure recurrence) and post the numbers as
    an issue comment. The numbers, not the intent, decide keep vs. revert.
-6. **Hand off** to `sks-pr`. Stop: the loop never merges.
+6. Hand off to `sks-pr`. Stop: the loop never merges.
 
 ## Pitfalls
 

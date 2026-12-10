@@ -51,25 +51,25 @@ of duplicating.
 
 ## Doctrine
 
-1. **In-repo `docs/` is canonical.** Agent-facing and technical detail lives
+1. In-repo `docs/` is canonical. Agent-facing and technical detail lives
    in the target repo's `docs/`, versioned and PR-reviewed. The wiki is a
    rendered human index that links outward — link, never fork. Scope is
    strictly SELF: pages document THIS repo's own internals, never another
    repo's automation. Cross-repo topics belong to their own repo's docs; at
    most link them.
-2. **One UI-only gate.** The wiki flag is API-settable (`gh repo edit
+2. One UI-only gate. The wiki flag is API-settable (`gh repo edit
    --enable-wiki`), but the FIRST page can only be created in the web UI — no
    REST or GraphQL endpoint covers page creation, and the `.wiki.git` remote
    does not exist until a page exists. Do it once by hand, record it as a
    manual step (same pattern as `sks-repo`'s auto-close toggle; CDP recipe:
    `references/wiki-home-cdp.md`), then every later change is a plain push.
-3. **No PR review on wiki content.** Wiki pushes bypass branch protection
+3. No PR review on wiki content. Wiki pushes bypass branch protection
    entirely — that is the accepted trade-off for rendered, searchable,
    per-repo pages. Org-sensitive content follows the repo's visibility; when
    in doubt keep it in-repo under `docs/`.
-4. **`Home` is the index.** Update it on every page add, move, or rename —
+4. `Home` is the index. Update it on every page add, move, or rename —
    an unlisted page is unreachable.
-5. **One owner per page.** Head each page with the owner comment; unowned
+5. One owner per page. Head each page with the owner comment; unowned
    pages rot.
 
 ## Procedure

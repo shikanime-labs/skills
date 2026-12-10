@@ -52,14 +52,14 @@ already know is single (`sks-delegate`).
 
 ## Procedure
 
-1. **Enumerate responsibilities.** Read the dirty change or chain
+1. Enumerate responsibilities. Read the dirty change or chain
    (`jj diff -r @ --stat`, `jj log -r 'main@origin..@'`; in a git-only
    checkout `git log origin/main..<branch> --oneline` and
    `git diff --stat`) and list each responsibility as a unit: its files,
    and what it is for. A unit that exists only to serve another unit is not
    a unit.
 
-2. **Dependency-test every pair.** For each unit pair A/B ask: does B's diff
+2. Dependency-test every pair. For each unit pair A/B ask: does B's diff
    compile or make sense without A's files? Map the answer to a shape:
 
    | Relation                                         | Shape              |
@@ -80,7 +80,7 @@ already know is single (`sks-delegate`).
    prefer finishing one transition across a stack before opening
    the next.
 
-3. **Split each mixed commit, non-interactively.** `jj split` without `-m`
+3. Split each mixed commit, non-interactively. `jj split` without `-m`
    opens the diff editor and fails in a non-TTY session. Selected paths stay
    in the ORIGINAL change; the remainder lands in a NEW child commit:
 
@@ -108,7 +108,7 @@ already know is single (`sks-delegate`).
    positions computed against the full diff still apply to a sibling
    missing the other hunks.
 
-4. **Break a wrongly stacked chain.** When an already-committed chain holds
+4. Break a wrongly stacked chain. When an already-committed chain holds
    independent links, make them siblings with explicit change ids:
 
    ```bash
@@ -121,7 +121,7 @@ already know is single (`sks-delegate`).
    `description("x")::description("y")` can resolve empty and `parallelize`
    then reports "Nothing changed" with exit 0 — a silent no-op.
 
-5. **Isolate, bookmark per unit, push, land.** One bookmark per unit; each
+5. Isolate, bookmark per unit, push, land. One bookmark per unit; each
    unit gets its own PR per `sks-pr`. In a git-only checkout, isolate each
    sibling with `git worktree add ../<repo>.<unit> -b <branch>
    origin/main` — parallel siblings each parent directly on `origin/main`;

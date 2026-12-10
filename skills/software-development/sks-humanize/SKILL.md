@@ -52,24 +52,24 @@ belong to `sks-edit` under STE rules. Not for code: comments obey
 
 ## Procedure
 
-1. **Calibrate the voice first when a sample exists.** Read the sample
+1. Calibrate the voice first when a sample exists. Read the sample
    and note sentence-length rhythm, word-choice register, punctuation
    habits, and transition style. Swap the sample's patterns in: short
    sentences stay short, casual words stay casual. No sample: use a
    plain direct voice.
-2. **Run the tell pass.** Apply `sks-edit` step 4, Remove the AI
+2. Run the tell pass. Apply `sks-edit` step 4, Remove the AI
    tells, and the vocabulary step's filler substitutions. In this
    skill's lane sit the style tells: em dashes become commas, periods,
    or parentheses; mechanical boldface drops to first use or nothing;
    headings are sentence case; decorative emojis and curly quotes go.
-3. **Fix the rhythm tells.** Drop forced metaphors, punchy fragment
+3. Fix the rhythm tells. Drop forced metaphors, punchy fragment
    kickers, rhetorical questions answered immediately, and a uniform
    sentence length that survives every other fix.
-4. **Restore voice.** Vary sentence length. Report the facts, then
+4. Restore voice. Vary sentence length. Report the facts, then
    react to them. Use first person where it fits and name the feeling
    instead of writing concerning. Keep a concrete tangent when it
    earns its place.
-5. **Run the self-audit.** Reread the draft asking what still reads as
+5. Run the self-audit. Reread the draft asking what still reads as
    AI-generated, fix every answer, then deliver the rewrite. Never
    overwrite silently: show the changed sections.
 

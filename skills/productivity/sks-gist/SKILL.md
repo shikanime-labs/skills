@@ -46,24 +46,24 @@ instead.
 
 ## Procedure
 
-1. **Create** the gist from files; it is SECRET by default — never pass `-p`
+1. Create the gist from files; it is SECRET by default — never pass `-p`
    unless reuse requires discoverability:
 
    ```bash
    gh gist create <file>... -d "<what + when to reuse>" | grep -o '[0-9a-f]\{32\}$'
    ```
 
-2. **Link it** where the motivation lives, full URL: issue or PR comment,
+2. Link it where the motivation lives, full URL: issue or PR comment,
    discussion RFC, or the agent transcript summary. An unlinked gist is
    indistinguishable from a lost one.
 
-3. **Maintain by edit, not re-create** — the URL is stable:
+3. Maintain by edit, not re-create — the URL is stable:
 
    ```bash
    gh gist edit <id> -a <file>... -d "<updated description>"
    ```
 
-4. **Delete** when superseded (explicit consent required in agent runs):
+4. Delete when superseded (explicit consent required in agent runs):
 
    ```bash
    gh gist delete <id> --yes
@@ -78,7 +78,7 @@ instead.
 
 ## Pitfalls
 
-- **There is no `--secret` flag** — gists are secret unless `-p`; the
+- There is no `--secret` flag — gists are secret unless `-p`; the
   unknown-flag error is the tell you were about to pass a no-op.
 - **Secret means unlisted, not private** — anyone holding the URL reads it.
   Tokens, credentials, and internal hostnames never go into gists.

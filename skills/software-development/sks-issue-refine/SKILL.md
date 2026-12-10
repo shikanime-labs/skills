@@ -49,12 +49,12 @@ acceptance criteria converge (wayfinder's fog cycle on the thread).
 
 ## Model: the issue comment thread is the iteration space
 
-- **Destination** — the converged problem statement the body should hold.
+- Destination — the converged problem statement the body should hold.
 
-- **Fog of war** — questions you can state but not answer; research until
+- Fog of war — questions you can state but not answer; research until
   precise, then resolve.
 
-- **Frontier** — open resolvable questions; clear one at a time.
+- Frontier — open resolvable questions; clear one at a time.
 
 - **Four question kinds** (only `research` fans out; `grilling` is strictly
   serial with the human):
@@ -68,26 +68,26 @@ acceptance criteria converge (wayfinder's fog cycle on the thread).
 
 ## Procedure
 
-1. **Load** — `gh issue view <N>`; read body + comments. If the problem can't
+1. Load — `gh issue view <N>`; read body + comments. If the problem can't
    yet be stated, route to `sks-discussion`.
-2. **Enumerate the fog** — one line per open question in your in-agent
+2. Enumerate the fog — one line per open question in your in-agent
    scratchpad (never post raw).
-3. **Classify** each question into one of the four kinds.
-4. **Resolve AFK in parallel** — `research` fans out via delegation (one
+3. Classify each question into one of the four kinds.
+4. Resolve AFK in parallel — `research` fans out via delegation (one
    child per independent fact; isolate on `research/<name>` per `sks-async` if
    it touches the repo; read-only, never edits product code — see
    `references/delegate-research.md`). `grilling`/`prototype` engage the human
    serially — one question, wait, next.
-5. **Post only the conclusion as a comment** — each resolution is a single
+5. Post only the conclusion as a comment — each resolution is a single
    `gh issue comment` stating the decision reached, nothing more. No finding
    dumps, candidate lists, or reference trails; body stays the stable problem
    statement. Durable References move into the body via `gh issue edit`. Keep
    any reply to the human short and on-point. Comment shape: decision first,
    evidence second (diff lines or command output), nothing else — one
    resolution per comment, no nested parentheticals, asides become sentences.
-6. **Convergence test** — stop when: no item reads "build the X"; fog clears;
+6. Convergence test — stop when: no item reads "build the X"; fog clears;
    body is a clean problem statement + decidable `- [ ]` ledger.
-7. **Hand off** — route to `sks-pr`/branch phase (`sks-dev` phase 3+).
+7. Hand off — route to `sks-pr`/branch phase (`sks-dev` phase 3+).
    Never carry implementation into this loop.
 
 ## Pitfalls

@@ -58,7 +58,7 @@ shikanime org.
 Run every check before merging. A `False` is not negotiable: route the
 PR to `sks-land` and say which criterion failed.
 
-1. **Risk label.** Read the `risk:*` label from the PR and its linked
+1. Risk label. Read the `risk:*` label from the PR and its linked
    issues in one call:
 
    ```bash
@@ -81,11 +81,11 @@ PR to `sks-land` and say which criterion failed.
    Record the level now: the receipt must name the risk level that
    justified the lane.
 
-2. **Trivial framing.** The change is a hotfix, small update, or
+2. Trivial framing. The change is a hotfix, small update, or
    insignificant chore. Feature work, refactors, and behavior changes
    beyond the minimal fix never fastlane.
 
-3. **Small diff.** ≤5 files and ≤100 changed lines:
+3. Small diff. ≤5 files and ≤100 changed lines:
 
    ```bash
    gh pr view <M> --repo <org>/<repo> --json files \
@@ -93,7 +93,7 @@ PR to `sks-land` and say which criterion failed.
             lines: ([.files[].additions + .files[].deletions] | add)}'
    ```
 
-4. **No trust boundary.** No auth, secrets, credentials, network
+4. No trust boundary. No auth, secrets, credentials, network
    policy, IAM, TLS, or dependency-lock changes. A lockfile, `*.enc.*`,
    or anything under `secrets/` disqualifies regardless of diff size:
 
@@ -103,9 +103,9 @@ PR to `sks-land` and say which criterion failed.
      && echo DISQUALIFIED
    ```
 
-5. **No schema, migration, or public API surface change.**
+5. No schema, migration, or public API surface change.
 
-6. **CI green on the current head** — a red or pending check never
+6. CI green on the current head — a red or pending check never
    fastlanes:
 
    ```bash
@@ -114,14 +114,14 @@ PR to `sks-land` and say which criterion failed.
 
 ## Procedure
 
-1. **PR exists and is pushed.** Fastlane merges; it does not build. No
+1. PR exists and is pushed. Fastlane merges; it does not build. No
    PR yet means ship the unit first (`sks-delegate` → `sks-commit` →
    `sks-pr`), then come back.
 
-2. **Run the eligibility gate** — risk label first. Any fail →
+2. Run the eligibility gate — risk label first. Any fail →
    `sks-land` (full gates).
 
-3. **Keep the conventions gate** (`sks-land` Gate 5): commit subject
+3. Keep the conventions gate (`sks-land` Gate 5): commit subject
    plain-English imperative, no conventional prefix, PR title equals
    the commit subject. Verify before merging:
 
@@ -134,7 +134,7 @@ PR to `sks-land` and say which criterion failed.
    a truncated headline that prefixes the title is parity, not a mismatch.
    Run the mechanical check via `sks-land`'s Gate 5 block, which accepts it.
 
-4. **Merge pinned to the verified head:**
+4. Merge pinned to the verified head:
 
    ```bash
    R=<org>/<repo>; M=<PR>
@@ -146,7 +146,7 @@ PR to `sks-land` and say which criterion failed.
    `--match-head-commit` binds the merge to the exact head whose CI was
    verified — a push landing between check and merge cannot hijack it.
 
-5. **Leave the receipt.** The PR comment is the audit trail proving a
+5. Leave the receipt. The PR comment is the audit trail proving a
    deliberate fastlane, not an unaccountable self-merge. It names the
    risk level that justified the lane:
 
@@ -160,7 +160,7 @@ PR to `sks-land` and say which criterion failed.
    gh pr comment "$M" --repo "$R" --body-file /tmp/fastlane-note.md
    ```
 
-6. **Close out.** Verify `state == MERGED`; delete the landing bookmark
+6. Close out. Verify `state == MERGED`; delete the landing bookmark
    and drop the workspace per `sks-land` post-merge steps 6–7. If an
    issue is linked, leave it open for the user's acceptance — fastlane
    never auto-closes a ledger.

@@ -229,7 +229,7 @@ The printed status equals the intended column, or the move did not happen.
 
 ## Pitfalls
 
-- **`gh project list --org` is not a flag** — the boards belong to the org's
+- `gh project list --org` is not a flag — the boards belong to the org's
   board-owner user (an org fact, per `references/shikanime.md`); pass
   `--owner <board-owner>`. The orgs themselves own no boards.
 

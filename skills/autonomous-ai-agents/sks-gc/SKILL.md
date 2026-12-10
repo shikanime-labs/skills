@@ -90,7 +90,7 @@ parallel streams use `git worktree add` instead of jj workspaces. Local
 cleanup on such hosts is `git worktree remove` for merged worktrees,
 dry-run one day before removal.
 
-1. **Discover** — run the dry-run scanner, review its output:
+1. Discover — run the dry-run scanner, review its output:
 
    ```bash
    cd "$(jj workspace root)"   # or the repo root; see
@@ -104,7 +104,7 @@ dry-run one day before removal.
    open-PR bookmarks already excluded) and `== skill workspaces ==`
    either `CLEAN <name> <path>` or `DIRTY <name> <path>`.
 
-2. **Apply**, only after review — forget dangling bookmarks and clean
+2. Apply, only after review — forget dangling bookmarks and clean
    workspaces:
 
    ```bash
@@ -113,7 +113,7 @@ dry-run one day before removal.
    rm -rf <path>                        # ONLY the sibling dir from step 1
    ```
 
-3. **Prune remote-tracking bookmarks no longer on origin**; safe and built in:
+3. Prune remote-tracking bookmarks no longer on origin; safe and built in:
 
    ```bash
    jj git fetch --remote origin
@@ -122,14 +122,14 @@ dry-run one day before removal.
    Note: jj >= 0.43 removed `--prune`; deleted remote branches auto-prune on
    plain fetch; older builds keep `--prune`.
 
-4. **Verify.**
+4. Verify.
 
    ```bash
    jj workspace list && jj bookmark list
    gh pr list --state open
    ```
 
-5. **GitHub remote-branch sweep** (when the target is merged remote branches,
+5. GitHub remote-branch sweep (when the target is merged remote branches,
    not local jj state):
 
    ```bash

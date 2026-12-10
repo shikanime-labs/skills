@@ -97,42 +97,42 @@ and marked skipped with a reason when a phase does not apply (e.g. lane
 A's running-state validation on a trivial fix) — the todo list is the
 execution record; status prose only reports outcomes.
 
-1. **Classify the lane** and pick exactly one component. Two versions in one
+1. Classify the lane and pick exactly one component. Two versions in one
    PR make a failed validation unattributable.
 
-2. **Fix the target.** Resolve the exact version, tag, or digest — never a
+2. Fix the target. Resolve the exact version, tag, or digest — never a
    moving ref, a branch URL. Read the released changelog and list the
    breaking changes that touch this fleet's consumers. A moving ref pins to
    its tag dereference, with the rev ≡ tag equivalence recorded.
 
-3. **Open the tracking issue** per `sks-issue`: title `<component> <from> →
+3. Open the tracking issue per `sks-issue`: title `<component> <from> →
    <to>`; body is the problem statement; the `- [ ]` ledger is the
    command-decidable acceptance list and includes the post-merge
    running-state checks, not only build/eval ones. Triage it
    per `sks-triage`, then board it with Status ready per `sks-project`.
 
-4. **Record the rollback target** before applying anything: the previous
+4. Record the rollback target before applying anything: the previous
    version/digest/commit/pin and the command that returns to it. An upgrade
    with no named rollback is not ready. Post it as an issue comment
    per `sks-issue-refine`, never in the body.
 
-5. **Apply in isolation.** A `sks-delegate` workspace off `main@origin`, the
+5. Apply in isolation. A `sks-delegate` workspace off `main@origin`, the
    bump, then the repo's own gate: `nix fmt` plus the eval/build of the
    affected outputs on NixOS, tests and lint on code, a render diff on
    manifests. Commit per `sks-commit`.
 
-6. **Open the PR** per `sks-pr`: body shape from the queried repo/org
+6. Open the PR per `sks-pr`: body shape from the queried repo/org
    template (fallback per `sks-edit`
    references/fallback-templates.md), where a section the
    selected shape offers names the post-merge checks step 8 will run.
    Add no heading the shape lacks. Link the issue as Development
    metadata; review it per `sks-review` before requesting the human gate.
 
-7. **Land** per `sks-land`: squash pinned to the verified head, then confirm
+7. Land per `sks-land`: squash pinned to the verified head, then confirm
    `main` advanced. Merge is a claim — nothing downstream follows from it
    yet.
 
-8. **Validate the running state.** Deploy or converge first, then read the
+8. Validate the running state. Deploy or converge first, then read the
    system, never the manifest:
    - NixOS fleet: the host's own comin poll delivers it, so `comin status`
      must show the merged sha and every touched unit must carry an
@@ -150,12 +150,12 @@ execution record; status prose only reports outcomes.
      `references/flake-input-bump.md`.
    - Soak one full reconcile or poll cycle before declaring it done.
 
-9. **Track and close.** Board card: ready, then in progress once the
+9. Track and close. Board card: ready, then in progress once the
    workspace exists, in review once the PR is open, and done only after step
    8 passed per `sks-project`. The issue closes N of N with the validation
    evidence quoted; merge alone closes nothing per `sks-land` post-merge.
 
-10. **Record the outcome** on the issue: from and to, the evidence lines, and
+10. Record the outcome on the issue: from and to, the evidence lines, and
     the rollback target that is now the previous good state. A failed
     validation reopens the card, leaves its ledger item unchecked, and lands
     the evidence as a comment.

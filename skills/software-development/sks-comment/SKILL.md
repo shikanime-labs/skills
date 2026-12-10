@@ -77,7 +77,7 @@ Bots (`user.type == "Bot"`) stay in extraction, never moderation.
 
 Post a comment only when it is a message with a direction:
 
-- **Directed** — names its reader and objective: a reviewer who must
+- Directed — names its reader and objective: a reviewer who must
   judge, an author who must fix, a triager who must route.
 - **Valuable** — carries new information or value: a finding with
   evidence, a decision, a correction, an answer. The reader proceeds
@@ -91,19 +91,19 @@ the user (`sks-report`), not the thread.
 
 ## Look-back loop (before and after posting)
 
-1. **Extract** the thread's comments through the store references and
+1. Extract the thread's comments through the store references and
    merge.
-2. **Check before writing**:
+2. Check before writing:
    - An existing comment already carries the value → post nothing, or
      reply on that comment's thread.
    - The value exists but drifted stale → update or rectify (below),
      never post a second copy.
-3. **Post** on the correct store; a finding with no line anchor goes
+3. Post on the correct store; a finding with no line anchor goes
    as a conversation comment, a diff-anchored finding as a
    review-thread comment per `sks-review`'s posting doctrine.
-4. **Verify by re-reading** what landed, from the store's
+4. Verify by re-reading what landed, from the store's
    authoritative surface — the command's success line proves nothing.
-5. **Maintenance pass**: re-extract, then run `sks-moderate` to fold
+5. Maintenance pass: re-extract, then run `sks-moderate` to fold
    what the thread no longer needs — including your own comment now
    superseded (`RESOLVED`, `OUTDATED`, `DUPLICATE`, `OFF_TOPIC`,
    `LOW_QUALITY`). Bots exempt.

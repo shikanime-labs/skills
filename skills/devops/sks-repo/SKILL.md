@@ -58,7 +58,7 @@ and its readback is in hand (rulesets byte-compared, PR merged, tag
 pushed), and marked skipped with a reason when a step does not apply —
 the todo list is the execution record; status prose only reports outcomes.
 
-1. **Apply the 5-ruleset template.** The canonical payloads live on any
+1. Apply the 5-ruleset template. The canonical payloads live on any
    already-protected repo in the org
    (org examples in
    `references/shikanime.md`). Fetch each ruleset
@@ -97,7 +97,7 @@ the todo list is the execution record; status prose only reports outcomes.
    Verify by re-fetching each id and byte-comparing
    `enforcement`/`conditions`/`rules`/`bypass_actors` against the template.
 
-2. **Scaffold the repo content.** Copy from the org's most minimal devlib
+2. Scaffold the repo content. Copy from the org's most minimal devlib
    consumer (donor example in
    `references/shikanime.md`): `flake.nix` (devlib inputs,
    flake-parts,
@@ -118,7 +118,7 @@ the todo list is the execution record; status prose only reports outcomes.
    `blank_issues_enabled` — GitHub reads it only from the repo's own
    `config.yml`, so a repo without one still accepts blank issues.
 
-3. **Add the devenv.root fix.** devlib's flake module sets
+3. Add the devenv.root fix. devlib's flake module sets
    `devenv.modules = [ ... ]`, which REPLACES devenv's default module list and
    drops the module that reads the `devenv-root` input. Compensate in-shell:
 
@@ -135,7 +135,7 @@ the todo list is the execution record; status prose only reports outcomes.
    --accept-flake-config --no-pure-eval`) so `PWD` reaches the evaluator
    under direnv.
 
-4. **Stage the scaffold, then activate direnv and generate.** Track all
+4. Stage the scaffold, then activate direnv and generate. Track all
    scaffold files BEFORE `direnv allow` — direnv evaluates the flake on
    activation and nix evaluates the git tree, so an untracked `flake.nix` is
    invisible (error: "not tracked by Git"). In a jj colocated repo
@@ -164,7 +164,7 @@ the todo list is the execution record; status prose only reports outcomes.
    procedure: `references/autoclose-cdp.md`). The same recipe covers
    backfill sweeps over existing repos — #301's org-wide pass ran on it.
 
-5. **Land via PR (never direct to main).** Branch `feat/<slug>` (branch-naming
+5. Land via PR (never direct to main). Branch `feat/<slug>` (branch-naming
    ruleset), commit with the Automata co-author trailer + `Signed-off-by`
    (value per `references/shikanime.md`), push, open PR with
    `--head <org>:<branch>`. Track files only AFTER `.gitignore` exists — the
@@ -172,7 +172,7 @@ the todo list is the execution record; status prose only reports outcomes.
    `.pre-commit-config.yaml` symlink that must not enter the commit
    (gitignore covers them only if it landed first).
 
-6. **Merge — expect the review gate.** CI green is necessary but the Landing
+6. Merge — expect the review gate. CI green is necessary but the Landing
    protections require an approval from someone other than the last pusher;
    `gh pr merge --squash --admin` fails with "New changes require approval
    from someone other than the last pusher" even as admin. Surface the gate to
@@ -184,7 +184,7 @@ the todo list is the execution record; status prose only reports outcomes.
    board card to `Done` (`sks-project`) — the new repo's issues and PRs
    board on Shikanime Studio from here on.
 
-7. **Tag.** On merged main, push a signed annotated tag via git — jj tag
+7. Tag. On merged main, push a signed annotated tag via git — jj tag
    pushes get declined by the rules (pre_receive violations):
 
    ```bash

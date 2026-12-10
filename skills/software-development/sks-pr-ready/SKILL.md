@@ -46,7 +46,7 @@ Run the gates in order; the first failure stops the flip with a reported
 blocker and recovery. Any push to the PR after a gate ran voids every
 earlier gate — restart at step 1.
 
-1. **Pin the head.**
+1. Pin the head.
 
    ```bash
    gh pr view <N> --repo <org>/<repo> --json headRefOid,isDraft,state
@@ -56,7 +56,7 @@ earlier gate — restart at step 1.
    `headRefOid` must equal the local commit the validation ran against.
    `isDraft=false` already → nothing to do, report and stop.
 
-2. **Reconcile the body with the diff.** On every push or update to the PR,
+2. Reconcile the body with the diff. On every push or update to the PR,
    the body must be reconciled before the flip — diff is the source of
    truth, never copy the old body with touch-ups:
 
@@ -64,7 +64,7 @@ earlier gate — restart at step 1.
    `sks-triage/references/pr-scope.md`. A
    body written before the last push is stale by definition.
 
-3. **CI green on that head.**
+3. CI green on that head.
 
    ```bash
    gh pr checks <N> --repo <org>/<repo>
@@ -74,12 +74,12 @@ earlier gate — restart at step 1.
    check is a gate doing its job, never flipped past. Code-quality gates
    like SonarQube count as CI here.
 
-4. **First review done.** `sks-review` has run on this head and posted
+4. First review done. `sks-review` has run on this head and posted
    its verdict; no unresolved `blocking` finding remains. Review threads
    from earlier heads are resolved first (`sks-converge`) — a new commit
    voids prior reviews.
 
-5. **Triage complete.** `sks-triage` has filled the empty derivable
+5. Triage complete. `sks-triage` has filled the empty derivable
    fields — labels, assignee, milestone — and the Development link exists:
 
    ```bash
@@ -91,7 +91,7 @@ earlier gate — restart at step 1.
    was never created — run the Development-link procedure in
    `sks-triage/references/pr-scope.md` before the flip.
 
-6. **Parity and mergeability.**
+6. Parity and mergeability.
 
    ```bash
    gh pr view <N> --repo <org>/<repo> --json title,mergeable,mergeStateStatus
@@ -102,7 +102,7 @@ earlier gate — restart at step 1.
    `mergeable` is computed lazily — a fresh recompute is cheaper than a
    stale `CONFLICTING`.
 
-7. **Flip.**
+7. Flip.
 
    ```bash
    gh pr view <N> --repo <org>/<repo> --json headRefOid -q .headRefOid

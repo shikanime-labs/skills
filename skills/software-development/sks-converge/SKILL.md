@@ -66,7 +66,7 @@ Skip the rebase when the revisions already sit on the current trunk; Procedures
 A and B work on any tree state. The layout sweep in step 4 applies whenever a
 trunk move relocated a directory, resolved conflicts or not.
 
-1. **Baseline.**
+1. Baseline.
 
    ```bash
    cd <local checkout>
@@ -75,7 +75,7 @@ trunk move relocated a directory, resolved conflicts or not.
 
    Completion: bookmark set known; every stack rev visible.
 
-2. **Restack.** Alias when defined, else scoped per bookmark:
+2. Restack. Alias when defined, else scoped per bookmark:
 
    ```bash
    jj config get aliases | grep -q restack \
@@ -88,12 +88,12 @@ trunk move relocated a directory, resolved conflicts or not.
    onto trunk. Rebase auto-moves bookmarks; confirm with `jj bookmark list`
    after. Completion: no "skipped" lines for your revs.
 
-3. **Converge.** Continue with Procedure A, then B. Resolve bottom-up so each
+3. Converge. Continue with Procedure A, then B. Resolve bottom-up so each
    fix's parent stays stable — the oldest conflicted revision first. Procedure
    A ends with `@` restored, so every later edit below lands in the stack
    revision it targets, never in a new working-copy child.
 
-4. **Sweep the old layout** when the trunk move relocated a directory your PR
+4. Sweep the old layout when the trunk move relocated a directory your PR
    also touches. Unconditional on conflicts: trunk commits that ADD files
    inside it merge cleanly at the old (flat) path, so `conflicts()` can be
    empty and `jj resolve --list` never shows them. Edit the stack revision that
@@ -106,7 +106,7 @@ trunk move relocated a directory, resolved conflicts or not.
 
 ## Procedure A — conflicted revisions
 
-1. **Locate.**
+1. Locate.
 
    ```bash
    jj log -r 'conflicts()' --no-graph \
@@ -117,7 +117,7 @@ trunk move relocated a directory, resolved conflicts or not.
    works on the working-copy commit — on other revs it errors
    `No conflicts found at this revision`; use the revset.
 
-2. **Resolve oldest-first, re-scanning between revisions** (resolving a
+2. Resolve oldest-first, re-scanning between revisions (resolving a
    parent re-materializes its children's conflicts — never trust the earlier
    list).
 
@@ -154,13 +154,13 @@ trunk move relocated a directory, resolved conflicts or not.
 
    5. Re-scan `conflicts()` → next rev.
 
-3. **Restore `@`.** `jj edit` moved the working copy —
+3. Restore `@`. `jj edit` moved the working copy —
    `jj edit <original @ change-id>` before anything else snapshots into a
    stack rev.
 
 ## Procedure B — divergent changes
 
-1. **Locate.**
+1. Locate.
 
    ```bash
    jj log -r 'divergent()' --no-graph \
@@ -172,14 +172,14 @@ trunk move relocated a directory, resolved conflicts or not.
    `jj bookmark list` shows `(conflicted)` with `@origin (ahead by N, behind
    by N)`.
 
-2. **Pick the surviving twin.** Default = YOUR local rewrite (the remote twin
+2. Pick the surviving twin. Default = YOUR local rewrite (the remote twin
    is usually a stale push or another agent's duplicate). Diff them first:
 
    ```bash
    jj diff --from <id>/0 --to <id>/1
    ```
 
-3. **Converge** — abandon the losing twin, then repoint the bookmark. Both
+3. Converge — abandon the losing twin, then repoint the bookmark. Both
    steps are required; abandoning alone leaves the bookmark conflicted and
    push rejected:
 
@@ -192,7 +192,7 @@ trunk move relocated a directory, resolved conflicts or not.
    Bare `<id>` (no `/N`) errors `Change ID ... is divergent` on a divergent
    change — always address twins by offset.
 
-4. **Verify.**
+4. Verify.
 
    ```bash
    jj log -r 'divergent()' --no-graph    # empty

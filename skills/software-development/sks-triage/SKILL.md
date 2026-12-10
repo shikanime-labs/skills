@@ -329,7 +329,7 @@ Two rules distinguish it from fill:
   nothing — deliberate closure is `issue-scope.md` + `issue-close.md`
   territory.
 
-  - **ready** — metadata set, card Status `Ready`; ledger stays open.
+  - ready — metadata set, card Status `Ready`; ledger stays open.
   - **completed** / **duplicate** / **not planned** / **blocked by another
     issue** — report the verdict only. Verdict mechanics, criterion strikes,
     close reasons, blocked-by links and card moves belong to
@@ -352,7 +352,7 @@ untouched no-op. The cheapest probe is the envelope itself (`updated_at`
 vs `created_at` vs the newest comment). Three rules from the grounding
 playbook in `references/evidence-grounding.md` bind every requalification:
 
-- **A no-op still cites the evidence** — report the check WITH the moved
+- A no-op still cites the evidence — report the check WITH the moved
   evidence cited; a silent skip reads as "evidence not looked at". A
   verification comment that corrects the body's measurements supersedes
   the body.
