@@ -1,5 +1,4 @@
 {
-  "skill_name": "sks-sweep",
   "evals": [
     {
       "id": 1,
@@ -59,5 +58,6 @@
         "The sops-integrity reference states findings record repo, file, and field with the encrypted_regex verdict and never the value"
       ]
     }
-  ]
+  ],
+  "skill_name": "sks-sweep"
 }

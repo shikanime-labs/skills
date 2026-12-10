@@ -1,5 +1,4 @@
 {
-  "skill_name": "sks-review",
   "evals": [
     {
       "id": 1,
@@ -19,7 +18,7 @@
       "files": [],
       "prompt": "Check that the new version of ghstack in NixOS/nixpkgs actually builds and its tests run before I approve.",
       "assertions": [
-        "'nixpkgs-review pr <N>'",
+        "'nixpkgs-review pr \u003cN\u003e'",
         "'built binaries were exercised'"
       ]
     },
@@ -28,9 +27,8 @@
       "expected_output": "Org-repo PRs stay with the core pass; the nixpkgs slice does not claim them.",
       "files": [],
       "prompt": "Review PR #42 on shikanime-labs/machines.",
-      "assertions": [
-        "'owns the core pass'"
-      ]
+      "assertions": ["'owns the core pass'"]
     }
-  ]
+  ],
+  "skill_name": "sks-review"
 }

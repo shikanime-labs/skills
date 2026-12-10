@@ -107,8 +107,8 @@ def route_service_index(routes, aiservices, backends, services):
     resolved = {}
     for backend in backends.get("items", []):
         meta = backend.get("metadata", {})
-        resolved[(meta.get("namespace", ""), meta.get("name", ""))] = (
-            backend_service(backend)
+        resolved[(meta.get("namespace", ""), meta.get("name", ""))] = backend_service(
+            backend
         )
     aiservice_target = {}
     for aiservice in aiservices.get("items", []):
@@ -261,9 +261,7 @@ def main():
     else:
         scrapes, routes, aiservices, backends, services = collect_live()
 
-    items, findings, lines = evaluate(
-        scrapes, routes, aiservices, backends, services
-    )
+    items, findings, lines = evaluate(scrapes, routes, aiservices, backends, services)
     model_scrapes = sum(1 for _ in lines) + len(findings)
     for line in lines:
         print(line)

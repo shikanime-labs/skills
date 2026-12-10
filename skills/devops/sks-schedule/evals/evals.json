@@ -1,16 +1,15 @@
 {
-  "skill_name": "sks-schedule",
   "evals": [
     {
       "id": 1,
-      "expected_output": "Creates a daily agent job named <frequency>-<verb>-<subject>, writes the three-part prompt ending in the kanban-first block with a stable idempotency key, sets continuity true and the core seven toolsets, then reads the store back to verify.",
+      "expected_output": "Creates a daily agent job named \u003cfrequency\u003e-\u003cverb\u003e-\u003csubject\u003e, writes the three-part prompt ending in the kanban-first block with a stable idempotency key, sets continuity true and the core seven toolsets, then reads the store back to verify.",
       "files": [],
       "prompt": "Schedule a job that sweeps our GitHub repos every night for stale branches and dead drafts.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-schedule'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
-        "Body names the job shape '<frequency>-<verb>-<subject>' with at least two examples",
+        "Body names the job shape '\u003cfrequency\u003e-\u003cverb\u003e-\u003csubject\u003e' with at least two examples",
         "Body lists the core seven toolsets: terminal, file, web, browser, code_execution, skills, kanban",
         "Body requires the kanban-first block to derive the idempotency key from the unit's stable identity and deliver counts",
         "Body requires reading the store back after any mutation"
@@ -48,5 +47,6 @@
         "Body distinguishes the Hermes cron store in jobs.json from the cluster CronJob surface"
       ]
     }
-  ]
+  ],
+  "skill_name": "sks-schedule"
 }

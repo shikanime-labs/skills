@@ -8,7 +8,7 @@
       "assertions": [
         "'Workload Auth Failures'",
         "Body diffs per-container restartCount against the previous snapshot at auth-sweep-state.json and records a baseline on first run",
-        "Body greps kubectl logs <pod> -n <ns> -c <container> --previous for the phrase-anchored set 'Unauthorized|image pull access denied|authentication required|no basic auth credentials|x509|certificate signed by unknown authority'",
+        "Body greps kubectl logs \u003cpod\u003e -n \u003cns\u003e -c \u003ccontainer\u003e --previous for the phrase-anchored set 'Unauthorized|image pull access denied|authentication required|no basic auth credentials|x509|certificate signed by unknown authority'",
         "Body forbids bare 401/403 numerals as markers, citing substring false positives",
         "Body dedups on namespace plus workload name with the pod hash suffix stripped",
         "Body files one comment per new identity on shikanime-labs/manifests#3628"

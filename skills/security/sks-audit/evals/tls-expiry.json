@@ -8,7 +8,7 @@
       "assertions": [
         "Body flags when notAfter - now is inside max(30 days, 3 x renewBefore) over the full Certificate set, or Ready is not True",
         "Body flags a CR-backed hostname whose served leaf differs from the Certificate notAfter",
-        "Body keeps *.<tailnet-domain> hosts out of scope (tailscale-operator ACME)",
+        "Body keeps *.\u003ctailnet-domain\u003e hosts out of scope (tailscale-operator ACME)",
         "Body states edge truth from a python ssl probe of every HTTPRoute hostname",
         "Body states a completion check where every Certificate is enumerated with a recorded notAfter line",
         "Body states dedup on hostname+cert-name and files one comment per new identity",

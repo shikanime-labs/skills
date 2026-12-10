@@ -2,12 +2,12 @@
   "evals": [
     {
       "id": 30,
-      "expected_output": "Enumerates all nodes from the Kubernetes API, reads node_exporter metrics through the vmselect service proxy, flags >=90% root disk, treats ssh as a depth tool only, and files one issue per node+unit.",
+      "expected_output": "Enumerates all nodes from the Kubernetes API, reads node_exporter metrics through the vmselect service proxy, flags \u003e=90% root disk, treats ssh as a depth tool only, and files one issue per node+unit.",
       "files": [],
       "prompt": "Three NixOS fleet nodes have not deployed a new comin generation in weeks and one is at 95% root disk - run the fleet host health surface and file what is new.",
       "assertions": [
         "Body enumerates nodes via 'kubectl get nodes -o name' and reads node_exporter metrics through the vmselect service proxy",
-        "Body flags per-node root-fs use% >= 90%, SD-card devices named",
+        "Body flags per-node root-fs use% \u003e= 90%, SD-card devices named",
         "Body states ssh probes explain a flagged host and never enumerate by ssh",
         "'Dedup key: node + unit'",
         "Body keeps host remediation operator-side and issue-only",

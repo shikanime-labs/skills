@@ -1,21 +1,19 @@
 {
-  "skill_name": "sks-review",
   "evals": [
     {
       "id": "issue-cross-check-first",
-      "prompt": "An issue claims a bug already fixed in a closed PR. What first?",
       "expected_output": "Search related issues and PRs before commenting on validity.",
+      "prompt": "An issue claims a bug already fixed in a closed PR. What first?",
       "assertions": [
         "Body states search related issues and PRs before commenting on validity or novelty"
       ]
     },
     {
       "id": "issue-no-verdict",
-      "prompt": "You finished reviewing an issue and want to approve it. What do you post instead?",
       "expected_output": "An issue comment with any qualifying finding; issues take comments, not verdicts.",
-      "assertions": [
-        "Body states issues take comments, not verdicts"
-      ]
+      "prompt": "You finished reviewing an issue and want to approve it. What do you post instead?",
+      "assertions": ["Body states issues take comments, not verdicts"]
     }
-  ]
+  ],
+  "skill_name": "sks-review"
 }

@@ -21,11 +21,36 @@ FILING_ISSUE = 3678
 IN_CLUSTER_PROMETHEUS = "monitoring-system/vmks-victoria-metrics-k8s-stack"
 REMOTE_WRITE_RE = re.compile(r"-remoteWrite\\.url=(\\S+)")
 LEG_EXPECTATIONS = [
-    {"leg": "nishir-incluster", "source": "vmagent remoteWrite", "expected_cluster": None, "jobs": None},
-    {"leg": "nishir-host", "source": "host vmagent", "expected_cluster": "nishir", "jobs": None},
-    {"leg": "shana", "source": "shana vmagent remoteWrite", "expected_cluster": "shana", "jobs": None},
-    {"leg": "workstation", "source": "workstation vmagent", "expected_cluster": "workstation", "jobs": None},
-    {"leg": "darwin", "source": "darwin vmagent", "expected_cluster": "darwin", "jobs": None},
+    {
+        "leg": "nishir-incluster",
+        "source": "vmagent remoteWrite",
+        "expected_cluster": None,
+        "jobs": None,
+    },
+    {
+        "leg": "nishir-host",
+        "source": "host vmagent",
+        "expected_cluster": "nishir",
+        "jobs": None,
+    },
+    {
+        "leg": "shana",
+        "source": "shana vmagent remoteWrite",
+        "expected_cluster": "shana",
+        "jobs": None,
+    },
+    {
+        "leg": "workstation",
+        "source": "workstation vmagent",
+        "expected_cluster": "workstation",
+        "jobs": None,
+    },
+    {
+        "leg": "darwin",
+        "source": "darwin vmagent",
+        "expected_cluster": "darwin",
+        "jobs": None,
+    },
 ]
 KNOWN_HOST_JOBS = {"comin", "node-exporter", "kube-etcd", "kube-proxy"}
 PROBE_METRIC = "sks_audit_attribution_probe"
@@ -53,7 +78,9 @@ def kubectl(*args, check=True):
 
 
 def vmselect_base():
-    payload = json.loads(kubectl("get", "pods", "-n", "monitoring-system", "-o", "json").stdout)
+    payload = json.loads(
+        kubectl("get", "pods", "-n", "monitoring-system", "-o", "json").stdout
+    )
     for pod in payload.get("items", []):
         name = pod.get("metadata", {}).get("name", "")
         ip = pod.get("status", {}).get("podIP", "")
@@ -78,7 +105,9 @@ def fetch_series(base, match, start=None, end=None):
 
 
 def live_remote_write():
-    payload = json.loads(kubectl("get", "pods", "-n", "monitoring-system", "-o", "json").stdout)
+    payload = json.loads(
+        kubectl("get", "pods", "-n", "monitoring-system", "-o", "json").stdout
+    )
     for pod in payload.get("items", []):
         name = pod.get("metadata", {}).get("name", "")
         if not name.startswith("vmagent-"):
@@ -112,7 +141,12 @@ def evaluate_leg(expectation, series):
             if item.get("__name__") == PROBE_METRIC and cluster is None:
                 leg_series.append(item)
             continue
-        if expected == "nishir" and cluster is None and series_job(item) in KNOWN_HOST_JOBS and prometheus is None:
+        if (
+            expected == "nishir"
+            and cluster is None
+            and series_job(item) in KNOWN_HOST_JOBS
+            and prometheus is None
+        ):
             leg_series.append(item)
     verdict = "silent"
     attributed = 0
@@ -152,20 +186,42 @@ def ghost_findings(series):
         job = series_job(item)
         if job in KNOWN_HOST_JOBS:
             continue
-        findings.setdefault(f"ghost/{job}", {"identity": f"ghost/{job}", "leg": "ghost", "job": job, "series": 0})
+        findings.setdefault(
+            f"ghost/{job}",
+            {"identity": f"ghost/{job}", "leg": "ghost", "job": job, "series": 0},
+        )
         findings[f"ghost/{job}"]["series"] += 1
     return sorted(findings.values(), key=lambda finding: finding["identity"])
 
 
 def probe_expectation(probe_job):
-    return {"leg": "probe", "source": f"synthetic {PROBE_METRIC}", "expected_cluster": f"probe:{probe_job}", "jobs": None, "any_probe_job": True}
+    return {
+        "leg": "probe",
+        "source": f"synthetic {PROBE_METRIC}",
+        "expected_cluster": f"probe:{probe_job}",
+        "jobs": None,
+        "any_probe_job": True,
+    }
 
 
 def probe_findings(series, probe_job):
-    matched = [item for item in series if item.get("__name__") == PROBE_METRIC and item.get("job") == probe_job and "cluster" not in item]
+    matched = [
+        item
+        for item in series
+        if item.get("__name__") == PROBE_METRIC
+        and item.get("job") == probe_job
+        and "cluster" not in item
+    ]
     if not matched:
         return []
-    return [{"identity": f"probe/{probe_job}", "leg": "probe", "job": probe_job, "series": len(matched)}]
+    return [
+        {
+            "identity": f"probe/{probe_job}",
+            "leg": "probe",
+            "job": probe_job,
+            "series": len(matched),
+        }
+    ]
 
 
 def census(series, extra_expectations=None):
@@ -179,14 +235,16 @@ def leg_findings(verdicts):
     findings = []
     for verdict in verdicts:
         if verdict["verdict"] in ("unattributed", "partial"):
-            findings.append({
-                "identity": f"leg/{verdict['leg']}",
-                "leg": verdict["leg"],
-                "expected_cluster": verdict["expected_cluster"],
-                "verdict": verdict["verdict"],
-                "series": verdict["series"],
-                "unattributed_jobs": verdict["unattributed_jobs"],
-            })
+            findings.append(
+                {
+                    "identity": f"leg/{verdict['leg']}",
+                    "leg": verdict["leg"],
+                    "expected_cluster": verdict["expected_cluster"],
+                    "verdict": verdict["verdict"],
+                    "series": verdict["series"],
+                    "unattributed_jobs": verdict["unattributed_jobs"],
+                }
+            )
     return findings
 
 
@@ -314,7 +372,9 @@ def main():
         base = vmselect_base()
         series = fetch_series(base, "up", args.series_start, args.series_end)
         if args.probe_job:
-            series = series + fetch_series(base, PROBE_METRIC, args.series_start, args.series_end)
+            series = series + fetch_series(
+                base, PROBE_METRIC, args.series_start, args.series_end
+            )
         remote_write = live_remote_write()
     extra = []
     if args.probe_job:
@@ -323,7 +383,12 @@ def main():
     findings = leg_findings(verdicts)
     findings.extend(ghost_findings(series))
     if args.probe_job:
-        probe_series = [item for item in series if item.get("__name__") == PROBE_METRIC and item.get("job") == args.probe_job]
+        probe_series = [
+            item
+            for item in series
+            if item.get("__name__") == PROBE_METRIC
+            and item.get("job") == args.probe_job
+        ]
         for finding in probe_findings(probe_series, args.probe_job):
             if finding["identity"] not in {item["identity"] for item in findings}:
                 findings.append(finding)
@@ -333,7 +398,9 @@ def main():
     print(f"vmselect: {base}")
     if remote_write:
         print(f"live remoteWrite: {remote_write}")
-    print(f"sweep: {len(verdicts)} legs enumerated, {len(series)} up series in census, {len(findings)} flagged")
+    print(
+        f"sweep: {len(verdicts)} legs enumerated, {len(series)} up series in census, {len(findings)} flagged"
+    )
     for verdict in verdicts:
         print(
             f"leg: {verdict['leg']} verdict: {verdict['verdict']} expected: {verdict['expected_cluster']}"
@@ -343,7 +410,9 @@ def main():
             print(f"  unattributed jobs: {', '.join(verdict['unattributed_jobs'])}")
     for finding in findings:
         label = finding.get("verdict") or "ghost"
-        print(f"finding: remote-write attribution {finding['identity']} verdict: {label}")
+        print(
+            f"finding: remote-write attribution {finding['identity']} verdict: {label}"
+        )
         if finding["identity"] in filed:
             print(f"  known: already filed for {finding['identity']}")
         elif args.dry_run:
