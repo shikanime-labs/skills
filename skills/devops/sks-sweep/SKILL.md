@@ -4,7 +4,7 @@ description:
   "Use when running or authoring a sweep — cron fleet audits, repo
   hygiene, notification scans: the silent-when-green contract, two-pass
   applies, and the traps that silently zero a sweep."
-version: 0.2.0
+version: 0.2.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -42,7 +42,7 @@ make a sweep report success while finding nothing.
 2. **Enumerate, enqueue, deliver counts.** Units carry a stable
    identity (`<job or object id>` plus drift kind); each becomes one
    kanban card keyed for dedupe; the run closes with counts — found,
-   enqueued, deduped.
+   enqueued, deduped, deferred.
 3. **Two-pass apply.** A destructive sweep classifies on run N as a
    dry-run and re-validates before applying on run N+1: the world
    moved between runs, and a cron has no reviewer.
@@ -82,7 +82,8 @@ This skill is the recipe, not the palate.
   prints — hand-run the wrapper once with a broken interpreter path.
 - Every unit enqueued carries a stable idempotency key; a re-run
   dedupes instead of spawning twins.
-- Counts delivered: units found, cards created, cards deduped.
+- Counts delivered: units found, cards created, cards deduped, cards
+  deferred at the admission limit.
 
 ## See also
 

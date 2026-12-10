@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   plain gh pr merge or direct push."
-version: 0.11.2
+version: 0.11.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -78,9 +78,9 @@ implement in the cloned checkout; never spin a swarm for one unit; never fan
 out before the issue ledger is settled.
 
 Before picking up any unit, read the Shikanime Studio board
-(`sks-project`) and take the next card from the rightmost active column —
-the board is the tactical plan; this ladder only picks the coordination
-tool for the unit you already have.
+(`sks-project`), pass its admission gate, and take the next card from the
+rightmost active column — the board is the tactical plan; this ladder only
+picks the coordination tool for the unit you already have.
 
 ## Lifecycle (ordered phases; gates in **bold**)
 

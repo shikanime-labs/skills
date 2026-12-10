@@ -141,6 +141,17 @@
         "Body anchors each guard to the register's SUMMARY line",
         "Body treats a register shorter than the DoD walk as a failed run"
       ]
+    },
+    {
+      "id": 12,
+      "expected_output": "Reports BLOCKED naming the gate, the count and the active unit that must land first; the refused card is untouched.",
+      "files": [],
+      "prompt": "The loop stopped because the admission gate refused the next pull. Give me the status block.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "Body 'A refused pull is `BLOCKED` naming the gate, the count and the active unit that must land'",
+        "Body 'the refused card is untouched'"
+      ]
     }
   ],
   "skill_name": "sks-report"

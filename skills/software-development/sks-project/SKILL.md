@@ -3,7 +3,7 @@ name: sks-project
 description:
   "Use when tracking issue/PR advancement on an org board: resolve the board
   from context or provision one, set Status to the real phase, audit drift."
-version: 0.5.8
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -39,10 +39,10 @@ live item before acting.
 
 The board is the tactical surface where the works of teams are organized;
 strategy is `sks-plan`'s plane. Before any
-`jj workspace add`, read the Status column of the board your work belongs to
-and take the next card from the rightmost active column. Re-scoping or a new
-priority signal updates the card immediately — the board reflects reality
-before other work proceeds.
+`jj workspace add`, read the Status column of the board your work belongs
+to, pass the admission gate, and take the next card from the rightmost
+active column. Re-scoping or a new priority signal updates the card
+immediately — the board reflects reality before other work proceeds.
 
 Rare paths live in `references/provisioning-audit.md` — read it when no
 pertinent board exists for the family, when auditing Status drift across a
@@ -95,6 +95,37 @@ No pertinent board exists: provision one
 (`references/provisioning-audit.md`), never misfile a unit onto
 an unrelated board.
 
+## Admission gate
+
+An agent may refuse a card. Work piled past a limit blocks other people's
+work, so the refusal protects them. Before any pull, a new workspace, or a
+claim on either board, count the cards in the board's active columns, `In
+progress` and `In review`, and the agent's kanban cards that are `running`
+or `review`. At or above the limit on either board the pull is refused: the
+card stays where it is, nothing is parked or closed, and the report names
+the gate, the count and the active unit that must land first. The limit is
+an org fact: read `references/shikanime.md`.
+
+```bash
+# limit: the org's admission limit, from references/<org>.md
+LIMIT=<limit>
+python3 <skill-dir>/scripts/admission.py <board-owner> <number> "$LIMIT"
+hermes kanban list --assignee <profile> --json \
+  | jq -e --argjson limit "$LIMIT" '[.[]
+      | select(.status == "running" or .status == "review")]
+    | "kanban active=\(length) limit=\($limit) "
+      + (if length >= $limit then "REFUSE" else "ADMIT" end)'
+```
+
+Read each exit code. The script exits 0 on `ADMIT`, 1 on `REFUSE` and 2
+on a failed read, which prints no verdict; a missing verdict means no
+pull. A harness without `hermes` has no kanban read: the Projects verdict
+alone decides. Either `REFUSE` refuses. An active card that already
+landed is drift, not load: discharge it first. A refusal is a status word
+in the `sks-report` block, never a card move. A user's explicit
+instruction to take the card overrides the refusal, and the report
+records the override.
+
 ## Phase map
 
 Column names differ per board; the phases are the same. Advance on the
@@ -139,8 +170,9 @@ map the phase onto the nearest domain column instead of renaming it.
 
 - An issue or PR is created, triaged, opened, merged, or reset.
 - Onboarding an unboarded issue/PR to the board its context resolves to.
-- "What should I work on next?" — read the board, pick from the rightmost
-  active column.
+- "What should I work on next?" — read the board, pass the admission gate,
+  pick from the rightmost active column.
+- A card is about to be pulled or claimed: the admission gate decides.
 - Auditing Status drift between the board and reality.
 
 ## Procedure

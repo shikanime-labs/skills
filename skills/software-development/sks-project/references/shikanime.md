@@ -20,6 +20,17 @@ Two owner planes; resolve the owner before any `--owner` flag:
 cloud-pi-native console work always resolves to the org-owned "Socle" board
 (project 2, owner `cloud-pi-native`) — that org owns its own boards.
 
+## Admission limit
+
+The admission gate counts a board's cards in the active columns, `In
+progress` plus `In review`, against the limit; on the kanban board the count
+is per agent profile. The limit is three cards. A board that needs another
+value is listed here with it.
+
+The count is board-wide: the default assignee is a participation role, so
+the assignee does not say who holds a card. Raise a limit only when a board
+sits at it and its active cards still land on time.
+
 ## Provisioning
 
 New boards are created on the GitHub default Kanban template

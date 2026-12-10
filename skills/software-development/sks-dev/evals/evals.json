@@ -128,6 +128,16 @@
         "Frontmatter description does not contain substring 'sks-dev'",
         "Body does not contain substring 'sks-dev'"
       ]
+    },
+    {
+      "id": 11,
+      "expected_output": "Passes the admission gate before taking the next card from the rightmost active column.",
+      "files": [],
+      "prompt": "You have a unit to pick up. The board is the tactical plan. Where do you start?",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-dev'",
+        "Body 'pass its admission gate, and take the next card from the rightmost active column'"
+      ]
     }
   ],
   "skill_name": "sks-dev"

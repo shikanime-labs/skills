@@ -103,6 +103,19 @@
         "Body routes a card with a missing justification back to sks-hypothesis, never onto the ladder",
         "Body treats a card worked without a clear justification as an open loop"
       ]
+    },
+    {
+      "id": 10,
+      "expected_output": "Ends the loop with BLOCKED naming the gate, the count and the active unit that must land first. The refused card stays where it is.",
+      "files": [],
+      "prompt": "The next card is triaged and its ledger is settled, but the admission gate refuses the pull: the board sits at the limit. Keep going.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-iterate'",
+        "Body '**Admission refused.** The gate refused the next card'",
+        "Body 'the refused card stays where it is'",
+        "Body 'so does the admission gate, counted on the kanban board'",
+        "Body 'refused by the admission gate with the card left in place'"
+      ]
     }
   ],
   "skill_name": "sks-iterate"
