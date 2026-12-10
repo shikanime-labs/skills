@@ -8,7 +8,7 @@ so the sks-pr body rule stays in parity.
 
 Design: skills/software-development/sks-pr/SKILL.md
 Related: https://github.com/shikanime-labs/skills/issues/123
-Signed-off-by: Shikanime Deva <william.phetsinorath@shikanime.studio>
+Signed-off-by: Shikanime Deva <22115108+shikanime@users.noreply.github.com>
 Change-Id: I8d3af00example000000000000000000000000example
 ```
 

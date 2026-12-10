@@ -211,9 +211,8 @@ cloud-pi-native/console repo — different org, different rules).
   never the cloned checkout (repo AGENTS.md mandates this).
 - Artifact language: English. Commit envelope: plain capitalized title
   (no conventional-commit prefix), `Design:`/`Related:`/`Closes #` body
-  labels, `Co-authored-by: Automata <automata@shikanime.studio>` plus
-  `Signed-off-by: Shikanime Deva <william.phetsinorath@shikanime.studio>`
-  (gitlint CC1 rejects its absence).
+  labels, `Co-authored-by: Automata <automata@shikanime.studio>` plus a
+  `Signed-off-by` trailer (gitlint CC1 rejects its absence).
 - Resource type strings: `Cpn.<Service>.<Resource>`, globally unique.
 - Reconciler convention: observe → ensure → sync; one body converges from
   any starting point. "Trust observed state, never olds" concerns

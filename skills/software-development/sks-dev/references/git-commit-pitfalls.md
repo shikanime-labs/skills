@@ -21,7 +21,7 @@ On the first push, omit the `-u` on the initial `git push` and use
 ## Commit convention
 
 **MANDATORY:** `Co-authored-by: Automata <automata@shikanime.studio>` AND
-`Signed-off-by: Shikanime Deva <william.phetsinorath@shikanime.studio>`.
+a `Signed-off-by` trailer under the org author identity.
 
 gitlint CC1 REJECTS commits without a `Signed-off-by` line — the hook is
 enforced by `.gitlint` in the repo root. Match this exact shape:
@@ -33,7 +33,7 @@ Align SecurityPolicy metadata.name with the Secret name (xxx-oidc-client)
 across prowlarr, radarr, whisparr, sonarr, and copyparty overlays.
 
 Co-authored-by: Automata <automata@shikanime.studio>
-Signed-off-by: Shikanime Deva <william.phetsinorath@shikanime.studio>"
+Signed-off-by: Shikanime Deva <22115108+shikanime@users.noreply.github.com>"
 ```
 
 ## Push + PR envelope
