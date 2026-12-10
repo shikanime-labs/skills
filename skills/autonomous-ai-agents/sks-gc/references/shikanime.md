@@ -23,3 +23,9 @@ PR first (`gh pr list --head <branch>`).
 - `cloud-pi-native` is pull-only for yorha-operator (not even an org
   member; `permissions.push=false` spot-checked) — the remote-branch sweep
   is stranded there; report, never retry per-repo.
+
+## Remote-branch sweep access
+
+`cloud-pi-native` is pull-only for `yorha-operator` (not an org member;
+`permissions.push=false` spot-checked): report-only, never retry per-repo.
+Archived repos (`.archived=true`) are push=false and out of scope.

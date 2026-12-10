@@ -40,10 +40,10 @@ first.
 ## Available script
 
 - `scripts/discover.py [REPO_DIR]` — print every GC candidate: dangling
-  bookmarks — not trunk, no open PR — and skill workspaces with a clean/dirty
+  bookmarks (not trunk, no open PR) and skill workspaces with a clean/dirty
   guard per workspace. Dry-run only; never forgets or removes. Run it first,
-  review the list, then apply manually in steps 2–4. It needs `jj`; on
-  hosts without it, the GitHub sweep in step 5 is the whole job.
+  review the list, then apply manually (steps 2–4). It needs `jj`; on
+  hosts without it, the GitHub sweep (step 5) is the whole job.
 
 ## When to Use
 
@@ -51,14 +51,14 @@ first.
   isolation pass: workspaces and bookmarks pile up.
 - "Clean up my dangling branches / orphan jj workspaces."
 - "Delete the merged branches on GitHub" — the org-wide remote-branch sweep.
-- The daily org-wide GitHub cleanup cron — which orgs, the full cron
-  procedure and the current blocked backlog: `references/shikanime.md`
-  with the org list, and `references/cron-sweep.md` for the procedure.
+- The daily GitHub cleanup cron for `shikanime-labs` / `shikanime-studio` /
+  `cloud-pi-native` — the full cron procedure and the current blocked
+  backlog live in `references/cron-sweep.md`.
 - Periodic hygiene on a repo worked across many parallel streams.
 - A Longhorn disk reports DiskPressure, or the runtime host needs a disk
   sweep — not this skill: see
   `sks-audit` references/host-health.md` for the
-  disk-cleanup remediation; it never touches jj or workspace state.
+  disk-cleanup remediation (it never touches jj or workspace state).
 
 ## Hard rules
 
@@ -68,29 +68,29 @@ first.
 - **Never forget a workspace with uncommitted changes.** Skip it and report —
   losing WIP is data loss. The same guard covers local dirty checkouts and
   git worktrees: surface them report-only, never clean them.
-- **Never delete a remote branch with an open PR, a push younger than 7 days,
+- **Never delete a remote branch with an open PR, a recent push (< 7 days),
   or protected status.** Blocked candidates are listed and re-checked next
   run, never forced.
 - Operate in the repo root — when operating in an org repo, read
   `references/shikanime.md` for the canonical checkout location. The
-  canonical workspace, named after the repo with no unit suffix, is NEVER a
+  canonical workspace (named after the repo, no unit suffix) is NEVER a
   candidate.
 
 ## Procedure
 
 Track the sweep in the harness todo toolset (`todo_list`): one entry per reclaim
-class — workspaces, dangling bookmarks, remote branches, scratch — marked
+class (workspaces, dangling bookmarks, remote branches, scratch), marked
 complete only when verification shows the class reclaimed, and marked skipped
 when the host makes a class a no-op — the todo list is the execution record;
 status prose only reports outcomes.
 
-On hosts without a `jj` binary, automata included, steps 1–4 are no-ops: local
+On hosts without a `jj` binary (automata), steps 1–4 are no-ops: local
 checkouts there are plain git with no sibling `<repo>.<unit>` dirs, and
 parallel streams use `git worktree add` instead of jj workspaces. Local
 cleanup on such hosts is `git worktree remove` for merged worktrees,
 dry-run one day before removal.
 
-1. Discover — run the dry-run scanner, review its output:
+1. **Discover** — run the dry-run scanner, review its output:
 
    ```bash
    cd "$(jj workspace root)"   # or the repo root; see
@@ -102,9 +102,9 @@ dry-run one day before removal.
 
    The script lists `== dangling bookmarks ==` (names only; trunk and
    open-PR bookmarks already excluded) and `== skill workspaces ==`
-   either `CLEAN <name> <path>` or `DIRTY <name> <path>`.
+   (`CLEAN <name> <path>` vs `DIRTY <name> <path>`).
 
-2. Apply, only after review — forget dangling bookmarks and clean
+2. **Apply** (only after review) — forget dangling bookmarks and clean
    workspaces:
 
    ```bash
@@ -113,23 +113,23 @@ dry-run one day before removal.
    rm -rf <path>                        # ONLY the sibling dir from step 1
    ```
 
-3. Prune remote-tracking bookmarks no longer on origin; safe and built in:
+3. **Prune remote-tracking bookmarks no longer on origin** (safe, built-in):
 
    ```bash
    jj git fetch --remote origin
    ```
 
    Note: jj >= 0.43 removed `--prune`; deleted remote branches auto-prune on
-   plain fetch; older builds keep `--prune`.
+   plain fetch (older builds keep `--prune`).
 
-4. Verify.
+4. **Verify.**
 
    ```bash
    jj workspace list && jj bookmark list
    gh pr list --state open
    ```
 
-5. GitHub remote-branch sweep (when the target is merged remote branches,
+5. **GitHub remote-branch sweep** (when the target is merged remote branches,
    not local jj state):
 
    ```bash
@@ -140,7 +140,7 @@ dry-run one day before removal.
    (`gh api repos/<repo>/compare/<default>...<branch>` with
    `status=="identical"` or `behind`) or its PR is closed/merged. Never touch
    the default branch, protected branches, `release/*` tags, or ghstack role
-   branches named `<prefix>/base|head|orig` — gate ghstack branches on the stack
+   branches (`<prefix>/base|head|orig`) — gate ghstack branches on the stack
    PR: OPEN ⇒ blocked, MERGED ⇒ the head/base pair is deletable,
    CLOSED-unmerged follows the 30-day rule. Delete stale branches older
    than 7 days:
@@ -161,8 +161,7 @@ dry-run one day before removal.
    3. reverse compare `<branch>...<default>` with `behind_by==0` ⇒ fully
       contained.
 
-   Only then treat a CLOSED branch older than 30 days or a no-PR branch
-per the rules above.
+   Only then treat CLOSED (>30d) / no-PR per the rules above.
 
 ## What "resources from other skills" covers
 
@@ -172,8 +171,8 @@ per the rules above.
   `/tmp/wip*` scratch copies (the latter are manual — list, but never
   auto-`rm` without asking).
 - Parallel-stream chains → branch bookmarks on `origin`; cleared by forgetting
-  the bookmark plus `jj git fetch --prune` from step 3.
-- Plain-git repos without `jj` → `git worktree add` dirs instead of jj
+  the bookmark plus `jj git fetch --prune` (step 3).
+- Plain-git repos (no `jj`) → `git worktree add` dirs instead of jj
   workspaces; same clean/dirty guard, reclaimed with `git worktree remove`
   after a one-day dry-run.
 
@@ -183,31 +182,60 @@ per the rules above.
   yourself after confirming it is the sibling skill dir, never the repo root.
 - A dirty workspace skipped by the guard means real WIP; surface it, do not
   force.
-- Remote-tracking bookmarks under `origin/...` need `--prune` from step 3, not
+- Remote-tracking bookmarks (`origin/...`) need `--prune` (step 3), not
   `bookmark forget`, to clear.
-- The canonical workspace, bare repo name with no dot or `-fix`, is never
-  a candidate; don't fold the trunk working copy into GC (paths per
+- The canonical workspace (bare repo name, no dot/`-fix`) is never a candidate;
+  don't fold the trunk working copy into GC (paths per
   `references/shikanime.md`).
-- **jj 0.43 output formats.** `jj workspace list` default lines have no path
+- **jj 0.43 output formats.** Parsing plain output: (1) `bookmark list`
+  lines are `name: CHANGEID commitid` — change-id FIRST, so
+  `^name: ([0-9a-f])` never matches; (2) a deleted-tracking bookmark prints
+  a bare `name (deleted)` line with NO colon and an indented `@origin: …`
+  child — parse every non-indented line as a bookmark name, strip the
+  `(deleted)` suffix; (3) `workspace list` has no `commit_id`/`target`
+  keyword — use `-T 'name ++ "\t" ++ root ++ "\n"'`; (4) `op log`/`op show`
+  templates have NO `time.start` or `parents` — id and description only.
+- **Op-log forget pairs**: forget ops are preceded by `snapshot working
+  copy` ops from OTHER workspaces; take `ids[-1]` (the op header immediately
+  above the description line), never `ids[0]` — `ids[0]` is an unrelated
+  snapshot and mislabels every forget. `forget workspace` descriptions may
+  list several quoted names.
+- **Forget-op evaluation is not evidence of emptiness**: `op show` prints
+  the abandoned WC commit under BOTH 'Changed commits' and 'Changed working
+  copy'; regex only the `-` lines' commit-id column, then re-check survival
+  with `::id & ~::(trunk() | bookmarks())` — empty means gone, non-empty
+  means keep.
+- **Stale-WC truth without mutating**: `jj status` at the stale op
+  (`--ignore-working-copy --at-op <op from the error text>`) + git porcelain
+  in the worktree + files newer than `working_copy/*` mtimes (check-ignore
+  filtered) — any of the three dirty ⇒ KEEP.
+- **`jj workspace forget` runtime guard**: after forget, re-run the
+  survival revset at the new head op; non-empty ⇒ `op restore <parent op>`
+  immediately — the dry-run verdict can go stale before the apply.
+- **jj 0.43 default output.** `jj workspace list` lines have no path
   column, and `jj bookmark list` prints `name: changeid desc` plus indented
   `@origin` continuation lines — parsing those with `awk '{print $1}'` yields
   trailing colons and `@origin` noise. `discover.py` templates the exact fields
   (`-T 'name ++ "\t" ++ root'` for workspaces, `-T 'name ++ "\n"'` for
   bookmarks); don't revert to awk on the default output.
 - **Remote-branch staleness is per-repo.** The default branch name varies
-  such as `main`, `master`, or `trunk`; read it per repo
-  via `gh repo view --json defaultBranchRef` instead of assuming — comparing
+  (`main`, `master`, `trunk`); read it per repo
+  (`gh repo view --json defaultBranchRef`) instead of assuming — comparing
   against a hardcoded name marks everything stale on the wrong base. In
-  REST responses the field is `.default_branch` in snake_case;
+  REST responses the field is `.default_branch` (snake_case);
   `.defaultBranch` is the GraphQL name and renders empty in `gh api` jq
   filters — an empty default makes every branch compare against "".
+- **Pre-parse `gh api` JSON defensively**: a proxied/rate-limited response
+  can be a bare JSON string, so `json.loads` succeeds and
+  `[p["state"] for p in pl]` dies with `string indices must be integers`.
+  Guard with `isinstance(v, list)` after loads, not just JSONDecodeError.
 - **The branches LIST endpoint does NOT expose
   `commit.commit.committer.date`** — `.[] | .commit.commit.committer.date`
   renders empty for every row, so a `pushed<7d` guard built on it silently
   never fires (2026-11-07 classify had 0 pushed<7d hits; the 2026-11-08
   apply re-check found 34/84 pending lines were actually <7d). Read the
   head date per-branch via the SINGLE-branch endpoint
-  `repos/<org>/<repo>/branches/<name>`, where the field exists. Same trap
+  `repos/<org>/<repo>/branches/<name>` (the field exists there). Same trap
   as `.defaultBranch`: a field present on one endpoint may be absent on the
   sibling — never assume list and single responses match.
 - **`gh api repos/<r> --jq "{}"` renders `{}` — an EMPTY object, not the
@@ -216,7 +244,7 @@ per the rules above.
   default_branch"). Drop `--jq` and parse the raw response in Python.
 - The GitHub compare API caps at 250 commits per side; a very long-lived
   branch reports `ahead` even when fully merged — cross-check with the PR
-  state via `gh pr list --head <branch> --state merged` before deleting.
+  state (`gh pr list --head <branch> --state merged`) before deleting.
   `gh pr list --head <branch>` defaults to `--limit 30`: a repo with >30
   closed PRs silently returns `[]` for older heads, making merged branches
   look like no-PR KEEP. Always pass `--limit 1000`.
@@ -236,10 +264,10 @@ per the rules above.
   `git push <url> <sha>:refs/heads/<name>` while the commit is still
   reachable, then read the PR back: `mergeStateStatus` and the compare's
   `ahead_by` prove the diff survived.
-- **A pull-only org strands the remote-branch sweep** — report, never
-  retry per-repo; which orgs and identities are pull-only is an org fact
-  in `references/shikanime.md`. Archived repos with `.archived=true` are also
-  push=false and out of scope.
+- **`cloud-pi-native` is pull-only** for the agent identity — the
+  remote-branch sweep is stranded there: report, never retry per-repo;
+  archived repos are out of scope. Access and scope facts:
+  `references/shikanime.md`.
 - **Auto-delete-on-merge is NOT universal.** It varies per repo: one run
   found 18/18 merged heads already gone, the next found 66/78 still present
   (`machines`, `manifests`, `hakurei`, `websites` all retain merged-PR
@@ -251,11 +279,11 @@ per the rules above.
   the same branch after the old one merged (2026-11-07: 12/78 survivors
   were exactly this). Keep the survivor line; it resolves when the new PR
   merges.
-- **Classification precedents from the org sweep.** No-PR + diverged branches ⇒
-  KEEP, unmerged work, NOT the noPR>7d delete rule — `push-*`,
+- **Classification precedents (org sweep).** No-PR + diverged branches ⇒
+  KEEP (unmerged work), NOT the noPR>7d delete rule — `push-*`,
   `sapling-pr-archive-*`, `refactor/*` with no PR and no ancestry
   containment are all KEEP per precedent. `release-1.0` /
-  `release-unstable` / `release-0.1` ⇒ SKIP as release lines, even when
+  `release-unstable` / `release-0.1` ⇒ SKIP (release lines), even when
   compare says merged-into-default.
 - **Driving the sweep from cron on automata** has more runtime quirks (jq
   paths, scratch dirs, flaky API, background jobs): `sks-sweep`
@@ -285,7 +313,7 @@ Memory-less environments skip this section.
 
 - `sks-async` — the fan-out that creates the workspaces/bookmarks this skill
   reclaims.
-- `sks-dev` — isolation workspace pattern `../<repo>.fix`.
+- `sks-dev` — isolation workspace pattern (`../<repo>.fix`).
 - `sks-land` — lands PRs (this skill only reclaims after landing, never
   merges).
 - `sks-triage` `references/notification-sweep.md` — the companion
