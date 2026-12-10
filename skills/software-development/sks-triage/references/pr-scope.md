@@ -1,53 +1,22 @@
----
-name: sks-pr-triage
-description:
-  "Use when triaging an existing org PR: labels, assignee, milestone,
-  and reviewers; requalify after new commits move the diff; relink the
-  Development link when the evidence moved it."
-version: 0.5.0
-author: Automata
-license: Apache-2.0
-metadata:
-  hermes:
-    tags:
-      - github
-      - triage
-      - pull-requests
-    related_skills:
-      - sks-pr
-      - sks-triage
-      - sks-investigate
-      - sks-context
-platforms:
-  - linux
-  - macos
-  - windows
----
+# PR Scope
 
-# PR Triage
+The single-PR triage flow. Load when the dispatch names one PR
+("triage PR #N", "link issue ↔ PR", "requalify PR metadata", "reword the
+PR body"). Triage never closes PRs.
 
-Triage a PR: fill every metadata
-field **empty on the PR** and **derivable from its own content**; never
-invent a missing repo value; triage never closes PRs.
+Core model: fill every metadata field **empty on the PR** and
+**derivable from its own content**; never invent a missing repo value;
+labels/assignee/reviewer writes are additive (`--add-label`,
+`--add-assignee`); the milestone goes through a typed PATCH on the
+issues endpoint and needs a read-back.
 
-Read `references/shikanime.md` when operating in a shikanime org; repo
-scope, the default reviewer, and artifact language live there.
-
-## When to Use
-
-- "Triage an existing org PR."
-- "Assign metadata (labels, assignee, milestone, project, reviewers)."
-- "Link issue ↔ PR."
-- "Triage PR #N" — assign all empty, derivable fields on one PR.
-- "Requalify PR metadata" — new commits or a reconciliation moved the diff
-  since triage; re-derive the labels (step 8).
-- A bug-labelled PR's fix cites no root cause → flag for `sks-investigate`
-  before approving.
-
-Prereqs: `gh` authed vs the canonical org repo; target it directly.
-
-Inputs: `N` PR number; `R`=`OWNER/REPO`, default cwd `origin`, must be under
-an org repo per `references/shikanime.md` else ask.
+- Single-PR flow: the procedure below (fetch → discover → decide →
+  apply → Development link → verify → reword → requalify).
+- Body reconciliation worked trap: `pr-body-reconciliation.md`.
+- Org facts: `pr-scope-shikanime.md` (shikanime orgs),
+  `pr-scope-cloud-pi-native.md` (cloud-pi-native repos).
+- Requalification invariants (never silent, links move too) are owned by
+  the umbrella's step 4 and bind this flow.
 
 ## Fetch
 
@@ -72,12 +41,12 @@ gh api repos/"$R"/assignees --jq '.[].login'
   paths only if it exists. Never invent; drop anything absent from the list.
 
 - **assignee**: if none, the org default assignee
-  (`references/shikanime.md`) when in the repo's eligible list, else
+  (`pr-scope-shikanime.md`) when in the repo's eligible list, else
   `ASSIGNEE=$(gh api user --jq .login)` — always assign; the role is
   participation, not machine-routability.
 
 - **milestone**: which convention applies is an org fact
-  (`references/shikanime.md`); apply it, never a hardcoded scheme.
+  (`pr-scope-shikanime.md`); apply it, never a hardcoded scheme.
 
 - **project**: if repo boards and the PR unboarded, add it with:
 
@@ -97,7 +66,7 @@ gh api repos/"$R"/assignees --jq '.[].login'
   dropped.
 
 - **reviewers**: if no review requests, request the org default reviewer
-  (`references/shikanime.md`) unless they authored the PR — GitHub
+  (`pr-scope-shikanime.md`) unless they authored the PR — GitHub
   rejects author review requests (422); then another collaborator/team
   member; skip if none works.
 
@@ -118,7 +87,7 @@ on `pulls` both return success-shaped output while leaving the milestone
 unset; the title-matching flag is not reliable. Read the field back after
 the write rather than trusting either command's output.
 
-### 5. Link issue ↔ PR (Development metadata)
+### Development link (issue ↔ PR)
 
 Derive the issue set from the PR's evidence (body, comments, diff) and make
 the Development section hold exactly that set — never a closing keyword in
@@ -167,7 +136,7 @@ through a different endpoint and can silently miss while the others succeed.
 A read-back that shows `milestone=null` means triage is not done — fix it,
 then re-read, before reporting.
 
-### 7. Reword / body↔diff reconciliation
+### Reword / body↔diff reconciliation
 
 When asked to **reword** a PR title or body (after force-push, scope change,
 or "reword it based on new changes"), never copy the existing body with
@@ -185,15 +154,15 @@ touch-ups: it drifts from the code.
      the issue (#M).
 4. `gh pr edit "$N" --repo "$R" --title "..." --body-file /tmp/pr_body.md`.
 
-Detail and a worked trap: `references/pr-body-reconciliation.md`.
+Detail and a worked trap: `pr-body-reconciliation.md`.
 
-### 8. Requalify after new commits
+### Requalify after new commits
 
 New commits void more than review — they can void the metadata. After a
 force-push or scope change, re-run steps 2–6 over the new diff: a diff that
 outgrew `documentation` takes the label its paths now justify, an area
-label follows the moved files, the step-7 reconciliation feeds label
-derivation the same way the original triage did, and the step-5 link is
+label follows the moved files, the reconciliation section feeds label
+derivation the same way the original triage did, and the Development link is
 re-derived when the evidence moved it — stale unlinked, current added,
 same trail-comment rule. Changed fields post a
 trail comment on the PR — field, old → new, and the commit or diff hunk
@@ -211,16 +180,6 @@ gh project item-list <number> --owner <board-owner> --limit 200 --format json \
 # board read-back: every custom field on the card is decided — set, or
 # skip recorded with its reason; unset-and-unnamed fails triage
 ```
-
-## Repo-specific notes
-
-Read `references/cloud-pi-native.md` when triaging a PR in a
-cloud-pi-native repo (French triage output, quality-gate checks).
-
-## See also
-
-- `sks-triage` — the scope-level umbrella: repo/org sweeps.
-- `sks-investigate` — root-cause research before any fix.
 
 ## Execution ledger
 

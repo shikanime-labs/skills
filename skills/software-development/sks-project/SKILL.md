@@ -13,8 +13,7 @@ metadata:
       - projects-v2
       - board
     related_skills:
-      - sks-issue-triage
-      - sks-pr-triage
+      - sks-triage
       - sks-issue
       - sks-pr
       - sks-land
@@ -158,7 +157,7 @@ gh project item-list <number> --owner <board-owner> --limit 200 --format json \
 ```
 
 A missing hit means the card is not onboarded — add it in step 2. Entry
-gate: the issue is triaged (`sks-issue-triage`) before it boards — Status
+gate: the issue is triaged (`sks-triage`) before it boards — Status
 mirrors the triaged phase, and an untriaged card has no phase to mirror.
 
 ### 2. Onboard if absent
@@ -265,14 +264,6 @@ The printed status equals the intended column, or the move did not happen.
   nothing; flip to `done` only after re-reading
   `gh pr view <N> --json state,mergedAt`.
 
-- **Project numbers collide across orgs.** Two orgs can both have a
-  project number 4 that are entirely different boards, and a pull script
-  prints a plausible `cards: N / total M` for either. Before trusting a
-  pull, verify the board's `projectV2 id` + title against the board the
-  session recorded — the first cards of the output already give it away
-  (every card in one unrelated repo is a different board, not an empty
-  one).
-
 ## Bulk mutation gate
 
 A batch of Projects V2 writes (iteration moves, drift corrections) is
@@ -302,8 +293,8 @@ gh project item-list <number> --owner <board-owner> --limit 200 --format json \
 
 ## See also
 
-- `sks-issue-triage` — boards a fresh issue; this skill sets its Status.
-- `sks-pr-triage` — PR metadata; `--add-project` before Status here.
+- `sks-triage` — boards a fresh issue; this skill sets its Status.
+- `sks-triage` — PR metadata; `--add-project` before Status here.
 - `sks-issue` / `sks-pr` — the phases Status mirrors.
 - `sks-land` — the merge gate that fires `done`.
 - `sks-plan` — the strategy plane whose approved unit sets this board

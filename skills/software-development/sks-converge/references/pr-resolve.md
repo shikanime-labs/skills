@@ -1,42 +1,21 @@
----
-name: sks-pr-resolve
-description:
-  Use when resolving a PR's review conversations (incl. CodeRabbit),
-  checking the DoD ledger, converging red required checks, and
-  reconciling merge conflicts before merge — never merging itself.
-version: 0.4.0
-author: Automata
-license: Apache-2.0
-metadata:
-  hermes:
-    tags:
-      - github
-      - pull-requests
-      - review-threads
-      - reconcile
-    related_skills:
-      - sks-review
-      - sks-pr
-      - sks-land
-      - sks-issue
-      - sks-investigate
-      - sks-converge
-      - sks-context
-platforms:
-  - linux
-  - macos
-  - windows
----
+# PR Resolution (GitHub Plane)
 
-# PR Resolution
+The PR reconciliation flow. Load when the dispatch is PR-side
+reconciliation: resolve review conversations (incl. CodeRabbit), check
+the linked issue DoD ledger, converge red required checks, reconcile
+conflicts before merge. **Never lands the PR** — landing is `sks-land`.
 
-Reconcile a PR: enumerate review
-conversations, check the linked issue DoD ledger, report approval/CI. **Never
-lands the PR** — that is `sks-land`.
+Division of labor: this reference owns the GitHub plane (threads, ledger,
+CI, approvals); the parent `SKILL.md` owns the jj plane (restack,
+conflicted revisions, divergent twins). Gate 1 routes between them, and
+the merge-queue pre-check runs from the parent's isolated workspace.
 
-For org-specific conventions (repo scope, self-approval quirks, merge-queue
-workflow ids), read `references/shikanime.md` when operating in a shikanime
-org.
+- Thread/CI GraphQL mechanics: `resolve.md`.
+- CodeRabbit evaluation rules: `coderabbit.md`.
+- Worked thread-closure comment: `example-comment.md`.
+- Org facts: `pr-resolve-shikanime.md` (shikanime orgs, self-approval
+  quirks, merge-queue workflow ids),
+  `pr-resolve-cloud-pi-native.md` (cloud-pi-native repos).
 
 ## When to Use
 
@@ -57,8 +36,9 @@ Not for opening (`sks-pr`), reviewing (`sks-review`), merging (`sks-land`).
 ### Gate 1 — Branch resolvable
 
 If the PR conflicts with its base (`gh pr view <M> --json mergeable` =
-`CONFLICTING`), resolve first: load `sks-converge`, restack the PR branch onto
-the moved base, keep both sides' intent, and re-push. Re-run this gate until
+`CONFLICTING`), resolve first: run this skill's Procedures 0/A/B (see `../SKILL.md`),
+restacking the PR branch onto the moved base, keep both sides' intent,
+and re-push. Re-run this gate until
 `mergeable` = `MERGEABLE` before reconciling threads — a conflicted diff makes
 every downstream check ambiguous.
 
@@ -87,7 +67,7 @@ gh pr view <M> --repo <org>/<repo> --json body,state --jq .body
 
 `sks-review` must have run on the final head commit and approved. Re-review
 if new commits landed after the last review. Check approval via the query in
-`references/resolve.md`.
+`resolve.md`.
 
 After resolving threads or pushing a fix, re-request the reviewer: remove
 then re-add with `gh pr edit`, then re-verify approval on the new head.
@@ -102,10 +82,10 @@ breaks on team spreads, and the REST payload is `{users:[], teams:[]}`, not
 a bare list.
 Resolving threads alone does not clear `CHANGES_REQUESTED` — that state comes
 from submitted reviews, not thread state. Org approver and command live in
-`references/shikanime.md` and `sks-land`.
+`pr-resolve-shikanime.md` and `sks-land`.
 
 - Where branch protection blocks self-approval, a verbal `lgtm` from the
-  user satisfies this gate (see `references/shikanime.md`) — merge
+  user satisfies this gate (see `pr-resolve-shikanime.md`) — merge
   stays in `sks-land` (`gh pr merge --squash --admin`).
 - CI: `gh pr checks <M> --repo <org>/<repo>`. Exit codes: 0 = all pass,
   1 = failing (or no checks), 8 = pending. Non-required red checks do not
@@ -160,7 +140,7 @@ from submitted reviews, not thread state. Org approver and command live in
 ### Gate 4 — Conversations reconciled (core)
 
 Every inline review thread must be reconciled. Enumerate threads and resolve
-them with the GraphQL in `references/resolve.md`.
+them with the GraphQL in `resolve.md`.
 
 **History cleanliness (pre-gate).** Verify the PR's commit history is clean
 before reconciling: `gh pr view <M> --json commits` — every commit subject
@@ -204,13 +184,13 @@ For each **unresolved** thread:
   changes the bar. Verify the claim on the current head, evaluate the
   proposed fix (root cause, scope, convention fit) before adopting any of it,
   then resolve with evidence like any thread. Never bulk-resolve by author
-  (`@coderabbitai resolve`); load `references/coderabbit.md` when the PR
+  (`@coderabbitai resolve`); load `coderabbit.md` when the PR
   carries CodeRabbit review comments.
 
 When closing a thread with a fix, cite the concrete evidence in the comment —
 the exact `- old` → `+ new` diff lines or the command/CI output proving it, not
 a prose summary. (See the family message invariants in `sks-dev`;
-`references/example-comment.md` for a filled example.)
+`example-comment.md` for a filled example.)
 
 Outdated (`isOutdated`) uncontested threads may be resolved without code change;
 note supersession in the comment.
@@ -233,8 +213,8 @@ merge, but e2e validation driven on the branch:
    - FAIL → block the landing, report the failure + logs; do not check boxes
      or resolve threads silently.
 
-Workflow id and impact rules per org: `references/shikanime.md` /
-`references/cloud-pi-native.md` as applicable.
+Workflow id and impact rules per org: `pr-resolve-shikanime.md` /
+`pr-resolve-cloud-pi-native.md` as applicable.
 
 ## Output
 
@@ -242,7 +222,7 @@ Readiness verdict:
 
 - Ledger: N of N satisfied, listing open items.
 - Approval: `sks-review` approval on current head (or verbal `lgtm` per
-  `references/shikanime.md`).
+  `pr-resolve-shikanime.md`).
 - Conversations: every thread resolved with one-line rationale, or list needing
   author decision.
 - CI: green / pending / failing.
@@ -259,14 +239,14 @@ Then stop — merging is `sks-land`'s job.
   not clear `CHANGES_REQUESTED`.
 - Treating issue/PR comments as gate threads — only inline review threads gate.
 - Bulk-resolving CodeRabbit threads or applying its suggested patch unread —
-  evaluate each bot comment first (`references/coderabbit.md`).
+  evaluate each bot comment first (`coderabbit.md`).
 - Trusting a green check run — runs attach to a head SHA; after a fix +
   re-push (or a `main` advance that ejects a queued PR), re-query on the
   current head, never reuse the verdict.
 - Unbounded re-runs — one `--failed` re-run per failure; the second
   identical failure gets traced, not re-rolled.
 - Merging from this skill — it only reconciles; defer to `sks-land`.
-- Read `references/cloud-pi-native.md` for its org before any write there.
+- Read `pr-resolve-cloud-pi-native.md` for its org before any write there.
 - Verifying a reviewer-request exists instead of re-asking — a pending
   request notifies nobody; the operator's re-ask is the remove+add cycle.
 - Treating a review's mention of another PR as that review's scope — a
@@ -318,14 +298,6 @@ gh pr checks "$N" --repo "$R"   # exit 0 — required checks green on the head
 
 ## See also
 
-- `sks-converge` — the jj-side loop Gate 1 routes through.
+- `sks-converge` — the parent skill: jj restack/conflict/divergence
+  loop that Gate 1 routes through.
 - `sks-investigate` — root-cause research before any fix.
-
-## Execution ledger
-
-Track the work in the harness todo toolset (`todo_list`): one entry per
-work item (gate, review round, investigation phase, issue, or hypothesis
-check; one plain entry for a single short action), marked complete only
-when the item's gate has passed and the read-back confirms it, and marked
-skipped with a reason when the item does not apply — the todo list is the
-execution record; status prose only reports outcomes.

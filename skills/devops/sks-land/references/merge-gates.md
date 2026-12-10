@@ -245,7 +245,7 @@ head before merging: grep the FULL tree at the head SHA for the old
 doctrine's key phrases — reference files, org-specific references, and evals
 are the usual stragglers because diff review only sees touched files. A
 remnant that contradicts the PR's own rewrite is a real Gate 4 finding even
-when every thread is resolved: bounce to `sks-pr-resolve`, do not merge.
+when every thread is resolved: bounce to `sks-converge`, do not merge.
 Do NOT self-fix on the spot when the repo sets
 `dismiss_stale_reviews_on_push` — the fix push silently invalidates the
 human approval bound to the head, and the agent identity often cannot

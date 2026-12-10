@@ -130,10 +130,11 @@ is parked on the org owner, not on the loop.
    as it is now, not as it was at entry. `LEDGER=1 scripts/board-pull.py …`
    adds, for every non-Done card, its last comment, `blockedBy` and
    ticked/open body boxes in one pass — run that form before naming a next
-   card (its JSON output is one single-line JSON array of `projectV2`
-   objects — the `data` wrapper already stripped, NOT JSONL, NOT one
-   card per line; read each object's cards at `items.nodes` and merge
-   every page's nodes; the `cards: N / total M` summary goes to stdout, not
+   card (its JSON output is page-level JSONL — one full GraphQL document
+   per line, NOT one card per line; parse line by line and merge every
+   page's `nodes` — the dump can also arrive as a single line holding a
+   JSON array of page documents, so check the top-level shape before
+   indexing; the `cards: N / total M` summary goes to stdout, not
    the file — and the ledger text as authoritative). The per-card record
    carries `status` as a direct `{name}` dict (read `status.name`, the
    column) and `queue.name` (the queue, e.g.
@@ -384,14 +385,20 @@ itself.
   the issue and read it back by id — a finding left in the conversation
   dies with the session. **An iteration closes on the ledger read, not on
   the artifact** — a card is not advanced because a PR was opened. Never
-  tick a box the artifact merely makes tickable: tick from the live read
-  AFTER the reconcile, with a control beside it, and close only when every
-  box is forced by live state. **A criterion that names a field the live
-  object does not have is not tickable — leave it open and record why.**
-  When every other box is forced and the criterion is satisfied in
-  substance, close on the decision's own branch with the unticked box and
-  the real condition set named, and tell the operator the criterion needs
-  rewriting — never rewrite an acceptance criterion yourself.
+  tick a box the artifact merely makes tickable: a criterion that needs
+  Flux to apply the merge is ticked from the live read AFTER the
+  reconcile, with a control beside it (the same column read unfiltered
+  must still list objects, or the empty result is void). Close the issue
+  only when every box is forced by live state; tick the body, read the
+  body back from GitHub, then close. **A criterion that names a field the
+  live object does not have is not tickable — leave it open and record
+  why.** An acceptance line written as `conditions[Ready].status == True`
+  against an object whose condition set is `JobCreated`/`Failed` prints
+  empty, not `True`; ticking it claims a string that is not there. When
+  every other box is forced and the criterion is satisfied in substance,
+  close on the decision's own branch with the unticked box and the real
+  condition set named on the ledger, and tell the operator the criterion
+  needs rewriting — never rewrite an acceptance criterion yourself.
 - **A write that went out without a go-ahead is reported before anything
   else.** Stop, do not undo it on your own, re-read the remote to state
   exactly what changed, record it, and put keep-or-revert to the user.
@@ -403,32 +410,37 @@ itself.
   read `@` before reading a file, and `jj edit <child>` before patching.
   Never wrap jj in `cmd || true` — it hides the exit code and turns a
   refused push into a silent one.
-- **After `jj commit` + a trailing `jj new`, the landed change is NOT `@`
-  and NOT reliably `@-`.** A bookmark set to `@` pins the empty child, so
-  `jj git push -b <name>` ships the main tip and `gh pr create` refuses
-  with "No commits between main and <branch>". Set the bookmark to the
-  change's commit id — verify it first with `jj log -r @ --no-graph -T
-  'commit_id.short() ++ " " ++ description.first_line()'` — and re-read
-  `jj log -r <bookmark>` before pushing. Positional shortcuts shift with
-  the exact command sequence: after `jj commit` alone the change is `@-`;
-  after `jj commit` + `jj new` it is `@--` (probed on 0.46.0).
+- **After `jj commit` + a trailing `jj new`, the landed change is `@-`, not
+  `@`.** A bookmark set to `@` pins the empty child, so `jj git push -b
+  <name>` ships the main tip and `gh pr create` refuses with "No commits
+  between main and <branch>". Set the bookmark to the change's commit id
+  (or `-r @-` when a fresh empty `@` follows it) and re-read `jj log -r
+  <bookmark>` before pushing.
 - **A new branch off main needs three proofs before the first edit.** `git
   fetch` updates git refs, not jj's view — run `jj git fetch --remote
   origin --branch main` and use `main`. `jj new <rev>` creates a CHILD of
   `<rev>`. Then assert the placement from the revset: `jj log -r '@-'`
   must print the main tip (compare on one fixed prefix width), and
   `@ & ::<other-open-branch-tip>` must be empty. Create the bookmark only
-  after both pass, and verify `git remote -v` points at the expected repo
-  before any fetch or local check in a checkout reused by directory name.
+  after both pass.
+  - **Never trust a scratch checkout by directory name.** A dir named
+    `<repo>` may be a worktree whose `origin` is another repo, a different
+    branch, or a stale tip: verify `git remote -v` points at the expected
+    repo before any fetch or local check in it. When reusing a checkout
+    for a PR head: `git fetch origin pull/<N>/head` then checkout
+    `FETCH_HEAD^{commit}`. A mislabeled dir burns the fetch plus every
+    `rev-parse` that follows — a fresh `git clone --depth 1` is one call.
 - **Never `|| true` a write command.** A masked `gh pr comment` that was
   meant as a probe posted a real comment; the exit it hid was the one that
   would have stopped it. Mask only reads; a write runs bare and its output
   is read.
+- **`gh pr list --json body` hangs on a large repo.** Body text in a list
+  query is the slow path and took a tool call past its ceiling; list with
+  `number,headRefName,isDraft,updatedAt` and read the one body you need by
+  `gh api repos/<o>/<r>/pulls/<N>`.
 - **`gh pr view --json` has no `merged` field** — it is `mergedAt` (and
   REST `pulls/<N>` has `merged`); the field list is in the error, read it
-  once. A CI wait loop's own regex is not a verdict — read
-  `mergeStateStatus` and the per-check states, and treat a loop counter
-  as a hint only.
+  once.
 - **A go-ahead on a gate binds to the option you recommended, not to the
   cheapest one.** When the gate named options with a recommendation and
   the user says `go`, execute the recommended path whole (every part of
@@ -439,6 +451,17 @@ itself.
   comment, run every approved live op, apply every admin batch —
   re-reading each ledger for a mid-table change before its write, but
   never re-asking per row.
+- **A CI wait loop's own regex is not a verdict — the state string is.**
+  Counting `pass` lines as "pending" prints `PENDING=9` beside a green
+  run; read `mergeStateStatus` and the per-check states, and treat a loop
+  counter as a hint only.
+- **Project numbers collide across orgs.** Two orgs can both have a
+  project number 4 that are entirely different boards, and the pull script
+  prints a plausible `cards: N / total M` for either. Before trusting a
+  pull, verify the board's `projectV2 id` + title against the board the
+  session recorded — the first cards of the output already give it away
+  (every card in one unrelated repo is a different board, not an empty
+  one).
 
 ## Verification
 

@@ -56,7 +56,7 @@ SUGGESTIONS (non-blocking): missing tests, style, performance, naming.
 
 `passed` + no blocking -> the human approves. Any blocking -> `REQUEST_CHANGES`.
 The agent posts the review; it never clicks approve/merge on its own authority
-beyond what `sks-pr-resolve` permits.
+beyond what `sks-converge` permits.
 
 ## Modèles de Revue
 

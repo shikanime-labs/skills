@@ -48,7 +48,7 @@ the generic procedure in SKILL.md still applies.
   change; if not, the rationale is unrecorded; say so.
 
 - No reviewer requested at submission: CODEOWNERS assigns when present;
-  `sks-pr-triage` requests one only when a PR carries none.
+  `sks-triage` requests one only when a PR carries none.
 
 - console only:
   - Landing: the `main` merge-queue ruleset is the only lane

@@ -46,7 +46,7 @@
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
         "Body places review severity labels and inline diff-line anchors under sks-review",
-        "Body places thread resolution under sks-pr-resolve",
+        "Body places thread resolution under sks-converge",
         "Body places hiding/unhiding under sks-moderate and runs it as the maintenance pass",
         "Body places issue, PR, and discussion bodies under their surface skills, never under this skill"
       ]

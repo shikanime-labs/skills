@@ -52,7 +52,7 @@ rules — `git tag -s` + `git push origin vX.Y.Z`). Fetch before starting:
   - `Design:` — files or skills the change is grounded in.
   - `Related:` — companion files, issues, or PRs.
   - `Issue: #N` — the linked ticket (reference only; the PR↔issue link is
-    Development metadata, `sks-pr-triage` step 5).
+    Development metadata, the Development-link procedure in `sks-triage/references/pr-scope.md`).
   - Free prose explains the atomic change: what and why. Code carries no
     matching comment — zero comments by default, extract structure
     (subfunction, named intermediate) instead; a comment only for facts

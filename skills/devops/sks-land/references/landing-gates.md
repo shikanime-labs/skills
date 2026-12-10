@@ -7,7 +7,7 @@ body carries the routing and the post-merge sequence.
 ## Pre-landing gates (must already hold)
 
 **Gate 1 — issue and PR triaged.** Both sides carry complete triage
-metadata (`sks-issue-triage` / `sks-pr-triage`): labels, assignee,
+metadata (`sks-triage` scope references): labels, assignee,
 milestone, board card. Normally delivered by the `sks-pr-ready` train;
 an untriaged side is triaged here — run the owning triage skill on
 it and re-verify, never route upward from a landing.
@@ -110,7 +110,7 @@ review` until the review exists — a merge refused on that line is the gate
 working, not a reason to reach for a bypass.
 
 **Gate 4 — Conversations reconciled.** Every inline thread resolved
-(`sks-pr-resolve`'s output). If not run, do so now; if it already reported all
+(`sks-converge`'s output). If not run, do so now; if it already reported all
 reconciled, skip.
 
 **Gate 5 — `sks-commit` + `sks-pr` conventions (verified, never eyeballed).**
@@ -414,7 +414,7 @@ EOF
   of the target) or the live object, never equality with one sha. Check the
   clock against the DEADLINE before calling a short exit a crash — a
   deadline exit reports `verdict=null` and ran its full duration.
-- Open threads — reconcile first via `sks-pr-resolve`.
+- Open threads — reconcile first via `sks-converge`.
 - Queue-enforced repos: auto-merge enrollment can hang (PR sits CLEAN +
   armed with no queue entry for minutes/hours). Disable then re-enable
   auto-merge to re-kick enrollment; verify pickup via `mergeQueueEntry`

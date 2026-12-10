@@ -1,6 +1,6 @@
 # PR Resolution Commands (Deep Detail, Lazy-Loaded)
 
-Reference commands for sks-pr-resolve. Not needed at default skill load; read
+Reference commands for this reference. Not needed at default skill load; read
 when actually reconciling review threads.
 
 ## Check approval on current head

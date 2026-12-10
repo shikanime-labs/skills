@@ -1,25 +1,17 @@
 # Notification Sweep
 
-The unread-GitHub-notifications sweep, absorbed from the former
-`sks-triage-notification` skill. The umbrella owns triage decisions;
-this reference owns the notification queue: org scope, noise classes,
-act rules, and the traps that zero a sweep.
-
-Org-specific scope (org names, reply identity) live in
-`references/shikanime.md`; read it when operating in a shikanime org.
-Dated noise classes and known-red CI signatures live in
-`references/known-noise.md` — match a thread against them before spending
-a report bullet.
+The unread-GitHub-notifications sweep. The umbrella owns triage
+decisions; this reference owns the notification queue: org scope, noise
+classes, act rules, and the traps that zero a sweep.
 
 Sweep unread GitHub notifications for the orgs in scope: read the queue,
 open only the threads whose reason demands detail, act on the answerable,
 report the human-gated, mark processed threads read. Pure noise gets nothing.
 
-Org-specific scope (org names, reply identity) live in
-`references/shikanime.md`; read it when operating in a shikanime org.
-Dated noise classes and known-red CI signatures live in
-`references/known-noise.md` — match a thread against them before spending
-a report bullet.
+Org-specific scope (org names, reply identity) live in `shikanime.md`;
+read it when operating in a shikanime org. Dated noise classes and
+known-red CI signatures live in `known-noise.md` — match a thread
+against them before spending a report bullet.
 
 ## When to Use
 

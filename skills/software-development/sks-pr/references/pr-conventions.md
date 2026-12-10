@@ -21,7 +21,8 @@ body carries the procedure.
    of shape: the commit is the source of truth — restate its rationale, do
    NOT invent new; the issue link is NOT a body line — it is Development
    metadata created by the `addCloseIssueReferences` GraphQL mutation
-   (`sks-pr-triage` step 5). NEVER borrow the issue side's shape — that
+   (`sks-triage/references/pr-scope.md`). NEVER borrow the issue side's
+   shape — that
    leak is a defect; reject and rewrite before opening. All prose rules —
    free text no-wrap, no formatter runs, `@` escaping, `#N` for standalone
    refs, Mermaid — are owned by `sks-edit` SKILL.md;
@@ -37,7 +38,8 @@ body carries the procedure.
      before the probe returns.
    - Linkage is **many-to-many** (discussion → issue → comments → PR): a PR
      always solves an issue. After opening, create the Development link via
-     `addCloseIssueReferences` (`sks-pr-triage` step 5) — no closing keyword
+     `addCloseIssueReferences` (`sks-triage/references/pr-scope.md`) — no
+     closing keyword
      in the body. Auto-close is off (#301); close deliberately after final
      merge (verify N-of-N, then `gh issue close`) (see `sks-dev`).
 4. **Head** — `--head <org>:<branch>`; push to `origin` only.

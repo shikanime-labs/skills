@@ -1,69 +1,23 @@
----
-name: sks-issue-triage
-description:
-  "Use when triaging an existing org issue: assign type, labels, assignee,
-  milestone, project, relationships, fields; requalify when the evidence
-  moved; close with rationale if not workable."
-version: 0.9.0
-author: Automata
-license: Apache-2.0
-metadata:
-  hermes:
-    tags:
-      - github
-      - triage
-      - issues
-    related_skills:
-      - sks-issue
-      - sks-triage
-      - sks-investigate
-      - sks-context
-platforms:
-  - linux
-  - macos
-  - windows
----
+# Issue Scope
 
-# Issue Triage
+The single-issue triage flow. Load when the dispatch names one issue
+(quotes around "triage #N", "assign metadata to #N", "requalify #N",
+"audit whether #N is complete"); repo and org sweeps follow the
+umbrella's own steps 2–3 with this reference as the per-item rules.
 
-Triage an issue in an org repo (see `references/shikanime.md` for the
-scoping, default-assignee, and artifact-language rules): fill fields
-**empty on the issue** and **derivable from its content**; never invent a
-repo-lacking value.
+Core model: fill every field **empty on the issue** and **derivable from
+its content**; never invent a repo-lacking value; discover the repo's
+supported values first with `scripts/discover-metadata.py` (source of
+truth — set only values it lists; milestones are not a triage class).
 
-## Available script
-
-- `sks-triage/scripts/discover-metadata.py REPO` — every triage-relevant
-  value the repo or its org offers: labels, owner projects, assignees,
-  enabled issue types, org issue fields. Milestones are not a triage class.
-  The source of truth for Step 3 — every
-  value you set must come from its output.
-
-## When to Use
-
-- "Triage an existing org issue."
-- "Assign metadata (type, labels, assignee, milestone, project, relationships,
-  fields)."
-- "Audit whether #N is complete" — compare the body with the repo's issue
-  template and report missing sections; never derive fields from gaps.
-- "Triage issue #N" — assign all empty, derivable fields on one issue; "assign
-  metadata to #N".
-- "Requalify issue #N" — the issue is triaged but its body, comments, or
-  linked PR moved the evidence since; re-derive the fields (step 7).
-- "Close an issue with a rationale if it will not be worked."
-- A triaged defect needs root-cause diagnosis → hand off to `sks-investigate`
-  (research-only); do not diagnose inline during triage.
-
-## Prerequisites
-
-- `gh` authenticated against the canonical org repo. Always target the org repo
-  directly.
-
-## Inputs
-
-- `N` : issue number.
-- `R` : `OWNER/REPO`. Defaults to the cwd `origin` remote; validate per
-  `references/shikanime.md`, else ask.
+- Single-issue flow: the procedure below (fetch → discover → decide →
+  apply → verify → close/requalify).
+- Closures: `issue-close.md` — per-reason close commands, planning
+  statuses, duplicate pointers.
+- Org facts: `issue-scope-shikanime.md` (shikanime orgs),
+  `issue-scope-cloud-pi-native.md` (cloud-pi-native repos).
+- Requalification invariants (never silent, state is a field, links move
+  too) are owned by the umbrella's step 4 and bind this flow.
 
 ## Procedure
 
@@ -116,12 +70,12 @@ derivation changed.
   it exists. Drop any not in the step-2 list — never invent.
 
 - **assignee** — if none: the org's default assignee (rule in
-  `references/shikanime.md`) when it appears in the step-2 assignee
+  `issue-scope-shikanime.md`) when it appears in the step-2 assignee
   list; else `ASSIGNEE=$(gh api user --jq .login)`. Always assign —
   the role is participation, not machine-routability.
 
 - **milestone** — if none and milestones exist: which convention applies is an
-  org fact (`references/shikanime.md`); apply it, never a hardcoded scheme.
+  org fact (`issue-scope-shikanime.md`); apply it, never a hardcoded scheme.
 
 - **project** — if a Projects V2 board exists and this is unboarded:
   `--add-project "<title>"` (title, not number). Skip if ambiguous.
@@ -143,7 +97,7 @@ derivation changed.
   content, skip with a named reason when human-owned (Size, Estimate, Target
   date). Decided is the bar, not filled — a silent skip is the defect. Set
   via `gh project item-edit` / GraphQL (`updateProjectV2ItemFieldValue`);
-  org-level issue fields follow `sks-triage/references/issue.md`.
+  org-level issue fields follow `issue.md`.
 
 - **pinned** — the repo's pin list is not a metadata field `gh` reads;
   pin only on explicit instruction (the operator names the issue), never
@@ -207,7 +161,7 @@ gh api graphql -f query='{ repository(owner:"<org>", name:"<repo>")
 
 ### 6. Close issues that will not be worked
 
-See `references/close.md` for the per-reason close commands. Always close with a
+See `issue-close.md` for the per-reason close commands. Always close with a
 rationale; never silently close. Ask the user for free-text `REASON` — never
 guess or reuse a generic string. Post a comment first, then close.
 
@@ -245,12 +199,7 @@ State is one of those fields: when the evidence shows the issue already
 landed (linked merged PR), is invalid, or is a duplicate, the outcome is
 the state move — trail comment first (old → new state plus evidence),
 then close as `completed`, `not planned`, or `duplicate`
-(`references/close.md`); never close silently.
-
-## Repo-specific notes
-
-Read `references/cloud-pi-native.md` when triaging issues in a
-cloud-pi-native repo (French close rationales, per-repo labels).
+(`issue-close.md`); never close silently.
 
 ## Pitfalls
 
@@ -260,7 +209,7 @@ cloud-pi-native repo (French close rationales, per-repo labels).
   close` sets only the reason; the status moves via the GraphQL
   `setIssueStatus` mutation or a REST PATCH with `status`, and its ids
   differ per repo — list them with `repository.planningStatuses` first.
-  Full recipes: `references/close.md`.
+  Full recipes: `issue-close.md`.
 
 - **Pin and unpin are GraphQL-only** — REST has no endpoint. `pinIssue`
   and `unpinIssue` both take the issue's node ID and both return
@@ -269,11 +218,6 @@ cloud-pi-native repo (French close rationales, per-repo labels).
   only. A pin is a repo-level display decision on the front page —
   explicit instruction only, never a sweep side effect, and a
   requalified pin change gets a trail comment like any other field.
-
-## See also
-
-- `sks-triage` — the scope-level umbrella: org/repo sweeps.
-- `sks-issue` — creation conventions.
 
 ## Execution ledger
 

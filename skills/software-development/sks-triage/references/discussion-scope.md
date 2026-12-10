@@ -1,41 +1,15 @@
----
-name: sks-discussion-triage
-description:
-  "Use when triaging an existing org discussion: category, body shape,
-  Q&A answer, conversion to an issue; requalify the category when replies
-  move the lifecycle."
-version: 0.2.0
-author: Automata
-license: Apache-2.0
-metadata:
-  hermes:
-    tags:
-      - github
-      - triage
-      - discussions
-      - graphql
-    related_skills:
-      - sks-discussion
-      - sks-issue
-      - sks-triage
-      - sks-context
-platforms:
-  - linux
-  - macos
-  - windows
----
+# Discussion Scope
 
-# Discussion Triage
+The discussion triage flow. Load when the dispatch names a
+discussion ("triage discussion #N", "recategorize", "close a resolved
+discussion"). GraphQL-only; triage metadata = **category** + lifecycle
+only — a discussion has no labels, assignees, or milestone surface.
 
-GraphQL-only triage for the target org's repos. Triage metadata =
-**category** + lifecycle only. Inputs `N` (number), `R` (`OWNER/REPO`).
-
-For shikanime-org specifics (repo scope, artifact language), read
-`references/shikanime.md` when operating in shikanime repos. For
-cloud-pi-native specifics (console repo default, French artifacts,
-category routing Ideas/General/Q&A), read
-`references/cloud-pi-native.md` when working in the cloud-pi-native/console
-repository.
+- Category rules, mutations, Q&A marking, closure: the procedure below.
+- Fetch query: `discussion-fetch-query.md`.
+- Org facts: `discussion-scope-shikanime.md` (shikanime orgs),
+  `discussion-scope-cloud-pi-native.md` (cloud-pi-native repos, Ideas /
+  General / Q&A routing).
 
 ## When to Use
 
@@ -49,7 +23,7 @@ repository.
 gh api repos/"$R" --jq .has_discussions
 ```
 
-Fetch: `references/fetch-query.md` (GraphQL).
+Fetch: `discussion-fetch-query.md` (GraphQL).
 
 ## Decide + apply (mutations use `--input`, never `-F variables=@file`)
 

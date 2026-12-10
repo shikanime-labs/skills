@@ -105,7 +105,7 @@ parent and the stream is retired, and marked skipped when a unit does not apply
      parent below in one action (see `sks-land`). Base chaining alone is
      not a stack.
    - PR↔issue linkage and duplicate/stack checks belong to `sks-pr`;
-     Development-link mechanics to `sks-pr-triage`.
+     Development-link mechanics to `sks-triage/references/pr-scope.md`.
 
 5. **Verify bottom-up** — each leaf's checks run IN its workspace; dispatcher
    re-runs them (subagent self-reports aren't evidence). Retire with

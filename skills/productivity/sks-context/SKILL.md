@@ -156,11 +156,11 @@ Every family skill assumes, without restating:
 | Concern                    | Skill                                             |
 | -------------------------- | ------------------------------------------------- |
 | Pre-issue convergence      | `sks-discussion`                                  |
-| Issues and the gate ledger | `sks-issue`, `sks-issue-refine`, `sks-issue-triage` |
+| Issues and the gate ledger | `sks-issue`, `sks-issue-refine`, `sks-triage` |
 | Isolation for every unit   | `sks-delegate`                                    |
 | Commits                    | `sks-commit`                                      |
 | Review                     | `sks-review`                                   |
-| PRs                        | `sks-pr`, `sks-pr-ready`, `sks-pr-triage`         |
+| PRs                        | `sks-pr`, `sks-pr-ready`, `sks-triage`         |
 | Landing                    | `sks-land`                                        |
 | Fan-out and swarm          | `sks-async`, `sks-swarm`                          |
 | Board state                | `sks-project`                                     |

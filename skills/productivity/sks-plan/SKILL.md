@@ -17,7 +17,7 @@ metadata:
       - sks-discussion
       - sks-hypothesis
       - sks-issue
-      - sks-issue-triage
+      - sks-triage
       - sks-milestone
       - sks-project
       - sks-iterate
@@ -151,14 +151,14 @@ new milestone; triage → converge → issue → board still apply.
    No `due_on` unless a real deadline exists: a due date is a commitment,
    never invented to fill the field (rule owned by `sks-milestone`).
 
-6. **Open and triage every issue** (`sks-issue` then `sks-issue-triage`):
+6. **Open and triage every issue** (`sks-issue` then `sks-triage`):
    body is the problem statement, the acceptance ledger already seeded
    command-decidable; dependencies recorded as issue relationships at
    triage, never only in the plan prose. This step owns the milestone
    assignment: triage never sets one, so every unit lands on the
    milestone here (or in step 5 when the issue already exists). The
    assignment survives the lifecycle: a unit's PR triages onto its
-   issue's milestone (`sks-pr-triage` owns the mechanics) — a milestone
+   issue's milestone (`sks-triage` owns the mechanics) — a milestone
    dropped at PR open is the plan's decision lost.
 
    Units that already exist as open issues are attached, not re-opened:
@@ -276,7 +276,7 @@ hand-off to `sks-iterate`.
 - `docs/agent-workflow.md` — load when the unit depends on other skills or
   when the milestone spans more than one concern.
 - `sks-discussion` — convergence gate before decomposition.
-- `sks-issue` / `sks-issue-triage` — the artifacts this plan emits.
+- `sks-issue` / `sks-triage` — the artifacts this plan emits.
 - `sks-milestone` — release readiness; owns due-date discipline and the
   nixpkgs-release plane.
 - `sks-project` — the board the plan loads.
