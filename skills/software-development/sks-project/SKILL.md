@@ -265,6 +265,14 @@ The printed status equals the intended column, or the move did not happen.
   nothing; flip to `done` only after re-reading
   `gh pr view <N> --json state,mergedAt`.
 
+- **Project numbers collide across orgs.** Two orgs can both have a
+  project number 4 that are entirely different boards, and a pull script
+  prints a plausible `cards: N / total M` for either. Before trusting a
+  pull, verify the board's `projectV2 id` + title against the board the
+  session recorded — the first cards of the output already give it away
+  (every card in one unrelated repo is a different board, not an empty
+  one).
+
 ## Bulk mutation gate
 
 A batch of Projects V2 writes (iteration moves, drift corrections) is

@@ -206,6 +206,10 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
   for the notification, only for the rendered text.
 - Auto-generated blocks (CodeRabbit release notes) appended to a body are
   not yours to edit around — write above them, never restructure them.
+- `gh pr list --json body` hangs on a large repo: body text in a list
+  query is the slow path. List with `number,headRefName,isDraft,updatedAt`
+  and read the one body you need via
+  `gh api repos/<o>/<r>/pulls/<N>`.
 
 ## Verification
 

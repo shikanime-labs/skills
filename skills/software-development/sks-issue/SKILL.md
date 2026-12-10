@@ -114,7 +114,7 @@ the form's `labels:` against `gh label list` before flagging or passing a
 label. `blank_issues_enabled: false`: never bypass a form with a blank
 body; questions route to Discussions, not issues. No template at any
 location → the fallback shape in `sks-edit`
-references/fallback-templates.md.
+`references/github-text.md`.
 
 Keep the body stable; post findings/root-cause as `gh issue comment` and
 cite concrete evidence (the exact `- old` → `+ new` diff lines, or command
