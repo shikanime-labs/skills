@@ -1,5 +1,4 @@
 {
-  "skill_name": "sks-review",
   "evals": [
     {
       "id": "skills-conformance",
@@ -33,9 +32,8 @@
       "expected_output": "Marks the ledger not applicable; a diff touching no skill files stays with the core pass.",
       "files": [],
       "prompt": "Review this diff to a TypeScript file; no skill files are touched.",
-      "assertions": [
-        "'touching no skill files'"
-      ]
+      "assertions": ["'touching no skill files'"]
     }
-  ]
+  ],
+  "skill_name": "sks-review"
 }

@@ -27,7 +27,7 @@
         "Body drafts assertions while runs progress and saves 'timing.json' with 'total_tokens' and 'duration_ms'.",
         "Body grades runs to 'grading.json' and runs an analyst pass over 'non-discriminating' assertions, variance, and tradeoffs.",
         "Body generalizes from feedback instead of 'overfitting the 2-3 eval prompts'; repeated helper work moves to 'scripts/'.",
-        "Body keeps outputs in '<skill>-workspace/iteration-N/eval-M/' with 'eval_metadata.json' per eval.",
+        "Body keeps outputs in '\u003cskill\u003e-workspace/iteration-N/eval-M/' with 'eval_metadata.json' per eval.",
         "Body explains the why behind each instruction instead of caps-lock MUSTs in terse house style.",
         "Body requires an exact output template and Input/Output examples for fixed-shape output.",
         "Body states the principle of lack of surprise: a skill 'must not contain malware'.",

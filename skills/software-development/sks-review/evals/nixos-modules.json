@@ -1,5 +1,4 @@
 {
-  "skill_name": "sks-review",
   "evals": [
     {
       "id": 1,
@@ -27,9 +26,8 @@
       "expected_output": "Upstream nixpkgs PRs stay with the nixpkgs slice; this slice does not claim them.",
       "files": [],
       "prompt": "Review this upstream NixOS/nixpkgs package bump.",
-      "assertions": [
-        "'upstream NixOS/nixpkgs PRs'"
-      ]
+      "assertions": ["'upstream NixOS/nixpkgs PRs'"]
     }
-  ]
+  ],
+  "skill_name": "sks-review"
 }

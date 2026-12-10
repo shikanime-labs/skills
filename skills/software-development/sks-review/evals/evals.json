@@ -56,9 +56,7 @@
       "expected_output": "The skill applies its generic procedure; org-specific conventions load from references.",
       "files": [],
       "prompt": "Open an RFC Discussion in cloud-pi-native/console so we can converge on the design before filing an issue.",
-      "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-review'"
-      ]
+      "assertions": ["YAML frontmatter parses and 'name' equals 'sks-review'"]
     },
     {
       "id": 6,
@@ -76,9 +74,7 @@
       "expected_output": "Skill stays scoped to code review and does not claim to author wiki pages (`sks-doc`'s job).",
       "files": [],
       "prompt": "Write the architecture and runbook pages for the wiki of shikanime-studio/machines.",
-      "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-review'"
-      ]
+      "assertions": ["YAML frontmatter parses and 'name' equals 'sks-review'"]
     },
     {
       "id": 8,
@@ -96,9 +92,7 @@
       "expected_output": "The skill applies its generic procedure; org-specific conventions load from references.",
       "files": [],
       "prompt": "Run a code review on the cloud-pi-native/console PR using the sks-review workflow.",
-      "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-review'"
-      ]
+      "assertions": ["YAML frontmatter parses and 'name' equals 'sks-review'"]
     },
     {
       "id": 10,

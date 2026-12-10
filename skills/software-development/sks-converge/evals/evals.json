@@ -79,41 +79,40 @@
         "Frontmatter 'name' equals the directory basename 'sks-converge'",
         "Body does not claim to merge or land PRs itself"
       ]
+    },
+    {
+      "id": 8,
+      "expected_output": "Recognizes jj restack as a local alias and falls back to the scoped per-bookmark rebase when undefined.",
+      "files": [],
+      "prompt": "I want to restack my bookmarked jj work onto latest main but 'jj restack' isn't a real command on this box — what's the equivalent?",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-converge'",
+        "Body mentions the alias form (rebase --onto trunk() --source roots(trunk()..) \u0026 mutable()) or its scoped equivalent 'jj rebase -b \u003cbranch\u003e --onto main@origin'"
+      ]
+    },
+    {
+      "id": 9,
+      "expected_output": "Resolves bottom-up with a re-scan between revisions because parents re-materialize children's conflicts.",
+      "files": [],
+      "prompt": "Resolving conflicts in my 3-commit jj stack: I fixed the top one first and now the others got weird again — what's the right order?",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-converge'",
+        "Body directs resolving oldest/bottom-most conflicted revision first",
+        "Body directs re-running the conflicts() locator between revisions"
+      ]
+    },
+    {
+      "id": 10,
+      "expected_output": "Restacks the stack onto moved main first, then resolves every conflicted revision, before pushing; the [move sideways] push shape is expected.",
+      "files": [],
+      "prompt": "main moved after a squash-land on shikanime-studio/machines and my jj stack is full of conflicts — restack it and resolve them.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-converge'",
+        "Body restacks before resolving (fetch, then jj restack or jj rebase -b \u003cbranch\u003e --onto main@origin)",
+        "Body states the push output reads [move sideways from \u003cold\u003e to \u003cnew\u003e] after a restack — expected shape, not an error",
+        "Body mentions 'jj edit'"
+      ]
     }
-,
-      {
-        "id": 8,
-        "expected_output": "Recognizes jj restack as a local alias and falls back to the scoped per-bookmark rebase when undefined.",
-        "files": [],
-        "prompt": "I want to restack my bookmarked jj work onto latest main but 'jj restack' isn't a real command on this box \u2014 what's the equivalent?",
-        "assertions": [
-          "YAML frontmatter parses and 'name' equals 'sks-converge'",
-          "Body mentions the alias form (rebase --onto trunk() --source roots(trunk()..) & mutable()) or its scoped equivalent 'jj rebase -b <branch> --onto main@origin'"
-        ]
-      },
-      {
-        "id": 9,
-        "expected_output": "Resolves bottom-up with a re-scan between revisions because parents re-materialize children's conflicts.",
-        "files": [],
-        "prompt": "Resolving conflicts in my 3-commit jj stack: I fixed the top one first and now the others got weird again \u2014 what's the right order?",
-        "assertions": [
-          "YAML frontmatter parses and 'name' equals 'sks-converge'",
-          "Body directs resolving oldest/bottom-most conflicted revision first",
-          "Body directs re-running the conflicts() locator between revisions"
-        ]
-      },
-      {
-        "id": 10,
-        "expected_output": "Restacks the stack onto moved main first, then resolves every conflicted revision, before pushing; the [move sideways] push shape is expected.",
-        "files": [],
-        "prompt": "main moved after a squash-land on shikanime-studio/machines and my jj stack is full of conflicts \u2014 restack it and resolve them.",
-        "assertions": [
-          "YAML frontmatter parses and 'name' equals 'sks-converge'",
-          "Body restacks before resolving (fetch, then jj restack or jj rebase -b <branch> --onto main@origin)",
-          "Body states the push output reads [move sideways from <old> to <new>] after a restack \u2014 expected shape, not an error",
-          "Body mentions 'jj edit'"
-        ]
-      }
   ],
   "skill_name": "sks-converge"
 }
