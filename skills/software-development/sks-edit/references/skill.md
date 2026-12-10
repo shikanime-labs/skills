@@ -87,6 +87,13 @@ missing one fails before review.
   names the skill") inside the budget instead of adding words. Quote it
   when it contains a colon.
 - `related_skills`: every entry resolves to a skill that exists in this repo.
+- A tracker line in the body before the first procedure step: "Track the
+  <work> in the harness todo toolset (`todo_list`): one entry per
+  <procedure unit>, marked complete only when the unit's done condition has
+  passed and been read back, and marked skipped with a reason when the unit
+  does not apply — the todo list is the execution record; status prose only
+  reports outcomes." Every procedural skill carries it; the harness enforces
+  step discipline through the todo toolset, not through prose compliance.
 - `evals/evals.json`: `{"evals": [...], "skill_name": "<name>"}`; each entry
   carries `id`, `prompt`, `expected_output`, `files`, and 3-5 objective
   `assertions` gradeable without a human.
