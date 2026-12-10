@@ -1,10 +1,8 @@
 ---
 name: sks-converge
 description:
-  Use when a jj stack needs restacking onto moved main, or conflicts and
-  divergent changes block the repo after a tree move — rebase, resolve each
-  revision until pushable.
-version: 0.5.2
+  "Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing."
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -19,6 +17,8 @@ metadata:
       - sks-dev
       - sks-delegate
       - sks-async
+      - sks-land
+      - sks-review
       - sks-gc
       - sks-context
 platforms:
@@ -281,9 +281,9 @@ jj git push --remote origin -b <branch>      # accepted, no conflict rejection
 
 - `sks-land` — rewritten stack PRs land there; never force-push stack
   branches.
-- `sks-pr-resolve` — red required GitHub Actions checks are PR-side
-  state; its Gate 3 owns this convergence loop and the per-job log
-  tracing depth.
+- `references/pr-resolve.md` — the GitHub plane (review threads, DoD
+  ledger, red required checks, approvals): Gate 1 routes there and its
+  Gate 3 drives this convergence loop back onto the PR.
 - `sks-dev` — landing gates; never force-push stack branches.
 - `sks-split` — carve the stack into units before resolving when one commit
   mixes them.

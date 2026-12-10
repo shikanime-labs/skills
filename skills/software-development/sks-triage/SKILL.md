@@ -1,8 +1,8 @@
 ---
 name: sks-triage
 description:
-  "Use when sweeping a repo, org, or notification queue for untriaged work: scan, assign empty context-derivable fields, requalify items whose evidence moved, file systemic findings."
-version: 0.12.0
+  "Use when triaging org issues, PRs, discussions, or notification queues: sweep a repo or org, assign empty context-derivable fields, close unworkable items, requalify when evidence moved."
+version: 0.13.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -14,9 +14,6 @@ metadata:
       - pull-requests
       - metadata
     related_skills:
-      - sks-issue-triage
-      - sks-pr-triage
-      - sks-discussion-triage
       - sks-issue
       - sks-pr
       - sks-plan
@@ -31,17 +28,22 @@ platforms:
 
 # Triage
 
-Scope-level entry point for triage: given an **org**, **repo**, **issue**, or
-**PR**, find what lacks metadata and assign every empty, context-derivable
-field — never inventing a value the repo does not offer. Per-kind deep flows
-live in `sks-issue-triage` / `sks-pr-triage`; this skill owns the scopes they
-cannot reach — repo, org, and the notification queue (`references/notification-sweep.md`)
-— and the org issue fields and project card fields they predate. Issue
-sweeps are an org-scope pass, step 2b.
+Scope-level entry point for triage: given an **org**, **repo**, **issue**,
+**PR**, or **discussion**, find what lacks metadata and assign every empty,
+context-derivable field — never inventing a value the repo does not offer.
+Per-surface deep flows live in the references: `references/issue-scope.md`,
+`references/pr-scope.md`, `references/discussion-scope.md`, and the
+notification queue in `references/notification-sweep.md`; this skill owns
+the repo and org sweeps over all surfaces, the org issue fields, and the
+project card fields. Issue sweeps are an org-scope pass, step 2b.
 
 Org specifics — target orgs, default assignee, default reviewer, org
 conventions and per-repo calibration — live in `references/shikanime.md`;
-the issue-field mechanics in `references/issue.md`. Load
+the issue-field mechanics in `references/issue.md` (write rules in
+`references/triage-field-rules.md`). Load `references/issue-scope.md` when
+the dispatch names one issue, `references/pr-scope.md` when it names one
+PR, `references/discussion-scope.md` when it names a discussion, and
+`references/notification-sweep.md` for the notification queue. Load
 `references/cloud-pi-native.md` when triaging a cloud-pi-native repo,
 `references/write-permissions.md` before the first write of a sweep,
 `references/graphql-mechanics.md` and `references/issue.md`
@@ -102,16 +104,16 @@ while the listing reads empty. Mechanics and per-org field sets live in
 - "Sweep issues across the org" / "what's piling up" — org-scope
   enumeration plus staleness detection; file systemic findings as summary
   issues (step 2b).
-- One item (`Triage #N`, `Assign metadata to #N`, `Requalify #N`) is the
-  per-kind skill's job — `sks-issue-triage`, `sks-pr-triage`,
-  `sks-discussion-triage`; this skill owns the sweep over a repo, an org, or
-  the notification queue.
+- One item (`Triage #N`, `Assign metadata to #N`, `Requalify #N`) loads the
+  matching scope reference — `references/issue-scope.md`,
+  `references/pr-scope.md`, `references/discussion-scope.md` — and applies
+  its per-item flow; this skill owns the sweep over a repo, an org, or the
+  notification queue, and closures stay `references/issue-scope.md` +
+  `issue-close.md`.
 - Zero untriaged items found → report that and change nothing.
 
-Not for: closing unworkable issues (`sks-issue-triage`), rewording a PR body
-(`sks-pr-triage`), assigning a milestone (`sks-plan` / `sks-milestone`),
-diagnosing a defect
-(`sks-investigate`).
+Not for: assigning a milestone (`sks-plan` / `sks-milestone`), diagnosing a
+defect (`sks-investigate`).
 
 ## Prerequisites
 
@@ -145,7 +147,8 @@ kind=$(gh api "repos/$R/issues/$N" \
 ```
 
 A 404 means the number is not an issue or PR; if the user said discussion,
-route to `sks-discussion-triage`. On an item-level dispatch, collapse this
+it is one — load `references/discussion-scope.md`. On an item-level
+ dispatch, collapse this
 probe and the step-3 item read into ONE envelope call —
 `gh api "repos/$R/issues/$N"` returns kind, `state`, and every current
 metadata class (type, labels, assignees, `issue_field_values`) in one jq.
@@ -247,7 +250,8 @@ already set — a dated verification comment is often the only signal filling
 an invisible date gap and doubles as the moved-evidence probe. A label, a
 stale memory, or an old comment cannot mark a criterion met or declare an
 item ready, completed, duplicate, blocked, or out of scope; a ledger tick
-needs verified diff/check evidence (`sks-pr-resolve` Gate 2). A missing or
+needs verified diff/check evidence (Gate 2 in
+`sks-converge/references/pr-resolve.md`). A missing or
 placeholder `body` is a completeness gap, not a stop signal — the fill
 rules for it are in `references/triage.md`.
 
@@ -319,21 +323,23 @@ Two rules distinguish it from fill:
 
 - **State is a field too.** Study first; the verdict drives the acceptance
   ledger before any close. Ticks come only from verified evidence
-  (`sks-pr-resolve` Gate 2); impossible criteria are struck with a comment,
+  (Gate 2 in `sks-converge/references/pr-resolve.md`); impossible criteria
+  are struck with a comment,
   never dropped (`sks-issue`). During a sweep report the verdict and close
-  nothing — deliberate closure is `sks-issue-triage`'s job.
+  nothing — deliberate closure is `issue-scope.md` + `issue-close.md`
+  territory.
 
   - **ready** — metadata set, card Status `Ready`; ledger stays open.
   - **completed** / **duplicate** / **not planned** / **blocked by another
     issue** — report the verdict only. Verdict mechanics, criterion strikes,
     close reasons, blocked-by links and card moves belong to
-    `sks-issue-triage`.
+    `issue-scope.md`.
 
 - **Links move too.** The issue↔PR Development link is metadata like the
   rest: requalification re-derives it from the current evidence — stale
   link removed (`removeCloseIssueReferences`), missing link added
   (`addCloseIssueReferences`), trail comment old → new. Mechanics in
-  `sks-pr-triage` step 5 and `references/issue.md`.
+  `pr-scope.md` (Development link) and `references/issue.md`.
 
 - **Report old → new.** Step 5 lists each requalified field with both
   values and the evidence; items whose evidence did not move are reported
@@ -364,7 +370,7 @@ reason. Report a table — item, kind, assigned (or requalified, old → new)
 fields, read-back evidence —
 plus before/after untriaged counts, the untouched remainder when over CAP,
 and each failure with its reason. Never close anything during a sweep —
-closure is deliberate (`sks-issue-triage`).
+closure is deliberate (`issue-scope.md` + `issue-close.md`).
 
 ## Pitfalls
 
@@ -427,9 +433,9 @@ text inline, never a file path. Memory-less environments skip this section.
 
 ## See also
 
-- `sks-issue-triage` — deep single-issue flow, closure, transfer.
-- `sks-pr-triage` — deep single-PR flow, body↔diff reconciliation.
-- `sks-discussion-triage` — discussions.
+- `references/issue-scope.md` — deep single-issue flow, closure, transfer.
+- `references/pr-scope.md` — deep single-PR flow, body↔diff reconciliation.
+- `references/discussion-scope.md` — discussions.
 - `sks-plan` / `sks-milestone` — milestone assignment and planning; triage
   never sets a milestone.
 - `sks-issue` / `sks-pr` — run triage right after creating.

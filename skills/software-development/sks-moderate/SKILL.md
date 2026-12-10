@@ -15,10 +15,8 @@ metadata:
       - graphql
     related_skills:
       - sks-comment
-      - sks-pr-resolve
-      - sks-pr-triage
-      - sks-issue-triage
-      - sks-discussion-triage
+      - sks-converge
+      - sks-triage
       - sks-commit
       - sks-context
 platforms:
@@ -41,8 +39,7 @@ one mutation away from undone.
   off-topic, low-quality, spam, or abusive.
 - A hidden comment must come back — the classifier was wrong, or the
   context changed.
-- A triage pass in `sks-pr-triage`, `sks-issue-triage`, or
-  `sks-discussion-triage` flagged comments to fold.
+- A triage pass in `sks-triage` flagged comments to fold.
 
 Not this skill: deleting comments or editing content — that is
 enforcement, not moderation. Locking a conversation IS this skill when
@@ -58,7 +55,7 @@ pre-check (`viewerCanMinimize`), resolve the comment's GraphQL node ID
 (`IC_`/`PRRC_`/`DC_` - never the REST databaseId), hide
 (`minimizeComment` + classifier), verify by read-back not mutation
 return, unhide (`unminimizeComment`), and for PR review threads -
-hide is not resolve (`sks-pr-resolve` owns thread resolution).
+hide is not resolve (`sks-converge` owns thread resolution).
 
 Locking conversations (freeze participation, reason recorded) is also
 in the reference - GraphQL for discussions, REST for issues/PRs.
@@ -67,10 +64,9 @@ Done when the targeted comment flipped and only that comment changed
 
 ## See also
 
-- `sks-pr-resolve` — resolving PR review threads, the resolve side of
+- `sks-converge` — resolving PR review threads, the resolve side of
   step 6.
-- `sks-pr-triage`, `sks-issue-triage`, `sks-discussion-triage` —
-  triage passes that surface moderation targets.
+- `sks-triage` — the triage passes that surface moderation targets.
 - `sks-commit` — commit conventions for this repo.
 
 ## Execution ledger

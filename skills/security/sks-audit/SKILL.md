@@ -75,7 +75,7 @@ state dir, never into the catalogued ledger.
    listed in the report, never re-filed; known flappers in
    `references/findings-ledger.md` are dropped on sight, not re-verified.
 
-5. **File each new finding** via `sks-issue`, then `sks-issue-triage` for
+5. **File each new finding** via `sks-issue`, then `sks-triage` for
    labels and assignment. One issue per stable object, updated by later
    runs — never one issue per occurrence. Filing is capped per sweep;
    findings past the cap go on the ledger's carry-over list and are

@@ -15,8 +15,6 @@ metadata:
       - release-management
     related_skills:
       - sks-triage
-      - sks-issue-triage
-      - sks-pr-triage
       - sks-project
       - sks-plan
       - sks-bulk
@@ -145,8 +143,8 @@ Creation is additive only; never delete or edit an existing milestone here.
 
 ### 3. Assign items
 
-Assignment is the per-kind triage skill's write (`sks-issue-triage`,
-`sks-pr-triage`), by title; this skill and the org reference own the
+Assignment is the triage write (`sks-triage` scope references), by
+title; this skill and the org reference own the
 eligibility rule they apply. Unrelated work stays milestone-less — an empty
 milestone is honest, a wrong one is noise.
 
@@ -218,8 +216,8 @@ An empty audit output means every title conforms.
 
 ## See also
 
-- `sks-triage` / `sks-issue-triage` / `sks-pr-triage` — per-item assignment
-  during sweeps; this skill is the plane owner behind them.
+- `sks-triage` — per-item assignment during sweeps; this skill is the
+  plane owner behind it.
 - `sks-commit` / `sks-pr` / `sks-issue` — the family title standard this
   skill's Title convention extends to milestones.
 - `sks-project` — the board plane (cards and Status); milestones track

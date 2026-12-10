@@ -35,7 +35,7 @@ context**; nothing else:
   (`references/evidence-grounding.md`). `sks-fastlane` consumes the label
   as an eligibility input; its gate is its own.
 - **assignee** — if none: the org default assignee
-  (`references/shikanime.md`) when present in the eligible list; else
+  (`shikanime.md`) when present in the eligible list; else
   `$(gh api user --jq .login)`. Always assign — the role is
   participation, not machine-routability.
 - **milestone** — never set here; milestone assignment is planning's
@@ -45,12 +45,12 @@ context**; nothing else:
 - **relationships** — parent, sub-issues, blockers: only when the body or
   links state them, never inferred.
 - **issue fields (issues only)** — the org-defined set, listed per org in
-  `references/shikanime.md`. Derive levels from the context
+  `shikanime.md`. Derive levels from the context
   (blocking severity→Priority, scope/risk→Effort); add dates only when the
   context signals them. Mechanics in `references/issue.md` — the
   write **replaces** all values, so read, merge, write.
 - **project card fields** — only on the orgs whose reference enables them
-  (the org set and owner facts live in `references/shikanime.md`): when the
+  (the org set and owner facts live in `shikanime.md`): when the
   item already sits on a
   Projects V2 board and a card field is empty, mirror the same
   Priority/Effort derivation onto the card via `sks-project` mechanics —
@@ -59,16 +59,16 @@ context**; nothing else:
 - **pinned (issues only, explicit instruction only)** — a pin is a
   repo-level front-page decision; during a sweep, never pin or unpin.
   On a named issue, per instruction: GraphQL `pinIssue` / `unpinIssue`
-  (REST has no endpoint) — mechanics and read-back in `sks-issue-triage`
-  step 3.
+  (REST has no endpoint) — mechanics and read-back in
+  `issue-scope.md`.
 - **reviewers (PR only)** — none requested → the org default reviewer
-  (`references/shikanime.md`) unless they authored the PR (GitHub
+  (`shikanime.md`) unless they authored the PR (GitHub
   422); then another collaborator; skip if none works.
 
 ## Completeness gaps and placeholder bodies
 
 A `body` class from the scan — or a section missing against the repo's
-template — is a completeness gap: audit it per `sks-issue-triage` step 3,
+template — is a completeness gap: audit it per `issue-scope.md`,
 comment asking the author to fill it, and derive no field from the absence
 itself. Report the gap; never rewrite the body during a sweep.
 
@@ -111,7 +111,7 @@ schedule.
   to prevent** — a changed field with no old → new comment is a silent
   metadata edit.
 - **Do not diagnose, close, or reword here.** Those are `sks-investigate` /
-  `sks-issue-triage` / `sks-pr-triage` jobs.
+  `issue-scope.md` / `pr-scope.md` jobs.
 - Payloads and bodies go through files (`--body-file`, `--input`), never
   inline shell arguments.
 - **`gh project item-list` truncates around 1000 rows** on large boards —
@@ -176,7 +176,7 @@ schedule.
 
 Org conventions shared by the triage surfaces. Scope, artifact
 language, and working doctrine live in `sks-context`
-`references/shikanime.md`; this file adds the triage-specific rules
+`shikanime.md`; this file adds the triage-specific rules
 the triage skills route to.
 
 ### Defaults

@@ -46,7 +46,7 @@
       "id": "coherence-doctrine",
       "expected_output": "Refuses the second model: route the work to the owning skill, or fold/split file-disjoint — never a parallel dialect.",
       "files": [],
-      "prompt": "I want to add a new org skill that documents triage metadata rules for issues - the rules differ slightly from sks-issue-triage's.",
+      "prompt": "I want to add a new org skill that documents triage metadata rules for issues - the rules differ slightly from sks-triage's.",
       "assertions": [
         "Body states coherence as the standing constraint and names decoherence",
         "'re-models what an owning skill already models is refused here and'",

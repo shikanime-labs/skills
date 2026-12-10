@@ -1,7 +1,7 @@
 ---
 name: sks-land
 description:
-  Use when landing a target-org PR after reconciliation (sks-pr-resolve) and
+  Use when landing a target-org PR after reconciliation (sks-converge) and
   review approval gates pass; closes the linked issue deliberately.
 version: 0.6.2
 author: Automata
@@ -13,7 +13,7 @@ metadata:
       - pull-requests
       - merge
     related_skills:
-      - sks-pr-resolve
+      - sks-converge
       - sks-pr
       - sks-pr-ready
       - sks-sudo
@@ -29,11 +29,11 @@ platforms:
 
 # PR Landing
 
-Land an org PR only after `sks-pr-resolve` **reconciled** it and a human
+Land an org PR only after `sks-converge` **reconciled** it and a human
 approving review is in place — protect `main`. Scope:
 `references/shikanime.md`. Not for opening (`sks-pr`), review
 (`sks-review`), the draft→ready flip (`sks-pr-ready`), reconciling
-(`sks-pr-resolve`), or direct "push to main".
+(`sks-converge`), or direct "push to main".
 This skill only lands.
 
 ## Plan lookup
@@ -74,7 +74,8 @@ blocks `required_review_thread_resolution` exactly like a
 `CHANGES_REQUESTED` one. A thread that lands AFTER the PR was triaged is
 the normal case, not an anomaly: on `land`, read
 `.../pulls/<M>/reviews` and `reviewThreads` first; new unresolved threads
-→ `sks-pr-resolve` Gate 4, fix, re-push, re-run CI, THEN approve and
+→ `sks-converge/references/pr-resolve.md` Gate 4, fix, re-push, re-run
+CI, THEN approve and
 merge. Never merge on a green that names a head older than the live one.
 
 Gate amendments: Gate 1 is a write — but a repo whose own merged
@@ -356,10 +357,10 @@ close/reopen kick, branch-delete lag:
 - [ ] Mandatory approver approval on head (non-bypassable;
       `references/shikanime.md`); `sks-review`
       approval; human review where protection requires.
-- [ ] All conversations reconciled (`sks-pr-resolve`).
+- [ ] All conversations reconciled (`sks-converge`).
 - [ ] PR history clean AND relevant: every commit a logical unit with an
       imperative ≤ 72-char subject, no `fixup`/`wip`/jj artifacts; restructure
-      (`jj squash`/`split`/`rebase`) before landing if not (`sks-pr-resolve`
+      (`jj squash`/`split`/`rebase`) before landing if not (`sks-converge`
       pre-gate).
 - [ ] `sks-commit` + `sks-pr` conventions verified (subject imperative, PR title
       parity).

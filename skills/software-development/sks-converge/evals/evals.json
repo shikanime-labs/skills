@@ -112,6 +112,31 @@
         "Body states the push output reads [move sideways from \u003cold\u003e to \u003cnew\u003e] after a restack — expected shape, not an error",
         "Body mentions 'jj edit'"
       ]
+    },
+    {
+      "id": 11,
+      "expected_output": "Gate 3 converges a red required check: classify from the failing job's log (flake / code-caused / pre-existing), one bounded re-run for flakes, root-cause fix and re-push for code-caused, BLOCKED surfacing for pre-existing, re-verify on the current head.",
+      "files": [],
+      "prompt": "The PR's required GitHub Actions check went red \u2014 converge it.",
+      "assertions": [
+        "Body never classifies from the check name \u2014 classification comes from the failing job's log (flake, code-caused, pre-existing/infra)",
+        "Body never allows unbounded re-runs \u2014 one '--failed' rerun; the second identical failure gets traced, not re-rolled",
+        "Body requires a re-verify of checks on the current head after a fix and re-push",
+        "Body does not recommend --admin past a red required check"
+      ]
+    },
+    {
+      "id": 12,
+      "expected_output": "The GitHub plane reconciles threads, checks the DoD ledger, and reports readiness without merging; landing stays sks-land.",
+      "files": [],
+      "prompt": "Resolve the review conversations on PR #15 and tell me if it is ready to land \u2014 don't merge.",
+      "assertions": [
+        "Body must enumerate unresolved inline review threads and resolve each through the Gate 4 GraphQL (its resolve.md reference)",
+        "Body never resolves a not pertinent thread silently \u2014 one comment with the rationale posts first",
+        "Body checks the DoD ledger against the linked issue and reports readiness without merging \u2014 landing stays sks-land",
+        "Body must re-request the reviewer after resolving threads because resolving does not clear CHANGES_REQUESTED",
+        "Body treats each CodeRabbit comment through the Gate 4 buckets \u2014 evaluate the proposed fix before adopting \u2014 and never bulk-resolve by author"
+      ]
     }
   ],
   "skill_name": "sks-converge"

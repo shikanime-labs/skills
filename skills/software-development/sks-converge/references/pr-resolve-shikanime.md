@@ -18,7 +18,7 @@ Where branch protection blocks self-approval (e.g. `shikanime-labs/skills`,
 ## Manual merge queue
 
 Workflow id and impact rules per org repo live in
-`references/cloud-pi-native.md` where applicable.
+`pr-resolve-cloud-pi-native.md` where applicable.
 
 - Working doctrine: long-term solutions over short-term fixes — fix the root
   cause, never land a tactical patch that accrues debt. No hard SLA

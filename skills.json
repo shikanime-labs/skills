@@ -47,7 +47,7 @@
     },
     {
       "name": "sks-converge",
-      "description": "Use when a jj stack needs restacking onto moved main, or conflicts and divergent changes block the repo after a tree move — rebase, resolve each revision until pushable.",
+      "description": "Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing.",
       "path": "skills/software-development/sks-converge"
     },
     {
@@ -74,11 +74,6 @@
       "name": "sks-discussion",
       "description": "Use when opening an RFC Discussion in the target org as the pre-issue stage: converge on the problem, then derive the issue.",
       "path": "skills/software-development/sks-discussion"
-    },
-    {
-      "name": "sks-discussion-triage",
-      "description": "Use when triaging an existing org discussion: category, body shape, Q\u0026A answer, and conversion to an issue.",
-      "path": "skills/software-development/sks-discussion-triage"
     },
     {
       "name": "sks-edit",
@@ -131,18 +126,13 @@
       "path": "skills/software-development/sks-issue-refine"
     },
     {
-      "name": "sks-issue-triage",
-      "description": "Use when triaging an existing org issue: assign type, labels, assignee, milestone, project, relationships, and fields; close with rationale if not workable.",
-      "path": "skills/software-development/sks-issue-triage"
-    },
-    {
       "name": "sks-iterate",
       "description": "Use when running a board-driven work loop across cards: pull the next card, apply the coordination ladder per card, stop on empty column, BLOCKED parking, or budget exhaustion.",
       "path": "skills/productivity/sks-iterate"
     },
     {
       "name": "sks-land",
-      "description": "Use when landing a target-org PR after reconciliation (sks-pr-resolve) and review approval gates pass; closes the linked issue deliberately.",
+      "description": "Use when landing a target-org PR after reconciliation (sks-converge) and review approval gates pass; closes the linked issue deliberately.",
       "path": "skills/devops/sks-land"
     },
     {
@@ -174,16 +164,6 @@
       "name": "sks-pr-ready",
       "description": "Use when switching an org PR from draft to ready for human review: verify CI green on the pushed head, first review done, triage complete, body reconciled with the diff, then gh pr ready.",
       "path": "skills/software-development/sks-pr-ready"
-    },
-    {
-      "name": "sks-pr-resolve",
-      "description": "Use when resolving a PR's review conversations, including CodeRabbit review comments, checking the DoD ledger, and reconciling before merge (no merge itself).",
-      "path": "skills/software-development/sks-pr-resolve"
-    },
-    {
-      "name": "sks-pr-triage",
-      "description": "Use when triaging an existing org PR: labels, assignee, milestone, and reviewers.",
-      "path": "skills/software-development/sks-pr-triage"
     },
     {
       "name": "sks-project",
@@ -242,7 +222,7 @@
     },
     {
       "name": "sks-triage",
-      "description": "Use when sweeping a repo, org, or notification queue for untriaged work: scan, assign empty context-derivable fields, requalify items whose evidence moved, file systemic findings.",
+      "description": "Use when triaging org issues, PRs, discussions, or notification queues: sweep a repo or org, assign empty context-derivable fields, close unworkable items, requalify when evidence moved.",
       "path": "skills/software-development/sks-triage"
     },
     {

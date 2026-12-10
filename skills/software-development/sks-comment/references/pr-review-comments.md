@@ -42,7 +42,7 @@ a fresh thread needs the diff anchor (path/line payload owned by
 ## Store quirks
 
 - The REST list carries NO thread state — `isResolved`/`isCollapsed`
-  live in GraphQL `reviewThreads`; `sks-pr-resolve` gates on them and
+  live in GraphQL `reviewThreads`; `sks-converge` gates on them and
   owns resolution.
 - Comments composed inside a PENDING review publish only when the
   review is submitted; posting outside a review needs the anchor

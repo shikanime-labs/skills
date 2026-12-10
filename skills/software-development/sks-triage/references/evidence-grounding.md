@@ -225,7 +225,7 @@ the tier derives from the patch, never from the summary prose.
   thread reserved.
 - **A title contradicted by the moved evidence is not a triage field** —
   leave it alone and flag the mismatch in the trail comment; title/body
-  rewording is `sks-issue-triage` / `sks-pr-triage` territory.
+  rewording is `issue-scope.md` / `pr-scope.md` territory.
 - **When moved evidence widens the fix surface, re-derive Effort from the
   widened scope.** A swap that turns out to span a generator, its rendered
   artifact, and the IaC managing both is `Medium`/`High`, not the original

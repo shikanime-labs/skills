@@ -32,8 +32,8 @@ generic procedure in SKILL.md is unchanged; these are the org overrides.
   not apply — Socle is the unambiguous default board. Two probes outrank
   the requirement: a board the token cannot see (org `projectsV2`
   `totalCount` 0) makes the card a reported skip, and `triage: false`
-  makes the write a blocked report — both owned by `sks-triage`
-  `references/cloud-pi-native.md`.
+  makes the write a blocked report — both owned by the umbrella's
+  `cloud-pi-native.md`.
 - Fallback assignee is the same `yorha-operator` account (see the generic
   `shikanime.md`), still assigned always — participation role — and only
   when it appears in the repo's assignee list.

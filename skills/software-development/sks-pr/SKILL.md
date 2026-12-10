@@ -15,7 +15,7 @@ metadata:
     related_skills:
       - sks-commit
       - sks-sudo
-      - sks-pr-resolve
+      - sks-converge
       - sks-pr-ready
       - sks-land
       - sks-context
@@ -80,7 +80,7 @@ fork. Where the local clone path and the gh remote disagree on owner spelling
   `gh auth switch`; push to `origin` directly — `sks-sudo` owns identity
   switches when one is genuinely required.
 - Linked issue exists and is triaged (entry gates owned by `sks-issue` →
-  `sks-issue-triage`; an untriaged issue routes there before this skill
+  `sks-triage`; an untriaged issue routes there before this skill
   proceeds); verify it matches the change
   (`jj file annotate` / `jj show <commit>` if unsure).
 - Branch pushed to `origin` before opening.
@@ -235,7 +235,7 @@ on a brand-new branch or a `--repo`-addressed repo gh cannot infer the
 head; pass `--head <branch>` instead of re-pushing.
 
 PRs assign no reviewer at opening: the repo's CODEOWNERS auto-requests
-the owners. Only `sks-pr-triage` requests a reviewer, and only when the
+the owners. Only `sks-triage` requests a reviewer, and only when the
 PR carries none (`references/shikanime.md`).
 
 Use `--draft` at creation — every PR opens as a draft. The promotion gate
@@ -271,19 +271,19 @@ deprecation warning that the pass/fail column hides.
 
 ### 2e. On revision (PR already open): reconcile review threads
 
-New commits void prior review. Before done: (1) load `sks-pr-resolve`, drive
+New commits void prior review. Before done: (1) load `sks-converge`, drive
 every thread to resolved — address pertinent in diff, discard non-pertinent with
 a one-line comment, never silently; (2) re-run `sks-review` if logic changed;
 (3) verify the issue's DoD ledger is still N-of-N against the new head.
 
 ### 3. Apply triage metadata
 
-Run `sks-pr-triage` (#N) as part of the same pass, not a follow-up turn:
+Run `sks-triage` (#N) as part of the same pass, not a follow-up turn:
 the agent opening the PR is also the triager, a PR posted and reported
 done before triage is the failure the operator corrects, and a later
 triage turn may never fire. It sets every empty determinable field
 (labels, assignee, milestone, project,
-reviewers). Rules live in `sks-pr-triage`; don't re-derive here. Labels
+reviewers). Rules live in `sks-triage`; don't re-derive here. Labels
 can ride creation — assignee, milestone, project, reviewers exist only
 after this step. A labels-only PR is the known miss, not a triaged one;
 the verification read-back must cover every class or triage did not
@@ -344,10 +344,10 @@ gh pr view <N> --repo <org>/<repo> \
 Confirm base is `main` (or repo default), title is plain-English/`doc:`, body
 links the correct issue, and `mergeable="MERGEABLE"` (step 2d). Step 3
 read-back covers every class — labels non-empty, assignee per
-`sks-pr-triage`, reviewer requested when CODEOWNERS left none, board
+`sks-triage`, reviewer requested when CODEOWNERS left none, board
 card when one exists, milestone null only as a seen decision. Labels
 alone are the known miss, not triage; a PR failing any class is
-untriaged — run `sks-pr-triage` before reporting done.
+untriaged — run `sks-triage` before reporting done.
 
 ## Pitfalls
 
@@ -464,7 +464,7 @@ required-checks-vs-runner-queue diagnosis.
 
 - `sks-edit` SKILL.md (prose rules) · `sks-commit`
   (parity rule) · `sks-issue-refine` (converged issue) ·
-  `sks-async` (stacked PRs) · `sks-pr-triage` (metadata).
+  `sks-async` (stacked PRs) · `sks-triage` (metadata).
 
 ## Execution ledger
 
