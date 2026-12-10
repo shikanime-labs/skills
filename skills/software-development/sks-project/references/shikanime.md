@@ -31,6 +31,19 @@ The count is board-wide: the default assignee is a participation role, so
 the assignee does not say who holds a card. Raise a limit only when a board
 sits at it and its active cards still land on time.
 
+The limit is a derived value, not a fixed fact: re-derive it from
+stage-pressure profiling on a monthly cadence and after any org-structure
+change (a new per-team board, a family-board re-scoping). A profiling run
+cites the measured active-column and kanban `running` + `review` counts per
+board and compares them with the limit: a board persistently above it with
+active cards still landing on time raises the limit; a limit that never
+binds — no refusal observed while pulls continue — lowers it. Adjustments
+land as one small PR to this file citing the measurement; the 15-minute
+GitHub notifications sweep (`hermes cron list`, `15m-github-notification-sweep`)
+is the recurring owner of the profiling and reports drift on its org.
+Ephemeral spikes mid-cycle are not re-derivations; the admission gate
+already holds the line until the next scheduled run.
+
 ## Provisioning
 
 New boards are created on the GitHub default Kanban template
