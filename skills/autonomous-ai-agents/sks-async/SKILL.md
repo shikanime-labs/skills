@@ -93,14 +93,14 @@ before proceeding.
 4. **Land** (push to `origin`, PRs with `--head <org>:<branch>`; see
    `sks-dev`):
    - Independent unit → own bookmark + standalone PR (or single-member stack).
-
-- Dependent chain → one bookmark per link; open each PR per `sks-pr` (body
-  via `--body-file`, never inline `--body`), link the base-chained PRs into a
-  native stack, then land the TOP link with
-  `gh stack merge <top-pr> --yes --squash` — GitHub waterfalls every parent
-  below in one action (see `sks-land`). Base chaining alone is not a stack.
-- PR↔issue linkage and duplicate/stack checks belong to `sks-pr`;
-  Development-link mechanics to `sks-pr-triage`.
+   - Dependent chain → one bookmark per link; open each PR per `sks-pr`
+     (body via `--body-file`, never inline `--body`), link the base-chained
+     PRs into a native stack, then land the TOP link with
+     `gh stack merge <top-pr> --yes --squash` — GitHub waterfalls every
+     parent below in one action (see `sks-land`). Base chaining alone is
+     not a stack.
+   - PR↔issue linkage and duplicate/stack checks belong to `sks-pr`;
+     Development-link mechanics to `sks-pr-triage`.
 
 5. **Verify bottom-up** — each leaf's checks run IN its workspace; dispatcher
    re-runs them (subagent self-reports aren't evidence). Retire with
