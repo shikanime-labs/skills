@@ -57,6 +57,17 @@
         "Body carries a match-table row routing at-rest sops integrity to `references/sops-integrity.md`",
         "The sops-integrity reference states findings record repo, file, and field with the encrypted_regex verdict and never the value"
       ]
+    },
+    {
+      "id": 6,
+      "expected_output": "Delivers four counts, the fourth being cards deferred at the admission limit.",
+      "files": [],
+      "prompt": "A sweep enqueued its cards but some were held at the admission limit. What counts does the run close with?",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-sweep'",
+        "Body 'found, enqueued, deduped, deferred'",
+        "Body 'cards deferred at the admission limit'"
+      ]
     }
   ],
   "skill_name": "sks-sweep"

@@ -4,7 +4,7 @@ description:
   "Use when creating, editing, or auditing Hermes cron jobs: job naming,
   prompt shape, the producer contract, toolsets, continuity, idempotency
   keys, and one-shot cleanup."
-version: 0.3.0
+version: 0.3.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -18,6 +18,7 @@ metadata:
       - sks-curate
       - sks-audit
       - sks-triage
+      - sks-project
 platforms:
   - linux
 ---
@@ -96,8 +97,12 @@ reports outcomes.
    instead of spawning twins; close the run by delivering counts —
    units found, cards created, cards deduped. Jobs deliver to `origin`
    so the counts land in the origin chat; `local` hides runs from chat
-   and is the exception, not the default. Completes when a fresh
-   run enumerates units and enqueues one card per unit without a twin.
+   and is the exception, not the default. A producer answers to the
+   `sks-project` admission gate too: before each create, read the
+   assignee's in-flight kanban count and skip the create when it is at the
+   limit, counting that unit as deferred — the next run finds it again.
+   Completes when a fresh run enumerates units and enqueues one card per
+   unit without a twin.
 
 3b. **Choose the dispatch lane per unit type.** Kanban-first is the
    default, not the only lane. For each work unit the producer decides:
@@ -119,7 +124,8 @@ reports outcomes.
   dispatch counts the same way (units found, dispatched,
   skipped-by-ledger). When a unit is borderline, card it — a stale
   card is cheap, a wrong async write is not. Completes when the
-  prompt names its lane rule and the ledger path, if async.
+  prompt names its lane rule and the ledger path, if async, and its deferral
+  rule for a producer at the admission limit.
 
 4. **Set the standard agent config**: `continuity: true` and the core
    seven toolsets `terminal, file, web, browser, code_execution,
@@ -186,6 +192,8 @@ for j in sorted(jobs, key=lambda x: x.get('name') or ''):
     print(j['id'], j.get('name'), j.get('enabled_toolsets'), j.get('continuity'))
 ```
 
+- Producer run: units skipped at the admission limit are counted as
+  deferred in the run's counts.
 - Rename: the new name appears and the id is unchanged.
 - Toolset/continuity change: `enabled_toolsets` lists the core seven
   and continuity is set — on current builds that is
@@ -200,6 +208,7 @@ for j in sorted(jobs, key=lambda x: x.get('name') or ''):
 ## See also
 
 - `sks-curate` — owns the kanban card lifecycle the producer enqueues into.
+- `sks-project` — owns the admission gate a producer answers to.
 - `sks-audit` — the fleet-health audit surface a sweep files findings under.
 - `sks-triage` — triage rules for the GitHub sweep producer.
 - `sks-sweep` — owns the sweep recipe itself: run shape, applies, runtime traps.

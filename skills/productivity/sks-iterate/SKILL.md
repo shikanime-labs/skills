@@ -4,7 +4,7 @@ description:
   "Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work."
-version: 0.3.5
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -113,15 +113,17 @@ is parked on the org owner, not on the loop.
 
 ## The loop
 
-1. **Pull.** Read the board (`sks-project`). Take the next card from the
-   rightmost active column — the board is the tactical plan; this skill
-   never picks work another way. A card is a pull candidate only when its
+1. **Pull.** Read the board (`sks-project`) and pass its admission gate
+   before taking any card. Take the next card from the rightmost active
+   column — the board is the tactical plan; this skill never picks work
+   another way. A card is a pull candidate only when its
    ledger shows why the work was accepted: a confirmed hypothesis verdict,
    a root cause, or a stated decision on the issue or its parent. A card
    whose justification is missing is routed back to `sks-hypothesis`,
    never onto the ladder. When the harness has a kanban board, the pull is
    `kanban_list` → the highest-priority `ready` card (see Durable pull); the
-   same ledger gate applies.
+   same ledger gate applies, and so does the admission gate, counted on the
+   kanban board.
 
    `scripts/board-pull.py <org> <project#> <out.json>` reads every page and
    prints `cards: N / total M` — exit 0 only when N equals M, exit 3 on a
@@ -243,7 +245,7 @@ is parked on the org owner, not on the loop.
 
 ## Stop conditions
 
-Three conditions end the loop — any one of them:
+Four conditions end the loop — any one of them:
 
 - **Rightmost active column empty.** The board holds no more actionable
   cards.
@@ -251,6 +253,10 @@ Three conditions end the loop — any one of them:
   (`sks-project`) with the blocker on the card and stop.
 - **Iteration budget exhausted.** The user-set card count (or time budget)
   is spent; report where the loop stands.
+- **Admission refused.** The gate refused the next card: the board or the
+  agent's kanban profile sits at the admission limit. Report `BLOCKED`
+  naming the gate, the count and the active unit that must land first; the
+  refused card stays where it is.
 
 Two conditions suspend the loop instead of ending it. Each stops the loop to
 ask, with the evidence gathered so far and the card it holds:
@@ -280,8 +286,9 @@ durable multi-agent default alongside the `sks-project`
 board — the existing board mechanism above stays intact; when the harness has
 no kanban, degrade gracefully and keep pulling from it.
 
-- **Pull.** `kanban_list` and take the highest-priority `ready` card;
-  `kanban_show` plus its `kanban_comment` history is the ledger read before
+- **Pull.** `kanban_list` and take the highest-priority `ready` card once
+  the admission gate passes on the kanban count; `kanban_show` plus its
+  `kanban_comment` history is the ledger read before
   the ladder. A card stays in `todo` until every parent reaches `done`, then
   auto-promotes to `ready`; the gateway dispatcher claims ready cards and
   spawns the assigned profile in an isolated workspace. Inter-unit
@@ -472,8 +479,9 @@ gh pr view <PR> -R <org>/<repo> --json state,url -q '"\(.state) \(.url)"'
 ```
 
 Done when: every pulled card is landed, parked BLOCKED with rationale,
-carried as a stacked unit, or the budget expired with the standing report
-stating which. For cards worked from the kanban board, `kanban_show` each one
+carried as a stacked unit, refused by the admission gate with the card left
+in place, or the budget expired with the standing report stating which.
+For cards worked from the kanban board, `kanban_show` each one
 and verify its completion metadata against the real artifacts before
 `kanban_complete` — a child self-report is not proof.
 

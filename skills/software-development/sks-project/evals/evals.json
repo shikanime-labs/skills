@@ -50,6 +50,30 @@
         "Body provisions the per-team board with gh project create --owner set to the org, titled after the team, never by resolving a destination node id",
         "Body states the per-team destination owner and the per-team default are org facts in references/shikanime.md"
       ]
+    },
+    {
+      "id": 5,
+      "expected_output": "Refuses the pull: the board's active columns sit at the admission limit. The count comes from scripts/admission.py, the card stays where it is, and the report names the active unit that must land first.",
+      "files": [],
+      "prompt": "Board 5 has six cards in In progress and the org's admission limit is three. A Ready card is next in line. Pull it.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-project'",
+        "Body 'pass the admission gate, and take the next card from the rightmost active column'",
+        "Body 'card stays where it is, nothing is parked or closed'",
+        "Body 'a missing verdict means no pull'"
+      ]
+    },
+    {
+      "id": 6,
+      "expected_output": "Takes the card and records the override in the report: an explicit user instruction overrides the refusal.",
+      "files": [],
+      "prompt": "The gate just refused the pull: three cards are active against a limit of three. I am telling you to take that Ready card anyway.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-project'",
+        "Body 'instruction to take the card overrides the refusal, and the report records the override'",
+        "Body 'already landed is drift, not load: discharge it first'",
+        "Body 'status word in the `sks-report` block, never a card move'"
+      ]
     }
   ],
   "skill_name": "sks-project"

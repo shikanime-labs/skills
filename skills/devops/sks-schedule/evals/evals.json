@@ -46,6 +46,18 @@
         "Body's When to Use section excludes kube CronJobs in the cluster",
         "Body distinguishes the Hermes cron store in jobs.json from the cluster CronJob surface"
       ]
+    },
+    {
+      "id": 5,
+      "expected_output": "Skips the create and counts the unit as deferred, so the next run finds it again.",
+      "files": [],
+      "prompt": "A producer run finds a unit to enqueue, but the assignee's in-flight count sits at the admission limit. Create the card?",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-schedule'",
+        "Body 'A producer answers to the `sks-project` admission gate too'",
+        "Body 'skip the create when it is at the limit, counting that unit as deferred'",
+        "Body 'its deferral rule for a producer at the admission limit'"
+      ]
     }
   ],
   "skill_name": "sks-schedule"

@@ -4,7 +4,7 @@ description:
   "Use when closing a work loop with a status block, or when a body of work
   needs a durable analytical report — migration, incident, comparison, or
   architecture decision — measured from real snapshots."
-version: 0.1.0
+version: 0.1.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -116,7 +116,9 @@ summary — appends the fourth.
   below proves it. `PARTIAL` means some acceptance items landed and the
   unmet ones are named, none a blocker. Stopped work is `BLOCKED` and its
   recovery path is the first Next Step — on a session reply, the recommended
-  clarify choice; the loop itself failing is `FAILED`.
+  clarify choice; the loop itself failing is `FAILED`. A refused pull is
+  `BLOCKED` naming the gate, the count and the active unit that must land
+  first; the refused card is untouched.
 - `Result` is a checkpoint of the definition of done, one checkbox per item.
   Unchecked items carry the reason. Never report "8/10 done" without naming
   the two. A landing loop's Result checkpoints the landing gates: CI green,
