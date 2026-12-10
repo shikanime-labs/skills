@@ -59,6 +59,13 @@ cron fleet drift via its `references/cron-fleet.md`.
 
 ## Procedure
 
+Track the job in the harness todo toolset (`todo_list`): one entry per
+procedure step, marked complete only when the step's "Completes when"
+readback has passed, and marked skipped with a reason when a step does
+not apply (e.g. the watchdog wrapper on a producer that is not a
+watchdog) — the todo list is the execution record; status prose only
+reports outcomes.
+
 1. **Name it** `<frequency>-<verb>-<subject>`: verb first naming the
    action the run takes, subject second (`daily-sweep-github`,
    `daily-audit-fleet-health`, `daily-watch-storage-zombies`).

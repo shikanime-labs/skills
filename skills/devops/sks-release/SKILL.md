@@ -44,6 +44,12 @@ shikanime org.
 
 ## Procedure
 
+Track the cut in the harness todo toolset (`todo_list`): one entry per
+procedure step, marked complete only when the step's verification has run
+and read back (the green gate, the tag signature, the body-length
+readback), and marked skipped with a reason when a step does not apply —
+the todo list is the execution record; status prose only reports outcomes.
+
 ### 1. Gate: green main at the remote tip
 
 ```bash
