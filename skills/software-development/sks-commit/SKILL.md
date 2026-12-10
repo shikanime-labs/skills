@@ -62,7 +62,9 @@ shape:
   unreachable-fact bar (workaround trick, algorithm source, external
   service error quirk, non-obvious invariant) in
   `skills/software-development/sks-edit/references/text.md`. One co-author
-  trailer ALWAYS, by default. The org's value lives in `references/shikanime.md`.
+  trailer ALWAYS, by default:
+  `Co-authored-by: Automata <automata@shikanime.studio>` — the agent's
+  cross-org identity, not an org fact.
   One logical fix per commit. Subject ≤ 72 chars — GitHub's
   `messageHeadline` truncates the first line at 72 bytes with `…`, breaking
   title-parity checks downstream.
@@ -83,8 +85,9 @@ commit/merge:
 - `*` bullet lines separating former descriptions.
 - `---------` separators where descriptions overlapped. Final message = exactly
   one plain-English subject + the correct trailers:
-- Exactly ONE org co-author trailer, value in `references/shikanime.md`,
-  always — this is the default, not conditional on the org. The append is
+- Exactly ONE Automata co-author trailer,
+  `Co-authored-by: Automata <automata@shikanime.studio>`, always — the
+  agent's cross-org identity, not conditional on the org. The append is
   idempotent: add the trailer only when the assembled message does not
   already carry it — an append onto a body that includes it lands two
   as in PR #536. Never a self
@@ -139,7 +142,7 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
 ```bash
 jj describe -m "<subject>" \
   -m "<body: what the atomic change does and why>" \
-  -m "<org co-author trailer>"
+  -m "Co-authored-by: Automata <automata@shikanime.studio>"
 ```
 
    `jj sign -r <rev>` stamps its own `Signed-off-by` from the repo's
@@ -211,7 +214,7 @@ commit only.
   git commit -q --amend \
     --author="<Org Author Name> <org-author@users.noreply.github.com>" \
     -m "$(git log -1 --pretty=%B)
-  <org co-author trailer>"
+  Co-authored-by: Automata <automata@shikanime.studio>"
   git push origin <branch>
   ```
 
@@ -220,7 +223,7 @@ commit only.
   entirely.
 
 - **Self-authored PRs cannot self-approve.** On repos whose CODEOWNERS
-  gate is an org team such as `* @<org>/core`, `gh pr review
+  gate is an org team such as `* @<org>/<team>`, `gh pr review
   --approve` on your own PR dies with GraphQL `Can not approve your own
   pull request` even when branch protection is absent (protection API
   404 ≠ no gate). Park the PR In Progress awaiting a human review; a

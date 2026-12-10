@@ -172,8 +172,8 @@ Operate at the org's standard repo checkout root (org path layout per
 `sks-context`, org references).
 
 **Agent mode:** agent gh account holds org membership, pushes to `origin`,
-opens PRs `--head <org>:<branch>`, commits carry the org co-author trailer
-(org value in `sks-context`'s org references; `sks-commit`).
+opens PRs `--head <org>:<branch>`, commits carry the Automata co-author
+trailer (`sks-commit`).
 
 ## Workspace (every unit) + post-push verification
 
@@ -287,7 +287,7 @@ Exact shapes live in the owning skills:
 
 | Surface    | Owner          | Shape                                                |
 | ---------- | -------------- | ---------------------------------------------------- |
-| Commit     | `sks-commit`   | plain capitalized title, labeled body, org co-author trailer + repo-mandated `Signed-off-by` |
+| Commit     | `sks-commit`   | plain capitalized title, labeled body, Automata co-author trailer + repo-mandated `Signed-off-by` |
 | Issue      | `sks-issue`    | stable problem statement + `- [ ]` ledger           |
 | Discussion | `sks-discussion` | RFC: context + open question; no acceptance criteria |
 | Comment    | `sks-comment`  | findings/proofs, cited evidence, one finding per comment; directed-value bar and look-back owned there |

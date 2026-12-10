@@ -12,9 +12,9 @@ Environment facts for running the workflow family in shikanime repos
 - Protected-main repos (land via PR only): `shikanime-studio/actions`.
   Rulesets-backed repos (e.g. `manifests`) read as unprotected via the
   classic endpoint — detect via rulesets.
-- Commit trailers: `Co-authored-by: Automata
-  <automata@shikanime.studio>` (all agent-assisted commits) plus
-  repo-mandated `Signed-off-by` (gitlint CC1 on `manifests` and `skills`).
+- Commit trailers: repo-mandated `Signed-off-by` (gitlint CC1 on
+  `manifests` and `skills`); the Automata co-author rides by default per
+  `sks-commit`.
 - Push policy: working branches to `origin`; direct push to `main` only on
   explicit user authorization; landing is `gh pr merge --squash` in
   dependency order (see `sks-land`).

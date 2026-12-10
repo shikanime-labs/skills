@@ -165,8 +165,8 @@ the todo list is the execution record; status prose only reports outcomes.
    backfill sweeps over existing repos — #301's org-wide pass ran on it.
 
 5. **Land via PR (never direct to main).** Branch `feat/<slug>` (branch-naming
-   ruleset), commit with the org co-author trailer + `Signed-off-by` (values per
-   `references/shikanime.md`), push, open PR with
+   ruleset), commit with the Automata co-author trailer + `Signed-off-by`
+   (value per `references/shikanime.md`), push, open PR with
    `--head <org>:<branch>`. Track files only AFTER `.gitignore` exists — the
    devenv run drops `.direnv/` and `.devenv/` caches plus a
    `.pre-commit-config.yaml` symlink that must not enter the commit

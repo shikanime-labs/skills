@@ -281,7 +281,7 @@ flake input, prove the wiring before the upstream PR merges with the
 ## See also
 
 - `sks-delegate` — isolate this unit in a fresh workspace before editing.
-- `sks-commit` — commit shape with the org co-author trailer.
+- `sks-commit` — commit shape with the Automata co-author trailer.
 - `sks-dev` — branch / push / landing; carries the
   `nix fmt` whole-tree caveat.
 - `sks-review` — the reviewer lens that enforces YAGNI on the PR.
@@ -303,7 +303,7 @@ these concrete repos.
 - manifests-class render repo: `shikanime-labs/manifests` — kustomize /
   Flux render; Nix generates kustomization YAML (`apps/<app>` trees carry
   `.enc.*` files a whole-tree `nix fmt` can corrupt).
-- Commits carry the org co-author trailer
+- Commits carry the Automata co-author trailer
   `Co-authored-by: Automata <automata@shikanime.studio>` (see `sks-commit`).
 
 ## Pinned Flake Inputs: Pinning, Normalizing, and Proving

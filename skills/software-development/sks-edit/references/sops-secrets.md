@@ -203,7 +203,7 @@ In the fleet-config repo, hosts consume secrets through `sops-nix`:
    ciphertext's own recipient list (offline host: its known_hosts entry
    works too). Recipe: `references/sops-secrets.md`.
 
-3. Commit per `sks-commit` with the org co-author trailer (org value in
+3. Commit per `sks-commit` with the Automata co-author trailer (value in
    `references/sops-secrets.md`). A secret edit
    often pairs with a module edit (`sopsFile` path, template, systemd unit that
    reads the decrypted path) — keep them in the same commit when they are one
@@ -347,7 +347,7 @@ jj diff --git | grep -E '^diff --git a/.*\.enc'
 
 ## See also
 
-- `sks-commit` — commit style with the org co-author trailer (org value in
+- `sks-commit` — commit style with the Automata co-author trailer (value in
   `references/sops-secrets.md`). - `sks-dev` — branch / push / landing
   discipline. - `references/sops-secrets.md` — the fleet render
   layer: recipient keys, devenv wrapper trap, INI store rules, the
