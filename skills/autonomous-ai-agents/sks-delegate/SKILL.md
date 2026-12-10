@@ -91,6 +91,11 @@ an audit trail, or belongs to a different profile.
 
 ## Procedure
 
+Track the unit in the harness todo toolset (`todo_list`): one entry per
+isolation unit, marked complete only when the unit's gates have passed and been
+re-read, and marked skipped when a phase does not apply — the todo list is the
+execution record; status prose only reports outcomes.
+
 0. **Durable escalation check.** If the unit must survive the current session
    or needs an audit trail, create the kanban card with the contract in the
    body first (see Durable escalation) — the dispatcher then runs this

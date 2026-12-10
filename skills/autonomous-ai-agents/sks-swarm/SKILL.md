@@ -68,6 +68,11 @@ before proceeding.
 
 ## Procedure
 
+Track the wave in the harness todo toolset (`todo_list`): one entry per unit in
+the swarm, marked complete only when the unit's gate has re-run in the parent
+and its board card is reconciled, and marked skipped when a unit does not apply
+— the todo list is the execution record; status prose only reports outcomes.
+
 1. **Enable A2A on every host that will run a unit.** Publish the inbound
    Agent Card and register peers (config keys and enablement command per
    harness: `references/a2a.md`). Inbound serves the Agent Card at

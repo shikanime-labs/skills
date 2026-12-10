@@ -56,6 +56,12 @@ For org specifics, read
 
 ## Procedure
 
+Track the run in the harness todo toolset (`todo_list`): one entry per probe
+(one per trial when `sks-async` fans the run out), marked complete only when the
+promote-or-discard verdict is recorded with its evidence, and marked skipped
+when a probe shape does not apply — the todo list is the execution record;
+status prose only reports outcomes.
+
 1. **Decide the sandbox shape** before opening anything:
 
    - Single trial, one hypothesis → one `sks-delegate` workspace.
