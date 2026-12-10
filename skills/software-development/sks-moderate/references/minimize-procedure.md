@@ -123,7 +123,7 @@ what a reader gains:
    does not collapse its thread; `reviewThreads.isCollapsed` stays
    false. Hiding with `RESOLVED` is not thread resolution either. To
    resolve the conversation itself use `resolveReviewThread` —
-   `sks-pr-resolve` owns that procedure. To fold a stale comment
+   `sks-converge` owns that procedure. To fold a stale comment
    visually, `minimizeComment` is enough. Verify a hidden review
    comment by its own `isMinimized`, never the thread's.
 

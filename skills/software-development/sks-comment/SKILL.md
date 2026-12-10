@@ -16,7 +16,7 @@ metadata:
     related_skills:
       - sks-moderate
       - sks-issue
-      - sks-pr-resolve
+      - sks-converge
       - sks-discussion
       - sks-context
 platforms:
@@ -41,7 +41,7 @@ Boundary map:
 - Bodies are owned by their surface skills: `sks-issue`, `sks-pr`,
   `sks-discussion` — this skill covers comments, never a body.
 - Review output (severity labels, inline anchors, one review per head):
-  `sks-review`. Thread resolution: `sks-pr-resolve`. Hiding:
+  `sks-review`. Thread resolution: `sks-converge`. Hiding:
   `sks-moderate`, the maintenance pass landing here.
 
 ## When to Use
@@ -154,7 +154,7 @@ references.
 - `sks-edit` SKILL.md — prose mechanics;
   `sks-edit` SKILL.md — sentence content under STE.
 - `sks-review` — review verdicts and inline anchors on the diff.
-- `sks-pr-resolve` — resolving review threads after comments land.
+- `sks-converge` — resolving review threads after comments land.
 - `sks-issue`, `sks-discussion`, `sks-pr` — the surface bodies.
 
 ## Execution ledger

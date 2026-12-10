@@ -108,7 +108,7 @@ execution record; status prose only reports outcomes.
    <to>`; body is the problem statement; the `- [ ]` ledger is the
    command-decidable acceptance list and includes the post-merge
    running-state checks, not only build/eval ones. Triage it
-   (`sks-issue-triage`), then board it with Status ready (`sks-project`).
+   (`sks-triage`), then board it with Status ready (`sks-project`).
 
 4. **Record the rollback target** before applying anything: the previous
    version/digest/commit/pin and the command that returns to it. An upgrade
@@ -122,7 +122,7 @@ execution record; status prose only reports outcomes.
 
 6. **Open the PR** (`sks-pr`): body shape from the queried repo/org
    template (fallback per `sks-edit`
-   `references/github-text.md`), where a section the
+   references/fallback-templates.md), where a section the
    selected shape offers names the post-merge checks step 8 will run.
    Add no heading the shape lacks. Link the issue as Development
    metadata; review it (`sks-review`) before requesting the human gate.

@@ -7,7 +7,7 @@
   `~/Source/Repos/github.com/<org>/<repo>`; jj workspaces for a repo sit as
   siblings of its checkout.
 - Reviewers: none requested at PR opening — CODEOWNERS auto-requests the
-  owners (`* @shikanime-labs/core` on `skills`); `sks-pr-triage` requests
+  owners (`* @shikanime-labs/core` on `skills`); `sks-triage` requests
   one only when a PR carries none.
 - Branch protection blocks self-approval on e.g. `shikanime-labs/skills` —
   the operator's verbal `lgtm` authorizes an APPROVED review posted from the

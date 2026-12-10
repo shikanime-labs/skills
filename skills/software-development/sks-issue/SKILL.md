@@ -114,7 +114,7 @@ the form's `labels:` against `gh label list` before flagging or passing a
 label. `blank_issues_enabled: false`: never bypass a form with a blank
 body; questions route to Discussions, not issues. No template at any
 location → the fallback shape in `sks-edit`
-`references/github-text.md`.
+references/fallback-templates.md.
 
 Keep the body stable; post findings/root-cause as `gh issue comment` and
 cite concrete evidence (the exact `- old` → `+ new` diff lines, or command
@@ -127,7 +127,7 @@ verified N of N after final merge.
 
 ### 3. Triage metadata
 
-Delegate to `sks-issue-triage` before this skill is done: it sets every
+Delegate to `sks-triage` before this skill is done: it sets every
 empty, determinable field (type, labels, assignee, milestone, project);
 rules live there. Labels ride step 1's create command — type, assignee,
 milestone, project, and issue fields exist only after this step. A
@@ -197,7 +197,7 @@ gates).
 
 `sks-edit` SKILL.md (prose rules), `sks-comment` (comment
 mechanics), `sks-discussion`, `sks-pr` (links
-back via Development metadata), `sks-issue-refine`, `sks-issue-triage` (run
+back via Development metadata), `sks-issue-refine`, `sks-triage` (run
 after creation), `sks-gist` (verified snippets too long for a comment),
 `sks-report` (status word closes the issue's ledger), `sks-doc`.
 

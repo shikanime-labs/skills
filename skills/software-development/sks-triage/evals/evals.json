@@ -11,7 +11,7 @@
         "Body caps the number of items touched per sweep and reports the untouched remainder",
         "Body verifies each item by re-reading it after applying",
         "Body forbids closing items during a sweep",
-        "Body contains 'Report the gap; never rewrite the body during a sweep.' and audits an empty or missing issue body per sks-issue-triage step 3"
+        "Body contains 'Report the gap; never rewrite the body during a sweep.' and audits an empty or missing issue body per sks-triage step 3"
       ]
     },
     {
@@ -32,8 +32,8 @@
       "files": [],
       "prompt": "Triage discussion #12 in shikanime-labs/manifests and also close the issues that will not be worked.",
       "assertions": [
-        "Body routes discussions to 'sks-discussion-triage' rather than claiming to triage them",
-        "Body states closure is not part of a sweep and routes it to 'sks-issue-triage'",
+        "Body routes discussions to 'sks-triage' rather than claiming to triage them",
+        "Body states closure is not part of a sweep and routes it to 'sks-triage'",
         "Body does not instruct closing items during a sweep"
       ]
     },
@@ -44,7 +44,7 @@
       "prompt": "Triage an issue whose linked PR merged, whose ledger still has unchecked boxes, and whose comments name a duplicate and a blocker.",
       "assertions": [
         "Body requires reading the live body ledger, comments since last triage, linked PR state, diff and required checks, and board Status before a verdict",
-        "Body reports ready, completed, duplicate, not planned and blocked verdicts and points closure to sks-issue-triage",
+        "Body reports ready, completed, duplicate, not planned and blocked verdicts and points closure to sks-triage",
         "Body permits ledger ticks only from verified diff/check evidence and strikes impossible criteria with a comment instead of dropping them",
         "Body leaves the ledger untouched when blocked and reports closure candidates during a sweep instead of closing",
         "Close discipline: 'close \u003cN\u003e', 'Measure the claim live before closing', 'sorted', 'chronologically', 'Close with a criteria table', 'manufacture a grouping', 'actionable'."
@@ -82,6 +82,49 @@
         "Body instructs re-running discovery under the identity with org visibility and reporting the class as blocked when no such identity is available",
         "Body keeps a reference-required board such as the cpn Socle as a required output even while the listing reads empty",
         "Body points to references/issue-fields.md and references/triage-field-rules.md for mechanics"
+      ]
+    },
+    {
+      "id": 8,
+      "expected_output": "Issue-scope triage assigns type, assignee, and org issue fields from discovered metadata; labels stay additive; closures carry a rationale.",
+      "files": [],
+      "prompt": "Triage issue #290 in shikanime-labs/skills \u2014 it has the enhancement label but no type, assignee, or fields.",
+      "assertions": [
+        "Body requires the discover step before any field write and never invents a value the repo lacks",
+        "Body fills only fields empty on the issue and derivable from its content",
+        "Body assigns the org default assignee (per shikanime org reference) when present in the repo's eligible assignee list, else the current user \u2014 always",
+        "Body uses '--add-label', never '--label'",
+        "Body requires the completeness audit against the repo's template, one comment naming the exact sections, never a field inference from emptiness",
+        "Body closes unworkable issues with a rationale comment, never silently",
+        "Body inventories board custom fields with gh project field-list and decides every field \u2014 filled when derivable, human-owned skipped with a named reason",
+        "Body treats pin and unpin as explicit instruction GraphQL mutations (pinIssue, unpinIssue) and reads the pin list back, never the mutation return"
+      ]
+    },
+    {
+      "id": 9,
+      "expected_output": "PR-scope triage fills empty derivable fields additively, sets the milestone via a typed PATCH with read-back, links the issue, never closes PRs.",
+      "files": [],
+      "prompt": "Triage PR #21 in shikanime-studio/actions: add labels, assignee, milestone, reviewers, and link the issue.",
+      "assertions": [
+        "Body assigns PR labels, assignee, milestone, and reviewers only when empty and derivable, never inventing a repo-lacking value",
+        "Body applies PR metadata with additive '--add-label' and '--add-assignee' writes",
+        "Body sets the PR milestone through a typed PATCH on the issues endpoint and reads the field back",
+        "Body requests the org default reviewer unless they authored the PR, falling back to another collaborator",
+        "Body never closes PRs",
+        "Body links issue \u2194 PR through addCloseIssueReferences and reads closingIssuesReferences back to confirm it equals the derived set"
+      ]
+    },
+    {
+      "id": 10,
+      "expected_output": "Discussion triage is category plus lifecycle only, GraphQL-only; mark the answer, recategorize, and route convergence to an issue.",
+      "files": [],
+      "prompt": "Triage discussion #42 in shikanime-studio/sk-async \u2014 it reads like an RFC posted under General, and the Q&A part already has an answer.",
+      "assertions": [
+        "Body states triage metadata for a discussion is category plus lifecycle only, with no labels or assignees",
+        "Body stays GraphQL-only and probes .has_discussions before mutations",
+        "Body carries the recategorize rules (RFC/design \u2192 Ideas, threads \u2192 General, questions \u2192 Q&A) via updateDiscussion and closes with closeDiscussion after a rationale comment, never silently",
+        "Body marks a Q&A answer with markDiscussionCommentAsAnswer",
+        "Body routes a converged discussion to sks-issue rather than solving in the thread"
       ]
     }
   ],

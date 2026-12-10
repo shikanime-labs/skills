@@ -34,7 +34,7 @@
       "prompt": "Triage the untriaged issues in shikanime-labs/machines.",
       "assertions": [
         "Body keeps the audit read-only: it never closes, dismisses, silences, or re-triggers anything",
-        "references/sdlc-efficiency.md routes label fixes to sks-triage and rewording to sks-pr-triage"
+        "references/sdlc-efficiency.md routes label fixes to sks-triage and rewording to sks-triage"
       ]
     }
   ],

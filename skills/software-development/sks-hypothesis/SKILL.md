@@ -70,7 +70,7 @@ a hypothesis decides a belief, not a bug.
    what must hold regardless of the outcome, as a command-decidable
    tasklist; Protocol states the measurement, candidate set, and duration.
    Keep the form's `question` label; triage still runs
-   (`sks-issue-triage`).
+   (`sks-triage`).
 3. **Run the protocol exactly as recorded** — in the `sks-adversarial`
    sandbox when the checks are destructive. Deviating from the protocol
    invalidates the verdict: amend the issue first, then run. Every demand

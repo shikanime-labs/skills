@@ -16,8 +16,8 @@ metadata:
     related_skills:
       - sks-pr
       - sks-review
-      - sks-pr-resolve
-      - sks-pr-triage
+      - sks-converge
+      - sks-triage
       - sks-land
       - sks-context
 platforms:
@@ -60,7 +60,8 @@ earlier gate — restart at step 1.
    the body must be reconciled before the flip — diff is the source of
    truth, never copy the old body with touch-ups:
 
-   Reconciliation rules and commands are owned by `sks-pr-triage` step 7. A
+   Reconciliation rules and commands are owned by
+   `sks-triage/references/pr-scope.md`. A
    body written before the last push is stale by definition.
 
 3. **CI green on that head.**
@@ -75,10 +76,10 @@ earlier gate — restart at step 1.
 
 4. **First review done.** `sks-review` has run on this head and posted
    its verdict; no unresolved `blocking` finding remains. Review threads
-   from earlier heads are resolved first (`sks-pr-resolve`) — a new commit
+   from earlier heads are resolved first (`sks-converge`) — a new commit
    voids prior reviews.
 
-5. **Triage complete.** `sks-pr-triage` has filled the empty derivable
+5. **Triage complete.** `sks-triage` has filled the empty derivable
    fields — labels, assignee, milestone — and the Development link exists:
 
    ```bash
@@ -87,7 +88,8 @@ earlier gate — restart at step 1.
    ```
 
    `closingIssuesReferences` non-empty; an empty array means the issue link
-   was never created — run `sks-pr-triage` step 5 before the flip.
+   was never created — run the Development-link procedure in
+   `sks-triage/references/pr-scope.md` before the flip.
 
 6. **Parity and mergeability.**
 
@@ -143,8 +145,8 @@ for the head it validated.
 
 - `sks-pr` — opens the draft this gate promotes.
 - `sks-review` — the first-review gate (step 4).
-- `sks-pr-resolve` — resolves review threads before re-validation.
-- `sks-pr-triage` — metadata completeness and body reconciliation.
+- `sks-converge` — resolves review threads before re-validation.
+- `sks-triage` — metadata completeness and body reconciliation.
 - `sks-land` — merges after the human approves what this skill handed over.
 
 ## Execution ledger

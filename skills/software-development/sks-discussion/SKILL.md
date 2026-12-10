@@ -13,7 +13,7 @@ metadata:
       - discussions
       - rfc
     related_skills:
-      - sks-discussion-triage
+      - sks-triage
       - sks-issue
       - sks-plan
       - sks-context
@@ -99,14 +99,14 @@ gh api graphql -f query='query {
 ```
 
 Confirm title/body/category + body stays context + open questions. Label
-coverage mirrors `sks-discussion-triage`; a discussion has no assignee,
+coverage mirrors `sks-triage`; a discussion has no assignee,
 milestone, or project surface — labels + category are the whole metadata set.
 
 ## See also
 
 - `sks-edit` SKILL.md — prose rules this skill delegates.
 - `sks-issue` — derive the issue once converged.
-- `sks-discussion-triage` — triage, lifecycle routing, closure.
+- `sks-triage` — triage, lifecycle routing, closure.
 - `sks-plan` — decomposes the converged direction into a milestone.
 - `sks-discussion` — the English discussion skill (the French console twin
   is out of family scope; per `references/shikanime.md`).

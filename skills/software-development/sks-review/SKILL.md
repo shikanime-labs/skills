@@ -19,7 +19,7 @@ metadata:
       - nixpkgs
     related_skills:
       - sks-comment
-      - sks-pr-resolve
+      - sks-converge
       - sks-land
       - sks-pr
       - sks-context

@@ -49,7 +49,7 @@ set, and track the board.
 
 - `sks-discussion` — Use when opening an RFC Discussion in the target org as the
   pre-issue stage: converge on the problem, then derive the issue.
-- `sks-discussion-triage` — Use when triaging an existing org discussion:
+- `sks-triage` — Use when triaging an existing org discussion:
   category, body shape, Q&A answer, and conversion to an issue.
 - `sks-plan` — Use when planning a milestone from a goal or a single unit:
   converge direction, decompose into dependency-ordered units, fill the
@@ -58,11 +58,9 @@ set, and track the board.
   statement, acceptance criteria as a command-decidable tasklist.
 - `sks-issue-refine` — Use when iterating a problem to convergence inside its
   GitHub issue via research and comments before deriving the PR.
-- `sks-issue-triage` — Use when triaging an existing org issue: assign type,
+- `sks-triage` — Use when triaging an existing org issue: assign type,
   labels, assignee, milestone, project, relationships, and fields; close with
   rationale if not workable.
-  enumerate open issues, dedup against prior coverage, surface stale or silent
-  ones, and file summary issues for systemic patterns.
 - `sks-project` — Use when tracking issue/PR advancement on an org board:
   resolve the board from context or provision one, set Status to the real phase,
   audit drift.
@@ -94,9 +92,9 @@ conflicts, and cleanup.
 - `sks-swarm` — Use when distributing a task across a cluster of agents over A2A
   — route by capability need, machine resource, and runner pressure, optionally
   in a disposable sks-adversarial sandbox.
-- `sks-converge` — Use when a jj stack needs restacking onto moved main, or
-  conflicts and divergent changes block the repo after a tree move — rebase,
-  resolve each revision until pushable.
+- `sks-converge` — Use when a jj stack needs restacking onto moved main,
+  conflicts or divergent changes block the repo, or a PR's review threads, DoD
+  ledger, and red required checks need reconciliation before landing.
 - `sks-split` — Use when one jj commit or in-flight stack has grown multiple
   responsibilities and must be split into parallel sibling units or a
   parent/child stack, decided per unit pair by dependency.
@@ -149,16 +147,16 @@ PR, review, and the merge gate.
 - `sks-pr-ready` — Use when switching an org PR from draft to ready for human
   review: verify CI green on the pushed head, first review done, triage
   complete, body reconciled with the diff, then gh pr ready.
-- `sks-pr-triage` — Use when triaging an existing org PR: labels, assignee,
+- `sks-triage` — Use when triaging an existing org PR: labels, assignee,
   milestone, and reviewers.
-- `sks-pr-resolve` — Use when resolving a PR's review conversations, including
+- `sks-converge` — Use when resolving a PR's review conversations, including
   CodeRabbit review comments, checking the DoD ledger, and reconciling before
   merge (no merge itself).
 - `sks-review` — Use when reviewing code, a diff, or a PR: route the org-repo
   pass (YAGNI lens, security scan, issue cross-check) or the upstream
   NixOS/nixpkgs PR review strategy.
 - `sks-land` — Use when landing a target-org PR after reconciliation
-  (sks-pr-resolve) and review approval gates pass; closes the linked issue
+  (sks-converge) and review approval gates pass; closes the linked issue
   deliberately.
 - `sks-fastlane` — Use when the user designates a change as trivial and asks for
   an expedited merge: run the eligibility gate, then merge once CI is green.
