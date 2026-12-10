@@ -140,6 +140,15 @@ from submitted reviews, not thread state. Org approver and command live in
     surface as `BLOCKED: required check <name> — failing on main —
     <recovery>`.
 
+  - **SonarQube/bot-reported findings on a passing gate** — a PR comment
+    listing "N New Issues" under a **Quality Gate passed** badge is
+    below-threshold noise: the check run that gates landing is green
+    (verify `gh api repos/$R/commits/<head>/check-runs` for the Sonar
+    check's `conclusion`), so do not fix, do not resolve threads over it,
+    and do not delay the re-request. Only a failed gate changes the
+    verdict. (The issues API itself is often auth-gated; the check-run
+    conclusion is the evidence, not the issue list.)
+
   - A fix + re-push moves the head, which invalidates every earlier check
     run — re-query on the current `headRefOid`, never reuse a verdict.
 
@@ -162,7 +171,19 @@ the branch's commits and verify every review point against the CURRENT head
 tree — post-review commits often already deliver it (reply at PR level citing
 the commit + tree evidence, re-request, done). Only points still open at the
 head get new work; a review body is also a task list — mine every point in
-it, threads are not the only carrier.
+it, threads are not the only carrier. Two more shapes recur:
+
+- **The fix already lives on the branch** — verify the point in the head
+  tree (grep the symbol, read the hunk) before writing anything. The
+  review predates a fix commit; the reply cites the commit sha + the
+  tree evidence ("the guard is in place at `<sha>`: `<code>` line"), then
+  resolve. Writing a duplicate fix or an empty reply wastes a review
+  round.
+- **The point belongs to a sibling PR** — when the review asks for work
+  owned by another open PR (a util that lives there, a companion doc PR
+  in another repo), the deliverable is a reply citing the sibling PR and
+  its commit sha. Do not re-implement the sibling's change inside this
+  diff, and do not resolve as done until the citation is posted.
 
 For each **unresolved** thread:
 

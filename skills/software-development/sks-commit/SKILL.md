@@ -167,6 +167,11 @@ jj describe -m "<subject>" \
    repo forbids (session footers, duplicated co-author) — jj config and
    hooks may append trailers the hand-written file did not carry.
 
+   Run the gate before the FIRST push, not after CI fails: the repo's CI lint
+   job commitlint-checks every branch commit post-push, and husky on a jj
+   repo never sees a `jj describe` — a bad envelope surfaces only as a red
+   check on the already-opened PR.
+
 ## Push / landing
 
 See `sks-dev` for the push-to-origin and landing path. This skill owns the

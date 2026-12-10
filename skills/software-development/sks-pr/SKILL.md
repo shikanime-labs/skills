@@ -153,6 +153,10 @@ jj rebase -d main
   `jj new <branch>@origin` → edit → describe → push as a forward move).
   Never rewrite, amend, or force-push a branch another session is pushing
   to; a forward commit costs one extra squash and keeps their work intact.
+  When the moved head already delivers the same intent as your local
+  unpushed fix (read its author, subject, and files first), DROP yours
+  instead of stacking — pushing a duplicate lands two commits for one
+  change and costs a review round to untangle.
   Same subject and author-date but a different sha means they rebased the
   stack — `jj rebase -r <your-change> -d <branch>@origin` re-seats your
   commit on the rebased head without redoing it. A same-sha guard on every
@@ -451,9 +455,10 @@ Read `references/cloud-pi-native.md` when opening a PR in a
 cloud-pi-native repo (origin-only pushes, French title/body, `Refs` block).
 
 Read `references/landing-protections.md` when a merge is blocked on
-`machines`, `knix`, or `manifests`: code-owner/self-approval rules,
-last-push approval, review-thread resolution, unattributed-change
-blocking, and required-checks-vs-runner-queue diagnosis.
+`machines`, `knix`, `manifests`, or `websites`: code-owner/self-approval
+rules, last-push approval, review-thread resolution, unattributed-change
+blocking, the two-identity landing dance, and
+required-checks-vs-runner-queue diagnosis.
 
 ## See also
 
