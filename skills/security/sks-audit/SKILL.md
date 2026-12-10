@@ -201,3 +201,12 @@ delete by name and verify `not found`:
 JSON dumps fetched for offline runs (scrapes, routes,
 certificates, series) live in the scratch or work dir. Remove
 them with the dir; they are point-in-time reads, never state.
+
+## Execution ledger
+
+Track the work in the harness todo toolset (`todo_list`): one entry per
+work item (gate, review round, investigation phase, issue, or hypothesis
+check; one plain entry for a single short action), marked complete only
+when the item's gate has passed and the read-back confirms it, and marked
+skipped with a reason when the item does not apply — the todo list is the
+execution record; status prose only reports outcomes.
