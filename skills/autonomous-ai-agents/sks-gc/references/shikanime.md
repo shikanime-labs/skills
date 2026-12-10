@@ -2,11 +2,12 @@
 
 Canonical checkouts live at `~/Source/Repos/github.com/<org>/<repo>` — run GC
 from that repo root. Skill-created workspaces are siblings of it
-(`../<repo>.<unit>`, `../<repo>.fix`), never subdirectories.
+such as `../<repo>.<unit>` or `../<repo>.fix`, never subdirectories.
 
 Remote-branch sweep orgs: `shikanime-labs` and `shikanime-studio`. Never
 delete the default branch, protected branches, `release/*` tags, or ghstack
-role branches of open stacks; `git`-based org repos (manifests, skills) may
+role branches of open stacks; `git`-based org repos such as manifests
+and skills may
 enforce gitlint — irrelevant to deletion, but confirm the branch has no open
 PR first (`gh pr list --head <branch>`).
 
@@ -15,7 +16,7 @@ PR first (`gh pr list --head <branch>`).
   constraints: correctness and durability outrank turnaround time; take the
   time to do it properly.
 
-## Sweep scope (moved from SKILL.md)
+## Sweep scope
 
 - The daily cleanup cron covers `shikanime-labs`, `shikanime-studio`, and
   `cloud-pi-native`.

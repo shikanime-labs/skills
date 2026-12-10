@@ -1,7 +1,8 @@
 # Shikanime Org Conventions
 
 - Scope: `shikanime-labs/*` / `shikanime-studio/*`.
-- Mandatory approver (`$APPROVER` in Gate 3): `yorha-operator`. Locally it is
+- Mandatory approver `$APPROVER` of Gate 3:
+  `yorha-operator`. Locally it is
   a second `gh` account — `gh auth switch -h github.com -u yorha-operator`
   posts as `yorha-operator`; switch back to `shikanime` immediately after and
   confirm with `gh auth status --hostname github.com`. Request the review with
@@ -9,7 +10,7 @@
   switch-verify-restore sequence follows `sks-sudo`.
 - Self-approval is blocked by branch protection on e.g.
   `shikanime-labs/skills` and `nix-containers`; there, a verbal `lgtm` from
-  the operator (the user who owns the approver account) AUTHORIZES the
+  the operator, the user who owns the approver account, AUTHORIZES the
   approval but does not substitute for it — post an APPROVED review from
   the account that is NOT the PR author, read back
   `reviewDecision == APPROVED`, then merge pinned with
@@ -25,11 +26,11 @@
   --jq '[.workflow_runs[].actor.login] | unique'`): approver present →
   the branch is dead, open a fresh PR from the same commit. So NEVER push
   an agent-authored PR branch with the approver's token — every push, force
-  or fast-forward, rides the agent identity (`sks-sudo`). Approver absent
+  or fast-forward, rides the agent identity via `sks-sudo`. Approver absent
   and still refused → read the committer next.
 - Committer identity for agent-authored PRs: `jj sign` stamps the
   committer with the signing key's owner. The workstation default key is
-  registered on `shikanime`; an agent PR (`yorha-operator` author) must be
+  registered on `shikanime`; an agent PR authored as `yorha-operator` must be
   committed with a key registered on `yorha-operator` so the committer reads
   `yorha-operator`. GitHub refuses one key on two accounts (`key is
   already in use`) — generate a dedicated one:
@@ -47,11 +48,12 @@
   `yorha-operator` reads `unknown_key` on every pre-merge head: that is
   the expected state, not a landing gate — `required_signatures` is
   evaluated on the landed squash, which GitHub re-signs server-side
-  (`committer=GitHub`, `reason=valid`), so landing proceeds and the gap is
-  reported as a setup finding, never fixed by re-signing under a key the
+  showing `committer=GitHub` and `reason=valid`, so landing proceeds
+  and the gap is reported as a setup finding, never fixed by re-signing
+  under a key the
   author does not own.
 - Required merge trailer: `Co-authored-by: Automata
-  <automata@shikanime.studio>` (alongside `Signed-off-by`); Gate 5's trailer
+  <automata@shikanime.studio>` alongside `Signed-off-by`; Gate 5's trailer
   check matches it.
 - Branch protection requires linear history + signed commits; squash-merge
   only.
@@ -59,21 +61,22 @@
   manual `nixos-rebuild switch` — each host fetches `main`, builds, and
   switches on its own timer); manifest repos via Flux reconcile. Acceptance
   is read from the hosts, not from `main`: `comin status` prints TWO
-  `Commit ID` lines per host — **Builder** (building now) and **Deployer**
-  (deployed) — parse the token BEFORE `from` (`$3`, never `$4`), and read the
-  running generation (`readlink /run/current-system`) alongside, since a
+  `Commit ID` lines per host: **Builder** is building now and **Deployer**
+  is deployed. Parse the token BEFORE `from`, field `$3` and never `$4`,
+  and read the
+  running generation via `readlink /run/current-system` alongside, since a
   Deployer on the target sha with an old running generation means a reboot
-  is pending (`Need to reboot: yes`), not a deploy. Fleet detail in
+  is pending when it reads `Need to reboot: yes`, not a deploy. Fleet detail in
   `shikanime-fleet-landing`.
-- `services.knix.manifests` (rke2 HelmChartConfig and friends) apply ONLY on
+- `services.knix.manifests`, rke2 HelmChartConfig and friends, apply ONLY on
   nodes running `rke2 server` (`mkManifests` gates on `knix.role ==
   "server"` in knix `rke2.nix`); agent nodes carry no manifests by design,
   so their building the commit is NOT rollout progress. Read the role from
-  the running process (`ps` for `rke2 server` vs `rke2 agent`), never from
+  the running process via `ps` for `rke2 server` vs `rke2 agent`, never from
   the `control-plane` node label — the label is applied uniformly and does
   not indicate the rke2 role. Acceptance for a manifest change = every
   `rke2 server` host has built the sha AND the live object changed
-  (`kubectl get helmchartconfig -n kube-system <name> -o yaml`).
+  via `kubectl get helmchartconfig -n kube-system <name> -o yaml`.
 - Skill-repo deploy step: the consumer catalog `~/.hermes/skills` is a
   detached git checkout, often carrying unlanded WIP from a sibling session
   — read `git status --porcelain | wc -l` and the WIP's `version:` lines
@@ -87,7 +90,7 @@
   draft added a feature `main` never saw — keep BOTH: merge the text with
   an asserted three-way script (assert each side startswith the base line
   so a wrong assumption fails before writing), and set `version:` above
-  BOTH sides (draft 0.2.4 over main 0.3.0 → 0.3.1), never the draft's
+  BOTH sides — draft 0.2.4 over main 0.3.0 becomes 0.3.1 — never the draft's
   number. Resolve by script, not by hand-editing markers; then
   `git diff stash@{0}` — the only delta must be `main`'s additions
   landing UNDER the draft, and no draft line removed. `git add` the two
@@ -97,7 +100,7 @@
   `main` usually already contains the landed lines (it was drafted on the
   same content, extended); it then sits on the new `main` as a true
   fast-forward. Verify the deployed skill's `version:` line AND that the
-  merged doctrine is present (`grep` its distinctive phrase) — a draft
+  merged doctrine is present by grepping its distinctive phrase — a draft
   shadowing a lower-versioned `main` makes the SHA alone meaningless. Drop
   the stash only after the tree matches the draft.
 - The `gh stack` extension is removed in the org; plain `gh pr` for stacking
@@ -108,21 +111,21 @@
   the other account's token (`gh auth token --user <other>`, export as
   `GH_TOKEN` per shell) instead of waiting out the window. Keep writes
   identity-correct: if the intended writer is still rate-limited, disclose
-  the substitute in the report (approver==merger) rather than silently
+  the substitute in the report, approver==merger, rather than silently
   merging under the wrong hat. Restore the keyring default
-  (`gh auth switch -u shikanime`) at turn end.
+  with `gh auth switch -u shikanime` at turn end.
 - Working doctrine: long-term solutions over short-term fixes — fix the root
   cause, never land a tactical patch that accrues debt. No hard SLA
   constraints: correctness and durability outrank turnaround time; take the
   time to do it properly.
 
-## Wiki-sync doctrine (moved from SKILL.md step 6)
+## Wiki-sync doctrine
 
 - The repo wiki is the canonical home of technical docs — in-repo `docs/`
-  was migrated away (machines/manifests/tailnet); never recreate it.
-- Mandatory when the merged PR changed anything a wiki page documents
-  (architecture, ops runbooks, process, reference pages); skip only when
-  the change is purely internal to what the wiki does not cover.
+  was migrated away from machines, manifests, and tailnet; never recreate it.
+- Mandatory when the merged PR changed anything a wiki page documents,
+  such as architecture, ops runbooks, process, or reference pages; skip
+  only when the change is purely internal to what the wiki does not cover.
 - Wiki pushes bypass review — accepted trade-off.
 - A wiki page that already names the in-repo doc canonical and its claims
   match the landed content is a VERIFIED skip, not an edit: read the page

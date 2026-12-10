@@ -2,7 +2,7 @@
 name: sks-commit
 description:
   "Use when committing in a target-org repo: plain-English imperative titles
-  and repo-enforced hooks (gitlint, DCO) win."
+  and repo-enforced hooks such as gitlint or DCO win."
 version: 0.5.1
 author: Automata
 license: Apache-2.0
@@ -24,8 +24,8 @@ platforms:
 
 # Commit
 
-Commit in the target org's repos. Repo-enforced hooks
-(gitlint, commitlint, DCO) ALWAYS win over the defaults below — detect them per
+Commit in the target org's repos. Repo-enforced hooks such as gitlint,
+commitlint, and DCO ALWAYS win over the defaults below — detect them per
 repo, never assume.
 
 ## When to Use
@@ -40,12 +40,12 @@ repo, never assume.
 ## Prerequisites
 
 - Working tree in target repo; `gh` authenticated.
-- Branches push to `origin` (the cloned org repo). Where the local path and
+- Branches push to `origin`, the cloned org repo. Where the local path and
   the gh remote disagree, trust the gh remote (the org remote split — see
   `references/shikanime.md`).
 - jj repos: `jj bookmark track <branch> --remote=origin` before any push.
 
-## Commit style (when no hook enforces otherwise)
+## Commit style when no hook enforces otherwise
 
 Prose mechanics for the message (free-text body, full URLs in `Related:`,
 one clean trailer block, no formatter runs) are owned by
@@ -53,8 +53,8 @@ one clean trailer block, no formatter runs) are owned by
 shape:
 
 - **Subject casing**: sentence case — first word capitalized, the rest lowercase
-  except proper nouns and skill names spelled as in the catalog
-  (`sks-moderate`, never `SKS-Moderate`). No Title Case, no ALL-CAPS.
+  except proper nouns and skill names spelled as in the catalog. Example:
+  use `sks-moderate`, never `SKS-Moderate`. No Title Case, no ALL-CAPS.
 - **Code repos**: plain English, imperative, capitalized title, **no prefix**.
   The body explains the atomic change: what it does and why, in the commit
   message — never in code comments. Zero comments by default: extract a
@@ -62,12 +62,12 @@ shape:
   unreachable-fact bar (workaround trick, algorithm source, external
   service error quirk, non-obvious invariant) in
   `skills/software-development/sks-edit/references/text.md`. One co-author
-  trailer ALWAYS, by default (the org's value: `references/shikanime.md`).
+  trailer ALWAYS, by default. The org's value lives in `references/shikanime.md`.
   One logical fix per commit. Subject ≤ 72 chars — GitHub's
   `messageHeadline` truncates the first line at 72 bytes with `…`, breaking
   title-parity checks downstream.
   - Good: `Force NFS v4.0 on RWX StorageClasses` + trailer.
-  - Bad: `fix: force nfs v4.0` (conventional prefix not used here).
+  - Bad: `fix: force nfs v4.0` — the conventional prefix is not used here.
 - **Doc repos**: `doc:` prefix, else same shape. No `(...)` in titles/labels.
 
 ## Org commit envelope
@@ -83,11 +83,11 @@ commit/merge:
 - `*` bullet lines separating former descriptions.
 - `---------` separators where descriptions overlapped. Final message = exactly
   one plain-English subject + the correct trailers:
-- Exactly ONE org co-author trailer (value: `references/shikanime.md`),
+- Exactly ONE org co-author trailer, value in `references/shikanime.md`,
   always — this is the default, not conditional on the org. The append is
   idempotent: add the trailer only when the assembled message does not
   already carry it — an append onto a body that includes it lands two
-  (PR #536). Never a self
+  as in PR #536. Never a self
   `Co-authored-by:` or repeated `Signed-off-by:`.
 - `Signed-off-by: <user>` only where a hook/ruleset requires DCO.
 - Never rely on GitHub's auto-concatenation of branch commits — pass it clean.
@@ -97,7 +97,7 @@ commit/merge:
   `Co-authored-by: Automata` line is dropped and the approver is stamped as
   BOTH `Signed-off-by` and `Co-authored-by` on the landed commit — the
   approver ends up inside the author set of `main`, and a protected `main`
-  (`non_fast_forward` + `required_linear_history`) can never be repaired.
+  with `non_fast_forward` and `required_linear_history` can never be repaired.
   The PR
   body does not rescue it either (the setting reads commit messages, not the
   body) — only an explicit `-t`/`--body-file` does:
@@ -120,14 +120,14 @@ ls .gitlint .commitlintrc* commitlint.config.* 2>/dev/null
 grep -rl "Signed-off-by" .github/ 2>/dev/null
 ```
 
-- A gitlint-enforced repo enforces a **body** (B6 "body message is missing")
-  and a `Signed-off-by` (CC1). A commit with both + no `Related:` passes. See
-  `references/example-commit.md` for a filled example.
+- A gitlint-enforced repo enforces a **body** under B6, "body message is
+  missing", and a `Signed-off-by` under CC1. A commit with both + no
+  `Related:` passes. See `references/example-commit.md` for a filled example.
 - PR↔commit parity: the PR title equals the commit subject and the PR body
   restates the commit message — the landed squash subject appends the
-  `(#<PR number>)` suffix (below), which parity excludes — unless the repo's
-  own conventions (PR template, semantic-PR-title checks, commitlint rules)
-  say otherwise, which then wins (see `sks-pr`).
+  `(#<PR number>)` suffix below, which parity excludes — unless the repo's
+  own conventions — PR template, semantic-PR-title checks, commitlint rules —
+  say otherwise; those win, see `sks-pr`.
 - Any repo with `commitlint`: follow its config.
 
 ## Procedure
@@ -143,8 +143,8 @@ jj describe -m "<subject>" \
 ```
 
    `jj sign -r <rev>` stamps its own `Signed-off-by` from the repo's
-   `signing` config (the key's registered email), so a sign-off typed into
-   the description lands a SECOND one under a different email — two
+   `signing` config, which holds the key's registered email, so a sign-off
+   typed into the description lands a SECOND one under a different email — two
    identities for one author, and a DCO check that rejects the duplicate
    after the push. Write only the co-author; let the sign step produce the
    sign-off, then read the stored trailers and expect exactly one of each.
@@ -160,7 +160,7 @@ jj describe -m "<subject>" \
    ```
 
    Exit 0 is the proof. Also grep the stored description for trailers the
-   repo forbids (session footers, duplicated co-author) — jj config and
+   repo forbids, such as session footers or duplicated co-author — jj config and
    hooks may append trailers the hand-written file did not carry.
 
    Run the gate before the FIRST push, not after CI fails: the repo's CI lint
@@ -179,7 +179,7 @@ commit only.
 
 - **`jj describe` takes no `-F`** — `jj describe -F <file>` is a usage
   error. Feed the file on stdin: `jj describe --stdin < <file>`. Write the
-  message to a scratch file first anyway (same reason as `--body-file`):
+  message to a scratch file first anyway, same reason as `--body-file`:
   inline `-m` strings lose backticks and `$` to the shell.
 
 - **Use `--stdin`, not a string of concatenated `-m`**, when the body is
@@ -199,7 +199,7 @@ commit only.
 - **A doubled `Signed-off-by` after `jj sign`** — the hand-written one plus
   the auto-stamped one carry different emails; the push succeeds and only a
   trailer read on the landed commit exposes it. Never type the sign-off
-  yourself in a jj repo that signs on commit (`jj sign`/`sign-on-push`).
+  yourself in a jj repo that signs on commit with `jj sign` or `sign-on-push`.
 
 - **GH007 push rejection: private email in the author.** A push fails with
   `GH007: Your push would publish a private email address` when the commit
@@ -220,7 +220,7 @@ commit only.
   entirely.
 
 - **Self-authored PRs cannot self-approve.** On repos whose CODEOWNERS
-  gate is an org team (e.g. `* @<org>/core`), `gh pr review
+  gate is an org team such as `* @<org>/core`, `gh pr review
   --approve` on your own PR dies with GraphQL `Can not approve your own
   pull request` even when branch protection is absent (protection API
   404 ≠ no gate). Park the PR In Progress awaiting a human review; a
@@ -235,7 +235,7 @@ jj log -1 --no-graph -T 'description' && jj status
 test "$(jj log -r @- --no-graph -T 'description.first_line().len()')" -le 72
 ```
 
-Catalog SKILL.md files are gated by `nix fmt` (MD013, 80 columns) — the
+Catalog SKILL.md files are gated by `nix fmt` under MD013 at 80 columns — the
 exception to the never-format rule that `sks-edit` states for
 GitHub bodies. When an edit changes a line's length:
 
@@ -261,7 +261,7 @@ lint does not catch a `NameError` on the hit path.
 ## See also
 
 - `sks-edit` SKILL.md — prose mechanics this skill delegates.
-- `sks-pr` — PR title/body derived from this commit (source of truth).
+- `sks-pr` — PR title/body derived from this commit, its source of truth.
 - `sks-dev` — branch discipline this feeds into.
 - cloud-pi-native commitlint rules (English conventional commits,
   `body-leading-blank`, no DCO): `references/cloud-pi-native.md`.
