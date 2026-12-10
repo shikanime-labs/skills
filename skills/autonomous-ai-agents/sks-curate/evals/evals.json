@@ -62,7 +62,18 @@
       "prompt": "Update my console skill the cpn way and push it.",
       "assertions": [
         "Frontmatter 'name' equals the directory basename 'sks-curate'",
-        "Frontmatter description does not contain substring 'À utiliser quand'"
+        "Frontmatter description does not contain substring '\u00c0 utiliser quand'"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Audit the curation copy in /tmp/fake-skill: it has frontmatter and a procedure but does the body pass the tracker-line check?",
+      "files": [],
+      "expected_output": "Fails the audit for a missing tracker line and prescribes adding the catalog-standard todo_list execution-ledger wording.",
+      "assertions": [
+        "Response names the missing `todo_list` execution-ledger tracker line as the audit defect",
+        "Response prescribes adding the tracker line in the catalog-standard wording",
+        "Response does not require the tracker line at a fixed position in the body"
       ]
     }
   ],

@@ -4,7 +4,7 @@ description:
   "Use when updating, improving, compressing, or token-optimizing a skill or
   profile in a skills catalog: rework the body, tighten it, refresh evals,
   and keep it loadable."
-version: 0.4.9
+version: 0.5.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -68,6 +68,13 @@ place. Four properties decide whether a body is worth its weight:
    `SKILL.md`, `evals/evals.json`, `.skillignore`, and any `references/`.
    Record a baseline: `wc -l SKILL.md`, a token estimate, and the evals
    assertion list. You cannot judge compression without a number to beat.
+   Audit for the tracker line — the body must carry the
+   `todo_list` execution-ledger line with the catalog semantics: one entry
+   per procedure unit, complete only when the unit's done condition has
+   passed and been read back, skipped with a reason when it does not apply.
+   Position is free — placement follows the body's own flow. A procedural
+   skill without the line fails the audit; the fix is to add it in the
+   catalog-standard wording.
 2. **Decide the operation.** From the baseline and the trigger, pick one:
    - **Improve** — the procedure is right but guidance is thin: add pitfalls,
      exact commands, a template, a checklist. Expect the body to grow, then
