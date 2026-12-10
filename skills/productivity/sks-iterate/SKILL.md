@@ -385,20 +385,14 @@ itself.
   the issue and read it back by id — a finding left in the conversation
   dies with the session. **An iteration closes on the ledger read, not on
   the artifact** — a card is not advanced because a PR was opened. Never
-  tick a box the artifact merely makes tickable: a criterion that needs
-  Flux to apply the merge is ticked from the live read AFTER the
-  reconcile, with a control beside it (the same column read unfiltered
-  must still list objects, or the empty result is void). Close the issue
-  only when every box is forced by live state; tick the body, read the
-  body back from GitHub, then close. **A criterion that names a field the
-  live object does not have is not tickable — leave it open and record
-  why.** An acceptance line written as `conditions[Ready].status == True`
-  against an object whose condition set is `JobCreated`/`Failed` prints
-  empty, not `True`; ticking it claims a string that is not there. When
-  every other box is forced and the criterion is satisfied in substance,
-  close on the decision's own branch with the unticked box and the real
-  condition set named on the ledger, and tell the operator the criterion
-  needs rewriting — never rewrite an acceptance criterion yourself.
+  tick a box the artifact merely makes tickable: tick from the live read
+  AFTER the reconcile, with a control beside it, and close only when every
+  box is forced by live state. **A criterion that names a field the live
+  object does not have is not tickable — leave it open and record why.**
+  When every other box is forced and the criterion is satisfied in
+  substance, close on the decision's own branch with the unticked box and
+  the real condition set named, and tell the operator the criterion needs
+  rewriting — never rewrite an acceptance criterion yourself.
 - **A write that went out without a go-ahead is reported before anything
   else.** Stop, do not undo it on your own, re-read the remote to state
   exactly what changed, record it, and put keep-or-revert to the user.
@@ -422,25 +416,17 @@ itself.
   `<rev>`. Then assert the placement from the revset: `jj log -r '@-'`
   must print the main tip (compare on one fixed prefix width), and
   `@ & ::<other-open-branch-tip>` must be empty. Create the bookmark only
-  after both pass.
-  - **Never trust a scratch checkout by directory name.** A dir named
-    `<repo>` may be a worktree whose `origin` is another repo, a different
-    branch, or a stale tip: verify `git remote -v` points at the expected
-    repo before any fetch or local check in it. When reusing a checkout
-    for a PR head: `git fetch origin pull/<N>/head` then checkout
-    `FETCH_HEAD^{commit}`. A mislabeled dir burns the fetch plus every
-    `rev-parse` that follows — a fresh `git clone --depth 1` is one call.
+  after both pass, and verify `git remote -v` points at the expected repo
+  before any fetch or local check in a checkout reused by directory name.
 - **Never `|| true` a write command.** A masked `gh pr comment` that was
   meant as a probe posted a real comment; the exit it hid was the one that
   would have stopped it. Mask only reads; a write runs bare and its output
   is read.
-- **`gh pr list --json body` hangs on a large repo.** Body text in a list
-  query is the slow path and took a tool call past its ceiling; list with
-  `number,headRefName,isDraft,updatedAt` and read the one body you need by
-  `gh api repos/<o>/<r>/pulls/<N>`.
 - **`gh pr view --json` has no `merged` field** — it is `mergedAt` (and
   REST `pulls/<N>` has `merged`); the field list is in the error, read it
-  once.
+  once. A CI wait loop's own regex is not a verdict — read
+  `mergeStateStatus` and the per-check states, and treat a loop counter
+  as a hint only.
 - **A go-ahead on a gate binds to the option you recommended, not to the
   cheapest one.** When the gate named options with a recommendation and
   the user says `go`, execute the recommended path whole (every part of
@@ -451,17 +437,6 @@ itself.
   comment, run every approved live op, apply every admin batch —
   re-reading each ledger for a mid-table change before its write, but
   never re-asking per row.
-- **A CI wait loop's own regex is not a verdict — the state string is.**
-  Counting `pass` lines as "pending" prints `PENDING=9` beside a green
-  run; read `mergeStateStatus` and the per-check states, and treat a loop
-  counter as a hint only.
-- **Project numbers collide across orgs.** Two orgs can both have a
-  project number 4 that are entirely different boards, and the pull script
-  prints a plausible `cards: N / total M` for either. Before trusting a
-  pull, verify the board's `projectV2 id` + title against the board the
-  session recorded — the first cards of the output already give it away
-  (every card in one unrelated repo is a different board, not an empty
-  one).
 
 ## Verification
 

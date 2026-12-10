@@ -122,7 +122,7 @@ execution record; status prose only reports outcomes.
 
 6. **Open the PR** (`sks-pr`): body shape from the queried repo/org
    template (fallback per `sks-edit`
-   references/fallback-templates.md), where a section the
+   `references/github-text.md`), where a section the
    selected shape offers names the post-merge checks step 8 will run.
    Add no heading the shape lacks. Link the issue as Development
    metadata; review it (`sks-review`) before requesting the human gate.
