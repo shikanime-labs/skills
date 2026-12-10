@@ -6,9 +6,8 @@ Curation notes specific to the shikanime org:
 
 - `skills` repo commits: plain capitalized title + labeled body
   (`Design:`/`Related:`) + `Signed-off-by: Shikanime Deva
-  <william.phetsinorath@shikanime.studio>` +
-  `Co-authored-by: Automata <automata@shikanime.studio>` — landed commits
-  carry both trailers.
+  <william.phetsinorath@shikanime.studio>` — landed commits carry the
+  trailer; the Automata co-author rides by default per `sks-commit`.
 
 ## Mirror catalog
 

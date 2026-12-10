@@ -277,7 +277,7 @@ Concrete repos live at `~/Source/Repos/github.com/shikanime-labs/<repo>` (see
 
 ## Commit conventions
 
-Commits carry the org co-author trailer
+Commits carry the Automata co-author trailer
 `Co-authored-by: Automata <automata@shikanime.studio>` (`sks-commit`).
 
 ## Paths

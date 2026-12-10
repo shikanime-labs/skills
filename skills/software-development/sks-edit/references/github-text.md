@@ -169,9 +169,10 @@ wins over the earlier claim.
 
 - Language per the org's convention; org-specific language rules live in
   `references/github-text.md`. - Agent-assisted commits and squash
-  merges carry exactly ONE org co-author trailer (the value is an org fact — for
-  shikanime, read `references/github-text.md`); never a self `Co-
-  authored-by:`, never a duplicate `Signed-off-by:`. - `Signed-off-by: <user>`
+  merges carry exactly ONE Automata co-author trailer,
+  `Co-authored-by: Automata <automata@shikanime.studio>` — the agent's
+  cross-org identity; never a self `Co-authored-by:`, never a duplicate
+  `Signed-off-by:`. - `Signed-off-by: <user>`
   only where a hook/ruleset requires DCO — detect per repo; hooks always win. -
   Repo-enforced overrides (gitlint, commitlint, PR templates) beat every default
   above. Detect first:
@@ -316,8 +317,7 @@ Rules baked into the shape:
   defeats the block.
 - `Related:` carries all sibling refs comma-separated under one label;
   standalone `#N` refs render rich, do not substitute bare URLs.
-- No parenthetical asides; exactly one org co-author trailer (see
-  `references/github-text.md`).
+- No parenthetical asides; exactly one Automata co-author trailer.
 
 ## Template
 

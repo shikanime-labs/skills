@@ -14,8 +14,8 @@ template repo, scaffold donors, and commit trailer values.
 
 ## Commit trailers
 
-Bootstrap commit trailer: `Co-authored-by: Automata
-<automata@shikanime.studio>` plus `Signed-off-by`.
+Bootstrap commit trailer: `Signed-off-by`; the Automata co-author rides by
+default per `sks-commit`.
 
 - Working doctrine: long-term solutions over short-term fixes — fix the root
   cause, never land a tactical patch that accrues debt. No hard SLA

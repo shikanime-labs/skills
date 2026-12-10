@@ -28,7 +28,7 @@
   Studio` (6) for `sks-*` ops units such as `machines`, `manifests`, `knix`.
 - Commit envelope: `Signed-off-by: Shikanime Deva
   <william.phetsinorath@shikanime.studio>` (gitlint CC1 on `manifests` and
-  `skills`) plus `Co-authored-by: Automata <automata@shikanime.studio>`.
+  `skills`).
 - Post-merge validation, by layer:
   - host: `comin status` (Deployer sha == the merged commit),
     `readlink /run/current-system`, and

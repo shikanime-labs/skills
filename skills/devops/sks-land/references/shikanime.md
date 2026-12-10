@@ -133,6 +133,6 @@
   no-op change.
 - The REST wiki API lies about existence — only a failed
   `git ls-remote <repo>.wiki.git` makes the step a skip. Mechanical steps
-  (clone `<repo>.wiki.git`, ONE commit with the org co-author trailer,
+  (clone `<repo>.wiki.git`, ONE commit with the Automata co-author trailer,
   HEAD-sha read-back, `</dev/null` guard, `master` default): in
   `references/wiki-sync.md`.

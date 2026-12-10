@@ -34,7 +34,7 @@ onto jj's commit DAG as plain `gh pr` merges. Core splitting component of
 `sks-dev`.
 
 Org specifics live in `references/`: `references/shikanime.md` when operating
-in a shikanime org (co-author trailer, remote split);
+in a shikanime org (remote split);
 `references/cloud-pi-native.md` when working in the cloud-pi-native/console
 repository (French artifacts, co-author trailer, draft PRs with `Refs #N`).
 
@@ -88,8 +88,7 @@ parent and the stream is retired, and marked skipped when a unit does not apply
    `jj new <parent>`.
 
 3. **Work each stream** in its dir; commit per `sks-commit` — every commit
-   carries the org co-author trailer (org value per
-   `references/shikanime.md`):
+   carries the Automata co-author trailer:
 
    ```bash
    jj describe -m "<subject>" -m "<co-author trailer>"
@@ -131,7 +130,7 @@ delegate_task(
         {
             "goal": "Implement <repo>.<unit>: <contract>. Workspace: "
             "../<repo>.<unit>. Gates: <N>. Commit plain-English + "
-            "'<org co-author trailer>'.",
+            "'Co-authored-by: Automata <automata@shikanime.studio>'.",
             "context": "repo <org>/<repo>; rooted at trunk; "
             "one workspace per unit per sks-async.",
             "toolsets": ["terminal", "file"],

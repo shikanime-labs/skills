@@ -7,9 +7,7 @@ Shikanime-org specifics for `sks-commit`:
   `origin` only.
 - Protected `main` repos reject a direct push; land via PR:
   `shikanime-studio/actions`.
-- Commit co-author trailer: owned by SKILL.md
-  (`Co-authored-by: Automata <automata@shikanime.studio>`, unconditional
-  default); DCO `Signed-off-by` only where a hook/ruleset requires it.
+- DCO `Signed-off-by` only where a hook/ruleset requires it.
   The `manifests` repo enforces gitlint CC1 plus a required body;
 full URLs go in `Related:`.
 - Gitlint-strict repo example: `manifests` enforces a required **body** under
@@ -26,8 +24,10 @@ Every commit pushed to a shikanime-labs org repo (machines, manifests,
 tailnet, ...) carries:
 
 - author `Shikanime Deva <22115108+shikanime@users.noreply.github.com>`
-- `Co-authored-by: Automata <automata@shikanime.studio>` trailer
 - `Signed-off-by` trailer
+
+The Automata co-author trailer rides every commit by default; it is the
+agent's cross-org identity, owned by SKILL.md, not an org convention.
 
 ## Squash-merge identity hazard under the org-repo default
 

@@ -20,9 +20,6 @@ Facts extracted from the SKILL.md body (environment facts live in the
   requirement.
 - AGENTS.md repos: a manifests-class repo's `AGENTS.md` carries the
   `Related:` URL convention (body, Repo class detection).
-- Co-author trailer: `Co-authored-by: Automata
-  <automata@shikanime.studio>` on agent-assisted commits (per
-  `sks-commit`).
 - Checkouts at `~/Source/Repos/github.com/<org>/<repo>` (orgs
   `shikanime-labs`, `shikanime-studio`).
 - Working doctrine: long-term solutions over short-term fixes — fix the root
