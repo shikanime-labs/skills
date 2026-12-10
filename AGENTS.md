@@ -74,7 +74,7 @@ Encode four principles into the workflow substrate and skills.
 
 Design: README.md, AGENTS.md
 Related: skills/
-Signed-off-by: Shikanime Deva <william.phetsinorath@shikanime.studio>
+Signed-off-by: Shikanime Deva <22115108+shikanime@users.noreply.github.com>
 ```
 
 ## Protect `main`
