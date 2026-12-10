@@ -88,6 +88,12 @@ claims are not evidence — grep the FULL tree at the head SHA and
 bounce. Shapes: `references/merge-gates.md`,
 `references/ledger-and-board.md`.
 
+Track the landing in the harness todo toolset (`todo_list`): one entry per
+landing gate, marked complete only when the gate's check has passed on the
+current head and been read back, and marked skipped with a reason when the
+gate does not apply — the todo list is the execution record; status prose
+only reports outcomes.
+
 ## Merge
 
 `gh pr merge --squash [--admin]` for a lone PR, base `main` — watch and
