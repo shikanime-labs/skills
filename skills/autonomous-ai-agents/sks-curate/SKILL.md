@@ -69,9 +69,12 @@ place. Four properties decide whether a body is worth its weight:
    Record a baseline: `wc -l SKILL.md`, a token estimate, and the evals
    assertion list. You cannot judge compression without a number to beat.
    Audit for the tracker line — the body must carry the
-   `todo_list` execution-ledger line before its first procedure step; a
-   procedural skill without one fails the audit and the fix is to add it in
-   the catalog-standard wording.
+   `todo_list` execution-ledger line with the catalog semantics: one entry
+   per procedure unit, complete only when the unit's done condition has
+   passed and been read back, skipped with a reason when it does not apply.
+   Position is free — placement follows the body's own flow. A procedural
+   skill without the line fails the audit; the fix is to add it in the
+   catalog-standard wording.
 2. **Decide the operation.** From the baseline and the trigger, pick one:
    - **Improve** — the procedure is right but guidance is thin: add pitfalls,
      exact commands, a template, a checklist. Expect the body to grow, then
