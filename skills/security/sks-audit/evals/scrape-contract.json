@@ -2,7 +2,7 @@
   "evals": [
     {
       "id": 39,
-      "expected_output": "Runs the scrape contract drift sweep: joins each VMServiceScrape's params.model (or path model query) through selector-matched Services to the AIGatewayRoute backendRefs fronting them (AIServiceBackend -> Backend -> svc endpoint, headless-normalized) and flags contract-mismatch and contract-param-no-route against the modelNameOverride set.",
+      "expected_output": "Runs the scrape contract drift sweep: joins each VMServiceScrape's params.model (or path model query) through selector-matched Services to the AIGatewayRoute backendRefs fronting them (AIServiceBackend -\u003e Backend -\u003e svc endpoint, headless-normalized) and flags contract-mismatch and contract-param-no-route against the modelNameOverride set.",
       "files": [],
       "prompt": "The llama-cpp metrics went silent again and I suspect the scrape is querying a model the gateway no longer serves - run the scrape contract drift surface and show me every mismatch.",
       "assertions": [

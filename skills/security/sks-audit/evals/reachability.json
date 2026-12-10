@@ -2,7 +2,7 @@
   "evals": [
     {
       "id": 39,
-      "expected_output": "Runs the reachability sweep: enumerates deduped HTTPRoute hostnames plus envoy LB addresses, probes https://<host>/ from automata, classifies every 000 as no-dns/acl-blocked/peer-offline/timeout, and files only timeout on a netmap-present online peer, deduped on hostname-in-title.",
+      "expected_output": "Runs the reachability sweep: enumerates deduped HTTPRoute hostnames plus envoy LB addresses, probes https://\u003chost\u003e/ from automata, classifies every 000 as no-dns/acl-blocked/peer-offline/timeout, and files only timeout on a netmap-present online peer, deduped on hostname-in-title.",
       "files": [],
       "prompt": "No alert ever fired when a fleet hostname went fully dead - longhorn timed out at TCP level while every object read Ready. Run the synthetic reachability surface and file what's actually down.",
       "assertions": [

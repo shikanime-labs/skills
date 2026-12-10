@@ -7,7 +7,7 @@
     {},
     {
       "name": "sks-adversarial",
-      "description": "Use when probing uncertain results in a disposable sandbox \u2014 large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change.",
+      "description": "Use when probing uncertain results in a disposable sandbox — large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change.",
       "path": "skills/autonomous-ai-agents/sks-adversarial"
     },
     {
@@ -22,8 +22,13 @@
     },
     {
       "name": "sks-bulk",
-      "description": "Use when applying one instruction to many targets \u2014 repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result.",
+      "description": "Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result.",
       "path": "skills/autonomous-ai-agents/sks-bulk"
+    },
+    {
+      "name": "sks-bonjour",
+      "description": "Use when the operator asks for the morning brief or the day's opening state: collect overnight signals, classify, present the decision brief, route actions.",
+      "path": "skills/productivity/sks-bonjour"
     },
     {
       "name": "sks-comment",
@@ -42,7 +47,7 @@
     },
     {
       "name": "sks-converge",
-      "description": "Use when a jj stack needs restacking onto moved main, or conflicts and divergent changes block the repo after a tree move \u2014 rebase, resolve each revision until pushable.",
+      "description": "Use when a jj stack needs restacking onto moved main, or conflicts and divergent changes block the repo after a tree move — rebase, resolve each revision until pushable.",
       "path": "skills/software-development/sks-converge"
     },
     {
@@ -52,12 +57,12 @@
     },
     {
       "name": "sks-delegate",
-      "description": "Use when isolating one unit of work in a fresh jj workspace \u2014 the mandatory entry to implementation for every unit, so concurrent WIP never folds in and bookmarks/pushes stay scoped.",
+      "description": "Use when isolating one unit of work in a fresh jj workspace — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and bookmarks/pushes stay scoped.",
       "path": "skills/autonomous-ai-agents/sks-delegate"
     },
     {
       "name": "sks-design",
-      "description": "Use when designing or redesigning an interface \u2014 landing page, app screen, dashboard, deck, or report \u2014 with a taste anchor, a real component system, and screenshot verification.",
+      "description": "Use when designing or redesigning an interface — landing page, app screen, dashboard, deck, or report — with a taste anchor, a real component system, and screenshot verification.",
       "path": "skills/software-development/sks-design"
     },
     {
@@ -72,7 +77,7 @@
     },
     {
       "name": "sks-discussion-triage",
-      "description": "Use when triaging an existing org discussion: category, body shape, Q&A answer, and conversion to an issue.",
+      "description": "Use when triaging an existing org discussion: category, body shape, Q\u0026A answer, and conversion to an issue.",
       "path": "skills/software-development/sks-discussion-triage"
     },
     {
@@ -92,16 +97,17 @@
     },
     {
       "name": "sks-humanize",
-      "description": "Use when prose reads as AI output \u2014 strip the tells and restore a human voice.",
+      "description": "Use when prose reads as AI output — strip the tells and restore a human voice.",
       "path": "skills/software-development/sks-humanize"
     },
     {
       "name": "sks-gc",
-      "description": "Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, and stale merged branches on GitHub remotes."
+      "description": "Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, and stale merged branches on GitHub remotes.",
+      "path": "skills/autonomous-ai-agents/sks-gc"
     },
     {
       "name": "sks-gist",
-      "description": "Use when a verified command, script, config, or output would be retyped or re-derived later \u2014 publish it as a gist for DRY reuse and link it from the artifact that motivated it.",
+      "description": "Use when a verified command, script, config, or output would be retyped or re-derived later — publish it as a gist for DRY reuse and link it from the artifact that motivated it.",
       "path": "skills/productivity/sks-gist"
     },
     {
@@ -111,7 +117,7 @@
     },
     {
       "name": "sks-investigate",
-      "description": "Use when investigating a bug, test failure, build break, or unexpected behavior \u2014 find root cause, form a hypothesis, and propose a solution, never apply the fix itself.",
+      "description": "Use when investigating a bug, test failure, build break, or unexpected behavior — find root cause, form a hypothesis, and propose a solution, never apply the fix itself.",
       "path": "skills/software-development/sks-investigate"
     },
     {
@@ -141,7 +147,7 @@
     },
     {
       "name": "sks-maintenance",
-      "description": "Use when maintaining the org's repos, fleet, and runtimes: renovate and language dependency bumps, nixpkgs/runtime upgrades, and the issue \u2192 PR \u2192 land \u2192 post-merge validation loop.",
+      "description": "Use when maintaining the org's repos, fleet, and runtimes: renovate and language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR → land → post-merge validation loop.",
       "path": "skills/devops/sks-maintenance"
     },
     {
@@ -201,12 +207,12 @@
     },
     {
       "name": "sks-sweep",
-      "description": "Use when running or authoring a sweep \u2014 cron fleet audits, repo hygiene, notification scans: the silent-when-green contract, two-pass applies, and the traps that silently zero a sweep.",
+      "description": "Use when running or authoring a sweep — cron fleet audits, repo hygiene, notification scans: the silent-when-green contract, two-pass applies, and the traps that silently zero a sweep.",
       "path": "skills/devops/sks-sweep"
     },
     {
       "name": "sks-review",
-      "description": "Use when reviewing code, a diff, a PR, or an issue \u2014 including unattended org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or catalog-skill topic.",
+      "description": "Use when reviewing code, a diff, a PR, or an issue — including unattended org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or catalog-skill topic.",
       "path": "skills/software-development/sks-review"
     },
     {
@@ -226,12 +232,12 @@
     },
     {
       "name": "sks-swarm",
-      "description": "Use when distributing a task across a cluster of agents over A2A \u2014 route by capability need, machine resource, and runner pressure, optionally in a disposable sks-adversarial sandbox.",
+      "description": "Use when distributing a task across a cluster of agents over A2A — route by capability need, machine resource, and runner pressure, optionally in a disposable sks-adversarial sandbox.",
       "path": "skills/autonomous-ai-agents/sks-swarm"
     },
     {
       "name": "sks-report",
-      "description": "Use when closing a work loop with a status block, or when a body of work needs a durable analytical report \u2014 migration, incident, comparison, or architecture decision \u2014 measured from real snapshots.",
+      "description": "Use when closing a work loop with a status block, or when a body of work needs a durable analytical report — migration, incident, comparison, or architecture decision — measured from real snapshots.",
       "path": "skills/productivity/sks-report"
     },
     {

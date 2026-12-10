@@ -480,9 +480,7 @@ def main():
     findings = []
     observations = 0
     for cronjob in items:
-        finding = evaluate_cronjob(
-            cronjob, jobs_by_owner, jobs_by_name, events, now
-        )
+        finding = evaluate_cronjob(cronjob, jobs_by_owner, jobs_by_name, events, now)
         if finding["observations"]:
             observations += 1
             for line in finding["observations"]:

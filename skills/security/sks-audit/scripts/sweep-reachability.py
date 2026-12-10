@@ -33,7 +33,11 @@ def parse_netmap(payload):
     peers = {}
     self_entry = payload.get("Self") or {}
     for ip in self_entry.get("TailscaleIPs") or []:
-        peers[ip] = {"host": self_entry.get("HostName", ""), "online": True, "self": True}
+        peers[ip] = {
+            "host": self_entry.get("HostName", ""),
+            "online": True,
+            "self": True,
+        }
     for peer in (payload.get("Peer") or {}).values():
         for ip in peer.get("TailscaleIPs") or []:
             peers[ip] = {
@@ -66,10 +70,9 @@ def collect_surface():
             hostnames.add(host)
     lb_addresses = {}
     for item in services.get("items", []):
-        ingress = (
-            (item.get("status", {}).get("loadBalancer", {}) or {}).get("ingress")
-            or []
-        )
+        ingress = (item.get("status", {}).get("loadBalancer", {}) or {}).get(
+            "ingress"
+        ) or []
         for entry in ingress:
             if entry.get("ip"):
                 lb_addresses[entry["ip"]] = item.get("metadata", {}).get("name", "")
@@ -86,7 +89,9 @@ def resolve(hostname):
 
 
 def probe_https(hostname):
-    context = ssl._create_unverified_context()  # probe parity with curl -k; reachability only
+    context = (
+        ssl._create_unverified_context()
+    )  # probe parity with curl -k; reachability only
     request = urllib.request.Request(f"https://{hostname}/", method="GET")
     try:
         with urllib.request.urlopen(
@@ -236,15 +241,12 @@ def main():
             services = json.loads(fh.read())
         lb_addresses = {}
         for item in services.get("items", []):
-            ingress = (
-                (item.get("status", {}).get("loadBalancer", {}) or {}).get("ingress")
-                or []
-            )
+            ingress = (item.get("status", {}).get("loadBalancer", {}) or {}).get(
+                "ingress"
+            ) or []
             for entry in ingress:
                 if entry.get("ip"):
-                    lb_addresses[entry["ip"]] = item.get(
-                        "metadata", {}
-                    ).get("name", "")
+                    lb_addresses[entry["ip"]] = item.get("metadata", {}).get("name", "")
     else:
         lb_addresses = None
     if args.netmap_json:

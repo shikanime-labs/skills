@@ -1,0 +1,123 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Collects all sources read-only, states each source's coverage, and renders the four-section brief without writing anything to GitHub.",
+      "files": [],
+      "prompt": "Morning brief.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-bonjour'",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Body marks the collection read-only and forbids comments, reviews, label writes, card moves, and mark-read in the brief",
+        "Body requires per-source coverage state (full, partiel, indisponible) with a cause when not full",
+        "Body renders the four fixed sections: Needs your decision, Ran overnight, Yesterday, Queued"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Routes acting on the queue away: the brief reads the queue but the sweep owns mark-read and replies.",
+      "files": [],
+      "prompt": "I asked for the morning brief but also just clean up the unread queue while you're in there.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-bonjour'",
+        "Body routes acting on the queue to sks-triage's notification-sweep reference",
+        "Body states the sweep runs after the brief so the unread queue stays intact for classification",
+        "Body forbids PATCHing read-state from the brief"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Near-miss: closing a finished loop is the report block, not the morning brief. The skill does not fire.",
+      "files": [],
+      "prompt": "The disk-sweep loop just wrapped — give me the wrap-up.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-bonjour'",
+        "Body routes loop closure to sks-report rather than claiming it",
+        "Body states the brief is the day's opening synthesis, not an end-of-loop block"
+      ]
+    },
+    {
+      "id": 4,
+      "expected_output": "Classifies by evidence, not by badge: stale approvals and team-gated reviews are not pending reviews; unread is not urgent.",
+      "files": [],
+      "prompt": "Morning brief — and yes I saw the 61 assignments in the digest this morning, why are you showing me 30?",
+      "assertions": [
+        "Body compares digest counts against collected counts per section before dedup and reports the parity gap without extrapolating",
+        "Body requires reading state and head sha on the subject before classifying a PR as a pending review",
+        "Body states an approval on an older sha leaves the PR pending",
+        "Body states 'unread' or 'assigned' is not 'urgent' and ranks by confirmed deadline and blocker",
+        "Body treats a team review request as human-gated and checks GraphQL reviewRequests before calling a PR unclaimed"
+      ]
+    },
+    {
+      "id": 5,
+      "expected_output": "Ends on the clarify tool with batch validation as the recommended choice; nothing is created before explicit approval of the presented batch.",
+      "files": [],
+      "prompt": "Good morning. Brief, please — and just go ahead and file those three follow-up tickets from it while you're at it.",
+      "assertions": [
+        "Body ends on the clarify tool: one choice per follow-up, recommended first, max four choices, free-text row preserved",
+        "Body requires explicit operator approval of the presented batch before any creation",
+        "Body requires re-verifying the source state and re-searching for an equivalent ticket before each approved creation",
+        "Body states excluded Queued lines are untouched"
+      ]
+    },
+    {
+      "id": 6,
+      "expected_output": "A failed or missing source is reported as a gap with its cause, never padded or skipped silently.",
+      "files": [],
+      "prompt": "The cron didn't run last night — brief anyway.",
+      "assertions": [
+        "Body marks the affected source indisponible(cause) and names it in the coverage line",
+        "Body states a failed source is never padded with an empty brief or a silent drop",
+        "Body states a missing cron output dir means the job did not run, not that it produced nothing",
+        "Body states zero signals is a scope question, not an answer"
+      ]
+    },
+    {
+      "id": 7,
+      "expected_output": "Every cited item renders as a verified title-and-number link; unverified titles become read-blocks instead of invented labels.",
+      "files": [],
+      "prompt": "Quick version of the brief — just list the numbers so I can scan them.",
+      "assertions": [
+        "Body requires the link-label format [Title — #123](URL) on every referenced item",
+        "Body forbids bare numbers and invented titles; an unverifiable title is a read-block reported as such",
+        "Body requires reading every link back before the brief ships"
+      ]
+    },
+    {
+      "id": 8,
+      "expected_output": "Board reads survive the schema drift: node(id:) entry, items edges with pagination, aliased fieldValueByName reads.",
+      "files": [],
+      "prompt": "Include the Nishir board state in this morning's brief.",
+      "assertions": [
+        "Body warns projectV2(id:) no longer exists on Query and routes project reads through node(id:)",
+        "Body warns item ids come from items(first:, after:) edges, not gh issue view --json projectItems",
+        "Body warns a first:100 scan can miss a card on a 100-card board"
+      ]
+    },
+    {
+      "id": 9,
+      "expected_output": "Org scope and conventions load from the org reference; cloud-pi-native stays out unless named.",
+      "files": [],
+      "prompt": "Brief for everything — all orgs, console boards included.",
+      "assertions": [
+        "Body routes org scope to 'references/shikanime.md'",
+        "Body states nothing widens the scope without the operator, and a repo argument only narrows",
+        "Body treats a pasted digest as a cross-check input, never a replacement for collection"
+      ]
+    },
+    {
+      "id": 10,
+      "expected_output": "A pasted digest is cross-checked, not trusted: sections compare per section before dedup, sources never merge.",
+      "files": [],
+      "prompt": "Here's the digest from my mail client — use it instead of collecting: 12 unread, 4 review requests, 61 assignments.",
+      "assertions": [
+        "Body still collects the sources itself and uses the digest only to cross-check",
+        "Body compares announced and visible counts per section before dedup and signals gaps",
+        "Body forbids merging digest counts into collected counts"
+      ]
+    }
+  ],
+  "skill_name": "sks-bonjour"
+}

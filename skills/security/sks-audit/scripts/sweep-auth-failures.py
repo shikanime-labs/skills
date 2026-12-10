@@ -66,7 +66,11 @@ def collect_restart_counts():
 def workload_identity(container_key):
     namespace, pod, _ = container_key.split("/", 2)
     tokens = pod.split("-")
-    while len(tokens) > 1 and HASH_SUFFIX.match(tokens[-1]) and any(c.isdigit() for c in tokens[-1]):
+    while (
+        len(tokens) > 1
+        and HASH_SUFFIX.match(tokens[-1])
+        and any(c.isdigit() for c in tokens[-1])
+    ):
         tokens.pop()
     return f"{namespace}/{'-'.join(tokens)}"
 
@@ -177,7 +181,9 @@ def file_finding(finding):
 def print_finding(finding):
     print(f"finding: workload auth failure {finding['identity']}")
     print(f"  pod: {finding['pod']} container: {finding['container']}")
-    print(f"  exit reason: {finding['exit_reason']} restart delta: {finding['restart_delta']}")
+    print(
+        f"  exit reason: {finding['exit_reason']} restart delta: {finding['restart_delta']}"
+    )
     print(f"  marker: {finding['marker']}")
     print(f"  detected: {finding['detected']}")
 

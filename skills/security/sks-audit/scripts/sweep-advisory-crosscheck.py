@@ -23,7 +23,16 @@ MANIFEST_ECOSYSTEMS = {
     "Cargo.lock": "rust",
     "flake.lock": None,
 }
-DEFAULT_ECOSYSTEMS = ["npm", "pip", "go", "rust", "rubygems", "composer", "maven", "nuget"]
+DEFAULT_ECOSYSTEMS = [
+    "npm",
+    "pip",
+    "go",
+    "rust",
+    "rubygems",
+    "composer",
+    "maven",
+    "nuget",
+]
 SEVERITY_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 SKIP_DIRS = {".git", "node_modules"}
 
@@ -57,7 +66,9 @@ def run_checked(command, cwd=None):
     if result.returncode != 0:
         detail = (result.stderr or result.stdout or "").strip().splitlines()
         tail = detail[-1] if detail else f"exit {result.returncode}"
-        raise SweepError(f"command failed ({result.returncode}): {' '.join(command[:4])}… {tail}")
+        raise SweepError(
+            f"command failed ({result.returncode}): {' '.join(command[:4])}… {tail}"
+        )
     return result
 
 
@@ -128,7 +139,18 @@ def version_in_range(version, range_text):
                 return None
             op = match.group(1) or "="
             cmp_result = compare_versions(version, match.group(2))
-            if op == ">=" and cmp_result < 0 or op == "<=" and cmp_result > 0 or op == ">" and cmp_result <= 0 or op == "<" and cmp_result >= 0 or op in ("=", "==") and cmp_result != 0:
+            if (
+                op == ">="
+                and cmp_result < 0
+                or op == "<="
+                and cmp_result > 0
+                or op == ">"
+                and cmp_result <= 0
+                or op == "<"
+                and cmp_result >= 0
+                or op in ("=", "==")
+                and cmp_result != 0
+            ):
                 group_ok = False
         if group_ok:
             clauses_ok = True
@@ -302,7 +324,9 @@ def pull_advisories(ecosystems, start, end, cache_dir=None):
     for ecosystem in ecosystems:
         advisories = None
         cache_path = (
-            os.path.join(cache_dir, f"advisories-{ecosystem}.json") if cache_dir else None
+            os.path.join(cache_dir, f"advisories-{ecosystem}.json")
+            if cache_dir
+            else None
         )
         if cache_path and os.path.exists(cache_path):
             with open(cache_path, encoding="utf-8") as handle:
@@ -393,7 +417,7 @@ def finding_line(finding):
     return (
         f"finding: advisory {finding['repo']} {finding['package']}@{versions} "
         f"{finding['ghsa']} ({finding['cve']}) severity={finding['severity']} "
-        f"range=\"{finding['range']}\" first_patched={finding['first_patched']} "
+        f'range="{finding["range"]}" first_patched={finding["first_patched"]} '
         f"manifest={finding['manifest']} published={finding['published']}"
     )
 
@@ -438,9 +462,7 @@ def triage_permission(repo_label):
 def file_finding(finding, state, dry_run):
     identity = finding_identity(finding)
     versions = ",".join(sorted(finding["versions"], key=version_key))
-    short = (
-        f"{finding['repo']} {finding['package']}@{versions} {finding['ghsa']}"
-    )
+    short = f"{finding['repo']} {finding['package']}@{versions} {finding['ghsa']}"
     if identity in state.get("filed", {}):
         return ("already-filed", state["filed"][identity])
     existing = open_issue_for(finding["repo"], finding)
@@ -555,13 +577,20 @@ def save_state(path, state):
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--org", default="cloud-pi-native")
-    parser.add_argument("--repos", help="comma-separated repo names, overrides --org listing")
+    parser.add_argument(
+        "--repos", help="comma-separated repo names, overrides --org listing"
+    )
     parser.add_argument("--days", type=int, default=365)
     parser.add_argument("--end-date")
     parser.add_argument("--ecosystems", help="comma-separated API ecosystems to pull")
     parser.add_argument("--advisory-cache")
-    parser.add_argument("--advisories-file", help="load advisories from a JSON file instead of pulling")
-    parser.add_argument("--local-root", help="read repo dirs under this root instead of cloning (eval/offline)")
+    parser.add_argument(
+        "--advisories-file", help="load advisories from a JSON file instead of pulling"
+    )
+    parser.add_argument(
+        "--local-root",
+        help="read repo dirs under this root instead of cloning (eval/offline)",
+    )
     parser.add_argument("--workdir")
     parser.add_argument("--keep-clones", action="store_true")
     parser.add_argument("--state", default=DEFAULT_STATE_PATH)
@@ -645,7 +674,7 @@ def main(argv=None):
     for label, manifests, pins, error in collected:
         if error:
             errors += 1
-            print(f"verdict: {label} status=error reason=\"{error}\"")
+            print(f'verdict: {label} status=error reason="{error}"')
             report_repos.append({"repo": label, "status": "error", "reason": error})
             continue
         if not manifests:
@@ -670,9 +699,7 @@ def main(argv=None):
                 state["filed"][finding_identity(finding)] = detail
                 print(f"filed: {finding['repo']} {finding['ghsa']} -> {detail}")
             elif outcome == "already-filed":
-                print(
-                    f"already-filed: {finding['repo']} {finding['ghsa']} -> {detail}"
-                )
+                print(f"already-filed: {finding['repo']} {finding['ghsa']} -> {detail}")
             elif outcome == "tracked":
                 print(f"tracked: {finding['repo']} {finding['ghsa']} -> {detail}")
             elif outcome == "dry-run":
