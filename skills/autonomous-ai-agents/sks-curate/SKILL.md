@@ -82,6 +82,12 @@ place. Four properties decide whether a body is worth its weight:
    surface shrink). The audit reports the count of dominant paradigms
    per family as a number, and the pass targets bringing that number
    down or holding it flat — never up without justification.
+Track the pass in the harness todo toolset (`todo_list`): one entry per step of
+the curation procedure, marked complete only when the step's done condition
+holds and its output is verified, and marked skipped when the step does not
+apply — the todo list is the execution record; status prose only reports
+outcomes.
+
 3. **Apply the distillation pass.** Classify each edit by axis: invariant
    edits fix cross-domain agentic deficiencies (planning, tool use, context
    management, delegation); domain edits carry the knowledge, procedures,

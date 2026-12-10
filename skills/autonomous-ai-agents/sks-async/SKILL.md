@@ -67,6 +67,11 @@ before proceeding.
 
 ## Procedure
 
+Track the tree in the harness todo toolset (`todo_list`): one entry per child
+unit in the fan-out, marked complete only when the leaf's gate has re-run in the
+parent and the stream is retired, and marked skipped when a unit does not apply
+— the todo list is the execution record; status prose only reports outcomes.
+
 1. **Tree before work** — decompose vs issue ledger; record tree in plan/`todo`
    with leaf gates fixed BEFORE fan-out (contracts before delegation). With a
    harness kanban board, mirror the tree as cards — see *Board state*.

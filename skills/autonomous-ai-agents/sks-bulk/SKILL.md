@@ -53,6 +53,11 @@ repo (`sks-async`).
 
 ## Procedure
 
+Track the batch in the harness todo toolset (`todo_list`): one entry per target
+(mirroring its plan-file row), marked complete only when the target's live state
+is verified after the batch, and marked skipped when a target drops out of the
+set — the todo list is the execution record; status prose only reports outcomes.
+
 1. **Enumerate and filter targets in the query, not afterwards.** Empty
    repos carry no default branch, so every later branch or commit step fails
    on them:

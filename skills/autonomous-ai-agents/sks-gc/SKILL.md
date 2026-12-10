@@ -78,6 +78,12 @@ first.
 
 ## Procedure
 
+Track the sweep in the harness todo toolset (`todo_list`): one entry per reclaim
+class (workspaces, dangling bookmarks, remote branches, scratch), marked
+complete only when verification shows the class reclaimed, and marked skipped
+when the host makes a class a no-op — the todo list is the execution record;
+status prose only reports outcomes.
+
 On hosts without a `jj` binary (automata), steps 1–4 are no-ops: local
 checkouts there are plain git with no sibling `<repo>.<unit>` dirs, and
 parallel streams use `git worktree add` instead of jj workspaces. Local

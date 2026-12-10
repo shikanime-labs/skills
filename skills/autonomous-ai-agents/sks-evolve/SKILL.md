@@ -65,6 +65,11 @@ semantics live in `references/loop.md`.
 
 ## Procedure (one cycle = one PR)
 
+Track the cycle in the harness todo toolset (`todo_list`): one entry per target
+skill in the pass, marked complete only when the cycle's fitness numbers are
+recorded for it, and marked skipped with a reason when a target is dropped — the
+todo list is the execution record; status prose only reports outcomes.
+
 1. **Harvest signals** — sweep memory, recent sessions, and the results
    recent skill-governed work produced (the retrospective); list each signal
    with its evidence (what recurred, how often, what it cost).
