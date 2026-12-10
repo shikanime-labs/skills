@@ -265,22 +265,10 @@ route.
 5. Rebase downstream: if other PRs sit on top of the merged branch, rebase them
    onto the new `main` (`jj rebase -d main`).
 
-6. **Sync the wiki (shikanime org: mandatory when the change has a wiki
-   surface).** The repo wiki is the canonical home of technical docs —
-   in-repo `docs/` was migrated away (machines/manifests/tailnet); never
-   recreate it. If the merged PR changed anything a wiki page documents
-   (architecture, ops runbooks, process, reference pages), update those
-   pages in the same landing sweep: clone `<repo>.wiki.git`, edit, ONE
-   commit with the org co-author trailer, push, verify local HEAD sha ==
-   `git ls-remote` HEAD (guard stdin with `</dev/null`; wiki remotes
-   default to `master`). Wiki pushes bypass review — accepted trade-off.
-   Skip only when the change is purely internal to what the wiki does not
-   cover. A wiki page that already names the in-repo doc canonical and its
-   claims match the landed content is a VERIFIED skip, not an edit: read
-   the page back and check each claim against the landed doc instead of
-   committing a no-op change. The REST wiki API lies about existence — only a failed
-   `git ls-remote <repo>.wiki.git` makes the step a skip
-   (`references/wiki-sync.md`).
+6. **Sync the wiki when the org's docs doctrine says the change has a
+   wiki surface** (org fact — canonical-docs home, VERIFIED-skip rule, the
+   lying REST API: `references/shikanime.md` for the shikanime org,
+   mechanical steps in `references/wiki-sync.md`).
 
 7. **Teardown the landing bookmark.** A merge deletes the remote branch only
    in some repo configurations — never assume it, and never read a
@@ -388,8 +376,8 @@ close/reopen kick, branch-delete lag:
 - [ ] Issue read back AFTER the post-merge writes: `state`, `closed_by`,
       `closed_at` — a close by the shared login minutes after merge is
       reopened, not accepted; board card matches the issue's real state.
-- [ ] Wiki pages synced when the change touched documented behavior
-      (post-merge step 6, shikanime org).
+- [ ] Wiki pages synced when the org's docs doctrine makes it mandatory
+      (post-merge step 6).
 
 ## Verification
 

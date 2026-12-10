@@ -92,7 +92,7 @@ outcomes.
    every updated skill into local agents so future sessions load the new body:
 
    - Use your harness's skill-manager update. Standard registry path:
-     `npx skills@<version> add shikanime-labs/skills -g` — pin the version
+     `npx skills@<version> add <org>/<skills-repo> -g` — pin the version
      (`npm view skills version`), never resolve an unpinned package.
      Harness-specific tap, manual copy, and profile installs (Hermes):
      `references/hermes-resync.md`.

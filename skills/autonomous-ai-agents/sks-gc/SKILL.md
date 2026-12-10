@@ -51,9 +51,9 @@ first.
   isolation pass: workspaces and bookmarks pile up.
 - "Clean up my dangling branches / orphan jj workspaces."
 - "Delete the merged branches on GitHub" — the org-wide remote-branch sweep.
-- The daily GitHub cleanup cron for `shikanime-labs` / `shikanime-studio` /
-  `cloud-pi-native` — the full cron procedure and the current blocked
-  backlog live in `references/cron-sweep.md`.
+- The daily org-wide GitHub cleanup cron — which orgs, the full cron
+  procedure and the current blocked backlog: `references/shikanime.md`
+  (org list) and `references/cron-sweep.md` (procedure).
 - Periodic hygiene on a repo worked across many parallel streams.
 - A Longhorn disk reports DiskPressure, or the runtime host needs a disk
   sweep — not this skill: see
@@ -235,10 +235,10 @@ dry-run one day before removal.
   `git push <url> <sha>:refs/heads/<name>` while the commit is still
   reachable, then read the PR back: `mergeStateStatus` and the compare's
   `ahead_by` prove the diff survived.
-- **`cloud-pi-native` is pull-only** for yorha-operator (not even an org
-  member; `permissions.push=false` spot-checked). The remote-branch sweep
-  is stranded there — report, never retry per-repo. Archived repos
-  (`.archived=true`) are also push=false and out of scope.
+- **A pull-only org strands the remote-branch sweep** — report, never
+  retry per-repo; which orgs and identities are pull-only is an org fact
+  (`references/shikanime.md`). Archived repos (`.archived=true`) are also
+  push=false and out of scope.
 - **Auto-delete-on-merge is NOT universal.** It varies per repo: one run
   found 18/18 merged heads already gone, the next found 66/78 still present
   (`machines`, `manifests`, `hakurei`, `websites` all retain merged-PR

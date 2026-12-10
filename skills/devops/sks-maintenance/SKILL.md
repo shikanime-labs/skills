@@ -46,8 +46,7 @@ covers deploying a merged fix that lives in a repo pinned as a flake input.
 ## When to Use
 
 - Renovate (or Dependabot) PRs to land, per language ecosystem — the
-  daily pass across `shikanime-labs`, `shikanime-studio`, and
-  `cloud-pi-native`.
+  daily pass across the org's repos (which orgs: `references/shikanime.md`).
 - Judging green/red on renovate PRs with `gh pr checks`.
 - A runtime, pin, or digest to bump: a flake input or nixpkgs pin, a cluster
   runtime (knix/RKE2, kernel, containerd), an OCI image, a vendored source.

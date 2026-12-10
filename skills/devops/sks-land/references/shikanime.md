@@ -115,3 +115,21 @@
   cause, never land a tactical patch that accrues debt. No hard SLA
   constraints: correctness and durability outrank turnaround time; take the
   time to do it properly.
+
+## Wiki-sync doctrine (moved from SKILL.md step 6)
+
+- The repo wiki is the canonical home of technical docs — in-repo `docs/`
+  was migrated away (machines/manifests/tailnet); never recreate it.
+- Mandatory when the merged PR changed anything a wiki page documents
+  (architecture, ops runbooks, process, reference pages); skip only when
+  the change is purely internal to what the wiki does not cover.
+- Wiki pushes bypass review — accepted trade-off.
+- A wiki page that already names the in-repo doc canonical and its claims
+  match the landed content is a VERIFIED skip, not an edit: read the page
+  back and check each claim against the landed doc instead of committing a
+  no-op change.
+- The REST wiki API lies about existence — only a failed
+  `git ls-remote <repo>.wiki.git` makes the step a skip. Mechanical steps
+  (clone `<repo>.wiki.git`, ONE commit with the org co-author trailer,
+  HEAD-sha read-back, `</dev/null` guard, `master` default): in
+  `references/wiki-sync.md`.
