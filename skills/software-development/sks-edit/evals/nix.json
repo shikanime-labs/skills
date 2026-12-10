@@ -16,7 +16,7 @@
         "Body states a new option should only be added when a real non-default consumer exists, and defaults that mirror upstream should not be restated",
         "Body refers to sks-dev for the nix fmt whole-tree caveat (do not run bare nix fmt across non-Nix files / .enc.*)",
         "Override form: '(record) // { override }', 'two-binding form', 'on the master', 'record itself', 'url ? \"http://…\"'.",
-        "Reorder proof and fmt scope: 'byte-identical', 'EVERY host the flake', 'the flake', 'cmp', 'nix fmt --option warn-dirty false --accept-flake-config -- <file> <file>', '.commit.verification.verified', 'jj squash -u -t <bookmark>'.",
+        "Reorder proof and fmt scope: 'byte-identical', 'EVERY host the flake', 'the flake', 'cmp', 'nix fmt --option warn-dirty false --accept-flake-config -- \u003cfile\u003e \u003cfile\u003e', '.commit.verification.verified', 'jj squash -u -t \u003cbookmark\u003e'.",
         "Generator proof: 'never by comparing block names', 'diffing the rendered `.github/workflows/`'."
       ]
     },

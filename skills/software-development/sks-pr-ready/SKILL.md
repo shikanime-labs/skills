@@ -146,3 +146,12 @@ for the head it validated.
 - `sks-pr-resolve` — resolves review threads before re-validation.
 - `sks-pr-triage` — metadata completeness and body reconciliation.
 - `sks-land` — merges after the human approves what this skill handed over.
+
+## Execution ledger
+
+Track the work in the harness todo toolset (`todo_list`): one entry per
+work item (gate, review round, investigation phase, issue, or hypothesis
+check; one plain entry for a single short action), marked complete only
+when the item's gate has passed and the read-back confirms it, and marked
+skipped with a reason when the item does not apply — the todo list is the
+execution record; status prose only reports outcomes.

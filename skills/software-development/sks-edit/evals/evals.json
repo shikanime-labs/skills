@@ -4,17 +4,13 @@
       "id": "route-typescript",
       "expected_output": "edit. Match: .ts/.tsx under apps/ or a shared package.",
       "prompt": "I'm writing a new service in apps/server-nestjs. Which authoring skill applies?",
-      "assertions": [
-        "Body routes TypeScript to `references/ts.md`"
-      ]
+      "assertions": ["Body routes TypeScript to `references/ts.md`"]
     },
     {
       "id": "route-nix",
       "expected_output": "edit. Match: .nix in a flake / module / devshell.",
       "prompt": "I'm adding a devshell and a module option to shikanime-labs/machines. Which authoring skill applies?",
-      "assertions": [
-        "Body routes Nix to `references/nix.md`"
-      ]
+      "assertions": ["Body routes Nix to `references/nix.md`"]
     },
     {
       "id": "route-edge-no-double-apply",

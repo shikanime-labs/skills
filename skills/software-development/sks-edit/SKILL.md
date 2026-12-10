@@ -72,3 +72,12 @@ block; this skill only routes to it.
 `evals/evals.json` carries three prompts grading identification routing (two
 trigger phrasings + one no-double-apply edge case). Run with the repository's
 eval harness; assertions check scope routing, not trivia.
+
+## Execution ledger
+
+Track the work in the harness todo toolset (`todo_list`): one entry per
+work item (gate, review round, investigation phase, issue, or hypothesis
+check; one plain entry for a single short action), marked complete only
+when the item's gate has passed and the read-back confirms it, and marked
+skipped with a reason when the item does not apply — the todo list is the
+execution record; status prose only reports outcomes.

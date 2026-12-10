@@ -1,10 +1,9 @@
 {
-  "skill_name": "sks-review",
   "evals": [
     {
       "id": "pr-posting-discipline",
-      "prompt": "Review PR #42. Three findings, two have line anchors. How do you post?",
       "expected_output": "One head-pinned review; inline comments per line; body verdict + praise.",
+      "prompt": "Review PR #42. Three findings, two have line anchors. How do you post?",
       "assertions": [
         "Body posts ONE review on the PR, inline comments per line",
         "Body states the review is pinned to the current head",
@@ -13,8 +12,8 @@
     },
     {
       "id": "pr-body-claims",
-      "prompt": "The PR body says 'all callers migrated'. The diff only adds code. What do you do?",
       "expected_output": "Treat the claim as unverified: an additive diff cannot have deleted anything.",
+      "prompt": "The PR body says 'all callers migrated'. The diff only adds code. What do you do?",
       "assertions": [
         "Body states every PR body claim outside the diff is unverified until checked"
       ]
@@ -58,19 +57,20 @@
     },
     {
       "id": "pr-root-cause",
-      "prompt": "A PR patches one call site for a bug that recurs through five callers. What does the review demand?",
       "expected_output": "Root-cause fix where all callers route through, flagged at the shared path.",
+      "prompt": "A PR patches one call site for a bug that recurs through five callers. What does the review demand?",
       "assertions": [
         "Body states root cause not symptom and fixes where all callers route through"
       ]
     },
     {
       "id": "pr-security-scan",
-      "prompt": "A diff adds shell interpolation from request input. How is it classified?",
       "expected_output": "Security scan of added lines: any match is blocking.",
+      "prompt": "A diff adds shell interpolation from request input. How is it classified?",
       "assertions": [
         "Body states a security scan of added lines where any match is blocking"
       ]
     }
-  ]
+  ],
+  "skill_name": "sks-review"
 }
