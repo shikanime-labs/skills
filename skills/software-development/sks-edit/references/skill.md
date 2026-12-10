@@ -94,7 +94,11 @@ missing one fails before review.
   execution record; status prose only reports outcomes." Every procedural
   skill carries it, placed where the body's flow puts it; the harness
   enforces step discipline through the todo toolset, not through prose
-  compliance.
+  compliance. Two harness handoffs ride the same doctrine: a step that
+  cannot complete in-session defers through a Hermes cron job
+  (`cronjob_manage`, mechanics in `sks-schedule`), never prose-parked; and
+  a step that needs a decision asks through the `clarify` tool with
+  choices, never as open prose.
 - `evals/evals.json`: `{"evals": [...], "skill_name": "<name>"}`; each entry
   carries `id`, `prompt`, `expected_output`, `files`, and 3-5 objective
   `assertions` gradeable without a human.

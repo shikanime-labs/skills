@@ -34,6 +34,8 @@ auditing jobs so the fleet stays legible and idempotent.
 
 - "Create / edit / rename a scheduled cron job."
 - "Turn the routine we just ran into a scheduled producer."
+- "Defer this until later." — a tracked step that cannot complete in the
+  current session becomes a cron job, never prose-parked.
 - Auditing the fleet for drift: names, toolsets, continuity, dead one-shots.
 - Debugging a watchdog job that stopped reporting.
 
@@ -127,7 +129,19 @@ reports outcomes.
   prompt names its lane rule and the ledger path, if async, and its deferral
   rule for a producer at the admission limit.
 
-4. **Set the standard agent config**: `continuity: true` and the core
+4. **Defer in-session work through a job, never through prose.** A tracked
+   todo step that cannot complete now — a gate still running, an external
+   event pending, a window that opens later — is deferred by creating a
+   Hermes cron job via `cronjob_manage`: one-shot (`schedule` for the
+   wakeup time) when the step resumes on a timer, recurring when it needs
+   re-checking until a condition holds. The job prompt carries the step's
+   done condition and the ledger or PR path to resume; the tracker entry is
+   marked with the job id and stays incomplete. "Check back later" prose
+   dies with the session context; a job fires without it.
+   Completes when the store lists the job, the job id is recorded on the
+   tracker entry, and a `hermes cron list` read-back shows it.
+
+5. **Set the standard agent config**: `continuity: true` and the core
    seven toolsets `terminal, file, web, browser, code_execution,
    skills, kanban`. Skip vision, tts, image_gen and friends — token
    burn, no producer value. Completes when the store lists the seven
@@ -142,7 +156,7 @@ reports outcomes.
    `continuity: true` to create/update as before; the tool
    translates.
 
-5. **For watchdogs, go `no_agent` with a silent-when-green wrapper.**
+6. **For watchdogs, go `no_agent` with a silent-when-green wrapper.**
    The wrapper recipe — run-time interpreter resolution, the
    fail-loud-on-non-empty branch, parked-husk filtering — is owned by
    `sks-sweep` `references/sweep-scripting.md`; a hardcoded
@@ -151,13 +165,18 @@ reports outcomes.
    a hand-run stays silent on green and prints FAILED on a forced
    failure (bad interpreter path).
 
-6. **Remove dead one-shots.** A job whose `repeat` completed and whose
+7. **Remove dead one-shots.** A job whose `repeat` completed and whose
    schedule passed is dead weight — remove it, and remove any draft
    directories it left in the skills repo. Completes when the roster
    count drops by one and the id is gone from the store.
 
 ## Pitfalls
 
+- **Prose-parked deferrals.** "I'll check back on this" written into a
+  status message is a deferral that dies with the session: no trigger
+  fires, the step resurfaces only when a human remembers. A blocked
+  tracked step defers through `cronjob_manage` — the job carries the done
+  condition and resume path, the tracker keeps the job id.
 - **A rebuild wipes imperative jobs.** The store holds only
   declaratively provisioned jobs across a hermes rebuild; imperative
   producer jobs vanish silently. After any rebuild, diff the roster
