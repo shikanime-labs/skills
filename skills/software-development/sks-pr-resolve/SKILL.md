@@ -4,7 +4,7 @@ description:
   Use when resolving a PR's review conversations (incl. CodeRabbit),
   checking the DoD ledger, converging red required checks, and
   reconciling merge conflicts before merge — never merging itself.
-version: 0.3.0
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -91,7 +91,12 @@ if new commits landed after the last review. Check approval via the query in
 
 After resolving threads or pushing a fix, re-request the reviewer: remove
 then re-add with `gh pr edit`, then re-verify approval on the new head.
-Read the request back via REST (`gh api repos/$R/pulls/$N/requested_reviewers
+A remove+add cycle emits a new review request (and a new reviewer
+notification); a request that is already pending notifies nobody — an
+operator's "re-ask review" means running the remove+add cycle again, not
+checking that the request exists (`requested_reviewers` listing the
+reviewer is the silent case, not the ask). Read the request back via REST
+(`gh api repos/$R/pulls/$N/requested_reviewers
 --jq '.users[].login, .teams[].slug'`) — the GraphQL `reviewRequests` field
 breaks on team spreads, and the REST payload is `{users:[], teams:[]}`, not
 a bare list.
@@ -240,6 +245,20 @@ Then stop — merging is `sks-land`'s job.
 - Unbounded re-runs — one `--failed` re-run per failure; the second
   identical failure gets traced, not re-rolled.
 - Merging from this skill — it only reconciles; defer to `sks-land`.
+- Read `references/cloud-pi-native.md` for its org before any write there.
+- Verifying a reviewer-request exists instead of re-asking — a pending
+  request notifies nobody; the operator's re-ask is the remove+add cycle.
+- Treating a review's mention of another PR as that review's scope — a
+  point owned by a sibling PR (fix shipped there, doc lives in its own
+  PR) is satisfied by citing the sibling PR's commit, not by new work in
+  this diff.
+- Porting into a dependent PR without guard parity — a migration that
+  carries a base PR's rules must byte-match those rules at its own head
+  (`diff <(git show <baseHead>:<file>) <(git show <head>:<file>)`); the
+  base keeps moving after its review, so parity is checked per write,
+  not once.
+- Correcting a PR body whose claims outrun its diff — re-read the actual
+  diff, then rewrite the body to match it and say so in the reply.
 - Amend then verify the COMMIT TREE, not the working copy — `git show
   <sha>:<file> | grep` the exact fix lines and re-read the remote head
   sha after every push. A workspace snapshot layer (jj auto-snapshot on
