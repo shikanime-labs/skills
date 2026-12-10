@@ -15,8 +15,6 @@ metadata:
       - split
       - stacked-prs
       - single-responsibility
-      - <org-a>
-      - <org-b>
     related_skills:
       - sks-delegate
       - sks-async
