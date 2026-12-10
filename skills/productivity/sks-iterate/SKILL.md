@@ -130,11 +130,10 @@ is parked on the org owner, not on the loop.
    as it is now, not as it was at entry. `LEDGER=1 scripts/board-pull.py …`
    adds, for every non-Done card, its last comment, `blockedBy` and
    ticked/open body boxes in one pass — run that form before naming a next
-   card (its JSON output is page-level JSONL — one full GraphQL document
-   per line, NOT one card per line; parse line by line and merge every
-   page's `nodes` — the dump can also arrive as a single line holding a
-   JSON array of page documents, so check the top-level shape before
-   indexing; the `cards: N / total M` summary goes to stdout, not
+   card (its JSON output is one single-line JSON array of `projectV2`
+   objects — the `data` wrapper already stripped, NOT JSONL, NOT one
+   card per line; read each object's cards at `items.nodes` and merge
+   every page's nodes; the `cards: N / total M` summary goes to stdout, not
    the file — and the ledger text as authoritative). The per-card record
    carries `status` as a direct `{name}` dict (read `status.name`, the
    column) and `queue.name` (the queue, e.g.
@@ -410,12 +409,15 @@ itself.
   read `@` before reading a file, and `jj edit <child>` before patching.
   Never wrap jj in `cmd || true` — it hides the exit code and turns a
   refused push into a silent one.
-- **After `jj commit` + a trailing `jj new`, the landed change is `@-`, not
-  `@`.** A bookmark set to `@` pins the empty child, so `jj git push -b
-  <name>` ships the main tip and `gh pr create` refuses with "No commits
-  between main and <branch>". Set the bookmark to the change's commit id
-  (or `-r @-` when a fresh empty `@` follows it) and re-read `jj log -r
-  <bookmark>` before pushing.
+- **After `jj commit` + a trailing `jj new`, the landed change is NOT `@`
+  and NOT reliably `@-`.** A bookmark set to `@` pins the empty child, so
+  `jj git push -b <name>` ships the main tip and `gh pr create` refuses
+  with "No commits between main and <branch>". Set the bookmark to the
+  change's commit id — verify it first with `jj log -r @ --no-graph -T
+  'commit_id.short() ++ " " ++ description.first_line()'` — and re-read
+  `jj log -r <bookmark>` before pushing. Positional shortcuts shift with
+  the exact command sequence: after `jj commit` alone the change is `@-`;
+  after `jj commit` + `jj new` it is `@--` (probed on 0.46.0).
 - **A new branch off main needs three proofs before the first edit.** `git
   fetch` updates git refs, not jj's view — run `jj git fetch --remote
   origin --branch main` and use `main`. `jj new <rev>` creates a CHILD of
