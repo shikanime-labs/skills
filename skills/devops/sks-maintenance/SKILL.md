@@ -32,24 +32,24 @@ platforms:
 
 Keeping what already exists current: dependency updates, runtime and pin
 upgrades, and the drift they leave behind. This is not feature work
-(`sks-dev`) — a maintenance change ships no new behavior, and its merge is a
+per `sks-dev` — a maintenance change ships no new behavior, and its merge is a
 claim until the running system is re-read.
 
 References load on demand: `references/shikanime.md` before the first pass
 (repo paths, runtime roster, boards, landing mechanics, validation
 commands, deeper-diagnosis routing), `references/renovate.md` when landing
-dependency PRs (the renovate pass, ecosystem by ecosystem), and
+dependency PRs — the renovate pass, ecosystem by ecosystem — and
 `references/renovate.md` for this fleet's landing mechanics,
 known red classes, and gh CLI quirks. `references/flake-input-bump.md`
 covers deploying a merged fix that lives in a repo pinned as a flake input.
 
 ## When to Use
 
-- Renovate (or Dependabot) PRs to land, per language ecosystem — the
-  daily pass across the org's repos (which orgs: `references/shikanime.md`).
+- Renovate or Dependabot PRs to land, per language ecosystem — the
+  daily pass across the org's repos; which orgs live in `references/shikanime.md`.
 - Judging green/red on renovate PRs with `gh pr checks`.
 - A runtime, pin, or digest to bump: a flake input or nixpkgs pin, a cluster
-  runtime (knix/RKE2, kernel, containerd), an OCI image, a vendored source.
+  runtime such as knix/RKE2, kernel, or containerd, an OCI image, a vendored source.
 - A pinned dependency misbehaving — read its released changelog before
   touching the repo.
 - A merge refused with "All comments must be resolved" or "Required status
@@ -86,7 +86,7 @@ The symptom says which layer is lying; read it before editing anything:
 ## Upgrade procedure
 
 Ordered; each phase's gate holds before the next. One component per train,
-applied in an isolated workspace (`sks-delegate`).
+applied in an isolated workspace per `sks-delegate`.
 
 Track the train in the harness todo toolset (`todo_list`): one entry per
 upgrade-train phase and per host/service validated, marked complete only
@@ -99,34 +99,34 @@ execution record; status prose only reports outcomes.
    PR make a failed validation unattributable.
 
 2. **Fix the target.** Resolve the exact version, tag, or digest — never a
-   moving ref (a branch URL). Read the released changelog and list the
+   moving ref, a branch URL. Read the released changelog and list the
    breaking changes that touch this fleet's consumers. A moving ref pins to
    its tag dereference, with the rev ≡ tag equivalence recorded.
 
-3. **Open the tracking issue** (`sks-issue`): title `<component> <from> →
+3. **Open the tracking issue** per `sks-issue`: title `<component> <from> →
    <to>`; body is the problem statement; the `- [ ]` ledger is the
    command-decidable acceptance list and includes the post-merge
    running-state checks, not only build/eval ones. Triage it
-   (`sks-triage`), then board it with Status ready (`sks-project`).
+   per `sks-triage`, then board it with Status ready per `sks-project`.
 
 4. **Record the rollback target** before applying anything: the previous
    version/digest/commit/pin and the command that returns to it. An upgrade
    with no named rollback is not ready. Post it as an issue comment
-   (`sks-issue-refine`), never in the body.
+   per `sks-issue-refine`, never in the body.
 
 5. **Apply in isolation.** A `sks-delegate` workspace off `main@origin`, the
    bump, then the repo's own gate: `nix fmt` plus the eval/build of the
-   affected outputs (NixOS), tests and lint (code), a render diff
-   (manifests). Commit per `sks-commit`.
+   affected outputs on NixOS, tests and lint on code, a render diff on
+   manifests. Commit per `sks-commit`.
 
-6. **Open the PR** (`sks-pr`): body shape from the queried repo/org
+6. **Open the PR** per `sks-pr`: body shape from the queried repo/org
    template (fallback per `sks-edit`
    references/fallback-templates.md), where a section the
    selected shape offers names the post-merge checks step 8 will run.
    Add no heading the shape lacks. Link the issue as Development
-   metadata; review it (`sks-review`) before requesting the human gate.
+   metadata; review it per `sks-review` before requesting the human gate.
 
-7. **Land** (`sks-land`): squash pinned to the verified head, then confirm
+7. **Land** per `sks-land`: squash pinned to the verified head, then confirm
    `main` advanced. Merge is a claim — nothing downstream follows from it
    yet.
 
@@ -150,8 +150,8 @@ execution record; status prose only reports outcomes.
 
 9. **Track and close.** Board card: ready, then in progress once the
    workspace exists, in review once the PR is open, and done only after step
-   8 passed (`sks-project`). The issue closes N of N with the validation
-   evidence quoted; merge alone closes nothing (`sks-land` post-merge).
+   8 passed per `sks-project`. The issue closes N of N with the validation
+   evidence quoted; merge alone closes nothing per `sks-land` post-merge.
 
 10. **Record the outcome** on the issue: from and to, the evidence lines, and
     the rollback target that is now the previous good state. A failed
@@ -170,7 +170,7 @@ execution record; status prose only reports outcomes.
   backgrounded fmt job can complete AFTER its session's checks: when the
   completion notification arrives, re-run `git status` instead of trusting
   an earlier clean-tree read.
-- In sops-managed repos (manifests), treefmt's global excludes cover
+- In sops-managed repos such as manifests, treefmt's global excludes cover
   `*.enc.xml` but not `*.enc.yaml`, so yaml envelopes get reformatted. The
   reformat sits outside the encrypted envelope, so decryption survives —
   but keep envelopes out of the drift commit regardless: verify decrypt,
@@ -178,7 +178,7 @@ execution record; status prose only reports outcomes.
 - A `git checkout -B <branch> origin/main` with fmt modifications in the
   worktree carries them onto the new base unchanged — after such a checkout
   the drift is already in place for a commit; do not re-apply a saved
-  patch of it (it no longer applies).
+  patch of it, which no longer applies.
 
 ## Rollback
 
