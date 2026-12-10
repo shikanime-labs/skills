@@ -8,7 +8,9 @@
 - Cloud-pi-native console repos are in scope only when the operator names
   them (`sks-context` owns the ecosystem map).
 - Noise classes and known-red CI signatures: `sks-triage`'s
-  `references/known-noise.md` — match before spending a brief bullet.
+  `references/known-noise.md` when present — match before spending a brief
+  bullet; when the file is absent, report the calibration gap and classify
+  conservatively rather than inventing noise classes.
 - Timezone `Europe/Paris`; "overnight" ends at the brief's collection run.
 - Board field ids: read from the live board, never from a carried copy
   (`field(name:"Status"){options{id name}}`).

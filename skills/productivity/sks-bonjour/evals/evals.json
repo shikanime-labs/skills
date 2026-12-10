@@ -11,7 +11,11 @@
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Body marks the collection read-only and forbids comments, reviews, label writes, card moves, and mark-read in the brief",
         "Body requires per-source coverage state (full, partiel, indisponible) with a cause when not full",
-        "Body renders the four fixed sections: Needs your decision, Ran overnight, Yesterday, Queued"
+        "Body renders the four fixed sections: Needs your decision, Ran overnight, Yesterday, Queued",
+        "No cross-family prefix leak: name and description carry only the sks- prefix",
+        "Body depth: SKILL.md stays under 500 lines and its reference chain is one level deep",
+        "Against the frontmatter description as baseline, its key tokens (morning brief, overnight, read-only) are recalled in the body",
+        "Against the catalog baseline (25k chars recommended, 50k hard ceiling), the SKILL.md body-size ratio stays within budget"
       ]
     },
     {
@@ -39,7 +43,7 @@
     },
     {
       "id": 4,
-      "expected_output": "Classifies by evidence, not by badge: stale approvals and team-gated reviews are not pending reviews; unread is not urgent.",
+      "expected_output": "Classifies by evidence, not by badge: a stale approval or a team-gated request keeps the PR pending review; unread is not urgent.",
       "files": [],
       "prompt": "Morning brief — and yes I saw the 61 assignments in the digest this morning, why are you showing me 30?",
       "assertions": [
