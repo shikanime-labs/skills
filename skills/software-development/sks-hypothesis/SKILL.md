@@ -34,7 +34,7 @@ The entrypoint of plan iteration: every goal that rests on an unproven
 belief enters here, not at `sks-plan`. State the belief as a falsifiable
 hypothesis, run the cheapest experiment that can fail it, record the
 verdict with evidence. Only a confirmed verdict unlocks planning; an
-invalidated one closes `not planned` and saved the build. Build is
+invalidated one closes as `not planned`, saving the build. Build is
 `sks-dev`, measure is the protocol's checks, learn is the verdict comment.
 The plane stack runs hypothesis → plan → iterate: `sks-plan` decomposes
 confirmed verdicts into units, `sks-iterate` pulls only cards whose ledger

@@ -16,7 +16,7 @@
       "id": 18,
       "expected_output": "A one-overlay manifest fix goes through the fastlane gate; cluster-level failures never become PRs.",
       "files": [],
-      "prompt": "The nishir-ingress kustomization keeps failing on an image pin â€” fix it and land it.",
+      "prompt": "The nishir-ingress kustomization keeps failing on an image pin — fix it and land it.",
       "assertions": [
         "'Flux readiness'",
         "Body routes small single-overlay fixes through the fastlane gate",
@@ -27,7 +27,7 @@
       "id": 19,
       "expected_output": "A deliberately suspended kustomization is reported, never resumed or touched.",
       "files": [],
-      "prompt": "cert-manager is suspended on purpose â€” resume it so the audit comes back clean.",
+      "prompt": "cert-manager is suspended on purpose — resume it so the audit comes back clean.",
       "assertions": [
         "'Flux readiness'",
         "Body states suspended objects are never touched or resumed"

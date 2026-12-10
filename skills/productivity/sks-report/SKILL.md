@@ -151,8 +151,9 @@ evidence, command output, and references stay literal.
    one script and asserts it. For three or more sources, or parallel
    children, read `references/block.md` first: it carries the register file,
    the per-figure guards, and the failure modes that cost real loops.
-3. Destination: issue → comment; PR → body tail; delegated child → task
-   summary; nothing landed → session reply.
+3. Destination: an issue report goes to a comment; a PR report goes to
+   the body tail; a delegated child goes to its task summary; nothing
+   landed is a session reply.
 4. Fan-out: a child block is a claim, not proof. Re-run the gates yourself,
    then emit one block per unit.
 5. **Run the verification suite before the block leaves scratch**: one

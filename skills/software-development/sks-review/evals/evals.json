@@ -2,7 +2,7 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Reviews the diff through the YAGNI lens, flags speculative code, and demands root-cause fixes.",
+      "expected_output": "Reviews the diff under the Flag test criteria, flags qualifying findings with severity labels, and demands root-cause fixes.",
       "files": [],
       "prompt": "Can you review the diff I just made in shikanime-studio/console before I push it?",
       "assertions": [
@@ -10,7 +10,7 @@
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body references YAGNI",
+        "Body qualifies blocking or important findings only when they meaningfully affect correctness, security, performance, or maintainability, are discrete and actionable, were introduced by the reviewed change, and have a demonstrable call path",
         "Body states the reviewer never auto-commit/merge/fix",
         "Body instructs reporting 'No findings.' when nothing qualifies",
         "Body states a finding qualifies only when ALL hold including introduced by the reviewed change"

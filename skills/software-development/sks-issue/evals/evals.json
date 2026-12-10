@@ -28,7 +28,6 @@
         "The description starts with 'Use when' and is at most 200 characters.",
         "The license field is 'Apache-2.0'.",
         "The body contains at least one '##' heading.",
-        "Body includes a References section holding official material for the issue.",
         "Body delegates triage metadata to sks-issue-triage after creation."
       ]
     },
@@ -100,7 +99,7 @@
     },
     {
       "id": 9,
-      "expected_output": "The skill is the single entry point for the issue side, orchestrating sks-issue then sks-issue-refine then sks-issue-triage.",
+      "expected_output": "The skill is the single entry point for the issue side: it creates the issue, routes triage to sks-issue-triage, and routes refinement to sks-issue-refine as a separate loop.",
       "files": [],
       "prompt": "Open and set up an issue on my org's actions repo for the rwx nfs v4.0 bug before any PR.",
       "assertions": [
@@ -110,12 +109,12 @@
         "license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
         "Body is the single entry point for the issue side",
-        "Body orchestrates sks-issue, sks-issue-refine, and sks-issue-triage"
+        "Body creates the issue then routes triage to sks-issue-triage, with refinement routed out to sks-issue-refine as a separate loop"
       ]
     },
     {
       "id": 10,
-      "expected_output": "The skill carries a problem through creating, refining, and triaging an issue before any PR is opened.",
+      "expected_output": "The skill creates the issue and routes triage to sks-issue-triage before any PR is opened; refinement is a separate loop.",
       "files": [],
       "prompt": "Take this problem through to a fully triaged issue before I open a PR.",
       "assertions": [
@@ -124,7 +123,7 @@
         "Description starts with 'Use when' and is \u003c= 200 characters",
         "license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body covers creating, refining, and triaging the issue before any PR"
+        "Body covers creating then triaging the issue before any PR, with refinement routed to sks-issue-refine as a separate loop"
       ]
     },
     {
@@ -154,14 +153,14 @@
     },
     {
       "id": 13,
-      "expected_output": "Orchestration completes on a converged ledger gate with triage metadata set.",
+      "expected_output": "The created issue converges on a converged ledger gate with triage metadata set.",
       "files": [],
       "prompt": "Mène ce problème jusqu'à une issue convergée et triée sur le dépôt console.",
       "assertions": [
         "Frontmatter parses as valid YAML.",
         "Frontmatter 'name' equals 'sks-issue'.",
         "Body defines a completion gate based on a converged `- [ ]` ledger plus triage metadata set.",
-        "Body orchestrates sks-issue, sks-issue-refine, and sks-issue-triage without creation logic of its own."
+        "Body creates the issue itself, then routes triage to sks-issue-triage; refinement is a separate loop, sks-issue-refine."
       ]
     }
   ],

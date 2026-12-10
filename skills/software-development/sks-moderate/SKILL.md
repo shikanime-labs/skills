@@ -45,8 +45,8 @@ one mutation away from undone.
   `sks-discussion-triage` flagged comments to fold.
 
 Not this skill: deleting comments or editing content — that is
-enforcement, not moderation. Locking a conversation IS this skill when
-the operator asks for it (below); blocking users is not.
+enforcement, not moderation. Locking a conversation IS this skill on
+the operator's explicit request (below); blocking users is not.
 Extraction of comments, the directed-value bar a comment must pass, and
 the update/rectification paths live in `sks-comment`; triage passes that
 surface moderation targets route their fold decisions here.

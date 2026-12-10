@@ -8,8 +8,7 @@ when actually reconciling review threads.
 ```bash
 gh pr view <M> --repo <org>/<repo> --json reviews,headRefOid \
   --jq '{head: .headRefOid,
-         reviews: [.reviews[] | {state: .state, submittedAt}]}' \
-  --jq '.reviews | map(select(.state == "APPROVED")) | length > 0'
+         approved: ([.reviews[] | select(.state == "APPROVED")] | length > 0)}'
 ```
 
 ## Enumerate review threads

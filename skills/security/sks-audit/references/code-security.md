@@ -17,27 +17,57 @@ unsandboxed. Verdicts are disjoint: `confirmed` requires a bounded local
 observed result plus impact across a stated boundary and carries the only
 severity; `needs_validation` carries an exact missing fact and a safe
 check; `rejected` records a disproved claim. Severity anchors and the
-high/medium discriminator live in
-`references/code-security.md`
-— load it, plus
-`references/code-security.md`, before any
-audit-phase work.
+high/medium discriminator are in the Severity Anchors section below —
+read it before assigning any severity.
 
-Companion routing under
-`references/code-security-` (select by the boundary
-reconnaissance finds, never by language or dependency name):
+Companion routing: the domain companions are sections of this file.
+Select by the boundary reconnaissance finds, never by language or
+dependency name:
 
-- `memory-safety-binary.md` — memory-unsafe or privileged native code
-- `ai-llm.md` — LLM, agent, RAG, or MCP trust decisions
-- `references/code-security.md`
-  — HTTP framing, cache, sessions, identity
-- `client-side.md` — browser, extension, service worker
-- `supply-chain-release.md` — dependencies, CI, release, plugins
-- `cloud-deployment.md` — IAM, IaC, containers, ingress
-- `protocols-rpc-messaging.md` — RPC, queues, webhooks, serialization
-- `resource-exhaustion.md` — untrusted work on shared resources
-- `data-isolation.md` — multi-tenant stores, export, deletion
-- `desktop-local-ipc.md` — desktop, mobile, webview, local IPC
+- `## Memory Safety and Binary Hunting` — memory-unsafe or privileged
+  native code
+- `## AI and LLM Hunting` — LLM, agent, RAG, or MCP trust decisions
+- `## HTTP and Identity Hunting` — HTTP framing, cache, sessions,
+  identity
+- `## Client-Side and Browser Hunting` — browser, extension, service
+  worker
+- `## Supply Chain and Release Hunting` — dependencies, CI, release,
+  plugins
+- `## Cloud and Deployment Hunting` — IAM, IaC, containers, ingress
+- `## Protocols and Messaging Hunting` — RPC, queues, webhooks,
+  serialization
+- `## Availability and Exhaustion Hunting` — untrusted work on shared
+  resources
+- `## Data Isolation and Lifecycle Hunting` — multi-tenant stores,
+  export, deletion
+- `## Desktop and Local IPC Hunting` — desktop, mobile, webview, local
+  IPC
+
+## Severity Anchors
+
+Only `confirmed` records receive severity. Likelihood and impact reflect
+the demonstrated conditions and result; overall severity cannot exceed
+demonstrated impact. Calibrate overall severity with these anchors:
+
+- **critical** — an unauthenticated actor gains code execution, full
+  data-store access, or takeover of arbitrary accounts.
+- **high** — an actor fully defeats an explicit security control with real
+  consequences: authentication bypass, cross-tenant read or write, stored
+  script execution affecting other users, authenticated code execution,
+  or an unauthenticated remote stop of a shared service.
+- **medium** — a real boundary violation with limited blast radius,
+  uncommon preconditions, or consequences confined to a narrow resource
+  set.
+- **low** — disclosure of non-secret internals, or an effect requiring
+  sustained effort for minimal gain.
+- **informational** — a confirmed but minimal-impact observation, useful
+  mainly as a prerequisite inside a larger finding.
+
+The high/medium discriminator: does the demonstrated result fully defeat
+an explicit control for an action with real consequences, or only weaken
+it? If you cannot state the concrete damage, the severity is lower than it
+feels. A `needs_validation` record has no severity: it is a blocked
+boundary hypothesis, never a low-confidence confirmed vulnerability.
 
 Completion check: coverage plan enumerated before hunting; every candidate
 independently validated; report states confirmed, needs-validation, and
@@ -132,8 +162,8 @@ zero confirmed records and says so without inventing low findings.
 
 Core classes for every audit. Select from reconnaissance findings, not from
 language or dependency names; add application-specific classes and split
-large codebases per subsystem. Load the domain companion named in the
-skill's domain table once reconnaissance finds that boundary.
+large codebases per subsystem. Load the companion section named in
+the routing list above once reconnaissance finds that boundary.
 
 `confirmed` requires source evidence plus bounded validation establishing
 the full boundary and a meaningful result. `needs_validation` when a
@@ -309,7 +339,7 @@ Use when the target speaks HTTP at a parsing, caching, browser
 authentication, or identity boundary: web apps, APIs, reverse proxies,
 gateways, custom HTTP servers, and services implementing sessions, JWT,
 OAuth/OIDC, SAML, MFA, passkeys, API keys, or mTLS. The core classes ask
-whether a principal may perform an operation; this file asks whether the
+whether a principal may perform an operation; this section asks whether the
 HTTP or identity layer can confuse which principal, request, assurance
 level, or token the operation belongs to.
 
@@ -471,7 +501,7 @@ servers and clients, prompts assembled from untrusted input, or model
 output that reaches a sink. The flow under review is untrusted content
 into a model, memory, or tool layer, then into capability, authority, or
 a sink. Transport, access control, and filesystem use stay with the core
-classes; this file covers the delegation layer.
+classes; this section covers the delegation layer.
 
 ### Core Discipline
 
@@ -1121,8 +1151,8 @@ Use when the target processes untrusted bytes in a memory-unsafe or
 privileged context: C, C++, Objective-C, Rust `unsafe`, FFI, kernel
 modules, parsers and decoders, network daemons, firmware, binary loaders,
 runtimes, and JITs. Protocol authorization and state machines belong to
-the protocols companion; this file covers process integrity, memory
-safety, ABI boundaries, and loader behavior.
+the Protocols and Messaging Hunting section; this section covers process
+integrity, memory safety, ABI boundaries, and loader behavior.
 
 ### Core Discipline
 
@@ -1272,8 +1302,8 @@ Use when the target uses gRPC, GraphQL transports, Protobuf, Cap'n Proto,
 Thrift, custom binary protocols, streaming RPC, webhooks, brokers,
 queues, pub/sub, or event buses — peer identity, message interpretation,
 routing, replay, ordering, and delivery semantics. Parser memory safety
-belongs to the memory-safety companion; HTTP framing to the web
-companion.
+belongs to the Memory Safety and Binary Hunting section; HTTP framing
+to the HTTP and Identity Hunting section.
 
 ### Core Discipline
 
@@ -1392,7 +1422,7 @@ in source; external attachments make the candidate `needs_validation`.
 
 Use when untrusted requests, messages, files, tenant state, or agent work
 can consume CPU, memory, disk, connections, worker slots, paid APIs, or
-queue capacity, or can deadlock or crash a shared service. This companion
+queue capacity, or can deadlock or crash a shared service. This section
 separates a source-reviewable availability vulnerability from a general
 performance issue. Never validate by stressing a shared or live service.
 

@@ -47,7 +47,7 @@
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-project'",
         "Body's board resolution prefers a family match and otherwise lands the unit on its org's per-team board, provisioning it when absent",
-        "Body provisions the per-team board with gh project create --owner set to the org, titled after the team, never by resolving a destination node id",
+        "Body provisions the per-team board with gh project create --owner set to the org, titled after the team",
         "Body states the per-team destination owner and the per-team default are org facts in references/shikanime.md"
       ]
     }

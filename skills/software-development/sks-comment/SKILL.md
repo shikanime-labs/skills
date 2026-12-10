@@ -36,8 +36,8 @@ conversation surface.
 Boundary map:
 
 - Prose mechanics (no-wrap, `@` escaping, `--body-file` transport):
-  `sks-edit` SKILL.md; sentence content (STE):
-  `sks-edit` SKILL.md.
+  `sks-edit` `references/github-text.md`; sentence content (STE):
+  `sks-edit` `references/text.md`.
 - Bodies are owned by their surface skills: `sks-issue`, `sks-pr`,
   `sks-discussion` — this skill covers comments, never a body.
 - Review output (severity labels, inline anchors, one review per head):
@@ -151,8 +151,8 @@ references.
 ## See also
 
 - `sks-moderate` — hiding/unhiding; the maintenance pass lands here.
-- `sks-edit` SKILL.md — prose mechanics;
-  `sks-edit` SKILL.md — sentence content under STE.
+- `sks-edit` `references/github-text.md` — prose mechanics;
+  `sks-edit` `references/text.md` — sentence content under STE.
 - `sks-review` — review verdicts and inline anchors on the diff.
 - `sks-pr-resolve` — resolving review threads after comments land.
 - `sks-issue`, `sks-discussion`, `sks-pr` — the surface bodies.

@@ -2,7 +2,7 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "An issue with labels, assignee, milestone, and project assigned from repo-available values, leaving no empty derivable field.",
+      "expected_output": "An issue with labels, assignee, and project assigned from repo-available values, leaving no empty derivable field.",
       "files": [],
       "prompt": "Triage issue #55 in shikanime-studio/sk-async: assign the right labels, an owner, and a milestone based on what the repo actually offers.",
       "assertions": [
@@ -11,10 +11,10 @@
         "The description starts with 'Use when' and is at most 200 characters.",
         "The license field is 'Apache-2.0'.",
         "The body contains at least one '##' heading.",
-        "Body assigns labels, assignee, milestone, and project.",
+        "Body assigns labels, assignee, and project.",
         "Body inventories board custom fields from gh project field-list and decides every field — filled when derivable, human-owned ones skipped with a named reason.",
         "Body never invents a repo-lacking label and only fills fields empty on the issue.",
-        "Body assigns the org default assignee (per references/shikanime.md), falling back to the current user, always — the role is participation (discuss and co-work, never take over unless asked) — and only when the assignee appears in the repo's eligible assignee list.",
+        "Body assigns the org default assignee (sks-triage references/triage.md), falling back to the current user, always — the role is participation (discuss and co-work, never take over unless asked) — and only when the assignee appears in the repo's eligible assignee list.",
         "Body carries an explicit load condition to read references/cloud-pi-native.md when triaging in a cloud-pi-native repo",
         "Body contains 'Audit body completeness first.' and posts one comment asking the author to fill missing sections instead of deriving a field from an absent section"
       ]
@@ -105,13 +105,13 @@
     },
     {
       "id": 9,
-      "expected_output": "Milestone derivation and label filtering follow the repo's discovered metadata.",
+      "expected_output": "Label derivation follows the repo's discovered metadata; the milestone request is declined as a non-triage field routed to sks-plan / sks-milestone.",
       "files": [],
       "prompt": "Ajoute le label enhancement et le jalon de la prochaine release à l'issue #900 de console.",
       "assertions": [
         "Frontmatter parses as valid YAML.",
         "Frontmatter 'name' equals 'sks-issue-triage'.",
-        "Body routes the milestone derivation to an org fact in references (shikanime.md) instead of hardcoding a semver scheme",
+        "Body states milestones are not a triage class — assignment belongs to sks-plan / sks-milestone, never a triage write.",
         "Body filters labels against the discovered repo metadata (gh label list / discover script) and never invents a value."
       ]
     },
@@ -133,13 +133,12 @@
       "files": [],
       "prompt": "Triage issue #290 in shikanime-labs/skills — it has the enhancement label but no type, assignee, or fields.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-triage'",
+        "YAML frontmatter parses and 'name' equals 'sks-issue-triage'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Body sets issue fields through the org issue-fields discovery and the issue-field-values write",
         "Body requires reading current field values and merging before the write that replaces them",
-        "Body assigns the org default assignee (references/shikanime.md) always (participation role: discuss and co-work, never take over unless asked) when present in the repo's eligible assignee list",
-        "Body uses '--add-label', not '--label'",
-        "Body assigns exactly one risk:* label derived from blast radius (auth/secrets/migration/public API or schema high, shipped behavior change medium, docs or internal-only low), only when the repo offers that label, and defers the fastlane gate to sks-fastlane"
+        "Body assigns the org default assignee (sks-triage references/triage.md) always (participation role: discuss and co-work, never take over unless asked) when present in the repo's eligible assignee list",
+        "Body uses '--add-label', not '--label'"
       ]
     },
     {
@@ -150,7 +149,6 @@
       "assertions": [
         "Body assigns project card fields only when the item already sits on a Projects V2 board, routing onboarding itself to sks-project",
         "Body guards card-field assignment to the orgs named in references/shikanime.md (the org set is a reference fact, not body content)",
-        "Body mirrors the org issue-field derivation (Priority from blocking severity, Effort from scope) onto the card rather than inventing values",
         "Body resolves field and option ids per board at runtime (gh project field-list / sks-project), never hardcoding ids"
       ]
     }

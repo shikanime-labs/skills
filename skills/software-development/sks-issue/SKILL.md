@@ -71,11 +71,11 @@ gh issue create --repo <org>/<repo> --title "<summary>" --label <type> --body ".
 
 Prose rules (free text, no wrapping, no formatter runs, `@` escaping,
 evidence style, comment etiquette) come from
-``sks-edit` SKILL.md; load it for any body or
+`sks-edit` SKILL.md; load it for any body or
 comment writing — they are not restated here.
 
 - A bare `@name` in prose pings that user/team — wrap any literal `@` in a
-  code span (rule owned by ``sks-edit` SKILL.md).
+  code span (rule owned by `sks-edit` SKILL.md).
 
 Body = clean problem statement (Description, reproduction steps, affected
 version, impact). Post root-cause / investigation findings as a **comment**
@@ -114,7 +114,7 @@ the form's `labels:` against `gh label list` before flagging or passing a
 label. `blank_issues_enabled: false`: never bypass a form with a blank
 body; questions route to Discussions, not issues. No template at any
 location → the fallback shape in `sks-edit`
-references/fallback-templates.md.
+references/github-text.md (Fallback Body Shapes).
 
 Keep the body stable; post findings/root-cause as `gh issue comment` and
 cite concrete evidence (the exact `- old` → `+ new` diff lines, or command

@@ -51,13 +51,14 @@ gh api repos/<R>/commits/<head> \
 `verified=false` is `BLOCKED: signature` — not an approval problem. `unsigned`
 means sign-and-repush; `unknown_key` means the signing key is registered to
 an account other than the commit author (sign with the author's registered
-key — key-binding and `jj sign --ignore-immutable` mechanics in
-`shikanime-fleet-landing`). Pick the key by the commit's AUTHOR EMAIL, never
-by the gh account you happen to be operating as: a PR authored under the
-operator email (`author.login` = `shikanime`) needs the workstation default
-key (`jj sign` with no `--config`); signing it with the agent's dedicated
-key — because the approval will come from the agent — reads `unknown_key`
-on every commit and the ruleset's `required_signatures` refuses the merge.
+key — key binding in `references/shikanime.md`; re-signing an immutable head
+takes `jj sign --ignore-immutable`). Pick the key by the commit's AUTHOR
+EMAIL, never by the gh account you happen to be operating as: a PR authored
+under the operator email (`author.login` = `shikanime`) needs the workstation
+default key (`jj sign` with no `--config`); signing it with the agent's
+dedicated key — because the approval will come from the agent — reads
+`unknown_key` on every commit and the ruleset's `required_signatures`
+refuses the merge.
 Read `gh api commits/<sha> --jq '.author.login, .commit.verification'`
 on BOTH units before posting any approval. No approval, `--admin`, or
 bypass window clears
@@ -472,8 +473,8 @@ gh api graphql -f query='query{ repository(owner:"<o>",name:"<r>"){ pullRequest(
 That path is real but narrower than the push-set one: it bites only when
 the committer is the approver AND the push set is clean. Committer ≠
 approver → an author re-key to the agent identity is the remedy
-(mechanics in `jj-workspace-workflows` rule 15; the org email→login
-mapping in `sks-commit` `references/shikanime.md`). Committer = approver
+(the org email→login mapping in `sks-commit`
+`references/shikanime.md`). Committer = approver
 (typically `shikanime`, which owns the workstation signing key) → the
 committer must MOVE, and only a signing key registered on another account
 moves it: generate a dedicated key for the agent identity, register it

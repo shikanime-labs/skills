@@ -77,11 +77,6 @@ place. Four properties decide whether a body is worth its weight:
      lists over sentences, delete content that repeats `related_skills`.
    - **Update** — the workflow it describes changed: revise commands, gates,
      and pitfalls; reconcile the `## When to Use` triggers.
-   Curation measures the catalog, not vibes: a skill whose body
-   duplicates a sibling's rule is folded into its owner (translation
-   surface shrink). The audit reports the count of dominant paradigms
-   per family as a number, and the pass targets bringing that number
-   down or holding it flat — never up without justification.
 3. **Apply the distillation pass.** Classify each edit by axis: invariant
    edits fix cross-domain agentic deficiencies (planning, tool use, context
    management, delegation); domain edits carry the knowledge, procedures,
@@ -102,19 +97,20 @@ place. Four properties decide whether a body is worth its weight:
    `related_skills`). Update `expected_output` for any prompt whose behavior
    you changed.
    Contrastive probe: run the UNCHANGED assertion set over the old
-   body (`jj file show -r @- skills/<category>/<skill>/SKILL.md`) and the new body,
-   then diff the pass/fail flips per the contrastive grading
+   body (`jj file show -r @- skills/<category>/<skill>/SKILL.md`) and the
+   new body, then diff the pass/fail flips per the contrastive grading
    procedure in `sks-review` `references/toolchain.md` (inline
-   grade snippet there; exit 1 on any regression). A true-to-false flip
-   is a regression — fix the
-   body before shipping; false-to-true flips are the measured gain.
+   grade snippet there — saved to scratch as `probe.py` for these
+   runs; exit 1 on any regression). A true-to-false flip is a regression —
+   fix the body before shipping; false-to-true flips are the measured gain.
    On a rename, the only acceptable regressions are assertions that name
    the old slug; any other flip is a lost rule.
    **The probe grades by literal containment:** every word of ≥4 letters
    minus stopwords, or every `'quoted'` literal, must appear in the body
    lowercased. Derive each new assertion FROM the body's own sentence —
-   copy its words — and pre-check with the grade snippet in `sks-review` `references/toolchain.md`
-   before writing it; a hand-worded assertion fails on a synonym
+   copy its words — and pre-check with the grade snippet in `sks-review`
+   `references/toolchain.md` before writing it; a hand-worded assertion
+   fails on a synonym
    (`verdict` vs `verdicts`, `sends` vs `go`) and costs a round trip each.
    Run the pre-check in a script that exits before the write when any
    assertion misses, never apply-and-hope.
@@ -271,7 +267,8 @@ rm -rf ../<name>
 
 ### Probe scratch
 
-Contrastive runs import `probe.py`, which writes `__pycache__`
+Contrastive runs import `probe.py` (the grade snippet from `sks-review`
+`references/toolchain.md`, saved to scratch), which writes `__pycache__`
 beside it in the catalog tree, and comparing old/new bodies
 usually means two scratch files. Remove the scratch bodies and
 any `__pycache__` the import created (`find <dir> -name

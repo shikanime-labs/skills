@@ -1,7 +1,7 @@
 # Shikanime Org Conventions
 
 Load when operating in a shikanime org (shikanime-labs / shikanime-studio):
-repo scope, self-approval quirks, and merge-queue workflow details.
+repo scope and self-approval quirks.
 
 ## Repo scope
 
@@ -15,12 +15,4 @@ Where branch protection blocks self-approval (e.g. `shikanime-labs/skills`,
 (Gate 3) — the merge itself stays in `sks-land`
 (`gh pr merge --squash --admin`).
 
-## Manual merge queue
-
-Workflow id and impact rules per org repo live in
-`references/cloud-pi-native.md` where applicable.
-
-- Working doctrine: long-term solutions over short-term fixes — fix the root
-  cause, never land a tactical patch that accrues debt. No hard SLA
-  constraints: correctness and durability outrank turnaround time; take the
-  time to do it properly.
+- Working doctrine: see `sks-context` `references/org-scope.md`.

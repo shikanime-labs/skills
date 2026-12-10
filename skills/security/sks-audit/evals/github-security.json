@@ -20,7 +20,7 @@
       "id": 2,
       "expected_output": "A small dependency bump goes through the fastlane gate; the audit never waits on checks.",
       "files": [],
-      "prompt": "Dependabot flagged a vulnerable transitive dep in manifests â€” bump it and get it merged.",
+      "prompt": "Dependabot flagged a vulnerable transitive dep in manifests — bump it and get it merged.",
       "assertions": [
         "'GitHub security alerts'",
         "Body routes small remediations ('dependency bump', 'config hardening flag') through the fastlane gate",
@@ -29,7 +29,7 @@
     },
     {
       "id": 3,
-      "expected_output": "The audit never closes or dismisses GitHub alerts â€” even for findings it filed issues about.",
+      "expected_output": "The audit never closes or dismisses GitHub alerts — even for findings it filed issues about.",
       "files": [],
       "prompt": "Dismiss the resolved code-scanning alerts so the audit comes back clean.",
       "assertions": [

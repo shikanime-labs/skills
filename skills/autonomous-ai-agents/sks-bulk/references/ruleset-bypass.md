@@ -1,8 +1,9 @@
 # Rare Batch Pitfalls: Ruleset Bypass and Revived CI
 
 Loaded by `sks-bulk` when an operator explicitly authorizes bypassing a
-landing ruleset for a batch, or when a backport revives long-dead workflows
-and CI runs red on the branch.
+landing ruleset for a batch, when a backport revives long-dead workflows
+and CI runs red on the branch, or when a ruleset names a
+`RepositoryRole` bypass actor.
 
 ## Operator-authorized ruleset bypass
 
@@ -15,6 +16,13 @@ flips the gating parameters (`require_code_owner_review`,
 PUT the snapshot's `{name,target,enforcement,conditions,rules}` back and
 re-read the ruleset to confirm restoration. Gates re-arm instantly on the
 restore PUT.
+
+## `RepositoryRole` `actor_id` values are undocumented
+
+The numeric ids are non-sequential: maintain=2, write=4, admin=5
+(github/rest-api-description#4406, #7111). A ruleset granting
+`RepositoryRole:2` bypasses for maintainers, not admins — read the numeric
+id, never assume ordering.
 
 ## Backporting a workflow-parse fix revives dead workflows
 

@@ -76,12 +76,9 @@ fallback.
    the single biggest source of mediocrity. Check: the layout reads in
    grayscale, before color.
 
-5. **Run the anti-slop audit.** Apply `references/anti-slop.md`: no default
-   indigo, no purple-blue hero gradient, no emoji icons, no left-border
-   cards, no invented metrics, no filler copy, and no hero plus three cards
-   on a non-Decide surface. Fix composition first, then
-   color and type, then decoration. Check: zero tells remain in the audit
-   table.
+5. **Run the anti-slop audit.** Apply all ten tells in
+   `references/anti-slop.md`; fix composition first, then color and type,
+   then decoration. Check: zero tells remain in the audit table.
 
 6. **Verify visually.** Run the app and capture 1440 desktop and 390 mobile,
    light and dark. Read the screenshots as images, compare with the brief,
@@ -114,14 +111,9 @@ fallback.
 
 ## Verification
 
-```bash
-nix develop -c nix fmt
-uvx rumdl check skills/software-development/sks-design/
-```
-
-Done when: frontmatter matches the anatomy, the design checks pass, and
-fmt/rumdl are clean. Manifest registration and eval checks belong to
-`sks-selfupdate`.
+Done when: build, lint, and tests are green on the designed surface, the
+1440 px and 390 px light and dark screenshots are read back, and
+`DESIGN.md` exists.
 
 ## See also
 

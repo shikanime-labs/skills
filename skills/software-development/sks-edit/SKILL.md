@@ -54,9 +54,9 @@ side uses `references/nix.md` and the secret edit uses
 
 ## Shared references
 
-The comment policy (comment bar, prose caps) and the shikanime org map live
-in the prose topic: `references/text.md` and
-`references/text.md`. Topic files point at them from there.
+The comment policy (comment bar, prose caps) and the shikanime org map
+live in the prose topic: `references/text.md`. Topic files point at them
+from there.
 
 ## See also
 

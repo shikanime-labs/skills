@@ -53,7 +53,4 @@
   - requests/limits sized from VPA → `vpa-resource-sizing`
   - NixOS eval proof before a switch → `nixos-config-verification`
   - Linux build falls back to local from macOS → `machines-remote-build`
-- Working doctrine: long-term solutions over short-term fixes — fix the root
-  cause, never land a tactical patch that accrues debt. No hard SLA
-  constraints: correctness and durability outrank turnaround time; take the
-  time to do it properly.
+- Working doctrine: see `sks-context` `references/org-scope.md`.

@@ -23,7 +23,7 @@
         "Body uses jj parallelize with explicit change ids resolved from jj log",
         "Body warns that a description-range revset can resolve empty making parallelize report Nothing changed with exit 0",
         "Body verifies the resulting graph shape with jj log before bookmarking",
-        "Body states siblings land in any order while a true stack lands base first"
+        "Body states siblings land in any order while a native stack lands top-first"
       ]
     },
     {

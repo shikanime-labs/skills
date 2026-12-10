@@ -13,7 +13,7 @@ conditions rather than the summary column; a bare `kubectl get flux` noun
 errors, so use the CRD plural or the flux CLI's server-side print; fastlane
 patches target the source overlay, never rendered output.
 
-Deep-dive commands: read `references/flux.md` when auditing Flux
+Deep-dive commands: the deep-dive section below covers auditing Flux
 Kustomization readiness.
 
 ## Flux Readiness (deep dive)

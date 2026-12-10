@@ -261,8 +261,8 @@ artifacts.
   (`jj log -r 'description("...")'`), not by old ids. `jj new <hidden-twin>
   -d <other>` creates a MERGE, not a revival — use `jj rebase -s` instead.
 - **tsc parity needs built workspace deps.** Diffing `tsc --noEmit` error sets
-  against the old head is meaningless until workspace packages
-  (`@cpn-console/shared`, `hooks`, …) are built: unbuilt deps resolve as
+  against the old head is meaningless until the workspace packages the diff
+  touches are built: unbuilt deps resolve as
   TS2307 and silently suppress downstream errors, faking a cleaner baseline.
   Build them in BOTH trees before comparing; accept an error as pre-existing
   only after a counterfactual run on pristine trunk shows it.
@@ -279,12 +279,11 @@ jj git push --remote origin -b <branch>      # accepted, no conflict rejection
 
 ## See also
 
-- `sks-land` — rewritten stack PRs land there; never force-push stack
-  branches.
+- `sks-land` — rewritten stack PRs land there.
 - `sks-pr-resolve` — red required GitHub Actions checks are PR-side
   state; its Gate 3 owns this convergence loop and the per-job log
   tracing depth.
-- `sks-dev` — landing gates; never force-push stack branches.
+- `sks-dev` — landing gates.
 - `sks-split` — carve the stack into units before resolving when one commit
   mixes them.
 - `sks-delegate` — isolate before resolving when the main checkout is

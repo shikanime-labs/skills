@@ -216,10 +216,13 @@ Route each phase decision through the compact tree in
 ## Verification
 
 ```bash
-echo "investigation complete: root cause + hypothesis + proposed fix" \
-  "recorded in the linked issue"
-# proof = the exact repro command that demonstrates the failure on demand
+gh issue view <N> --repo <org>/<repo> --json comments \
+  --jq '[.comments[] | select(.body | test("root cause|proposed fix"))] | length'
 ```
+
+A non-zero count proves the finding + proposal comment is on the issue.
+The proof is the exact repro command that demonstrates the failure on
+demand.
 
 ## See also
 

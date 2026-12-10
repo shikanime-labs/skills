@@ -34,6 +34,6 @@ generic procedure in SKILL.md is unchanged; these are the org overrides.
   `totalCount` 0) makes the card a reported skip, and `triage: false`
   makes the write a blocked report — both owned by `sks-triage`
   `references/cloud-pi-native.md`.
-- Fallback assignee is the same `yorha-operator` account (see the generic
-  `shikanime.md`), still assigned always — participation role — and only
-  when it appears in the repo's assignee list.
+- Fallback assignee is the same `yorha-operator` account (rule in
+  `sks-triage` `references/triage.md`), still assigned always — participation
+  role — and only when it appears in the repo's assignee list.

@@ -22,6 +22,7 @@ metadata:
       - sks-review
       - sks-gc
       - sks-context
+      - sks-dev
 platforms:
   - linux
   - macos
@@ -97,8 +98,8 @@ uncommitted real change is not. Commit or `jj squash` first, then reclaim via
 - Forgetting `jj bookmark track` before push makes `jj git push` reject it.
 - A discarded workspace with uncommitted work must not be reclaimed by `sks-gc`
   — that is silent WIP loss; commit or snapshot first.
-- Trials sharing a baseline are not independent — root them at one rev, then
-  stop one trial's edits leaking into another.
+- Trials sharing a workspace are not independent — one workspace per trial;
+  a shared baseline rev is fine.
 
 ## Verification
 
@@ -127,8 +128,11 @@ moment the verdict is recorded.
 ### Probe workspace
 
 Units run via `sks-delegate` pattern (`jj workspace add -r
-main@origin`). `jj workspace forget <name>` removes the
-registration only — the directory stays. Remove both:
+main@origin`). Reclaim with `sks-gc`, the default — it removes
+the registration and the directory together. Only when `sks-gc`
+is unavailable, use the escape hatch: `jj workspace forget <name>`
+removes the registration only, the directory stays, so remove
+both:
 
 ```bash
 jj workspace forget <name>

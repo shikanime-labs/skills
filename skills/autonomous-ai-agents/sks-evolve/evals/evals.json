@@ -30,7 +30,8 @@
         "Body mentions fitness or selection",
         "Body mentions Darwin or Paperclip",
         "Body optionally fans out a cross-model adversarial panel (one sks-adversarial sandbox per agent CLI/model pair via sks-async) for judgment-laden changes",
-        "Body requires panel diversity to be vendor- or harness-deep and records majority plus strongest dissent"
+        "Body states 'diversity counts only across vendors or model families'",
+        "Panel detail delegates to 'references/loop.md'; that file requires 'vendor- or harness-deep' diversity and records 'majority + strongest dissent' verdicts"
       ]
     },
     {

@@ -2,9 +2,8 @@
 name: sks-gc
 description:
   "Use when reclaiming resources leaked by agent workflows: dangling jj
-  bookmarks, skill-created workspaces, leftover working-copy dirs, stale
-  merged branches on GitHub remotes, and the daily org-wide branch-cleanup
-  cron on automata."
+  bookmarks, skill-created workspaces, stale merged branches on GitHub
+  remotes, and the automata branch-cleanup cron."
 version: 0.5.0
 author: Automata
 license: Apache-2.0
@@ -57,7 +56,7 @@ first.
 - Periodic hygiene on a repo worked across many parallel streams.
 - A Longhorn disk reports DiskPressure, or the runtime host needs a disk
   sweep — not this skill: see
-  `sks-audit` references/host-health.md` for the
+  `sks-audit` `references/host-health.md` for the
   disk-cleanup remediation (it never touches jj or workspace state).
 
 ## Hard rules
@@ -165,7 +164,7 @@ dry-run one day before removal.
   `/tmp/wip*` scratch copies (the latter are manual — list, but never
   auto-`rm` without asking).
 - Parallel-stream chains → branch bookmarks on `origin`; cleared by forgetting
-  the bookmark plus `jj git fetch --prune` (step 3).
+  the bookmark plus a plain `jj git fetch` (step 3).
 - Plain-git repos (no `jj`) → `git worktree add` dirs instead of jj
   workspaces; same clean/dirty guard, reclaimed with `git worktree remove`
   after a one-day dry-run.
@@ -176,8 +175,9 @@ dry-run one day before removal.
   yourself after confirming it is the sibling skill dir, never the repo root.
 - A dirty workspace skipped by the guard means real WIP; surface it, do not
   force.
-- Remote-tracking bookmarks (`origin/...`) need `--prune` (step 3), not
-  `bookmark forget`, to clear.
+- Remote-tracking bookmarks (`origin/...`) are cleared by plain `jj git
+  fetch` (auto-prune on jj >= 0.43; `--prune` only on older builds), not
+  `bookmark forget`.
 - The canonical workspace (bare repo name, no dot/`-fix`) is never a candidate;
   don't fold the trunk working copy into GC (paths per
   `references/shikanime.md`).
@@ -283,8 +283,5 @@ Memory-less environments skip this section.
   merges).
 - `sks-triage` `references/notification-sweep.md` — the companion
   org-wide GitHub hygiene sweep.
-- `longhorn-volume-recovery` — the volume-side failure modes a
-  DiskPressure-blocked disk produces (salvage-orphan pins,
-  `LocalReplicaSchedulingFailure`).
 - `sks-audit` — disk-pressure remediation for fleet nodes
   and the runtime host; this skill never sweeps disks.

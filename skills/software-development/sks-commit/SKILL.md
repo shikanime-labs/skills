@@ -95,12 +95,12 @@ commit/merge:
   `Co-authored-by:` or repeated `Signed-off-by:`.
 - `Signed-off-by: <user>` only where a hook/ruleset requires DCO.
 - Never rely on GitHub's auto-concatenation of branch commits — pass it clean.
-  This is not hygiene: with the repo default
+  This is not hygiene. With the repo default
   `squash_merge_commit_message=COMMIT_MESSAGES`, GitHub rebuilds the trailer
-  block from the MERGING identity, so the branch commit's
-  `Co-authored-by: Automata` line is dropped and the approver is stamped as
-  BOTH `Signed-off-by` and `Co-authored-by` on the landed commit — the
-  approver ends up inside the author set of `main`, and a protected `main`
+  block from the MERGING identity and drops the branch commit's
+  `Co-authored-by: Automata` line. The approver lands as BOTH
+  `Signed-off-by` and `Co-authored-by` on the landed commit, so the approver
+  ends up inside the author set of `main`. A protected `main`
   (`non_fast_forward` + `required_linear_history`) can never be repaired.
   The PR
   body does not rescue it either (the setting reads commit messages, not the
@@ -174,7 +174,7 @@ commit only.
 
 ## Pitfalls
 
-- Ignoring a repo hook → local commit rejected; detect first.
+- Ignoring a repo hook causes a rejected local commit; detect first.
 
 - **`jj describe` takes no `-F`** — `jj describe -F <file>` is a usage
   error. Feed the file on stdin: `jj describe --stdin < <file>`. Write the
@@ -188,7 +188,7 @@ commit only.
 
 - Pushing a branch to the wrong remote — `origin` is the single push target.
 
-- Forgetting `jj bookmark track <branch> --remote=origin` → push fails.
+- Forgetting `jj bookmark track <branch> --remote=origin` makes push fail.
 
 - Trailing period / lowercase start in subject — imperative, capitalized.
 
@@ -233,29 +233,6 @@ commit only.
 jj log -1 --no-graph -T 'description' && jj status
 test "$(jj log -r @- --no-graph -T 'description.first_line().len()')" -le 72
 ```
-
-Catalog SKILL.md files are gated by `nix fmt` (MD013, 80 columns) — the
-exception to the never-format rule that `sks-edit` states for
-GitHub bodies. When an edit changes a line's length:
-
-- Rewrap the WHOLE paragraph in one pass, each line under 80 by character
-count. Moving the overflow one word onto the next line just relocates the
-MD013 violation; the gate reports only the first overlong line per run.
-- `--fail-on-change` reports a bare `formatting failures detected` with no
-file or line. Run `nix fmt <file>` per file and read the `rumdl-check` block
-for the `file:line:col` — it is the real message.
-- Hand-wrapping is for reverting to a known-good form only. For new text,
-run `nix fmt <file>` first and edit the result, so the gate is green before
-the commit rather than after three rounds.
-- Reverting a rule edit means restoring the ORIGINAL wrapping too: the bare
-form of a sentence was wrapped differently from its qualified form, and
-pasting the old words with the new line breaks fails the gate.
-
-Editing a plugin or script alongside the rule: a partial revert that removes
-a variable leaves its other uses behind — the diff shows the removal but the
-success path still names it. Run the runnable check against the LIVE store
-before pushing, with a case for every branch the revert touched; a passing
-lint does not catch a `NameError` on the hit path.
 
 ## See also
 

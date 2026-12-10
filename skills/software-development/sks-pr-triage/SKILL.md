@@ -41,15 +41,17 @@ scope, the default reviewer, and artifact language live there.
 - "Triage PR #N" — assign all empty, derivable fields on one PR.
 - "Requalify PR metadata" — new commits or a reconciliation moved the diff
   since triage; re-derive the labels (step 8).
-- A bug-labelled PR's fix cites no root cause → flag for `sks-investigate`
-  before approving.
+- A bug-labelled PR's fix citing no root cause gets flagged for
+  `sks-investigate` before approving.
 
 Prereqs: `gh` authed vs the canonical org repo; target it directly.
 
 Inputs: `N` PR number; `R`=`OWNER/REPO`, default cwd `origin`, must be under
 an org repo per `references/shikanime.md` else ask.
 
-## Fetch
+## Procedure
+
+### 1. Fetch
 
 ```bash
 gh pr view "$N" --repo "$R" --json number,title,body,labels,assignees,\
@@ -67,9 +69,12 @@ gh api repos/"$R"/assignees --jq '.[].login'
 
 ### 3. Decide (apply only if empty + value exists in repo)
 
-- **labels**: match title/body meaning to step-2 list (defect→`bug`,
-  capability→`enhancement`, docs→`documentation`); add area label from touched
-  paths only if it exists. Never invent; drop anything absent from the list.
+type and issue fields are issue-only — skip them on PRs.
+
+- **labels**: match title/body meaning to step-2 list (defect maps to `bug`,
+  capability to `enhancement`, docs to `documentation`); add area label from
+  touched paths only if it exists. Never invent; drop anything absent from
+  the list.
 
 - **assignee**: if none, the org default assignee
   (`references/shikanime.md`) when in the repo's eligible list, else
@@ -88,10 +93,10 @@ gh api repos/"$R"/assignees --jq '.[].login'
 
   This subcommand takes `--owner` + `--url`, NOT `-R`/`--repo`; a
   `--add-project` flag on `gh pr edit` does not exist. Board writes ride the
-  identity that owns project scope (`sks-sudo`), then set Status to the real
-  phase — a freshly opened PR with review requests is `In review`
-  (`gh project item-edit`, ids in `sks-project`). Then decide EVERY board
-  custom field from `gh project field-list <number> --owner <board-owner>`:
+  identity that owns project scope (`sks-sudo`). Then set Status to the real
+  phase (`gh project item-edit`, ids in `sks-project`). A freshly opened PR
+  with review requests is `In review`. Then decide EVERY board custom field
+  from `gh project field-list <number> --owner <board-owner>`:
   fill when derivable from the PR's content, skip with a named reason when
   human-owned (Size, Estimate, Target date) — decided, never silently
   dropped.
@@ -178,10 +183,10 @@ touch-ups: it drifts from the code.
 2. `gh api repos/"$R"/pulls/"$N"/files --jq '.[] |
    "\(.filename)\tadd=\(.additions)\tdel=\(.deletions)"'` — per-file counts.
 3. Re-check each body claim against the diff:
-   - **Claim absent from the diff** → delete it (e.g. "added
+   - **Claim absent from the diff**: delete it (e.g. "added
      `max-parallel: 2`" while `strategy`/`matrix` never changed).
    - **Real fix understated** (e.g. "typo hygiene" while the diff also
-     changes port `8080`→`9000`, the actual issue fix) → elevate it and link
+     changes port `8080`→`9000`, the actual issue fix): elevate it and link
      the issue (#M).
 4. `gh pr edit "$N" --repo "$R" --title "..." --body-file /tmp/pr_body.md`.
 

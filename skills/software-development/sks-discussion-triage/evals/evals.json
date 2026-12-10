@@ -84,7 +84,7 @@
       "assertions": [
         "Frontmatter parses as valid YAML.",
         "The 'name' field equals 'sks-discussion-triage'.",
-        "The body states discussions have no labels/assignees; triage is category + lifecycle routing.",
+        "The body states triage metadata is category + lifecycle only.",
         "The body stays GraphQL-only."
       ]
     }

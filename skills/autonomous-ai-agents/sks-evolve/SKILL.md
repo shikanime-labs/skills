@@ -96,8 +96,8 @@ semantics live in `references/loop.md`.
 - **Fan-out is not default.** Independent targets only (`sks-async`);
   interdependent targets go in one cycle, sequenced.
 - **A panel of clones is theater.** Two CLIs serving the same underlying
-  model agree for free; diversity counts only across vendors or model
-  families. With one model available, skip the panel and judge by
+  model agree for free; diversity counts only across vendors or model families.
+  With one model available, skip the panel and judge by
   measurements alone.
 - **Token efficiency cuts both ways.** Evolving must not cost more than it
   saves; skip a cycle whose harvest exceeds its expected gain.
@@ -116,7 +116,8 @@ and the issue ledger is discharged N of N.
 ## See also
 
 - `sks-selfupdate` / `sks-curate` — the batch shell and the rework pass; both
-  cover profiles alongside skills. - `sks-edit` SKILL.md —
-  skill authoring; profiles are authored and curated through `sks-curate`.
+  cover profiles alongside skills.
+- `sks-edit` SKILL.md — skill authoring; profiles are authored and curated
+  through `sks-curate`.
 - `sks-delegate` / `sks-async` / `sks-swarm` — divide-and-conquer fan-out.
 - `sks-adversarial` — the sandbox primitive the Measure panel fans out.

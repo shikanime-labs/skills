@@ -78,5 +78,5 @@ The ruleset sets `require_extra_approval_for_unattributed_changes`:
   explicit lease.
 - `required_signatures` does NOT block agent heads: the head may read
   `unknown_key`, GitHub re-signs the squash merge commit itself
-  (committer=GitHub → verified), which is how every landed agent PR
+  (committer=GitHub, so verified), which is how every landed agent PR
   there passed.

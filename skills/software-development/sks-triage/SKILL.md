@@ -84,16 +84,16 @@ verified-equivalent per-class probes and the issue-types 404 trap are in
 `references/gh-cli-mechanics.md`.
 
 A 404 from `orgs/<org>/issue-fields` or an empty `projects` listing is a
-visibility/scope artifact, never proof of absence: the endpoint answers
+visibility/scope artifact, never proof of absence. The endpoint answers
 404 to identities without org field visibility even where fields exist,
 and a scoped token may see no projects even when boards exist. Re-run
 that discovery under the identity with org visibility; when none is
 available, report the class as blocked, never absent. Known org
-reference ids are not live values, and a reference-required board
-(cpn → `Socle`) stays a required output — as a blocked/delegated entry —
-while the listing reads empty. Mechanics and per-org field sets live in
-`references/issue-fields.md`; write rules live in
-`references/triage-field-rules.md`.
+reference ids are not live values. A reference-required board
+such as the cloud-pi-native Socle stays a required output — as a
+blocked/delegated entry — while the listing reads empty. Mechanics and
+per-org field sets live in `references/issue-fields.md`; write rules live
+in `references/triage-field-rules.md`.
 
 ## When to Use
 
@@ -106,7 +106,7 @@ while the listing reads empty. Mechanics and per-org field sets live in
   per-kind skill's job — `sks-issue-triage`, `sks-pr-triage`,
   `sks-discussion-triage`; this skill owns the sweep over a repo, an org, or
   the notification queue.
-- Zero untriaged items found → report that and change nothing.
+- Zero untriaged items found: report that and change nothing.
 
 Not for: closing unworkable issues (`sks-issue-triage`), rewording a PR body
 (`sks-pr-triage`), assigning a milestone (`sks-plan` / `sks-milestone`),
@@ -135,9 +135,9 @@ diagnosing a defect
 
 Done when scope ∈ {org, repo, issue, pr}.
 
-- `ORG` alone → **org**.
-- `OWNER/REPO` → **repo**.
-- `N` → **item**; classify with one call:
+- `ORG` alone means **org**.
+- `OWNER/REPO` means **repo**.
+- `N` means **item**; classify with one call:
 
 ```bash
 kind=$(gh api "repos/$R/issues/$N" \
@@ -160,14 +160,14 @@ no-op. Closure-state probes live in `references/evidence-grounding.md`.
 
 ### 2. Enumerate the scope
 
-- **item** → skip to step 3.
-- **repo** → one paginated call, keeping only rows with gaps:
+- **item**: skip to step 3.
+- **repo**: one paginated call, keeping only rows with gaps:
 
 ```bash
 python <skill-dir>/scripts/scan-untriaged.py "$R"
 ```
 
-- **org** → enumerate repos (drop archived and empty), then scan each:
+- **org**: enumerate repos (drop archived and empty), then scan each:
 
 ```bash
 gh repo list "$ORG" --limit 200 \
@@ -188,49 +188,25 @@ items without exactly one tier.
 
 ### 2b. Issue sweep: staleness and silence detection
 
-Run on an org-scope pass, or on request. Read the open issues (PRs are a
-different surface — this step reads issues only) and record per item: repo,
-number, class, age. Classes: unlabeled or unassigned older than 48h (triage
-assigns every unassigned item the default participant); awaiting a first
-reply for 7+ days; duplicate clusters on the same root cause or object
-reference — never on title similarity alone, spot-check each cluster. Age
-gates apply to the LAST activity (`updatedAt`), never to `createdAt` alone.
+Read `references/issue-sweep.md` on an org-scope issue sweep, or on
+request. It reads open issues only (PRs are a different surface) and
+records repo, number, class, age per item. The invariants:
 
-A pattern spanning issues or repos becomes ONE summary issue in the repo
-where it belongs, linking its members — body shape per `sks-issue`. Field
-assignment is step 3, not a summary issue. The sweep closes nothing;
-answerable question comments route to `references/notification-sweep.md` rules.
-
-A verdict of "definition met" is still a report line awaiting the user's
-explicit close; state it as `close <N>` so the decision is one word. When
-the go-ahead comes, close with the evidence that decided it:
-
-- **Measure the claim live before closing.** A criterion that names CI
-  (`a green run after <date>`, `no longer failing continuously`) is
-  settled by reading the workflow's runs
-  (`repos/<R>/actions/workflows/<id>/runs`, filtered on the triggering
-  event), not by the ticket's narrative. Print the full window sorted
-  chronologically — a headline ratio (22 green / 14 red) reads as failure
-  while the ordered view shows every red was a per-item retry gone green
-  within the hour, and the current streak is what the criterion asks for.
-- **Close with a criteria table**: one row per criterion, met / not met,
-  and the measurement; the residual the ticket does *not* cover is a
-  separate line, never read as delivered. Then move the card — closing
-  an issue does not, per `references/project-v2-cards.md`.
-
-When asked what structure is still missing, answer with a measurement:
-count open issues citing another member by number and the milestone-less
-share. One or no citation among the residue is a set of independent
-units — say so and stop; never manufacture a grouping to give the report
-a finding. What stays actionable is a re-parenting onto an existing epic
-or a dependency edge the prose already states, both gated writes, never
-a new epic. Name each unwritten gap with the decision it needs (which
-milestone, which option) so the next message can be the answer — a gap
-called "actionable" without the write is an open promise read as done.
-
-Completion check: every non-archived repo scanned — `--limit 100` silently
-truncates bigger orgs, page with `--paginate` — and every actionable class
-recorded with its age.
+- It detects unlabeled, unanswered, and unassigned issues by age measured
+  on the LAST activity (`updatedAt`), never `createdAt` alone.
+- File one summary issue per systemic pattern in the owning repo (`sks-issue`
+  body shape). Field assignment routes to the per-item step (3), and the
+  sweep closes nothing.
+- Close discipline: report `close <N>` and wait for the user's explicit
+  go-ahead. `Measure the claim live before closing` (Pitfalls), then `Close
+  with a criteria table`.
+- Answer "what structure is still missing" with a measurement, and never
+  `manufacture a grouping` to give the report a finding. Name each
+  unwritten gap with the decision it needs: a gap called "actionable"
+  without the write is an open promise read as done.
+- Completion check: every non-archived repo scanned — page with
+  `--paginate`, because `--limit 100` silently truncates bigger orgs — and
+  every actionable class recorded with its age.
 
 ### 3. Per item: decide, apply, verify
 
@@ -312,10 +288,11 @@ over the current evidence, changing only fields whose derivation changed.
 Two rules distinguish it from fill:
 
 - **Never silent.** Every changed field posts a trail comment on the item —
-  field, old → new, and the evidence that forced it. Fill only adds;
-  requalification mutates metadata a reader may have relied on. The trail
-  comment also lists the fields deliberately kept unchanged with the
-  reason — a reader cannot distinguish "re-derived and kept" from "missed".
+  field, old value and new value, and the evidence that forced it. Fill
+  only adds; requalification mutates metadata a reader may have relied on.
+  The trail comment also lists the fields deliberately kept unchanged with
+  the reason — a reader cannot distinguish "re-derived and kept" from
+  "missed".
 
 - **State is a field too.** Study first; the verdict drives the acceptance
   ledger before any close. Ticks come only from verified evidence
@@ -329,13 +306,13 @@ Two rules distinguish it from fill:
     close reasons, blocked-by links and card moves belong to
     `sks-issue-triage`.
 
-- **Links move too.** The issue↔PR Development link is metadata like the
-  rest: requalification re-derives it from the current evidence — stale
-  link removed (`removeCloseIssueReferences`), missing link added
-  (`addCloseIssueReferences`), trail comment old → new. Mechanics in
-  `sks-pr-triage` step 5 and `references/issue.md`.
+- **Links move too.** The issue-to-PR Development link is metadata like
+  the rest: requalification re-derives it from the current evidence —
+  stale link removed (`removeCloseIssueReferences`), missing link added
+  (`addCloseIssueReferences`), trail comment naming the old and new value.
+  Mechanics in `sks-pr-triage` step 5 and `references/issue.md`.
 
-- **Report old → new.** Step 5 lists each requalified field with both
+- **Report old and new.** Step 5 lists each requalified field with both
   values and the evidence; items whose evidence did not move are reported
   as untouched no-ops.
 
@@ -360,8 +337,8 @@ playbook in `references/evidence-grounding.md` bind every requalification:
 ### 5. Report
 
 Done when every processed item has a read-back and every skipped item a
-reason. Report a table — item, kind, assigned (or requalified, old → new)
-fields, read-back evidence —
+reason. Report a table — item, kind, assigned (or requalified) fields with
+old and new values, read-back evidence —
 plus before/after untriaged counts, the untouched remainder when over CAP,
 and each failure with its reason. Never close anything during a sweep —
 closure is deliberate (`sks-issue-triage`).
@@ -374,13 +351,19 @@ under-reporting, and board-item truncation are catalogued in
 `references/triage.md` - read before a sweep, not after
 the first silent no-op.
 
-- **Checked task-list items are measured, not read.** Where an issue
-  or PR body carries a task list and a ticked item names CI, a
-  deployment, or a count, read that system live before issuing a
-  verdict — the ticket body is the claim, the workflow run list is the
-  evidence. Over a wide window a raw success ratio
-  understates a recovered queue; sort chronologically and name the last
-  failure and the streak since it.
+- **Checked task-list items are measured, not read — measure the claim
+  live before closing.** Where an issue or PR body carries a task list and
+  a ticked item names CI, a deployment, or a count, read that system live
+  before issuing a verdict — the ticket body is the claim, the workflow
+  run list is the evidence. A CI criterion (`a green run after <date>`,
+  `no longer failing continuously`) is settled by reading the workflow's
+  runs (`repos/<R>/actions/workflows/<id>/runs`, filtered on the
+  triggering event), not by the ticket's narrative. Print the full window
+  sorted chronologically: over a wide window a raw success ratio
+  (22 green / 14 red) reads as failure while the ordered view shows every
+  red was a per-item retry gone green within the hour, and the current
+  streak is what the criterion asks for — name the last failure and the
+  streak since it.
 - **Transport flakes are not failed writes.** When every `gh` call dies
   with `error connecting to api.github.com`, unset a stale `HTTPS_PROXY`
   first; a flake burst can hit only GraphQL while REST works. Retry with
@@ -412,18 +395,14 @@ gh api "repos/$R/issues/$N" --jq '{type: (.type.name // "-"),
 
 ## Memory loop
 
-In memory-equipped environments, close the loop around the report:
-`honcho_search "GitHub triage"` and `honcho_context` before reporting reuse
-recurring context (systemic findings already filed, items a previous run
-left pending on purpose); `honcho_conclude` after it records one line per
-durable lesson. Where the honcho tools are not loaded (automata), use the
-bridge script per the `honcho-memory-bridge` skill — `conclude` takes the
-text inline, never a file path. Memory-less environments skip this section.
+In memory-equipped environments, close the loop around the report: read
+`references/memory-loop.md` when honcho memory tools are loaded. Memory-less
+environments skip this section.
 
 ## See also
 
 - `sks-issue-triage` — deep single-issue flow, closure, transfer.
-- `sks-pr-triage` — deep single-PR flow, body↔diff reconciliation.
+- `sks-pr-triage` — deep single-PR flow, body and diff reconciliation.
 - `sks-discussion-triage` — discussions.
 - `sks-plan` / `sks-milestone` — milestone assignment and planning; triage
   never sets a milestone.

@@ -129,6 +129,8 @@ posting findings.
 - In jj workspaces `gh` can fail to resolve the repo; always pass `-R
   <org>/<repo>` to issue and PR queries. Report a failed or empty search;
   it never blocks the review.
+- Delegated review stalls or leaves an empty PENDING review: read
+  `references/execution-pitfalls.md`.
 
 ## Toolchain
 

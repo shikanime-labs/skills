@@ -248,7 +248,7 @@ For egress fixes, add a TLS probe as the acceptance evidence:
 HTTP status (even 404) proves 443 answers; connection-refused proves the
 fix did not land. A TLS `alert 80` after successful resolution is neither:
 it is SNI dispatch rejecting the name — egress proxies accept only their
-own ts.net names (see `tailscale-k8s-egress`) — report the SNI gap, not a
+own ts.net names — report the SNI gap, not a
 dead fix. Compare answered VIPs against the PR body's dry-run
 values but tolerate drift: a different ClusterIP than predicted is expected
 when the egress StatefulSet recreated (VIPs follow it); a pod IP

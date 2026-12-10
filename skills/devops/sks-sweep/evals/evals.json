@@ -21,9 +21,10 @@
       "prompt": "Our cleanup cron keeps reporting nothing to clean but I know there are stale branches.",
       "assertions": [
         "Body warns that a sweep reporting nothing can be a zeroed sweep, not a clean fleet",
-        "Body lists state files read as binary-decoded lines with a non-zero line-count assertion",
-        "Body names at least two gh CLI traps that silently empty results",
-        "Body requires run-time interpreter resolution instead of hardcoded /nix/store paths"
+        "`references/sweep-scripting.md` warns that a zeroed sweep looks like a green day — a sweep reporting nothing can be silently zeroed, not a clean fleet",
+        "`references/apply-pattern.md` requires state files read as binary-decoded lines with a non-zero line count assertion before classifying",
+        "`references/sweep-scripting.md` names gh CLI traps that silently empty results — `gh repo list --paginate` conflicts with a custom `--jq`, and `headRefNumber` is not a valid field",
+        "`references/sweep-scripting.md` requires run-time interpreter resolution instead of hardcoded `/nix/store/<hash>-env/bin/python3` paths that die once the store path is GC'd"
       ]
     },
     {
@@ -32,10 +33,10 @@
       "files": [],
       "prompt": "Set up a cron that deletes merged branches across the org.",
       "assertions": [
-        "Body requires classify-on-run-N as a dry-run before any destructive apply",
-        "Body requires re-validating each pending line against live state on the apply run",
-        "Body requires writing the apply log before the verify loop",
-        "Body requires rate-limit pacing for bulk API applies"
+        "`references/apply-pattern.md` requires classify-on-run-N as a dry-run: run N classifies, 'apply nothing', and the apply run acts",
+        "`references/apply-pattern.md` requires re-validating each pending line against live state on the apply run",
+        "`references/apply-pattern.md` requires writing the apply log BEFORE the verify loop",
+        "`references/apply-pattern.md` requires rate-limit pacing for bulk API applies: check '/rate_limit' first, pace per call"
       ]
     },
     {

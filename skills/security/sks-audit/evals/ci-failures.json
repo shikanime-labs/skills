@@ -17,7 +17,7 @@
       "id": 22,
       "expected_output": "A trivial CI yaml fix goes through the fastlane gate; bigger fixes stay open PRs and never wait on checks.",
       "files": [],
-      "prompt": "The devlib CI is red because of a typo in the workflow yaml â€” fix it and get it merged.",
+      "prompt": "The devlib CI is red because of a typo in the workflow yaml — fix it and get it merged.",
       "assertions": [
         "'CI failures'",
         "Body routes trivial CI fixes (yaml fix, action pin, typo) through the fastlane gate",
@@ -26,7 +26,7 @@
     },
     {
       "id": 23,
-      "expected_output": "Renovate PR checks are out of scope here â€” the skill routes them to the renovate sweep instead of filing them.",
+      "expected_output": "Renovate PR checks are out of scope here — the skill routes them to the renovate sweep instead of filing them.",
       "files": [],
       "prompt": "Sweep CI failures including all the renovate dependency PR checks.",
       "assertions": [

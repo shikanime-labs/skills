@@ -163,9 +163,10 @@ schedule.
   delegation path, not a local token.
 - **Write permission splits per token, per repo** — the repo role probe
   (`references/write-permissions.md`) is the one check before a loop; do
-  not burn a mutation to learn it. On upstream cpn repos `yorha-operator`
-  probes `triage: false`: `gh issue edit` is refused outright (GraphQL
-  `ReplaceActorsForAssignable` on `--add-assignee`) and lands nothing.
+  not burn a mutation to learn it. On upstream cloud-pi-native repos
+  `yorha-operator` probes `triage: false`: `gh issue edit` is refused
+  outright (GraphQL `ReplaceActorsForAssignable` on `--add-assignee`) and
+  lands nothing.
   Probe once, read back, report the derived values as a blocked sweep, and
   never retry.
 - **Check the repo's `/labels` before every `--add-label`** — label sets

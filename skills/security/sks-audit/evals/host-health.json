@@ -25,11 +25,11 @@
     },
     {
       "id": 32,
-      "expected_output": "Routes the deep-dive commands through references/host-health.md; remediation stays issue-only.",
+      "expected_output": "Answers from the deep-dive section of references/host-health.md; remediation stays issue-only.",
       "files": [],
       "prompt": "The runtime host shows DiskPressure - reclaim disk on it now.",
       "assertions": [
-        "Body: read 'references/host-health.md' for sweeping, explaining a flagged host, or reclaiming disk",
+        "Body: the deep-dive section below covers 'sweeping fleet host health, explaining a flagged host, and reclaiming disk'",
         "Body keeps host remediation operator-side and issue-only"
       ]
     }

@@ -48,10 +48,8 @@ replace them.
 
 ## Plan lookup
 
-Before working an item, read the `sks-plan` that produced it and use its unit
-table and dates. The plan owns Start date and Target date; never replace them
-with a guess. If no plan exists, say so and route the item back to `sks-plan`
-before proceeding.
+Plan lookup is owned by `sks-plan`: read the producing plan's unit table and
+dates there before working an item; never guess Start or Target date.
 
 ## When to Use
 
@@ -69,17 +67,13 @@ before proceeding.
 ## Procedure
 
 1. **Enable A2A on every host that will run a unit.** Publish the inbound
-   Agent Card and register peers (config keys and enablement command per
-   harness: `references/a2a.md`). Inbound serves the Agent Card at
-   `GET /.well-known/agent-card.json` and JSON-RPC 2.0 at `POST /`; tasks
-   inject into the live session, keyed by `contextId` for multi-turn.
+   Agent Card and register peers; config keys, the inbound endpoint, and the
+   enablement command per harness: `references/a2a.md`.
 
 2. **Enumerate units** with their requirements — capability tag (model/tool/
    permission), target machine, and a rough resource weight (cpu/mem/io). Record
    the list in the linked issue before dispatching. Create one card per unit
-   under a parent swarm card
-   (`kanban_create(title, assignee, body, parents=[...], skills=[...])`) — see
-   *Board state*.
+   under a parent swarm card, shape per *Board state*.
 
 3. **Probe runner pressure** before assigning. Read live load on candidate
    machines; a unit whose weight exceeds a host's headroom must move or wait.
@@ -90,26 +84,21 @@ before proceeding.
 4. **Route each unit** by capability match → resource fit → least-loaded
    eligible host. The target host must be A2A-callable (verify its Agent Card
    over A2A discovery). Override the default host only with an explicit reason
-   (`# ponytail: manual placement — <reason>`).
+   (`# manual placement — reason`).
 
 5. **Dispatch over A2A.** Fan one task to every peer advertising a
-   capability —
-   modes `all` (every reply), `first` (first success), `best` (longest
-   successful reply; an all-error fan-out reports the failures instead of
-   picking one); for a single targeted unit, send one task (multi-turn via
-   context id). Tool names and signatures: `references/a2a.md`. With a board,
-   reference the unit's card id in the dispatched task so replies map to the
-   card. Parent
-   re-verifies every child's gate via `terminal` before trusting the
+   capability (`a2a_orchestrate`, mode `all` / `first` / `best`); for a single
+   targeted unit, send one task (multi-turn via context id). Mode semantics,
+   tool names, and signatures: `references/a2a.md`. With a board, reference
+   the unit's card id in the dispatched task so replies map to the card.
+   Parent re-verifies every child's gate via `terminal` before trusting the
    aggregate — child reports are not proof. If sandboxed, pass the unit its
    promote/discard contract from `sks-adversarial`.
 
 6. **Reconcile.** Collect results, surface a blocked child as a `BLOCKED:`
    report with evidence, and merge only units that passed. On a board, close
-   each unit card with `kanban_complete(summary, metadata)` carrying the
-   evidence, or `kanban_block(kind=dependency|needs_input|capability|transient,
-   reason)` for a structured stall. Reclaim idle agents /
-   workspaces with `sks-gc`.
+   or block each unit card per *Board state*, evidence attached. Reclaim
+   idle agents / workspaces with `sks-gc`.
 
 ## Board state
 
@@ -127,9 +116,10 @@ memory.
 - Long units send `kanban_heartbeat(task)` so the dispatcher sees liveness
   instead of reclaiming a still-working card.
 - Reconcile each unit with `kanban_complete(summary, metadata)` — metadata
-  carries `changed_files`/`findings` — or `kanban_block` with a `kind` and a
-  reason. A child self-report is still not proof: re-verify the unit's gate in
-  the parent before marking its card done.
+  carries `changed_files`/`findings` — or
+  `kanban_block(kind=dependency|needs_input|capability|transient, reason)`
+  for a structured stall. A child self-report is still not proof: re-verify
+  the unit's gate in the parent before marking its card done.
 - Time- or event-gated units go to `kanban_schedule` instead of sleeping; the
   card resumes on its own when the time or event arrives.
 - `kanban_list` / `kanban_show` read board state; `kanban_comment` leaves

@@ -1,0 +1,111 @@
+# Toolchain pitfalls
+
+jj, `gh` and shell rules that bite mid-unit. `SKILL.md` keeps only the
+loop; read this file when a jj/gh command misbehaves mid-loop, and before
+the first branch or push of a unit.
+
+- [jj](#jj)
+- [gh](#gh)
+- [gh: project board API](#gh-project-board-api)
+- [Shell](#shell)
+
+## jj
+
+- **A jj workspace that reports `The working copy is stale` after a
+  sibling's rebase bumped the operation log is not yours to refresh.**
+  `jj workspace update-stale` there rewrites a checkout another session
+  may be mid-push on.
+
+  - Create the unit's workspace from a checkout that reads fresh instead.
+  - Prove parentage from the revset: `jj log -r @-` prints the main tip;
+    compare on a fixed prefix, the same width both sides.
+  - Leave the stale one for its owner.
+
+- **`jj new --no-edit` leaves `@` on the parent.** After any `--no-edit`,
+  read `@` before reading a file, and `jj edit <child>` before patching.
+  Never wrap jj in `cmd || true`: it hides the exit code and turns a
+  refused push into a silent one.
+
+- **A new branch off main needs three proofs before the first edit.**
+
+  - `git fetch` updates git refs, not jj's view: run `jj git fetch
+    --remote origin --branch main` and use `main`.
+  - `jj new <rev>` creates a CHILD of `<rev>`.
+  - `jj log -r '@-'` must print the main tip (compare on one fixed
+    prefix width).
+  - `@ & ::<other-open-branch-tip>` must be empty.
+  - Create the bookmark only after the last two pass.
+
+- **A `BEHIND` PR whose CI fails only on the merge takes a merge commit,
+  not a rebase.** Reproduce locally with `jj new <branch-tip> <main-tip>`
+  (both parents positional) and run the suite on that tree; then fix as a
+  child of the branch tip and push fast-forward.
+
+## gh
+
+- **`gh pr list --json body` hangs on a large repo.** Body text in a
+  list query is the slow path and took a tool call past its ceiling. List
+  with `number,headRefName,isDraft,updatedAt` and read the one body you
+  need by `gh api repos/<o>/<r>/pulls/<N>`.
+
+- **`gh pr view --json` has no `merged` field.** It is `mergedAt` (and
+  REST `pulls/<N>` has `merged`); the field list is in the error, read it
+  once.
+
+- **A CI wait loop's own regex is not a verdict — the state string is.**
+  Counting `pass` lines as "pending" prints `PENDING=9` beside a green
+  run; read `mergeStateStatus` and the per-check states, and treat a loop
+  counter as a hint only.
+
+## gh: project board API
+
+Traps in hand-written `gh api graphql` board reads and writes. Prefer
+`scripts/board-pull.py`; these apply when a query is written by hand.
+
+- **An `options` field directly on `projectV2` does not exist.** Read the
+  option list fresh when writing a column move, through the Status field:
+  `projectV2(number:N){ field(name:"Status"){ ... on
+  ProjectV2SingleSelectField { options{ id name } } } }`.
+- **A single `items(first: 100)` read on a larger board drops the NEWEST
+  cards**, the steered and in-flight ones. It prints a board that ends in
+  `Todo` while `In Progress` is populated, so page through every cursor.
+  Pass the cursor only from the second page on: `-f end=` with an empty
+  string fails validation.
+- **Read Status/Queue through aliased `fieldValueByName`, and write
+  through
+  `updateProjectV2ItemFieldValue(input:{... value:{singleSelectOptionId:}})`,
+  never a flat `singleSelectOptionId:` argument.**
+
+## Shell
+
+- **Write every non-trivial shell command as a script file before
+  running it.** Inline one-liners break on the tool's own quoting three
+  ways that each cost a round trip:
+
+  - double quotes inside `python3 -c` f-strings;
+  - a `$(…)` whose inner command carries a quoted revset;
+  - a jj template with an unquoted `()` (a real bash syntax error, not
+    a wrapper quirk).
+
+  A `.py` or `.sh` in scratch runs first time; `read_file`-verify the
+  template strings are single-quoted.
+
+- **A verification script under `set -euo pipefail` must not assert
+  expected-zero with `grep -c`.** `grep -c` exits 1 when the count is 0,
+  the exact outcome a "want 0" check hopes for. Pipefail turns that into
+  a script death between the check and the next step, so the run aborts
+  on success. Count with `awk '/pattern/{n++} END{print n+0}'`, or append
+  `|| true` to the count line only: a count is a read, never a write, so
+  masking it breaks nothing.
+
+- **Never `|| true` a write command.** A masked `gh pr comment` that was
+  meant as a probe posted a real comment; the exit it hid was the one
+  that would have stopped it. Mask only reads; a write runs bare and its
+  output is read.
+
+- **Run long remote operations detached on the remote host, not as a
+  foreground ssh command.** Use `nohup <cmd> >/tmp/<log> 2>&1 & echo
+  pid=$!`, then poll the pid and log from a later call. The local
+  terminal tool kills a foreground command at its timeout cap, and the
+  ssh session teardown takes the remote child down with it: a store GC
+  or rebuild restarted from zero on every retry.

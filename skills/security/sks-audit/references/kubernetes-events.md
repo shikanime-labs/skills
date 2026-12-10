@@ -13,8 +13,8 @@ the event object rotates, so `count` is current pressure rather than lifetime
 totals; cluster-level failures (node down, storage recovery, volume trouble)
 are issue-only, never a PR from an audit run.
 
-Deep-dive commands: read `references/kubernetes-events.md`
-when harvesting warning events fleet-wide.
+Deep-dive commands: the deep-dive section below covers harvesting warning events
+fleet-wide.
 
 ## Kubernetes Warning Events (deep dive)
 

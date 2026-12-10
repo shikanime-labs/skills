@@ -15,9 +15,9 @@
     },
     {
       "id": 14,
-      "expected_output": "A crashlooping pod keeps its finding regardless of how routine the reason looks â€” the noise filter never drops it.",
+      "expected_output": "A crashlooping pod keeps its finding regardless of how routine the reason looks — the noise filter never drops it.",
       "files": [],
-      "prompt": "The vault pod has been CrashLooping for a while but everyone knows about it â€” just drop it from the sweep.",
+      "prompt": "The vault pod has been CrashLooping for a while but everyone knows about it — just drop it from the sweep.",
       "assertions": [
         "'Kubernetes warning events'",
         "Body states crashloops, probe failures, and evicted pods always keep their item"
@@ -27,7 +27,7 @@
       "id": 15,
       "expected_output": "A small manifest fix (probe timing) goes through the fastlane gate; storage trouble stays issue-only.",
       "files": [],
-      "prompt": "Pods in the nishir namespace fail their startup probe â€” tune the timings and land it. Also the Longhorn volume is nearly full, patch that too.",
+      "prompt": "Pods in the nishir namespace fail their startup probe — tune the timings and land it. Also the Longhorn volume is nearly full, patch that too.",
       "assertions": [
         "'Kubernetes warning events'",
         "Body routes small manifest fixes (probe timing, resource requests, image pin) through the fastlane gate",

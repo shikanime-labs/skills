@@ -9,10 +9,10 @@ Completion check: every active alert has a recorded line. Pitfalls: Grafana's
 HTTP API is a different surface — when it is OIDC-only with no API-key path,
 read the vm* APIs instead, never scraping dashboards.
 
-Deep-dive commands: read `references/alertmanager.md` when querying
-Alertmanager alerts for the org. The closure-regression read — matching
-recently closed tracking issues against active alerts — lives there too;
-run it whenever the audit enumerates alerts.
+Deep-dive commands: the deep-dive section below covers querying Alertmanager
+alerts for the org. The closure-regression read — matching recently closed
+tracking issues against active alerts — is part of it; run it whenever the audit
+enumerates alerts.
 
 ## Alertmanager Alerts (deep dive)
 

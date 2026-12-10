@@ -9,8 +9,8 @@ script or read misbehaves (proxy pins, dead vantages, DNS).
   harmless). With any proxy env set, kubectl against `*.ts.net` dies
   with a misleading `no A record for …ts.net` unless
   `NO_PROXY="127.0.0.1,localhost,.ts.net,100.64.0.0/10"`. If egress or
-  DNS actually dies, diagnose the resolver leg node-side per
-  `tailscale-k8s-egress` — do not resurrect scratch proxies.
+  DNS actually dies, diagnose the resolver leg on the node itself —
+  never from the cluster, and never by resurrecting a scratch proxy.
 
 - Alertmanager and vmselect reads through the kubectl svc-proxy are dead
   on this fleet (`services/proxy` Forbidden, `:8481` proxy BadRequest);

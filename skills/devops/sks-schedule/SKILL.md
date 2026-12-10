@@ -179,8 +179,8 @@ reports outcomes.
 Read the store back and confirm the exact fields after any mutation:
 
 ```python
-import json
-jobs = json.load(open('/var/lib/hermes/.hermes/cron/jobs.json'))
+import json, os
+jobs = json.load(open(os.path.expanduser('~/.hermes/cron/jobs.json')))
 if isinstance(jobs, dict): jobs = jobs.get('jobs', jobs)
 for j in sorted(jobs, key=lambda x: x.get('name') or ''):
     print(j['id'], j.get('name'), j.get('enabled_toolsets'), j.get('continuity'))

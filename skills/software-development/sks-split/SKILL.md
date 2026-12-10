@@ -59,7 +59,8 @@ already know is single (`sks-delegate`).
    checkout `git log origin/main..<branch> --oneline` and
    `git diff --stat`) and list each responsibility as a unit: its files,
    and what it is for. A unit that exists only to serve another unit is not
-   a unit.
+   a unit. Tests bundled with the code they test belong to the same unit,
+   not a separate one.
 
 2. **Dependency-test every pair.** For each unit pair A/B ask: does B's diff
    compile or make sense without A's files? Map the answer to a shape:
@@ -99,9 +100,9 @@ already know is single (`sks-delegate`).
    After a `--parallel` split both siblings are ancestors of `@`; give each
    its own bookmark and land as independent PRs.
 
-   Git-only form: for a new file, take the full file from the mixed branch
-   and script the removal of every other unit's block per sibling — assert
-   each dropped block exists before removing it, and that the kept unit's
+   Git-only form: for a new file, take the full file from the mixed branch.
+   Script the removal of every other unit's block per sibling. Assert each
+   dropped block existed before removing it, and that the kept unit's
    marker is absent in the other sibling's variant afterwards. When units
    interleave across hunks of an EXISTING file, do hunk surgery instead:
    classify the hunks of `git diff <base> -- <changed files>` by a per-unit

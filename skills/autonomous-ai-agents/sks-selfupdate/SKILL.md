@@ -110,10 +110,6 @@ when the user named one.
 - **Resync is only meaningful after landing.** Installing a branch's skill
   into local agents before the PR merges loads un-reviewed content. Land
   first, resync second.
-- **Manual acceptance after deployment.** Green merge + successful resync is
-  not the end state. Surface the deployed change (the stored body) and wait
-  for explicit user acceptance before reporting the update complete;
-  automated gates cannot confirm the change behaves as asked.
 - **Audit drives the pass, not taste.** Curate what the audit flags; leave
   healthy skills untouched so the full pass stays a small, reviewable diff
   rather than a rewrite of everything.
@@ -135,4 +131,5 @@ silently skip. After a curation wave lands, run the board audit once
 - `sks-dev` — the shipping loop (step 4).
 - `sks-delegate`, `sks-commit`, `sks-pr`, `sks-land` — the pieces of
   step 4.
-- `hermes-agent` — local agent configuration and skills management.
+- Hermes docs (<https://hermes-agent.nousresearch.com/docs>) — local agent
+  configuration and skills management.

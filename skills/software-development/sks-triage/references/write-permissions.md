@@ -79,7 +79,8 @@ The probe (2026-11-01) returned `triage: false` on EVERY cloud-pi-native
 repo the sweep touched (socle, console, documentation, helm-charts,
 adr-cpin, prototype-cpin, cct-cloud-native, mock-signature-image,
 console_create_user, formation-cpin-gestion-secret) — not just the
-shikanime-labs mirrors. The whole cpn sweep is a blocked report:
-enumerate + probe once per repo, do not burn one failed write per class.
+shikanime-labs mirrors. The whole cloud-pi-native sweep is a blocked
+report: enumerate + probe once per repo, do not burn one failed write
+per class.
 shikanime-labs/studio repos all returned `triage: true, admin: false` in
 that round.

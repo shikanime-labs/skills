@@ -32,7 +32,7 @@ Track issues and PRs on the org's Projects V2 boards (the board owner —
 user, org, or team — is an org fact; for shikanime, read
 `references/shikanime.md`, for cloud-pi-native,
 `references/cloud-pi-native.md`). `sks-project`
-owns a dedicated board per catalog — reuse a
+owns a dedicated board per family — reuse a
 pertinent existing board when one covers the context, provision a new one
 when none does. Status is the real phase of the work: advanced once per
 transition, reset on reversal, never guessed from stale output — re-read the
@@ -198,9 +198,10 @@ The printed status equals the intended column, or the move did not happen.
 
 ## Pitfalls
 
-- **`gh project list --org` is not a flag** — the boards belong to the org's
-  board-owner user (an org fact, per `references/shikanime.md`); pass
-  `--owner <board-owner>`. The orgs themselves own no boards.
+- **`gh project list --org` is not a flag** — pass `--owner
+  <board-owner>`: shikanime family boards live on the board-owner user;
+  org-owned boards exist per the org reference
+  (`references/shikanime.md`).
 
 - **Board must match the unit's family.** A card on another family's board
   is misfiled: resolve again, then `item-delete` + re-add if wrong.

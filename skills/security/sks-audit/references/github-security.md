@@ -17,8 +17,8 @@ or security-manager access mean the pair is unreadable for this run.
 Repository-admin access alone does not authorize the organization
 endpoint. Record the pair as unreadable, never as zero alerts.
 
-Deep-dive commands: read `references/github-security.md` when
-alert feeds return 404/403 or org and repo counts disagree.
+Deep-dive commands: the deep-dive section below covers alert feeds that return
+404/403 and org and repo counts that disagree.
 
 ## GitHub Security Alerts (deep dive)
 

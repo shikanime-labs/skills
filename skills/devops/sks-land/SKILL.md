@@ -20,7 +20,7 @@ metadata:
       - sks-issue
       - sks-review
       - sks-context
-      - sks-project-cards
+      - sks-project
 platforms:
   - linux
   - macos
@@ -245,7 +245,7 @@ route.
    A card whose linked issue stays open is HELD at `In progress`, not
    flipped — `Done` over an open issue is a false report. Probe
    membership with `--json projectItems`, never sunset `projectCards`
-   (`sks-project-cards`).
+   (`references/ledger-and-board.md`; card mechanics in `sks-project`).
 
 5. Rebase downstream: if other PRs sit on top of the merged branch, rebase them
    onto the new `main` (`jj rebase -d main`).
@@ -390,7 +390,6 @@ repo (Gate 5 flips, SonarQube gate, French post-merge rationale).
 - `sks-investigate` — root-cause research before any fix.
 - `sks-commit`, `sks-pr` — the conventions Gate 5 enforces before merge.
 - `sks-pr-ready` — the draft→ready flip that precedes the human approval.
-- `sks-project-cards` — card Status flips, including the
-  `gh project item-edit` CLI path and the multi-status-field flip (boards
-  carrying both Status and Queue need both flipped on landing).
+- `sks-project` — card Status flips and the `gh project item-edit` CLI path;
+  boards carrying both Status and Queue need both flipped on landing.
 - `sks-report` — the landing report block, after user confirmation.

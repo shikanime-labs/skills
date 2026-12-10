@@ -17,6 +17,21 @@ ledger criterion. Learned refining shikanime-labs/manifests audit-gap issues.
   config artifact exists" is never the evidence; prove it arrives at the
   scrape.
 
+## Metric-absence claims
+
+- Body claims "no metric exposes X" citing a probe (`metric_Y returns no series
+  from vmselect`) — the probe name is as much a hypothesis as the claim. Census
+  the vendor's metrics doc for the actual family name before accepting the
+  absence: filers probe plausible-sounding names (`longhorn_disk_state` when the
+  real metric is `longhorn_disk_status`) and a wrong-name query silently
+  "verifies" absence. Then read the exporter's collector source at the fleet's
+  exact version: which CR field the loop iterates decides whether the metric
+  covers the broken case (iterating `spec.disks` and merging status emits a
+  zero-valued series for a never-registered disk; iterating `status.*` alone
+  does not). If a sibling metric from the same scrape already lands in vmselect
+  and the scrape config has no relabel filtering, absence of the series is
+  disproven without a live query.
+
 ## Resolver probes
 
 - Body's probe is `resolvectl query <domain>` — resolved answers from cache

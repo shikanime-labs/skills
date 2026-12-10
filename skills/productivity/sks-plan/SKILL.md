@@ -52,7 +52,7 @@ dispatcher drives.
   and fill the milestone.
 - An RFC just converged (`sks-discussion`) and its direction needs units.
 - A single unit that wants a plan — same plane, no decomposition or new
-  milestone; converge → issue → board → `sks-dev`.
+  milestone; converge, then issue, then board, then `sks-dev`.
 - Not for minting the nixpkgs-release milestone plane across repos — that
   is `sks-milestone`; this skill fills a milestone with units, that one
   owns the release calendar.
@@ -60,7 +60,7 @@ dispatcher drives.
 ## Procedure
 
 For a single unit, steps 3–4 collapse to the one unit and step 5 creates no
-new milestone; triage → converge → issue → board still apply.
+new milestone; triage, then converge, then issue, then board still apply.
 
 1. **Triage the target first if not done.** Before cutting units, run
    `sks-triage` on the target repo or org unless its scan already reports
@@ -176,7 +176,8 @@ new milestone; triage → converge → issue → board still apply.
 
    Firing the approved batch: `gh issue create` differs from `gh issue
    edit` in two ways that abort the whole batch call — the assignee flag is
-   `--assignee` (`--add-assignee` is edit-only → "unknown flag"), and
+   `--assignee` (`--add-assignee` is edit-only and errors "unknown
+   flag"), and
    create accepts no `--json`/`--jq`; the new issue URL prints to stdout,
    parse it there. Dependencies ride creation itself via `--blocked-by`,
    so open the chain in dependency order in one pass instead of a second
@@ -185,20 +186,14 @@ new milestone; triage → converge → issue → board still apply.
 7. **Board the set** (`sks-project`): every card Status `Ready` on the
    family board — the board is what `sks-iterate` reads; no board, no
    loop. Probe the board owner live before filing: `gh project list
-   --owner shikanime-labs` lists the org-owned family boards (infra/fleet/
-   manifests domain → `Nishir`; agent/AI domain → `Automata`) — file infra
-   units on the org-owned domain board. Their Status vocabulary is
-   `Todo` / `In Progress` / `Done`; resolve option ids at runtime with
-   `gh project field-list`. `gh project item-add` + `item-edit` work for
-   these boards even when a metadata probe reports "no accessible projects
-   (needs project scope)" — that probe uses a different auth path and its
-   empty result is not a gate. An infra board may also carry a `Queue`
-   single-select (Ready to land / In review / Blocked / Draft) beside
-   Status: a freshly triaged card is Status `Todo` with Queue UNSET — do
-   not park new units in `Draft`. `gh project item-edit` can set a Queue
-   value but never clear one; clearing needs GraphQL
-   `clearProjectV2ItemFieldValue` with `projectId` = the PROJECT node id
-   and `itemId` = the ITEM id — swapping the two fails NOT_FOUND.
+   --owner <org>` lists the org-owned family boards; file each unit on
+   the board owning its domain. Resolve Status option ids at runtime
+   with `gh project field-list`. `gh project item-add` + `item-edit`
+   work for org boards even when a metadata probe reports "no accessible
+   projects (needs project scope)" — that probe uses a different auth
+   path and its empty result is not a gate. When boarding into a
+   shikanime-labs board, read `references/shikanime.md`: it carries the
+   board split, the Status vocabulary, and the Queue field rules.
 
 8. **Project onto the kanban board.** One card per unit:
    `kanban_create(title, assignee, body, parents, priority, skills)` with
@@ -210,15 +205,10 @@ new milestone; triage → converge → issue → board still apply.
    auto-promotes to `ready` only when every parent is done; the dispatcher
    then claims it and spawns the assigned profile in an isolated
    workspace. Time-gated units are parked with `kanban_schedule` against
-   their Start date instead of being claimed early. Worker lifecycle on
-   the unit: `kanban_heartbeat(task)` on long runs, `kanban_comment` for
-   durable notes across runs, `kanban_complete(summary, metadata)` only as
-   a verified handoff — a child self-report is never proof — and
-   `kanban_block(kind, reason)` (`dependency` / `needs_input` /
-   `capability` / `transient`) on a structured stall. Read board state
-   with `kanban_list` / `kanban_show`; the spawned worker receives
-   `HERMES_KANBAN_TASK`. No kanban in the harness → degrade gracefully:
-   the GitHub board and issue ledger stay the state, record the no-op.
+   their Start date instead of being claimed early. Worker lifecycle: see
+   `sks-iterate` Durable pull. Read board state with `kanban_list` /
+   `kanban_show`. No kanban in the harness: degrade gracefully — the
+   GitHub board and issue ledger stay the state, record the no-op.
 
 9. **Close the planning loop** with the report block (`sks-report`) and
    hand execution to `sks-iterate`.
@@ -244,7 +234,7 @@ new milestone; triage → converge → issue → board still apply.
 - **Inventing a due date.** The milestone carries a date only when a real
   deadline exists; an empty field is honest.
 - **Epic bodies restate the work set.** When units hang off a parent
-  epic, its body and Références carry only non-sub-ticket context; the
+  epic, its body and links carry only non-sub-ticket context; the
   sub-issue tree is the work set. A second in-body ticket list drifts the
   day an external actor attaches or detaches a unit.
 - **Shared trackers mutate between reads.** Re-read the linkage set

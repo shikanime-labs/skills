@@ -86,8 +86,7 @@ skips draft PRs in `machines`, so a stalled draft is readied (`gh pr ready
 ## Renovate Fleet Pass — Landing Mechanics
 
 Fleet-specific detail for the daily renovate landing pass across
-`shikanime-labs`, `shikanime-studio`, and `cloud-pi-native`. Load alongside
-`renovate.md`.
+`shikanime-labs`, `shikanime-studio`, and `cloud-pi-native`.
 
 ### Judging green with `gh pr checks`
 

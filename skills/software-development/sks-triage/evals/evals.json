@@ -11,7 +11,7 @@
         "Body caps the number of items touched per sweep and reports the untouched remainder",
         "Body verifies each item by re-reading it after applying",
         "Body forbids closing items during a sweep",
-        "Body contains 'Report the gap; never rewrite the body during a sweep.' and audits an empty or missing issue body per sks-issue-triage step 3"
+        "references/triage.md states: Report the gap; never rewrite the body during a sweep"
       ]
     },
     {
@@ -80,7 +80,7 @@
       "assertions": [
         "Body treats the org issue-fields 404 as a visibility/scope artifact, never proof of absence",
         "Body instructs re-running discovery under the identity with org visibility and reporting the class as blocked when no such identity is available",
-        "Body keeps a reference-required board such as the cpn Socle as a required output even while the listing reads empty",
+        "Body keeps a reference-required board such as the cloud-pi-native Socle as a required output even while the listing reads empty",
         "Body points to references/issue-fields.md and references/triage-field-rules.md for mechanics"
       ]
     }

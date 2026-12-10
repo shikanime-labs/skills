@@ -14,7 +14,4 @@ trailer text and mechanics.
 
 Default tap for resync: `shikanime-labs/skills`.
 
-- Working doctrine: long-term solutions over short-term fixes — fix the root
-  cause, never land a tactical patch that accrues debt. No hard SLA
-  constraints: correctness and durability outrank turnaround time; take the
-  time to do it properly.
+- Working doctrine: see `sks-context` `references/org-scope.md`.

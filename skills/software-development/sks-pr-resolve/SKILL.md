@@ -34,8 +34,8 @@ Reconcile a PR: enumerate review
 conversations, check the linked issue DoD ledger, report approval/CI. **Never
 lands the PR** — that is `sks-land`.
 
-For org-specific conventions (repo scope, self-approval quirks, merge-queue
-workflow ids), read `references/shikanime.md` when operating in a shikanime
+For org-specific conventions (repo scope, self-approval quirks), read
+`references/shikanime.md` when operating in a shikanime
 org.
 
 ## When to Use
@@ -62,7 +62,7 @@ the moved base, keep both sides' intent, and re-push. Re-run this gate until
 `mergeable` = `MERGEABLE` before reconciling threads — a conflicted diff makes
 every downstream check ambiguous.
 
-### Gate 2 — DoD ledger
+### Gate 2 — Definition-of-Done (DoD) ledger
 
 Criteria = the `- [ ]` tasklist in the linked issue body (see `sks-issue`);
 verify each against diff/CI.
@@ -112,7 +112,7 @@ from submitted reviews, not thread state. Org approver and command live in
     in the PR workspace, `jj describe -m "<same subject>"` (re-signs,
     re-points the bookmark), re-push, re-review the new head. A lint check
     failing on commit metadata (e.g. commitlint `body-max-line-length`
-    after enforcement recently landed on `main`) is code-caused history,
+    after enforcement landed on `main`) is code-caused history,
     not flake or infra: rewrap the offending commit bodies (`jj describe`
     re-signs and re-points the bookmark, or `git commit --amend`/rebase
     per body), re-push, re-query checks. No re-run helps; find the
@@ -187,8 +187,8 @@ merge, but e2e validation driven on the branch:
    - FAIL → block the landing, report the failure + logs; do not check boxes
      or resolve threads silently.
 
-Workflow id and impact rules per org: `references/shikanime.md` /
-`references/cloud-pi-native.md` as applicable.
+Workflow id and impact rules: `references/cloud-pi-native.md` where
+applicable.
 
 ## Output
 

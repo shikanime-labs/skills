@@ -165,7 +165,7 @@ section.
   family map or the coordination ladder.
 - `sks-repo` — new-repo bootstrap; flips the wiki flag and records the
   Home-in-UI step.
-- `sks-issue` / `sks-pr` — code changes still go through issue → PR; the
-  wiki documents the result.
+- `sks-issue` / `sks-pr` — code changes still go through issue, then PR;
+  the wiki documents the result.
 - `sks-async` — fan-out mechanics; its per-repo technical detail belongs in
   each repo's `docs/` under this skill, with the wiki as an index.

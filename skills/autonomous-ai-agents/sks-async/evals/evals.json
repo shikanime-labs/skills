@@ -57,7 +57,7 @@
       "id": 5,
       "expected_output": "The skill does not claim to be the cloud-pi-native sks-async twin; it stays scoped to shikanime jj parallel streams.",
       "files": [],
-      "prompt": "Use sks-async to fan out my cloud-pi-native console module migration in parallel in parallel across the console repo.",
+      "prompt": "Use sks-async to fan out my cloud-pi-native console module migration in parallel across the console repo.",
       "assertions": [
         "Frontmatter 'name' equals the directory basename 'sks-async'"
       ]

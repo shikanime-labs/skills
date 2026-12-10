@@ -103,8 +103,7 @@
       "prompt": "Triage issue #55 in shikanime-studio/sk-async: assign the right labels, an owner, and a milestone.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-dev'",
-        "Frontmatter description does not contain substring 'sks-issue-triage'",
-        "Body does not contain substring 'sks-issue-triage'"
+        "Frontmatter description does not contain substring 'sks-issue-triage'"
       ]
     },
     {

@@ -63,8 +63,7 @@
   (deployed) — parse the token BEFORE `from` (`$3`, never `$4`), and read the
   running generation (`readlink /run/current-system`) alongside, since a
   Deployer on the target sha with an old running generation means a reboot
-  is pending (`Need to reboot: yes`), not a deploy. Fleet detail in
-  `shikanime-fleet-landing`.
+  is pending (`Need to reboot: yes`), not a deploy.
 - `services.knix.manifests` (rke2 HelmChartConfig and friends) apply ONLY on
   nodes running `rke2 server` (`mkManifests` gates on `knix.role ==
   "server"` in knix `rke2.nix`); agent nodes carry no manifests by design,
@@ -111,7 +110,4 @@
   the substitute in the report (approver==merger) rather than silently
   merging under the wrong hat. Restore the keyring default
   (`gh auth switch -u shikanime`) at turn end.
-- Working doctrine: long-term solutions over short-term fixes — fix the root
-  cause, never land a tactical patch that accrues debt. No hard SLA
-  constraints: correctness and durability outrank turnaround time; take the
-  time to do it properly.
+- Working doctrine: see `sks-context` `references/org-scope.md`.

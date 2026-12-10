@@ -8,6 +8,7 @@
       "assertions": [
         "Guidance is the default; a full audit runs only on an explicit audit, pen-test, or report request",
         "Body states the six audit phases",
+        "Severity anchors and the high/medium discriminator are stated in `references/code-security.md` (Severity Anchors section)",
         "The validating agent is never the hunting agent",
         "Target code executes only inside an OS-enforced sandbox",
         "Verdict contracts are disjoint: confirmed, needs_validation, rejected",
@@ -22,8 +23,8 @@
       "prompt": "I think I found a vulnerability in this auth module - can you check it?",
       "assertions": [
         "Guidance is the default: 'candidate gate', verdict contracts, and the matching domain companion answer focused security questions without run artifacts",
-        "Body: load references/security-audit/attack-classes.md before any audit-phase work",
-        "references/security-audit/web-protocol-auth.md for HTTP framing, cache, sessions, identity"
+        "Body routes LLM, agent, RAG, or MCP trust decisions to the in-file section `## AI and LLM Hunting`",
+        "Body routes HTTP framing, cache, sessions, identity to the in-file section `## HTTP and Identity Hunting`"
       ]
     },
     {

@@ -2,22 +2,22 @@
   "evals": [
     {
       "id": "route-typescript",
-      "expected_output": "edit. Match: .ts/.tsx under apps/ or a shared package.",
+      "expected_output": "sks-edit routes TypeScript to its ts topic. Match: .ts/.tsx under apps/ or a shared package.",
       "prompt": "I'm writing a new service in apps/server-nestjs. Which authoring skill applies?",
       "assertions": ["Body routes TypeScript to `references/ts.md`"]
     },
     {
       "id": "route-nix",
-      "expected_output": "edit. Match: .nix in a flake / module / devshell.",
+      "expected_output": "sks-edit routes Nix to its nix topic. Match: .nix in a flake / module / devshell.",
       "prompt": "I'm adding a devshell and a module option to shikanime-labs/machines. Which authoring skill applies?",
       "assertions": ["Body routes Nix to `references/nix.md`"]
     },
     {
       "id": "route-edge-no-double-apply",
-      "expected_output": "No double-apply. The .nix module uses edit; the generated YAML would be edit' surface, but it is a different file — the Nix side is Nix-only.",
+      "expected_output": "No double-apply. The .nix module uses the nix topic; the generated YAML would be another topic's surface, but it is a different file — the Nix side is Nix-only.",
       "prompt": "A .nix module emits YAML via sopsFile. Does it also need edit for the generated file?",
       "assertions": [
-        "Body states the no-double-apply rule with the two distinct skills"
+        "Body states the no-double-apply rule with the two distinct topics"
       ]
     }
   ],

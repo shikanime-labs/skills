@@ -16,7 +16,7 @@
       "id": 10,
       "expected_output": "A small monitoring-config fix goes through the fastlane gate; anything bigger stays an open PR and the audit never waits on checks.",
       "files": [],
-      "prompt": "The MemoryWarnings alert needs its threshold bumped from 58G to 64G â€” handle it end to end.",
+      "prompt": "The MemoryWarnings alert needs its threshold bumped from 58G to 64G — handle it end to end.",
       "assertions": [
         "'Alertmanager alerts'",
         "Body routes small config fixes through the fastlane gate",

@@ -80,7 +80,7 @@ means no card and the flip is a no-op, not a gap to chase. Reach for the
 GraphQL connection
 (`repository{issue(number:){projectItems{nodes{project{id title}}}}}`; swap
 `issue` for `pullRequest` when the card may sit on the PR itself — see
-`sks-project-cards`) only when card Status/fieldValues are needed, not for
+`sks-project`) only when card Status/fieldValues are needed, not for
 bare membership. Never probe `projectCards` — it is the sunset classic-Projects
 API and errors either way (deprecation NOT_FOUND, or "Field 'title' doesn't
 exist on type 'Project'"), and `projectV2Items` is not a field on PullRequest
@@ -108,7 +108,8 @@ merged PR flips it Done. When the membership probe already returned the
 `PVT_`/`PVTI_` ids, do the whole flip in GraphQL (`node(id:<project>)` for
 the Status option ids + `updateProjectV2ItemFieldValue`, then a
 `fieldValueByName` read-back), skipping the flaky `gh project` CLI entirely —
-ids and query shapes live in `sks-project-cards`.
+ids come from `sks-project` vocabulary discovery; the read-back query is
+the `fieldValueByName` shape in SKILL.md post-merge step 4.
 
 ## Gate 2's ledger is the ISSUE body, not the PR body
 

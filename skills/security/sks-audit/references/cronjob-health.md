@@ -21,8 +21,8 @@ and ranges; `0 4 */7 * *` is a 7-day step, not daily) and flag:
 read prints `observation: unparseable schedule …` and skips only that CronJob's
 time checks. Dedup on namespace/name; findings print to stdout (cron delivers)
 and a manual run files one comment per new identity on shikanime-
-labs/manifests#3410. The state snapshot (default path in `references/cronjob-
-health/scripts/sweep-cronjob-health.py`) carries the `lastScheduleTime` map for
+labs/manifests#3410. The state snapshot (default path in
+`scripts/sweep-cronjob-health.py`) carries the `lastScheduleTime` map for
 cross-run stale detection and the filed identity list. Record per finding the
 ownerReference — longhorn `RecurringJob` owns 7 of 9 fleet CronJobs, and the fix
 lands in the RecurringJob spec, not the rendered CronJob.
@@ -36,9 +36,8 @@ CronJob mutations, so the synthetic eval objects are created through the
 CP-admin vantage (`ssh root@ashira`,
 `KUBECONFIG=/etc/rancher/rke2/rke2.yaml`) and deleted after.
 
-Deep-dive commands: read `references/cronjob-health.md` when
-investigating a finding, filing, or running the synthetic-reproduction
-eval.
+Deep-dive commands: the deep-dive section below covers investigating a finding,
+filing, and the synthetic-reproduction eval.
 
 ## CronJob Health (deep dive)
 

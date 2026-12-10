@@ -40,26 +40,19 @@ in a shikanime org (repo layout, co-author trailer);
 `references/cloud-pi-native.md` when working in the cloud-pi-native/console
 repository (checkout path, French artifacts, `Refs #N`).
 
-## Mandatory
-
-Every implementation unit runs in a fresh `jj` workspace created by this skill —
-never in the cloned checkout. `sks-dev` inherits this requirement; the
-checkout is a read-only reference surface. A unit that skips `sks-delegate`
-has not entered the dev loop.
-
 ## Plan lookup
 
-Before working an item, read the `sks-plan` that produced it and use its unit
-table and dates. The plan owns Start date and Target date; never replace them
-with a guess. If no plan exists, say so and route the item back to `sks-plan`
-before proceeding.
+Before working an item, read the `sks-plan` that produced it — it owns the
+unit table and dates; with no plan, route the item back to `sks-plan`.
 
 ## When to Use
 
-- Every implementation unit of the target org — even on a clean checkout. This
-  is not an
-  isolation escape hatch for WIP; it is the default working surface (Phase 3 of
-  `sks-dev`). The cloned checkout is never where edits are made.
+- Every implementation unit of the target org runs in a fresh `jj` workspace
+  created by this skill, never in the cloned checkout — even on a clean
+  checkout. This is not an isolation escape hatch for WIP; it is the default
+  working surface (Phase 3 of `sks-dev`), `sks-dev` inherits the requirement,
+  and a unit that skips `sks-delegate` has not entered the dev loop. The
+  checkout is a read-only reference surface.
 - A checkout holding concurrent uncommitted WIP you must not lose or mix.
 - One unit only — for N parallel units, use `sks-async`.
 
@@ -115,7 +108,7 @@ an audit trail, or belongs to a different profile.
    co-author trailer — value per `references/shikanime.md`). Current jj has
    no `add` subcommand: edited files already tracked in the parent
    auto-snapshot into `@`; `jj file track <path>` for brand-new files
-   (`references/jj-recovery.md`). Name the change:
+   (`sks-dev` `references/jj-recovery.md`). Name the change:
 
    ```bash
    jj file track <new files>   # only if not already tracked
@@ -135,6 +128,11 @@ an audit trail, or belongs to a different profile.
 
 4. **Hand off to `sks-pr`** to open the PR and run its duplicate/stack check.
    Do NOT merge here.
+
+Steps 1 to 3 also run as one subcommand each of
+`scripts/jj_dev_workflow.py` — or run
+`scripts/jj_dev_workflow.py workspace/bookmark/push/verify` in turn; each
+prints the raw evidence of the command it issues.
 
 ## Pitfalls
 

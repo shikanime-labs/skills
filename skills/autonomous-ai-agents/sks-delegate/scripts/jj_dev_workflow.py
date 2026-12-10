@@ -103,7 +103,7 @@ def find_repo(start: Path | None = None) -> Path | None:
         if candidate is not None and candidate.exists():
             return candidate.parent
         for probe in root.rglob(".jj"):
-            return probe.parent.parent  # skip the `.jj` dir's parent
+            return probe.parent  # the dir holding `.jj` is the repo root
     return None
 
 
@@ -132,7 +132,7 @@ def snapshot_wip(wip_files: list[Path], dest: Path = WIP_DEST) -> list[Path]:
     for f in wip_files:
         if not f.exists():
             raise StepError(["cp"], 127, "", f"WIP file not found: {f}")
-        target = dest / ("__".join(f.name.split("/")))
+        target = dest / str(f).replace("/", "__")
         shutil.copy2(f, target)
         copied.append(target)
     return copied
@@ -256,7 +256,8 @@ def verify_push(org: str, repo: str, branch: str) -> PushVerification:
             "gh",
             "pr",
             "view",
-            f"-R {org}/{repo}",
+            "-R",
+            f"{org}/{repo}",
             "--json",
             "headRefOid",
         ],
@@ -298,8 +299,9 @@ def rebuild_immutable_bookmark(
     """Rebuild a branch whose remote bookmark is immutable.
 
     ``jj rebase -d main -r <branch>`` fails with "Commit ... is immutable".
-    Instead, restore a fresh trunk commit onto the intended files, then
-    ``jj bookmark set --allow-backwards`` and push (lease semantics).
+    This runs a single ``jj restore --from <main_rev> --to @ <branch>``,
+    which restores the intended files onto the working copy from the trunk
+    rev. It does not move the bookmark and does not push.
     """
     return run(
         ["jj", "restore", "--from", main_rev, "--to", "@", branch],
@@ -397,7 +399,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "workspace":
             repo = _find_repo(Path(args.repo) if args.repo else None)
-            ws = open_isolation_workspace(repo, args.unit, args.wip, args.source_rev)
+            wip = [Path(p) for p in (args.wip or [])]
+            ws = open_isolation_workspace(repo, args.unit, wip, args.source_rev)
             print(f"isolation workspace opened: {ws}")
             print(f"workdir (cd): {ws}")
             return 0

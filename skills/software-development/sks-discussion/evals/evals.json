@@ -103,7 +103,7 @@
     },
     {
       "id": 9,
-      "expected_output": "Skill stays scoped to opening shikanime RFC Discussions and does not claim the cross-org sks-discussion twin workflow.",
+      "expected_output": "Routes console discussion work through the console conventions in references/cloud-pi-native.md before filing an issue.",
       "files": [],
       "prompt": "Open an RFC Discussion in cloud-pi-native/console with console discussion conventions to converge before filing an issue.",
       "assertions": [
@@ -114,13 +114,13 @@
     },
     {
       "id": 10,
-      "expected_output": "States cloud-pi-native/.github has has_discussions false, so the org-level cpn RFC lands in the console repository Discussions under the General category instead of .github.",
+      "expected_output": "States references/cloud-pi-native.md has has_discussions false, so the org-level cpn RFC lands in the console repository Discussions under the General category instead of .github.",
       "files": [],
       "prompt": "Open an org-level RFC discussion for cloud-pi-native.",
       "assertions": [
-        "Body states cloud-pi-native/.github has 'has_discussions: false'",
-        "Body routes cross-repo and org-level cpn topics to the console Discussions General category",
-        "Body never proposes the .github repo as a discussion surface for cloud-pi-native"
+        "references/cloud-pi-native.md states cloud-pi-native/.github has 'has_discussions: false'",
+        "references/cloud-pi-native.md routes cross-repo and org-level cpn topics to the console Discussions General category",
+        "references/cloud-pi-native.md never proposes the .github repo as a discussion surface for cloud-pi-native"
       ]
     }
   ],

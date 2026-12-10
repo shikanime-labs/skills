@@ -40,10 +40,8 @@ repository (French artifacts, co-author trailer, draft PRs with `Refs #N`).
 
 ## Plan lookup
 
-Before working an item, read the `sks-plan` that produced it and use its unit
-table and dates. The plan owns Start date and Target date; never replace them
-with a guess. If no plan exists, say so and route the item back to `sks-plan`
-before proceeding.
+Before working an item, read the `sks-plan` that produced it — it owns the
+unit table and dates; with no plan, route the item back to `sks-plan`.
 
 ## When to Use
 
@@ -115,48 +113,34 @@ workspace before reporting done. Dispatch the harness delegation primitive
 goal carries the contract; never bundle two leaves (defeats isolation).
 With a board, each child works its claimed card (the worker receives
 `HERMES_KANBAN_TASK`) and the parent completes the card only after re-running
-the leaf gate. Dispatch skeleton:
+the leaf gate. The contract every child goal carries:
 
-```python
-delegate_task(
-    tasks=[
-        {
-            "goal": "Implement <repo>.<unit>: <contract>. Workspace: "
-            "../<repo>.<unit>. Gates: <N>. Commit plain-English + "
-            "'<org co-author trailer>'.",
-            "context": "repo <org>/<repo>; rooted at trunk; "
-            "one workspace per unit per sks-async.",
-            "toolsets": ["terminal", "file"],
-        },
-    ]
-)
-```
+- **Workspace**: `../<repo>.<unit>` — its own workspace, rooted at trunk.
+- **Gates**: the unit's fixed checks, re-run inside that workspace.
+- **Commit shape**: plain-English subject plus `<org co-author trailer>`.
+- **Context**: repo `<org>/<repo>`; one workspace per unit per `sks-async`.
 
 ## Board state
 
 Mirror the fan-out tree onto the harness kanban board — the durable live
-state — with one card per leaf
-(`kanban_create(title, assignee, body, parents=[ids], priority,
-skills=[...])`) and `kanban_link(parent, child)` edges reproducing the tree
-exactly — depth (B needs A) and joins (C needs A AND B). The board is durable
-across restarts; delegation fan-out is process-local, so the tree survives a
-crash only if it lives on the board.
+state — with one card per leaf and parent edges (`kanban_link(parent,
+child)`) reproducing the tree exactly: depth (B needs A) and joins (C
+needs A AND B). The board is durable across restarts; delegation fan-out
+is process-local, so the tree survives a crash only if it lives on the
+board.
 
-- Auto-promotion is the scheduler: a card waits in `todo` until every parent
-  reaches `done`, flips to `ready` on its own, and the gateway dispatcher
-  claims it and spawns the assigned profile in an isolated workspace.
-- Each delegation child works its claimed card, sends
-  `kanban_heartbeat(task)` on long units, and leaves durable notes with
-  `kanban_comment`.
-- The parent re-verifies each leaf gate before closing its card:
-  `kanban_complete(summary, metadata)` with `changed_files`/`findings`; a
-  stall is `kanban_block(kind=dependency|needs_input|capability|transient,
-  reason)`. A child self-report is not proof.
-- A leaf waiting on a time or an external event goes to `kanban_schedule`; it
-  resumes on its own instead of being polled.
+- Card mechanics (create, heartbeat, comment, complete, block) follow
+  `sks-dev` `references/kanban-loop.md`.
+- The scheduler promotes a card on its own once every parent is `done`;
+  the dispatcher then claims it and spawns its profile in an isolated
+  workspace.
+- The parent closes a leaf card only after re-running its leaf gate — a
+  child self-report is not proof.
+- A leaf waiting on a time or an external event goes to
+  `kanban_schedule`; it resumes on its own instead of being polled.
 - Note retired workspaces in the card metadata when retiring streams.
-- `kanban_list` / `kanban_show` show the tree's live shape.
-- No kanban in the harness → keep the issue/`todo` ledger as the tree record.
+- No kanban in the harness: keep the issue/`todo` ledger as the tree
+  record.
 
 ## Pitfalls
 
@@ -188,9 +172,8 @@ only after every leaf gate re-runs in the parent.
 - `sks-commit` / `sks-pr` — commit shape (co-author trailer) and PR linkage.
 - `sks-report` — the end-of-loop block each child returns and the parent
   re-emits per unit.
-- Harness kanban primitives (`kanban_create` / `kanban_link` /
-  `kanban_complete` / `kanban_block` / `kanban_schedule`) — the durable board
-  behind *Board state*; fall back to the issue/`todo` ledger when absent.
+- Harness kanban primitives — the durable board behind *Board state*;
+  fall back to the issue/`todo` ledger when absent.
 
 ## Cleanup
 

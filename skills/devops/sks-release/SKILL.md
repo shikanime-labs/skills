@@ -134,10 +134,8 @@ gh release create vX.Y.Z -R <org>/skills \
 gh release view vX.Y.Z -R <org>/skills --json body -q '.body | length'   # > 0
 ```
 
-Body prose rules: `sks-edit` SKILL.md (file, never
-free
-inline;
-text, never wrapped).
+Body prose rules are owned by `sks-edit` SKILL.md — free text, no-wrap,
+no formatter runs; load it when writing the body.
 
 ### 6. Milestone close-off
 

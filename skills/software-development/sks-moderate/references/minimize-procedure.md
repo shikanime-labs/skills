@@ -168,4 +168,5 @@ gh api graphql -f query='{ node(id:"<NODE_ID>"){ ... on IssueComment
 # For PRRC_-prefixed ids use ... on PullRequestReviewComment instead
 ```
 
-state — re-read sibling comments if you batched.
+Done when only the targeted comment changed state — re-read sibling
+comments if you batched.

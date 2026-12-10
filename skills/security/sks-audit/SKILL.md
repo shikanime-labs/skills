@@ -23,10 +23,8 @@ metadata:
       - sks-adversarial
       - sks-async
       - sks-maintenance
-      - sks-cron
       - sks-sweep
       - sks-context
-      - tailscale-k8s-egress
 platforms:
   - linux
   - macos
@@ -156,8 +154,9 @@ findings, confirmed resolutions, and carry-over.
 - `sks-adversarial` — disposable sandbox for uncertain reads (step 1).
 - `sks-maintenance` (`references/renovate.md`) — owns renovate PR checks;
   the CI surface drops them.
-- `tailscale-k8s-egress` — node-side resolver diagnosis when egress or
-  DNS dies.
+- Node-side resolver diagnosis when egress or DNS dies: the resolver leg
+  is diagnosed on the node itself, and a scratch proxy is never
+  resurrected to stand in for it.
 
 ## Cleanup
 

@@ -34,6 +34,7 @@ initial semver tag.
 
 - "Create a repo in the org" / "bootstrap a new repo with rulesets."
 - An org repo exists but is empty and needs the standard scaffold.
+- Not for: routine work in an existing repo — that is `sks-dev`.
 
 ## Prerequisites (probe first, report blockers)
 

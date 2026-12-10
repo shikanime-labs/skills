@@ -2,7 +2,7 @@
 name: sks-issue-triage
 description:
   "Use when triaging an existing org issue: assign type, labels, assignee,
-  milestone, project, relationships, fields; requalify when the evidence
+  project, relationships, fields; requalify when the evidence
   moved; close with rationale if not workable."
 version: 0.9.0
 author: Automata
@@ -26,8 +26,8 @@ platforms:
 
 # Issue Triage
 
-Triage an issue in an org repo (see `references/shikanime.md` for the
-scoping, default-assignee, and artifact-language rules): fill fields
+Triage an issue in an org repo (the org default-assignee rule lives in
+`sks-triage` `references/triage.md`): fill fields
 **empty on the issue** and **derivable from its content**; never invent a
 repo-lacking value.
 
@@ -42,7 +42,7 @@ repo-lacking value.
 ## When to Use
 
 - "Triage an existing org issue."
-- "Assign metadata (type, labels, assignee, milestone, project, relationships,
+- "Assign metadata (type, labels, assignee, project, relationships,
   fields)."
 - "Audit whether #N is complete" — compare the body with the repo's issue
   template and report missing sections; never derive fields from gaps.
@@ -51,7 +51,7 @@ repo-lacking value.
 - "Requalify issue #N" — the issue is triaged but its body, comments, or
   linked PR moved the evidence since; re-derive the fields (step 7).
 - "Close an issue with a rationale if it will not be worked."
-- A triaged defect needs root-cause diagnosis → hand off to `sks-investigate`
+- A triaged defect needs root-cause diagnosis: hand off to `sks-investigate`
   (research-only); do not diagnose inline during triage.
 
 ## Prerequisites
@@ -86,9 +86,10 @@ not the target repo:
 python3 <sks-triage-dir>/scripts/discover-metadata.py "$R"
 ```
 
-Read the full output before deciding anything: labels, milestones, projects,
-assignees, issue types, fields. Missing sections (no milestones, no projects)
-mean those fields stay empty.
+Read the full output before deciding anything: labels, projects,
+assignees, issue types, fields (milestones are not a triage class — a
+missing milestone is never a gap here). Missing sections mean those
+fields stay empty.
 
 ### 3. Decide each field (apply only if empty + value exists in repo)
 
@@ -107,21 +108,22 @@ completeness gap is moved evidence: re-derive only fields whose
 derivation changed.
 
 - **type** — if empty and the repo has issue types: map by meaning
-  (defect/regression→`Bug`, new capability→`Feature`,
-  task/tracking→`Task`). Set only a name from the step-2 issue-types list —
+  (defect/regression maps to `Bug`, new capability to `Feature`,
+  task/tracking to `Task`). Set only a name from the step-2 issue-types list —
   never invent. Apply with `gh issue edit "$N" --repo "$R" --type <name>`.
 
-- **labels** — best match by meaning (defect→`bug`, new
-  capability→`enhancement`, doc→`documentation`); add an area label only if
-  it exists. Drop any not in the step-2 list — never invent.
+- **labels** — best match by meaning (defect maps to `bug`, new
+  capability to `enhancement`, docs to `documentation`); add an area label only
+  if it exists. Drop any not in the step-2 list — never invent.
 
 - **assignee** — if none: the org's default assignee (rule in
-  `references/shikanime.md`) when it appears in the step-2 assignee
+  `sks-triage` `references/triage.md`) when it appears in the step-2 assignee
   list; else `ASSIGNEE=$(gh api user --jq .login)`. Always assign —
   the role is participation, not machine-routability.
 
-- **milestone** — if none and milestones exist: which convention applies is an
-  org fact (`references/shikanime.md`); apply it, never a hardcoded scheme.
+- **milestone** — not a triage class: assignment belongs to
+  `sks-plan` / `sks-milestone`; leave it empty, never a triage write,
+  even when open milestones exist.
 
 - **project** — if a Projects V2 board exists and this is unboarded:
   `--add-project "<title>"` (title, not number). Skip if ambiguous.
@@ -184,8 +186,6 @@ gh issue edit "$N" --repo "$R" \
   --add-label "bug" --add-label "area/..."
 # --add-label, never --label
 gh issue edit "$N" --repo "$R" --add-assignee "$ASSIGNEE"
-gh issue edit "$N" --repo "$R" --milestone "<title>"
-# milestone by TITLE, not number — '37' fails with "'37' not found"
 gh issue edit "$N" --repo "$R" --add-project "Roadmap"        # title, not number
 gh issue edit "$N" --repo "$R" --parent <number>             # only if derivable
 gh issue edit "$N" --repo "$R" --add-blocked-by <n> --add-sub-issue <n>,<n>
@@ -262,13 +262,9 @@ cloud-pi-native repo (French close rationales, per-repo labels).
   differ per repo — list them with `repository.planningStatuses` first.
   Full recipes: `references/close.md`.
 
-- **Pin and unpin are GraphQL-only** — REST has no endpoint. `pinIssue`
-  and `unpinIssue` both take the issue's node ID and both return
-  `issue`; no `unpinPinnedIssue` mutation exists (`undefinedField`,
-  observed live). `pinIssue` on a PR node fails `NOT_FOUND` — issues
-  only. A pin is a repo-level display decision on the front page —
-  explicit instruction only, never a sweep side effect, and a
-  requalified pin change gets a trail comment like any other field.
+- **Pin is explicit-instruction only** — never a sweep side
+  effect, and a requalified pin change gets a trail comment like
+  any other field.
 
 ## See also
 

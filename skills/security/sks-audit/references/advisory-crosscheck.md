@@ -47,9 +47,8 @@ verdict line.
   the per-ecosystem counts print on the `advisories:` line;
   reconcile them before trusting `status=clean`
 
-Deep-dive commands: read `references/advisory-crosscheck.md`
-when investigating a finding, filing, or running the synthetic
-reproduction eval.
+Deep-dive commands: the deep-dive section below covers investigating a finding,
+filing, and the synthetic reproduction eval.
 
 ## Advisory Cross-Check (deep dive)
 

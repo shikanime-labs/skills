@@ -92,7 +92,9 @@ repo (`sks-async`).
    read with `while IFS=$'\t' read` — `xargs` splits on whitespace, so a
    multiword argument list (file names per target) flattens into garbage
    invocations that no-op silently. Keep the script re-entrant —
-   `[ -d "$d/.git" ] || git clone …` with fresh unique clone dirs, never an
+   `[ -d "$d/.git" ] || git init "$d"`, then step 5's fetch and checkout
+   run either way (a fresh dir gets the full sequence, an existing one
+   re-fetches its branch); use fresh unique dirs, never an
    `rm -rf` preamble, which trips an approval prompt and stalls an
    unattended batch on a non-essential step.
 
@@ -116,17 +118,19 @@ repo (`sks-async`).
    the harness: the plan file alone carries resumability, as before.
 
 5. **Mutate per target kind; never push to the default branch.** Repo
-   targets mutate in a throwaway clone:
+   targets mutate in a throwaway checkout built by `git init` plus a
+   single-branch fetch — never a full `git clone`:
 
    ```bash
    git init "$d" && cd "$d"
-   git fetch origin "$branch"
+   git remote add origin "$url"
+   git fetch origin "$branch"          # single-branch fetch, no full clone
    git checkout -B "$branch" "$head_sha"
    # add files, commit per sks-commit, then push the branch:
    git push origin "HEAD:refs/heads/$branch"
    ```
 
-   Issue and PR targets bypass the clone: apply the mutation via `gh api`
+   Issue and PR targets bypass the checkout: apply the mutation via `gh api`
    inside the same plan-file loop, then read each one back to confirm the
    write. Branches await user review; open a PR per repo
    (`sks-pr`) only on explicit go-ahead, from
@@ -216,10 +220,8 @@ repo (`sks-async`).
   a piped body without it: every POST in a delete+recreate loop lands as
   `422 data cannot be null` while every DELETE succeeds — half the mutation
   applied, silently. Test the body path on one target before the batch runs.
-- **`RepositoryRole` `actor_id` values are undocumented and non-sequential:**
-  maintain=2, write=4, admin=5 (github/rest-api-description#4406, #7111).
-  A ruleset granting `RepositoryRole:2` bypasses for maintainers, not admins —
-  read the numeric id, never assume ordering.
+- **`RepositoryRole` `actor_id` values are undocumented** — read the numeric
+  id, never assume ordering; table in `references/ruleset-bypass.md`.
 
 ## Verification
 

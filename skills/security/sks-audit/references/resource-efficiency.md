@@ -25,18 +25,19 @@ Per node, compare `kube-reserved`+`system-reserved` against live
 eviction-floor proximity from vmselect:
 `min_over_time(node_memory_MemAvailable_bytes[30d])` per instance.
 
-- A reserve more than ~2x the measured slice is dead capital; a slice exceeding
-  the reserve means the OS lives unprotected and the node dips below eviction
-  floors — check whether eviction-hard ever fired. - Floor-class memory audits
-  read `memory.current`/`unevictable` from the pod cgroup (or
-  `container_memory_usage_bytes`), never `kubectl top`: cgroup workingset
-  (`stats-summary` `workingSetBytes`) excludes locked file-backed memory. See
-  `references/resource-efficiency.md` for the worked example
-  and scale. - amdgpu GTT is charged to no cgroup at all — only the engine self-
-  reports it. - Report reserved-vs-measured drift per node class alongside the
+- A reserve more than ~2x the measured slice is dead capital; a slice
+  exceeding the reserve means the OS lives unprotected and the node dips
+  below eviction floors — check whether eviction-hard ever fired.
+- Floor-class memory audits read `memory.current`/`unevictable` from the
+  pod cgroup (or `container_memory_usage_bytes`), never `kubectl top`:
+  cgroup workingset (`stats-summary` `workingSetBytes`) excludes locked
+  file-backed memory. See the baseline section below for the worked
+  example and scale.
+- amdgpu GTT is charged to no cgroup at all — only the engine
+  self-reports it.
+- Report reserved-vs-measured drift per node class alongside the
   existing request-vs-usage drift. The measured fleet baseline lives in
-  `references/resource-efficiency.md`; refresh it at each
-  audit pass.
+  the baseline section below; refresh it at each audit pass.
 
 Completion check: both axes carry recorded values per cluster, each finding
 stating which axis it attacks and the evidence command behind it. Pitfalls:
@@ -47,7 +48,7 @@ CapEx saved even though no k8s metric moves.
 
 ## Reserve Efficiency — Measured Fleet Baseline
 
-Facts backing the reserve-efficiency audit rules in SKILL.md. Measured
+Facts backing the reserve-efficiency rules above. Measured
 2026-12-03 (30d vmselect history + live
 `/sys/fs/cgroup/system.slice/memory.current`).
 

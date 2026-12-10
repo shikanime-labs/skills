@@ -16,6 +16,9 @@
 - [Verifying push landing inside an isolation workspace (no `.git`)](#verifying-push-landing-inside-an-isolation-workspace-no-git)
 - [jj version quirks (this build)](#jj-version-quirks-this-build)
 - [Rebuilding a branch whose bookmark is immutable](#rebuilding-a-branch-whose-bookmark-is-immutable)
+- [Quote jj `-T` templates](#quote-jj--t-templates)
+- [Compare shas at one fixed width](#compare-shas-at-one-fixed-width)
+- [Cross-branch parity check](#cross-branch-parity-check)
 Verified patterns for the jj-managed checkouts under
 `~/Source/Repos/<host>/<orga>/<repo>`. The checked-out git working copy is
 jj-controlled: git `main`/`HEAD` refs can lag `origin/main`, and a foreign WIP
@@ -307,3 +310,33 @@ commit's diff against `main` (file list AND hunk size) before pushing. If
 scope creep slipped through a merged PR, split it out with a revert PR —
 then mine the reverted diff for reusable parts before discarding it
 ("Mine a reverted diff before discarding it" below).
+
+## Quote jj `-T` templates
+
+`jj log -r @ -T 'commit_id.short()'` — an unquoted `()` is a bash syntax
+error, not a jj one, and the wrapper gets blamed for it. Same for any
+`$(…)` whose inner command carries a quoted revset: write the command to a
+script file instead of nesting quotes.
+
+## Compare shas at one fixed width
+
+A parentage guard that cuts a remote sha to 9 chars and compares it
+against a 12-char local one fires on every branch. Truncate both sides to
+the same width (`${PARENT:0:9}` both sides), then assert.
+
+## Cross-branch parity check
+
+The same fix ported to two branches is done when the net diff against each
+base is byte-identical:
+
+```bash
+jj diff --from <base>@origin --to <head> --git <file>   # side A
+jj diff --from <base>@origin --to <head> --git <file>   # side B
+diff <(side A) <(side B)                                # must be empty
+```
+
+`-r` and `--from` are mutually exclusive — `jj diff -r <rev> --from <base>`
+is a usage error, and a failed parity check is not a passed one.
+Re-measure the net diff after every child commit: a fix pushed on top of a
+wrong earlier commit shows the *sum*, not the intended change, in the
+PR's file view.

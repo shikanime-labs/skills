@@ -40,14 +40,14 @@ other.
 
 ## One doctrine
 
-The lifecycle is **discussion → issue → issue comments → PR**:
+The lifecycle is **discussion, then issue, then issue comments, then PR**:
 
 - The issue body is the problem statement; acceptance criteria are a
   command-decidable tasklist — the gate ledger.
 - Issue comments carry findings and evidence; the PR proves the ledger
   N-of-N.
-- The PR↔issue link is Development metadata added at triage, never a body
-  line.
+- The issue link on a PR is Development metadata added at triage, never a
+  body line.
 - Landing is `gh pr merge --squash` for a lone PR; a native stack lands
   top-first with `gh stack merge` (`sks-land`). A direct push to `main`
   needs explicit user authorization.
@@ -57,19 +57,19 @@ root cause, never land a tactical patch that accrues debt. There is no hard
 SLA — correctness and durability outrank turnaround time, so take the time to
 do it properly.
 
-Coherence is the standing constraint behind that stance, decoherence
-its failure mode: a system decoheres as locally-valid but mutually
-incompatible models accrete,
-until the cost of change is dominated by translating among them. Two
-forces drive it — change rate and un-finished transitions — so a unit
-that re-models what an owning skill already models is refused here and
-routed to its owner; an overlapping skill is folded into its owner or
-split to file-disjoint siblings, never shipped as a parallel dialect.
+Coherence is the standing constraint behind that stance and decoherence
+is its failure mode: locally-valid but mutually incompatible models
+accrete until the cost of change is dominated by translating among
+them. Decidable rule: a unit that re-models what an owning skill
+already models is refused here and routed to its owner; an overlapping
+skill is folded into its owner or split to file-disjoint siblings,
+never shipped as a parallel dialect.
 
 Skill bodies are org-neutral; org-specific conventions load on demand from
 per-skill `references/<org>.md` files. Read `references/shikanime.md` for
 the shikanime org: identity, checkout layout, remote split, protected
-repos, commit trailers, toolchain.
+repos, commit trailers, toolchain. Read `references/org-scope.md` when
+scoping work to the org or checking the working doctrine.
 
 ## Board substrate
 
@@ -78,9 +78,10 @@ optional add-on. The three surfaces keep distinct roles:
 
 - The **issue** is the external contract: problem statement plus
   command-decidable acceptance criteria.
-- The **kanban card** is the live execution state: cards move
-  `ready → running → done/blocked`; the gateway dispatcher claims ready
-  cards and spawns the assigned profile in an isolated workspace.
+- The **kanban card** is the live execution state: cards move `ready`,
+  then `running`, then `done` or `blocked`; the gateway dispatcher
+  claims ready cards and spawns the assigned profile in an isolated
+  workspace.
 - The **PR** is the artifact; the card's metadata carries the evidence
   (changed files, findings, verification output).
 
@@ -130,9 +131,9 @@ Every family skill assumes, without restating:
   `gh api repos/<org>/<repo> --jq '{push: .permissions.push, triage: .permissions.triage}'`.
   `triage: false` rejects every issue-metadata write class (each with a
   different misleading error) — delegate the writes to the identity with
-  rights (`shikanime` on cpn) and report a blocked sweep, never a
-  field-by-field retry; `sks-triage` → `references/write-permissions.md`
-  is the canonical home for the probe and its false case.
+  rights and report a blocked sweep, never a field-by-field retry; the
+  file `references/write-permissions.md` in `sks-triage` is the
+  canonical home for the probe and its false case.
 - Org-wide sweeps skip archived and empty repos. Enumerate with
   `gh repo list <org> --json name,isArchived,defaultBranchRef`, and intersect
   `search/issues?q=org:` counts with that filtered set — the search API has
@@ -145,8 +146,9 @@ Every family skill assumes, without restating:
   trailer, and any repo-mandated sign-off; `sks-commit` owns the shape.
 - Claims — pushed, landed, merged — are proven against real command output
   before reporting; success lines prove nothing.
-- Unmet assumptions surface as `BLOCKED: <req> — <evidence> — <recovery>`,
-  never as a silent scope change.
+- Unmet assumptions surface as
+  `BLOCKED: <requirement> — <evidence> — <recovery>`, never as a silent
+  scope change.
 - The account's hourly GraphQL budget is shared with the fleet's cron jobs, so
   `gh` writes can fail mid-flow while plain REST keeps working: read
   `references/gh-api-budget.md` when any `gh` call reports a rate limit.

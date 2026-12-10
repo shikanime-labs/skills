@@ -37,8 +37,8 @@ committing, `git fetch` and diff the remote page against your draft — when
 the page already exists remotely, apply only your semantic delta onto the
 fetched file, never overwrite the whole file. And a push answering
 `Everything up-to-date` right after your commit attempt means the commit
-never landed (check signing per `git-ssh-signing`), not that the sync
-happened.
+never landed (check commit signing — the per-command key recipe is in the
+push notes below), not that the sync happened.
 
 **Index links are not pages.** A `Home.md` entry pointing at a page proves
 only that the index was edited — the page file itself can be missing (a prior
@@ -122,7 +122,7 @@ git@github.com:<org>/<repo>.wiki.git` and prefix the push with
 `GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new"`.
 To sign the wiki commit anyway, sign per-command with the registered key
 (`git -c gpg.format=ssh -c user.signingkey=~/.ssh/id_ed25519 commit -S`) —
-the sops signingkey path fails `invalid format` on this node (see
-`git-ssh-signing`). The wiki repo's REST commits API 404s — no signature or
+the sops signingkey path fails `invalid format` on this node. The wiki
+repo's REST commits API 404s — no signature or
 verification read-back exists; the `git ls-remote` sha match against local
 HEAD is the only landing evidence.
