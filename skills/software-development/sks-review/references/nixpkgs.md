@@ -4,9 +4,8 @@ The upstream NixOS/nixpkgs strategy of the `sks-review` family:
 build every changed package with `nixpkgs-review`, then check the
 diff against nixpkgs conventions before deciding on approval.
 Reports only — never auto-approve or merge an upstream PR without
-the maintainer's go-ahead. The procedure detail lives in
-`references/nixpkgs.md`; this skill routes to it and holds the
-invariants.
+the maintainer's go-ahead. The procedure detail is the deep dive below
+this intro; it holds the invariants.
 
 ## When to Use
 

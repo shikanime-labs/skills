@@ -60,7 +60,7 @@ the issue.
 
 ## Issue Cross-Check
 
-Search syntax for step 1b in `SKILL.md`. Load when running the
+Search syntax for step 1b of `references/pr.md`. Load when running the
 issue cross-check.
 
 Search by changed file paths, symbols, and the subject keyphrase

@@ -56,7 +56,7 @@ first.
 - Periodic hygiene on a repo worked across many parallel streams.
 - A Longhorn disk reports DiskPressure, or the runtime host needs a disk
   sweep — not this skill: see
-  `sks-audit` references/host-health.md` for the
+  `sks-audit references/host-health.md` for the
   disk-cleanup remediation (it never touches jj or workspace state).
 
 ## Hard rules
@@ -141,7 +141,7 @@ dry-run one day before removal.
    `status=="identical"` or `behind`) or its PR is closed/merged. Never touch
    the default branch, protected branches, `release/*` tags, or ghstack role
    branches (`<prefix>/base|head|orig`) — gate ghstack branches on the stack
-   PR: OPEN ⇒ blocked, MERGED ⇒ the head/base pair is deletable,
+   PR: OPEN means blocked, MERGED means the head/base pair is deletable,
    CLOSED-unmerged follows the 30-day rule. Delete stale branches older
    than 7 days:
 
@@ -156,9 +156,10 @@ dry-run one day before removal.
    Squash-merged branches report `diverged` in compare (squash rewrites the
    commit). Cross-check in this order before classifying:
 
-   1. `gh pr list --state all --head <b> --limit 1000` → state MERGED ⇒ stale.
-   2. compare `identical|behind` ⇒ merged.
-   3. reverse compare `<branch>...<default>` with `behind_by==0` ⇒ fully
+   1. `gh pr list --state all --head <b> --limit 1000` — state MERGED means
+      stale.
+   2. compare `identical|behind` means merged.
+   3. reverse compare `<branch>...<default>` with `behind_by==0` means fully
       contained.
 
    Only then treat CLOSED (>30d) / no-PR per the rules above.
@@ -182,8 +183,8 @@ dry-run one day before removal.
   yourself after confirming it is the sibling skill dir, never the repo root.
 - A dirty workspace skipped by the guard means real WIP; surface it, do not
   force.
-- Remote-tracking bookmarks (`origin/...`) need `--prune` (step 3), not
-  `bookmark forget`, to clear.
+- Remote-tracking bookmarks (`origin/...`) are cleared by plain
+  `jj git fetch` on jj >= 0.43 (step 3), not `bookmark forget`.
 - The canonical workspace (bare repo name, no dot/`-fix`) is never a candidate;
   don't fold the trunk working copy into GC (paths per
   `references/shikanime.md`).

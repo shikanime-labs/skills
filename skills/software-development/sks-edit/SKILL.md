@@ -59,9 +59,8 @@ owns the mechanics (wrap, parentheses, cross-reference shorthand) and
 
 ## Shared references
 
-The comment policy (comment bar, prose caps) and the shikanime org map live
-in the prose topic: `references/text.md` and
-`references/text.md`. Topic files point at them from there.
+The comment bar, prose caps, org map, and family entry points all live in
+the prose topic: `references/text.md`. Topic files point at them from there.
 
 ## See also
 
@@ -78,9 +77,10 @@ block; this skill only routes to it.
 
 ## evals routing
 
-`evals/evals.json` carries three prompts grading identification routing (two
-trigger phrasings + one no-double-apply edge case). Run with the repository's
-eval harness; assertions check scope routing, not trivia.
+`evals/evals.json` carries five evals: three identification-routing matches
+(two trigger phrasings plus one variant), one no-double-apply edge case, and
+one anatomy check. Run with the repository's eval harness; assertions check
+scope routing, not trivia.
 
 ## Execution ledger
 

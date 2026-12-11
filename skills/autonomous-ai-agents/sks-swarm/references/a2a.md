@@ -32,7 +32,7 @@ inject into the live gateway session (same agent/memory/tools), keyed by
 
 ## Security
 
-No token ⇒ bind `127.0.0.1` only (remote needs a bearer token _and_
+Without a token, bind `127.0.0.1` only (remote needs a bearer token _and_
 `A2A_HOST`); `A2A_PEER_TOKENS="name:token,…"` gives per-peer identity; inbound
 text is injection-filtered and cannot reach operator slash commands;
 credential-shaped replies are redacted; every exchange logs to

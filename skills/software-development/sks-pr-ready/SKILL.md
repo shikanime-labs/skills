@@ -54,7 +54,7 @@ earlier gate — restart at step 1.
    ```
 
    `headRefOid` must equal the local commit the validation ran against.
-   `isDraft=false` already → nothing to do, report and stop.
+   `isDraft=false` already means nothing to do: report and stop.
 
 2. Reconcile the body with the diff. On every push or update to the PR,
    the body must be reconciled before the flip — diff is the source of
@@ -70,7 +70,7 @@ earlier gate — restart at step 1.
    gh pr checks <N> --repo <org>/<repo>
    ```
 
-   Every check `pass` or `skip`. `fail` or `pending` → wait or fix; a red
+   Every check `pass` or `skip`. `fail` or `pending` means wait or fix; a red
    check is a gate doing its job, never flipped past. Code-quality gates
    like SonarQube count as CI here.
 
@@ -98,7 +98,7 @@ earlier gate — restart at step 1.
    ```
 
    PR title equals the commit subject; `mergeable="MERGEABLE"`;
-   `CONFLICTING`/`DIRTY` → rebase onto `main` and restart at step 1.
+   `CONFLICTING`/`DIRTY` means rebase onto `main` and restart at step 1.
    `mergeable` is computed lazily — a fresh recompute is cheaper than a
    stale `CONFLICTING`.
 

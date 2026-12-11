@@ -325,10 +325,8 @@ read it again, then write.
 
 ## Verification
 
-```bash
-gh project item-list <number> --owner <board-owner> --limit 200 --format json \
-  --jq '.items[] | select(.content.number == <N>) | .status'
-```
+Run step 4's item-list read-back: the printed status must equal the
+intended column.
 
 ## See also
 

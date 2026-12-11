@@ -1,7 +1,7 @@
 # Nix Authoring
 
-When editing Nix in an org repo, read `references/nix.md`
-for the concrete repo names, paths, and shapes.
+When editing Nix in an org repo, this file carries the concrete repo
+names, paths, and shapes.
 
 Write Nix in an org repo (the machines- and manifests-class repos, and any
 other flake-parts / nixpkgs consumer) the way the repo already reads it:

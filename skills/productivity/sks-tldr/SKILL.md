@@ -230,13 +230,12 @@ destination. An artifact additionally proves its own self-containment — see
 - `sks-context` — environment and harness facts, tool choice; read it
   first. When running under the Hermes harness, read `sks-context`
   `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  board/kanban, delegation, CLI); its environment facts are what a block's
+  figures are re-queried against.
 - `sks-async` — fan-out; the child contract returns this block.
 - `sks-bulk` — N/M batch reporting; the aggregation rule.
 - `sks-investigate` — the finding plus proposal fills the block; its root
   cause is what an artifact then binds to evidence.
-- `sks-context` — the environment facts a block's figures are re-queried
-  against.
 - `sks-humanize` — the voice pass over the prose sections.
 - `sks-doc` — repo-resident documentation and wiki sync.
 - `sks-design` — the visual pass an artifact borrows from.

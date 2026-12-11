@@ -176,7 +176,7 @@ harness → skip this step; the GitHub state is the state.
 - **Milestones are addressed by title.** `--milestone 12` fails with
   "'12' not found"; the number is not an identifier.
 - **`due_on` needs a full ISO timestamp with timezone**
-  (`2026-11-23T00:00:00Z`), not a bare date; a bare date 422s.
+  (`2026-11-23T12:00:00Z`), not a bare date; a bare date 422s.
 - **The roster is live, not memorized.** Re-run discovery every cycle; the
   org reference's snapshot dates fast.
 - **Closing a milestone does not close its items.** GitHub leaves orphan

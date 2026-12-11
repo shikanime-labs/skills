@@ -58,13 +58,16 @@ before proceeding.
 - One task fragments into units that need different capabilities (model, tool,
   permission) or different machines (GPU vs CPU, isolated vs shared).
 - The runner is under resource pressure and units must be spread, not stacked.
-- A fan-out result is uncertain → wrap the swarm in `sks-adversarial` first.
+- If a fan-out result is uncertain, wrap the swarm in `sks-adversarial`
+  first.
 
 ## When NOT to Use
 
-- A few sibling PRs in one repo → `sks-async` (jj workspaces, no cluster).
-- One unit, one machine → `sks-delegate`; do not spin up a swarm.
-- Root cause only → `sks-investigate`; this skill executes, not analyzes.
+- A few sibling PRs in one repo: use `sks-async` (jj workspaces, no
+  cluster).
+- One unit, one machine: use `sks-delegate`; do not spin up a swarm.
+- Root cause only: use `sks-investigate`; this skill executes, not
+  analyzes.
 
 ## Procedure
 
@@ -92,7 +95,7 @@ Hermes harness, read `sks-context` for the ledger toolset.
    (re)dispatch, not once at the start — pressure re-checks are cheap, a
    misroute onto a loaded runner is not.
 
-4. Route each unit by capability match → resource fit → least-loaded
+4. Route each unit by capability match, then resource fit, then least-loaded
    eligible host. The target host must be A2A-callable (verify its Agent Card
    over A2A discovery). Override the default host only with an explicit reason
    (`# ponytail: manual placement — <reason>`).
@@ -131,7 +134,8 @@ memory.
 - Reconcile each unit by closing its card with evidence metadata or blocking
   it with a kind and reason. A child self-report is still not proof:
   re-verify the unit's gate in the parent before marking its card done.
-- No board in the harness → fall back to the linked-issue ledger as before.
+- No board in the harness means fall back to the linked-issue ledger as
+  before.
 
 When running under the Hermes harness, read `sks-context` for the
 board primitives (create/link, heartbeat, comment, complete/block,

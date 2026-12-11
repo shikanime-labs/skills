@@ -93,17 +93,11 @@ commit/merge:
   as in PR #536. Never a self
   `Co-authored-by:` or repeated `Signed-off-by:`.
 - `Signed-off-by: <user>` only where a hook/ruleset requires DCO.
-- Never rely on GitHub's auto-concatenation of branch commits — pass it clean.
-  This is not hygiene: with the repo default
-  `squash_merge_commit_message=COMMIT_MESSAGES`, GitHub rebuilds the trailer
-  block from the MERGING identity, so the branch commit's
-  `Co-authored-by: Automata` line is dropped and the approver is stamped as
-  BOTH `Signed-off-by` and `Co-authored-by` on the landed commit — the
-  approver ends up inside the author set of `main`, and a protected `main`
-  with `non_fast_forward` and `required_linear_history` can never be repaired.
-  The PR
-  body does not rescue it either (the setting reads commit messages, not the
-  body) — only an explicit `-t`/`--body-file` does:
+- Never rely on GitHub's auto-concatenation of branch commits — pass it
+  clean. The org squash-merge default rebuilds the trailer block from the
+  merging identity and drops the co-author (mechanism:
+  `references/shikanime.md`); the PR body does not rescue it either — only
+  an explicit `-t`/`--body-file` does:
 
 ```bash
 gh pr merge <M> --repo <org>/<repo> --squash \
@@ -127,10 +121,10 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
   missing", and a `Signed-off-by` under CC1. A commit with both + no
   `Related:` passes. See `references/example-commit.md` for a filled example.
 - PR↔commit parity: the PR title equals the commit subject and the PR body
-  restates the commit message — the landed squash subject appends the
-  `(#<PR number>)` suffix below, which parity excludes — unless the repo's
-  own conventions — PR template, semantic-PR-title checks, commitlint rules —
-  say otherwise; those win, see `sks-pr`.
+  restates the commit message. The landed squash subject appends the
+  `(#<PR number>)` suffix below, which parity excludes. Repo conventions
+  (PR template, semantic-PR-title checks, commitlint rules) win — see
+  `sks-pr`.
 - Any repo with `commitlint`: follow its config.
 
 ## Procedure

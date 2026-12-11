@@ -5,11 +5,9 @@ parsed into typed values once at the code's edge, types flow from schemas,
 functions are small and read top to bottom, and nothing is cast or smuggled
 through `unknown`.
 
-Scope detail lives beside this file, loaded on demand: `references/ts.md`
-for NestJS modules and guards, `references/ts.md` for vitest with
-`mockDeep`/faker, `references/ts.md` for zod schemas and env config, and
-`references/ts.md` when working in the
-cloud-pi-native/console repository.
+This file carries the scope detail, loaded on demand: NestJS modules and
+guards, vitest with `mockDeep`/faker, zod schemas and env config, and the
+cloud-pi-native/console repository sections below.
 
 ## When to Use
 

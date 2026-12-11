@@ -9,7 +9,8 @@ body carries the procedure.
 1. **Base** — `main` unless the default differs
    (`gh repo view <org>/<repo> --json defaultBranchRef`).
 2. **Title** — commit subject (plain English / `doc:`), NO conventional prefix;
-   parity with commit; casing follows sks-commit's subject-casing rule.
+   parity with commit; casing: sentence case — no Title Case, no ALL-CAPS
+   skill shorthands — per sks-commit.
 3. **Body** — no fixed shape in this skill: query the repo for a PR
    template and use whatever GitHub presents — the step-2b probe in
    `SKILL.md` covers both locations, the repo `.github/` and the org

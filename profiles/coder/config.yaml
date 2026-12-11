@@ -86,5 +86,3 @@ updates:
   pre_update_backup: false
 web:
   backend: nous
-x_search:
-  model: grok-4.20-reasoning

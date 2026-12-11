@@ -16,10 +16,7 @@ percentage. Pitfalls: info-gauge DeployStale expressions are always-true,
 comin never retries a failed build, and unrelabeled comin targets collapse
 into one `127.0.0.1:4243` bucket.
 
-Deep-dive commands: read `references/host-health.md` when sweeping
-fleet host health, explaining a flagged host, or reclaiming disk on a
-DiskPressure node or the runtime host (the remediation sweep lives there;
-`sks-gc` no longer carries it).
+This file carries the remediation sweep; `sks-gc` no longer does.
 
 ## Fleet Host Health
 
@@ -126,7 +123,7 @@ ssh root@<node> '
   every k8s node `DiskPressure=False`.
 - Worked case (2026-10-28, sashina): prune + async GC freed ~300 GiB and
   flipped a `LocalReplicaSchedulingFailure` volume to `Scheduled=True` with no
-  other action; volume-side procedure in `longhorn-volume-recovery`.
+  other action; volume-side Longhorn recovery is operator work.
 
 ## Local node disk cleanup on the runtime host
 

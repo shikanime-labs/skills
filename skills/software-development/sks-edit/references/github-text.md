@@ -20,7 +20,7 @@ extraction, the directed-value bar, look-back loop, update/rectification
 
 - **Language**: per the org's convention; org specifics (the shikanime
   family's English-everywhere rule and the French console twin) live in
-  `references/github-text.md`.
+  the sections below.
 - **Free text, never wrapped**: GitHub bodies and messages render as-is.
   Never insert hard line breaks at a column width; write natural paragraphs,
   a blank line separates them. NEVER run `nix fmt` / `mdformat` over a body

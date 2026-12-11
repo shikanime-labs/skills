@@ -2,9 +2,8 @@
 
 The NixOS-module slice of the `sks-review` family: the generic
 pass misses these repos, so their path literals, stub-module eval
-claims, and sops recipients get their own checks. The detail
-lives in `references/nixos-modules.md`; this skill routes to it
-and holds the load-bearing rules inline.
+claims, and sops recipients get their own checks. The detail is the deep
+dive below this intro; the load-bearing rules stay inline.
 
 ## When to Use
 

@@ -117,8 +117,8 @@ is parked on the org owner, not on the loop.
    before taking any card. Take the next card from the
    rightmost active column — the board is the tactical plan; this skill
    never picks work another way. With a harness work board, pull per
-   Durable pull; the same ledger gate applies, and so does the
-   admission gate, counted on the board.
+   Durable pull; the same ledger gate applies, and
+   so does the admission gate, counted on the board.
    - A card is a pull candidate only when
      its ledger shows why the work was accepted.
    - Acceptance is a confirmed hypothesis verdict, a root cause, or a
@@ -157,13 +157,6 @@ is parked on the org owner, not on the loop.
      present.
    - Read the option list fresh when writing a column move; a hand-written
      board query has recorded traps in `references/toolchain-pitfalls.md`.
-   - Never page a large board with a single `items(first: 100)` read: it
-     drops the NEWEST cards, the steered and in-flight ones.
-   - It prints a board that ends in `Todo` while `In Progress` is
-     populated.
-   - Read Status/Queue through aliased `fieldValueByName`.
-   - Write a column move through `updateProjectV2ItemFieldValue`, never a
-     flat `singleSelectOptionId:` argument.
    - **A merged PR or a closed issue under an active card is stale board
      state.**
    - The unit landed and nobody flipped the card.
@@ -252,8 +245,8 @@ Four conditions end the loop — any one of them:
   is spent; report where the loop stands.
 - **Admission refused.** The gate refused the next card: the board or the
   agent's board profile sits at the admission limit. Report `BLOCKED`
-  naming the gate, the count and the active unit that must land first; the
-  refused card stays where it is.
+  naming the gate, the count and the active unit that must land first;
+  the refused card stays where it is.
 
 Two conditions suspend the loop instead of ending it. Each stops the loop to
 ask, with the evidence gathered so far and the card it holds:

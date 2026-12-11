@@ -35,6 +35,9 @@ initial semver tag.
 - "Create a repo in the org" / "bootstrap a new repo with rulesets."
 - An org repo exists but is empty and needs the standard scaffold.
 
+Don't use for routine feature work in a repo that already runs the dev
+loop: that work goes through `sks-dev` instead of running a bootstrap.
+
 ## Prerequisites (probe first, report blockers)
 
 - `gh api user --jq .login` — org-member account.
