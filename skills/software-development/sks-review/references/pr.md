@@ -17,8 +17,8 @@ Unattended org-repo PR review (webhook from automata): fetch per
 A diff dominated by a lockfile, vendored tree, or Actions pin runs
 `references/dependency-bumps.md` alongside this pass; a container image tag/
 digest bump runs `references/image-bumps.md`. The passes below are the pipeline
-of `references/pipeline.md` — small diffs run every pass inline, large or
-unattended reviews fan out pass 2.
+of `references/pipeline.md` — its inline-vs-fan-out scaling rule governs every
+pass.
 
 ## Procedure
 

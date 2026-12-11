@@ -83,8 +83,8 @@ Cross-strategy invariants:
 The PR pass is a multi-pass pipeline, not one diff prompt: deterministic gate
 and context bundle → parallel specialist subagents → critic noise filter →
 walkthrough post. `references/pipeline.md` owns the recipe: small diffs run
-every pass inline, `references/execution-pitfalls.md`, and unattended reviews
-fan out whatever the size.
+every pass inline (the ~30k-char cap, `references/execution-pitfalls.md`), and
+unattended reviews fan out whatever the size.
 
 ## When to Use
 

@@ -42,8 +42,8 @@ without whitespace tolerance matches nothing and the arch check silently passes
 empty, which reads as "arches missing" or worse as a false pass.
 
 Mirror/alias registries: an image pinned to an alias host, e.g. `lscr.io` for
-linuxserver, is usually a front for a real registry — read the `www-
-authenticate` realm from `curl -sI https://<mirror>/v2/`; it names the upstream
+linuxserver, is usually a front for a real registry — read the `www-authenticate`
+realm from `curl -sI https://<mirror>/v2/`; it names the upstream
 host and token endpoint, lscr.io → ghcr.io, and the repository path carries over
 unchanged.
 
@@ -56,8 +56,8 @@ Docker Hub images use the same flow with a different token endpoint. The
 repository path is exactly the image path from the manifest — namespaced images
 like `vaultwarden/server` live under `vaultwarden/`, NOT `library/`; only bare
 single-name images get the `library/` prefix. Token from
-`https://auth.docker.io/token?service=registry.docker.io&scope=repository:<img-
-path>:pull`, the `repository:` prefix in the scope is mandatory or every call
+`https://auth.docker.io/token?service=registry.docker.io&scope=repository:<img-path>:pull`,
+the `repository:` prefix in the scope is mandatory or every call
 401s, then HEAD `https://registry-1.docker.io/v2/<img-path>/manifests/<tag>` and
 compare `docker-content-digest` to the pinned digest. Save the token response to
 a scratch file with `-o tok.json` and `cut -d'"' -f4 tok.json` — piped `curl |
