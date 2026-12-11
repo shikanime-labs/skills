@@ -403,6 +403,7 @@ required-checks-vs-runner-queue diagnosis.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-edit` SKILL.md (prose rules) · `sks-commit`
   (parity rule) · `sks-issue-refine` (converged issue) ·
   `sks-async` (stacked PRs) · `sks-triage` (metadata).

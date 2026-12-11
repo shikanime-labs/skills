@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Update the skills catalog and sync everything into my local Hermes agents.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-selfupdate'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",

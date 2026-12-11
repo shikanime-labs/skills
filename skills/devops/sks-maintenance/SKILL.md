@@ -251,6 +251,7 @@ section.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `references/renovate.md` — the dependency pass, fleet landing
   mechanics, gh CLI quirks, known red classes, chronic-red trackers.
 - `references/flake-input-bump.md` — deploy a merged fix through a

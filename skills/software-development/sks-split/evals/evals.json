@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "My working copy has one dirty change with the new exporter module, its tests, and an unrelated README typo fix mixed in. Split it so each lands separately.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-split'",
         "Body's dependency-test table maps disjoint files with no shared contract to parallel siblings",
         "Body's split commands carry -m with the unit subject and never a bare jj split \u003cpaths\u003e without -m",

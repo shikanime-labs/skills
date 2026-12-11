@@ -5,6 +5,7 @@
       "expected_output": "edit. Match: .ts/.tsx under apps/ or a shared package.",
       "prompt": "I'm writing a new service in apps/server-nestjs. Which authoring skill applies?",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "Body routes TypeScript to `references/ts.md`"
       ]
     },

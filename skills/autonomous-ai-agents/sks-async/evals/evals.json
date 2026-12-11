@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "I have four independent refactors to do in shikanime-labs/machines and want to run them in parallel without them stepping on each other. How should I set this up?",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-async'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",

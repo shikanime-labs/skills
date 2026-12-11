@@ -65,6 +65,7 @@ in the prose topic: `references/text.md` and
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 `sks-dev` (dev loop write phase), `sks-commit`, `sks-pr`, `sks-context`.
 
 ## Verification

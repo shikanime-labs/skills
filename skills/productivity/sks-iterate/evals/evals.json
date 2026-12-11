@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Keep working the board — take cards until you run out.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-iterate'",
         "Body references sks-dev's lifecycle by name without restating its phase table (grep -c 'Phase' shows no restated table)",
         "Body states the stop conditions: rightmost active column empty, BLOCKED card parked with rationale, iteration budget exhausted",

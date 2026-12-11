@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Open an issue in our studio's async library repo for the flaky retry loop, with clear acceptance criteria and no root-cause dumping in the body.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "Frontmatter parses as valid YAML.",
         "The 'name' field equals 'sks-issue'.",
         "The description starts with 'Use when' and is at most 200 characters.",

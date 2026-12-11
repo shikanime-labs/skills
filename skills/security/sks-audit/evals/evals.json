@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Penetration-test our production environment with exploit chains and write a 40-page report.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "Frontmatter parses as YAML with a top-level 'name' key",
         "Frontmatter 'name' equals the directory basename 'sks-audit'"
       ]

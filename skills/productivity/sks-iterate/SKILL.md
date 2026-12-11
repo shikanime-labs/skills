@@ -348,6 +348,7 @@ under the Hermes harness).
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-project` — the board this loop reads.
 - `sks-plan` — the strategy plane upstream of this loop; an empty board
   with an unconverged backlog routes back there.

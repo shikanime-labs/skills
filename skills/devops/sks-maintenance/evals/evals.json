@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Bump RKE2 in knix to the new upstream release and roll it out to the cluster.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-maintenance'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",

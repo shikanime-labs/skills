@@ -195,6 +195,7 @@ branch.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-delegate` — isolate one already-single unit.
 - `sks-async` — fan-out once units and contracts are settled.
 - `sks-converge` — move an existing stack onto a moved base, then resolve.

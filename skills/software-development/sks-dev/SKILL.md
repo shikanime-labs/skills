@@ -391,6 +391,7 @@ Then verify the card matches reality per
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 Harness board primitives — the live execution state around this
 loop (create/claim, heartbeat, complete/block); read `references/harness.md`
 when running under the Hermes harness. `sks-context` carries the

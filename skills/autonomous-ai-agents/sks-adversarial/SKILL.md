@@ -118,6 +118,7 @@ jj status && jj log -r @ -T 'bookmarks'
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-delegate` — the single-workspace primitive for one trial.
 - `sks-async` — fan-out; one workspace per trial when trials run in parallel.
 - `sks-investigate` — root-cause discipline; use before isolating a fix.

@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Run this batch of gh API reads as the automata agent account, then put everything back the way it was.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "Frontmatter 'name' equals the directory basename 'sks-sudo'",
         "Description starts with 'Use when' and is \u003c= 200 characters",
         "Body contains at least one '##' heading",

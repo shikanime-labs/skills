@@ -278,6 +278,7 @@ gh api repos/<org>/<repo>/tags -q '.[].name'
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-dev` — the loop this bootstrap feeds into (workspace, commit,
   PR, land).
 - Generated workflows land as rendered YAML; behavior changes go to the

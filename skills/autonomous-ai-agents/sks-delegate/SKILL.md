@@ -179,6 +179,7 @@ closing it — a child self-report is not proof. Board read primitive:
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-dev` — full loop; this skill is its stack isolation lane.
 - `sks-async` — fan-out; each stream uses this same workspace recipe.
 - `sks-adversarial` — disposable sandbox; composes this skill + `sks-async`.

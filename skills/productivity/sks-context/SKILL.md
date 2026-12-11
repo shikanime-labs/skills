@@ -225,6 +225,7 @@ test -d .jj && jj log -r 'main@origin' -n 1 --no-graph -T 'commit_id.short()'
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `docs/agent-workflow.md` — load when the task spans several `sks-*` skills
   or needs the family map and coordination ladder.
 - `sks-dev` — the full dev loop this context underpins.

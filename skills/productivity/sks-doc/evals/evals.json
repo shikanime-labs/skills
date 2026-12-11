@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Add an architecture and runbook page to the wiki of shikanime-studio/sk-async after the behavior-changing refactor PR merged.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "Frontmatter parses as valid YAML.",
         "The 'name' field equals 'sks-doc'.",
         "The description starts with 'Use when' and is at most 200 characters.",

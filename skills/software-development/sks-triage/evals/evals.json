@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Sweep shikanime-labs/skills and assign whatever metadata is missing on open issues and PRs.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "Body enumerates open issues and PRs with one paginated gh api call per repo",
         "Body computes missing classes against what the repo supports (types, fields)",
         "Body caps the number of items touched per sweep and reports the untouched remainder",

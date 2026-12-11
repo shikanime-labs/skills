@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Plan the SSO milestone — console and fleet gateways, one coherent rollout. Break it into issues we can iterate.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-plan'",
         "Body routes unconverged goals to sks-discussion before decomposition",
         "Body presents the unit table for approval before opening issues (gated batch)",

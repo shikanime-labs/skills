@@ -332,6 +332,7 @@ gh project item-list <number> --owner <board-owner> --limit 200 --format json \
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-triage` — boards a fresh issue; this skill sets its Status.
 - `sks-triage` — PR metadata; `--add-project` before Status here.
 - `sks-issue` / `sks-pr` — the phases Status mirrors.

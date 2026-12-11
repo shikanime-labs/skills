@@ -192,6 +192,7 @@ gh pr view "$M" --repo "$R" --json comments \
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-land` — the full-gate landing this skill mutates.
 - `sks-triage` — assigns the `risk:*` label this gate consumes.
 - `sks-pr` — ship the PR fastlane then merges.

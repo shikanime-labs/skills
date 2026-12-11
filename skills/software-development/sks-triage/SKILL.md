@@ -398,6 +398,7 @@ environments skip this section.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `references/issue-scope.md` — deep single-issue flow, closure, transfer.
 - `references/pr-scope.md` — deep single-PR flow, body↔diff reconciliation.
 - `references/discussion-scope.md` — discussions.

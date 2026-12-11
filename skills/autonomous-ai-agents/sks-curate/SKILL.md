@@ -271,6 +271,7 @@ Flip the curating PR's board card to `Done` (`sks-project`).
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `docs/agent-workflow.md` — load when deciding which skill owns a change or
   when curating a skill that other skills point at.
 - `sks-selfupdate` — orchestrates curation → dev-workflow → local resync.

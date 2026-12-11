@@ -217,6 +217,7 @@ An empty audit output means every title conforms.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-triage` — per-item assignment during sweeps; this skill is the
   plane owner behind it.
 - `sks-commit` / `sks-pr` / `sks-issue` — the family title standard this

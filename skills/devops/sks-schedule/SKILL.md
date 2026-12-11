@@ -223,6 +223,7 @@ for j in sorted(jobs, key=lambda x: x.get('name') or ''):
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-curate` — owns the kanban card lifecycle the producer enqueues into.
 - `sks-project` — owns the admission gate a producer answers to.
 - `sks-audit` — the fleet-health audit surface a sweep files findings under.

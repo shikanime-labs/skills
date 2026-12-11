@@ -227,6 +227,7 @@ destination. An artifact additionally proves its own self-containment — see
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-async` — fan-out; the child contract returns this block.
 - `sks-bulk` — N/M batch reporting; the aggregation rule.
 - `sks-investigate` — the finding plus proposal fills the block; its root

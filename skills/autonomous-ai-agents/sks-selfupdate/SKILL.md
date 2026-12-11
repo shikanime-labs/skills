@@ -137,6 +137,7 @@ silently skip. After a curation wave lands, run the board audit once
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-curate` — the per-skill curation pass (step 3).
 - `sks-dev` — the shipping loop (step 4).
 - `sks-delegate`, `sks-commit`, `sks-pr`, `sks-land` — the pieces of

@@ -149,6 +149,7 @@ to a surface topic verifies per that topic.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-investigate` — root-cause research before any fix.
 - `references/nixpkgs.md` — upstream NixOS/nixpkgs PR strategy.
 - `references/nixos-modules.md` — NixOS-module repo checks.

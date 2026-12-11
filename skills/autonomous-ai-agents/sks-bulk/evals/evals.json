@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Which repos in the org are missing the standard security file? Check every one of them.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-bulk'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",

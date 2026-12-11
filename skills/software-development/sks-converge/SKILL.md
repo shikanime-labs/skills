@@ -279,6 +279,7 @@ jj git push --remote origin -b <branch>      # accepted, no conflict rejection
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-land` — rewritten stack PRs land there; never force-push stack
   branches.
 - `references/pr-resolve.md` — the GitHub plane (review threads, DoD

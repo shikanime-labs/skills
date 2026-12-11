@@ -121,6 +121,7 @@ and the issue ledger is discharged N of N.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-selfupdate` / `sks-curate` — the batch shell and the rework pass; both
   cover profiles alongside skills. - `sks-edit` SKILL.md —
   skill authoring; profiles are authored and curated through `sks-curate`.

@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Schedule a job that sweeps our GitHub repos every night for stale branches and dead drafts.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-schedule'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",

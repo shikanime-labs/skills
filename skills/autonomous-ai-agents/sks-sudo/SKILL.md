@@ -145,6 +145,7 @@ gh auth status --hostname github.com   # active account is the expected one
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-land` — Gate 3 approver posting; the canonical switch consumer.
 - `sks-pr` — push identity rules; pushes go to `origin` under the agent
   identity.

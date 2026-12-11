@@ -169,6 +169,7 @@ fmt/rumdl are clean. Manifest registration and eval checks belong to
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-adversarial` — sandbox for a design comparison or a risky restyle.
 - `sks-edit` SKILL.md — the authoring anatomy this
 skill follows.

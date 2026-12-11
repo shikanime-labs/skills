@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "My vitest suite fails on test_x with a cryptic type error. How should I start investigating this in our shikanime repo?",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-investigate'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",

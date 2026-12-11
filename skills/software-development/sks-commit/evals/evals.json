@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Commit my StorageClass fix in shikanime-labs/manifests with the right message style.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-commit'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",

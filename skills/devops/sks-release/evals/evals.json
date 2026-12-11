@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "main is green and 158 commits ahead of v2.0.0, mostly new skills. Cut v2.1.0.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-release'",
         "Body bumps the version fields of skills.json and package.json in a landed commit BEFORE tagging",
         "Body creates a signed annotated tag (git tag -s) and pushes it via plain git from the main checkout, citing the jj pre_receive failure",

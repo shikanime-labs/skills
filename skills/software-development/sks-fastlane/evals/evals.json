@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Fastlane this typo-fix PR, it's trivial and labeled risk:low.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-fastlane'.",
         "Frontmatter description starts with 'Use when' and is at most 200 characters.",
         "Body merges via 'gh pr merge' with '--squash --admin --match-head-commit'.",
