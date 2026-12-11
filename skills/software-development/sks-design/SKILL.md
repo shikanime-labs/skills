@@ -35,8 +35,10 @@ real component system, runs an anti-slop audit, and closes only after
 screenshots prove the result.
 
 The heavy design libraries are optional accelerants. When the harness has
-`claude-design`, `popular-web-designs`, or `design-md`, load them by name:
-`claude-design` for process and critique, `popular-web-designs` for a
+`claude-design`, `popular-web-designs`, `design-md`, or `frontend-design`,
+load them by name: `frontend-design` for the direction doctrine that grounds
+the design in its subject and reviews the plan against the brief before any
+code, `claude-design` for process and critique, `popular-web-designs` for a
 matching system, and `design-md` for the token spec. When they are absent,
 use `references/design-loop.md` and `references/anti-slop.md` as the
 fallback.

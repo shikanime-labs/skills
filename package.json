@@ -45,6 +45,11 @@
         "path": "skills/productivity/sks-bonjour"
       },
       {
+        "name": "frontend-design",
+        "description": "Use when building new UI or reshaping an existing one and the design needs a distinctive, intentional direction in palette, typography, or layout rather than templated defaults.",
+        "path": "skills/software-development/frontend-design"
+      },
+      {
         "name": "sks-comment",
         "description": "Use when reading, writing, updating, or moderating comments on issues, PRs, or discussions: cross-surface extraction, the directed-value bar, the look-back loop, and update/rectification routing.",
         "path": "skills/software-development/sks-comment"
