@@ -65,10 +65,11 @@ a status block with padding.
 
 ## Procedure
 
-1. Collect, read-only. Track the pass in the harness todo toolset
-   (`todo_list`): one entry per source, marked complete only when the
-   source's count is read back, skipped when it does not apply — the todo
-   list is the execution record. Each source records its state — `full`,
+1. Collect, read-only. Track the pass in the execution ledger: one entry
+   per source, marked complete only when the source's count is read back,
+   skipped when it does not apply — the ledger is the execution record. When
+   running under the Hermes harness, read `references/harness.md` for the
+   ledger toolset. Each source records its state — `full`,
    `partiel(cause)`, or `indisponible(cause)`. A failed source is a
    reported gap, never a silent drop.
 

@@ -90,12 +90,13 @@ The symptom says which layer is lying; read it before editing anything:
 Ordered; each phase's gate holds before the next. One component per train,
 applied in an isolated workspace per `sks-delegate`.
 
-Track the train in the harness todo toolset (`todo_list`): one entry per
-upgrade-train phase and per host/service validated, marked complete only
-when the phase's gate has passed and the live state has been read back,
-and marked skipped with a reason when a phase does not apply (e.g. lane
-A's running-state validation on a trivial fix) — the todo list is the
-execution record; status prose only reports outcomes.
+Track the train in the execution ledger: one entry per upgrade-train phase and
+per host/service validated, marked complete only when the phase's gate has
+passed and the live state has been read back, and marked skipped with a reason
+when a phase does not apply (e.g. lane A's running-state validation on a trivial
+fix) — the ledger is the execution record; status prose only reports outcomes.
+When running under the Hermes harness, read `references/harness.md` for the
+ledger toolset.
 
 1. Classify the lane and pick exactly one component. Two versions in one
    PR make a failed validation unattributable.

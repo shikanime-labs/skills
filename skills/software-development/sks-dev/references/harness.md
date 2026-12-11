@@ -1,4 +1,18 @@
-# Kanban loop (state layer around the lifecycle)
+# Harness reference
+
+Read this file when running under the Hermes harness. Other harnesses ship
+their own task-ledger toolset; catalog skill bodies stay harness-neutral and
+name their toolsets only through this file.
+
+## Execution ledger
+
+Track the unit in the harness todo toolset (`todo_list`): one entry per
+lifecycle phase, marked complete only when the phase's gate has passed and the
+phase's work is done, and marked skipped when the phase does not apply (e.g.
+phase 0 on an already-converged discussion) — the todo list is the execution
+record; status prose only reports outcomes.
+
+## Board card lifecycle
 
 The kanban card is the state layer around the lifecycle phases: the issue
 stays the contract, the PR the artifact, card metadata the evidence.

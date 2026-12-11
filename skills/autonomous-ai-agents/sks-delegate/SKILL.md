@@ -63,41 +63,38 @@ before proceeding.
 - A checkout holding concurrent uncommitted WIP you must not lose or mix.
 - One unit only — for N parallel units, use `sks-async`.
 
-## Durable escalation: harness kanban
+## Durable escalation: harness board
 
 The default path stays the lightweight in-process delegation: this session
 opens the workspace, works the unit, reports back. Escalate to the harness
-kanban board — a durable work queue that survives restarts while in-process
+work board — a durable work queue that survives restarts while in-process
 delegation does not — when the unit must outlive the current session, needs
 an audit trail, or belongs to a different profile.
 
-- Create the card with the full delegation contract in the body:
-  `kanban_create(title, assignee, body, parents=[ids], priority, skills=[...])`.
-  The card stays in `todo` until every parent reaches `done`, then auto-promotes
-  to `ready`; the gateway dispatcher claims ready cards and spawns the assigned
-  profile in an isolated workspace — that workspace is where this skill's jj
-  recipe runs.
-- Express inter-unit dependencies as edges: `kanban_link(parent, child)`.
-  `kanban_heartbeat(task)` keeps a long unit marked live; `kanban_comment`
-  carries notes durable across worker runs.
-- The worker receives `HERMES_KANBAN_TASK` pointing at its claimed card. It
-  closes with `kanban_complete(summary, metadata)` — changed_files/findings go
-  in metadata — or stalls with
-  `kanban_block(kind=dependency|needs_input|capability|transient, reason)`.
+- Create the card with the full delegation contract in the body; when
+  running under the Hermes harness, read `references/harness.md` for the
+  create/link/heartbeat/comment primitives. The card stays in `todo` until
+  every parent reaches `done`, then auto-promotes to `ready`; the gateway
+  dispatcher claims ready cards and spawns the assigned profile in an
+  isolated workspace — that workspace is where this skill's jj recipe
+  runs.
+- The worker receives the harness task pointer naming its claimed card and
+  closes or stalls it with the board primitives in `references/harness.md`.
 - The delegator verifies the card's completion metadata against the real
   artifacts before closing the card; the child's self-report is not proof.
-- When the harness has no kanban, degrade gracefully: keep the in-process
+- When the harness has no board, degrade gracefully: keep the in-process
   delegation and the existing ledger.
 
 ## Procedure
 
-Track the unit in the harness todo toolset (`todo_list`): one entry per
-isolation unit, marked complete only when the unit's gates have passed and been
-re-read, and marked skipped when a phase does not apply — the todo list is the
-execution record; status prose only reports outcomes.
+Track the unit in the execution ledger: one entry per isolation unit, marked
+complete only when the unit's gates have passed and been re-read, and marked
+skipped when a phase does not apply — the ledger is the execution record; status
+prose only reports outcomes. When running under the Hermes harness, read
+`references/harness.md` for the ledger toolset.
 
 0. Durable escalation check. If the unit must survive the current session
-   or needs an audit trail, create the kanban card with the contract in the
+   or needs an audit trail, create the board card with the contract in the
    body first (see Durable escalation) — the dispatcher then runs this
    procedure in a fresh isolated workspace instead of this session.
 
@@ -175,9 +172,10 @@ jj status && jj log -r @ -T 'bookmarks'
 gh pr view <N> --repo <org>/<repo> --json state,headRefName   # after PR step
 ```
 
-For a kanban-delegated unit, `kanban_show` the card and verify its completion
-metadata (`changed_files`/`findings`) against the real artifacts before closing
-it — a child self-report is not proof.
+For a board-delegated unit, read the card's state and verify its completion
+metadata (`changed_files`/`findings`) against the real artifacts before
+closing it — a child self-report is not proof. Board read primitive:
+`references/harness.md` under the Hermes harness.
 
 ## See also
 
@@ -188,8 +186,9 @@ it — a child self-report is not proof.
 - `sks-pr` — open the PR from the pushed bookmark.
 - `sks-pr-ready` — flip that PR from draft to ready once its gates pass.
 - `sks-gc` — reclaim the workspace/bookmark once landed.
-- Harness kanban primitives — the durable escalation path above; the board
-  survives restarts, in-process delegation does not.
+- Harness board primitives — the durable escalation path above; the board
+  survives restarts, in-process delegation does not. Read
+  `references/harness.md` when running under the Hermes harness.
 
 ## Cleanup
 

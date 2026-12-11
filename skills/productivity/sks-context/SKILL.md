@@ -86,11 +86,9 @@ optional add-on. The three surfaces keep distinct roles:
 
 A card is created when a unit becomes executable — by `sks-plan` when a
 unit is scheduled, by `sks-iterate` when work is picked up — wired to its
-dependencies with the harness kanban primitives (`kanban_create` with
-`parents`, `kanban_link`; `kanban_schedule` parks a card waiting on a
-time or external event), and closed only on verified evidence
-(`kanban_complete` with the artifacts in metadata; `kanban_block` with a
-`kind` when a unit stalls). One card per unit of work: the card
+dependencies and closed only on verified evidence with the harness board
+primitives; when running under the Hermes harness, read
+`references/harness.md` for them. One card per unit of work: the card
 references the issue, it never restates it — no duplicate ledgers.
 
 Delegation vs cards: `delegate_task` children are in-process — same session,
@@ -104,8 +102,8 @@ different profile, or the join must survive the parent crashing. The two
 compose: a delegated parent may mirror its tree to cards (see `sks-async`).
 
 A child self-report is never proof: verify the artifact before the card
-moves to done. When the harness has no kanban, degrade gracefully to the
-existing issue/todo ledger — the doctrine holds, the board is simply
+moves to done. When the harness has no board, degrade gracefully to the
+existing issue/execution ledger — the doctrine holds, the board is simply
 implicit.
 
 ## Coherence gate
@@ -209,9 +207,10 @@ test -d .jj && jj log -r 'main@origin' -n 1 --no-graph -T 'commit_id.short()'
 
 ## Execution ledger
 
-Track the work in the harness todo toolset (`todo_list`): one entry per
-work item (gate, review round, investigation phase, issue, or hypothesis
-check; one plain entry for a single short action), marked complete only
-when the item's gate has passed and the read-back confirms it, and marked
-skipped with a reason when the item does not apply — the todo list is the
-execution record; status prose only reports outcomes.
+Track the work in the execution ledger: one entry per work item (gate, review
+round, investigation phase, issue, or hypothesis check; one plain entry for a
+single short action), marked complete only when the item's gate has passed and
+the read-back confirms it, and marked skipped with a reason when the item does
+not apply — the ledger is the execution record; status prose only reports
+outcomes. When running under the Hermes harness, read `references/harness.md`
+for the ledger toolset.

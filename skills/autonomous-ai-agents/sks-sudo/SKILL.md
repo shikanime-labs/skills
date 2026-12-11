@@ -44,11 +44,12 @@ Not for git/jj commit identity — `gh auth switch` does not touch
 
 ## Procedure
 
-Track the switched section in the harness todo toolset (`todo_list`): one entry
-per procedure step, marked complete only when the step's proof has run (`gh api
-user` for the flip, `gh auth status` for the restore), and marked skipped when a
-step does not apply — the todo list is the execution record; status prose only
-reports outcomes.
+Track the switched section in the execution ledger: one entry per procedure
+step, marked complete only when the step's proof has run (`gh api user` for the
+flip, `gh auth status` for the restore), and marked skipped when a step does not
+apply — the ledger is the execution record; status prose only reports outcomes.
+When running under the Hermes harness, read `references/harness.md` for the
+ledger toolset.
 
 1. Acquire the identity lock — a switched section without it races every
    concurrent `gh` call:

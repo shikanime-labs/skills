@@ -62,12 +62,12 @@ cron fleet drift via `sks-sweep` `references/cron-fleet.md`.
 
 ## Procedure
 
-Track the job in the harness todo toolset (`todo_list`): one entry per
-procedure step, marked complete only when the step's "Completes when"
-readback has passed, and marked skipped with a reason when a step does
-not apply (e.g. the watchdog wrapper on a producer that is not a
-watchdog) — the todo list is the execution record; status prose only
-reports outcomes.
+Track the job in the execution ledger: one entry per procedure step, marked
+complete only when the step's "Completes when" readback has passed, and marked
+skipped with a reason when a step does not apply (e.g. the watchdog wrapper on a
+producer that is not a watchdog) — the ledger is the execution record; status
+prose only reports outcomes. When running under the Hermes harness, read
+`references/harness.md` for the ledger toolset.
 
 1. Name it `<frequency>-<verb>-<subject>`: verb first naming the
    action the run takes, subject second (`daily-sweep-github`,
@@ -85,15 +85,9 @@ reports outcomes.
 3. Write the producer prompt — three parts: an intro naming the
    surface (matching the job name), numbered steps enumerating
    concrete work units with unit identity defined (`<job or object
-   id>` plus drift kind), then the kanban-first block:
-
-   ```text
-   hermes kanban create '<title>' \
-     --body '<id, drift found, one-line fix>' \
-     --assignee default --skill sks-curate --priority 55 \
-     --created-by cron \
-     --idempotency-key 'cron:<job-name>:<unit identity>' --json
-   ```
+   id>` plus drift kind), then the kanban-first block — when running
+   under the Hermes harness, read `references/harness.md` for the
+   exact card-create command shape.
 
    The key derives from the unit's stable identity so re-sweeps dedupe
    instead of spawning twins; close the run by delivering counts —

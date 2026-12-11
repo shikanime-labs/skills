@@ -89,11 +89,11 @@ claims are not evidence — grep the FULL tree at the head SHA and
 bounce. Shapes: `references/merge-gates.md`,
 `references/ledger-and-board.md`.
 
-Track the landing in the harness todo toolset (`todo_list`): one entry per
-landing gate, marked complete only when the gate's check has passed on the
-current head and been read back, and marked skipped with a reason when the
-gate does not apply — the todo list is the execution record; status prose
-only reports outcomes.
+Track the landing in the execution ledger: one entry per landing gate, marked
+complete only when the gate's check has passed on the current head and been read
+back, and marked skipped with a reason when the gate does not apply — the ledger
+is the execution record; status prose only reports outcomes. When running under
+the Hermes harness, read `references/harness.md` for the ledger toolset.
 
 ## Merge
 
@@ -316,17 +316,15 @@ claim, not a
    leaves the bookmark `(deleted)`; `jj bookmark forget <branch>` clears
    it.
 
-### Close the kanban card
+### Close the board card
 
-When the harness carries a kanban board, the unit's card lands with the
-PR. After the merge and the deliberate issue close above, close the card
-with `kanban_complete(summary, metadata)` — metadata carries the PR url,
-the squash commit, and the verification evidence; a worker self-report is
-never proof, so complete only from verified state. While landing is
-blocked — unresolved review threads, red CI, a ruleset wall — the card
-goes `kanban_block(kind, reason)`: `kind=dependency` for review or parent
-work, `kind=transient` for CI flake or infra, so the board reflects
-reality instead of a card stuck `running` over a merged PR. No kanban in
+When the harness carries a work board, the unit's card lands with the
+PR. When running under the Hermes harness, read `references/harness.md`
+for the card close/hold primitives. After the merge and the deliberate
+issue close above, close the card with verified state — a worker
+self-report is never proof — or hold it while landing is blocked
+(unresolved review threads, red CI, a ruleset wall), so the board reflects
+reality instead of a card stuck `running` over a merged PR. No board in
 the harness → recorded no-op; the issue ledger above stays the state.
 
 If the merge already fired — operator click, sibling lane, or a
@@ -376,10 +374,9 @@ close/reopen kick, branch-delete lag:
       or HELD at `In progress` while the issue stays open undischarged;
       Target-date slip recorded if `mergedAt` ran past plan; epic surfaced
       when its last child closed.
-- [ ] Kanban card closed with `kanban_complete` (metadata: PR url, commit,
-      verification evidence) or held with `kanban_block(kind, reason)`
-      while landing is blocked; no-op recorded when the harness has no
-      kanban.
+- [ ] Board card closed (metadata: PR url, commit, verification evidence)
+      or held while landing is blocked — primitives in `references/harness.md`
+      under the Hermes harness; no-op recorded when the harness has no board.
 - [ ] User accepted the deployed change (manual acceptance gate, post-merge
       step 2) — merge alone is not the end state. A comin-deployed change
       blocked on a host-side fault is recorded as BLOCKED on the issue,
