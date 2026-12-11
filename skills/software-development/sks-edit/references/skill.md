@@ -103,6 +103,13 @@ missing one fails before review.
   carries `id`, `prompt`, `expected_output`, `files`, and 3-5 objective
   `assertions` gradeable without a human.
 - `.skillignore` containing `evals/` (the scanner skips fixtures).
+- **Vendored imports.** Upstream prose vendored into the catalog keeps the
+  upstream text verbatim, reflowed to 80 columns, records upstream
+  provenance (snapshot and last-touch commits) in the importing commit and
+  beside the text, and keeps the vendor's license file next to the skill.
+  A whole vendored skill also adapts the frontmatter to the anatomy, is
+  exempt from the body-skeleton and tracker-line rules, and carries the
+  vendor as `author`.
 - Every audit surface ships fixture evals staged per the
   procedures in `sks-review` `references/toolchain.md`: inline
   python drives the deterministic logic in `scripts/*.py` in
