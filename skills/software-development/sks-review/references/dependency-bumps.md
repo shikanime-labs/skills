@@ -224,8 +224,8 @@ flake at the new rev before flagging a removal as a dropped dependency.
 **Manual fix commits stacked on a bot's lock PR.** Renovate maintenance PRs
 sometimes carry a hand-written pin commit on top of the bot's commit. Enumerate
 the commits before scoping — `gh api repos/<org>/<repo>/pulls/<N>/commits --jq
-'.[] | .commit.author.name + " | " + .sha[0:8] + " | "
-+ (.commit.message | split("\n")[0])'`
+'.[] | .commit.author.name + " | " + .sha[0:8] + " | " +
+(.commit.message | split("\n")[0])'`
 — because a pin that cancels the bot's own bump of the same input is INVISIBLE
 in `gh pr diff`, head rev equals main's rev, so no hunk appears, and a diff-only
 pass misses the change the verdict hinges on. Then verify the pin's claimed
