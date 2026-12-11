@@ -3,7 +3,7 @@ name: sks-selfupdate
 description:
   "Use when the whole skills catalog needs the curate, land, and resync pass:
   audit every skill, curate the defects, ship one PR, resync local Hermes agents."
-version: 0.3.0
+version: 0.3.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -134,6 +134,13 @@ explicitly accepted the deployed change** (manual acceptance, step 6). Any
 unmet step is a blocker — say `BLOCKED:` with evidence and recovery, never
 silently skip. After a curation wave lands, run the board audit once
 (`sks-project`): every merged card reads `Done`, stragglers get corrected.
+
+`scripts/verify-revision.py` is the gate to run from the repository root
+before the push. With no arguments it takes the paths that
+`jj diff --name-only` lists. It compiles the Python files, checks them
+with ruff, checks the Markdown files with rumdl, parses the JSON files,
+and compares `skills.json`, `package.json` and the directory tree. The
+exit code is 1 when one gate fails.
 
 ## See also
 
