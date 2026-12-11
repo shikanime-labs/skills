@@ -14,6 +14,12 @@ Unattended org-repo PR review (webhook from automata): fetch per
 `references/unattended-pr-fetch.md`, then apply
 `references/re-review-head-movement.md` before posting.
 
+A diff dominated by a lockfile, vendored tree, or Actions pin runs
+`references/dependency-bumps.md` alongside this pass; a container image tag/
+digest bump runs `references/image-bumps.md`. The passes below are the pipeline
+of `references/pipeline.md` — small diffs run every pass inline, large or
+unattended reviews fan out pass 2.
+
 ## Procedure
 
 **1 — Scope.** Diff + stat. Empty change → refuse: warn, post no review,
@@ -62,6 +68,9 @@ failure posts under the `## Flag test` and blocks `APPROVE` until
 the author or triager fixes it or waives it on the PR. For a
 local diff with no PR, apply only the items that exist locally.
 
+**1f — Deterministic gate and context bundle.** Run `references/pipeline.md`
+pass 1 over the changed files; the bundle feeds step 4.
+
 **2 — High-level (Ponytail ladder).** Per change:
 
 - (1) needed? speculative need → flag deletion, not review polish;
@@ -90,10 +99,12 @@ trust-boundary checks for the repo's stack (org-stack specifics:
 load `references/nixos-modules.md` and run its checks alongside this
 pass.
 
-**4 — Independent verdict.** Self-review checklist + a delegated reviewer
-agent (mapping: `sks-async/references/harness-delegation.md`) with only the
-diff (no shared context, fail-closed on non-JSON):
-`references/review.md`. `passed` false on any security/logic finding.
+**4 — Parallel specialists.** Self-review checklist first,
+`references/review.md`. Run `references/pipeline.md` pass 2: fan out the
+specialist subagents on the step 1f bundle; under the
+`references/execution-pitfalls.md` cap run the lenses inline, unattended
+reviews fan out whatever the size. `passed` false on any security/logic
+finding.
 
 **5 — Line-by-line.** Correctness (edge/error paths), maintainability
 (naming/DRY/no premature abstraction), conventions.
@@ -105,6 +116,17 @@ producer, not only the consumer.
 Port/rewrite PRs (framework port, view rewrite, channel re-routing):
 audit the deleted path's side-effects per
 `references/port-rewrite-audit.md` before the verdict.
+On deletion-heavy diffs run the deletion audit: check out the head sha, `git
+clone --filter=blob:none --no-checkout`, `git fetch origin <head-sha>`, `git
+checkout <head-sha>` — `--branch` rejects shas, and search the tree for every
+deleted CSS class, i18n key, and exported symbol, excluding its defining file —
+dead references pass tsc/lint/build and surface only as silent visual or copy
+breakage. Confirm against the base sha, `gh api
+repos/<org>/<repo>/contents/<file>?ref=<baseRefOid>`, before calling a reference
+"still live": the base copy proves the PR itself broke it.
+
+**5b — Critic filter.** Run `references/pipeline.md` pass 3 before the
+summary: ground, dedupe, and calibrate every candidate finding.
 
 **6 — Summary.** Severity-tag findings; post each inline at its line
 (`references/inline-comments.md`), not one block; body = 2-3 sentence verdict +

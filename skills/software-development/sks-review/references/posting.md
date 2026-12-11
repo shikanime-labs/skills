@@ -1,6 +1,7 @@
 # Review Posting
 
-Posting mechanics for the `## Posting (PRs)` section of `SKILL.md`.
+Posting mechanics for the `## Posting (PRs)` section of
+`references/pr.md`.
 Load before posting a PR review.
 
 ## Payload and head pin
@@ -43,3 +44,38 @@ When the PR author is a bot that will not act on review feedback
 dead end — hand the PR to `sks-land` when findings are non-blocking, or to
 `sks-pr` / `sks-commit` when a fix is needed. The reviewer stays report-only;
 a human approves.
+
+## Transient faults on review POST
+
+`references/execution-pitfalls.md` owns the stuck-PENDING recovery — a failed
+POST can leave an empty PENDING review that blocks later posts; delete it and
+repost. On top of that:
+
+A POST whose response dies in a connection-flake window proves nothing — the
+review may have landed anyway. Never blind-retry the POST: read back
+`pulls/<N>/reviews` first, and inside a retry loop re-check the review count
+before every attempt, POSTing only while it is still zero.
+
+- A 502 or bare `unexpected end of JSON input`, empty body, is a transient
+  GitHub fault, not a payload problem — diagnose with `--include` to see the
+  real status, retry after 30–60s backoff. A later retry flipping to 422 is
+  the real blocker — treat it per its own cause.
+- `error connecting to api.github.com` is a local DNS flake: the request never
+  reached GitHub, no PENDING is left, retry is safe. Wrap reads in a bounded
+  retry loop gated on non-empty output; when a POST keeps failing, route
+  through the local proxy if one is up, confirm with a proxied `curl -m 5`
+  first.
+- A 422 on the review POST usually means the head moved mid-review and the
+  anchors are stale: re-pull the diff, re-resolve every line against the new
+  head, re-pin `commit_id`, repost.
+- "lock prevents review" 422 means the repo is archived or the issue is
+  locked — confirm both flags, `gh api repos/<org>/<repo> -q .archived` and
+  `.../issues/<N> -q .locked`, and fail fast: deliver findings in the session
+  report, no retry variants.
+
+## Live schema is ground truth
+
+Before posting a finding that relies on an API/GraphQL shape claimed in the
+diff or PR body, introspect it live — `gh api graphql -f query='{ __type(name:
+"<InputType>") { inputFields { name } } }'` — skill bodies and issue text go
+stale; the live schema does not.

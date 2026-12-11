@@ -22,7 +22,13 @@ merged main (a defect that landed is a follow-up finding for the author to
 fix forward, never a merge gate), and post `event=COMMENT` noting it is
 post-merge. Also diff the PR head against the merge commit — a non-empty
 diff means main moved past the PR and later commits belong to someone
-else; never attribute them to the PR.
+else; never attribute them to the PR. Pin a post-merge review's `commit_id` to the
+PR head
+sha, not the squash-merge commit on main — the inline anchors do not exist
+there; locate the merge commit via `compare/<head-sha>...main` and name it in
+the body. Before flagging anything, scan trunk history for the touched files
+— a follow-up commit may already have landed the fix; cite that commit instead
+of re-flagging it.
 
 ## Same head = NOT a new review
 

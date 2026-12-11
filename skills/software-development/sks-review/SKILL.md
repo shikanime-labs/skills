@@ -46,6 +46,8 @@ tools.
 | Upstream NixOS/nixpkgs PR | `references/nixpkgs.md` |
 | NixOS-module repo PR (knix, machines, manifests class) | `references/nixos-modules.md` |
 | Catalog or repo-local skill diff | `references/skills.md` |
+| Dependency/lockfile bump PR — lock blob, vendor tree, Actions pin | `references/dependency-bumps.md` |
+| Container image tag/digest bump PR | `references/image-bumps.md` |
 
 If two rows match, load both topics and prefer the most specific
 for the contested surface.
@@ -76,6 +78,14 @@ Cross-strategy invariants:
   criteria (`references/nixpkgs.md` builds and conventions,
   `references/skills.md` conformance ledger).
 
+## Pipeline
+
+The PR pass is a multi-pass pipeline, not one diff prompt: deterministic gate
+and context bundle → parallel specialist subagents → critic noise filter →
+walkthrough post. `references/pipeline.md` owns the recipe: small diffs run
+every pass inline, `references/execution-pitfalls.md`, and unattended reviews
+fan out whatever the size.
+
 ## When to Use
 
 - "review this diff", "check before pushing", "review PR #N", "look at this PR"
@@ -88,6 +98,10 @@ Cross-strategy invariants:
   generic pass misses them; load `references/nixos-modules.md`
 - PRs touching catalog skills (`skills/**`, `.agents/skills/**`) — the
   generic pass misses convention drift; load `references/skills.md`
+- PRs dominated by a lockfile, vendored tree, or Actions pin — the generic pass
+  reads the lock as prose; load `references/dependency-bumps.md`
+- Container image tag/digest bumps — all the risk is in external claims; load
+  `references/image-bumps.md`
 - Any org-repo PR review dispatched unattended (webhook) from automata
 - After a task touching 2+ files
 - Before opening/merging a PR
@@ -98,7 +112,8 @@ Cross-strategy invariants:
   review clones a fresh scratch checkout instead
   (`references/unattended-pr-fetch.md`)
 - `gh` authenticated for PR-level interaction
-- Optional `ruff`/`eslint`/`tsc`/`go vet`/`pytest` — skipped silently if absent
+- Optional `ruff`/`eslint`/`tsc`/`go vet`/`pytest`, `ast-grep`,
+  `semgrep` — skipped silently if absent
 
 ## Flag test
 
