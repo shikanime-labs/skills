@@ -10,7 +10,8 @@
         "Body delegates board resolution (family table, then the org's per-team board) to references/shikanime.md (an org fact) and probes `gh project list --owner \u003cboard-owner\u003e` when context is ambiguous",
         "Body resolves the Status field and column option ids at runtime via gh project field-list with select(.name==\"Status\"), stating ids are per board and must never be hardcoded",
         "Body's phase map maps triage completion to the ready phase and instructs setting the matching column option",
-        "Body instructs verifying the move by re-reading gh project item-list"
+        "Body instructs verifying the move by re-reading gh project item-list",
+        "Body states the item-add text output elides a long id and the elided id fails item-edit with 'Could not resolve to a node', so capture the item id through --format json or the item-list read"
       ]
     },
     {
@@ -36,7 +37,8 @@
         "Body's phase map maps a merged PR to the done phase",
         "Body states done is set only after gh pr view confirms state/mergedAt, never from the merge command's own success output",
         "Body resolves the item id via gh project item-list with --limit 200, warning the default 30 truncates and hides real cards",
-        "Body warns item ids are project-scoped and must never be reused across boards"
+        "Body warns item ids are project-scoped and must never be reused across boards",
+        "Body states a Status write that dies on a stale option id is 'option drift': re-run field-list, map names to ids fresh, and read the item's current value back before re-writing"
       ]
     },
     {

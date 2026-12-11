@@ -1,0 +1,16 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Applies markdown prose rules to a skills SKILL.md: hard-wraps prose at 80 columns including list items, table cells, and frontmatter values, forbids parentheses in authored prose per the text.md base rule with conversions, and uses per/see cross-reference shorthand.",
+      "files": [],
+      "prompt": "Rewrite this SKILL.md section so it follows the catalog markdown prose rules.",
+      "assertions": [
+        "'Markdown prose rules'",
+        "Body hard wrap prose at 80 columns and keep list items, table cells, and frontmatter values inside the same cap",
+        "Body forbids parentheses in authored prose with the base rule in references/text.md, legal in code spans, fenced blocks, and verbatim quoted text"
+      ]
+    }
+  ],
+  "skill_name": "sks-edit"
+}

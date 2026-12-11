@@ -37,6 +37,11 @@ gh api "repos/$R/pulls/$M/reviews" --paginate \
 
 The approval post runs under the approver account — locked identity switch
 via `sks-sudo` — then re-run this gate's verification against the head SHA.
+Re-run the FULL gate set after ANY prior write in the turn (a body edit,
+a re-describe, a triage pass) — a gate verified before an earlier write
+is not a gate verified at merge time, and the turn can end between the
+approve and the merge, so the retry re-reads every gate instead of
+resuming from memory.
 
 **Signature gate comes BEFORE the approval.** Where the base branch carries
 `required_signatures`, read the head's verification first — an approval
@@ -257,6 +262,11 @@ EOF
 > timing out), not "CI green". When it fires, always re-read the gates live
 > (`gh pr checks --json bucket`, `mergeStateStatus`, `reviewDecision`) on the
 > current head; the watcher only tells you WHEN to look.
+> `gh run watch --exit-status` also exits 0 when a run's rows are still
+> `skipping`/`pending` at watch end if the last observed state was
+> non-failing — resolve the run via `gh api .../actions/runs/<id>`
+> (`status=completed`) and grep the checks rows for `fail` before calling
+> it green.
 >
 > Triage a red matrix job by its SIBLINGS, not in isolation. A bump of a
 > shared input that breaks one host package while every other host on the

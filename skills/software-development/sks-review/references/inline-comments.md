@@ -86,3 +86,14 @@ praise (why it's good).>
 
 If commits violate conventions, suggest a corrected plain-English message in the
 body. The author amends (`jj describe`/rebase); the reviewer never pushes.
+
+## Pitfalls
+
+- A comment on a line outside every diff hunk, a context line of a
+  partially modified file, fails the whole POST with 422 `Line could not be
+  resolved`; `subject_type: file` is rejected on the reviews endpoint. Anchor
+  at the nearest added line of that file's hunk and cite the real line in
+  the body.
+- `REQUEST_CHANGES` on a PR the posting account authored fails with 422
+  `Can not request changes on your own pull request`; post the same
+  findings as `COMMENT` and name the author collision in the verdict line.

@@ -131,7 +131,15 @@ self-clear when CI turns green. A sha-guarded `PUT /pulls/<M>/merge`
 is the cheapest oracle: its 405 body names the missing gate, and a
 probe that SUCCEEDS IS the merge. Walls, last-push mechanics, and
 `gh api`/GraphQL traps: `references/merge-gates.md`. The head commit's
-trailers die with the squash unless `-b` carries them.
+trailers die with the squash unless `-b` carries them. A stale or wrong
+message on one commit of a multi-commit head is not a reason to rewrite
+the branch: read the repo's merge settings first —
+`gh api repos/<o>/<r> --jq
+'{squash_merge_commit_title,squash_merge_commit_message}'` — and where
+the default is `COMMIT_MESSAGES`, pass `commit_title` and `commit_message`
+explicitly on the REST merge. That lands the message you want without a
+fold; a force-push over a head the operator is reviewing is never the
+lazy option.
 
 CI red at merge time: reproduce the failing check on `main` first —
 if main fails identically the red is repo-level; never self-authorize

@@ -37,11 +37,11 @@ claim until the running system is re-read.
 
 References load on demand: `references/shikanime.md` before the first pass
 (repo paths, runtime roster, boards, landing mechanics, validation
-commands, deeper-diagnosis routing), `references/renovate.md` when landing
-dependency PRs — the renovate pass, ecosystem by ecosystem — and
-`references/renovate.md` for this fleet's landing mechanics,
-known red classes, and gh CLI quirks. `references/flake-input-bump.md`
-covers deploying a merged fix that lives in a repo pinned as a flake input.
+commands, deeper-diagnosis routing), and `references/renovate.md` when
+landing dependency PRs — the renovate pass, ecosystem by ecosystem, plus
+this fleet's landing mechanics, known red classes, and gh CLI quirks.
+`references/flake-input-bump.md` covers deploying a merged fix that lives
+in a repo pinned as a flake input.
 
 ## When to Use
 
@@ -250,9 +250,8 @@ section.
 
 ## See also
 
-- `references/renovate.md` — the dependency pass, folded into this skill.
-- `references/renovate.md` — fleet landing mechanics, gh CLI
-  quirks, known red classes, chronic-red trackers.
+- `references/renovate.md` — the dependency pass, fleet landing
+  mechanics, gh CLI quirks, known red classes, chronic-red trackers.
 - `references/flake-input-bump.md` — deploy a merged fix through a
   consumer's flake-input pin.
 - `sks-issue`, `sks-pr`, `sks-land` — the train each phase delegates to.

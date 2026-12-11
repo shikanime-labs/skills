@@ -170,7 +170,7 @@ dry-run one day before removal.
   `/tmp/wip*` scratch copies (the latter are manual — list, but never
   auto-`rm` without asking).
 - Parallel-stream chains → branch bookmarks on `origin`; cleared by forgetting
-  the bookmark plus `jj git fetch --prune` (step 3).
+  the bookmark plus `jj git fetch` (step 3).
 - Plain-git repos (no `jj`) → `git worktree add` dirs instead of jj
   workspaces; same clean/dirty guard, reclaimed with `git worktree remove`
   after a one-day dry-run.

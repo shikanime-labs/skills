@@ -83,7 +83,9 @@ reports outcomes.
    ```
 
 4. Restore immediately and verify — the trap is crash insurance, not the
-   excuse:
+   excuse. `<default identity>` is whatever step 2 showed active, never a
+   hardcoded account: it differs per host (agent hosts run as the agent
+   account, workstations as the operator).
 
    ```bash
    gh auth switch --hostname github.com --user <default identity>
@@ -92,6 +94,21 @@ reports outcomes.
 
 ## Pitfalls
 
+- **Do the discovery before the lock.** Read PR state, authors, head SHAs
+  and run inventories under the default identity; the switched section holds
+  only the writes and their read-back. Every switched second widens the
+  window in which a concurrent `gh` call contends for the lock, and a target
+  discovered mid-section forces a second one.
+- **A brief's stated state is a claim, not a fact.** Reconcile it with live
+  reads (author, head SHA, review state, run count) before the switch and
+  report each discrepancy in the result — a peer's "APPROVED", "one run per
+  head" or "N items" can be stale, and writing against the claim instead of
+  the observation acts on the wrong scope. That includes the identity: a
+  brief's "you are X" does not make X active — `gh api user` decides, and a
+  missing target account means report back, not improvise.
+- **Scope batch writes by exact full SHA or id, never by list position.** A
+  batch scoped to "these heads" must match full SHAs, or an unrelated
+  pending item in the same listing gets written too.
 - **Concurrent switched sections are the incident class.** If step 1 reports
   BLOCKED, another switched section is live — wait, never bypass the lock.
 - **Success lines are not proof.** Only `gh api user` proves the flip and

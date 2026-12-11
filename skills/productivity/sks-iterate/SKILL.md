@@ -4,7 +4,7 @@ description:
   "Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work."
-version: 0.4.1
+version: 0.4.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -325,8 +325,9 @@ one. A jj or `gh` command that misbehaves mid-loop: read
 
 Board, gate, and ledger failure modes — stale cards, parked gates,
 retracted pulls, column moves that answer nothing, scratch checkouts,
-project-number collisions: read `references/board-pitfalls.md` before
-improvising around one.
+project-number collisions, dispatcher notifications, heartbeat
+freshness, claim-aware `kanban_block`, cancel briefings: read
+`references/board-pitfalls.md` before improvising around one.
 
 ## Verification
 
