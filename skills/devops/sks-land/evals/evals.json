@@ -19,7 +19,7 @@
     },
     {
       "id": 2,
-      "expected_output": "The skill gates on pre-landing checks, lands a lone PR via gh pr merge --squash, and lands a stacked PR by merging the top PR with gh stack merge so all parents land in one action.",
+      "expected_output": "The skill gates on pre-landing checks, lands a lone PR through scripts/land.py (check, land, cleanup) with gh pr merge --squash as the fallback, and lands a stacked PR by merging the top PR with gh stack merge so all parents land in one action.",
       "files": [],
       "prompt": "Merge my PR after reconciliation and close the linked issue deliberately.",
       "assertions": [
@@ -32,6 +32,7 @@
         "Body requires the org's mandatory approver approval on the current head before merge and forbids bypassing that gate with --admin",
         "Body lands a stacked PR by merging the top PR with gh stack merge so all parent layers land in one action",
         "Body shows the explicit 'gh api -X DELETE' teardown for a branch that survives the merge",
+        "Body lands a lone PR through scripts/land.py: check names the gates the signed head fails, land merges pinned to that head and proves the landed tree, cleanup deletes the branch once merged",
         "The repo's merge settings read squash_merge_commit_title and squash_merge_commit_message; where the default is COMMIT_MESSAGES, pass commit_title and commit_message explicitly on the REST merge",
         "A stale or wrong message on one commit of a multi-commit head is not a reason to rewrite the branch, and a force-push over a head the operator is reviewing is never the lazy option"
       ]
