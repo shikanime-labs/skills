@@ -4,7 +4,7 @@ description:
   "Use when working in a target org's repos or operating the agent harness
   (Hermes or Mistral Vibe): the ecosystem map, environment facts, and
   harness references every workflow skill builds on."
-version: 0.2.0
+version: 0.2.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -149,6 +149,10 @@ Every family skill assumes, without restating:
   branch-protection endpoint reads ruleset-backed repos as unprotected.
 - Every implementation unit runs in a fresh jj workspace pinned to
   `main@origin`; the cloned checkout is a read-only reference surface.
+- A push that must run as a given `gh` account goes through
+  `scripts/push.py`: one commit as a branch, pushed without force, the
+  remote head read back, and the starting account restored on every exit
+  path. `sks-pr` owns the pull request step around it.
 - Commits carry a plain-English imperative title, the org co-author
   trailer, and any repo-mandated sign-off; `sks-commit` owns the shape.
 - Claims — pushed, landed, merged — are proven against real command output
