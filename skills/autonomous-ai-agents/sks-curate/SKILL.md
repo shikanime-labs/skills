@@ -29,10 +29,11 @@ platforms:
 
 Refine an existing skill or profile in the catalog: improve its guidance,
 compress it to a lean token budget, and keep its evals honest. Profiles evolve
-alongside skills: for `profiles/<name>/` the target is `distribution.yaml`,
-`SOUL.md`, and `cron/` instead of `SKILL.md`. Curation is a rework pass, not
-a rewrite from scratch — the skill already encodes proven procedure; your job
-is to make that procedure sharper and cheaper to load.
+alongside skills: for `profiles/<name>/` the target is `distribution.yaml` and
+`SOUL.md` instead of `SKILL.md`; profiles ship no cron jobs, and cron curation
+routes to `sks-schedule` (Hermes cron ownership). Curation is a rework pass,
+not a rewrite from scratch — the skill already encodes proven procedure; your
+job is to make that procedure sharper and cheaper to load.
 
 ## When to Use
 
