@@ -2,9 +2,9 @@
 name: sks-context
 description:
   "Use when working in a target org's repos or operating the agent harness
-  (Hermes or Mistral Vibe): the ecosystem map, environment facts, and
-  harness references every workflow skill builds on."
-version: 0.2.1
+  (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment
+  facts, and harness references."
+version: 0.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -31,7 +31,7 @@ platforms:
 
 The shared context for the workflow skill family: one doctrine, the
 environment assumptions every skill builds on, how the family fits
-together, and the harness surfaces (Hermes, Mistral Vibe) behind
+together, and the harness surfaces behind
 `references/`. Every sibling skill assumes this model; read it before
 working in any target-org repo, and when sibling skills seem to conflict
 with each other.
@@ -96,8 +96,8 @@ add-on. The three surfaces keep distinct roles:
 A card is created when a unit becomes executable — by `sks-plan` when a
 unit is scheduled, by `sks-iterate` when work is picked up — wired to its
 dependencies and closed only on verified evidence with the harness board
-primitives; when running under the Hermes harness, read
-`references/hermes.md` for them. One card per unit of work: the card
+primitives; `references/harness.md` routes the board surface to the
+mapping file of the harness in use. One card per unit of work: the card
 references the issue, it never restates it — no duplicate ledgers.
 
 Delegation vs cards: delegated children are in-process — same session,
@@ -165,17 +165,27 @@ Every family skill assumes, without restating:
 
 ## Harness surfaces
 
-Skill bodies stay harness-neutral; each harness's specifics load on
-demand from `references/`:
+Skill bodies stay harness-neutral. The generic primitive interface —
+the six surfaces every harness maps — lives in `references/harness.md`;
+read it whenever a body names a primitive (skill surface, ledger, board,
+delegation, scheduler, operator surface). Each harness's concrete
+mapping loads on demand:
 
 - When running under the Hermes harness, read `references/hermes.md` for
   the execution-ledger toolset and the board primitives.
 - When running under Mistral Vibe, read `references/vibe.md` for skill
   discovery, the config and env surface, Desktop-vs-CLI differences,
   plugins, and this catalog's resync routes.
+- When running under AutoClaw, read `references/autoclaw.md` for the
+  skills directory, the goals ledger, the team sessions board, the job
+  scheduler, and the config file surface.
+- When running under dsh (the DeepSeek harness), read
+  `references/dsh.md` for the profiles and sessions layout, the ledger
+  toolset, and the plugin surface.
 
-Catalog resync on the Hermes side is `sks-selfupdate`; the Vibe-side
-routes live in `references/vibe.md`.
+The mapping table in `references/harness.md` routes each primitive to
+its mapping file. Catalog resync on the Hermes side is `sks-selfupdate`;
+the Vibe-side routes live in `references/vibe.md`.
 
 ## How the family fits
 
@@ -201,9 +211,10 @@ The coordination ladder is one-way and takes the minimum rung that fits:
 
 1. Read the org reference for the org in play — for shikanime repos,
    `references/shikanime.md`; for cloud-pi-native repos,
-   `references/cloud-pi-native.md`. When running under Hermes or
-   Mistral Vibe, also read the matching harness reference
-   (`references/hermes.md` / `references/vibe.md`).
+   `references/cloud-pi-native.md`. When running under a harness, also
+   read its mapping file — `references/hermes.md`, `references/vibe.md`,
+   `references/autoclaw.md`, or `references/dsh.md` — routed by
+   `references/harness.md`.
 2. Run the assumption probes above before any unit; report unmet ones as
    blockers.
 3. Route the work through the family table; when a sibling skill's
@@ -244,5 +255,5 @@ round, investigation phase, issue, or hypothesis check; one plain entry for a
 single short action), marked complete only when the item's gate has passed and
 the read-back confirms it, and marked skipped with a reason when the item does
 not apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `references/hermes.md`
-for the ledger toolset.
+outcomes. Read `references/harness.md` for the primitive interface; the
+mapping file of the harness in use carries the ledger toolset.
