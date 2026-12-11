@@ -1,30 +1,34 @@
 #!/usr/bin/env python3
 """ghretry.py OUTFILE gh-args... — run gh with retries against transport flakes.
 
-Usage:
-    python ghretry.py out.json api "repos/$R/issues/$N" --jq '...'
-    python ghretry.py out.json issue edit 3391 --repo R --type Bug
-
 Success: gh stdout lands in OUTFILE, exit 0. Exhausted: last stderr printed
 to stderr, exit 1 — never silent.
 """
 
+import argparse
 import subprocess
 import sys
 import time
 
 
-def main() -> int:
-    if len(sys.argv) < 3:
-        print(__doc__, file=sys.stderr)
-        return 2
-    out = sys.argv[1]
-    gh_args = sys.argv[2:]
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="ghretry.py",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument("out", help="file that receives gh stdout on success")
+    parser.add_argument(
+        "gh_args", nargs=argparse.REMAINDER, metavar="gh-args", help="the gh invocation"
+    )
+    args = parser.parse_args(argv)
+    if not args.gh_args:
+        parser.error("gh-args is required")
     err = b""
     for attempt in range(1, 7):
-        proc = subprocess.run(["gh", *gh_args], check=False, capture_output=True)
+        proc = subprocess.run(["gh", *args.gh_args], check=False, capture_output=True)
         if proc.returncode == 0:
-            with open(out, "wb") as f:
+            with open(args.out, "wb") as f:
                 f.write(proc.stdout)
             return 0
         err = proc.stderr

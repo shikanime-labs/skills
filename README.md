@@ -257,6 +257,12 @@ Format Nix files before committing:
 nix fmt
 ```
 
+Run the test suite before committing:
+
+```bash
+uv run pytest
+```
+
 ### Evals
 
 Every skill carries `evals/evals.json` — realistic prompts plus assertions, in

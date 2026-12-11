@@ -3,7 +3,7 @@
 A curated catalog of self-improved agent skills for Hermes and compatible
 agents. Each skill lives in its own directory with a `SKILL.md`.
 
-**Language:** Markdown (SKILL.md)
+**Languages:** Markdown (`SKILL.md`), Python (`plugins/`, skill scripts, `tests/`)
 
 ## Structure
 
@@ -27,6 +27,8 @@ keeps its `sks-*`/`cpn-*` name and org specifics stay in per-skill
   (fan-out, swarm, curation, identity switching, sandbox)
 - `plugins/` — Hermes plugins; `shikanime` blocks a tool call until the session
   has loaded the skill that owns it
+- `tests/` — pytest suite for `plugins/` and the skills' `scripts/`; run
+  `uv run pytest`
 - `README.md` — Installation and usage documentation
 
 ## Workflow

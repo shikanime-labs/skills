@@ -59,6 +59,19 @@
         "Body requires the runner to clean up its fixtures in a 'finally' block with 'shutil.rmtree'.",
         "Body drives 'scripts/*.py' in stages from the runner."
       ]
+    },
+    {
+      "id": 5,
+      "expected_output": "Routes the edit to references/skill.md and writes the script with argparse behind main(argv=None), then adds its test module under tests/.",
+      "files": [],
+      "prompt": "Add a python script to my skill. It takes an outfile and then the arguments for one gh call.",
+      "assertions": [
+        "'Skill Authoring'",
+        "Body routes a '.py' file under 'skills/' to 'references/skill.md'.",
+        "Body requires each script to parse its arguments with 'argparse' behind 'main(argv=None)'.",
+        "Body requires that '--help' exits 0.",
+        "Body forbids a self-test flag on a script and puts its test in the repository's test suite."
+      ]
     }
   ],
   "skill_name": "sks-edit"

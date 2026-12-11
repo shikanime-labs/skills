@@ -148,7 +148,10 @@ Every `references/*.md` in the catalog obeys:
   follows these same conventions as catalog skills.
 - **Python only.** Every script a skill ships — `scripts/` and eval
   runners alike — is Python, stdlib-only, executable. No shell scripts
-  anywhere in the catalog.
+  anywhere in the catalog. Each script parses its arguments with
+  `argparse` behind `main(argv=None)`, so `--help` exits 0 and a test
+  calls `main` with an argument list. A script ships no self-test flag;
+  its test sits in the repository's test suite.
 
 ## Procedure
 

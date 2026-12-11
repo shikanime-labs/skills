@@ -2,14 +2,13 @@
 #! nix-shell -i python3 -p python3
 """Pull every page of a Projects V2 board and summarize it.
 
-Usage: board-pull.py <org-login> <project-number> <out.json>
-
 Prints "project: <id> <title>" and "cards: N / total M"; one ledger line
 per non-Done card when LEDGER=1. Verify the printed project id/title is the
 board you meant before trusting the cards — project numbers collide across orgs.
 Exit: 0 when every page was read (N == M); 1 query failed; 2 parse failed; 3 partial read.
 """
 
+import argparse
 import json
 import os
 import re
@@ -43,10 +42,17 @@ def run(args):
     return subprocess.run(args, capture_output=True, text=True, check=False)
 
 
-def main():
-    if len(sys.argv) != 4:
-        sys.exit("usage: board-pull.py <org-login> <project-number> <out.json>")
-    org, num, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="board-pull.py",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument("org", help="login that owns the board")
+    parser.add_argument("num", type=int, help="project number")
+    parser.add_argument("out", help="file that receives the pages as JSON")
+    args = parser.parse_args(argv)
+    org, num, out_path = args.org, args.num, args.out
 
     pages = []
     end = None
