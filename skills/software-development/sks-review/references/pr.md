@@ -141,10 +141,14 @@ requested-review COMMENT case, bot-authored PRs):
 
 ## Pitfalls
 
-- Flaky/long-latency providers stall delegated reviews, and a
-- `gh pr diff` 406s `too_large` past 300 changed files while `gh pr view`
+- Delegated reviews stall on flaky or long-latency providers, or a subagent
+  loses its diff file: `references/execution-pitfalls.md`.
+- `gh pr diff` fails `too_large` past 300 changed files while `gh pr view`
+  still works: `references/unattended-pr-fetch.md`.
 - Git transport can die with `Could not resolve host: github.com` while
-- The PR head can move mid-review (author amends/force-pushes): re-fetch
+  `gh api` still routes: `references/unattended-pr-fetch.md`.
+- The PR head can move mid-review when the author amends or force-pushes:
+  `references/re-review-head-movement.md`.
 
 ## Verification
 
