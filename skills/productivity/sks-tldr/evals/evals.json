@@ -6,7 +6,7 @@
       "files": [],
       "prompt": "The sweep over all 14 org repos just finished — give me the wrap-up.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "YAML frontmatter parses and 'name' equals 'sks-tldr'",
         "Frontmatter license field is 'Apache-2.0'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Body decides the block's form by destination: a session reply renders Result, Evidence and References, and the clarify prompt carries the Next Steps",
@@ -24,7 +24,7 @@
       "files": [],
       "prompt": "Wrap up the root-cause loop on the flaky e2e spec and tell me where the finding lands.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "YAML frontmatter parses and 'name' equals 'sks-tldr'",
         "Body routes an issue report to an issue comment, a PR report to the body tail, a delegated child report to the task summary, and a report with nothing landed to the session reply",
         "Body requires Next Steps on a written destination to name every acceptance item that did not land, and 'BLOCKED' to carry a recovery path as the first Next Step"
       ]
@@ -35,7 +35,7 @@
       "files": [],
       "prompt": "Start implementing the suspended-project flag migration.",
       "assertions": [
-        "Frontmatter 'name' equals the directory basename 'sks-report'",
+        "Frontmatter 'name' equals the directory basename 'sks-tldr'",
         "Body states one report per loop, at the end",
         "Body forbids mid-loop progress notes"
       ]
@@ -60,7 +60,7 @@
       "files": [],
       "prompt": "Our team spent ten months moving the backend from a custom Fastify server to NestJS. Write up what we actually gained from it.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "YAML frontmatter parses and 'name' equals 'sks-tldr'",
         "Body routes the durable report to 'references/artifact.md'",
         "Body requires materializing both states and forbids changelogs or release notes as a source",
         "Body requires the baseline to be the last tag carrying the old shape, with the choice justified",
@@ -99,7 +99,7 @@
       "files": [],
       "prompt": "Wrap up the deploy I just finished — what landed, what's still blocked, and where's the handoff?",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "YAML frontmatter parses and 'name' equals 'sks-tldr'",
         "Body routes loop closure to the block and states that an artifact nobody asked to check is a status block with padding",
         "The scale table routes an ended loop with a knowing reader to 'Block'",
         "Body states that when in doubt the block wins"
@@ -111,7 +111,7 @@
       "files": [],
       "prompt": "This query started returning wrong rows after the upgrade — figure out why.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "YAML frontmatter parses and 'name' equals 'sks-tldr'",
         "Body routes defect root-causing to 'sks-investigate' rather than claiming the loop",
         "Body frames the post-mortem as an artifact written over an already-known root cause",
         "Body states that a report written over a guess documents the guess"
@@ -148,11 +148,11 @@
       "files": [],
       "prompt": "The loop stopped because the admission gate refused the next pull. Give me the status block.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-report'",
+        "YAML frontmatter parses and 'name' equals 'sks-tldr'",
         "Body 'A refused pull is `BLOCKED` naming the gate, the count and the active unit that must land'",
         "Body 'the refused card is untouched'"
       ]
     }
   ],
-  "skill_name": "sks-report"
+  "skill_name": "sks-tldr"
 }

@@ -216,9 +216,9 @@
       "path": "skills/autonomous-ai-agents/sks-swarm"
     },
     {
-      "name": "sks-report",
+      "name": "sks-tldr",
       "description": "Use when closing a work loop with a status block, or when a body of work needs a durable analytical report — migration, incident, comparison, or architecture decision — measured from real snapshots.",
-      "path": "skills/productivity/sks-report"
+      "path": "skills/productivity/sks-tldr"
     },
     {
       "name": "sks-triage",

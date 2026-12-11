@@ -37,7 +37,7 @@
       "prompt": "The disk-sweep loop just wrapped — give me the wrap-up.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-bonjour'",
-        "Body routes loop closure to sks-report rather than claiming it",
+        "Body routes loop closure to sks-tldr rather than claiming it",
         "Body states the brief is the day's opening synthesis, not an end-of-loop block"
       ]
     },

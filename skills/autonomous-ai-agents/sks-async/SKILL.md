@@ -210,7 +210,7 @@ only after every leaf gate re-runs in the parent.
 - `sks-dev` — parent; run its assumption-validation gate BEFORE
   fan-out.
 - `sks-commit` / `sks-pr` — commit shape (co-author trailer) and PR linkage.
-- `sks-report` — the end-of-loop block each child returns and the parent
+- `sks-tldr` — the end-of-loop block each child returns and the parent
   re-emits per unit.
 - Harness kanban primitives (`kanban_create` / `kanban_link` /
   `kanban_complete` / `kanban_block` / `kanban_schedule`) — the durable board

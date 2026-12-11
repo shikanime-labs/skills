@@ -13,7 +13,7 @@ metadata:
       - github
     related_skills:
       - sks-triage
-      - sks-report
+      - sks-tldr
       - sks-iterate
       - sks-issue
       - sks-context
@@ -42,7 +42,7 @@ skill reads it and dispatches.
   swept today, the newest sweep report is the unread input instead.
 
 Not for: acting on the queue (`sks-triage` →
-`references/notification-sweep.md`), closing a work loop (`sks-report`),
+`references/notification-sweep.md`), closing a work loop (`sks-tldr`),
 running the board loop (`sks-iterate`), planning (`sks-plan`).
 
 ## Which scale
@@ -50,7 +50,7 @@ running the board loop (`sks-iterate`), planning (`sks-plan`).
 | Situation | Scale |
 | --- | --- |
 | The daily opening read; the reader is in the chat | Session brief |
-| The brief must survive the session or reach someone who was not there | `sks-report` block, at that skill's destination |
+| The brief must survive the session or reach someone who was not there | `sks-tldr` block, at that skill's destination |
 
 When in doubt the session brief wins — an artifact nobody asked to check is
 a status block with padding.
@@ -117,7 +117,7 @@ a status block with padding.
 One title, the coverage line under it, then the sections — a fixed format
 of this skill. The session brief renders four sections; a written
 destination does not extend this chat-side block — route there through
-`sks-report` and its block instead.
+`sks-tldr` and its block instead.
 
 ```markdown
 # Morning brief
@@ -210,7 +210,7 @@ this section.
 
 ## See also
 
-- `sks-report` — the block format when the brief must survive the session.
+- `sks-tldr` — the block format when the brief must survive the session.
 - `sks-triage` — the umbrella; its `references/notification-sweep.md` owns
   the acting sweep this brief reads.
 - `sks-issue` — approved creations from the Queued batch.
