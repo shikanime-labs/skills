@@ -157,7 +157,8 @@ Every family skill assumes, without restating:
   trailer, and any repo-mandated sign-off; `sks-commit` owns the shape.
 - Claims — pushed, landed, merged — are proven against real command output
   before reporting; success lines prove nothing.
-- Unmet assumptions surface as `BLOCKED: <req> — <evidence> — <recovery>`,
+- Unmet assumptions surface as
+  `BLOCKED: <requirement> — <evidence> — <recovery>`,
   never as a silent scope change.
 - The account's hourly GraphQL budget is shared with the fleet's cron jobs, so
   `gh` writes can fail mid-flow while plain REST keeps working: read
@@ -240,7 +241,6 @@ test -d .jj && jj log -r 'main@origin' -n 1 --no-graph -T 'commit_id.short()'
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first.
 - `docs/agent-workflow.md` — load when the task spans several `sks-*` skills
   or needs the family map and coordination ladder.
 - `sks-dev` — the full dev loop this context underpins.

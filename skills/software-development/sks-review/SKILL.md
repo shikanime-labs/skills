@@ -106,7 +106,8 @@ A `blocking` or `important` finding qualifies only when ALL hold: it
 meaningfully affects correctness, security, performance, or maintainability;
 it is discrete and actionable; it was introduced by the reviewed change
 (never pre-existing or an intentional behavior change); a demonstrable call
-path exists in the code; the author would likely fix it. The test does not
+path exists in the code — speculative generality fails this call-path test,
+the YAGNI rung; the author would likely fix it. The test does not
 gate `nit`, `suggestion`, `learning`, or `praise` — those stay reportable
 under Severity Labels and never gate the verdict. It also does not gate
 security-scan matches (pr.md step 3): any added-line match is `blocking`

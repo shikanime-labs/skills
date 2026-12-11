@@ -20,7 +20,7 @@ metadata:
       - sks-issue
       - sks-review
       - sks-context
-      - sks-project-cards
+      - sks-project
 platforms:
   - linux
   - macos
@@ -102,12 +102,12 @@ merge are two separate steps, never one chain. When `gh pr merge` refuses
 with `the base branch policy prohibits the merge` (or REST `PUT
 pulls/<N>/merge` answers a bare `404`) on a PR whose gates all read
 satisfied, that is the client pre-check, not GitHub: retry once with
-`--auto --squash` — it lands immediately when nothing is actually pending
-in `references/landing-gates.md` and the Pitfalls. For a stacked PR, run the
+`--auto --squash` — it lands immediately when nothing is actually pending —
+see `references/landing-gates.md` and the Pitfalls. For a stacked PR, run the
 gates for every PR being landed, then land the TOP-most unmerged PR with
 `gh stack merge <top-pr> --yes --squash`; it waterfalls that PR and every
 parent below in one action. Where the `gh stack` extension is absent
-which is the org rule; land the parent first as a lone PR, then re-verify the
+— which is the org rule — land the parent first as a lone PR, then re-verify the
 child; hidden native stacks behind `baseRefName: main`:
 `references/merge-gates.md`.
 Before that merge, and again after any link lands, recheck every remaining
@@ -144,7 +144,7 @@ lazy option.
 CI red at merge time: reproduce the failing check on `main` first —
 if main fails identically the red is repo-level; never self-authorize
 a merge on red, see `references/red-ci-triage.md`. When retries AND the
-DoH proxy both fail, the merge is still one sha-guarded REST PUT
+DoH proxy both fail, the merge is still one sha-guarded REST PUT —
 see `references/raw-api-merge.md`.
 
 ### Armed head-bound auto-merge, a bounded exception
@@ -232,8 +232,8 @@ claim, not a
 
    Tick a ledger by script, not by hand-editing a fetched body: unique
    prefix per box, byte-identical untouched lines, PATCH, read back and
-   compare; idempotent. Corpus-wide claims are verified programmatically
-   see `references/ledger-and-board.md`.
+   compare; idempotent. Corpus-wide claims are verified
+   programmatically — see `references/ledger-and-board.md`.
 
    A ledger that will not reach N/N is a reported defect, not a close.
 
@@ -269,8 +269,8 @@ claim, not a
 
    A card whose linked issue stays open is HELD at `In progress`, not
    flipped — `Done` over an open issue is a false report. Probe
-   membership with `--json projectItems`, never sunset `projectCards`
-   see `sks-project-cards`.
+   membership with `--json projectItems`, never sunset `projectCards` —
+   see `sks-project`.
 
 5. Rebase downstream: if other PRs sit on top of the merged branch, rebase them
    onto the new `main` with `jj rebase -d main`.
@@ -408,7 +408,7 @@ repo: the Gate 5 flip, the SonarQube gate, the French post-merge rationale.
 - `sks-investigate` — root-cause research before any fix.
 - `sks-commit`, `sks-pr` — the conventions Gate 5 enforces before merge.
 - `sks-pr-ready` — the draft→ready flip that precedes the human approval.
-- `sks-project-cards` — card Status flips, including the
+- `sks-project` — card Status flips, including the
   `gh project item-edit` CLI path and the multi-status-field flip (boards
   carrying both Status and Queue need both flipped on landing).
 - `sks-tldr` — the landing report block, after user confirmation.

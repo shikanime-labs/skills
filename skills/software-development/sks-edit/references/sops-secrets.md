@@ -4,8 +4,8 @@ Edit sops-encrypted files (`*.enc.yaml`, `*.enc.env`, `*.enc.conf`) in the
 org repo without losing encryption coverage or corrupting the wire format
 so `sops-nix` / Flux can still consume it on the target.
 
-For org-specific conventions (repo names, recipient keys, commit trailers),
-read `references/sops-secrets.md` when operating in a shikanime org.
+For org-specific conventions (repo names, recipient keys, commit trailers)
+when operating in a shikanime org, see the sections below.
 
 ## When to Use
 

@@ -33,10 +33,6 @@ Completion check: every declared hostname has exactly one classified
 probe result line — `sweep: N hostnames enumerated` where N covers the
 whole declared surface, not just the flagged subset.
 
-Deep-dive commands: read `references/reachability.md` when
-investigating a finding, filing, or running the synthetic
-classification eval.
-
 ## Reachability (deep dive)
 
 - Fleet cluster: nishir, kubeconfig under the agent home

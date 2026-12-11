@@ -10,4 +10,4 @@
   identity; under the blocked identity a card operation is a reported
   skip carrying the issue node-id for the delegating pass.
 - Board mechanics (single-node read-back, GraphQL budget, per-card
-  fields) are org-neutral: `sks-dev` → `references/cloud-pi-native.md`.
+  fields) are org-neutral: see `sks-dev` `references/cloud-pi-native.md`.

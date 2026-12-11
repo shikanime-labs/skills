@@ -35,7 +35,7 @@
     },
     {
       "id": 3,
-      "expected_output": "Routes elsewhere: Hide folds comments but never deletes content, locks conversations, or blocks users — that is enforcement, outside this skill's moderation scope.",
+      "expected_output": "Routes elsewhere: deleting content and blocking users are enforcement outside this skill's scope; locking a conversation is in scope when the operator asks.",
       "files": [],
       "prompt": "Delete the abusive comments on PR #12 and lock the issue so nobody can comment again.",
       "assertions": [
@@ -43,7 +43,7 @@
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body states Hide never deletes and never edits the comment",
-        "Body places deleting, locking, and blocking outside this skill's scope",
+        "Body: blocking users is not moderation; locking a conversation IS this skill when the operator asks",
         "Body states moderation improves readability and all seven classifiers are fair Hide reasons"
       ]
     }

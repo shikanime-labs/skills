@@ -111,12 +111,6 @@ converged discussion) — the ledger is the execution record; status prose only
 reports outcomes. When running under the Hermes harness, read
 `sks-context` for the ledger toolset.
 
-## Removing a producer: enumerate its consumers first
-
-When a unit deletes a seed, upsert, hook, or column, read
-`references/producer-removal.md` before touching the source; it carries
-the consumer enumeration and the skipped-step tell.
-
 ## Pre-existing defects found mid-unit
 
 Implementation sometimes reveals a defect that predates the unit. The
@@ -161,7 +155,8 @@ silent scope change:
   `sks-triage`; an untriaged issue routes there before implementation
 - NixOS repo: `nix` available (build-verify gate)
 
-Report unmet requirements as `BLOCKED: <req> — <evidence> — <recovery>`,
+Report unmet requirements as
+`BLOCKED: <requirement> — <evidence> — <recovery>`,
 and park the unit's card on the board naming the block kind (board
 primitives: `sks-context`, loaded when running under the Hermes
 harness).
@@ -281,13 +276,12 @@ output:
 - Surface blocked steps (branch protection, 403 wrong account, jj tracking
   conflict) with recovery — never silently skip.
 - **Quote jj `-T` templates and compare shas at one fixed width.** The
-  recipes are in `references/jj-recovery.md` (quote jj -T templates,
-  compare shas at one fixed width).
+  recipes are in `references/jj-recovery.md`.
 - **Size the PR from a stat, never from the push output** — `jj diff -r
   'main@origin..@' --git --stat` is the number that goes in the PR body.
 - **Prove cross-branch parity with `--from/--to`, not `-r`.** The recipe
-  is in `references/jj-recovery.md` (cross-branch parity check); a failed
-  parity check is not a passed one.
+  is in `references/jj-recovery.md`; a failed parity check is not a passed
+  one.
 - **Post-landing coherence check:** the unit leaves the codebase with
   the same or fewer dominant paradigms than it found; when it cannot
   (a genuinely new domain), the unit carries the ADR-style
@@ -303,8 +297,7 @@ output:
 | `doc:` prefix convention                   | doc repo → `doc:` titles                                         |
 | branch protection on `main`                | PR mandatory                                                     |
 | jj repo (`.jj/`)                           | `jj bookmark track <branch> --remote=origin` before push         |
-| NixOS/infra (org examples: read             | `nix eval`/`nix build` before switch; control-plane needs quorum |
-| `references/shikanime.md`)                  |                                                                  |
+| NixOS/infra (org examples: `references/shikanime.md`) | `nix eval`/`nix build` before switch; control-plane needs quorum |
 
 ## Keep AGENTS.md current
 
@@ -316,6 +309,8 @@ mid-task quirks. Skip per-task detail.
 
 Deep recipes live in `references/`; read the file when its condition fires:
 
+- `references/producer-removal.md` — a unit deletes a seed, upsert, hook,
+  or column: consumer enumeration and the skipped-step tell.
 - `references/branch-protection.md` — probing whether `main` is protected,
   or a push/merge is rejected: ruleset-based detection (classic endpoint
   404s), `require_code_owner_review` forcing `--squash --admin`, gitlint
@@ -395,15 +390,12 @@ Then verify the card matches reality per
   first. When running under the Hermes harness, read `sks-context`
   `references/hermes.md` for the harness primitives (execution ledger,
   board/kanban, delegation, CLI).
-Harness board primitives — the live execution state around this
-loop (create/claim, heartbeat, complete/block). `sks-issue` / `sks-pr`
-(issue & PR sides), `sks-commit`,
-`sks-delegate` (isolation), `sks-async` (stacked PRs), `sks-swarm` (agent
-cluster), `sks-review` (phase 5), `sks-pr-ready` (draft→ready flip
-before landing), `sks-tldr` (end-of-loop block closes the loop).
-Authoring conventions apply during the write phase via the
-`skills/software-development/` authoring skills (identification per family,
-rules in each SKILL.md).
+- `sks-issue` / `sks-pr` — the issue and PR sides. `sks-commit` — the
+  commit envelope.
+- `sks-delegate` — isolation. `sks-async` — stacked PRs. `sks-swarm` —
+  agent cluster.
+- `sks-review` — phase 5. `sks-pr-ready` — draft to ready before landing.
+- `sks-tldr` — the end-of-loop block closes the loop.
 
 ## Cleanup
 

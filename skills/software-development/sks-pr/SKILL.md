@@ -171,7 +171,8 @@ it). When a template exists, reshape with `gh pr edit --body-file` before
 reporting done.
 
 Same bar as `sks-issue` step 0, on the PR side. Search open AND recently-closed
-(~30d) PRs by title keywords before opening ANY new PR:
+(~30d) PRs by title similarity before opening ANY new PR; halt on a
+duplicate title:
 
 ```bash
 gh pr list --repo "$ORG/<repo>" --state all \
@@ -299,16 +300,11 @@ shape.
 - **Protected `main`** (repos listed in `references/shikanime.md`): a
   separate approving review may be mandatory; don't self-merge if blocked.
 - **Merging**: `sks-land` owns the merge recipes and gates — read it before
-  any merge. The one inline default, for a self-approval-blocked repo
-  (`references/shikanime.md`): the operator's verbal `lgtm` authorizes an
-  APPROVED review from the account that is NOT the PR author; read back
-  `reviewDecision == APPROVED`, then merge pinned with
-  `gh pr merge --squash --match-head-commit <sha> -F <merge-body>`.
-  `--admin` never satisfies a code-owner review. Land with the merge body,
-  never an empty one: the required merge trailer goes in that body (rule
-  and body-shape conventions in `references/shikanime.md`), and a merge
-  body missing the trailer fails the repo's AGENTS enforcement after
-  landing, which is not fixable in place. Other repos: merge per allowed
+  any merge. The self-approval-blocked default (operator `lgtm` authorizes
+  an APPROVED review from the non-author account; merge pinned with
+  `--match-head-commit`, never with an empty body — the required trailer
+  goes in the merge body) lives in `references/pr-conventions.md`
+  (Landing) and `references/shikanime.md`. Other repos: merge per allowed
   strategy once green + reviewed.
 - **CODEOWNERS-gated repos** (`machines`, `knix`): agent merges are
   blocked from every direction and `--admin` does NOT bypass — read
@@ -331,9 +327,8 @@ Confirm base is `main` (or repo default), title is plain-English/`doc:`, body
 links the correct issue, and `mergeable="MERGEABLE"` (step 2d). Step 3
 read-back covers every class — labels non-empty, assignee per
 `sks-triage`, reviewer requested when CODEOWNERS left none, board
-card when one exists, milestone null only as a seen decision. Labels
-alone are the known miss, not triage; a PR failing any class is
-untriaged — run `sks-triage` before reporting done.
+card when one exists, milestone null only as a seen decision. A PR
+failing any class is untriaged — run `sks-triage` before reporting done.
 
 ## Pitfalls
 
@@ -354,8 +349,8 @@ untriaged — run `sks-triage` before reporting done.
   --stat`, step 2) after any build command and before the final push —
   `rm result` when it appears. Never absorb it with a `.gitignore` line
   inside the same PR: an unrelated ignore rule breaks isolation the same
-  way the symlink did ( landed exactly this way in shikanime-labs/machines
-  #1705; cleanup in #1709).
+  way the symlink did (it landed exactly this way in
+  shikanime-labs/machines #1705; cleanup in #1709).
 
 - **Fetch the issue node id for THIS unit — never reuse one from the last.**
   The `addCloseIssueReferences` mutation takes an opaque `I_…` node id, and

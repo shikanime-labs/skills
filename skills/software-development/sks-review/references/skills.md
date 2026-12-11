@@ -109,5 +109,6 @@ touched file. The reviewer reports, never pushes the fix.
 - `sks-review` — the core pass that invokes this ledger at its
   step 1d.
 - `sks-edit` — anatomy and references-coherence owner.
-- `sks-edit`, `sks-edit` — instruction-text
-  owners for prose and GitHub surfaces.
+- `sks-edit` SKILL.md (prose topic) and `sks-edit`
+  `references/github-text.md` — instruction-text owners for prose and
+  GitHub surfaces.

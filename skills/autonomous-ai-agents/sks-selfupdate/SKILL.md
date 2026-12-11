@@ -47,7 +47,8 @@ when the user named one.
 ## When to Use
 
 - "Update / improve / resync the catalog" or "all skills" — the full pass.
-- A named single skill or small subset → `sks-curate`, not this skill.
+- A named single skill or small subset routes to `sks-curate`, not this
+  skill.
 - "Ship skill improvements and pull them into my local agents."
 - "Run the skill maintenance loop after a batch of corrections."
 
@@ -116,10 +117,6 @@ under the Hermes harness, read `sks-context` for the ledger toolset.
 - **Resync is only meaningful after landing.** Installing a branch's skill
   into local agents before the PR merges loads un-reviewed content. Land
   first, resync second.
-- **Manual acceptance after deployment.** Green merge + successful resync is
-  not the end state. Surface the deployed change (the stored body) and wait
-  for explicit user acceptance before reporting the update complete;
-  automated gates cannot confirm the change behaves as asked.
 - **Audit drives the pass, not taste.** Curate what the audit flags; leave
   healthy skills untouched so the full pass stays a small, reviewable diff
   rather than a rewrite of everything.

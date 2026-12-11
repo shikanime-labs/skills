@@ -56,7 +56,7 @@ and block `APPROVE` until the author fixes it or waives it on the
 PR; a diff touching no skill files skips this step.
 
 **1e — PR convention ledger.** Before the verdict on a PR, run
-the ledger in `references/pr.md` live at the
+the PR Conformance Ledger below live at the
 current head. `sks-pr` owns the conventions; a determinable
 failure posts under the `## Flag test` and blocks `APPROVE` until
 the author or triager fixes it or waives it on the PR. For a
@@ -141,10 +141,14 @@ requested-review COMMENT case, bot-authored PRs):
 
 ## Pitfalls
 
-- Flaky/long-latency providers stall delegated reviews, and a
+- Flaky/long-latency providers stall delegated reviews: see
+  `references/execution-pitfalls.md`.
 - `gh pr diff` 406s `too_large` past 300 changed files while `gh pr view`
+  still works: see `references/unattended-pr-fetch.md`.
 - Git transport can die with `Could not resolve host: github.com` while
+  the API is fine: see `references/unattended-pr-fetch.md`.
 - The PR head can move mid-review (author amends/force-pushes): re-fetch
+  and re-review per `references/re-review-head-movement.md`.
 
 ## Verification
 

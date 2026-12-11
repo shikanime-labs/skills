@@ -121,7 +121,7 @@ Operates a running system: release, landing, maintenance, sweeps.
 
 | Skill | Description |
 | --- | --- |
-| `sks-land` | Use when landing a target-org PR after reconciliation (sks-converge) and review approval gates pass; closes the linked issue deliberately. |
+| `sks-land` | Use when landing a target-org PR after reconciliation by sks-converge and review approval gates pass; closes the linked issue deliberately. |
 | `sks-maintenance` | Use when maintaining the org's repos, fleet, and runtimes: renovate and language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR → land → post-merge validation loop. |
 | `sks-release` | Use when cutting a release of the skills catalog: verify green main, bump manifest versions, signed tag, published notes, RC pre-release when unproven. |
 | `sks-repo` | Use when creating a new org repo: apply the 5-ruleset protection template, bootstrap the devlib devenv scaffold, and tag v0.1.0. |
@@ -135,20 +135,20 @@ Operates on code: authoring families, the local loop, the GitHub review loop.
 | Skill | Description |
 | --- | --- |
 | `sks-comment` | Use when reading, writing, updating, or moderating comments on issues, PRs, or discussions: cross-surface extraction, the directed-value bar, the look-back loop, and update/rectification routing. |
-| `sks-commit` | Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks (gitlint, DCO) win. |
+| `sks-commit` | Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks such as gitlint or DCO win. |
 | `sks-converge` | Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing. |
 | `sks-design` | Use when designing or redesigning an interface — landing page, app screen, dashboard, deck, or report — with a taste anchor, a real component system, and screenshot verification. |
 | `sks-dev` | Use when running the local dev loop in a target org's repos: branching in a fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via plain gh pr merge or direct push. |
 | `sks-discussion` | Use when opening an RFC Discussion in the target org as the pre-issue stage: converge on the problem, then derive the issue. |
 | `sks-edit` | Use when a write-phase change needs authoring conventions: match edited files to a topic in the index and load its reference (TypeScript, Nix, secrets, manifests, prose, GitHub text, skills). |
-| `sks-fastlane` | Use when the user designates a change as trivial and asks for an expedited merge: run the eligibility gate, then merge once CI is green. |
-| `sks-humanize` | Use when prose reads as AI output — strip the tells and restore a human voice in release notes, blog posts, docs intros, and summaries. |
+| `sks-fastlane` | Use when the user designates a change as trivial and asks for an expedited merge: run the eligibility gate — risk label first — then merge once CI is green. |
+| `sks-humanize` | Use when prose reads as AI output — strip the tells and restore a human voice. |
 | `sks-hypothesis` | Use when a goal rests on an unproven belief before any planning: state the hypothesis, run the experiment, record the verdict, and hand only confirmed outcomes to sks-plan. |
 | `sks-investigate` | Use when investigating a bug, test failure, build break, or unexpected behavior — find root cause, form a hypothesis, and propose a solution, never apply the fix itself. |
-| `sks-issue` | Use when opening an issue in an org repo: body is the problem statement, acceptance criteria as a command-decidable tasklist. |
+| `sks-issue` | Use when opening an issue in an org repo: body is the problem statement, acceptance criteria as a command-decidable tasklist; owns the create → triage order. |
 | `sks-issue-refine` | Use when iterating a problem to convergence inside its GitHub issue via research and comments before deriving the PR. |
 | `sks-milestone` | Use when provisioning, assigning or auditing GitHub milestones: milestone shape and title convention, release planes per org, drift audit, rename backfill. |
-| `sks-moderate` | Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or discussions, or locking and unlocking conversations: Hide-feature classifiers and GraphQL mutations, REST conversation locks, verification. |
+| `sks-moderate` | Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or discussions, or locking conversations: Hide-feature classifiers, GraphQL mutations, REST locks, verification. |
 | `sks-pr` | Use when opening a PR in a target-org repo: push to origin, bare --head, plain-English title, issue linkage, isolation gate, opens as a draft. |
 | `sks-pr-ready` | Use when switching an org PR from draft to ready for human review: verify CI green on the pushed head, first review done, triage complete, body reconciled with the diff, then gh pr ready. |
 | `sks-project` | Use when tracking issue/PR advancement on an org board: resolve the board from context or provision one, set Status to the real phase, audit drift. |
@@ -162,7 +162,7 @@ Audit surfaces around the sks-audit umbrella.
 
 | Skill | Description |
 | --- | --- |
-| `sks-audit` | Use when auditing fleet or org health - security alerts, redteam, CI failures, alerting, Flux readiness, Kubernetes events, SDLC efficiency: read the surface, dedup, file findings, fastlane fixes. |
+| `sks-audit` | Use when auditing fleet or org health: security alerts, redteam, CI failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code audits — dedup, file findings, fastlane fixes. |
 
 ### Productivity
 
@@ -174,7 +174,7 @@ Operates on information about work: planning, reporting, context.
 | `sks-context` | Use when working in a target org's repos or operating the agent harness (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment facts, and harness references. |
 | `sks-doc` | Use when documenting a project's technical knowledge in its in-repo docs/ and GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and syncing both after a behavior-changing PR. |
 | `sks-gist` | Use when a verified command, script, config, or output would be retyped or re-derived later — publish it as a gist for DRY reuse and link it from the artifact that motivated it. |
-| `sks-iterate` | Use when running a board-driven work loop across cards: pull the next card, apply the coordination ladder per card, stop on empty column, BLOCKED parking, or budget exhaustion. |
+| `sks-iterate` | Use when running a board-driven work loop: pull the next card, apply the coordination ladder, and stop only when done or blocked, or to raise a question or a finding that may derive work. |
 | `sks-plan` | Use when planning a milestone from a goal or a single unit: converge direction, decompose into dependency-ordered units, fill the milestone with triaged, boarded issues ready for sks-iterate. |
 | `sks-tldr` | Use when closing a work loop with a status block, or when a body of work needs a durable analytical report — migration, incident, comparison, or architecture decision — measured from real snapshots. |
 

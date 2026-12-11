@@ -102,9 +102,9 @@ under the Hermes harness, read `sks-context` for the ledger toolset.
    `rm -rf` preamble, which trips an approval prompt and stalls an
    unattended batch on a non-essential step.
 
-   Full-command plan lines beat argument-list columns: `$args` word-splitting
+   Full-command plan lines beat argument-list columns. `$args` word-splitting
    shatters quoted multiword values (`--add-label "technical debt"` arrives as
-   two garbage args), and `gh issue/pr edit --milestone` takes the milestone
+   two garbage args). `gh issue/pr edit --milestone` takes the milestone
    TITLE, not its number — a numeric column fails "'37' not found" minutes
    into a batch.
 
@@ -149,8 +149,9 @@ under the Hermes harness, read `sks-context` for the ledger toolset.
    read can falsify. Land the remainder per `sks-land` (approval pinned to
    the head, squash, verify from `main`), then prove the batch from
    `main`: the artifact changed on every target (`contents?ref=main`),
-   every merge commit is contained in `main` (`compare/<merge>...main`
-   → `identical` or `ahead`), required trailers present by NAME, and the
+   every merge commit is contained in `main` (the
+   `compare/<merge>...main` call reports `identical` or `ahead`), required
+   trailers present by NAME, and the
    constant branch name deleted on every target.
 
 8. Self-check before the live push. Run the mutation script with

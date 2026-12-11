@@ -60,7 +60,7 @@ place. Four properties decide whether a body is worth its weight:
 3. Decisiveness — one default tool/approach per decision. Alternatives are
    an escape hatch, not a menu.
 4. Self-sufficiency — templates for fixed output formats, checklists for
-   multi-step flows, validation loops (do → check → fix → repeat) for fragile
+   multi-step flows, validation loops (do, check, fix, repeat) for fragile
    or destructive operations.
 
 ## Curation procedure
@@ -277,7 +277,8 @@ Flip the curating PR's board card to `Done` (`sks-project`).
   board/kanban, delegation, CLI).
 - `docs/agent-workflow.md` — load when deciding which skill owns a change or
   when curating a skill that other skills point at.
-- `sks-selfupdate` — orchestrates curation → dev-workflow → local resync.
+- `sks-selfupdate` — orchestrates curation, then the dev workflow, then
+  local resync.
 - `sks-edit` SKILL.md — authoring a new skill
 (curation starts from an existing one).
 - `sks-dev` — the loop curation changes ship through.
@@ -301,9 +302,9 @@ rm -rf ../<name>
 
 ### Probe scratch
 
-Contrastive runs import `probe.py`, which writes `__pycache__`
-beside it in the catalog tree, and comparing old/new bodies
-usually means two scratch files. Remove the scratch bodies and
-any `__pycache__` the import created (`find <dir> -name
-__pycache__`); the catalog `.gitignore` keeps new ones out of
-status but not off disk.
+Contrastive runs use the grade snippet from `sks-review`
+`references/toolchain.md`, saved as a scratch script in the catalog
+tree, where it writes `__pycache__` beside itself; old/new bodies
+usually mean two more scratch files. Remove the scratch bodies and
+any `__pycache__` (`find <dir> -name __pycache__`); the catalog
+`.gitignore` keeps new ones out of status but not off disk.

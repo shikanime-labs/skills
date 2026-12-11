@@ -101,7 +101,7 @@
     },
     {
       "id": 9,
-      "expected_output": "The skill is the single entry point for the issue side, orchestrating sks-issue then sks-issue-refine then sks-triage.",
+      "expected_output": "The skill owns the issue side: create the issue, then triage; refinement to convergence is sks-issue-refine, a separate loop.",
       "files": [],
       "prompt": "Open and set up an issue on my org's actions repo for the rwx nfs v4.0 bug before any PR.",
       "assertions": [
@@ -111,7 +111,7 @@
         "license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
         "Body is the single entry point for the issue side",
-        "Body orchestrates sks-issue, sks-issue-refine, and sks-triage"
+        "Body owns the create then triage order and routes refinement to sks-issue-refine as a separate loop"
       ]
     },
     {
@@ -150,7 +150,7 @@
       "assertions": [
         "Frontmatter parses as YAML with a top-level 'name' key.",
         "Frontmatter 'name' equals the directory basename 'sks-issue'.",
-        "Body covers issue creation/refine/triage only and does not claim to implement or open PRs."
+        "Body owns the create then triage order and routes refinement to sks-issue-refine as a separate loop."
       ]
     },
     {
@@ -162,7 +162,7 @@
         "Frontmatter parses as valid YAML.",
         "Frontmatter 'name' equals 'sks-issue'.",
         "Body defines a completion gate based on a converged `- [ ]` ledger plus triage metadata set.",
-        "Body orchestrates sks-issue, sks-issue-refine, and sks-triage without creation logic of its own."
+        "Body owns the create then triage order; creation is its own procedure and refinement is a separate loop, sks-issue-refine."
       ]
     }
   ],

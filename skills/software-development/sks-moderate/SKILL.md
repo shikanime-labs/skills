@@ -1,9 +1,7 @@
 ---
 name: sks-moderate
 description:
-  "Use when hiding, unhiding, or moderating comments on GitHub issues, PRs,
-  or discussions with the Hide feature: classifier choice, GraphQL
-  mutations, verification."
+  "Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or discussions, or locking conversations: Hide-feature classifiers, GraphQL mutations, REST locks, verification."
 version: 0.2.1
 author: Automata
 license: Apache-2.0
@@ -60,7 +58,7 @@ hide is not resolve (`sks-converge` owns thread resolution).
 Locking conversations (freeze participation, reason recorded) is also
 in the reference - GraphQL for discussions, REST for issues/PRs.
 
-Done when the targeted comment flipped and only that comment changed
+Done when the targeted comment flipped and only that comment changed state.
 
 ## See also
 

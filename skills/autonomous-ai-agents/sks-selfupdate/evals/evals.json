@@ -25,7 +25,7 @@
         "YAML frontmatter parses and 'name' equals 'sks-selfupdate'",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body drives curation from an automated audit",
+        "Body: audit drives the pass; curate what the audit flags",
         "Body leaves healthy skills untouched",
         "Body delegates the per-skill audit to sks-curate"
       ]
@@ -41,7 +41,7 @@
         "Body contains at least one '##' heading",
         "Body routes harness-specific resync to references/hermes-resync.md",
         "Body verifies the resync against the installed skill list",
-        "Body gates resync after the change lands on 'main'"
+        "Body: land first, resync second — resync only after the change lands on 'main'"
       ]
     },
     {

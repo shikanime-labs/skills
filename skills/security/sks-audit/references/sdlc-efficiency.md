@@ -19,9 +19,6 @@ per org, with the median reported beside any p90. Cross-check the residue
 count per PR, never by repo-wide text search. Findings from this surface
 are proposals: file issues only, no fastlane PR.
 
-Deep-dive commands: read `references/sdlc-efficiency.md` when
-measuring PR and dependency cycle-time signals.
-
 ## SDLC Efficiency Surface
 
 Metrics pass over the orgs' issues and PRs. Facts first, conclusions after;

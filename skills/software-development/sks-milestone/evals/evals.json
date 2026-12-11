@@ -2,7 +2,7 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Discovers the live Nix repo roster (repo list ∩ flake.nix probe), cross-checks the snapshot reference, and provisions a 26.11 milestone idempotently on each roster repo with due_on 2026-11-23T00:00:00Z, behind a gated batch table.",
+      "expected_output": "Discovers the live Nix repo roster (repo list ∩ flake.nix probe), cross-checks the snapshot reference, and provisions a 26.11 milestone idempotently on each roster repo with due_on 2026-11-23T12:00:00Z, behind a gated batch table.",
       "files": [],
       "prompt": "nixpkgs 26.11 ships November 23. Create the 26.11 milestones across our Nix repos.",
       "assertions": [

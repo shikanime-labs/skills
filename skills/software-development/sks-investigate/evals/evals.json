@@ -28,7 +28,7 @@
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
         "Body mentions 'jj bisect' or 'git bisect'",
-        "Body references tracing the change via 'jj log -p -S' or 'jj diff'"
+        "Body references the introducing change via 'jj log -p -S' to watch a symbol evolve"
       ]
     },
     {

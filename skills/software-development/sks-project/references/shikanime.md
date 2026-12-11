@@ -11,11 +11,16 @@ Two owner planes; resolve the owner before any `--owner` flag:
   Both provision on first use (no org-owned board exists yet;
   `shikanime-studio` already owns Reiya/Darkroom/Roadmap for other scopes —
   never reuse those for team `Core`).
-- User-level family boards, owner `shikanime` — a family match wins over the
-  team default: this catalog → Skills (9); `sks-*` ops (machines,
-  manifests) → Shikanime Studio (6); `cpn-*` / cloud-pi-native console →
-  Cloud Pi Native (7); upstream OSS (nixpkgs PRs and allies) → Open Source
-  Contributions (3).
+
+- User-level family boards, owner `shikanime` — a family match wins over
+  the team default:
+
+  | Family | Board |
+  | --- | --- |
+  | this catalog | Skills (9) |
+  | `sks-*` ops (machines, manifests) | Shikanime Studio (6) |
+  | `cpn-*` / cloud-pi-native console | Cloud Pi Native (7) |
+  | upstream OSS (nixpkgs PRs and allies) | Open Source Contributions (3) |
 
 cloud-pi-native console work always resolves to the org-owned "Socle" board
 (project 2, owner `cloud-pi-native`) — that org owns its own boards.

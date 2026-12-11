@@ -95,16 +95,6 @@ Message de commit suggéré :
 L'auteur amende sa branche (`jj describe` / rebase) ; le réviseur ne pousse
 jamais.
 
-<!-- Legacy block-comment template (local review summary only):
-
-## Revue de code — <titre court>
-
-**Verdict :** Changements demandés | Approuvé | Commentaire
-
-### 🔴 Bloquant (à corriger avant fusion)
-- **<chemin:fichié:ligne>** — <problème>. Suggestion : <correctif>.
--->
-
 ```markdown
 ## Revue de code — <titre court>
 

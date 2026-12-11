@@ -71,11 +71,11 @@ gh issue create --repo <org>/<repo> --title "<summary>" --label <type> --body ".
 
 Prose rules (free text, no wrapping, no formatter runs, `@` escaping,
 evidence style, comment etiquette) come from
-``sks-edit` SKILL.md; load it for any body or
+`sks-edit` SKILL.md; load it for any body or
 comment writing — they are not restated here.
 
 - A bare `@name` in prose pings that user/team — wrap any literal `@` in a
-  code span (rule owned by ``sks-edit` SKILL.md).
+  code span (rule owned by `sks-edit` SKILL.md).
 
 Body = clean problem statement (Description, reproduction steps, affected
 version, impact). Post root-cause / investigation findings as a **comment**
@@ -199,11 +199,13 @@ gates).
   first. When running under the Hermes harness, read `sks-context`
   `references/hermes.md` for the harness primitives (execution ledger,
   board/kanban, delegation, CLI).
-`sks-edit` SKILL.md (prose rules), `sks-comment` (comment
-mechanics), `sks-discussion`, `sks-pr` (links
-back via Development metadata), `sks-issue-refine`, `sks-triage` (run
-after creation), `sks-gist` (verified snippets too long for a comment),
-`sks-tldr` (status word closes the issue's ledger), `sks-doc`.
+- `sks-edit` SKILL.md — prose rules. `sks-comment` — comment mechanics.
+- `sks-discussion` — the pre-issue stage. `sks-pr` — links back via
+  Development metadata.
+- `sks-issue-refine` — refinement to convergence, a separate loop.
+  `sks-triage` — run after creation.
+- `sks-gist` — verified snippets too long for a comment. `sks-tldr` —
+  the status word closes the issue's ledger. `sks-doc` — docs sync.
 
 ## Execution ledger
 

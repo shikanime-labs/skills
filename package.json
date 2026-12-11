@@ -31,7 +31,7 @@
       },
       {
         "name": "sks-audit",
-        "description": "Use when auditing fleet or org health - security alerts, redteam, CI failures, alerting, Flux readiness, Kubernetes events, SDLC efficiency: read the surface, dedup, file findings, fastlane fixes.",
+        "description": "Use when auditing fleet or org health: security alerts, redteam, CI failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code audits — dedup, file findings, fastlane fixes.",
         "path": "skills/security/sks-audit"
       },
       {
@@ -51,7 +51,7 @@
       },
       {
         "name": "sks-commit",
-        "description": "Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks (gitlint, DCO) win.",
+        "description": "Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks such as gitlint or DCO win.",
         "path": "skills/software-development/sks-commit"
       },
       {
@@ -101,7 +101,7 @@
       },
       {
         "name": "sks-fastlane",
-        "description": "Use when the user designates a change as trivial and asks for an expedited merge: run the eligibility gate, then merge once CI is green.",
+        "description": "Use when the user designates a change as trivial and asks for an expedited merge: run the eligibility gate — risk label first — then merge once CI is green.",
         "path": "skills/software-development/sks-fastlane"
       },
       {
@@ -131,7 +131,7 @@
       },
       {
         "name": "sks-issue",
-        "description": "Use when opening an issue in an org repo: body is the problem statement, acceptance criteria as a command-decidable tasklist.",
+        "description": "Use when opening an issue in an org repo: body is the problem statement, acceptance criteria as a command-decidable tasklist; owns the create → triage order.",
         "path": "skills/software-development/sks-issue"
       },
       {
@@ -141,12 +141,12 @@
       },
       {
         "name": "sks-iterate",
-        "description": "Use when running a board-driven work loop across cards: pull the next card, apply the coordination ladder per card, stop on empty column, BLOCKED parking, or budget exhaustion.",
+        "description": "Use when running a board-driven work loop: pull the next card, apply the coordination ladder, and stop only when done or blocked, or to raise a question or a finding that may derive work.",
         "path": "skills/productivity/sks-iterate"
       },
       {
         "name": "sks-land",
-        "description": "Use when landing a target-org PR after reconciliation (sks-converge) and review approval gates pass; closes the linked issue deliberately.",
+        "description": "Use when landing a target-org PR after reconciliation by sks-converge and review approval gates pass; closes the linked issue deliberately.",
         "path": "skills/devops/sks-land"
       },
       {
@@ -161,7 +161,7 @@
       },
       {
         "name": "sks-moderate",
-        "description": "Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or discussions with the Hide feature: classifier choice, GraphQL mutations, verification.",
+        "description": "Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or discussions, or locking conversations: Hide-feature classifiers, GraphQL mutations, REST locks, verification.",
         "path": "skills/software-development/sks-moderate"
       },
       {
@@ -221,6 +221,7 @@
       },
       {
         "name": "sks-sudo",
+        "description": "Use when a gh operation must run under a different org identity: lock, switch to the agent account, confirm the flip, restore the operator.",
         "path": "skills/autonomous-ai-agents/sks-sudo"
       },
       {

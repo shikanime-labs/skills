@@ -10,7 +10,7 @@
         "YAML frontmatter parses and 'name' equals 'sks-split'",
         "Body's dependency-test table maps disjoint files with no shared contract to parallel siblings",
         "Body's split commands carry -m with the unit subject and never a bare jj split \u003cpaths\u003e without -m",
-        "Body maps tests bundled with the code they test to the same unit, not a separate one",
+        "Body: tests bundled with the code they test belong to the same unit, never a separate sibling",
         "Body instructs one bookmark per unit landing as independent PRs"
       ]
     },

@@ -158,14 +158,8 @@ feedback stay unwired.
 
 ## Verification
 
-```bash
-nix develop -c nix fmt
-uvx rumdl check skills/software-development/sks-design/
-```
-
-Done when: frontmatter matches the anatomy, the design checks pass, and
-fmt/rumdl are clean. Manifest registration and eval checks belong to
-`sks-selfupdate`.
+Done when: build, lint, and test are green, `DESIGN.md` is written, and the
+final screenshot pass shows no overlap, clipping, or contrast failure.
 
 ## See also
 

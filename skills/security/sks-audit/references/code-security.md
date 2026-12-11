@@ -17,27 +17,24 @@ unsandboxed. Verdicts are disjoint: `confirmed` requires a bounded local
 observed result plus impact across a stated boundary and carries the only
 severity; `needs_validation` carries an exact missing fact and a safe
 check; `rejected` records a disproved claim. Severity anchors and the
-high/medium discriminator live in
-`references/code-security.md`
-— load it, plus
-`references/code-security.md`, before any
+high/medium discriminator live in this file — load it before any
 audit-phase work.
 
-Companion routing under
-`references/code-security-` (select by the boundary
+Hunting guides are sections of this file (select by the boundary
 reconnaissance finds, never by language or dependency name):
 
-- `memory-safety-binary.md` — memory-unsafe or privileged native code
-- `ai-llm.md` — LLM, agent, RAG, or MCP trust decisions
-- `references/code-security.md`
-  — HTTP framing, cache, sessions, identity
-- `client-side.md` — browser, extension, service worker
-- `supply-chain-release.md` — dependencies, CI, release, plugins
-- `cloud-deployment.md` — IAM, IaC, containers, ingress
-- `protocols-rpc-messaging.md` — RPC, queues, webhooks, serialization
-- `resource-exhaustion.md` — untrusted work on shared resources
-- `data-isolation.md` — multi-tenant stores, export, deletion
-- `desktop-local-ipc.md` — desktop, mobile, webview, local IPC
+- `## Memory Safety and Binary Hunting` — memory-unsafe or privileged code
+- `## AI and LLM Hunting` — LLM, agent, RAG, or MCP trust decisions
+- `## HTTP and Identity Hunting` — HTTP framing, cache, sessions, identity
+- `## Client-Side and Browser Hunting` — browser, extension, service worker
+- `## Supply Chain and Release Hunting` — dependencies, CI, release, plugins
+- `## Cloud and Deployment Hunting` — IAM, IaC, containers, ingress
+- `## Protocols and Messaging Hunting` — RPC, queues, webhooks, serialization
+- `## Availability and Exhaustion Hunting` — untrusted work on shared
+  resources
+- `## Data Isolation and Lifecycle Hunting` — multi-tenant stores, export,
+  deletion
+- `## Desktop and Local IPC Hunting` — desktop, mobile, webview, local IPC
 
 Completion check: coverage plan enumerated before hunting; every candidate
 independently validated; report states confirmed, needs-validation, and

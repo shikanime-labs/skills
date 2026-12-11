@@ -20,9 +20,6 @@ when precision matters; `--log-failed` returns empty while sibling jobs still
 run, so fall back to `gh api repos/<repo>/actions/jobs/<id>/logs`;
 `--limit 100` silently truncates bigger orgs, so page with `--paginate`.
 
-Deep-dive commands: read `references/ci-failures.md` when a required
-check is red and the fix is not obvious.
-
 ## CI Failures (deep dive)
 
 - Orgs: `shikanime-labs` and `shikanime-studio`.

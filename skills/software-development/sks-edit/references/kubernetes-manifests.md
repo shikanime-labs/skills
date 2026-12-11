@@ -9,8 +9,7 @@ layout — read it first. This skill carries the authoring discipline and the
 corrections that came from real incidents.
 
 For shikanime-org specifics (hostname zones, tailnet label set, monitoring
-CRDs), read `references/kubernetes-manifests.md` when operating in a
-shikanime org.
+CRDs) when operating in a shikanime org, see the sections below.
 
 ## When to Use
 

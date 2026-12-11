@@ -49,10 +49,10 @@ For org specifics, read
 
 ## When NOT to Use
 
-- One clean change with a known shape → `sks-delegate` alone.
-- You need the root cause, not a trial → `sks-investigate` (it proposes, never
+- One clean change with a known shape: use `sks-delegate` alone.
+- You need the root cause, not a trial: use `sks-investigate` (it proposes, never
   applies). This skill may run a trial; keep the two separate.
-- A finished change awaiting review → `sks-review`.
+- A finished change awaiting review: use `sks-review`.
 
 ## Procedure
 
@@ -65,16 +65,16 @@ for the ledger toolset.
 
 1. Decide the sandbox shape before opening anything:
 
-   - Single trial, one hypothesis → one `sks-delegate` workspace.
-   - N independent trials, or trials that must run in parallel → one workspace
+   - Single trial, one hypothesis: one `sks-delegate` workspace.
+   - N independent trials, or trials that must run in parallel: one workspace
      per trial via `sks-async` (fan-out).
-   - Known reproduction + unknown fix → `sks-investigate` first, then isolate
+   - Known reproduction + unknown fix: `sks-investigate` first, then isolate
      the candidate fix into its own workspace.
 
 2. Open the sandbox with the chosen primitive — never the main checkout:
 
-   - One unit → `sks-delegate` (fresh `jj workspace add -r main@origin`).
-   - Many units → `sks-async` (one workspace per leaf, dot-qualified name
+   - One unit: `sks-delegate` (fresh `jj workspace add -r main@origin`).
+   - Many units: `sks-async` (one workspace per leaf, dot-qualified name
      `<repo>.<trial>`).
 
 3. Run the probe. Observe, measure, record. A trial that cannot be repeated
@@ -83,7 +83,7 @@ for the ledger toolset.
 4. Decide: promote or discard.
 
    - Promote — the trial produced a result worth keeping: hand it to
-     `sks-dev` (issue → commit → PR). Treat the sandbox commit as a
+     `sks-dev` (issue, commit, then PR). Treat the sandbox commit as a
      seed, not the deliverable; open a proper change with its own ledger.
    - Discard — the trial was inconclusive or wrong: drop it. Reclaim the
      workspace and bookmark with `sks-gc`. Never merge a sandbox into a real
@@ -138,8 +138,10 @@ moment the verdict is recorded.
 ### Probe workspace
 
 Units run via `sks-delegate` pattern (`jj workspace add -r
-main@origin`). `jj workspace forget <name>` removes the
-registration only — the directory stays. Remove both:
+main@origin`). Reclaim the workspace and bookmark through `sks-gc`.
+Escape hatch when `sks-gc` is unavailable: `jj workspace forget
+<name>` removes the registration only — the directory stays; remove
+both:
 
 ```bash
 jj workspace forget <name>

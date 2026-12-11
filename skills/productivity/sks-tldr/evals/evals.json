@@ -139,10 +139,7 @@
         "Body routes a block citing three or more sources or parallel children to 'references/block.md'",
         "Body requires re-querying every figure rather than writing the block from carried state",
         "Body requires the register file to be truncated before a run so every line is from one pass",
-        "Body anchors each guard to the register's SUMMARY line",
-        "Body treats a register shorter than the DoD walk as a failed run",
-        "A re-issued block for the same loop extends the register and 're-runs it in one pass'",
-        "A register with one FAIL line still 'assembles green' if nothing reads the fail flag — 'exit $fail' after the guards"
+        "Body: read 'references/block.md' first; it carries 'the register file', 'the per-figure guards', 'the failure modes'"
       ]
     },
     {

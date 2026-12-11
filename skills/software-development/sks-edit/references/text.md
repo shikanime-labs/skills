@@ -20,10 +20,9 @@ the comment mechanism on those surfaces and routes comment sentence
 content here.
 
 This skill is the base of the `skills/software-development/` authoring
-family: the shared write references live here — `references/text.md`
-(comment bar and prose caps) and `references/text.md` (org map and
-family entry points). Sibling skills point at them as `sks-edit`
-references/<file>.md.
+family: the shared write references live here — the comment bar, prose
+caps, org map, and family entry points all in `references/text.md`.
+Sibling skills point at them as `sks-edit` references/<file>.md.
 
 ## When to Use
 

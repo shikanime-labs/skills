@@ -80,7 +80,7 @@ means no card and the flip is a no-op, not a gap to chase. Reach for the
 GraphQL connection
 (`repository{issue(number:){projectItems{nodes{project{id title}}}}}`; swap
 `issue` for `pullRequest` when the card may sit on the PR itself — see
-`sks-project-cards`) only when card Status/fieldValues are needed, not for
+`sks-project`) only when card Status/fieldValues are needed, not for
 bare membership. Never probe `projectCards` — it is the sunset classic-Projects
 API and errors either way (deprecation NOT_FOUND, or "Field 'title' doesn't
 exist on type 'Project'"), and `projectV2Items` is not a field on PullRequest
@@ -108,7 +108,7 @@ merged PR flips it Done. When the membership probe already returned the
 `PVT_`/`PVTI_` ids, do the whole flip in GraphQL (`node(id:<project>)` for
 the Status option ids + `updateProjectV2ItemFieldValue`, then a
 `fieldValueByName` read-back), skipping the flaky `gh project` CLI entirely —
-ids and query shapes live in `sks-project-cards`.
+ids and query shapes live in `sks-project`.
 
 ## Gate 2's ledger is the ISSUE body, not the PR body
 
@@ -118,10 +118,10 @@ Gate 2 ledger — Gate 2 reads only the linked issue's body (resolved via
 the PR body may name a *PR*, not an issue — `gh issue view` on a PR number
 answers with state MERGED/OPEN and reads like a closed issue, so never
 chase a body reference as a ledger; only `closingIssuesReferences` links.
-When no issue is linked, PR-body boxes never block the merge: they are routinely
-discharged BY the merge and the
-subsequent deploy (e.g. "image built from this branch boots on a probe
-VM") can only be checked after the Release workflow ships it). Tick them in
+When no issue is linked, PR-body boxes never block the merge: they are
+routinely discharged BY the merge, and the subsequent deploy can only be
+checked after the Release workflow ships it (e.g. "image built from this
+branch boots on a probe VM"). Tick them in
 the landing report from deploy evidence, never treat them as a pre-merge
 blocker and never edit the PR body to force them green.
 

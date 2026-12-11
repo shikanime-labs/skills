@@ -102,9 +102,9 @@ ledger toolset.
   discovered mid-section forces a second one.
 - **A brief's stated state is a claim, not a fact.** Reconcile it with live
   reads (author, head SHA, review state, run count) before the switch and
-  report each discrepancy in the result — a peer's "APPROVED", "one run per
-  head" or "N items" can be stale, and writing against the claim instead of
-  the observation acts on the wrong scope. That includes the identity: a
+  report each discrepancy in the result. A peer's "APPROVED", "one run per
+  head" or "N items" can be stale; writing against the claim acts on the
+  wrong scope. That includes the identity: a
   brief's "you are X" does not make X active — `gh api user` decides, and a
   missing target account means report back, not improvise.
 - **Scope batch writes by exact full SHA or id, never by list position.** A

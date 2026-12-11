@@ -13,6 +13,23 @@ dispatch primitive; resolve it here.
 | Claude Code | Task tool subagent, one task per leaf                           |
 | Other       | Any primitive that runs a child agent in its own context and returns a result |
 
+### Hermes skeleton
+
+```python
+delegate_task(
+    tasks=[
+        {
+            "goal": "Implement <repo>.<unit>: <contract>. Workspace: "
+            "../<repo>.<unit>. Gates: <N>. Commit plain-English + "
+            "'Co-authored-by: Automata <automata@shikanime.studio>'.",
+            "context": "repo <org>/<repo>; rooted at trunk; "
+            "one workspace per unit per sks-async.",
+            "toolsets": ["terminal", "file"],
+        },
+    ]
+)
+```
+
 ## Rules that hold everywhere
 
 - One child per leaf; never bundle two leaves (defeats isolation).

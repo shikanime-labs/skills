@@ -73,11 +73,9 @@ an audit trail, or belongs to a different profile.
 
 - Create the card with the full delegation contract in the body; when
   running under the Hermes harness, read `sks-context` for the
-  create/link/heartbeat/comment primitives. The card stays in `todo` until
-  every parent reaches `done`, then auto-promotes to `ready`; the gateway
-  dispatcher claims ready cards and spawns the assigned profile in an
-  isolated workspace — that workspace is where this skill's jj recipe
-  runs.
+  create/link/heartbeat/comment primitives. Board auto-promotion and
+  dispatcher mechanics: see `sks-context` `references/hermes.md`; the
+  dispatcher's isolated workspace is where this skill's jj recipe runs.
 - The worker receives the harness task pointer naming its claimed card and
   closes or stalls it with the board primitives in `sks-context`.
 - The delegator verifies the card's completion metadata against the real
@@ -112,6 +110,8 @@ prose only reports outcomes. When running under the Hermes harness, read
 
    `<unit>` is a short slug for this work (`fix`, `feat-x`). Prefer this over
    `jj restore`/`jj split` to peel subsets — those can drop the sibling WIP.
+   `scripts/jj_dev_workflow.py` wraps workspace open, bookmark
+   track/push, and push verification for these steps.
 
 2. Copy in ONLY your change files, then commit per `sks-commit` (org
    co-author trailer — value per `references/shikanime.md`). Current jj has
@@ -201,8 +201,9 @@ after the unit lands or is abandoned.
 ### Workspace directory
 
 `jj workspace add ../<repo>.<unit>` creates the directory and
-registers the workspace. `jj workspace forget <name>` removes
-the registration only — the directory stays. Remove both:
+registers the workspace. Retire the unit through `sks-gc`. Escape
+hatch when `sks-gc` is unavailable: `jj workspace forget <name>`
+removes the registration only — the directory stays; remove both:
 
 ```bash
 jj workspace forget <repo>.<unit>
@@ -216,4 +217,4 @@ Verify with `jj workspace list`: the unit name must be gone.
 The unit bookmark is a local pointer until pushed. Delete it
 with `jj bookmark delete <unit>` once its commit is merged or
 abandoned. A pushed branch is deleted only per the landing
-rules in `SKILL.md` — never on cleanup instinct.
+rules in `sks-land` — never on cleanup instinct.

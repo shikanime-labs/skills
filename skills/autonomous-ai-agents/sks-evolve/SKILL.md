@@ -33,8 +33,9 @@ platforms:
 
 A closed loop the agent runs over its own substrate — every artifact that
 steers its future behavior: skills, profiles, memory, agent conventions
-(`AGENTS.md`), cron jobs, agent harness configs, and configuration — so the
-substrate improves itself instead of waiting for a human to name the target.
+(`AGENTS.md`), cron jobs, agent harness configs, and configuration.
+The substrate improves itself instead of waiting for a human to name the
+target.
 Profiles evolve alongside skills under the same loop; memory, conventions,
 harness, and config evolve under it too, by their own update rules.
 
@@ -43,8 +44,8 @@ every cycle generates variation, applies selection, and the winners shape the
 next generation. Open manufacturing (Yang & Johansen 2010) adds the
 self-accumulation role — accumulating, absorbing, and creating knowledge for
 future operations — and its open-system stance: capability grows through
-internal self-accumulation AND external absorption (upstream catalogs, OSS,
-papers), not mutation of internals alone.
+internal self-accumulation AND external absorption (upstream releases,
+sibling catalogs, OSS, papers), not mutation of internals alone.
 
 ## When to Use
 
@@ -59,7 +60,7 @@ papers), not mutation of internals alone.
 Sense - Decide - Act - Measure, one cycle per PR: signals from
 recorded experience and upstream sources map one-to-one to actions
 delegated to their owning skills; fitness (token-cost and
-failure-rate deltas, parity-checked, optionally a vendor-diverse
+failure-rate deltas, parity-checked, optionally a cross-model
 judge panel) keeps what measurably improved. The full loop
 semantics live in `references/loop.md`.
 
@@ -126,7 +127,8 @@ and the issue ledger is discharged N of N.
   `references/hermes.md` for the harness primitives (execution ledger,
   board/kanban, delegation, CLI).
 - `sks-selfupdate` / `sks-curate` — the batch shell and the rework pass; both
-  cover profiles alongside skills. - `sks-edit` SKILL.md —
-  skill authoring; profiles are authored and curated through `sks-curate`.
+  cover profiles alongside skills.
+- `sks-edit` SKILL.md — skill authoring; profiles are authored and curated
+  through `sks-curate`.
 - `sks-delegate` / `sks-async` / `sks-swarm` — divide-and-conquer fan-out.
 - `sks-adversarial` — the sandbox primitive the Measure panel fans out.

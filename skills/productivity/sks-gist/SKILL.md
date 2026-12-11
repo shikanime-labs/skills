@@ -71,10 +71,9 @@ instead.
 
 ## Promotion path
 
-- A snippet reused across three or more sessions → author it as a catalog
-  skill (`sks-edit` SKILL.md), grounded in the gist's
-  edit history.
-- A one-shot probe → discard instead; a gist nobody links is clutter.
+- A snippet reused across three or more sessions: author it as a catalog
+  skill (`sks-edit` SKILL.md), grounded in the gist's edit history.
+- A one-shot probe: discard instead; a gist nobody links is clutter.
 
 ## Pitfalls
 

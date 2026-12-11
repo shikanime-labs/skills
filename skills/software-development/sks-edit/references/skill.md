@@ -9,8 +9,8 @@ existing skill). New profile distributions under `profiles/<name>/` are
 authored the same way; registration goes in the README's Agent profiles
 section.
 
-Read `references/skill.md` when authoring for the shikanime
-skills catalog; which skill families ship lives there.
+This file applies when authoring for the shikanime skills catalog; which
+skill families ship lives below.
 
 ## When to Use
 
@@ -87,8 +87,9 @@ missing one fails before review.
   names the skill") inside the budget instead of adding words. Quote it
   when it contains a colon.
 - `related_skills`: every entry resolves to a skill that exists in this repo.
-- A tracker line in the body: "Track the <work> in the harness todo toolset
-  (`todo_list`): one entry per <procedure unit>, marked complete only when
+- A tracker line in the body — the execution-ledger tracker: "Track the
+  <work> in the harness todo toolset (`todo_list`): one entry per
+  <procedure unit>, marked complete only when
   the unit's done condition has passed and been read back, and marked
   skipped with a reason when the unit does not apply — the todo list is the
   execution record; status prose only reports outcomes." Every procedural

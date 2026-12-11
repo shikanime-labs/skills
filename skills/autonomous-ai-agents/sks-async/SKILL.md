@@ -49,7 +49,7 @@ before proceeding.
 
 - Several units, some independent.
 - Parallel agents (delegation fan-out) must not share a working copy.
-- Shape: B needs A → depth (stack); C needs A AND B → join.
+- Shape: B needs A: depth (stack); C needs A AND B: join.
 
 ## Model: work is a DAG, jj executes it
 
@@ -97,8 +97,8 @@ Hermes harness, read `sks-context` for the ledger toolset.
 
 4. Land (push to `origin`, PRs with `--head <org>:<branch>`; see
    `sks-dev`):
-   - Independent unit → own bookmark + standalone PR (or single-member stack).
-   - Dependent chain → one bookmark per link; open each PR per `sks-pr`
+   - Independent unit: own bookmark + standalone PR (or single-member stack).
+   - Dependent chain: one bookmark per link; open each PR per `sks-pr`
      (body via `--body-file`, never inline `--body`), link the base-chained
      PRs into a native stack, then land the TOP link with
      `gh stack merge <top-pr> --yes --squash` — GitHub waterfalls every
@@ -124,22 +124,8 @@ an upstream defect found mid-pass; never re-dispatch a finished leaf to
 add scope. With a board, each child works its claimed card (the worker
 receives the harness task pointer) and the parent completes the card only
 after re-running the leaf gate — card primitives in `sks-context`
-under the Hermes harness. Dispatch skeleton:
-
-```python
-delegate_task(
-    tasks=[
-        {
-            "goal": "Implement <repo>.<unit>: <contract>. Workspace: "
-            "../<repo>.<unit>. Gates: <N>. Commit plain-English + "
-            "'Co-authored-by: Automata <automata@shikanime.studio>'.",
-            "context": "repo <org>/<repo>; rooted at trunk; "
-            "one workspace per unit per sks-async.",
-            "toolsets": ["terminal", "file"],
-        },
-    ]
-)
-```
+under the Hermes harness. Dispatch skeleton: see
+`references/harness-delegation.md`, Hermes row.
 
 ## Board state
 
@@ -151,19 +137,17 @@ survives a crash only if it lives on the board. When running under the
 Hermes harness, read `sks-context` for the card create/link,
 heartbeat, comment, complete/block, schedule, and list/show primitives.
 
-- Auto-promotion is the scheduler: a card waits in `todo` until every
-  parent reaches `done`, flips to `ready` on its own, and the gateway
-  dispatcher claims it and spawns the assigned profile in an isolated
-  workspace.
+- Board auto-promotion and dispatcher mechanics: see `sks-context`
+  `references/hermes.md`.
 - The parent re-verifies each leaf gate before closing its card; a child
   self-report is not proof.
 - Note retired workspaces in the card metadata when retiring streams.
-- No board in the harness → keep the issue/execution ledger as the tree
+- No board in the harness: keep the issue/execution ledger as the tree
   record.
 
 ## Pitfalls
 
-- **Pseudo-independent units** (overlapping file sets) → merge conflicts at
+- **Pseudo-independent units** (overlapping file sets) mean merge conflicts at
   join; fix the decomposition, not the conflict.
 - **Workspaces share the repo** — bookmarks and the commit graph are GLOBAL:
   one bookmark per unit, never two streams on one bookmark.
@@ -241,5 +225,4 @@ record the retirement in the unit card's metadata.
 Delete each unit bookmark (`jj bookmark delete <unit>`) once
 its commit merged or was abandoned, per the landing rules.
 Ended child sessions hold no on-disk state beyond the
-workspace; a session still running is stopped, not deleted
-around.
+workspace; a session still running is stopped, not deleted.
