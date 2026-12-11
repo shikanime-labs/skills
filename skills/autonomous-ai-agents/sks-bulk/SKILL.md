@@ -53,10 +53,11 @@ repo (`sks-async`).
 
 ## Procedure
 
-Track the batch in the harness todo toolset (`todo_list`): one entry per target
-(mirroring its plan-file row), marked complete only when the target's live state
-is verified after the batch, and marked skipped when a target drops out of the
-set — the todo list is the execution record; status prose only reports outcomes.
+Track the batch in the execution ledger: one entry per target (mirroring its
+plan-file row), marked complete only when the target's live state is verified
+after the batch, and marked skipped when a target drops out of the set — the
+ledger is the execution record; status prose only reports outcomes. When running
+under the Hermes harness, read `references/harness.md` for the ledger toolset.
 
 1. Enumerate and filter targets in the query, not afterwards. Empty
    repos carry no default branch, so every later branch or commit step fails
@@ -107,18 +108,15 @@ set — the todo list is the execution record; status prose only reports outcome
    TITLE, not its number — a numeric column fails "'37' not found" minutes
    into a batch.
 
-   On a harness with kanban primitives, the board is the resumability layer
-   for big batches: one card per target (or per target batch) via
-   `kanban_create(title, assignee, body, parents=[ids], priority,
-   skills=[...])`, so an interrupted sweep resumes from the board instead of
-   re-driving the whole plan file. The plan file stays the enumeration
-   contract — the card references its plan row, never restates it. Long
-   batches send `kanban_heartbeat(task)`; each target's result lands in card
-   metadata via `kanban_complete(summary, metadata)`, and a stalled target
-   calls `kanban_block(kind=dependency|needs_input|capability|transient,
-   reason)` instead of dying silently. A child self-report is never proof —
-   verify the target's live state before completing its card. No kanban in
-   the harness: the plan file alone carries resumability, as before.
+   On a harness with board primitives, the board is the resumability layer
+   for big batches: one card per target (or per target batch), so an
+   interrupted sweep resumes from the board instead of re-driving the whole
+   plan file — when running under the Hermes harness, read
+   `references/harness.md` for the board primitives. The plan file stays
+   the enumeration contract — the card references its plan row, never
+   restates it. A child self-report is never proof — verify the target's
+   live state before completing its card. No board in the harness: the plan
+   file alone carries resumability, as before.
 
 5. Mutate per target kind; never push to the default branch. Repo
    targets mutate in a throwaway clone:

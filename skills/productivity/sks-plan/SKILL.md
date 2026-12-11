@@ -41,7 +41,7 @@ what, why of the solution) > `sks-dev` (local mechanics) > `sks-commit`
 (atomic change); `sks-project` is the board where the works of teams are
 organized. Every artifact this plan emits is written by the skill that
 owns its plane; the loop that consumes the result is `sks-iterate`. The
-kanban board is the plan's live execution state — the dispatcher claims
+work board is the plan's live execution state — the dispatcher claims
 `ready` cards and spawns the assigned profile in an isolated workspace —
 so the plan document stays the contract and the board is the state the
 dispatcher drives.
@@ -90,8 +90,9 @@ new milestone; triage → converge → issue → board still apply.
      disk, gateway route already preferring the backend) seed the
      acceptance ledgers directly.
    - **A skill may already be present and never load.** For "the agent
-     does X badly" goals, read enabled state with
-     `hermes skills list --enabled-only` — never a directory listing of
+     does X badly" goals, read enabled state with the harness skills CLI
+     (under the Hermes harness: `references/harness.md`) — never a
+     directory listing of
      the skills tree, where catalog skills sit one category deeper than a
      scan expects — and count the sessions that did the work without a
      `skill_view` of that skill. A doctrine on disk and never loaded
@@ -229,36 +230,17 @@ new milestone; triage → converge → issue → board still apply.
    "Could not resolve to a node" while the item sits in the default
    column.
 
-8. Project onto the kanban board. One card per unit:
-   `kanban_create(title, assignee, body, parents, priority, skills)` with
-   the issue link and an acceptance-criteria pointer in the body — the
-   card references the issue, never restates it — assignee set to the
-   profile that will run the unit, priority mirroring the plan ordering.
-   Dependency order rides the graph: `parents=[...]` at create or
-   `kanban_link(parent, child)` after, so a card sits `todo` and
-   auto-promotes to `ready` only when every parent is done; the dispatcher
-   then claims it and spawns the assigned profile in an isolated
-   workspace. Time-gated units are parked with `kanban_schedule` against
-   their Start date instead of being claimed early. Event-gated units
-   (start gate = another repo's PR merge plus a Flux roll — no parent
-   card exists to hang the gate on) are created AND parked in the same
-   pass: `kanban_create` then `kanban_block(kind=needs_input,
-   reason=<the gate>)` — a created card sits `ready` and the dispatcher
-   can claim it in the seconds before a later park lands. The gate lives
-   in the block reason and lifts with `kanban_comment` (gate satisfied,
-   evidence) followed by `kanban_unblock`. Worker lifecycle on
-   the unit: `kanban_heartbeat(task)` on long runs, `kanban_comment` for
-   durable notes across runs, `kanban_complete(summary, metadata)` only as
-   a verified handoff — a child self-report is never proof — and
-   `kanban_block(kind, reason)` (`dependency` / `needs_input` /
-   `capability` / `transient`) on a structured stall. Read board state
-   with `kanban_list` / `kanban_show`; the spawned worker receives
-   `HERMES_KANBAN_TASK`. No kanban in the harness → degrade gracefully:
-   the GitHub board and issue ledger stay the state, record the no-op.
-   From a shell, read card state with
-   `hermes kanban --board <slug> list --tenant <tenant> --json` —
-   `--board` precedes the subcommand, and cards are not rows in the
-   profile's session store.
+8. Project onto the work board. One card per unit with the issue link and
+   an acceptance-criteria pointer in the body — the card references the
+   issue, never restates it — assignee set to the profile that will run
+   the unit, priority mirroring the plan ordering. Dependency order rides
+   the graph (parents at create or a link after), time-gated and event-gated
+   units are parked instead of claimed early, and the worker lifecycle
+   (heartbeat, notes, verified handoff, structured stall) runs on the card.
+   When running under the Hermes harness, read `references/harness.md` for
+   the board primitives and the shell CLI. No board in the harness →
+   degrade gracefully: the GitHub board and issue ledger stay the state,
+   record the no-op.
 
 9. Close the planning loop with the report block (`sks-tldr`) and
    hand execution to `sks-iterate`.
@@ -272,7 +254,7 @@ new milestone; triage → converge → issue → board still apply.
   defers its convergence into the loop — the expensive place to settle it.
 - **Dependency order lost.** An order stated only in the plan report is
   gone next session; triage writes it onto the issues as relationships.
-- **Card restates the issue.** A kanban card whose body copies the issue
+- **Card restates the issue.** A board card whose body copies the issue
   body drifts the day the issue changes; the card links the issue and
   points at the acceptance ledger, nothing more.
 - **Planning an unconverged goal.** The RFC gate is cheaper than re-cutting
@@ -306,9 +288,9 @@ gh project item-list <board> --owner <board-owner> --limit 200 --format json \
 Done when the triage gate passed and every approved unit is an open,
 triaged issue on the milestone,
 boarded `Ready`, dependencies sit on the issues, Start date and Target date
-carry this plan's values, `kanban_list` shows one card per approved unit
+carry this plan's values, the board shows one card per approved unit
 linked to its issue with the dependency edges in place (or the no-op is
-recorded when the harness has no kanban), and the report block names the
+recorded when the harness has no board), and the report block names the
 hand-off to `sks-iterate`.
 
 ## See also
@@ -322,17 +304,17 @@ hand-off to `sks-iterate`.
 - `sks-project` — the board the plan loads.
 - `sks-iterate` — the loop that consumes the plan.
 - `sks-dev` — the unit lifecycle each card runs.
-- Harness kanban primitives — `kanban_create` / `kanban_link` /
-  `kanban_list` / `kanban_show` / `kanban_heartbeat` / `kanban_complete` /
-  `kanban_block` / `kanban_schedule` / `kanban_comment`: the live
-  execution state this plan projects onto.
+- Harness board primitives — the live execution state this plan projects
+  onto; read `references/harness.md` when running under the Hermes
+  harness.
 - `sks-tldr` — the report block that closes the planning loop.
 
 ## Execution ledger
 
-Track the work in the harness todo toolset (`todo_list`): one entry per
-work item (gate, review round, investigation phase, issue, or hypothesis
-check; one plain entry for a single short action), marked complete only
-when the item's gate has passed and the read-back confirms it, and marked
-skipped with a reason when the item does not apply — the todo list is the
-execution record; status prose only reports outcomes.
+Track the work in the execution ledger: one entry per work item (gate, review
+round, investigation phase, issue, or hypothesis check; one plain entry for a
+single short action), marked complete only when the item's gate has passed and
+the read-back confirms it, and marked skipped with a reason when the item does
+not apply — the ledger is the execution record; status prose only reports
+outcomes. When running under the Hermes harness, read `references/harness.md`
+for the ledger toolset.

@@ -56,11 +56,12 @@ For org specifics, read
 
 ## Procedure
 
-Track the run in the harness todo toolset (`todo_list`): one entry per probe
-(one per trial when `sks-async` fans the run out), marked complete only when the
-promote-or-discard verdict is recorded with its evidence, and marked skipped
-when a probe shape does not apply — the todo list is the execution record;
-status prose only reports outcomes.
+Track the run in the execution ledger: one entry per probe (one per trial when
+`sks-async` fans the run out), marked complete only when the promote-or-discard
+verdict is recorded with its evidence, and marked skipped when a probe shape
+does not apply — the ledger is the execution record; status prose only reports
+outcomes. When running under the Hermes harness, read `references/harness.md`
+for the ledger toolset.
 
 1. Decide the sandbox shape before opening anything:
 

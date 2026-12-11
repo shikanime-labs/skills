@@ -52,7 +52,7 @@ whole board, or when backfilling an owner's existing boards to the template
 ## Division of labor: reporting board vs execution board
 
 Two boards, two audiences. The GitHub Projects board is the org-facing
-reporting view — humans read Status there. The harness kanban board is the
+reporting view — humans read Status there. The harness work board is the
 agent-facing execution state: the dispatcher claims `ready` cards and spawns
 the assigned profile in an isolated workspace. The GitHub issue is the
 external contract, the PR is the artifact, and card metadata carries the
@@ -61,26 +61,26 @@ restates it.
 
 Status maps onto card state:
 
-| Projects phase | Kanban card state                          |
+| Projects phase | Board card state                           |
 | -------------- | ------------------------------------------ |
 | ready          | `ready` (or `todo` while parents are open) |
 | active/review  | `running`                                  |
 | parked/blocked | `blocked` with a `kind`                    |
 | done           | `done`                                     |
 
-A card created with `kanban_create(title, assignee, body, parents=[ids],
-priority, skills=[...])` sits in `todo` until every parent is done, then
-auto-promotes to `ready`; `kanban_link(parent, child)` encodes the
-dependency edge. The drift audit checks both boards: a `done` card whose
-Projects item still sits in `active` is drift exactly like a merged PR
-whose item never moved.
+A card created on the harness board sits in `todo` until every parent is
+done, then auto-promotes to `ready`; the dependency edge links parent and
+child. When running under the Hermes harness, read `references/harness.md`
+for the create/link primitives. The drift audit checks both boards: a
+`done` card whose Projects item still sits in `active` is drift exactly
+like a merged PR whose item never moved.
 
-The two boards must not diverge. When a card completes via
-`kanban_complete(summary, metadata)`, the Projects Status follows in the
-same unit; when a human moves a Projects item, the card follows via
-`kanban_comment` / `kanban_show` reconciliation. A child self-report is
+The two boards must not diverge. When a card completes, the Projects
+Status follows in the same unit; when a human moves a Projects item, the
+card follows via comment/state reconciliation (primitives in
+`references/harness.md` under the Hermes harness). A child self-report is
 never proof — verify the live issue/PR state before completing the card or
-flipping the Status. No kanban in the harness: degrade gracefully — the
+flipping the Status. No board in the harness: degrade gracefully — the
 Projects board and the existing ledger carry the work state alone.
 
 ## Board resolution (from context)
@@ -100,7 +100,7 @@ an unrelated board.
 An agent may refuse a card. Work piled past a limit blocks other people's
 work, so the refusal protects them. Before any pull, a new workspace, or a
 claim on either board, count the cards in the board's active columns, `In
-progress` and `In review`, and the agent's kanban cards that are `running`
+progress` and `In review`, and the agent's board cards that are `running`
 or `review`. At or above the limit on either board the pull is refused: the
 card stays where it is, nothing is parked or closed, and the report names
 the gate, the count and the active unit that must land first. The limit is
@@ -110,16 +110,13 @@ an org fact: read `references/shikanime.md`.
 # limit: the org's admission limit, from references/<org>.md
 LIMIT=<limit>
 python3 <skill-dir>/scripts/admission.py <board-owner> <number> "$LIMIT"
-hermes kanban list --assignee <profile> --json \
-  | jq -e --argjson limit "$LIMIT" '[.[]
-      | select(.status == "running" or .status == "review")]
-    | "kanban active=\(length) limit=\($limit) "
-      + (if length >= $limit then "REFUSE" else "ADMIT" end)'
+# board card count under the Hermes harness: read references/harness.md
+# for the CLI read and the ADMIT/REFUSE jq verdict it feeds
 ```
 
 Read each exit code. The script exits 0 on `ADMIT`, 1 on `REFUSE` and 2
 on a failed read, which prints no verdict; a missing verdict means no
-pull. A harness without `hermes` has no kanban read: the Projects verdict
+pull. A harness without the Hermes CLI has no board read: the Projects verdict
 alone decides. Either `REFUSE` refuses. An active card that already
 landed is drift, not load: discharge it first. A refusal is a status word
 in the `sks-tldr` block, never a card move. A user's explicit
@@ -365,9 +362,10 @@ target.
 
 ## Execution ledger
 
-Track the work in the harness todo toolset (`todo_list`): one entry per
-work item (gate, review round, investigation phase, issue, or hypothesis
-check; one plain entry for a single short action), marked complete only
-when the item's gate has passed and the read-back confirms it, and marked
-skipped with a reason when the item does not apply — the todo list is the
-execution record; status prose only reports outcomes.
+Track the work in the execution ledger: one entry per work item (gate, review
+round, investigation phase, issue, or hypothesis check; one plain entry for a
+single short action), marked complete only when the item's gate has passed and
+the read-back confirms it, and marked skipped with a reason when the item does
+not apply — the ledger is the execution record; status prose only reports
+outcomes. When running under the Hermes harness, read `references/harness.md`
+for the ledger toolset.

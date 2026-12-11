@@ -67,14 +67,15 @@ before proceeding.
 
 ## Procedure
 
-Track the tree in the harness todo toolset (`todo_list`): one entry per child
-unit in the fan-out, marked complete only when the leaf's gate has re-run in the
-parent and the stream is retired, and marked skipped when a unit does not apply
-— the todo list is the execution record; status prose only reports outcomes.
+Track the tree in the execution ledger: one entry per child unit in the fan-out,
+marked complete only when the leaf's gate has re-run in the parent and the
+stream is retired, and marked skipped when a unit does not apply — the ledger is
+the execution record; status prose only reports outcomes. When running under the
+Hermes harness, read `references/harness.md` for the ledger toolset.
 
 1. Tree before work — decompose vs issue ledger; record tree in plan/`todo`
    with leaf gates fixed BEFORE fan-out (contracts before delegation). With a
-   harness kanban board, mirror the tree as cards — see *Board state*.
+   harness work board, mirror the tree as cards — see *Board state*.
 
 2. Fan out — ALWAYS a NEW jj workspace; never an existing one (default is
    for trunk observation). One workspace per unit, rooted at trunk; name
@@ -120,9 +121,10 @@ goal carries the contract; never bundle two leaves (defeats isolation).
 Course-correct a RUNNING child with the delegation steer (the text lands
 on its next tool result) — use it for contract-bound corrections such as
 an upstream defect found mid-pass; never re-dispatch a finished leaf to
-add scope. With a board, each child works its claimed card (the worker receives
-`HERMES_KANBAN_TASK`) and the parent completes the card only after re-running
-the leaf gate. Dispatch skeleton:
+add scope. With a board, each child works its claimed card (the worker
+receives the harness task pointer) and the parent completes the card only
+after re-running the leaf gate — card primitives in `references/harness.md`
+under the Hermes harness. Dispatch skeleton:
 
 ```python
 delegate_task(
@@ -141,29 +143,23 @@ delegate_task(
 
 ## Board state
 
-Mirror the fan-out tree onto the harness kanban board — the durable live
-state — with one card per leaf
-(`kanban_create(title, assignee, body, parents=[ids], priority,
-skills=[...])`) and `kanban_link(parent, child)` edges reproducing the tree
-exactly — depth (B needs A) and joins (C needs A AND B). The board is durable
-across restarts; delegation fan-out is process-local, so the tree survives a
-crash only if it lives on the board.
+Mirror the fan-out tree onto the harness work board — the durable live
+state — with one card per leaf and parent/child edges reproducing the tree
+exactly — depth (B needs A) and joins (C needs A AND B). The board is
+durable across restarts; delegation fan-out is process-local, so the tree
+survives a crash only if it lives on the board. When running under the
+Hermes harness, read `references/harness.md` for the card create/link,
+heartbeat, comment, complete/block, schedule, and list/show primitives.
 
-- Auto-promotion is the scheduler: a card waits in `todo` until every parent
-  reaches `done`, flips to `ready` on its own, and the gateway dispatcher
-  claims it and spawns the assigned profile in an isolated workspace.
-- Each delegation child works its claimed card, sends
-  `kanban_heartbeat(task)` on long units, and leaves durable notes with
-  `kanban_comment`.
-- The parent re-verifies each leaf gate before closing its card:
-  `kanban_complete(summary, metadata)` with `changed_files`/`findings`; a
-  stall is `kanban_block(kind=dependency|needs_input|capability|transient,
-  reason)`. A child self-report is not proof.
-- A leaf waiting on a time or an external event goes to `kanban_schedule`; it
-  resumes on its own instead of being polled.
+- Auto-promotion is the scheduler: a card waits in `todo` until every
+  parent reaches `done`, flips to `ready` on its own, and the gateway
+  dispatcher claims it and spawns the assigned profile in an isolated
+  workspace.
+- The parent re-verifies each leaf gate before closing its card; a child
+  self-report is not proof.
 - Note retired workspaces in the card metadata when retiring streams.
-- `kanban_list` / `kanban_show` show the tree's live shape.
-- No kanban in the harness → keep the issue/`todo` ledger as the tree record.
+- No board in the harness → keep the issue/execution ledger as the tree
+  record.
 
 ## Pitfalls
 
@@ -201,9 +197,10 @@ gh pr list --repo <org>/<repo> --state open          # PRs exist per leaf
 ```
 
 DAG matches planned tree; every leaf has a PR linked to its issue; every gate
-has in-workspace evidence. With a board, `kanban_show` each leaf card: `done`
-with evidence metadata or `blocked` with a kind — the parent card completes
-only after every leaf gate re-runs in the parent.
+has in-workspace evidence. With a board, read each leaf card (show primitive
+in `references/harness.md` under the Hermes harness): `done` with evidence
+metadata or `blocked` with a kind — the parent card completes only after
+every leaf gate re-runs in the parent.
 
 ## See also
 
@@ -212,9 +209,9 @@ only after every leaf gate re-runs in the parent.
 - `sks-commit` / `sks-pr` — commit shape (co-author trailer) and PR linkage.
 - `sks-tldr` — the end-of-loop block each child returns and the parent
   re-emits per unit.
-- Harness kanban primitives (`kanban_create` / `kanban_link` /
-  `kanban_complete` / `kanban_block` / `kanban_schedule`) — the durable board
-  behind *Board state*; fall back to the issue/`todo` ledger when absent.
+- Harness board primitives — the durable board behind *Board state*; read
+  `references/harness.md` when running under the Hermes harness; fall back to
+  the issue/execution ledger when absent.
 
 ## Cleanup
 

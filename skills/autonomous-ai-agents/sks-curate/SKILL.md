@@ -70,12 +70,13 @@ place. Four properties decide whether a body is worth its weight:
    Record a baseline: `wc -l SKILL.md`, a token estimate, and the evals
    assertion list. You cannot judge compression without a number to beat.
    Audit for the tracker line — the body must carry the
-   `todo_list` execution-ledger line with the catalog semantics: one entry
+   execution-ledger line with the catalog semantics: one entry
    per procedure unit, complete only when the unit's done condition has
    passed and been read back, skipped with a reason when it does not apply.
    Position is free — placement follows the body's own flow. A procedural
    skill without the line fails the audit; the fix is to add it in the
-   catalog-standard wording.
+   catalog-standard wording (the harness toolset behind the line is named
+   in `references/harness.md`, loaded when running under the Hermes harness).
 2. Decide the operation. From the baseline and the trigger, pick one:
    - Improve — the procedure is right but guidance is thin: add pitfalls,
      exact commands, a template, a checklist. Expect the body to grow, then
@@ -90,11 +91,12 @@ place. Four properties decide whether a body is worth its weight:
    surface shrink). The audit reports the count of dominant paradigms
    per family as a number, and the pass targets bringing that number
    down or holding it flat — never up without justification.
-Track the pass in the harness todo toolset (`todo_list`): one entry per step of
+Track the pass in the execution ledger: one entry per step of
 the curation procedure, marked complete only when the step's done condition
 holds and its output is verified, and marked skipped when the step does not
-apply — the todo list is the execution record; status prose only reports
-outcomes.
+apply — the ledger is the execution record; status prose only reports
+outcomes. When running under the Hermes harness, read `references/harness.md`
+for the ledger toolset.
 
 3. Apply the distillation pass. Classify each edit by axis: invariant
    edits fix cross-domain agentic deficiencies (planning, tool use, context

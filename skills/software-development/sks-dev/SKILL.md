@@ -98,16 +98,18 @@ picks the coordination tool for the unit you already have.
 Never skip triage (ledger unsettled), review, or the draft→ready flip
 (`sks-pr-ready`).
 
-The kanban card is the state layer around these phases: when the harness
-exposes `kanban_*` primitives, read `references/kanban-loop.md` and run
-the card lifecycle there — a self-report is never proof. When the harness
-has no kanban, degrade gracefully to the todo ledger below.
+The work board card is the state layer around these phases: when running
+under the Hermes harness, read `references/harness.md` for the board
+primitives and run the card lifecycle there — a self-report is never
+proof. When the harness has no board, degrade gracefully to the execution
+ledger below.
 
-Track the unit in the harness todo toolset (`todo_list`): one entry per
-lifecycle phase, marked complete only when the phase's gate has passed and
-the phase's work is done, and marked skipped when the phase does not apply
-(e.g. phase 0 on an already-converged discussion) — the todo list is the
-execution record; status prose only reports outcomes.
+Track the unit in the execution ledger: one entry per lifecycle phase, marked
+complete only when the phase's gate has passed and the phase's work is done, and
+marked skipped when the phase does not apply (e.g. phase 0 on an already-
+converged discussion) — the ledger is the execution record; status prose only
+reports outcomes. When running under the Hermes harness, read
+`references/harness.md` for the ledger toolset.
 
 ## Removing a producer: enumerate its consumers first
 
@@ -160,7 +162,9 @@ silent scope change:
 - NixOS repo: `nix` available (build-verify gate)
 
 Report unmet requirements as `BLOCKED: <req> — <evidence> — <recovery>`,
-and park the unit's card with `kanban_block` naming the `kind`.
+and park the unit's card on the board naming the block kind (board
+primitives: `references/harness.md`, loaded when running under the Hermes
+harness).
 Independent unblocked streams may fan out (`sks-async`) while the blocker is
 surfaced.
 
@@ -383,12 +387,13 @@ jj status && jj log -r @ -T 'bookmarks ++ " "'
 ```
 
 Then verify the card matches reality per
-`references/kanban-loop.md` — never completed on the worker's own say-so.
+`references/harness.md` — never completed on the worker's own say-so.
 
 ## See also
 
-`kanban_*` harness primitives — the live execution state around this
-loop (create/claim, heartbeat, complete/block); `sks-context` carries the
+Harness board primitives — the live execution state around this
+loop (create/claim, heartbeat, complete/block); read `references/harness.md`
+when running under the Hermes harness. `sks-context` carries the
 board doctrine. `sks-issue` / `sks-pr` (issue & PR sides), `sks-commit`,
 `sks-delegate` (isolation), `sks-async` (stacked PRs), `sks-swarm` (agent
 cluster), `sks-review` (phase 5), `sks-pr-ready` (draft→ready flip

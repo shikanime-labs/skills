@@ -116,9 +116,9 @@ is parked on the org owner, not on the loop.
 1. Pull. Read the board (`sks-project`) and pass its admission gate
    before taking any card. Take the next card from the
    rightmost active column — the board is the tactical plan; this skill
-   never picks work another way. With a harness kanban board, pull per
+   never picks work another way. With a harness work board, pull per
    Durable pull; the same ledger gate applies, and so does the
-   admission gate, counted on the kanban board.
+   admission gate, counted on the board.
    - A card is a pull candidate only when
      its ledger shows why the work was accepted.
    - Acceptance is a confirmed hypothesis verdict, a root cause, or a
@@ -251,7 +251,7 @@ Four conditions end the loop — any one of them:
 - **Iteration budget exhausted.** The user-set card count (or time budget)
   is spent; report where the loop stands.
 - **Admission refused.** The gate refused the next card: the board or the
-  agent's kanban profile sits at the admission limit. Report `BLOCKED`
+  agent's board profile sits at the admission limit. Report `BLOCKED`
   naming the gate, the count and the active unit that must land first; the
   refused card stays where it is.
 
@@ -275,29 +275,30 @@ Do not stop for anything a read of the board, the plan, or the issue ledger
 can settle: resolve it and continue. A check-in that needs no answer is not
 a stop condition.
 
-## Durable pull: harness kanban
+## Durable pull: harness board
 
-The loop pulls its next item from the harness kanban board — the durable
+The loop pulls its next item from the harness work board — the durable
 work queue that survives restarts; `sks-context` Board substrate owns the
-card lifecycle doctrine. When the harness has no kanban, degrade
+card lifecycle doctrine. When the harness has no board, degrade
 gracefully and keep pulling from the `sks-project` board.
 
-- **Pull.** `kanban_list` and take the highest-priority `ready` card
-  once the admission gate passes on the kanban count; `kanban_show`
-  plus its `kanban_comment` history is the ledger read before the
-  ladder. A card stays in `todo` until every parent reaches `done`,
-  then auto-promotes to `ready`; the gateway dispatcher claims ready
-  cards and spawns the assigned profile in an isolated workspace.
-  Inter-unit dependencies are edges: `kanban_link(parent, child)`.
-- **Run.** The worker receives `HERMES_KANBAN_TASK` pointing at its
-  claimed card; `kanban_heartbeat` on long units, `kanban_comment` for
-  notes that must survive across worker runs.
-- **Close.** `kanban_complete(summary, metadata)` with the evidence, or
-  `kanban_block(kind, reason)` for a structured stall — a child
-  self-report is not proof.
-- **Time gates.** An item waiting on a time or an external event goes
-  to `kanban_schedule` — it parks in `scheduled` and resumes on its
-  own — instead of being re-polled on every tick of the loop.
+- **Pull.** Read the board list and take the highest-priority `ready` card
+  once the admission gate passes on the board count; the card detail plus
+  its comment history is the ledger read before the ladder. A card stays
+  in `todo` until every parent reaches `done`, then auto-promotes to
+  `ready`; the gateway dispatcher claims ready cards and spawns the
+  assigned profile in an isolated workspace. Inter-unit dependencies are
+  parent/child edges. When running under the Hermes harness, read
+  `references/harness.md` for the list/show/link primitives.
+- **Run.** The worker receives the harness task pointer naming its claimed
+  card; heartbeat long units and leave notes that must survive across
+  worker runs (primitives in `references/harness.md`).
+- **Close.** Complete the card with the evidence in metadata, or block it
+  with a kind and reason for a structured stall — a child self-report is
+  not proof. Primitives in `references/harness.md`.
+- **Time gates.** An item waiting on a time or an external event is parked
+  in `scheduled` and resumes on its own — instead of being re-polled on
+  every tick of the loop. Primitive in `references/harness.md`.
 
 ## Stacked work mid-loop
 
@@ -326,7 +327,7 @@ one. A jj or `gh` command that misbehaves mid-loop: read
 Board, gate, and ledger failure modes — stale cards, parked gates,
 retracted pulls, column moves that answer nothing, scratch checkouts,
 project-number collisions, dispatcher notifications, heartbeat
-freshness, claim-aware `kanban_block`, cancel briefings: read
+freshness, claim-aware block, cancel briefings: read
 `references/board-pitfalls.md` before improvising around one.
 
 ## Verification
@@ -340,9 +341,10 @@ gh pr view <PR> -R <org>/<repo> --json state,url -q '"\(.state) \(.url)"'
 Done when: every pulled card is landed, parked BLOCKED with rationale,
 carried as a stacked unit, refused by the admission gate with the card
 left in place, or the budget expired with the standing report
-stating which. For cards worked from the kanban board, apply the Close
+stating which. For cards worked from the harness board, apply the Close
 rule in Durable pull: verify the completion metadata against the real
-artifacts before `kanban_complete`.
+artifacts before completing the card (primitive in `references/harness.md`
+under the Hermes harness).
 
 ## See also
 
@@ -381,9 +383,10 @@ leave through the normal landing path or not at all.
 
 ## Execution ledger
 
-Track the work in the harness todo toolset (`todo_list`): one entry per
-work item (gate, review round, investigation phase, issue, or hypothesis
-check; one plain entry for a single short action), marked complete only
-when the item's gate has passed and the read-back confirms it, and marked
-skipped with a reason when the item does not apply — the todo list is the
-execution record; status prose only reports outcomes.
+Track the work in the execution ledger: one entry per work item (gate, review
+round, investigation phase, issue, or hypothesis check; one plain entry for a
+single short action), marked complete only when the item's gate has passed and
+the read-back confirms it, and marked skipped with a reason when the item does
+not apply — the ledger is the execution record; status prose only reports
+outcomes. When running under the Hermes harness, read `references/harness.md`
+for the ledger toolset.

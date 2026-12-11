@@ -160,15 +160,16 @@ milestone is still open; items the plane's eligibility rule marks
 assignable but which sit milestone-less (`sks-triage` finds those in its
 scan).
 
-### 5. Kanban drift
+### 5. Board drift
 
-Units of a milestone that are in execution mirror onto kanban cards via
+Units of a milestone that are in execution mirror onto board cards via
 `sks-plan` — the card references the issue, never restates it. Run the
-audit with `kanban_list` (drill in with `kanban_show`) alongside the
-GitHub state: a card stuck `running` or `blocked` whose issue has moved —
-closed, retitled, or off the milestone — is drift between the board and
-GitHub; surface it in the audit report, do not silently re-file the card.
-No kanban in the harness → skip this step; the GitHub state is the state.
+audit with the board read primitives alongside the GitHub state (when
+running under the Hermes harness, read `references/harness.md`): a card
+stuck `running` or `blocked` whose issue has moved — closed, retitled, or
+off the milestone — is drift between the board and GitHub; surface it in
+the audit report, do not silently re-file the card. No board in the
+harness → skip this step; the GitHub state is the state.
 
 ## Pitfalls
 
@@ -224,15 +225,17 @@ An empty audit output means every title conforms.
   releases, boards track work.
 - `sks-plan` — fills a work milestone with planned units; provisioning the
   plane stays here.
-- Harness kanban primitives — `kanban_list` / `kanban_show`: the live
-  execution state of planned units, read beside the milestone audit.
+- Harness board primitives — the live execution state of planned units,
+  read beside the milestone audit; read `references/harness.md` when
+  running under the Hermes harness.
 - `sks-bulk` — the gated batch shape for a full-roster roll.
 
 ## Execution ledger
 
-Track the work in the harness todo toolset (`todo_list`): one entry per
-work item (gate, review round, investigation phase, issue, or hypothesis
-check; one plain entry for a single short action), marked complete only
-when the item's gate has passed and the read-back confirms it, and marked
-skipped with a reason when the item does not apply — the todo list is the
-execution record; status prose only reports outcomes.
+Track the work in the execution ledger: one entry per work item (gate, review
+round, investigation phase, issue, or hypothesis check; one plain entry for a
+single short action), marked complete only when the item's gate has passed and
+the read-back confirms it, and marked skipped with a reason when the item does
+not apply — the ledger is the execution record; status prose only reports
+outcomes. When running under the Hermes harness, read `references/harness.md`
+for the ledger toolset.

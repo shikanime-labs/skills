@@ -18,8 +18,8 @@
         "Body: never reuse ids or 'names read in an earlier session'",
         "Body: when a date field is absent, 'carry Start/Target dates in' the plan comment on the issue",
         "Body takes the item id for item-edit from 'gh project item-list' filtered on content.number",
-        "Body: event-gated units are 'created AND parked in the same' pass with 'kanban_block(kind=needs_input'",
-        "Body reads card state from a shell with 'hermes kanban --board' --json"
+        "Body: event-gated units are parked instead of claimed early, board primitives in 'references/harness.md' under the Hermes harness",
+        "Body: read 'references/harness.md' for the board primitives and the shell CLI"
       ]
     },
     {
@@ -33,7 +33,7 @@
         "Body drops units not required to reach the goal (cut step)",
         "Body restates no child procedure: no issue template, no triage field list, no board commands",
         "Body closes the planning loop with the sks-tldr report block",
-        "Body: a skill 'may already be present and never load' — read enabled state with 'hermes skills list --enabled-only'"
+        "Body: a skill 'may already be present and never load' — read enabled state with the harness skills CLI per 'references/harness.md'"
       ]
     },
     {

@@ -12,7 +12,7 @@
         "Body applies the coordination ladder per card: one card sks-delegate, independent cards sks-async",
         "Body routes defect cards through sks-investigate before the ladder",
         "Body makes a user-only decision a suspending condition: 'the user can make'",
-        "Body routes dispatcher notifications, heartbeat freshness, claim-aware kanban_block and cancel briefings to 'references/board-pitfalls.md'",
+        "Body routes dispatcher notifications, heartbeat freshness, claim-aware block and cancel briefings to 'references/board-pitfalls.md'",
         "references/board-pitfalls.md treats a dispatcher status notification as 'a claim about the past'",
         "references/board-pitfalls.md: 'Never block or park a card whose heartbeat is fresh'",
         "Toolchain pitfalls: a 'non-SUCCESS check' count is not a failure count"

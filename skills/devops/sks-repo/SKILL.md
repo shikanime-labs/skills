@@ -52,11 +52,12 @@ initial semver tag.
 
 ## Procedure
 
-Track the bootstrap in the harness todo toolset (`todo_list`): one entry
-per procedure step, marked complete only when the step's gate has passed
-and its readback is in hand (rulesets byte-compared, PR merged, tag
-pushed), and marked skipped with a reason when a step does not apply —
-the todo list is the execution record; status prose only reports outcomes.
+Track the bootstrap in the execution ledger: one entry per procedure step,
+marked complete only when the step's gate has passed and its readback is in hand
+(rulesets byte-compared, PR merged, tag pushed), and marked skipped with a
+reason when a step does not apply — the ledger is the execution record; status
+prose only reports outcomes. When running under the Hermes harness, read
+`references/harness.md` for the ledger toolset.
 
 1. Apply the 5-ruleset template. The canonical payloads live on any
    already-protected repo in the org
