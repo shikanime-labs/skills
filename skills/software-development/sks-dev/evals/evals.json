@@ -14,7 +14,7 @@
         "Body enforces issue-first discipline before branching",
         "Body lists ordered lifecycle phases with gates",
         "Body forbids skipping triage or code review",
-        "Body: track the unit in the execution ledger with one entry per lifecycle phase, ledger toolset in 'references/harness.md' under the Hermes harness"
+        "Body: track the unit in the execution ledger with one entry per lifecycle phase, ledger toolset in 'sks-context' 'references/hermes.md' under the Hermes harness"
       ]
     },
     {

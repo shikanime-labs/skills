@@ -102,7 +102,10 @@ self-audit pass has run on the final version.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first.
+- `sks-context` — environment and harness facts, tool choice; read it
+  first. When running under the Hermes harness, read `sks-context`
+  `references/hermes.md` for the harness primitives (execution ledger,
+  board/kanban, delegation, CLI).
 - `sks-edit` — STE rules and the AI-tells step this skill routes
   through.
 - `sks-edit` — prose mechanics for GitHub surfaces.
@@ -115,5 +118,5 @@ round, investigation phase, issue, or hypothesis check; one plain entry for a
 single short action), marked complete only when the item's gate has passed and
 the read-back confirms it, and marked skipped with a reason when the item does
 not apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `references/harness.md`
+outcomes. When running under the Hermes harness, read `sks-context`
 for the ledger toolset.

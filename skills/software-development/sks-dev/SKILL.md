@@ -99,7 +99,7 @@ Never skip triage (ledger unsettled), review, or the draft→ready flip
 (`sks-pr-ready`).
 
 The work board card is the state layer around these phases: when running
-under the Hermes harness, read `references/harness.md` for the board
+under the Hermes harness, read `sks-context` for the board
 primitives and run the card lifecycle there — a self-report is never
 proof. When the harness has no board, degrade gracefully to the execution
 ledger below.
@@ -109,7 +109,7 @@ complete only when the phase's gate has passed and the phase's work is done, and
 marked skipped when the phase does not apply (e.g. phase 0 on an already-
 converged discussion) — the ledger is the execution record; status prose only
 reports outcomes. When running under the Hermes harness, read
-`references/harness.md` for the ledger toolset.
+`sks-context` for the ledger toolset.
 
 ## Removing a producer: enumerate its consumers first
 
@@ -163,7 +163,7 @@ silent scope change:
 
 Report unmet requirements as `BLOCKED: <req> — <evidence> — <recovery>`,
 and park the unit's card on the board naming the block kind (board
-primitives: `references/harness.md`, loaded when running under the Hermes
+primitives: `sks-context`, loaded when running under the Hermes
 harness).
 Independent unblocked streams may fan out (`sks-async`) while the blocker is
 surfaced.
@@ -387,15 +387,17 @@ jj status && jj log -r @ -T 'bookmarks ++ " "'
 ```
 
 Then verify the card matches reality per
-`references/harness.md` — never completed on the worker's own say-so.
+`sks-context` — never completed on the worker's own say-so.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first.
+- `sks-context` — environment and harness facts, tool choice; read it
+  first. When running under the Hermes harness, read `sks-context`
+  `references/hermes.md` for the harness primitives (execution ledger,
+  board/kanban, delegation, CLI).
 Harness board primitives — the live execution state around this
-loop (create/claim, heartbeat, complete/block); read `references/harness.md`
-when running under the Hermes harness. `sks-context` carries the
-board doctrine. `sks-issue` / `sks-pr` (issue & PR sides), `sks-commit`,
+loop (create/claim, heartbeat, complete/block). `sks-issue` / `sks-pr`
+(issue & PR sides), `sks-commit`,
 `sks-delegate` (isolation), `sks-async` (stacked PRs), `sks-swarm` (agent
 cluster), `sks-review` (phase 5), `sks-pr-ready` (draft→ready flip
 before landing), `sks-tldr` (end-of-loop block closes the loop).

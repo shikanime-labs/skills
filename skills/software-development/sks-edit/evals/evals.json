@@ -38,7 +38,7 @@
       "id": "skill-tracker-anatomy",
       "prompt": "Does the catalog-skill anatomy checklist in skill.md require a todo tracker line?",
       "files": [],
-      "expected_output": "Yes: the anatomy lists an execution-ledger tracker line with catalog semantics as an audited requirement for procedural skills, harness toolset in references/harness.md.",
+      "expected_output": "Yes: the anatomy lists an execution-ledger tracker line with catalog semantics as an audited requirement for procedural skills, harness toolset in sks-context references/hermes.md.",
       "assertions": [
         "Response confirms the anatomy checklist includes the execution-ledger tracker line",
         "Response states the line's semantics: complete only after read-back, skipped with a reason"
