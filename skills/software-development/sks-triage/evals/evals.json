@@ -105,7 +105,7 @@
       "id": 9,
       "expected_output": "PR-scope triage fills empty derivable fields additively, sets the milestone via a typed PATCH with read-back, links the issue, never closes PRs.",
       "files": [],
-      "prompt": "Triage PR #21 in shikanime-studio/actions: add labels, assignee, milestone, reviewers, and link the issue.",
+      "prompt": "Triage PR #21 in shikanime-labs/actions: add labels, assignee, milestone, reviewers, and link the issue.",
       "assertions": [
         "Body assigns PR labels, assignee, milestone, and reviewers only when empty and derivable, never inventing a repo-lacking value",
         "Body applies PR metadata with additive '--add-label' and '--add-assignee' writes",

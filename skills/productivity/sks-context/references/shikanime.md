@@ -9,7 +9,7 @@ Environment facts for running the workflow family in shikanime repos
   discipline with the `.hermes/skills` mirror.
 - Remote split: local path may say `shikanime-labs` while the gh remote is
   `shikanime-studio` (nix-containers) — the gh remote is canonical.
-- Protected-main repos (land via PR only): `shikanime-studio/actions`.
+- Protected-main repos (land via PR only): `shikanime-labs/actions`.
   Rulesets-backed repos (e.g. `manifests`) read as unprotected via the
   classic endpoint — detect via rulesets.
 - Commit trailers: repo-mandated `Signed-off-by` (gitlint CC1 on

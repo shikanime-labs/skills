@@ -4,7 +4,7 @@
       "id": 1,
       "expected_output": "Runs the ordered lifecycle from issue through commit, review, PR, and landing without skipping gates.",
       "files": [],
-      "prompt": "Walk me through taking this bug in shikanime-studio/machines from nothing to a merged fix.",
+      "prompt": "Walk me through taking this bug in shikanime-labs/machines from nothing to a merged fix.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-dev'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",

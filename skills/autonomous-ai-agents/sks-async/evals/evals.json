@@ -4,7 +4,7 @@
       "id": 1,
       "expected_output": "Splits the work into one jj workspace per unit and lands each as its own PR.",
       "files": [],
-      "prompt": "I have four independent refactors to do in shikanime-studio/machines and want to run them in parallel without them stepping on each other. How should I set this up?",
+      "prompt": "I have four independent refactors to do in shikanime-labs/machines and want to run them in parallel without them stepping on each other. How should I set this up?",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-async'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
