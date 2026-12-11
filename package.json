@@ -239,6 +239,11 @@
         "path": "skills/software-development/sks-triage"
       },
       {
+        "name": "sks-vibe",
+        "description": "Use when operating Mistral Vibe, CLI, Desktop, or ACP editors, or installing this catalog into Vibe — skill discovery order, config.toml and VIBE_* env surface, Desktop-vs-CLI differences.",
+        "path": "skills/autonomous-ai-agents/sks-vibe"
+      },
+      {
         "name": "sks-doc",
         "description": "Use when documenting a project's technical knowledge in its in-repo docs/ and GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and syncing both after a behavior-changing PR.",
         "path": "skills/productivity/sks-doc"

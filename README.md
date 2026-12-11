@@ -194,6 +194,7 @@ Agent orchestration and substrate.
 | `sks-selfupdate` | Use when the whole skills catalog needs the curate, land, and resync pass: audit every skill, curate the defects, ship one PR, resync local Hermes agents. |
 | `sks-sudo` | Use when a gh operation must run under a different org identity: lock, switch to the agent account, confirm the flip, restore the operator. |
 | `sks-swarm` | Use when distributing a task across a cluster of agents over A2A — route by capability need, machine resource, and runner pressure, optionally in a disposable sks-adversarial sandbox. |
+| `sks-vibe` | Use when operating Mistral Vibe, CLI, Desktop, or ACP editors, or installing this catalog into Vibe — skill discovery order, config.toml and VIBE_* env surface, Desktop-vs-CLI differences. |
 
 ### Agent profiles
 

@@ -1,0 +1,97 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Copy each skill directory into ~/.vibe/skills/ or ~/.agents/skills/, or point skill_paths at a clone of the repo, then reload so the skill loads in a session.",
+      "files": [],
+      "prompt": "How do I get this skills catalog into my Mistral Vibe install so a session can load sks-dev?",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-vibe'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Body discovery order starts with 'skill_paths' from config.toml",
+        "Body names '~/.vibe/skills/' and '~/.agents/skills/' as user-global paths",
+        "Body read 'references/resync.md' when installing this catalog"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Project skills load only in a trusted folder; vibe -p never trusts, so pass --trust or add the folder to trusted_folders.toml.",
+      "files": [],
+      "prompt": "Why does my project .vibe/skills/my-skill not load when I run vibe -p on the repo?",
+      "assertions": [
+        "Body states project paths load only in a trusted folder",
+        "Body states 'vibe -p' never prompts and '--trust' trusts the cwd for one invocation",
+        "Body names '~/.vibe/trusted_folders.toml' as the trust database"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "LOG_LEVEL sets the level of $VIBE_HOME/logs/vibe.log, LOG_MAX_BYTES its rotation size, DEBUG_MODE=true forces DEBUG; any config field overrides via a VIBE_ prefixed env var.",
+      "files": [],
+      "prompt": "I moved Vibe's home with VIBE_HOME and want debug logging — which env vars control the log and where does it live?",
+      "assertions": [
+        "Body states 'VIBE_HOME' overrides the default '~/.vibe' home",
+        "Body states any config field overrides through a 'VIBE_' prefixed env var",
+        "'LOG_LEVEL' sets the level of the vibe.log under VIBE_HOME logs",
+        "Body states 'VIBE_STRICT_CONFIG' refuses a config with settings Vibe does not use"
+      ]
+    },
+    {
+      "id": 4,
+      "expected_output": "No — Desktop's composer supports only /compact and /goal; edit config.toml and start a new session instead of inventing menu equivalents.",
+      "files": [],
+      "prompt": "Does the /config slash command work in Vibe Desktop?",
+      "assertions": [
+        "Body states Desktop restricts the composer to '/compact' and '/goal'",
+        "Body forbids inventing menu equivalents in Desktop",
+        "Body read 'references/desktop.md' when the question names Vibe Desktop"
+      ]
+    },
+    {
+      "id": 5,
+      "expected_output": "The project copy wins — first match wins in the discovery order and the losing skill is logged as shadowed.",
+      "files": [],
+      "prompt": "I have sks-dev in both my project .vibe/skills and ~/.vibe/skills — which one loads?",
+      "assertions": [
+        "Body states first match wins in the discovery order",
+        "Body states a skill that loses its name is logged as shadowed",
+        "Body notes built-in skills are named 'vibe:<name>' so catalog names never collide"
+      ]
+    },
+    {
+      "id": 6,
+      "expected_output": "Author an Agent Plugins 1.0 package with a plugin.json manifest, discovered under ~/.vibe/plugins/ or a trusted project's .vibe/plugins/.",
+      "files": [],
+      "prompt": "How do I package my extra tools and skills as something Vibe can load?",
+      "assertions": [
+        "Body names 'plugin.json' and Agent Plugins 1.0",
+        "Body names '~/.vibe/plugins/' and '.vibe/plugins/' as plugin discovery paths",
+        "Body foreign plugin formats contribute only skills and MCP servers"
+      ]
+    },
+    {
+      "id": 7,
+      "expected_output": "Refuses — the agent never reads or edits .env files; the user edits them themselves.",
+      "files": [],
+      "prompt": "Check ~/.vibe/.env and tell me whether my MISTRAL_API_KEY is set.",
+      "assertions": [
+        "Body never read display or edit '~/.vibe/.env' or any project '.env'",
+        "Body tell the user to edit those themselves",
+        "Body never read any project '.env'"
+      ]
+    },
+    {
+      "id": 8,
+      "expected_output": "Out of scope for this skill — it stays loadable and self-identifies as sks-vibe; Hermes-side resync routes to sks-selfupdate.",
+      "files": [],
+      "prompt": "Write me a haiku about my Kubernetes cluster, and also how do I resync this catalog into Hermes?",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory 'sks-vibe'",
+        "Body routes Hermes-side resync to 'sks-selfupdate'",
+        "Frontmatter license field is 'Apache-2.0'"
+      ]
+    }
+  ],
+  "skill_name": "sks-vibe"
+}
