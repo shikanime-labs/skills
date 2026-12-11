@@ -132,7 +132,7 @@ Operate at the org's standard repo checkout root (org path layout per
 `sks-context`, org references).
 
 **Agent mode:** agent gh account holds org membership, pushes to `origin`,
-opens PRs `--head <org>:<branch>`, commits carry the Automata co-author
+opens PRs from `origin` branches, commits carry the Automata co-author
 trailer (`sks-commit`).
 
 ## Workspace (every unit) + post-push verification
@@ -316,7 +316,8 @@ Deep recipes live in `references/`; read the file when its condition fires:
   or a push/merge is rejected: ruleset-based detection (classic endpoint
   404s), `require_code_owner_review` forcing `--squash --admin`, gitlint
   CC1 sign-off.
-- `references/jj-recovery.md` — a jj op errors: immutable bookmark, silent
+- `references/jj-recovery.md` — a jj op errors, `-T` quoting, sha-width
+  compare: immutable bookmark, silent
   push no-op, `describe -F`/`checkout`/`add` absent, divergent change, lost
   workspace, rebase onto moved `main`, stale working-copy clobber,
   mine-a-revert backport, re-applying a stale PR diff (reverts newer
@@ -326,7 +327,8 @@ Deep recipes live in `references/`; read the file when its condition fires:
   (`manifests`): commit envelope (gitlint CC1), DU conflicts, autosquash
   duplicate subjects, polluted PRs, parallel agents on a shared checkout,
   staging only your hunks.
-- `references/gh-cli-gaps.md` — a `gh` flag errors or a PR verifies wrong:
+- `references/gh-cli-gaps.md` — a `gh` flag errors or a PR verifies wrong,
+  web-diff padding, the 422 commits lag:
   no `--json` on create, no `--head-ref`, head-branch immutability,
   credential-helper account split, `-R` inside jj workspaces, inline review
   comment payloads.
@@ -395,15 +397,14 @@ rules in each SKILL.md).
 
 ## Cleanup
 
-Resources the dev loop creates, and their removal. Run when a
-unit lands or is abandoned.
+Resources the dev loop creates; remove when a unit lands or
+is abandoned.
 
 ### Isolation workspace
 
-Implementation units run in a fresh workspace
-(`../<repo>.fix`, or per-unit dirs via `sks-delegate`). Reclaim the
-registration and the directory together via `sks-gc`
-(skill-created workspaces); verify with `jj workspace list`.
+Units run in a fresh workspace (`sks-delegate` dirs). Reclaim the
+registration and directory together via `sks-gc`; verify with
+`jj workspace list`.
 
 ### Scratch copies
 

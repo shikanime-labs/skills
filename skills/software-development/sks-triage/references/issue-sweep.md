@@ -15,6 +15,10 @@ Classes:
 Age gates apply to the LAST activity (`updatedAt`), never to `createdAt`
 alone.
 
+Completion check: repo enumeration pages every non-archived repo with
+`--paginate`, because `--limit 100` silently truncates bigger orgs;
+every actionable class is recorded with its age.
+
 A pattern spanning issues or repos becomes ONE summary issue in the repo
 where it belongs, linking its members — body shape per `sks-issue`. Field
 assignment is step 3, not a summary issue. The sweep closes nothing;

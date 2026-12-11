@@ -39,7 +39,7 @@ body carries the procedure.
      `addCloseIssueReferences` (`sks-triage/references/pr-scope.md`) — no
      closing keyword
      in the body. Auto-close is off (#301); close deliberately after final
-     merge (verify N-of-N, then `gh issue close`) (see `sks-dev`).
+     merge (verify N-of-N, then `gh issue close`) — `sks-land` owns it.
 4. **Head** — the bare `--head <branch>`; push to `origin` only. Add the
    `<org>:` prefix only when the branch lives in a fork.
 5. **Parity** — PR title MUST equal commit subject; PR body MUST restate the

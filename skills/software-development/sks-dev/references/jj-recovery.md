@@ -330,9 +330,10 @@ The same fix ported to two branches is done when the net diff against each
 base is byte-identical:
 
 ```bash
-jj diff --from <base>@origin --to <head> --git <file>   # side A
-jj diff --from <base>@origin --to <head> --git <file>   # side B
-diff <(side A) <(side B)                                # must be empty
+jj diff --from <baseA>@origin --to <headA> --git <file> > /tmp/parity-a.diff
+jj diff --from <baseB>@origin --to <headB> --git <file> > /tmp/parity-b.diff
+diff /tmp/parity-a.diff /tmp/parity-b.diff   # must be empty
+rm /tmp/parity-a.diff /tmp/parity-b.diff
 ```
 
 `-r` and `--from` are mutually exclusive — `jj diff -r <rev> --from <base>`

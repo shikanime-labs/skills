@@ -140,6 +140,20 @@ ledger criterion. Learned refining shikanime-labs/manifests audit-gap issues.
   attr, grants, denies keyed on the old tag) live in
   `nishir-flux-triage-access` `references/tailscale-networking.md`.
 
+## Reversing a design rests on a premise
+
+A correction that reverses a design rests on a premise — test the premise
+before undoing the work. "It is random like X, so drop the guard" is a
+claim about how an identifier is built, not a fact. Read the mint site
+(grep the FUNCTION that composes the id, not the literal prefix — ids are
+assembled at runtime) and measure against the live store (version nibble,
+duplicate count, time ordering) before reverting. Report the evidence
+with the revert either way: a reverted guard that was load-bearing is
+worse than a push that waits one turn. When the premise is only partially
+true, surface the choice to the operator instead of picking — "park it"
+is a legitimate outcome and means: close, do not merge, and restore every
+backport to `main`.
+
 ## Fix order vs mechanism
 
 - Body's fix is an ORDERED list — verify the order against the fix's

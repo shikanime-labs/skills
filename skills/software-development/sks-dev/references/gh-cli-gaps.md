@@ -6,6 +6,7 @@
 - [Body envelopes](#body-envelopes)
 - [Head-branch immutability and re-pointing](#head-branch-immutability-and-re-pointing)
 - [Inline review comments (PR #2807)](#inline-review-comments-pr-2807)
+- [Web diff padding and the 422 commits lag](#web-diff-padding-and-the-422-commits-lag)
 The installed `gh` (≥ 2.0) rejects some flags the online docs imply exist —
 and some failures are silent or misleading. Verified on this machine.
 

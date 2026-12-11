@@ -60,7 +60,7 @@
         "Body enumerates repos and open issues per repo, dropping archived and empty repos in the query",
         "Body detects unlabeled, unanswered, and unassigned issues by age measured on last activity",
         "Body files systemic patterns as one summary issue in the owning repo, never one issue per member",
-        "Body pages repo enumeration with --paginate because --limit silently truncates bigger orgs",
+        "references/issue-sweep.md pages repo enumeration with --paginate because --limit silently truncates bigger orgs",
         "Body routes field assignment to the per-item step and states the sweep closes nothing"
       ]
     },
