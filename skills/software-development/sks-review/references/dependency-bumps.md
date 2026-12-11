@@ -168,8 +168,9 @@ mismatches, and the follows-chain node suffixes, `flake-parts` vs
 `flake-parts_2`, make the input-name→node mapping error-prone. The whole-flake re-
 resolve sidesteps both. `--no-write-lock-file` is not a flag of `nix flake lock`
 on nix 2.x — copy the lock aside and diff after. Running as a non-trusted user,
-nix prints `warning: ignoring the client-specified setting 'trusted-public-keys'` when the flake's
-`nixConfig` requests restricted settings — benign noise;
+nix prints
+`warning: ignoring the client-specified setting 'trusted-public-keys'`
+when the flake's `nixConfig` requests restricted settings — benign noise;
 the exit code and the lock diff are the verdict.
 
 When a build check goes red on a nix lock bump, root-cause the failing
@@ -191,7 +192,8 @@ rev-caused at all: it means a shared bootstrap-chain derivation, stdenv tools
 like patchelf, is being rebuilt from source and its vendored patch no longer
 applies — hydra has the outputs prebuilt so every local eval and check stays
 green while CI, which builds from source, fails fleet-wide on both arches. Prove
-which side you are on with requisites: `nix-store -q --requisites <bare-nixpkgs>#stdenv.drvPath | grep <failing-drv>`
+which side you are on with requisites:
+`nix-store -q --requisites <bare-nixpkgs>#stdenv.drvPath | grep <failing-drv>`
 — absent from bare nixpkgs but
 present in the PR's image closure means an input/overlay layer forces the from-
 source rebuild; present in neither eval closure yet failing in CI means cache-
@@ -215,7 +217,8 @@ raises TypeError — the root's input mapping lives at
 duplicates, `nixpkgs_2`, `home-manager_2`, are distinct nodes produced by
 `follows:` chains, not duplicated or regressed entries — the root's `inputs`
 mapping shows which node each root input actually resolves to, e.g.
-`flake-parts: flake-parts_2`; two nodes for the same repo moving to different revs — or
+`flake-parts: flake-parts_2`; two nodes for the same repo moving to
+different revs — or
 converging onto the same rev — within one lock update is normal. A node being
 DELETED from the lock is also normal when the upstream parent dropped that input
 at the new rev, e.g. devenv dropping its `cachix` input, — check the parent's
@@ -373,8 +376,9 @@ every file the PR changed under `vendor/<module>/` against the tag checkout;
 byte-identical files rule out tampered vendor content and name the real semantic
 delta between old and new versions.
 
-A `--depth` clone lacks the shas quoted in a prior review — `git diff <old-sha>..HEAD` dies with
-`bad revision`; `git fetch origin main` first and diff
+A `--depth` clone lacks the shas quoted in a prior review —
+`git diff <old-sha>..HEAD` dies with `bad revision`; `git fetch origin main`
+first and diff
 `origin/main...HEAD`, the merge-base diff, which is what the PR would merge
 anyway.
 
@@ -598,9 +602,10 @@ from the API instead: `gh api repos/<org>/<repo>/commits/<head-sha>/check-runs?p
 When the red workflow never runs on main, pull_request-only trigger: `gh run
 list --branch main` returns only other workflows, main-reproduction is
 impossible — cross-PR compare instead: read the same check on the head shas of
-sibling open PRs and a recently merged PR,
-`gh api "repos/<org>/<repo>/commits/<other-pr-head-sha>/check-runs?per_page=100" --jq
-'.check_runs[] | select(.name == "<red check>") | .conclusion'`. A red that also
+sibling open PRs and a recently merged PR, `gh api
+"repos/<org>/<repo>/commits/<other-pr-head-sha>/check-runs?per_page=100"`
+`--jq '.check_runs[] | select(.name == "<red check>")
+| .conclusion'`. A red that also
 fails on merged PRs is pre-existing environmental noise — name the emitter's
 error and its tracked follow-up in the verdict body. A red that fails on your
 branch and current open siblings but passed on a recently merged PR means the
