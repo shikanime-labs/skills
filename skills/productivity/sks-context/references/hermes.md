@@ -137,3 +137,20 @@ hermes kanban list --assignee <profile> --json \
     | "kanban active=\(length) limit=\($limit) "
       + (if length >= $limit then "REFUSE" else "ADMIT" end)'
 ```
+
+## Media and Screen
+
+The harness carries a visual surface beside the six primitives:
+
+- `vision_analyze` loads an image — local path, url, or screenshot
+  capture path — into the conversation so the agent can see it. The
+  fleet's default models are vision-capable, so pasted or attached
+  images ride the session natively; `vision.replay_recent_images`
+  replays recent ones on follow-up turns.
+- Agent Screen streams a per-agent desktop: TigerVNC and Xfce are
+  baked into the automata containerdisk, so
+  `hermes computer-use screen status` reports installed. The screen
+  does not autostart and the ephemeral root drops it at every boot —
+  probe status and run `hermes computer-use screen start` before any
+  `computer_use` or headed-browser unit. A human views it in Hermes
+  Desktop under Bots → this bot → Screen.
