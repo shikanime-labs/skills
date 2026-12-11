@@ -4,7 +4,7 @@
       "id": 1,
       "expected_output": "Reviews the diff through the YAGNI lens, flags speculative code, and demands root-cause fixes.",
       "files": [],
-      "prompt": "Can you review the diff I just made in shikanime-studio/console before I push it?",
+      "prompt": "Can you review the diff I just made in shikanime-labs/console before I push it?",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-review'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
@@ -98,7 +98,7 @@
       "id": 10,
       "expected_output": "Searches the repo's issues and PRs related to the diff before the verdict, verifies a recurring bug's fix against the issue's root cause, and consults memory only when the search finds nothing.",
       "files": [],
-      "prompt": "Review my uncommitted changes in shikanime-studio/console; there was a related bug report about this area recently.",
+      "prompt": "Review my uncommitted changes in shikanime-labs/console; there was a related bug report about this area recently.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-review'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",

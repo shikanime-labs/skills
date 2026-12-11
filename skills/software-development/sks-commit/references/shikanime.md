@@ -6,7 +6,7 @@ Shikanime-org specifics for `sks-commit`:
   remote is `shikanime-studio` for nix-containers — trust the gh remote; push to
   `origin` only.
 - Protected `main` repos reject a direct push; land via PR:
-  `shikanime-studio/actions`.
+  `shikanime-labs/actions`.
 - DCO `Signed-off-by` only where a hook/ruleset requires it.
   The `manifests` repo enforces gitlint CC1 plus a required body;
 full URLs go in `Related:`.

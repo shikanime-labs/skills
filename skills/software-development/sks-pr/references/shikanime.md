@@ -14,7 +14,7 @@
   account that is NOT the commit author, then merge pinned with
   `--squash --match-head-commit`; `--admin` never satisfies the
   code-owner rule. `main` is protected on e.g.
-  `shikanime-studio/actions` — never commit directly.
+  `shikanime-labs/actions` — never commit directly.
 - Required merge trailer: `Co-authored-by: Automata
   <automata@shikanime.studio>`.
 - Repo-enforced PR body shape: the org's `manifests` repo requires

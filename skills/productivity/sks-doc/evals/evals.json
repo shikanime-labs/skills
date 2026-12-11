@@ -93,7 +93,7 @@
       "id": 8,
       "expected_output": "Skill stays scoped to authoring wiki pages and does not claim to run the dev loop (sks-dev's job).",
       "files": [],
-      "prompt": "Walk me through the shikanime-studio/machines dev loop from issue to merged fix.",
+      "prompt": "Walk me through the shikanime-labs/machines dev loop from issue to merged fix.",
       "assertions": [
         "Frontmatter parses as valid YAML.",
         "The 'name' field equals 'sks-doc'.",

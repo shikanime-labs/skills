@@ -45,7 +45,7 @@
       "id": 10,
       "expected_output": "Searches the repo's issues and PRs related to the diff before the verdict, verifies a recurring bug's fix against the issue's root cause, and consults memory only when the search finds nothing.",
       "files": [],
-      "prompt": "Review my uncommitted changes in shikanime-studio/console; there was a related bug report about this area recently.",
+      "prompt": "Review my uncommitted changes in shikanime-labs/console; there was a related bug report about this area recently.",
       "assertions": [
         "Body instructs to 'search the repo's issues and PRs related to the diff' before the verdict",
         "Body instructs to 'verify a recurring bug's fix against the issue's root cause, not the symptom it names'",

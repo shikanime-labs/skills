@@ -105,7 +105,7 @@
       "id": 10,
       "expected_output": "Restacks the stack onto moved main first, then resolves every conflicted revision, before pushing; the [move sideways] push shape is expected.",
       "files": [],
-      "prompt": "main moved after a squash-land on shikanime-studio/machines and my jj stack is full of conflicts — restack it and resolve them.",
+      "prompt": "main moved after a squash-land on shikanime-labs/machines and my jj stack is full of conflicts — restack it and resolve them.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-converge'",
         "Body restacks before resolving (fetch, then jj restack or jj rebase -b \u003cbranch\u003e --onto main@origin)",

@@ -4,7 +4,7 @@
       "id": 1,
       "expected_output": "Writes a plain-English capitalized imperative title with the org co-author trailer.",
       "files": [],
-      "prompt": "Commit my StorageClass fix in shikanime-studio/manifests with the right message style.",
+      "prompt": "Commit my StorageClass fix in shikanime-labs/manifests with the right message style.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-commit'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
