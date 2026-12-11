@@ -24,3 +24,11 @@ hermes kanban create '<title>' \
 
 The idempotency key derives from the unit's stable identity so re-sweeps
 dedupe instead of spawning twins.
+
+## Cron CLI surface
+
+Under the Hermes harness, `hermes cron list` shows the job summary used
+as the read-back gate, and `hermes cron edit` has no `--toolsets` flag —
+`enabled_toolsets` and `continuity` are store-supported but only
+reachable through `cronjob_manage` `update`. Skill bodies name the CLI
+only through this file.
