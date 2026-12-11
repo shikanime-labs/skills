@@ -49,47 +49,47 @@ state dir, never into the catalogued ledger.
 
 ## Procedure
 
-1. Read the surface section, including its pitfalls and fastlane
+1. **Read the surface section**, including its pitfalls and fastlane
    scope. Deepen a read you cannot trust, or a path the feeds do not
    model, in a disposable sandbox per `sks-adversarial`, fanning out
    independent trials with `sks-async`: promote findings, never the
    sandbox.
 
-2. Enumerate with the surface's command and record its listed fields.
+2. **Enumerate** with the surface's command and record its listed fields.
    Every section names its completion check, and a quiet read is not a
    clean surface. A vantage that answers Forbidden or BadRequest on this
    fleet is read from another vantage or declared unreadable — probe once,
    never retry-loop; `references/monitoring-reads.md` lists which proxies are
    dead and what works instead.
 
-3. Noise-filter conservatively. Drop a class only when its section
+3. **Noise-filter conservatively.** Drop a class only when its section
    says so, and record the drop with its reason; an unexplained drop is a
    finding. Crashloops, probe failures, evicted pods, secret-scanning
    alerts, and cluster-level failures keep their item no matter how
    routine they look.
 
-4. Dedup against the filing repo and the fleet ledger:
+4. **Dedup** against the filing repo and the fleet ledger:
    `gh issue list -R <repo> --state open`, matching on object identity
    (repo+alert, object+reason, namespace/name), never on message text —
    flapping sources re-file every sweep otherwise. Tracked findings are
    listed in the report, never re-filed; known flappers in
    `references/findings-ledger.md` are dropped on sight, not re-verified.
 
-5. File each new finding via `sks-issue`, then `sks-triage` for
+5. **File each new finding** via `sks-issue`, then `sks-issue-triage` for
    labels and assignment. One issue per stable object, updated by later
    runs — never one issue per occurrence. Filing is capped per sweep;
    findings past the cap go on the ledger's carry-over list and are
    re-checked and filed on a later run if still live.
 
-6. Fastlane small fixes in the surface's eligible scope through the
+6. **Fastlane small fixes** in the surface's eligible scope through the
    `sks-fastlane` gate, which applies in full. Ineligible or checks
    pending leaves the PR open, never waits.
 
-7. Note resolutions. Findings resolved since the last sweep are
+7. **Note resolutions.** Findings resolved since the last sweep are
    listed and marked resolved in the ledger; the audit closes nothing
    automatically.
 
-8. Memory loop. Before reporting: honcho_search this surface's audit
+8. **Memory loop.** Before reporting: honcho_search this surface's audit
    and honcho_context for recurring context (findings that recur,
    remediations in flight, known flappers), re-verifying the top open
    items instead of rediscovering them. After reporting: honcho_conclude

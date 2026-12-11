@@ -83,8 +83,7 @@ issues.
 - p90 over a small population is one outlier; report the median beside it
   or the number lies.
 - Mutating during an audit contaminates the next baseline: label fixes
-  belong to `sks-triage`, rewording to its
-  `references/pr-scope.md`.
+  belong to `sks-triage`, rewording to `sks-pr-triage`.
 - A search-index PR read can lag a live close by minutes — read state from
   `gh pr view` before acting on any PR a search returned.
 - Date arithmetic on the committer date must parse the full ISO string with
