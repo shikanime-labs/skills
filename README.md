@@ -171,7 +171,7 @@ Operates on information about work: planning, reporting, context.
 | Skill | Description |
 | --- | --- |
 | `sks-bonjour` | Use when the operator asks for the morning brief or the day's opening state: collect overnight signals, classify, present the decision brief, route actions. |
-| `sks-context` | Use when working in a target org's repos or operating the agent harness (Hermes or Mistral Vibe): the ecosystem map, environment facts, and harness references every workflow skill builds on. |
+| `sks-context` | Use when working in a target org's repos or operating the agent harness (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment facts, and harness references. |
 | `sks-doc` | Use when documenting a project's technical knowledge in its in-repo docs/ and GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and syncing both after a behavior-changing PR. |
 | `sks-gist` | Use when a verified command, script, config, or output would be retyped or re-derived later — publish it as a gist for DRY reuse and link it from the artifact that motivated it. |
 | `sks-iterate` | Use when running a board-driven work loop across cards: pull the next card, apply the coordination ladder per card, stop on empty column, BLOCKED parking, or budget exhaustion. |

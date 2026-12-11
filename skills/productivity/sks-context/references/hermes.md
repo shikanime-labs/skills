@@ -2,9 +2,17 @@
 
 Read this file when running under the Hermes harness. Other harnesses
 ship their own task-ledger toolset; catalog skill bodies stay
-harness-neutral and name their toolsets only through this file.
+harness-neutral and name their toolsets only through the harness mapping
+files routed by `references/harness.md`. Sections below are tagged with
+the primitive surfaces of that interface.
 
-## Execution ledger
+## (a) Skill discovery and loading
+
+The catalog installs into `~/.hermes/skills/`. Read enabled skill state
+with `hermes skills list --enabled-only`; the `hermes skills` resync of
+this catalog runs through `sks-selfupdate`.
+
+## (b) Execution ledger
 
 Track the work in the harness todo toolset (`todo_list`): one entry per
 work item (gate, review round, investigation phase, issue, or hypothesis
@@ -13,7 +21,9 @@ when the item's gate has passed and the read-back confirms it, and
 marked skipped with a reason when the item does not apply — the todo list
 is the execution record; status prose only reports outcomes.
 
-## Board primitives
+## (c) Work board
+
+### Board primitives
 
 A card is created when a unit becomes executable — by `sks-plan` when a
 unit is scheduled, by `sks-iterate` when work is picked up — wired to
@@ -24,7 +34,7 @@ a time or external event), and closed only on verified evidence
 `kind` when a unit stalls). The worker receives `HERMES_KANBAN_TASK`
 pointing at its claimed card.
 
-## Card lifecycle
+### Card lifecycle
 
 A card sits in `todo` until every parent is `done`, then auto-promotes
 to `ready`; the dispatcher claims ready cards and spawns the assigned
@@ -45,7 +55,7 @@ verify its completion metadata against the real artifacts before closing
 it. When the harness has no kanban, degrade gracefully — the issue and
 execution ledger carry the work state alone; record the no-op.
 
-## Per-workflow board usage
+### Per-workflow board usage
 
 - `sks-plan` projects the plan onto the board: one card per unit
   (`kanban_create(title, assignee, body, parents=[ids], priority,
@@ -78,45 +88,22 @@ execution ledger carry the work state alone; record the no-op.
   issue has moved — closed, retitled, or off the milestone — is drift:
   surface it in the audit report, do not silently re-file the card.
 
-## Delegation
+## (d) Delegation and fan-out
 
 Delegation to child agents uses the `delegate_task` toolset: children are
 in-process — same session, results return to the parent directly, and the
 fan-out dies with the session. The body's delegation-vs-cards rule
 decides which of the two to use.
 
-## Hermes CLI
+## (e) Scheduling
 
-The `hermes` CLI is the harness's own operation surface outside a
-session — taps and the `hermes skills` resync of this catalog run
-through it (`sks-selfupdate`). Skill bodies never invoke it directly;
-Hermes-specific operation loads through this file.
-
-- Read enabled skill state with `hermes skills list --enabled-only`.
-- Read card state from a shell with
-  `hermes kanban --board <slug> list --tenant <tenant> --json` — `--board`
-  precedes the subcommand, and cards are not rows in the profile's
-  session store.
 - `hermes cron list` shows the job summary used as the read-back gate;
   `hermes cron edit` has no `--toolsets` flag — `enabled_toolsets` and
   `continuity` are store-supported but only reachable through
   `cronjob_manage` `update`.
-
-The admission gate counts active cards against the limit — REFUSE at or
-over, ADMIT below. A harness without `hermes` has no kanban read: the
-Projects verdict alone decides.
-
-```bash
-hermes kanban list --assignee <profile> --json \
-  | jq -e --argjson limit "$LIMIT" '[.[]\
-      | select(.status == "running" or .status == "review")]
-    | "kanban active=\(length) limit=\($limit) "
-      + (if length >= $limit then "REFUSE" else "ADMIT" end)'
-```
-
-Cron producers create their card kanban-first; the idempotency key
-derives from the unit's stable identity so re-sweeps dedupe instead of
-spawning twins:
+- Cron producers create their card kanban-first; the idempotency key
+  derives from the unit's stable identity so re-sweeps dedupe instead of
+  spawning twins:
 
 ```text
 hermes kanban create '<title>' \
@@ -124,4 +111,29 @@ hermes kanban create '<title>' \
   --assignee default --skill sks-curate --priority 55 \
   --created-by cron \
   --idempotency-key 'cron:<job-name>:<unit identity>' --json
+```
+
+## (f) CLI and config surface
+
+The `hermes` CLI is the harness's own operation surface outside a
+session — taps and the `hermes skills` resync of this catalog run
+through it (`sks-selfupdate`). Skill bodies never invoke it directly;
+Hermes-specific operation loads through this file.
+
+- Read card state from a shell with
+  `hermes kanban --board <slug> list --tenant <tenant> --json` — `--board`
+  precedes the subcommand, and cards are not rows in the profile's
+  session store.
+- The home layout is `~/.hermes/`: `kanban.db`, `state.db`, `sessions.db`,
+  `cron/`, `skills/`, plus gateway state.
+- The admission gate counts active cards against the limit — REFUSE at
+  or over, ADMIT below. A harness without `hermes` has no kanban read: the
+  Projects verdict alone decides.
+
+```bash
+hermes kanban list --assignee <profile> --json \
+  | jq -e --argjson limit "$LIMIT" '[.[]\
+      | select(.status == "running" or .status == "review")]
+    | "kanban active=\(length) limit=\($limit) "
+      + (if length >= $limit then "REFUSE" else "ADMIT" end)'
 ```
