@@ -73,6 +73,21 @@ Per touched skill:
 7. **Markdown gate.** `rumdl` clean on every touched file,
    references included (MD013 wrap at 80 columns, MD032 blank
    line before a list). Done when the check prints no issues.
+8. **Moved content.** When a change cuts text from `SKILL.md`
+   behind a pointer, read the pointer's target file: every
+   distinctive literal of the cut text is present there. The
+   body's index or Pitfalls line names the moved fact, so a
+   load condition fires for it. A claim that a rule stays in a
+   body step is checked against that step as it stands after
+   the change. A reference that gains a section lists it in its
+   `## Contents`. Grep the literals of every eval assertion in
+   the touched `evals.json` and of untouched assertions whose
+   supporting lines the diff removed — an author's contrastive
+   probe is a claim, not the check. A `description:` edit lands
+   in `skills.json`, `package.json` (`agents.skills`) and the
+   README row in the same change. Done when every moved fact is
+   reachable from a load condition and no assertion lost its
+   supporting text.
 
 ## Pitfalls
 

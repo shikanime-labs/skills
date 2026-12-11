@@ -266,3 +266,23 @@ null) cannot be applied to: null`. When the negative is load-bearing —
 "not on a board", "no matching item" — prove it with the authoritative
 endpoint (GraphQL `projectItems(first:20){totalCount}` on the issue
 node), never with a filtered list that printed nothing.
+
+## gh project flags
+
+- **`gh project item-edit` selects the item with `--id`, not
+  `--item-id`** — `--item-id` is an unknown flag and the failure dumps the
+  full help text, which reads like the whole command is wrong. The machine
+  form is `--id <item node id> --field-id <field id> --project-id <project
+  node id>`; single-select adds `--single-select-option-id`.
+- **`gh project item-add` takes `--format json`, not `--json`** — parse
+  the new item's node id from the JSON output with `--jq .id`.
+- **The same-looking flag means different things across subcommands**
+  (`item-add` names the item with `--url`; `item-edit` needs its node id
+  in `--id`): after an unknown-flag failure, read the printed USAGE block
+  once and switch to the flags it names — never retry spelling variants.
+- **Project option and item ids are throwaway.** A board can rebuild a
+  field's options between two writes in one session; ids read minutes
+  earlier are then rejected (`single select option Id does not belong to
+  the field`). Re-resolve `options{id name}` and the item `id` from the
+  live board immediately before every column move — never paste ids from
+  an earlier call in the same session.

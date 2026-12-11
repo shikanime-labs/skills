@@ -4,7 +4,7 @@ description:
   "Use when a goal rests on an unproven belief before any planning: state
   the hypothesis, run the experiment, record the verdict, and hand only
   confirmed outcomes to sks-plan."
-version: 0.1.0
+version: 0.1.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -70,7 +70,9 @@ a hypothesis decides a belief, not a bug.
    what must hold regardless of the outcome, as a command-decidable
    tasklist; Protocol states the measurement, candidate set, and duration.
    Keep the form's `question` label; triage still runs
-   (`sks-triage`).
+   (`sks-triage`). Read `gh api repos/<org>/<repo>/issue-types` before
+   creation: a repo without an `Experiment` type takes the type its date
+   fields pin to (`Feature`), never a null type.
 3. Run the protocol exactly as recorded — in the `sks-adversarial`
    sandbox when the checks are destructive. Deviating from the protocol
    invalidates the verdict: amend the issue first, then run. Every demand
@@ -94,6 +96,10 @@ a hypothesis decides a belief, not a bug.
   that skipped this gate is re-planned once the verdict lands.
 - **Missing demands.** Without outcome-independent requirements, an
   experiment that confirms by breaking something proves nothing.
+- **Prototype on a live profile.** An experiment that installs a hook or a
+  config change belongs in a disposable profile; name the live profiles the
+  card must not touch, and end the card's scope at the verdict — shipping is
+  a separate unit.
 - **Protocol drift.** Changing the measurement after seeing partial
   results invalidates the verdict; amend the issue and rerun from zero.
 - **Verdict in the body or the PR.** The body must stay stable for

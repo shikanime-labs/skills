@@ -29,6 +29,16 @@ printf 'SUMMARY rows=%s\n' "$(wc -l < "$OUT")" >> "$OUT"
 The assembler reads only the file. A `printf` to stdout is a line the
 assembler never sees.
 
+## Re-issuing a block for the same loop
+
+A second or third block for the same loop extends the existing register
+script with the new rows and re-runs it in one pass. A second register
+file forks the evidence: the new block then cites figures the assembler
+never asserted, and the two files disagree by construction. Every figure
+in the re-issued block — including anything read after the register ran
+(a repo setting, a scheduler entry, a live process list) — gets a row
+added and re-queried, or it is not cited.
+
 ## Guards
 
 Anchor each guard to the register's `SUMMARY` line. A bare
@@ -49,6 +59,19 @@ an unverified claim.
 Collect figures with `--json` plus a JSON parser in code. Hand-nested `--jq`
 string builders triple-quote silently, emit empty register lines, and read as
 missing data at assembly.
+
+Kanban card status is not a row in the profile's session store. Take it
+from `hermes kanban --board <slug> list --tenant <tenant> --json`
+(`--board` precedes the subcommand) and exit the register on a nonzero
+return before parsing — on a bad flag the CLI prints usage to stderr and
+nothing to stdout, and `json.loads` on that dies mid-register.
+
+A pass that checks only the OK rows lies by omission: a register with one
+FAIL line still assembles green if nothing reads the fail flag. Terminate
+the register script with its fail flag (`exit $fail` after the guards) and
+have the assembler abort unless the exit code is 0 AND the expected
+SUMMARY line is present — a script that died mid-run exits nonzero or
+prints no summary, and both are partial passes, not passes.
 
 ## Landed-commit sweep
 

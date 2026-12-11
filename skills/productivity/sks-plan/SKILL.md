@@ -4,7 +4,7 @@ description:
   "Use when planning a milestone from a goal or a single unit: converge
   direction, decompose into dependency-ordered units, fill the milestone
   with triaged, boarded issues ready for sks-iterate."
-version: 0.5.1
+version: 0.5.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -89,6 +89,14 @@ new milestone; triage → converge → issue → board still apply.
      env-var unit, and the discovered facts (flag name, file already on
      disk, gateway route already preferring the backend) seed the
      acceptance ledgers directly.
+   - **A skill may already be present and never load.** For "the agent
+     does X badly" goals, read enabled state with
+     `hermes skills list --enabled-only` — never a directory listing of
+     the skills tree, where catalog skills sit one category deeper than a
+     scan expects — and count the sessions that did the work without a
+     `skill_view` of that skill. A doctrine on disk and never loaded
+     makes the unit routing or measurement; distributing it again is a
+     unit cut on a false premise.
    - **The milestone convention is visible in the live milestone list**
      (`gh api repos/<org>/<repo>/milestones --jq '.[].title'`) — a repo
      already carrying goal-titled milestones alongside the release train
@@ -167,6 +175,11 @@ new milestone; triage → converge → issue → board still apply.
    the child; `addParentIssue` does not exist on this API) and read the
    parent back per unit before reporting the tree.
 
+   Read the repo's type set before choosing one
+   (`gh api repos/<org>/<repo>/issue-types --jq '.[].name'`): it is
+   per-repo, and a repo without an Experiment type takes a hypothesis
+   as `Feature`, which carries the dates this step pins.
+
    Set `Start date` and `Target date` on every unit here. The plan owns
    those fields because it owns the sequence: Start date is the planned
    begin, Target date the planned finish. Read both from the unit table
@@ -188,8 +201,18 @@ new milestone; triage → converge → issue → board still apply.
    --owner <org>` lists the org-owned family boards (infra/fleet/
    manifests domain → `Nishir`; agent/AI domain → `Automata`) — file infra
    units on the org-owned domain board. Their Status vocabulary is
-   `Todo` / `In Progress` / `Done`; resolve option ids at runtime with
-   `gh project field-list`. `gh project item-add` + `item-edit` work for
+   per-board live state and drifts — boards rebuild options and rename
+   columns between sessions (the family board's Status has carried
+   both `Todo` / `In Progress` / `Done` and `Backlog` / `Ready` /
+   `In progress` / `In review` / `Done` spellings). Resolve column
+   names and option ids at runtime with `gh project field-list` or the
+   `ProjectV2SingleSelectField.options` GraphQL probe; never reuse ids
+   or names read in an earlier session. The field SET drifts the same
+   way — date, effort and custom fields vanish and priority vocabularies
+   change between sessions — so read every field you intend to write at
+   write time; when a date field is absent, carry Start/Target dates in
+   the unit's plan comment on the issue instead of leaving them unset.
+   `gh project item-add` + `item-edit` work for
    these boards even when a metadata probe reports "no accessible projects
    (needs project scope)" — that probe uses a different auth path and its
    empty result is not a gate. An infra board may also carry a `Queue`
@@ -199,6 +222,12 @@ new milestone; triage → converge → issue → board still apply.
    value but never clear one; clearing needs GraphQL
    `clearProjectV2ItemFieldValue` with `projectId` = the PROJECT node id
    and `itemId` = the ITEM id — swapping the two fails NOT_FOUND.
+
+   Take the item id for `item-edit` from `gh project item-list` filtered
+   on `content.number`: `item-add` prints a long node id that a
+   `grep -oE | head` capture truncates, and the truncated id fails with
+   "Could not resolve to a node" while the item sits in the default
+   column.
 
 8. Project onto the kanban board. One card per unit:
    `kanban_create(title, assignee, body, parents, priority, skills)` with
@@ -210,7 +239,14 @@ new milestone; triage → converge → issue → board still apply.
    auto-promotes to `ready` only when every parent is done; the dispatcher
    then claims it and spawns the assigned profile in an isolated
    workspace. Time-gated units are parked with `kanban_schedule` against
-   their Start date instead of being claimed early. Worker lifecycle on
+   their Start date instead of being claimed early. Event-gated units
+   (start gate = another repo's PR merge plus a Flux roll — no parent
+   card exists to hang the gate on) are created AND parked in the same
+   pass: `kanban_create` then `kanban_block(kind=needs_input,
+   reason=<the gate>)` — a created card sits `ready` and the dispatcher
+   can claim it in the seconds before a later park lands. The gate lives
+   in the block reason and lifts with `kanban_comment` (gate satisfied,
+   evidence) followed by `kanban_unblock`. Worker lifecycle on
    the unit: `kanban_heartbeat(task)` on long runs, `kanban_comment` for
    durable notes across runs, `kanban_complete(summary, metadata)` only as
    a verified handoff — a child self-report is never proof — and
@@ -219,6 +255,10 @@ new milestone; triage → converge → issue → board still apply.
    with `kanban_list` / `kanban_show`; the spawned worker receives
    `HERMES_KANBAN_TASK`. No kanban in the harness → degrade gracefully:
    the GitHub board and issue ledger stay the state, record the no-op.
+   From a shell, read card state with
+   `hermes kanban --board <slug> list --tenant <tenant> --json` —
+   `--board` precedes the subcommand, and cards are not rows in the
+   profile's session store.
 
 9. Close the planning loop with the report block (`sks-tldr`) and
    hand execution to `sks-iterate`.

@@ -116,3 +116,87 @@ write, or board read misbehaves mid-loop.
   session recorded — the first cards of the output already give it away
   (every card in one unrelated repo is a different board, not an empty
   one).
+- **A dispatcher status notification is a claim about the past, not the
+  board's present.** On any `completed`/`crashed`/`timed_out`/`blocked`
+  notification, read the card's `task_events` tail and its heartbeat age
+  before acting. A `timed_out` or `crashed` landing minutes after
+  `completed` is the worker session exhausting its iteration budget after
+  it finished: the card status does not revert, the dispatcher retry is
+  usually already claimed, and the correct action is none. A repeat notice
+  for a card already dispositioned is an echo: one re-read to confirm the
+  state matches the known disposition, then nothing.
+- **Never block or park a card whose heartbeat is fresh.** `kanban_block`
+  on a live card reaps the in-flight run mid-write and the work is lost.
+  Read `heartbeat_age_s` first; let a live run land, then park.
+- **A cancelled card needs a cancel briefing in its own comments, not a
+  promise to police it later.** A creation that raced a scope steer
+  auto-promotes and dispatches the moment its parent completes — the
+  planning session may be compacted or gone by then. Before the parent
+  completes, post the full briefing on the child: CANCEL with the reason,
+  the allowed action if dispatched anyway (make no writes, post one
+  comment citing the cancellation, self-block `needs_input`), and the
+  operator decision it waits on. A worker that reads this no-ops cleanly
+  even when no one is watching.
+- **`kanban_block` is claim-aware, not status-aware in your favor.** It
+  only lands on a card the dispatcher is not holding — a `running` or
+  freshly claimed card rejects it ("unknown id or not in running/ready"),
+  and a parent-gated child still in `todo` rejects it too. Park a gated
+  child by neutralizing its dispatch instead: cancel briefing on the
+  child plus relay guidance on the parent, or `kanban_schedule` the child
+  far out. Re-read status after any rejection — the card may have been
+  claimed between the read and the write.
+- **A steer arriving after a card is `done` gets a NEW card** naming the
+  artifact to amend — branch, head sha, workspace path, the exact edits
+  and what to leave alone. Never re-run a finished card, and never let
+  the follow-up open a second PR for the same unit.
+- **A steer that changes the shape of a running dispatcher card is
+  written to the card body, not only to a comment.** A dispatcher-owned
+  card is not in this session's spawn tree, so `delegate_task steer`
+  cannot reach it, and a comment does not change what the completion is
+  judged against. Rewrite the body as a self-contained spec (the board's
+  edit command, `hermes kanban --board <b> edit <id> --body`, then read the
+  body back) and post the same text as a comment for the run log. A run
+  already past its steer keeps working the old shape until its budget
+  runs out — the redirect lands on the retry, so let it; never drive the
+  same unit from the orchestrator while the card can still be claimed.
+- **Leave `completion_contract` local-only on cards whose repo has no
+  required checks.** A repo or PR-url contract there is unsatisfiable
+  and the worker blocks at completion; no CLI flag changes it. Repair is
+  one guarded write on the board's `kanban.db` (`UPDATE tasks SET
+  completion_contract='local-only' WHERE id='<card>'`), then read the
+  contract back on every card.
+- **A worker's "landed" covers the source, not the consumer.** A merged
+  catalog or deploy PR says nothing about the live profile, checkout or
+  cluster that consumes it; `hermes skills update` skips `local`-source
+  installs. Before accepting the completion, grep the new string in the
+  installed body on every profile (`hermes skills list`, `hermes -p <p>
+  skills list`) or read the live object, and finish the rollout yourself
+  when it is missing.
+- **A creation that raced its own scope steer is a duplicate lead, not an
+  approved unit.** A worker that files the issue or card minutes before
+  reading the steer acted on a decision not yet made: the artifact stays
+  only if the steer's own terms allow it, and the work is routed to the
+  operator for a disposition decision — never executed on the strength of
+  the card alone.
+- **Post the gate state on children BEFORE completing a gated
+  parent.** Children auto-promote and get claimed within seconds of the
+  parent's `kanban_complete` — a worker dispatched onto a parent whose
+  artifact is still draft or unmerged behind an operator gate burns its
+  run discovering the deployment never happened. Push a card comment
+  (gate open, what to check, expected parked outcome) before the
+  completion write, not after.
+- **On claiming a child, verify the parent's artifact is deployed before
+  running.** Parent-done is not artifact-live: read the parent's
+  completion metadata and the chain's issue state (PR merged? Flux
+  applied? replicas serving?). When an operator gate holds the artifact,
+  precondition-check and park `needs_input` instead of validating an
+  undeployed config, and capture any baseline the real run will need
+  while parked.
+- **Recording an operator decision is one comment plus the affected box
+  lines.** When the user settles a design choice after the ledger was
+  written, post ONE decision comment on the issue and reword only the
+  lines the choice makes false — open and closed alike: a ticked box
+  describing the superseded shape is a false claim, so reword it and leave
+  it ticked. Criteria the decision adds are proposed to the operator, not
+  authored. Do not widen into other boxes, and never tick a box on the
+  strength of a decision — ticks come from live reads.

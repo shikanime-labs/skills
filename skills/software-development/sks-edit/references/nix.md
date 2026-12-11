@@ -235,13 +235,30 @@ afterwards, see `references/nix.md`.
   which regenerates the tree. On one flake repo it rewrote 17 unrelated files
   including `secrets/*.enc.yaml`. Never enter the shell to prove something
   about a diff. Gate with `git status --porcelain` straight after, and
-  `git restore` every path that is not yours. Prove a
+  `git restore` every path that is not yours.
+- **`nix fmt` is a dev-shell write too, and it can revert YOUR edit.** In a
+  devlib/treefmt flake the formatter runs through the shell's enter hook, so a
+  scoped `nix fmt` can regenerate a file back to its committed state while
+  printing `formatted N files` success — the sorter's write is silently undone
+  and `git status` then shows the file unmodified, which reads exactly like
+  "nothing to do". Re-hash every file you just wrote (`md5 -q <f>`) immediately
+  after `nix fmt` and compare against the hash taken before; re-apply if it
+  moved. For a shell-free format check run the pinned binary directly
+  (`ls /nix/store/*-nixfmt-*/bin/nixfmt` then `nixfmt --check <f>`). Trust the
+  hash, never the formatter's summary line or the tool's own "N blocks sorted"
+  report. Prove a
   workflow-generator change by diffing the rendered `.github/workflows/`
   file against the generator's output, never by comparing block names: a
   step edited inside an existing workflow keeps its name, so a name diff
   shows only additions and removals. Never evaluate
   `devShells.<system>.default.config`: a devenv shell derivation exposes no
   `config`.
+- **`The option \`services.firewall\` does not exist` names a mangled parent,
+  not a typo.** The assignment landed in the wrong enclosing block —
+  `firewall.allowedTCPPorts` written inside `services = { … }`. Read the block
+  header the insertion sits in before adding an option, and prefer joining an
+  existing list in the host's own block over a fresh dotted assignment
+  elsewhere.
 - **A comment that survives `nix fmt` is not automatically a justified
   comment.** The formatter keeps it; the reviewer still asks why it exists.
   If the answer is "it explains the line", delete it.
@@ -466,6 +483,28 @@ For a single-file edit in a repo that is all-Nix (e.g. a profile module),
    and new revision (`nix eval --raw .#nixosConfigurations.<h>.<path>` per
    host into two files) and `cmp` the files.
 
+   For a pure reorder, two cheaper proofs cover the WHOLE config instead of the
+   touched attribute, and both belong in the commit message. Line-multiset
+   equality per file — the added lines and the removed lines must hash the
+   same:
+
+   ```bash
+   git diff -U0 -- <f> | grep '^+[^+]' | sed 's/^+//' | sort | md5 -q
+   git diff -U0 -- <f> | grep '^-[^-]' | sed 's/^-//' | sort | md5 -q
+   ```
+
+   Derivation-path identity — capture each host's toplevel drv and any image
+   drv before and after the sort, then diff the two registers:
+
+   ```bash
+   nix eval --raw .#nixosConfigurations.<h>.config.system.build.toplevel.drvPath
+   nix eval --raw .#darwinConfigurations.<h>.config.system.build.toplevel.drvPath
+   nix eval --raw .#packages.<system>.<image-attr>.drvPath
+   ```
+
+   Identical drvPaths prove value-identity tree-wide, including records no
+   attribute probe was written to cover.
+
 ## 3. let bindings and overrides
 
 **`let ... in` over parenthesized access.** Never write an
@@ -561,12 +600,15 @@ cache.
   `nix flake lock`, and `nix eval` probes through the terminal tool with
   the checkout as workdir; keep the file edits themselves in
   patch/execute_code.
-- When `nix eval` dies with `database or disk is full` on a sqlite/packfile
-  under `~/.cache/nix/`, purge the fetch caches
-  (`rm -rf ~/.cache/nix/tarball-cache-v2`) and retry before investigating
-  the filesystem: the fetcher cache's git-pack writes hit ENOSPC
-  transiently, so `df` shows free space again by the time you look, and
-  the cache is pure cache — nix refetches everything it needs.
+- When `nix eval` dies with ENOSPC in ANY shape — `database or disk is full`
+  on a sqlite/packfile under `~/.cache/nix/`, or `creating file
+  "/nix/store/tmp-…": No space left on device` mid-eval — purge the fetch
+  caches (`rm -rf ~/.cache/nix/tarball-cache-v2`, ~1 GiB of pure cache) and
+  retry BEFORE reading anything into the error: the fetcher cache's git-pack
+  writes hit ENOSPC transiently, so `df` shows free space again by the time
+  you look, and an eval that died on ENOSPC is not a config defect. Re-read
+  the tail of the error to confirm which failure it was — a real option error
+  hides behind the same truncated trace.
 
 ## Runtime-Assigned Addresses and systemd-Resolved Coupling
 

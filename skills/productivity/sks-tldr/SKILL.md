@@ -4,7 +4,7 @@ description:
   "Use when closing a work loop with a status block, or when a body of work
   needs a durable analytical report — migration, incident, comparison, or
   architecture decision — measured from real snapshots."
-version: 0.2.0
+version: 0.2.1
 author: Automata
 license: Apache-2.0
 metadata:

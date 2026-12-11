@@ -339,7 +339,10 @@ resync source yet. A skill whose `hermes skills list` SOURCE column reads
 `local` is never refreshed by the update command at all — expect "No updates
 available", go straight to the manual copy, and settle success with
 `diff -r <repo-copy> $HERMES_HOME/skills/<s>` reading empty plus the installed
-`version:` bumped.
+`version:` bumped. A post-merge resync to a LOCAL `main` can also lag the
+remote by one fetch: the checkout's `main` is a local ref — `git show
+main:<file>` serves pre-merge content until `git fetch`/`jj git fetch`
+runs, so refresh the ref before any resync or staleness diff built on it.
 
 The fleet's other deploy path is the **flake pin**: consuming repos lock
 any pinned repo (skills catalog, identities modules, ...) as a flake

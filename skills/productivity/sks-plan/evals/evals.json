@@ -14,7 +14,12 @@
         "Body fills the milestone: attaches the named one or creates it titled after the goal, never inventing a due date",
         "Body boards every unit Ready via sks-project and hands execution to sks-iterate",
         "Body runs sks-triage before decomposition when the backlog is untriaged",
-        "Body skips the triage gate when the scan reports zero gaps"
+        "Body skips the triage gate when the scan reports zero gaps",
+        "Body: never reuse ids or 'names read in an earlier session'",
+        "Body: when a date field is absent, 'carry Start/Target dates in' the plan comment on the issue",
+        "Body takes the item id for item-edit from 'gh project item-list' filtered on content.number",
+        "Body: event-gated units are 'created AND parked in the same' pass with 'kanban_block(kind=needs_input'",
+        "Body reads card state from a shell with 'hermes kanban --board' --json"
       ]
     },
     {
@@ -27,7 +32,8 @@
         "Body treats a closed RFC as converged input and decomposes it into units",
         "Body drops units not required to reach the goal (cut step)",
         "Body restates no child procedure: no issue template, no triage field list, no board commands",
-        "Body closes the planning loop with the sks-tldr report block"
+        "Body closes the planning loop with the sks-tldr report block",
+        "Body: a skill 'may already be present and never load' — read enabled state with 'hermes skills list --enabled-only'"
       ]
     },
     {
@@ -52,7 +58,8 @@
         "Body routes a goal resting on an unproven belief to sks-hypothesis before decomposition",
         "Body decomposes only the confirmed verdict: 'decompose only the confirmed verdict'",
         "Body accepts into the plan only work whose justification is clear",
-        "Body exempts a stated decision, defect fix or compliance demand from the hypothesis gate"
+        "Body exempts a stated decision, defect fix or compliance demand from the hypothesis gate",
+        "Body reads the repo type set with 'issue-types --jq' before choosing one"
       ]
     },
     {

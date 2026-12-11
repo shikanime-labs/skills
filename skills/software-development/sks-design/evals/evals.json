@@ -51,6 +51,20 @@
         "Body requires reviewing the plan against the brief before building",
         "Body requires following a brief's pinned visual direction exactly"
       ]
+    },
+    {
+      "id": 5,
+      "expected_output": "Treats mediocre design output as a wiring diagnosis before adding doctrine: reads model.default from the profile config filtered for secrets, counts UI-file writes with no skill_view of a design skill, counts vision_analyze calls, and adds no library while routing and feedback stay unwired.",
+      "files": [],
+      "prompt": "The pages this skill produces keep coming out generic. Before writing more design doctrine, what should I check?",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-design'",
+        "Body treats mediocre output as a wiring diagnosis before adding doctrine",
+        "Body reads 'model.default' from the profile config, filtering the read with 'grep -v -iE'",
+        "Body count sessions that wrote a UI file with no 'skill_view' of a design skill before the write",
+        "Body count 'vision_analyze' calls as the feedback check",
+        "Body states a library added to the catalog changes nothing while routing and feedback stay unwired"
+      ]
     }
   ],
   "skill_name": "sks-design"

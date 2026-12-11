@@ -10,6 +10,8 @@
 - [Rebase an open PR onto moved main (single recipe, verified on #2048 → #2049)](#rebase-an-open-pr-onto-moved-main-single-recipe-verified-on-2048--2049)
 - [Re-applying a stale PR diff silently reverts newer main](#re-applying-a-stale-pr-diff-silently-reverts-newer-main)
 - [Squash into an already-pushed `@` is refused — the edits are already there](#squash-into-an-already-pushed--is-refused--the-edits-are-already-there)
+- [Splitting a snapshot edit out of an already-pushed `@`](#splitting-a-snapshot-edit-out-of-an-already-pushed-)
+- [Headless squash of a conflicted commit — jj panics opening its editor](#headless-squash-of-a-conflicted-commit--jj-panics-opening-its-editor)
 - [Stale working-copy clobber under a moving bookmark](#stale-working-copy-clobber-under-a-moving-bookmark)
 - [Mine a reverted diff before discarding it](#mine-a-reverted-diff-before-discarding-it)
 - [Workspace dir vanishes mid-task (disk-full purge) — commit survives](#workspace-dir-vanishes-mid-task-disk-full-purge--commit-survives)
@@ -168,6 +170,54 @@ jj sign -r @                 # rebase/describe rewrites drop signatures
 jj bookmark set <branch> -r @
 jj git push --remote origin -b <branch>
 ```
+
+## Splitting a snapshot edit out of an already-pushed `@`
+
+When `@` IS the pushed head (bookmark on `@`), editing files makes jj's
+snapshot absorb the edit into the PUBLISHED commit — the bookmark follows the
+change id, so the next push is a sideways force-push that rewrites published
+history. The section above accepts that rewrite when nothing binds the old
+head; when the correction must be a CHILD commit (the pushed head already
+carries green checks or a review), split the snapshot back out:
+
+```bash
+cp <edited-file> /tmp/keep.nix                  # save the edited version
+jj restore --from <pushed-sha> <edited-file>    # @ back to pushed content
+jj new                                          # empty child of @
+cp /tmp/keep.nix <edited-file>                  # the child carries the delta
+jj describe -m "<delta subject>" && jj sign -r @
+jj bookmark set <branch> -r @
+git push --force-with-lease=<branch>:<old-head-sha> <remote-url> <child-sha>:refs/heads/<branch>
+```
+
+The rewritten parent loses its signature — harmless when the squash takes only
+the head commit's signature. Prevent the whole dance by running `jj new` BEFORE
+editing in a workspace whose `@` is a pushed commit.
+
+## Headless squash of a conflicted commit — jj panics opening its editor
+
+`jj squash` of a commit carrying an unresolved conflict opens the configured
+editor (helix) even in a non-TTY tool session — it dies mid-run with
+`thread 'main' panicked ... crossterm ... reader source not set`, the fold does
+NOT complete, and the working-copy resolution stays stranded in `@` while the
+target commit keeps its conflict. Every mutating jj op that can spawn an
+editor takes a headless form — use it whenever stdout is not a terminal:
+
+```bash
+jj squash --use-destination-message   # folds without opening an editor
+jj describe -r @- --stdin < msg-file  # then restore the intended message
+jj sign -r @- && jj bookmark set <branch> -r @- --allow-backwards
+```
+
+After ANY jj op that dies mid-run (panic, kill, timeout), read
+`jj log -r 'main@origin..@'` before re-issuing — the partial run may have
+already moved the resolution into `@`, and a blind re-run folds from a
+different state than the one you diagnosed.
+
+`--use-destination-message` inherits the destination's ENTIRE description as
+the folded message — if the destination carried a GitHub PR body (markdown
+`#` headings), the commit subject reads `# Problem`. Describe the destination
+with the proper commit shape BEFORE folding, or re-describe `@-` after.
 
 ## Stale working-copy clobber under a moving bookmark
 
