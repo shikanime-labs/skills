@@ -11,7 +11,12 @@
         "Body contains at least one '##' heading",
         "Body acquires the identity lock before switching",
         "Body verifies the flip with 'gh api user' before any dependent command",
-        "Body restores the default identity immediately after the scoped operation and verifies with 'gh auth status'"
+        "Body restores the default identity immediately after the scoped operation and verifies with 'gh auth status'",
+        "Body step 4 restore: `\u003cdefault identity\u003e` is whatever step 2 showed active, never a hardcoded account",
+        "Body discovery before the lock - PR state, authors, head SHAs and inventories run under the default identity",
+        "Body: a brief's stated state is a claim, reconcile it with live reads before the switch",
+        "Never scope batch writes by list position; match exact full SHA or id",
+        "Account inventory and the default identity live in `references/shikanime.md`"
       ]
     },
     {
