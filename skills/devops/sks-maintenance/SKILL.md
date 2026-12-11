@@ -95,7 +95,7 @@ per host/service validated, marked complete only when the phase's gate has
 passed and the live state has been read back, and marked skipped with a reason
 when a phase does not apply (e.g. lane A's running-state validation on a trivial
 fix) — the ledger is the execution record; status prose only reports outcomes.
-When running under the Hermes harness, read `references/harness.md` for the
+When running under the Hermes harness, read `sks-context` for the
 ledger toolset.
 
 1. Classify the lane and pick exactly one component. Two versions in one
@@ -251,7 +251,10 @@ section.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first.
+- `sks-context` — environment and harness facts, tool choice; read it
+  first. When running under the Hermes harness, read `sks-context`
+  `references/hermes.md` for the harness primitives (execution ledger,
+  board/kanban, delegation, CLI).
 - `references/renovate.md` — the dependency pass, fleet landing
   mechanics, gh CLI quirks, known red classes, chronic-red trackers.
 - `references/flake-input-bump.md` — deploy a merged fix through a

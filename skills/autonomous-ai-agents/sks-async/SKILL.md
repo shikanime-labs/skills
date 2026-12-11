@@ -71,7 +71,7 @@ Track the tree in the execution ledger: one entry per child unit in the fan-out,
 marked complete only when the leaf's gate has re-run in the parent and the
 stream is retired, and marked skipped when a unit does not apply — the ledger is
 the execution record; status prose only reports outcomes. When running under the
-Hermes harness, read `references/harness.md` for the ledger toolset.
+Hermes harness, read `sks-context` for the ledger toolset.
 
 1. Tree before work — decompose vs issue ledger; record tree in plan/`todo`
    with leaf gates fixed BEFORE fan-out (contracts before delegation). With a
@@ -123,7 +123,7 @@ on its next tool result) — use it for contract-bound corrections such as
 an upstream defect found mid-pass; never re-dispatch a finished leaf to
 add scope. With a board, each child works its claimed card (the worker
 receives the harness task pointer) and the parent completes the card only
-after re-running the leaf gate — card primitives in `references/harness.md`
+after re-running the leaf gate — card primitives in `sks-context`
 under the Hermes harness. Dispatch skeleton:
 
 ```python
@@ -148,7 +148,7 @@ state — with one card per leaf and parent/child edges reproducing the tree
 exactly — depth (B needs A) and joins (C needs A AND B). The board is
 durable across restarts; delegation fan-out is process-local, so the tree
 survives a crash only if it lives on the board. When running under the
-Hermes harness, read `references/harness.md` for the card create/link,
+Hermes harness, read `sks-context` for the card create/link,
 heartbeat, comment, complete/block, schedule, and list/show primitives.
 
 - Auto-promotion is the scheduler: a card waits in `todo` until every
@@ -198,21 +198,23 @@ gh pr list --repo <org>/<repo> --state open          # PRs exist per leaf
 
 DAG matches planned tree; every leaf has a PR linked to its issue; every gate
 has in-workspace evidence. With a board, read each leaf card (show primitive
-in `references/harness.md` under the Hermes harness): `done` with evidence
+in `sks-context` under the Hermes harness): `done` with evidence
 metadata or `blocked` with a kind — the parent card completes only after
 every leaf gate re-runs in the parent.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first.
+- `sks-context` — environment and harness facts, tool choice; read it
+  first. When running under the Hermes harness, read `sks-context`
+  `references/hermes.md` for the harness primitives (execution ledger,
+  board/kanban, delegation, CLI).
 - `sks-dev` — parent; run its assumption-validation gate BEFORE
   fan-out.
 - `sks-commit` / `sks-pr` — commit shape (co-author trailer) and PR linkage.
 - `sks-tldr` — the end-of-loop block each child returns and the parent
   re-emits per unit.
-- Harness board primitives — the durable board behind *Board state*; read
-  `references/harness.md` when running under the Hermes harness; fall back to
-  the issue/execution ledger when absent.
+- Harness board primitives — the durable board behind *Board state*; fall
+  back to the issue/execution ledger when absent.
 
 ## Cleanup
 

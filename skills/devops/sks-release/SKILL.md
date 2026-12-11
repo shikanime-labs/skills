@@ -49,7 +49,7 @@ complete only when the step's verification has run and read back (the green
 gate, the tag signature, the body-length readback), and marked skipped with a
 reason when a step does not apply — the ledger is the execution record; status
 prose only reports outcomes. When running under the Hermes harness, read
-`references/harness.md` for the ledger toolset.
+`sks-context` for the ledger toolset.
 
 ### 1. Gate: green main at the remote tip
 
@@ -191,7 +191,10 @@ both manifests read the released version on main.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first.
+- `sks-context` — environment and harness facts, tool choice; read it
+  first. When running under the Hermes harness, read `sks-context`
+  `references/hermes.md` for the harness primitives (execution ledger,
+  board/kanban, delegation, CLI).
 - `sks-milestone` — the release plane this cut closes out.
 - `sks-land` — landing the version-bump commit.
 - `sks-edit` SKILL.md — notes prose and tooling discipline.

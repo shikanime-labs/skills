@@ -72,14 +72,14 @@ delegation does not — when the unit must outlive the current session, needs
 an audit trail, or belongs to a different profile.
 
 - Create the card with the full delegation contract in the body; when
-  running under the Hermes harness, read `references/harness.md` for the
+  running under the Hermes harness, read `sks-context` for the
   create/link/heartbeat/comment primitives. The card stays in `todo` until
   every parent reaches `done`, then auto-promotes to `ready`; the gateway
   dispatcher claims ready cards and spawns the assigned profile in an
   isolated workspace — that workspace is where this skill's jj recipe
   runs.
 - The worker receives the harness task pointer naming its claimed card and
-  closes or stalls it with the board primitives in `references/harness.md`.
+  closes or stalls it with the board primitives in `sks-context`.
 - The delegator verifies the card's completion metadata against the real
   artifacts before closing the card; the child's self-report is not proof.
 - When the harness has no board, degrade gracefully: keep the in-process
@@ -91,7 +91,7 @@ Track the unit in the execution ledger: one entry per isolation unit, marked
 complete only when the unit's gates have passed and been re-read, and marked
 skipped when a phase does not apply — the ledger is the execution record; status
 prose only reports outcomes. When running under the Hermes harness, read
-`references/harness.md` for the ledger toolset.
+`sks-context` for the ledger toolset.
 
 0. Durable escalation check. If the unit must survive the current session
    or needs an audit trail, create the board card with the contract in the
@@ -175,11 +175,14 @@ gh pr view <N> --repo <org>/<repo> --json state,headRefName   # after PR step
 For a board-delegated unit, read the card's state and verify its completion
 metadata (`changed_files`/`findings`) against the real artifacts before
 closing it — a child self-report is not proof. Board read primitive:
-`references/harness.md` under the Hermes harness.
+`sks-context` under the Hermes harness.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first.
+- `sks-context` — environment and harness facts, tool choice; read it
+  first. When running under the Hermes harness, read `sks-context`
+  `references/hermes.md` for the harness primitives (execution ledger,
+  board/kanban, delegation, CLI).
 - `sks-dev` — full loop; this skill is its stack isolation lane.
 - `sks-async` — fan-out; each stream uses this same workspace recipe.
 - `sks-adversarial` — disposable sandbox; composes this skill + `sks-async`.
@@ -188,8 +191,7 @@ closing it — a child self-report is not proof. Board read primitive:
 - `sks-pr-ready` — flip that PR from draft to ready once its gates pass.
 - `sks-gc` — reclaim the workspace/bookmark once landed.
 - Harness board primitives — the durable escalation path above; the board
-  survives restarts, in-process delegation does not. Read
-  `references/harness.md` when running under the Hermes harness.
+  survives restarts, in-process delegation does not.
 
 ## Cleanup
 

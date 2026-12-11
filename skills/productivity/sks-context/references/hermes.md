@@ -24,6 +24,60 @@ a time or external event), and closed only on verified evidence
 `kind` when a unit stalls). The worker receives `HERMES_KANBAN_TASK`
 pointing at its claimed card.
 
+## Card lifecycle
+
+A card sits in `todo` until every parent is `done`, then auto-promotes
+to `ready`; the dispatcher claims ready cards and spawns the assigned
+profile in an isolated workspace. Long units send `kanban_heartbeat(task)`
+so the dispatcher sees liveness instead of reclaiming a still-working
+card; `kanban_comment` leaves notes durable across worker runs;
+`kanban_list` / `kanban_show` read the live board state. A stall is
+`kanban_block(kind=dependency|needs_input|capability|transient, reason)`.
+An event-gated unit with no parent card to hang the gate on is created
+and parked in the same pass — `kanban_create` then
+`kanban_block(kind=needs_input, reason=<the gate>)` — because a created
+card sits `ready` and can be claimed before a later park lands; the
+gate lifts with `kanban_comment` (gate satisfied, evidence) followed by
+`kanban_unblock`. Close with `kanban_complete(summary, metadata)` —
+`changed_files` / `findings`, the PR url and the squash commit go in
+metadata. A child self-report is never proof: `kanban_show` the card and
+verify its completion metadata against the real artifacts before closing
+it. When the harness has no kanban, degrade gracefully — the issue and
+execution ledger carry the work state alone; record the no-op.
+
+## Per-workflow board usage
+
+- `sks-plan` projects the plan onto the board: one card per unit
+  (`kanban_create(title, assignee, body, parents=[ids], priority,
+  skills=[...])`) with the issue link and an acceptance-criteria pointer
+  in the body — the card references the issue, never restates it —
+  assignee set to the profile that will run the unit, priority mirroring
+  the plan ordering; dependency order rides the graph, and time-gated
+  units park with `kanban_schedule` against their Start date.
+- `sks-async` mirrors the fan-out tree onto the board: one card per leaf
+  with `parents=[ids]` / `kanban_link` edges reproducing the tree
+  exactly — depth (B needs A) and joins (C needs A and B); the parent
+  re-verifies each leaf gate before closing its card.
+- `sks-swarm` runs one card per unit under a parent swarm card; the
+  assignee is the profile or host that will run the unit.
+- `sks-bulk` treats the board as the resumability layer for big batches:
+  one card per target (or per target batch), so an interrupted sweep
+  resumes from the board instead of re-driving the whole plan file.
+- `sks-dev` and `sks-land` keep the unit's card around the lifecycle:
+  claim it at loop start, or create it with the issue reference and
+  `parents` for dependencies. While landing is blocked — unresolved
+  review threads, red CI, a ruleset wall — the card goes `kanban_block`
+  with `kind=dependency` for review or parent work and `kind=transient`
+  for CI flake or infra, so the board reflects reality instead of a card
+  stuck `running` over a merged PR. On landing the card closes with the
+  PR url, the squash commit, and the verification evidence in metadata.
+- `sks-project` and `sks-milestone` reconcile board/GitHub drift: when a
+  card completes, the Projects Status follows in the same unit; when a
+  human moves a Projects item, the card follows via `kanban_comment` /
+  `kanban_show` reconciliation. A card stuck `running` or `blocked` whose
+  issue has moved — closed, retitled, or off the milestone — is drift:
+  surface it in the audit report, do not silently re-file the card.
+
 ## Delegation
 
 Delegation to child agents uses the `delegate_task` toolset: children are
@@ -37,3 +91,37 @@ The `hermes` CLI is the harness's own operation surface outside a
 session — taps and the `hermes skills` resync of this catalog run
 through it (`sks-selfupdate`). Skill bodies never invoke it directly;
 Hermes-specific operation loads through this file.
+
+- Read enabled skill state with `hermes skills list --enabled-only`.
+- Read card state from a shell with
+  `hermes kanban --board <slug> list --tenant <tenant> --json` — `--board`
+  precedes the subcommand, and cards are not rows in the profile's
+  session store.
+- `hermes cron list` shows the job summary used as the read-back gate;
+  `hermes cron edit` has no `--toolsets` flag — `enabled_toolsets` and
+  `continuity` are store-supported but only reachable through
+  `cronjob_manage` `update`.
+
+The admission gate counts active cards against the limit — REFUSE at or
+over, ADMIT below. A harness without `hermes` has no kanban read: the
+Projects verdict alone decides.
+
+```bash
+hermes kanban list --assignee <profile> --json \
+  | jq -e --argjson limit "$LIMIT" '[.[]\
+      | select(.status == "running" or .status == "review")]
+    | "kanban active=\(length) limit=\($limit) "
+      + (if length >= $limit then "REFUSE" else "ADMIT" end)'
+```
+
+Cron producers create their card kanban-first; the idempotency key
+derives from the unit's stable identity so re-sweeps dedupe instead of
+spawning twins:
+
+```text
+hermes kanban create '<title>' \
+  --body '<id, drift found, one-line fix>' \
+  --assignee default --skill sks-curate --priority 55 \
+  --created-by cron \
+  --idempotency-key 'cron:<job-name>:<unit identity>' --json
+```

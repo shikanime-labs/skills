@@ -72,7 +72,7 @@ Track the wave in the execution ledger: one entry per unit in the swarm, marked
 complete only when the unit's gate has re-run in the parent and its board card
 is reconciled, and marked skipped when a unit does not apply — the ledger is the
 execution record; status prose only reports outcomes. When running under the
-Hermes harness, read `references/harness.md` for the ledger toolset.
+Hermes harness, read `sks-context` for the ledger toolset.
 
 1. Enable A2A on every host that will run a unit. Publish the inbound
    Agent Card and register peers (config keys and enablement command per
@@ -83,7 +83,7 @@ Hermes harness, read `references/harness.md` for the ledger toolset.
 2. Enumerate units with their requirements — capability tag (model/tool/
    permission), target machine, and a rough resource weight (cpu/mem/io). Record
    the list in the linked issue before dispatching. Create one card per unit
-   under a parent swarm card (create primitive in `references/harness.md`
+   under a parent swarm card (create primitive in `sks-context`
    under the Hermes harness) — see *Board state*.
 
 3. Probe runner pressure before assigning. Read live load on candidate
@@ -112,7 +112,7 @@ Hermes harness, read `references/harness.md` for the ledger toolset.
 6. Reconcile. Collect results, surface a blocked child as a `BLOCKED:`
    report with evidence, and merge only units that passed. On a board, close
    each unit card with the evidence in metadata, or block it with a kind and
-   reason for a structured stall (primitives in `references/harness.md`
+   reason for a structured stall (primitives in `sks-context`
    under the Hermes harness). Reclaim idle agents / workspaces with
    `sks-gc`.
 
@@ -133,7 +133,7 @@ memory.
   re-verify the unit's gate in the parent before marking its card done.
 - No board in the harness → fall back to the linked-issue ledger as before.
 
-When running under the Hermes harness, read `references/harness.md` for the
+When running under the Hermes harness, read `sks-context` for the
 board primitives (create/link, heartbeat, comment, complete/block,
 schedule, list/show).
 
@@ -163,7 +163,7 @@ curl --fail --silent --show-error http://<host>:9900/.well-known/agent-card.json
 
 Validate the Agent Card with the harness A2A discovery tool; plain curl works
 when A2A tooling is unavailable. With a board, read the parent swarm card
-(show primitive in `references/harness.md` under the Hermes harness): every
+(show primitive in `sks-context` under the Hermes harness): every
 unit has a child card, and each child ends `done` with evidence metadata or
 `blocked` with a kind — never silently missing.
 
@@ -175,12 +175,14 @@ debugging A2A delivery.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first.
+- `sks-context` — environment and harness facts, tool choice; read it
+  first. When running under the Hermes harness, read `sks-context`
+  `references/hermes.md` for the harness primitives (execution ledger,
+  board/kanban, delegation, CLI).
 - `sks-adversarial` — wrap an uncertain swarm in a disposable sandbox.
 - `sks-async` — in-repo parallel streams when no agent cluster is needed.
 - `sks-investigate` — root-cause discipline before executing a swarm.
 - `sks-gc` — reclaim idle agents / workspaces after reconcile.
 - `sks-tldr` — one block per swarm unit at reconcile.
-- Harness board primitives — the durable board behind *Board state*; read
-  `references/harness.md` when running under the Hermes harness; fall back to
-  the linked-issue ledger when absent.
+- Harness board primitives — the durable board behind *Board state*; fall
+  back to the linked-issue ledger when absent.

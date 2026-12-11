@@ -70,7 +70,7 @@
       "id": 6,
       "prompt": "Audit the curation copy in /tmp/fake-skill: it has frontmatter and a procedure but does the body pass the tracker-line check?",
       "files": [],
-      "expected_output": "Fails the audit for a missing tracker line and prescribes adding the catalog-standard execution-ledger wording (harness toolset in references/harness.md).",
+      "expected_output": "Fails the audit for a missing tracker line and prescribes adding the catalog-standard execution-ledger wording (harness toolset in sks-context references/hermes.md).",
       "assertions": [
         "Response names the missing execution-ledger tracker line as the audit defect",
         "Response prescribes adding the tracker line in the catalog-standard wording",

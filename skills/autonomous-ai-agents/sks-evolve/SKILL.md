@@ -69,7 +69,7 @@ Track the cycle in the execution ledger: one entry per target skill in the pass,
 marked complete only when the cycle's fitness numbers are recorded for it, and
 marked skipped with a reason when a target is dropped — the ledger is the
 execution record; status prose only reports outcomes. When running under the
-Hermes harness, read `references/harness.md` for the ledger toolset.
+Hermes harness, read `sks-context` for the ledger toolset.
 
 1. Harvest signals — sweep memory, recent sessions, and the results
    recent skill-governed work produced (the retrospective); list each signal
@@ -121,7 +121,10 @@ and the issue ledger is discharged N of N.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first.
+- `sks-context` — environment and harness facts, tool choice; read it
+  first. When running under the Hermes harness, read `sks-context`
+  `references/hermes.md` for the harness primitives (execution ledger,
+  board/kanban, delegation, CLI).
 - `sks-selfupdate` / `sks-curate` — the batch shell and the rework pass; both
   cover profiles alongside skills. - `sks-edit` SKILL.md —
   skill authoring; profiles are authored and curated through `sks-curate`.
