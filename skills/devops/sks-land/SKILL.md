@@ -402,4 +402,4 @@ repo: the Gate 5 flip, the SonarQube gate, the French post-merge rationale.
 - `sks-project-cards` — card Status flips, including the
   `gh project item-edit` CLI path and the multi-status-field flip (boards
   carrying both Status and Queue need both flipped on landing).
-- `sks-report` — the landing report block, after user confirmation.
+- `sks-tldr` — the landing report block, after user confirmation.

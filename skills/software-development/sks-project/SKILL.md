@@ -122,7 +122,7 @@ on a failed read, which prints no verdict; a missing verdict means no
 pull. A harness without `hermes` has no kanban read: the Projects verdict
 alone decides. Either `REFUSE` refuses. An active card that already
 landed is drift, not load: discharge it first. A refusal is a status word
-in the `sks-report` block, never a card move. A user's explicit
+in the `sks-tldr` block, never a card move. A user's explicit
 instruction to take the card overrides the refusal, and the report
 records the override.
 

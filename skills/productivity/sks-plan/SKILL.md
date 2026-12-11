@@ -22,7 +22,7 @@ metadata:
       - sks-project
       - sks-iterate
       - sks-dev
-      - sks-report
+      - sks-tldr
       - sks-context
 platforms:
   - linux
@@ -220,7 +220,7 @@ new milestone; triage → converge → issue → board still apply.
    `HERMES_KANBAN_TASK`. No kanban in the harness → degrade gracefully:
    the GitHub board and issue ledger stay the state, record the no-op.
 
-9. Close the planning loop with the report block (`sks-report`) and
+9. Close the planning loop with the report block (`sks-tldr`) and
    hand execution to `sks-iterate`.
 
 ## Pitfalls
@@ -286,7 +286,7 @@ hand-off to `sks-iterate`.
   `kanban_list` / `kanban_show` / `kanban_heartbeat` / `kanban_complete` /
   `kanban_block` / `kanban_schedule` / `kanban_comment`: the live
   execution state this plan projects onto.
-- `sks-report` — the report block that closes the planning loop.
+- `sks-tldr` — the report block that closes the planning loop.
 
 ## Execution ledger
 

@@ -165,7 +165,7 @@ Every family skill assumes, without restating:
 | Fan-out and swarm          | `sks-async`, `sks-swarm`                          |
 | Board state                | `sks-project`                                     |
 | Live execution state       | harness kanban primitives (see "Board substrate") |
-| End-of-loop block          | `sks-report`                                        |
+| End-of-loop block          | `sks-tldr`                                        |
 
 The coordination ladder is one-way and takes the minimum rung that fits:
 `sks-delegate` — one unit; `sks-async` — N parallel units, one repo;

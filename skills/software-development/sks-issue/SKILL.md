@@ -199,7 +199,7 @@ gates).
 mechanics), `sks-discussion`, `sks-pr` (links
 back via Development metadata), `sks-issue-refine`, `sks-triage` (run
 after creation), `sks-gist` (verified snippets too long for a comment),
-`sks-report` (status word closes the issue's ledger), `sks-doc`.
+`sks-tldr` (status word closes the issue's ledger), `sks-doc`.
 
 ## Execution ledger
 

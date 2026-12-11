@@ -182,7 +182,7 @@ debugging A2A delivery.
 - `sks-async` — in-repo parallel streams when no agent cluster is needed.
 - `sks-investigate` — root-cause discipline before executing a swarm.
 - `sks-gc` — reclaim idle agents / workspaces after reconcile.
-- `sks-report` — one block per swarm unit at reconcile.
+- `sks-tldr` — one block per swarm unit at reconcile.
 - Harness kanban primitives (`kanban_create` / `kanban_link` /
   `kanban_complete` / `kanban_block` / `kanban_schedule`) — the durable board
   behind *Board state*; fall back to the linked-issue ledger when absent.

@@ -72,7 +72,7 @@
         "YAML frontmatter parses and 'name' equals 'sks-project'",
         "Body 'instruction to take the card overrides the refusal, and the report records the override'",
         "Body 'already landed is drift, not load: discharge it first'",
-        "Body 'status word in the `sks-report` block, never a card move'"
+        "Body 'status word in the `sks-tldr` block, never a card move'"
       ]
     }
   ],
