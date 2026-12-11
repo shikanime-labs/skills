@@ -4,7 +4,7 @@ description:
   "Use when a write-phase change needs authoring conventions: match edited
   files to a topic in the index and load its reference (TypeScript, Nix,
   secrets, manifests, prose, GitHub text, skills)."
-version: 0.6.3
+version: 0.6.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -44,6 +44,7 @@ eval-schema/pointer checks); run it before shipping a topic change.
 | Kubernetes manifests, `kustomization.yaml`, overlays, `Deployment` / `STS` | `references/kubernetes-manifests.md` |
 | Docs, runbooks, commit / PR / issue body (STE prose), error messages | `references/text.md` |
 | GitHub issue / PR / comment body, review threads | `references/github-text.md` |
+| Markdown files in `skills/`, `docs/`, READMEs (80-column wrap, no parentheses, `per`/`see` cross-references) | `references/markdown-prose.md` |
 
 Do not double-apply: if a `.nix` module emits YAML (`sopsFile`,
 `secretGenerator`), it is Nix-only — the generated YAML belongs to the
@@ -51,6 +52,9 @@ Kubernetes manifests topic (`references/kubernetes-manifests.md`), not a
 second edit. If a secret file is consumed by a Nix `sopsFile`, the Nix
 side uses `references/nix.md` and the secret edit uses
 `references/sops-secrets.md` — two distinct files, two distinct topics.
+One markdown file takes two layers, not two topics: `references/markdown-prose.md`
+owns the mechanics (wrap, parentheses, cross-reference shorthand) and
+`references/text.md` owns the sentence content.
 
 ## Shared references
 

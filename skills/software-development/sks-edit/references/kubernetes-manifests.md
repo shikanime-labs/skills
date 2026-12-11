@@ -164,6 +164,17 @@ load condition.
   so envelope damage is silent) and verify their absence from the diff;
   drift clearance ships as its own formatting-only PR, never folded into
   a content PR.
+- **Before moving a port, enumerate every consumer in BOTH repos and probe the
+  live front before promising to change it.** Grep the manifests tree for the
+  port number AND the named `targetPort`: the number hides in the Service
+  port, every HTTPRoute `backendRefs`, the KubeVirt `interfaces[].ports`
+  masquerade list, and any JSON6902 `backendRef` patch in a flavor overlay —
+  plus the firewall opening in the machines profile and the app README. A
+  tailnet front is usually a Gateway with `loadBalancerClass: tailscale`, not a
+  `tailscale serve` on the box: run `tailscale serve status` on the host before
+  telling anyone what has to be updated. Route and workload must move in the
+  same apply, or the origin points at a dead port between them — so the port
+  change belongs in the same PR as the image bump.
 - **`kubectl port-forward` bypasses netpols.** Proving connectivity through
   a port-forward proves nothing about the policy path.
 - **A configMapGenerator hash covers DATA only** — annotations/labels
