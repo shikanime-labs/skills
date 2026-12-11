@@ -4,7 +4,7 @@ description:
   "Use when opening an issue in an org repo: body is the
   problem statement, acceptance criteria as a command-decidable tasklist;
   owns the create → triage order."
-version: 0.5.0
+version: 0.5.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -113,8 +113,8 @@ acceptance-criteria tasklist riding in whichever section fits. Cross-check
 the form's `labels:` against `gh label list` before flagging or passing a
 label. `blank_issues_enabled: false`: never bypass a form with a blank
 body; questions route to Discussions, not issues. No template at any
-location → the fallback shape in `sks-edit`
-references/fallback-templates.md.
+location: the fallback shape in
+`sks-edit` `references/github-text.md` (Fallback Body Shapes).
 
 Keep the body stable; post findings/root-cause as `gh issue comment` and
 cite concrete evidence (the exact `- old` → `+ new` diff lines, or command

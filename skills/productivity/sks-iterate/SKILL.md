@@ -4,7 +4,7 @@ description:
   "Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work."
-version: 0.4.0
+version: 0.4.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -114,127 +114,124 @@ is parked on the org owner, not on the loop.
 ## The loop
 
 1. Pull. Read the board (`sks-project`) and pass its admission gate
-   before taking any card. Take the next card from the rightmost active
-   column — the board is the tactical plan; this skill never picks work
-   another way. A card is a pull candidate only when its
-   ledger shows why the work was accepted: a confirmed hypothesis verdict,
-   a root cause, or a stated decision on the issue or its parent. A card
-   whose justification is missing is routed back to `sks-hypothesis`,
-   never onto the ladder. When the harness has a kanban board, the pull is
-   `kanban_list` → the highest-priority `ready` card (see Durable pull); the
-   same ledger gate applies, and so does the admission gate, counted on the
-   kanban board.
-
-   `scripts/board-pull.py <org> <project#> <out.json>` reads every page and
-   prints `cards: N / total M` — exit 0 only when N equals M, exit 3 on a
-   partial read (never pull on one). Run it before every pull and again
-   before closing an iteration, so the status block is bound to the board
-   as it is now, not as it was at entry. `LEDGER=1 scripts/board-pull.py …`
-   adds, for every non-Done card, its last comment, `blockedBy` and
-   ticked/open body boxes in one pass — run that form before naming a next
-   card (its JSON output is page-level JSONL — one full GraphQL document
-   per line, NOT one card per line; parse line by line and merge every
-   page's `nodes` — the dump can also arrive as a single line holding a
-   JSON array of page documents, so check the top-level shape before
-   indexing; the `cards: N / total M` summary goes to stdout, not
-   the file — and the ledger text as authoritative). The per-card record
-   carries `status` as a direct `{name}` dict (read `status.name`, the
-   column) and `queue.name` (the queue, e.g.
-   `Blocked`/`In review`) — read those keys, not `last`/`boxes`; a `None`
-   from the wrong key is a void read, never "no ledger". **Never hardcode
-   a column name in a reader — print the Status distribution first, then
-   filter on the exact string it prints.** A sibling can rename or
-   restructure columns between pulls (`Todo` → `Backlog`, a `Ready` column
-   added, a lowercase `In progress`); a filter on yesterday's spelling
-   prints zero in every column, which reads as an empty board until the
-   distribution shows every card present. Read the option list fresh when
-   writing a column move — `projectV2(number:N){ field(name:"Status"){ ...
-   on ProjectV2SingleSelectField { options{ id name } } } }` (an `options`
-   field directly on `projectV2` does not exist). A single
-   `items(first: 100)` read on a larger board drops the NEWEST cards (the
-   steered and in-flight ones) and prints a board that ends in `Todo`
-   while `In Progress` is populated; when paginating by hand pass the
-   cursor only from the second page on (`-f end=` with an empty string
-   fails validation), read Status/Queue through aliased
-   `fieldValueByName`, and write with
-   `updateProjectV2ItemFieldValue(input:{... value:{singleSelectOptionId:}})`
-   — never a flat `singleSelectOptionId:` argument. **A merged PR or a
-   closed issue under an active card is stale board state — the unit
-   landed and nobody flipped the card — and it is a verification pass, not
-   a pull.** Resolve each card's linked PRs (`pulls/<n>` state + merged)
-   and its issue state; verify the landed artifacts against the issue's
-   remaining ledger boxes with live probes (never the PR body's own
-   claims), post the discharge evidence, tick the boxes, flip the card to
-   Done, and only then take a real pull. Never re-derive, re-implement, or
-   re-open a landed unit, and never pull fresh work while a
-   verified-complete card still sits in the active column. Write the move
-   through `updateProjectV2ItemFieldValue`, and read the item back through
-   `fieldValueByName(name:"Status")` before naming the next card. The
-   item id comes from the board pull, matched by repo and issue number —
-   never from memory or the previous unit's write: a guessed `PVTI_…` is
-   rejected `NOT_FOUND` (harmless, a wasted call), but a remembered one
-   for a different card moves the wrong card. **When every card in the
-   rightmost column is owned by another session** (a PR or a ledger
-   comment landed under the shared login in the last minutes), that
-   column is not the pull — descend to the next column and ledger-read
-   its candidates in one batch. Deselect out loud: a card with a
-   sibling's open PR is mid-flight and a pull there collides; a card
-   whose boxes are all ticked is a closure gate nobody chose; a card the
-   operator parked ("not now") stays parked. The first Todo candidate
-   whose ledger holds no gate and whose mechanism the live cluster still
-   shows is the pull. Check it for a sibling fix first (`git log -S` on
-   the exact rule or object name against `origin/main`) and read the live
-   object — a half-landed card (one of two named objects already fixed by
-   an earlier PR) is a smaller unit than the body implies. **A card whose
-   ledger holds a decided branch but no unit, or a clock (soak, backup
-   window, 24h restart-free) that has since elapsed, is a
-   ledger-discharge candidate: read the live object BEFORE routing to
-   investigate.** The fix often lands through another vehicle (a node
-   generation, a sibling PR, the operator) and nobody ticks the boxes —
-   the iteration is then one `kubectl` read, boxes ticked from it, issue
-   closed, zero repo changes. Reasoning from the ledger alone routes a
-   fixed defect back through a root-cause investigation that was already
-   done.
+   before taking any card. Take the next card from the
+   rightmost active column — the board is the tactical plan; this skill
+   never picks work another way. With a harness kanban board, pull per
+   Durable pull; the same ledger gate applies, and so does the
+   admission gate, counted on the kanban board.
+   - A card is a pull candidate only when
+     its ledger shows why the work was accepted.
+   - Acceptance is a confirmed hypothesis verdict, a root cause, or a
+     stated decision on the issue or its parent.
+   - A card whose justification is missing is routed back to
+     `sks-hypothesis`, never onto the ladder.
+   - Run `scripts/board-pull.py <org> <project#> <out.json>` before every
+     pull and again before closing an iteration.
+   - It reads every page and prints `cards: N / total M`.
+   - Exit 0 only when N equals M; exit 3 on a partial read, so never pull
+     on one.
+   - This binds the status block to the board as it is now, not as it
+     was at entry.
+   - `LEDGER=1 scripts/board-pull.py …` adds, for every non-Done card, its
+     last comment, `blockedBy` and ticked/open body boxes.
+   - Run that form before naming a next card.
+   - Its JSON output is page-level JSONL: one full GraphQL document per
+     line, not one card per line. The dump can also arrive as a
+     single line holding a JSON array of page documents: check the
+     top-level shape before indexing.
+   - Parse line by line and merge every page's `nodes`.
+   - The `cards: N / total M` summary goes to stdout, not the file.
+   - Take the ledger text as authoritative.
+   - The per-card record carries `status` as a direct `{name}`
+     dict (read `status.name`, the column) and `queue.name` (the
+     queue, e.g. `Blocked`/`In review`).
+   - Read those keys, not `last`/`boxes`.
+   - A `None` from the wrong key is a void read, never "no ledger".
+   - **Never hardcode a column name in a reader.** Print the Status
+     distribution first; filter on the exact string it prints.
+   - A sibling can rename or restructure columns between pulls.
+   - Seen shapes: `Todo` becomes `Backlog`, a `Ready` column is added, a
+     lowercase `In progress`.
+   - A filter on yesterday's spelling prints zero in every column.
+   - That reads as an empty board until the distribution shows every card
+     present.
+   - Read the option list fresh when writing a column move; a hand-written
+     board query has recorded traps in `references/toolchain-pitfalls.md`.
+   - Never page a large board with a single `items(first: 100)` read: it
+     drops the NEWEST cards, the steered and in-flight ones.
+   - It prints a board that ends in `Todo` while `In Progress` is
+     populated.
+   - Read Status/Queue through aliased `fieldValueByName`.
+   - Write a column move through `updateProjectV2ItemFieldValue`, never a
+     flat `singleSelectOptionId:` argument.
+   - **A merged PR or a closed issue under an active card is stale board
+     state.**
+   - The unit landed and nobody flipped the card.
+   - Stale board state is a verification pass, not a pull.
+   - Resolve each card's linked PRs (`pulls/<n>` state + merged) and its
+     issue state.
+   - Verify the landed artifacts against the issue's remaining ledger
+     boxes with live probes, never the PR body's own claims.
+   - Post the discharge evidence, tick the boxes, flip the card to Done,
+     and only then take a real pull.
+   - Never re-derive, re-implement, or re-open a landed unit.
+   - Never pull fresh work while a verified-complete card still sits in
+     the active column.
+   - Write the move through `updateProjectV2ItemFieldValue`, then read the
+     item back through `fieldValueByName(name:"Status")` before naming
+     the next card.
+   - The item id comes from the board pull, matched by repo and issue
+     number.
+   - Never take it from memory or the previous unit's write.
+   - A guessed `PVTI_…` is rejected `NOT_FOUND`: harmless, a wasted call.
+   - A remembered one for a different card moves the wrong card.
+   - **When every card in the rightmost column is owned by another
+     session, that column is not the pull.**
+   - Ownership signature: a PR or a ledger comment landed under the
+     shared login in the last minutes.
+   - Descend to the next column and ledger-read its candidates in one
+     batch.
+   - Deselect out loud: a card with a sibling's open PR is mid-flight,
+     and a pull there collides.
+   - A card whose boxes are all ticked is a closure gate nobody chose.
+   - A card the operator parked ("not now") stays parked.
+   - The pull is the first Todo candidate whose ledger holds no gate and
+     whose mechanism the live cluster still shows.
+   - Check it for a sibling fix first: `git log -S` on the exact rule or
+     object name against `origin/main`.
+   - Then read the live object: a half-landed card is a smaller unit than
+     the body implies.
+   - Half-landed: one of two named objects is already fixed by an
+     earlier PR.
+   - **A card whose ledger holds a decided branch but no unit is a
+     ledger-discharge candidate.**
+   - **So is a card whose clock (soak, backup window, 24h restart-free)
+     has since elapsed.**
+   - Read the live object BEFORE routing to investigate.
+   - The fix often lands through another vehicle (a node generation, a
+     sibling PR, the operator), and nobody ticks the boxes.
+   - The iteration is then one `kubectl` read, boxes ticked from it,
+     issue closed, zero repo changes.
+   - Reasoning from the ledger alone routes a fixed defect back through
+     a root-cause investigation that was already done.
 
 2. Route. Defect cards go through `sks-investigate` first (root cause +
    proposal in issue comments settles the ledger; the investigation emits
-   its own summary block). Every card then takes the ladder: one card →
-   `sks-delegate`; independent cards run together → `sks-async`. The gate
-   is on the ISSUE, not in private state: a card routes to the ladder only
-   after its acceptance ledger is settled in the issue's comments. A defect
-   card also needs its root cause and fix decision there. A defect PR opened
-   ahead of that record inverts the order (`sks-issue-refine` settles the
-   ledger, then `sks-dev`).
+   its own summary block). Every card then takes the ladder: one card takes
+   `sks-delegate`; independent cards run together through `sks-async`.
+   The gate is on the ISSUE, not in private state: a card routes to the
+   ladder only after its acceptance ledger is settled in the issue's
+   comments. A defect card also needs its root cause and fix decision
+   there. A defect PR opened ahead of that record inverts the order
+   (`sks-issue-refine` settles the ledger, then `sks-dev`).
 
 3. Run. The unit itself is `sks-dev`'s lifecycle, end to end — this
    skill never re-derives it. Milestone-scoped units: `sks-milestone`.
-   **A jj workspace that reports `The working copy is stale` after a
-   sibling's rebase bumped the operation log is not yours to refresh** —
-   `jj workspace update-stale` there rewrites a checkout another session
-   may be mid-push on. Create the unit's workspace from a checkout that
-   reads fresh instead, prove parentage from the revset (`jj log -r @-`
-   prints the main tip; compare on a fixed prefix, the same width both
-   sides), and leave the stale one for its owner.
-   **Write every non-trivial shell command as a script file before running
-   it.** Inline one-liners break on the tool's own quoting three ways that
-   each cost a round trip: double quotes inside `python3 -c` f-strings, a
-   `$(…)` whose inner command carries a quoted revset, and a jj template
-   with an unquoted `()` (a real bash syntax error, not a wrapper quirk).
-   A `.py` or `.sh` in scratch runs first time; `read_file`-verify the
-   template strings are single-quoted.
-   **A verification script under `set -euo pipefail` must not assert
-   expected-zero with `grep -c`.** `grep -c` exits 1 when the count is 0 —
-   the exact outcome a "want 0" check hopes for — and pipefail turns that
-   into a script death between the check and the next step, so the run
-   aborts on success. Count with `awk '/pattern/{n++} END{print n+0}'`, or
-   append `|| true` to the count line only (a count is a read, never a
-   write, so masking it breaks nothing).
-   **Run long remote operations detached on the remote host, not as a
-   foreground ssh command** — `nohup <cmd> >/tmp/<log> 2>&1 & echo pid=$!`,
-   then poll the pid and log from a later call. The local terminal tool
-   kills a foreground command at its timeout cap, and the ssh session
-   teardown takes the remote child down with it — a store GC or rebuild
-   restarted from zero on every retry.
+   The jj, `gh` and shell rules that bite mid-unit (stale workspaces,
+   branch proofs, masked writes, `gh` field and list quirks, CI state
+   reads) live in `references/toolchain-pitfalls.md`. Read it when a jj/gh
+   command misbehaves mid-loop, and before the first branch or push of a
+   unit.
 
 4. Close the iteration. One status block per iteration: card taken,
    unit outcome, evidence links (PR, issue). Park BLOCKED cards with the
@@ -280,30 +277,27 @@ a stop condition.
 
 ## Durable pull: harness kanban
 
-The loop pulls its next item from the harness kanban board: a durable work
-queue that survives restarts while in-process delegation does not. This is the
-durable multi-agent default alongside the `sks-project`
-board — the existing board mechanism above stays intact; when the harness has
-no kanban, degrade gracefully and keep pulling from it.
+The loop pulls its next item from the harness kanban board — the durable
+work queue that survives restarts; `sks-context` Board substrate owns the
+card lifecycle doctrine. When the harness has no kanban, degrade
+gracefully and keep pulling from the `sks-project` board.
 
-- **Pull.** `kanban_list` and take the highest-priority `ready` card once
-  the admission gate passes on the kanban count; `kanban_show` plus its
-  `kanban_comment` history is the ledger read before
-  the ladder. A card stays in `todo` until every parent reaches `done`, then
-  auto-promotes to `ready`; the gateway dispatcher claims ready cards and
-  spawns the assigned profile in an isolated workspace. Inter-unit
-  dependencies are edges: `kanban_link(parent, child)`.
-- **Run.** The worker receives `HERMES_KANBAN_TASK` pointing at its claimed
-  card. Call `kanban_heartbeat(task)` during long units so the dispatcher
-  knows the worker is alive; write notes that must survive across worker runs
-  with `kanban_comment`.
-- **Close.** `kanban_complete(summary, metadata)` with the evidence —
-  changed_files/findings go in metadata — or `kanban_block(kind=dependency|
-  needs_input|capability|transient, reason)` for a structured stall. A child
-  self-report is not proof: verify the artifacts before completing the card.
-- **Time gates.** An item waiting on a time or an external event goes to
-  `kanban_schedule` — it parks in `scheduled` and resumes on its own — instead
-  of being re-polled on every tick of the loop.
+- **Pull.** `kanban_list` and take the highest-priority `ready` card
+  once the admission gate passes on the kanban count; `kanban_show`
+  plus its `kanban_comment` history is the ledger read before the
+  ladder. A card stays in `todo` until every parent reaches `done`,
+  then auto-promotes to `ready`; the gateway dispatcher claims ready
+  cards and spawns the assigned profile in an isolated workspace.
+  Inter-unit dependencies are edges: `kanban_link(parent, child)`.
+- **Run.** The worker receives `HERMES_KANBAN_TASK` pointing at its
+  claimed card; `kanban_heartbeat` on long units, `kanban_comment` for
+  notes that must survive across worker runs.
+- **Close.** `kanban_complete(summary, metadata)` with the evidence, or
+  `kanban_block(kind, reason)` for a structured stall — a child
+  self-report is not proof.
+- **Time gates.** An item waiting on a time or an external event goes
+  to `kanban_schedule` — it parks in `scheduled` and resumes on its
+  own — instead of being re-polled on every tick of the loop.
 
 ## Stacked work mid-loop
 
@@ -322,153 +316,17 @@ itself.
 
 ## Pitfalls
 
-- **Re-read the plan's writes before applying them.** A plan whose boarding,
-  triage fields and dependency edges were already landed is a no-op: verify
-  with targeted reads, report it as already applied, and start the loop
-  instead of replaying mutations. Replaying a plan into an already-boarded
-  set duplicates writes and can trigger the project board's bulk-mutation gate.
-- **Do not re-derive the lifecycle.** The phase table lives in `sks-dev`;
-  restating it here is the wrapper-skill defect the fold precedent rejects.
-- **A card worked without a clear justification is an open loop.** When the
-  loop already ran a card whose ledger never showed a verdict, a root cause
-  or a decision, the unit is not accepted: report the gap in the status
-  block and route the card to `sks-hypothesis` before any further pull.
-  Rebuilding the justification after the build is the waste the gate
-  exists to prevent.
-- **A parent card whose open criteria already live as sub-issues is an
-  investigation-only iteration.** Record the split in its comments, reset its
-  Status to the phase its ledger supports, then pull the children — opening
-  work on the parent duplicates planned units and strands the children.
-- **A blocked card is parked, never skipped silently.** Skipping loses the
-  blocker; parking records it where the next session finds it. When the board
-  has no BLOCKED column, post the blocker as an issue comment with the failing
-  command and its output, keep the card in its current phase, and stop — never
-  mint a new option on someone else's board.
-- **A mid-loop steer that changes the product is a new unit.** File it,
-  develop it on a stacked branch, and keep any already-approved PR head
-  pinned; appending a new feature to an approved PR silently revokes the
-  approval. The status block then names the new card.
-- **A stop that is really a question wastes the round trip.** Ask once,
-  with the evidence and the card it holds, then wait. Do not re-ask, and
-  do not keep working past an unanswered question that gates the next card.
-- **One status block per iteration, not per phase** — mid-loop chatter is
-  noise; the block closes the iteration.
-- **A card the read shows `Done`/closed is not in flight — report the
-  retraction and treat the invocation as a fresh pull.** The session's own
-  last report names the card as open; a sibling session or a sweep under
-  the shared login can merge its PR and close it between turns, so the
-  carried state is a claim the board read just falsified. State the
-  retraction by name in the status block (`#N read Done; PR merged by
-  <actor> at <time>`), attribute the merge to its actor, and only then
-  pull — continuing a closed card, or stalling on it, both lose the
-  iteration. Read the issue's `state` and the PR's `mergedAt`, never the
-  card's column alone: a merged PR whose card never moved is the
-  stale-card case, not an in-flight one.
-- **An open PR whose diff contradicts the decision the ledger settled is a
-  design stop, not a dev iteration.** Park the card, post the contradiction
-  with both numbers on the issue, and put rewrite-in-place vs replace to
-  the operator — never reconcile it by silently pushing over a PR head you
-  did not cut in this session.
-- **A next-pull proposal is a claim about a card, so it takes a ledger
-  read.** Before naming the next card in a status block, read that card's
-  own comments and `blockedBy`: a prior investigation recorded there makes
-  the "actionable, unblocked" proposal false on arrival. "To do" is a
-  column, not a readiness verdict. Read the ledger of EVERY candidate in
-  the column you pull from in one batch and deselect out loud. **A merged
-  PR or a closed issue under an active card is stale board state: run the
-  verification pass — live probes against the remaining ledger boxes, post
-  the discharge evidence, tick the boxes, flip it to Done — then pull.**
-- **A board whose every open active card sits behind an unanswered gate is
-  a suspend, not an empty board.** Report it as suspended with the gates
-  named one per line — do not re-ask a gate, do not develop on an assumed
-  default.
-- **A column move is not an answer to a gate you posted.** When your own
-  earlier comment gated development on an operator decision, re-read the
-  thread before pulling: the card sitting in the active column proves only
-  that someone moved it. No reply to the named question means the gate
-  stands.
-- **A ledger comment is the loop's write when no card can move.** When the
-  only action a card permits is recording a requalification, write it to
-  the issue and read it back by id — a finding left in the conversation
-  dies with the session. **An iteration closes on the ledger read, not on
-  the artifact** — a card is not advanced because a PR was opened. Never
-  tick a box the artifact merely makes tickable: a criterion that needs
-  Flux to apply the merge is ticked from the live read AFTER the
-  reconcile, with a control beside it (the same column read unfiltered
-  must still list objects, or the empty result is void). Close the issue
-  only when every box is forced by live state; tick the body, read the
-  body back from GitHub, then close. **A criterion that names a field the
-  live object does not have is not tickable — leave it open and record
-  why.** An acceptance line written as `conditions[Ready].status == True`
-  against an object whose condition set is `JobCreated`/`Failed` prints
-  empty, not `True`; ticking it claims a string that is not there. When
-  every other box is forced and the criterion is satisfied in substance,
-  close on the decision's own branch with the unticked box and the real
-  condition set named on the ledger, and tell the operator the criterion
-  needs rewriting — never rewrite an acceptance criterion yourself.
-- **A write that went out without a go-ahead is reported before anything
-  else.** Stop, do not undo it on your own, re-read the remote to state
-  exactly what changed, record it, and put keep-or-revert to the user.
-- **A `BEHIND` PR whose CI fails only on the merge takes a merge commit,
-  not a rebase.** Reproduce locally with `jj new <branch-tip> <main-tip>`
-  (both parents positional) and run the suite on that tree; then fix as a
-  child of the branch tip and push fast-forward.
-- **`jj new --no-edit` leaves `@` on the parent.** After any `--no-edit`,
-  read `@` before reading a file, and `jj edit <child>` before patching.
-  Never wrap jj in `cmd || true` — it hides the exit code and turns a
-  refused push into a silent one.
-- **After `jj commit` + a trailing `jj new`, the landed change is `@-`, not
-  `@`.** A bookmark set to `@` pins the empty child, so `jj git push -b
-  <name>` ships the main tip and `gh pr create` refuses with "No commits
-  between main and <branch>". Set the bookmark to the change's commit id
-  (or `-r @-` when a fresh empty `@` follows it) and re-read `jj log -r
-  <bookmark>` before pushing.
-- **A new branch off main needs three proofs before the first edit.** `git
-  fetch` updates git refs, not jj's view — run `jj git fetch --remote
-  origin --branch main` and use `main`. `jj new <rev>` creates a CHILD of
-  `<rev>`. Then assert the placement from the revset: `jj log -r '@-'`
-  must print the main tip (compare on one fixed prefix width), and
-  `@ & ::<other-open-branch-tip>` must be empty. Create the bookmark only
-  after both pass.
-  - **Never trust a scratch checkout by directory name.** A dir named
-    `<repo>` may be a worktree whose `origin` is another repo, a different
-    branch, or a stale tip: verify `git remote -v` points at the expected
-    repo before any fetch or local check in it. When reusing a checkout
-    for a PR head: `git fetch origin pull/<N>/head` then checkout
-    `FETCH_HEAD^{commit}`. A mislabeled dir burns the fetch plus every
-    `rev-parse` that follows — a fresh `git clone --depth 1` is one call.
-- **Never `|| true` a write command.** A masked `gh pr comment` that was
-  meant as a probe posted a real comment; the exit it hid was the one that
-  would have stopped it. Mask only reads; a write runs bare and its output
-  is read.
-- **`gh pr list --json body` hangs on a large repo.** Body text in a list
-  query is the slow path and took a tool call past its ceiling; list with
-  `number,headRefName,isDraft,updatedAt` and read the one body you need by
-  `gh api repos/<o>/<r>/pulls/<N>`.
-- **`gh pr view --json` has no `merged` field** — it is `mergedAt` (and
-  REST `pulls/<N>` has `merged`); the field list is in the error, read it
-  once.
-- **A go-ahead on a gate binds to the option you recommended, not to the
-  cheapest one.** When the gate named options with a recommendation and
-  the user says `go`, execute the recommended path whole (every part of
-  it) and state which option you took in the status block; a bare `go` on
-  an unstated default is a write the user has not chosen. When the gates
-  were presented as one batch choice table (numbered rows, each with a
-  recommendation), a bare approval ratifies EVERY row: post every verdict
-  comment, run every approved live op, apply every admin batch —
-  re-reading each ledger for a mid-table change before its write, but
-  never re-asking per row.
-- **A CI wait loop's own regex is not a verdict — the state string is.**
-  Counting `pass` lines as "pending" prints `PENDING=9` beside a green
-  run; read `mergeStateStatus` and the per-check states, and treat a loop
-  counter as a hint only.
-- **Project numbers collide across orgs.** Two orgs can both have a
-  project number 4 that are entirely different boards, and the pull script
-  prints a plausible `cards: N / total M` for either. Before trusting a
-  pull, verify the board's `projectV2 id` + title against the board the
-  session recorded — the first cards of the output already give it away
-  (every card in one unrelated repo is a different board, not an empty
-  one).
+Loop discipline: one status block per iteration, not per phase; a stop
+that is really a question — ask once with the evidence and the card it
+holds, then wait; never re-derive the lifecycle, `sks-dev` owns it. A
+go-ahead on a gate binds to the option you recommended, not the cheapest
+one. A jj or `gh` command that misbehaves mid-loop: read
+`references/toolchain-pitfalls.md` before improvising around it.
+
+Board, gate, and ledger failure modes — stale cards, parked gates,
+retracted pulls, column moves that answer nothing, scratch checkouts,
+project-number collisions: read `references/board-pitfalls.md` before
+improvising around one.
 
 ## Verification
 
@@ -479,11 +337,11 @@ gh pr view <PR> -R <org>/<repo> --json state,url -q '"\(.state) \(.url)"'
 ```
 
 Done when: every pulled card is landed, parked BLOCKED with rationale,
-carried as a stacked unit, refused by the admission gate with the card left
-in place, or the budget expired with the standing report stating which.
-For cards worked from the kanban board, `kanban_show` each one
-and verify its completion metadata against the real artifacts before
-`kanban_complete` — a child self-report is not proof.
+carried as a stacked unit, refused by the admission gate with the card
+left in place, or the budget expired with the standing report
+stating which. For cards worked from the kanban board, apply the Close
+rule in Durable pull: verify the completion metadata against the real
+artifacts before `kanban_complete`.
 
 ## See also
 
@@ -497,9 +355,6 @@ and verify its completion metadata against the real artifacts before
 - `sks-investigate` — defect routing before the ladder.
 - `sks-milestone` / `sks-release` — milestone close and the release cut at
   milestone end.
-- Harness kanban primitives — the durable multi-agent queue the loop pulls
-  from (`kanban_list` / `kanban_complete` / `kanban_schedule`); the board
-  survives restarts, in-process delegation does not.
 
 ## Cleanup
 
@@ -518,7 +373,8 @@ garbage, whatever its name suggests.
 Probe scripts and scratch checkouts live in the session scratch
 dir. Remove the ones this iteration created once their verdict
 is recorded. Never trust a scratch checkout by directory name
-when deciding it is yours to delete — confirm from content.
+when deciding it is yours to delete — confirm from content (the
+scratch-checkout rule in Pitfalls).
 Commits the loop created are deliverables, not cleanup: they
 leave through the normal landing path or not at all.
 

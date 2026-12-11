@@ -6,6 +6,7 @@
 - [Body envelopes](#body-envelopes)
 - [Head-branch immutability and re-pointing](#head-branch-immutability-and-re-pointing)
 - [Inline review comments (PR #2807)](#inline-review-comments-pr-2807)
+- [Web diff padding and the 422 commits lag](#web-diff-padding-and-the-422-commits-lag)
 The installed `gh` (≥ 2.0) rejects some flags the online docs imply exist —
 and some failures are silent or misleading. Verified on this machine.
 
@@ -156,3 +157,14 @@ your own pull request"` when the gh account authored the PR. Fallback:
 body (`**bloquant**`/`**important**`/`**nit**`). Verify anchors on the
 PULL-level endpoint (`pulls/<n>/comments`) — the reviews-list endpoint
 omits `line`/`side`.
+
+## Web diff padding and the 422 commits lag
+
+GitHub's web diff pads file context — never size a PR from it. Re-measure
+with `gh pr view <n> --json files` / `jj diff -r <branch> --git --stat`.
+Narrow title + large stat = scope-creep check against `main@origin`.
+
+A commits endpoint that 422s with `files: null` right after a push is
+read-after-write lag, not a bad push — the compare endpoint is consistent:
+`gh api "repos/<org>/<repo>/compare/<base>...<head>" --jq
+'.files[].filename'`.

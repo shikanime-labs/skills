@@ -9,6 +9,7 @@
 - [`jj squash` into an immutable branch](#jj-squash-into-an-immutable-branch)
 - [jj working-copy → bookmark mismatch after squash-abandon](#jj-working-copy--bookmark-mismatch-after-squash-abandon)
 - [Recovering working-copy state after `jj abandon`](#recovering-working-copy-state-after-jj-abandon)
+- [Pre-existing defects found mid-unit](#pre-existing-defects-found-mid-unit)
 - [GitHub additions count is real — never call it "context"](#github-additions-count-is-real--never-call-it-context)
 - [Bash aliases in prose (`$K`, `jj`, etc.)](#bash-aliases-in-prose-k-jj-etc)
 - [Recovering from missing CLI tools (brew on macOS)](#recovering-from-missing-cli-tools-brew-on-macos)
@@ -262,3 +263,23 @@ patches:
 
 (This is distinct from a single `patches:` entry in other files; the pitfall
 is app overlays where routing and networking patches coexist.)
+
+## Pre-existing defects found mid-unit
+
+Implementation sometimes reveals a defect that predates the unit (broken
+anchor, dead reference, wrong command). The unit never absorbs it silently
+and never works around it:
+
+1. File an upstream issue (`sks-issue`) with the evidence.
+2. Fix it as its own stacked link (`sks-delegate` → `sks-pr`) — same stack
+   as the current unit when the unit depends on it, otherwise the next link
+   off `main`; never a hidden hunk inside the current PR's diff.
+3. Do not leave it behind: an issue recorded without the stacked fix is an
+   open loop, not a disposition.
+
+A correction to a pushed PR is a **child commit**, never a rewrite — the
+pushed head already carries green checks and a review request. Same PR,
+same bookmark, fast-forward push (`jj bookmark move <b> --to @` → `jj git
+push --bookmark <b>`). Restoring a wrongly-deleted hunk in that child is
+`jj restore --from <base> --to @ <file>`; name the file — a bare `.` resets
+the whole tree (`references/jj-recovery.md`).

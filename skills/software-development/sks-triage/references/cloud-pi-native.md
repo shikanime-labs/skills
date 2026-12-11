@@ -59,6 +59,7 @@ still apply.
   the write-permission probe already returns `has_projects` and `parent`
   — no second call needed. On a `has_projects: false` mirror the project
   outputs degrade to reported skips (the generic exemption resumes) and
-  the French artifact-language rule still applies. Upstream cpn repos
-  probe `triage: false` for the operator — the whole upstream sweep is a
-  blocked report (`references/write-permissions.md`).
+  the French artifact-language rule still applies. Upstream
+  cloud-pi-native repos probe `triage: false` for the operator — the
+  whole upstream sweep is a blocked report
+  (`references/write-permissions.md`).

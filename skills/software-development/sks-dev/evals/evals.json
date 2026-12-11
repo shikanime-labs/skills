@@ -28,7 +28,7 @@
         "Body contains at least one '##' heading",
         "Body requires 'jj bookmark track \u003cbranch\u003e --remote=origin' before push",
         "Body says to push working branches to 'origin' the org repo",
-        "Body notes jj does not auto-track bookmarks"
+        "Body contains 'jj does not auto-track bookmarks'"
       ]
     },
     {

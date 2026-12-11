@@ -4,7 +4,7 @@ description:
   "Use when creating, editing, or auditing Hermes cron jobs: job naming,
   prompt shape, the producer contract, toolsets, continuity, idempotency
   keys, and one-shot cleanup."
-version: 0.3.1
+version: 0.3.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -43,7 +43,7 @@ Don't use for: kube CronJobs in the cluster — that surface belongs to
 the manifests tooling; a cron sweep may audit it as a unit, but each
 world keeps its own store and tooling. Running the fleet audit sweep
 is also not this skill: `sks-sweep` owns the sweep recipe and routes
-cron fleet drift via its `references/cron-fleet.md`.
+cron fleet drift via `sks-sweep` `references/cron-fleet.md`.
 
 ## The Store and the Tool
 

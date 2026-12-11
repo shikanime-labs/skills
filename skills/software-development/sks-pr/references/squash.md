@@ -4,6 +4,7 @@
 
 - [Squash + author/sign a finalized PR commit](#squash--authorsign-a-finalized-pr-commit)
 - [Pitfalls](#pitfalls)
+
 Load from `SKILL.md` before squashing a finalized PR branch, or when
 diagnosing a squash / rebase / force-push failure. Covers finalizing a PR's
 commit and the gotchas that recur when squashing / rebase / force-pushing.
@@ -82,9 +83,10 @@ duplicate/self trailers into the merged commit (same risk as `sks-commit`):
 - One subject + one coherent body + exactly the trailers the repo wants:
   required co-author/Signed-off-by/Change-Id trailers per repo policy (see
   `references/shikanime.md`) — never duplicate, never self-co-author.
-- When landing via `gh pr merge --squash`, ALWAYS pass the final message
-  explicitly with `-m` (subject) and `-m` (body + trailers). Never rely on
-  GitHub auto-concatenation of branch commit messages.
+- When landing via `gh pr merge --squash`, pass the final message
+  explicitly: `-t` (subject) and `-F <file>` (body + trailers). `-m` is
+  the `--merge` strategy flag on current `gh` (2.106), not a message flag.
+  Never rely on GitHub auto-concatenation of branch commit messages.
 
 ### D. Git-based squash / split / force-push (doc repos are plain git, not jj)
 
@@ -102,7 +104,7 @@ git merge-base --is-ancestor \
   $(git rev-parse <oldest-pr-commit>^) origin/main
 ```
 
-→ if NO, the branch predates current main; use
+If NO, the branch predates current main; use
 `git rebase --onto origin/main <true-base> <branch>` instead of reset-soft.
 
 - **Recover before pushing**: if you staged wrong state,
@@ -145,39 +147,28 @@ Get `<known-remote-sha>` from `git ls-remote origin refs/heads/<branch>`.
 
 ## Pitfalls
 
-- Assuming one repo's rules apply everywhere → false enforcement (e.g. forcing
-  conventional commits where there's no commitlint).
-- Non-conventional commit on a commitlint repo → `commit-msg` hook rejects
-  locally.
-- Pushing to `main` → branch protection rejects; use a feature/`hotfix/*`
-  branch.
-- Pre-push Husky runs tests on repos that have it; an untested push fails before
-  GitHub.
+- Assuming one repo's rules apply everywhere gives false enforcement (e.g.
+  forcing conventional commits where there's no commitlint).
+- A non-conventional commit on a commitlint repo is rejected locally by the
+  `commit-msg` hook.
+- Pushing to `main` is rejected by branch protection; use a
+  feature/`hotfix/*` branch.
+- Pre-push Husky runs tests on repos that have it; an untested push fails
+  before GitHub.
 - Self-merge may be blocked; a separate review is mandatory where protected.
 - PR with no linked issue violates the issue-first norm.
 - **Verify the linked issue actually matches the PR's code change.** A PR's
-  linkage can point at an unrelated issue. Search the code (`jj file annotate`,
-  `jj show <commit>`) and the commit for the actual intent, and link the
-  _correct_ issue (or create one).
-- **Doc repos may REQUIRE a `doc:` commit prefix** while the PR _title_ is
+  linkage can point at an unrelated issue. Search the code (`jj file
+  annotate`, `jj show <commit>`) and the commit for the actual intent, and
+  link the *correct* issue (or create one).
+- **Doc repos may REQUIRE a `doc:` commit prefix** while the PR *title* is
   conventional — probe the repo, don't assume one shape covers both.
-- **`reset --soft origin/main` after main advanced** stages spurious reverts.
-  Find the true base — parent of the oldest PR commit — and use
-  `git rebase --onto origin/main <true-base> <branch>` instead.
-- **`--force-with-lease` "stale info"** → local tracking ref is stale.
-  `git fetch origin <branch>` then pin:
+- **Duplicate issues**: when a PR links a newer issue that duplicates an
+  older one, relink the PR to the OLDER canonical issue
+  (`gh pr edit ... --body-file`) and close the newer with
+  `gh issue close <dup> --reason duplicate --comment "duplicate of
+  #<canon>"`.
 
-```bash
-git push --force-with-lease=refs/heads/<branch>:<known-remote-sha> \
-  origin <branch>
-```
-
-(sha from `git ls-remote`).
-
-- **`gh pr view --json commits` lags after force-push** (eventual consistency).
-  Verify the branch tip with `git ls-remote origin refs/heads/<branch>` — it
-  must equal your local HEAD.
-- **Duplicate issues**: when a PR links a newer issue that duplicates an older
-  one, relink the PR to the OLDER canonical issue (`gh pr edit ... --body-file`)
-  and close the newer with
-  `gh issue close <dup> --reason duplicate --comment "duplicate of #<canon>"`.
+The git recovery pitfalls (`reset --soft origin/main` after main advanced,
+`--force-with-lease` "stale info", `gh pr view --json commits` lagging
+after a force-push) are in section D above; they are not restated here.

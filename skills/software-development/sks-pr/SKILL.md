@@ -1,10 +1,9 @@
 ---
 name: sks-pr
 description:
-  "Use when opening a PR in a target-org repo: push to origin,
-  --head branch, plain-English title, issue linkage, parity with commit,
-  pre-submit isolation gate, no verification-only PRs, opens as a draft."
-version: 0.3.2
+  "Use when opening a PR in a target-org repo: push to origin, bare --head,
+  plain-English title, issue linkage, isolation gate, opens as a draft."
+version: 0.3.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -79,7 +78,7 @@ fork. Where the local clone path and the gh remote disagree on owner spelling
 - `gh` authenticated; active identity is a collaborator with push right. Do NOT
   `gh auth switch`; push to `origin` directly — `sks-sudo` owns identity
   switches when one is genuinely required.
-- Linked issue exists and is triaged (entry gates owned by `sks-issue` →
+- Linked issue exists and is triaged (entry gates owned by `sks-issue`, then
   `sks-triage`; an untriaged issue routes there before this skill
   proceeds); verify it matches the change
   (`jj file annotate` / `jj show <commit>` if unsure).
@@ -94,7 +93,9 @@ Title parity with the commit subject, body headings, reviewer
 fill-empty, draft policy, and repo-class adaptation (semantic-release,
 templates, queue-enforced repos) are tabulated in
 `references/pr-conventions.md` - read before authoring the PR body;
-the repo's own conventions win where they diverge.
+the repo's own conventions win where they diverge. No template at either
+location: use the fallback shape from
+`sks-edit` (`references/github-text.md`, Fallback Body Shapes).
 
 ## Procedure
 
@@ -140,45 +141,21 @@ jj rebase -d main
   — re-sign with `jj sign -r @` and re-point the bookmark
   (`jj bookmark set <branch> -r @`) before pushing (see `sks-dev`).
 - Any rewrite of an already-pushed commit (rebase, `jj describe`, squash)
-  leaves the bookmark on the OLD commit; a bare `jj git push -b <branch>`
-  then reports `Nothing changed` while the PR head stays stale. Always
-  `jj bookmark set <branch> --allow-backwards -r @` before the push, then
-  read the remote head back through the API, not `git ls-remote` (a
-  jj-native clone has no git remote). Before the amend, confirm the live
-  PR head still equals the commit you are rewriting — compare the PUSHED
-  commit, never `@` (the working copy is always one describe ahead). When
-  the live head has MOVED, another session is writing this branch: stop,
-  read the new head through the API (author, subject, files, parent)
-  before any write, then layer your change ON TOP of it (`jj git fetch` →
-  `jj new <branch>@origin` → edit → describe → push as a forward move).
-  Never rewrite, amend, or force-push a branch another session is pushing
-  to; a forward commit costs one extra squash and keeps their work intact.
-  When the moved head already delivers the same intent as your local
-  unpushed fix (read its author, subject, and files first), DROP yours
-  instead of stacking — pushing a duplicate lands two commits for one
-  change and costs a review round to untangle.
-  Same subject and author-date but a different sha means they rebased the
-  stack — `jj rebase -r <your-change> -d <branch>@origin` re-seats your
-  commit on the rebased head without redoing it. A same-sha guard on every
-  push (`gh api .../git/ref/heads/<branch>` equals your parent) is what
-  catches the move; check it immediately before the push, not once at the
-  start of the edit.
-- **A correction that reverses a design rests on a premise — test the
-  premise before undoing the work.** "It is random like X, so drop the
-  guard" is a claim about how an identifier is built, not a fact. Read the
-  mint site (grep the FUNCTION that composes the id, not the literal
-  prefix — ids are assembled at runtime) and measure against the live
-  store (version nibble, duplicate count, time ordering) before reverting.
-  Report the evidence with the revert either way: a reverted guard that
-  was load-bearing is worse than a push that waits one turn. When the
-  premise is only partially true, surface the choice to the operator
-  instead of picking — "park it" is a legitimate outcome and means: close,
-  do not merge, and restore every backport to `main`.
+  leaves the bookmark on the OLD commit and a bare push then reports
+  `Nothing changed` while the PR head stays stale. Read
+  `references/jj-push.md` before force-pushing a rewritten branch: the
+  bookmark reset, the stale-head read-back, the same-sha guard, and the
+  stop for a head another session has moved.
+- A correction that reverses a design rests on a premise: test the premise
+  before undoing the work, and report the evidence with the revert either
+  way. `sks-investigate` owns hypothesis testing; probe recipes are in
+  `sks-issue-refine` `references/premise-probes.md`.
 
 ### 2b. Duplicate / stack check (MANDATORY before `gh pr create`)
 
-Run BOTH PR-template probes before drafting any body, not after the first
-push — the repo-local probe alone misses an org-level template, and a PR
+Run BOTH PR-template probes before writing any body (drafting before the
+probe returns is the miss), not after the first push — the repo-local probe
+alone misses an org-level template, and a PR
 opened in the fallback shape has to be reshaped after the fact:
 
 ```bash
@@ -188,9 +165,10 @@ gh api repos/$ORG/.github/contents/.github --jq '.[].name' 2>/dev/null \
   | grep -i pull_request_template || echo "no org template"
 ```
 
-Org template present → its headings win verbatim, even when recent merged
-PRs in that repo used a different shape (they predate it or skipped it). Probe
-template exists → reshape with `gh pr edit --body-file` before reporting done.
+When an org template is present its headings win verbatim, even when recent
+merged PRs in that repo used a different shape (they predate it or skipped
+it). When a template exists, reshape with `gh pr edit --body-file` before
+reporting done.
 
 Same bar as `sks-issue` step 0, on the PR side. Search open AND recently-closed
 (~30d) PRs by title keywords before opening ANY new PR:
@@ -224,9 +202,10 @@ jj bookmark track <branch> --remote=origin
 jj git push --remote origin
 gh pr create --repo "$ORG/<repo>" --base main --head "$branch" \
   --title "TITLE" --body-file <body-file>   # body: queried template or
-                                            # fallback shape; issue link =
-                                            # Development metadata added at
-                                            # triage, not a body line
+                                            # the fallback shape from
+                                            # sks-edit; issue link =
+                                            # Development metadata added
+                                            # at triage, not a body line
 ```
 
 Always pass `--head` explicitly: without it `gh pr create` can abort with
@@ -316,14 +295,18 @@ shape.
 
 - **Protected `main`** (repos listed in `references/shikanime.md`): a
   separate approving review may be mandatory; don't self-merge if blocked.
-- **Merging**: on self-approval-blocked repos, use
-  `gh pr merge --squash --admin -b "<clean body>"` (admin required; no `-m` on
-  current `gh` — pass body via `-b`, see `sks-land`). Land with the merge
-  body, never an empty `-b`: the required merge trailer goes in that
-  body (rule and body-shape conventions in `references/shikanime.md`),
-  and a merge body missing the trailer fails the repo's AGENTS
-  enforcement after landing, which is not fixable in place. Other repos:
-  merge per allowed strategy once green + reviewed.
+- **Merging**: `sks-land` owns the merge recipes and gates — read it before
+  any merge. The one inline default, for a self-approval-blocked repo
+  (`references/shikanime.md`): the operator's verbal `lgtm` authorizes an
+  APPROVED review from the account that is NOT the PR author; read back
+  `reviewDecision == APPROVED`, then merge pinned with
+  `gh pr merge --squash --match-head-commit <sha> -F <merge-body>`.
+  `--admin` never satisfies a code-owner review. Land with the merge body,
+  never an empty one: the required merge trailer goes in that body (rule
+  and body-shape conventions in `references/shikanime.md`), and a merge
+  body missing the trailer fails the repo's AGENTS enforcement after
+  landing, which is not fixable in place. Other repos: merge per allowed
+  strategy once green + reviewed.
 - **CODEOWNERS-gated repos** (`machines`, `knix`): agent merges are
   blocked from every direction and `--admin` does NOT bypass — read
   `references/landing-protections.md` before attempting any merge
@@ -371,38 +354,6 @@ untriaged — run `sks-triage` before reporting done.
   way the symlink did ( landed exactly this way in shikanime-labs/machines
   #1705; cleanup in #1709).
 
-- **A push dismissed the approving review, and CI had not run on the new
-  head.** Every push to a protected branch voids the pinned approval
-  (`dismiss_stale_reviews_on_push`) and the new head starts with no CI
-  result. After the push: re-approve pinned to the NEW head from the
-  non-pusher identity, kill any watcher polling the old head (it would
-  report a stale green), arm a fresh one, and merge only on a green that
-  names the new head. `mergeStateStatus=UNSTABLE` is pending CI, not a
-  defect; `reviewDecision` lags GitHub's recomputation by one read — the
-  reviews list (`.../pulls/N/reviews`) is the truth.
-
-- **`gh pr merge` refuses a DRAFT with "Pull Request is still a draft
-  (mergePullRequest)", and gh prints the base-policy line ("base branch
-  policy prohibits the merge") for ANY non-mergeable state.** Read
-  `isDraft` and `mergeStateStatus` in the same pre-merge read as
-  `state,mergedAt,headRefOid` before choosing a strategy: `--admin` does
-  NOT bypass draft state (the refusal sits at the GraphQL layer), so the
-  retry-with---admin reflex is wasted on a draft — `gh pr ready` first,
-  then re-read CI, because the ready flip triggers the workflows that
-  skip drafts and a green verdict must name the new run.
-
-- **A CI→merge watcher loop can exhaust the shared login's REST budget and
-  then read its own 403s as CI failures.** A check-run poll every 60s costs
-  ~120 calls/hour against the same 5000/hour budget the session's writes
-  share; when the cap hits mid-wait, the API error JSON flows into the
-  guard and `jq 'select(.conclusion == "failure")'` coerces the error
-  object truthy — the watcher aborts a green PR "with failures" that never
-  ran. Export `GH_TOKEN="$(gh auth token --user <other-account>)"` at
-  watcher start (separate budget), make every query in the loop
-  failure-safe (`2>/dev/null || echo pending`, `pending` = keep waiting),
-  and never let one jq feed both the nonterminal and the failure verdict.
-  On a 403, read `gh api rate_limit` for the reset instead of guessing.
-
 - **Fetch the issue node id for THIS unit — never reuse one from the last.**
   The `addCloseIssueReferences` mutation takes an opaque `I_…` node id, and
   a node id carried over from a previous unit links the new PR to the old
@@ -427,13 +378,6 @@ untriaged — run `sks-triage` before reporting done.
   and make the cleanup diff pure deletions when removing them after the
   fact.
 
-- A branch delete that 403s on the GitHub secondary rate limit is
-  deferred work, not a retry loop — immediate retries deepen the limit
-  (the merge itself usually still succeeds); schedule a one-shot cron
-  carrying the HTTPS_PROXY requirement + the
-  `gh api -X DELETE .../git/refs/heads/<branch>` command, deliver
-  locally, and verify removal next session.
-
 - **A user-pushed branch may be invisible to local clones**: fleet clones
   use a main-only fetch refspec, so `git fetch origin` never shows
   feature branches and an empty `git log origin/main..origin/<branch>`
@@ -442,14 +386,11 @@ untriaged — run `sks-triage` before reporting done.
   per candidate repo, then `git fetch origin <branch>` and work off
   `FETCH_HEAD`.
 
-- `gh pr merge` failure text sits at the TOP of the output — the
-  GraphQL error precedes the trailing `Learn about ...` help hints, so a
-  tail-truncated read shows only boilerplate while the merge silently
-  did not happen (exit code 0 does not prove landing). Read with `head`,
-  and confirm every merge with a follow-up
-  `gh pr view --json state,mergeCommit`.
-
 ## Repo-specific notes
+
+Read `references/merge-pitfalls.md` when a merge attempt fails: the
+dismissed-approval, draft-refusal, watcher rate-limit, branch-delete 403,
+and merge-failure-text pitfalls.
 
 Read `references/cloud-pi-native.md` when opening a PR in a
 cloud-pi-native repo (origin-only pushes, French title/body, `Refs` block).

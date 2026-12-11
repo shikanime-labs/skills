@@ -97,7 +97,7 @@
     },
     {
       "name": "sks-gc",
-      "description": "Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, and stale merged branches on GitHub remotes.",
+      "description": "Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, stale merged branches, and the branch-cleanup cron on automata.",
       "path": "skills/autonomous-ai-agents/sks-gc"
     },
     {
@@ -157,7 +157,7 @@
     },
     {
       "name": "sks-pr",
-      "description": "Use when opening a PR in a target-org repo: push to origin, --head org:branch, plain-English title, issue linkage, parity with commit.",
+      "description": "Use when opening a PR in a target-org repo: push to origin, bare --head, plain-English title, issue linkage, isolation gate, opens as a draft.",
       "path": "skills/software-development/sks-pr"
     },
     {
