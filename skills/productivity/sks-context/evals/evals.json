@@ -239,6 +239,17 @@
         "Body states skill bodies stay harness-neutral",
         "'references/autoclaw.md'"
       ]
+    },
+    {
+      "id": "hermes-media-screen",
+      "expected_output": "Routes the visual surface to references/hermes.md: vision_analyze loads images into the conversation, and the Agent Screen is installed but must be started after each boot.",
+      "files": [],
+      "prompt": "Can you look at this screenshot? And is the agent desktop usable on this host?",
+      "assertions": [
+        "Body routes Hermes harness facts to 'references/hermes.md'",
+        "references/hermes.md states 'vision_analyze' loads an image into the conversation",
+        "references/hermes.md states the Agent Screen does not autostart and must be started after each boot"
+      ]
     }
   ],
   "skill_name": "sks-context"

@@ -4,7 +4,7 @@ description:
   "Use when working in a target org's repos or operating the agent harness
   (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment
   facts, and harness references."
-version: 0.3.0
+version: 0.3.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -172,7 +172,8 @@ delegation, scheduler, operator surface). Each harness's concrete
 mapping loads on demand:
 
 - When running under the Hermes harness, read `references/hermes.md` for
-  the execution-ledger toolset and the board primitives.
+  the execution-ledger toolset, the board primitives, and the media and
+  screen surface.
 - When running under Mistral Vibe, read `references/vibe.md` for skill
   discovery, the config and env surface, Desktop-vs-CLI differences,
   plugins, and this catalog's resync routes.
