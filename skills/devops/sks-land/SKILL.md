@@ -93,7 +93,7 @@ Track the landing in the execution ledger: one entry per landing gate, marked
 complete only when the gate's check has passed on the current head and been read
 back, and marked skipped with a reason when the gate does not apply — the ledger
 is the execution record; status prose only reports outcomes. When running under
-the Hermes harness, read `references/harness.md` for the ledger toolset.
+the Hermes harness, read `sks-context` for the ledger toolset.
 
 ## Merge
 
@@ -319,7 +319,7 @@ claim, not a
 ### Close the board card
 
 When the harness carries a work board, the unit's card lands with the
-PR. When running under the Hermes harness, read `references/harness.md`
+PR. When running under the Hermes harness, read `sks-context`
 for the card close/hold primitives. After the merge and the deliberate
 issue close above, close the card with verified state — a worker
 self-report is never proof — or hold it while landing is blocked
@@ -375,7 +375,7 @@ close/reopen kick, branch-delete lag:
       Target-date slip recorded if `mergedAt` ran past plan; epic surfaced
       when its last child closed.
 - [ ] Board card closed (metadata: PR url, commit, verification evidence)
-      or held while landing is blocked — primitives in `references/harness.md`
+      or held while landing is blocked — primitives in `sks-context`
       under the Hermes harness; no-op recorded when the harness has no board.
 - [ ] User accepted the deployed change (manual acceptance gate, post-merge
       step 2) — merge alone is not the end state. A comin-deployed change
@@ -401,7 +401,10 @@ repo: the Gate 5 flip, the SonarQube gate, the French post-merge rationale.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first.
+- `sks-context` — environment and harness facts, tool choice; read it
+  first. When running under the Hermes harness, read `sks-context`
+  `references/hermes.md` for the harness primitives (execution ledger,
+  board/kanban, delegation, CLI).
 - `sks-investigate` — root-cause research before any fix.
 - `sks-commit`, `sks-pr` — the conventions Gate 5 enforces before merge.
 - `sks-pr-ready` — the draft→ready flip that precedes the human approval.
