@@ -1,28 +1,10 @@
----
-name: frontend-design
-description:
-  "Use when building new UI or reshaping an existing one and the design needs a distinctive, intentional direction in palette, typography, or layout rather than templated defaults."
-version: 0.1.0
-author: Anthropic
-license: Apache-2.0
-metadata:
-  hermes:
-    tags:
-      - design
-      - ui
-      - ux
-      - frontend
-      - visual
-    related_skills:
-      - sks-design
-      - sks-dev
-platforms:
-  - linux
-  - macos
-  - windows
----
+# Direction
 
-# Frontend Design
+Vendored from `skills/frontend-design/SKILL.md` in `anthropics/skills`,
+Copyright Anthropic, Apache-2.0; the license text sits in `LICENSE.txt`
+beside this skill's `SKILL.md`. The prose is verbatim, reflowed to 80
+columns. `c82f95bc9d46711013adb11f692bcd915f559ce0` is the copied snapshot;
+the skill was last touched by `41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f`.
 
 Approach this as the design lead at a design studio known for giving every
 client a distinct visual identity that is not mistaken for anyone else's. This

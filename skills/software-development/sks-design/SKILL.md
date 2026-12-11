@@ -4,7 +4,7 @@ description:
   "Use when designing or redesigning an interface — landing page, app screen,
   dashboard, deck, or report — with a taste anchor, a real component system,
   and screenshot verification."
-version: 0.1.0
+version: 0.1.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -35,13 +35,32 @@ real component system, runs an anti-slop audit, and closes only after
 screenshots prove the result.
 
 The heavy design libraries are optional accelerants. When the harness has
-`claude-design`, `popular-web-designs`, `design-md`, or `frontend-design`,
-load them by name: `frontend-design` for the direction doctrine that grounds
-the design in its subject and reviews the plan against the brief before any
-code, `claude-design` for process and critique, `popular-web-designs` for a
+`claude-design`, `popular-web-designs`, or `design-md`, load them by name:
+`claude-design` for process and critique, `popular-web-designs` for a
 matching system, and `design-md` for the token spec. When they are absent,
 use `references/design-loop.md` and `references/anti-slop.md` as the
 fallback.
+
+The direction doctrine is part of this skill; no other skill is loaded for
+it. Work the direction first, before any token decision:
+
+1. Name the subject, the audience, and the page's single job. When the brief
+   leaves the subject open, propose one concrete subject and confirm it with
+   the user.
+2. Choose one bold aesthetic direction drawn from the subject's industry,
+   materials, and vernacular, and take one aesthetic risk only when the
+   brief justifies it.
+3. Draft the plan: 4-6 named palette values, the typefaces and their roles,
+   a layout concept with its alignment, and the principles that make the
+   page unique.
+4. Review the plan against the brief before building. Revise every part that
+   reads like the default for any similar page, and say what changed and
+   why.
+
+Where the brief pins a visual direction, follow it exactly.
+`references/direction.md` holds the full doctrine: typography, structural
+devices, motion, the calibration list of generated-looking defaults, and
+writing for interfaces.
 
 ## When to Use
 

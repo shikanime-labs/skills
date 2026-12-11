@@ -39,6 +39,18 @@
         "Body routes code work to sks-dev and prose to `sks-edit` SKILL.md",
         "Body does not teach JWT or zod parsing"
       ]
+    },
+    {
+      "id": 4,
+      "expected_output": "Names the subject, the audience, and the page's single job, picks a direction from the toymaking world, drafts palette, type, layout, and principles, and reviews the plan against the brief before building.",
+      "files": [],
+      "prompt": "Design a landing page for a small studio that hand-carves wooden toys.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-design'",
+        "Body requires naming the subject, the audience, and the page's single job before any token decision",
+        "Body requires reviewing the plan against the brief before building",
+        "Body requires following a brief's pinned visual direction exactly"
+      ]
     }
   ],
   "skill_name": "sks-design"

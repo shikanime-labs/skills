@@ -134,7 +134,6 @@ Operates on code: authoring families, the local loop, the GitHub review loop.
 
 | Skill | Description |
 | --- | --- |
-| `frontend-design` | Use when building new UI or reshaping an existing one and the design needs a distinctive, intentional direction in palette, typography, or layout rather than templated defaults. |
 | `sks-comment` | Use when reading, writing, updating, or moderating comments on issues, PRs, or discussions: cross-surface extraction, the directed-value bar, the look-back loop, and update/rectification routing. |
 | `sks-commit` | Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks (gitlint, DCO) win. |
 | `sks-converge` | Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing. |
