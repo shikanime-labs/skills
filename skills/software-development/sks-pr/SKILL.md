@@ -3,7 +3,7 @@ name: sks-pr
 description:
   "Use when opening a PR in a target-org repo: push to origin, bare --head,
   plain-English title, issue linkage, isolation gate, opens as a draft."
-version: 0.3.3
+version: 0.3.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -212,6 +212,9 @@ Always pass `--head` explicitly: without it `gh pr create` can abort with
 "you must first push the current branch" right after a successful push —
 on a brand-new branch or a `--repo`-addressed repo gh cannot infer the
 head; pass `--head <branch>` instead of re-pushing.
+
+`sks-context` ships `scripts/push.py`, which runs this sequence for a jj
+workspace under the `gh` account that `--push-as` names.
 
 PRs assign no reviewer at opening: the repo's CODEOWNERS auto-requests
 the owners. Only `sks-triage` requests a reviewer, and only when the
