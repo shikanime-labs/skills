@@ -1,0 +1,45 @@
+{
+  "evals": [
+    {
+      "id": "bump-staleness",
+      "expected_output": "Read live state and existing reviews first; never post a duplicate review on a head that already carries one.",
+      "prompt": "The webhook fired again for PR #7; you reviewed this exact head an hour ago.",
+      "assertions": [
+        "'a dismissed review does not count as coverage'",
+        "'re-review-head-movement.md'",
+        "'re-verified / fixed / still standing / new'"
+      ]
+    },
+    {
+      "id": "lock-is-evidence",
+      "expected_output": "Verify the body's CVE claim against every resolved copy in the lock, not the prose.",
+      "prompt": "The PR body says it fixes CVE-2024-1234. The lockfile diff is 4000 lines. Trust the body?",
+      "assertions": [
+        "'the lock is evidence to verify against, not prose to read line-by-line'",
+        "'first_patched_version'",
+        "'never trust'"
+      ]
+    },
+    {
+      "id": "already-applied-noop",
+      "expected_output": "Compare head lock against main's lock byte-for-byte; a content no-op is reported, not reviewed as fresh.",
+      "prompt": "This lockFileMaintenance PR looks stale. Is there anything to review?",
+      "assertions": [
+        "'byte-for-byte'",
+        "'content no-op'",
+        "'already-applied'"
+      ]
+    },
+    {
+      "id": "flake-rev-shape",
+      "expected_output": "A wrong-length rev can never resolve: the lock is hand-edited, blocking, fix is nix flake update.",
+      "prompt": "A flake.lock bump lists a 60-character rev for an input.",
+      "assertions": [
+        "'exactly 40 hex chars'",
+        "'hand-edited, not generated'",
+        "'nix flake update'"
+      ]
+    }
+  ],
+  "skill_name": "sks-review"
+}
