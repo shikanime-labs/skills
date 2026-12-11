@@ -56,7 +56,7 @@
       },
       {
         "name": "sks-context",
-        "description": "Use when working in a target org's repos: the ecosystem map, environment facts, and shared assumptions every workflow skill builds on.",
+        "description": "Use when working in a target org's repos or operating the agent harness (Hermes or Mistral Vibe): the ecosystem map, environment facts, and harness references every workflow skill builds on.",
         "path": "skills/productivity/sks-context"
       },
       {
@@ -237,11 +237,6 @@
         "name": "sks-triage",
         "description": "Use when triaging org issues, PRs, discussions, or notification queues: sweep a repo or org, assign empty context-derivable fields, close unworkable items, requalify when evidence moved.",
         "path": "skills/software-development/sks-triage"
-      },
-      {
-        "name": "sks-vibe",
-        "description": "Use when operating Mistral Vibe, CLI, Desktop, or ACP editors, or installing this catalog into Vibe — skill discovery order, config.toml and VIBE_* env surface, Desktop-vs-CLI differences.",
-        "path": "skills/autonomous-ai-agents/sks-vibe"
       },
       {
         "name": "sks-doc",

@@ -1,9 +1,10 @@
 ---
 name: sks-context
 description:
-  "Use when working in a target org's repos: the ecosystem map, environment
-  facts, and shared assumptions every workflow skill builds on."
-version: 0.1.6
+  "Use when working in a target org's repos or operating the agent harness
+  (Hermes or Mistral Vibe): the ecosystem map, environment facts, and
+  harness references every workflow skill builds on."
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -12,12 +13,14 @@ metadata:
       - environment
       - conventions
       - catalog
+      - harness
     related_skills:
       - sks-dev
       - sks-delegate
       - sks-commit
       - sks-land
       - sks-pr
+      - sks-selfupdate
 platforms:
   - linux
   - macos
@@ -27,16 +30,22 @@ platforms:
 # Skills Context
 
 The shared context for the workflow skill family: one doctrine, the
-environment assumptions every skill builds on, and how the family fits
-together. Every sibling skill assumes this model; read it before working in
-any target-org repo, and when sibling skills seem to conflict with each
-other.
+environment assumptions every skill builds on, how the family fits
+together, and the harness surfaces (Hermes, Mistral Vibe) behind
+`references/`. Every sibling skill assumes this model; read it before
+working in any target-org repo, and when sibling skills seem to conflict
+with each other.
 
 ## When to Use
 
 - Starting work in any target-org repo, before picking a workflow skill.
 - Unsure which sibling skill owns a concern — the family table routes it.
 - Sibling skills appear to conflict — this doctrine arbitrates.
+- The user asks anything about the harness in use, even by indirect name
+  ("this tool", "you") — how it is configured, where a setting or file
+  lives, or why the agent did or did not act.
+- A task needs this catalog installed into the harness, or the harness's
+  operation explained — the matching reference below carries the detail.
 
 ## One doctrine
 
@@ -73,14 +82,14 @@ repos, commit trailers, toolchain.
 
 ## Board substrate
 
-The kanban board is the live execution state of the workflow — not an
-optional add-on. The three surfaces keep distinct roles:
+The board is the live execution state of the workflow — not an optional
+add-on. The three surfaces keep distinct roles:
 
 - The **issue** is the external contract: problem statement plus
   command-decidable acceptance criteria.
-- The **kanban card** is the live execution state: cards move
-  `ready → running → done/blocked`; the gateway dispatcher claims ready
-  cards and spawns the assigned profile in an isolated workspace.
+- The **board card** is the live execution state: cards move
+  `ready → running → done/blocked`; the dispatcher claims ready cards and
+  spawns the assigned profile in an isolated workspace.
 - The **PR** is the artifact; the card's metadata carries the evidence
   (changed files, findings, verification output).
 
@@ -88,18 +97,19 @@ A card is created when a unit becomes executable — by `sks-plan` when a
 unit is scheduled, by `sks-iterate` when work is picked up — wired to its
 dependencies and closed only on verified evidence with the harness board
 primitives; when running under the Hermes harness, read
-`references/harness.md` for them. One card per unit of work: the card
+`references/hermes.md` for them. One card per unit of work: the card
 references the issue, it never restates it — no duplicate ledgers.
 
-Delegation vs cards: `delegate_task` children are in-process — same session,
-results return to the parent directly, and the fan-out dies with the session.
-Cards are out-of-process — the dispatcher spawns the assignee in an isolated
-workspace, state survives restarts, and joins are scheduled by auto-promotion
-instead of by a waiting parent. Delegate when the unit fits inside the
-current work and the parent will verify and fold in the result itself; card
-it when the unit must outlive the session, needs an audit trail, belongs to a
-different profile, or the join must survive the parent crashing. The two
-compose: a delegated parent may mirror its tree to cards (see `sks-async`).
+Delegation vs cards: delegated children are in-process — same session,
+results return to the parent directly, and the fan-out dies with the
+session. Cards are out-of-process — the dispatcher spawns the assignee in
+an isolated workspace, state survives restarts, and joins are scheduled
+by auto-promotion instead of by a waiting parent. Delegate when the unit
+fits inside the current work and the parent will verify and fold in the
+result itself; card it when the unit must outlive the session, needs an
+audit trail, belongs to a different profile, or the join must survive the
+parent crashing. The two compose: a delegated parent may mirror its tree
+to cards (see `sks-async`).
 
 A child self-report is never proof: verify the artifact before the card
 moves to done. When the harness has no board, degrade gracefully to the
@@ -149,6 +159,20 @@ Every family skill assumes, without restating:
   `gh` writes can fail mid-flow while plain REST keeps working: read
   `references/gh-api-budget.md` when any `gh` call reports a rate limit.
 
+## Harness surfaces
+
+Skill bodies stay harness-neutral; each harness's specifics load on
+demand from `references/`:
+
+- When running under the Hermes harness, read `references/hermes.md` for
+  the execution-ledger toolset and the board primitives.
+- When running under Mistral Vibe, read `references/vibe.md` for skill
+  discovery, the config and env surface, Desktop-vs-CLI differences,
+  plugins, and this catalog's resync routes.
+
+Catalog resync on the Hermes side is `sks-selfupdate`; the Vibe-side
+routes live in `references/vibe.md`.
+
 ## How the family fits
 
 | Concern                    | Skill                                             |
@@ -157,12 +181,12 @@ Every family skill assumes, without restating:
 | Issues and the gate ledger | `sks-issue`, `sks-issue-refine`, `sks-triage` |
 | Isolation for every unit   | `sks-delegate`                                    |
 | Commits                    | `sks-commit`                                      |
-| Review                     | `sks-review`                                   |
+| Review                     | `sks-review`                                     |
 | PRs                        | `sks-pr`, `sks-pr-ready`, `sks-triage`         |
 | Landing                    | `sks-land`                                        |
 | Fan-out and swarm          | `sks-async`, `sks-swarm`                          |
 | Board state                | `sks-project`                                     |
-| Live execution state       | harness kanban primitives (see "Board substrate") |
+| Live execution state       | harness board primitives (see "Board substrate") |
 | End-of-loop block          | `sks-tldr`                                        |
 
 The coordination ladder is one-way and takes the minimum rung that fits:
@@ -173,7 +197,9 @@ The coordination ladder is one-way and takes the minimum rung that fits:
 
 1. Read the org reference for the org in play — for shikanime repos,
    `references/shikanime.md`; for cloud-pi-native repos,
-   `references/cloud-pi-native.md`.
+   `references/cloud-pi-native.md`. When running under Hermes or
+   Mistral Vibe, also read the matching harness reference
+   (`references/hermes.md` / `references/vibe.md`).
 2. Run the assumption probes above before any unit; report unmet ones as
    blockers.
 3. Route the work through the family table; when a sibling skill's
@@ -204,6 +230,7 @@ test -d .jj && jj log -r 'main@origin' -n 1 --no-graph -T 'commit_id.short()'
 - `sks-dev` — the full dev loop this context underpins.
 - `sks-delegate` — the isolation entry every unit passes through.
 - `sks-commit` / `sks-land` — the commit and landing shapes.
+- `sks-selfupdate` — the whole-catalog curate, land, and resync pass.
 
 ## Execution ledger
 
@@ -212,5 +239,5 @@ round, investigation phase, issue, or hypothesis check; one plain entry for a
 single short action), marked complete only when the item's gate has passed and
 the read-back confirms it, and marked skipped with a reason when the item does
 not apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `references/harness.md`
+outcomes. When running under the Hermes harness, read `references/hermes.md`
 for the ledger toolset.

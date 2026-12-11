@@ -48,14 +48,16 @@ cron fleet drift via `sks-sweep` `references/cron-fleet.md`.
 ## The Store and the Tool
 
 - Store: `~/.hermes/cron/jobs.json`. Read it with python for full
-  fields; `hermes cron list` shows the summary.
+  fields; when running under the Hermes harness, read
+  `references/harness.md` for the CLI summary view.
 - Mutations: the `cronjob_manage` tool, actions `create`, `update`,
   `remove` keyed by `job_id`. Batched `tool_call` entries must each
   carry `"name": "cronjob_manage"`, and local tools cannot be batched
   into one call — one entry per invocation.
-- The `hermes cron edit` CLI has no `--toolsets` flag.
-  `enabled_toolsets` and `continuity` are store-supported but only
-  reachable through `cronjob_manage` `update`.
+- `enabled_toolsets` and `continuity` are store-supported but only
+  reachable through `cronjob_manage` `update`; the CLI flag surface
+  lives in `references/harness.md` when running under the Hermes
+  harness.
 - `no_agent: true` jobs ignore prompt and skills entirely; their
   script's stdout is delivered verbatim, and EMPTY stdout sends
   nothing at all — that silence is the watchdog contract.
@@ -133,7 +135,8 @@ prose only reports outcomes. When running under the Hermes harness, read
    marked with the job id and stays incomplete. "Check back later" prose
    dies with the session context; a job fires without it.
    Completes when the store lists the job, the job id is recorded on the
-   tracker entry, and a `hermes cron list` read-back shows it.
+   tracker entry, and the read-back shows it — when running under the
+   Hermes harness, read `references/harness.md` for the CLI read-back.
 
 5. Set the standard agent config: `continuity: true` and the core
    seven toolsets `terminal, file, web, browser, code_execution,

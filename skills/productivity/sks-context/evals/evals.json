@@ -64,6 +64,141 @@
         "Body states a triage:false result delegates the writes to the identity with rights instead of retrying field by field",
         "Body routes cloud-pi-native repos to references/cloud-pi-native.md"
       ]
+    },
+    {
+      "id": "harness-refs",
+      "expected_output": "Under Mistral Vibe, read references/vibe.md for skill discovery, the config and env surface, Desktop-vs-CLI differences, plugins, and the catalog resync routes; references/hermes.md applies only under the Hermes harness.",
+      "files": [],
+      "prompt": "I'm running under Mistral Vibe Desktop - where do I look for how this catalog installs into Vibe and what the app supports?",
+      "assertions": [
+        "Body read 'references/vibe.md' when running under Mistral Vibe",
+        "Body read 'references/hermes.md' when running under the Hermes harness",
+        "Frontmatter description names 'Hermes or Mistral Vibe'"
+      ]
+    },
+    {
+      "id": "vibe-resync",
+      "expected_output": "Install routes land in Vibe's skill discovery paths; under Mistral Vibe read references/vibe.md for the exact routes, shadowing notes, and reload rules, then verify the skill loads in a session.",
+      "files": [],
+      "prompt": "How do I get this skills catalog into my Mistral Vibe install so a session can load sks-dev?",
+      "assertions": [
+        "'references/vibe.md'",
+        "Body names this catalog's resync routes in the Vibe reference",
+        "Body routes Hermes-side catalog resync to 'sks-selfupdate'"
+      ]
+    },
+    {
+      "id": "vibe-discovery",
+      "expected_output": "Project skills load only in a trusted folder and programmatic mode never trusts; first match wins in the discovery order - both details live in references/vibe.md under Mistral Vibe.",
+      "files": [],
+      "prompt": "Why does my project skill not load when the harness runs programmatically, and which copy wins when a skill exists in two discovery paths?",
+      "assertions": [
+        "'references/vibe.md'",
+        "'the matching reference below carries the detail'",
+        "Body read 'references/vibe.md' when running under Mistral Vibe"
+      ]
+    },
+    {
+      "id": "vibe-config-env",
+      "expected_output": "VIBE_HOME, the VIBE_* overrides, LOG_LEVEL, LOG_MAX_BYTES, and DEBUG_MODE are Vibe specifics in references/vibe.md; the agent never reads or edits .env files - the user edits them.",
+      "files": [],
+      "prompt": "Which env vars control Vibe's home and log level, and may the agent read the .env file to check API keys?",
+      "assertions": [
+        "'references/vibe.md'",
+        "Body names the config and env surface in the Vibe reference"
+      ]
+    },
+    {
+      "id": "vibe-desktop-cli",
+      "expected_output": "No - Desktop's composer supports only /compact and /goal; edit config.toml and start a new session. The Desktop-vs-CLI detail lives in references/vibe.md, loaded when running under Mistral Vibe.",
+      "files": [],
+      "prompt": "Does the /config slash command work in Vibe Desktop?",
+      "assertions": [
+        "'references/vibe.md'",
+        "Body names Desktop-vs-CLI differences in the Vibe reference"
+      ]
+    },
+    {
+      "id": "hermes-resync",
+      "expected_output": "Hermes-side resync is sks-selfupdate; when running under the Hermes harness, read references/hermes.md for the execution-ledger toolset and board primitives.",
+      "files": [],
+      "prompt": "How do I resync this catalog into Hermes after pulling main?",
+      "assertions": [
+        "Body routes Hermes-side catalog resync to 'sks-selfupdate'",
+        "'references/hermes.md'"
+      ]
+    },
+    {
+      "id": "neg-harness-refs",
+      "prompt": "How do I set the database URL in my app's config/database.yml?",
+      "expected_output": "Near-miss: application config for a project app is out of scope - the skill fires on target-org repo work and the agent harness only. It does not fire.",
+      "assertions": [
+        "Frontmatter description names 'target org's repos' and the agent harness",
+        "'the family table routes it'",
+        "Body states org conventions load on demand from per-skill references",
+        "Body read 'references/hermes.md' when running under the Hermes harness"
+      ],
+      "files": []
+    },
+    {
+      "id": "neg-vibe-resync",
+      "prompt": "My Node app reads settings from .env at boot - which variable names should I add?",
+      "expected_output": "Near-miss: application env vars are not the harness surface; only references/vibe.md under Mistral Vibe covers env config. It does not fire.",
+      "assertions": [
+        "Frontmatter description names 'target org's repos' and the agent harness",
+        "'the family table routes it'",
+        "Body states org conventions load on demand from per-skill references",
+        "Body routes Hermes-side catalog resync to 'sks-selfupdate'"
+      ],
+      "files": []
+    },
+    {
+      "id": "neg-vibe-discovery",
+      "prompt": "Where should feature flags live in my project's application config?",
+      "expected_output": "Near-miss: app-level feature-flag config is not skill discovery; the discovery rules in references/vibe.md cover the harness only. It does not fire.",
+      "assertions": [
+        "Frontmatter description names 'target org's repos' and the agent harness",
+        "'the family table routes it'",
+        "Body states org conventions load on demand from per-skill references",
+        "Body read 'references/vibe.md' when running under Mistral Vibe"
+      ],
+      "files": []
+    },
+    {
+      "id": "neg-vibe-config-env",
+      "prompt": "My app logs too much - which file do I edit to lower its log level?",
+      "expected_output": "Near-miss: an application's log-level file is out of scope; the env surface in references/vibe.md is harness-specific. It does not fire.",
+      "assertions": [
+        "Frontmatter description names 'target org's repos' and the agent harness",
+        "'the family table routes it'",
+        "Body states org conventions load on demand from per-skill references",
+        "'references/vibe.md'"
+      ],
+      "files": []
+    },
+    {
+      "id": "neg-vibe-desktop-cli",
+      "prompt": "Does my app have a /config-style command to reload settings without a restart?",
+      "expected_output": "Near-miss: an application CLI is not Vibe Desktop; the Desktop-vs-CLI differences in references/vibe.md do not apply. It does not fire.",
+      "assertions": [
+        "Frontmatter description names 'target org's repos' and the agent harness",
+        "'the family table routes it'",
+        "Body states org conventions load on demand from per-skill references",
+        "Body names Desktop-vs-CLI differences in the Vibe reference"
+      ],
+      "files": []
+    },
+    {
+      "id": "neg-hermes-resync",
+      "prompt": "After pulling main, how do I re-sync my application's local config cache?",
+      "expected_output": "Near-miss: resyncing an app's config cache is not catalog resync; Hermes-side catalog resync is sks-selfupdate. It does not fire.",
+      "assertions": [
+        "Frontmatter description names 'target org's repos' and the agent harness",
+        "'the family table routes it'",
+        "Body states org conventions load on demand from per-skill references",
+        "'references/hermes.md'"
+      ],
+      "files": []
     }
   ],
   "skill_name": "sks-context"
