@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Distribute this big refactor across my agent cluster so each unit runs on the machine that fits its needs and the loaded runner isn't crushed.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-swarm'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",

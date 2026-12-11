@@ -151,6 +151,7 @@ findings, confirmed resolutions, and carry-over.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-issue` — issue body shape for filed findings.
 - `sks-fastlane` — the full eligibility gate referenced by step 6.
 - `sks-adversarial` — disposable sandbox for uncertain reads (step 1).

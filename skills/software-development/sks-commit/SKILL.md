@@ -263,6 +263,7 @@ lint does not catch a `NameError` on the hit path.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-edit` SKILL.md — prose mechanics this skill delegates.
 - `sks-pr` — PR title/body derived from this commit, its source of truth.
 - `sks-dev` — branch discipline this feeds into.

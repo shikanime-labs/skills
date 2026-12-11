@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Isole cette unité de travail dans un workspace jj propre à main@origin.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-delegate'.",
         "Frontmatter license field is 'Apache-2.0'.",
         "Body contains at least one '##' heading.",

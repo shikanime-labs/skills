@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "My investigation produced a recovery sequence that works. Save it somewhere reusable and link it from the issue.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-gist'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",

@@ -223,6 +223,7 @@ echo "investigation complete: root cause + hypothesis + proposed fix" \
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-doc` — the per-repo canonical docs read first in phase 1 and updated
   with new known cycles, with the wiki index linking to them.
 - `sks-review` — the review gate enforces the same root-cause discipline on

@@ -175,6 +175,7 @@ debugging A2A delivery.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-adversarial` — wrap an uncertain swarm in a disposable sandbox.
 - `sks-async` — in-repo parallel streams when no agent cluster is needed.
 - `sks-investigate` — root-cause discipline before executing a swarm.

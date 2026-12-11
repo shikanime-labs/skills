@@ -311,6 +311,7 @@ Memory-less environments skip this section.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-async` — the fan-out that creates the workspaces/bookmarks this skill
   reclaims.
 - `sks-dev` — isolation workspace pattern (`../<repo>.fix`).

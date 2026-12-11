@@ -195,6 +195,7 @@ gates).
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 `sks-edit` SKILL.md (prose rules), `sks-comment` (comment
 mechanics), `sks-discussion`, `sks-pr` (links
 back via Development metadata), `sks-issue-refine`, `sks-triage` (run

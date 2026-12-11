@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Issue #42 in shikanime-labs/skills just finished triage. Put it on the right board in the right column.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-project'",
         "Body delegates board resolution (family table, then the org's per-team board) to references/shikanime.md (an org fact) and probes `gh project list --owner \u003cboard-owner\u003e` when context is ambiguous",
         "Body resolves the Status field and column option ids at runtime via gh project field-list with select(.name==\"Status\"), stating ids are per board and must never be hardcoded",

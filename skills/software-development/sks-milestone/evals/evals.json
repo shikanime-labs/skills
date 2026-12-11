@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "nixpkgs 26.11 ships November 23. Create the 26.11 milestones across our Nix repos.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-milestone'",
         "Body (or its shikanime reference) discovers the roster live: gh repo list filtered to non-archived, probed for a root flake.nix via repos/\u003corg\u003e/\u003crepo\u003e/contents/flake.nix — never acting on the snapshot alone",
         "Body (or its shikanime reference) states the milestone shape: title YY.MM, due_on as full ISO UTC timestamp from references/nixpkgs-calendar.md, description '\u003crelease\u003e (\u003ccode name\u003e)'",

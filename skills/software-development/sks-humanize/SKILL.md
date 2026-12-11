@@ -102,6 +102,7 @@ self-audit pass has run on the final version.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-edit` — STE rules and the AI-tells step this skill routes
   through.
 - `sks-edit` — prose mechanics for GitHub surfaces.

@@ -161,6 +161,7 @@ section.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `docs/agent-workflow.md` — load when the documentation task needs the
   family map or the coordination ladder.
 - `sks-repo` — new-repo bootstrap; flips the wiki flag and records the

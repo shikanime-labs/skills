@@ -150,6 +150,7 @@ references.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-moderate` — hiding/unhiding; the maintenance pass lands here.
 - `sks-edit` SKILL.md — prose mechanics;
   `sks-edit` SKILL.md — sentence content under STE.

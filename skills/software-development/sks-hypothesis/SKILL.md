@@ -123,6 +123,7 @@ plus the next move.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-plan` — the plane a confirmed verdict unlocks; routes unproven goals here.
 - `sks-iterate` — pulls only cards whose ledger carries a justification.
 - `sks-issue` — creation conventions this skill conforms to.

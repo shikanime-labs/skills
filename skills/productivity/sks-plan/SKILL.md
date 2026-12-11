@@ -295,6 +295,7 @@ hand-off to `sks-iterate`.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `docs/agent-workflow.md` — load when the unit depends on other skills or
   when the milestone spans more than one concern.
 - `sks-discussion` — convergence gate before decomposition.

@@ -99,6 +99,7 @@ gh gist view <id> --files      # file list matches what you published
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-edit` SKILL.md — promotion path when a snippet
 becomes a procedure.
 - `sks-investigate` — common producer of reusable artifacts.

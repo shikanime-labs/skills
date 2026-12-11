@@ -87,6 +87,7 @@ This skill is the recipe, not the palate.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-schedule` — owns cron job creation, naming, and idempotency keys.
 - `sks-gc` — owns what makes a branch/workspace garbage.
 - `sks-audit` — owns the fleet-health finding surfaces.

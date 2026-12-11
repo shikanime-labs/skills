@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Open a PR in shikanime-labs/skills for my fix/rwx-nfs-v4.0 branch.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "Frontmatter parses as YAML with a top-level 'name' key",
         "Frontmatter 'name' equals the directory basename 'sks-pr'",
         "Description starts with 'Use when' and is \u003c= 200 characters",

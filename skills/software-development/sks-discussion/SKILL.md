@@ -104,6 +104,7 @@ milestone, or project surface — labels + category are the whole metadata set.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-edit` SKILL.md — prose rules this skill delegates.
 - `sks-issue` — derive the issue once converged.
 - `sks-triage` — triage, lifecycle routing, closure.

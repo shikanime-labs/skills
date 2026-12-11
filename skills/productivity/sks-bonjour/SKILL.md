@@ -211,6 +211,7 @@ this section.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-tldr` — the block format when the brief must survive the session.
 - `sks-triage` — the umbrella; its `references/notification-sweep.md` owns
   the acting sweep this brief reads.

@@ -245,6 +245,7 @@ named with its reason.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-dev` — the one-repo loop this scales out.
 - `sks-delegate` — isolation workspace for the change itself.
 - `sks-commit` — commit envelope the batch commits must carry.

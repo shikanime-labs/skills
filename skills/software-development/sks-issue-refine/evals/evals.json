@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Refine issue #88 in shikanime-studio/sk-async — the problem is still foggy, research the open questions and resolve them in comments before we write the PR.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "Frontmatter parses as valid YAML.",
         "The 'name' field equals 'sks-issue-refine'.",
         "The description starts with 'Use when' and is at most 200 characters.",

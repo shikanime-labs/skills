@@ -154,6 +154,7 @@ cloud-pi-native repo (French refinement comments, ledger wording).
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-issue` — opens the iterated issue.
 - `sks-discussion` — RFC/edge; use before problem is statable.
 - `sks-pr` — solver; links back via Development metadata.

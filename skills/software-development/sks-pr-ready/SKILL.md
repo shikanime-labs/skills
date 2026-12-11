@@ -143,6 +143,7 @@ for the head it validated.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-pr` — opens the draft this gate promotes.
 - `sks-review` — the first-review gate (step 4).
 - `sks-converge` — resolves review threads before re-validation.

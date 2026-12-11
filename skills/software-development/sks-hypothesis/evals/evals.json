@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Test whether swapping our renovate grouping for one-PR-per-dependency actually cuts CI minutes before we commit the fleet to it.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-hypothesis'",
         "Body requires the 'We believe that' falsifiable sentence and the parent link before opening the issue",
         "Body states Demands must hold regardless of the experiment outcome",

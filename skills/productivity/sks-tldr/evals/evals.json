@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "The sweep over all 14 org repos just finished — give me the wrap-up.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-tldr'",
         "Frontmatter license field is 'Apache-2.0'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",

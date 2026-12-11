@@ -64,6 +64,7 @@ Done when the targeted comment flipped and only that comment changed
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-converge` — resolving PR review threads, the resolve side of
   step 6.
 - `sks-triage` — the triage passes that surface moderation targets.

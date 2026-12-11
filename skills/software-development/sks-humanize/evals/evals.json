@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Humanize this changelog blurb — it reads like a press release written by a chatbot: 'This groundbreaking release underscores our commitment to excellence, boasting a vibrant new interface that seamlessly elevates the user experience. The future looks bright!'",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body routes the content and language tell lists to edit step 4 instead of restating them",

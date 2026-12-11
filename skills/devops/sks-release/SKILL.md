@@ -191,6 +191,7 @@ both manifests read the released version on main.
 
 ## See also
 
+- `sks-context` — environment and harness facts, tool choice; read it first.
 - `sks-milestone` — the release plane this cut closes out.
 - `sks-land` — landing the version-bump commit.
 - `sks-edit` SKILL.md — notes prose and tooling discipline.

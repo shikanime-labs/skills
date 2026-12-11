@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "Pull every comment on PR #42 in shikanime-labs/skills so I can see the whole conversation.",
       "assertions": [
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-comment'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
