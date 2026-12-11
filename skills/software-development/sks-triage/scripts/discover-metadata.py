@@ -6,11 +6,9 @@ Labels, projects, assignees, enabled issue types, and org issue fields.
 Triage must only set values that appear here. One section per metadata
 class; a missing section means that class stays empty. Milestones are not
 a triage class — sks-plan / sks-milestone own their assignment.
-
-Usage:
-    discover-metadata.py REPO
 """
 
+import argparse
 import json
 import subprocess
 import sys
@@ -84,16 +82,22 @@ def discover(repo: str) -> int:
     return 0
 
 
-def main(argv: list[str]) -> int:
-    if len(argv) != 2 or not argv[1]:
-        print(__doc__)
-        return 2
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="discover-metadata.py",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument("repo", help="OWNER/REPO")
+    args = parser.parse_args(argv)
+    if not args.repo:
+        parser.error("repo must not be empty")
     try:
-        return discover(argv[1])
+        return discover(args.repo)
     except subprocess.CalledProcessError as e:
         print(e.stderr, file=sys.stderr)
         return 1
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main())

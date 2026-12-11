@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Admission gate: may this agent take another card on this board?
 
-Usage: admission.py <board-owner> <project-number> <limit> [--json]
-
 Counts the board's cards in the active columns (`In progress`, `In review`)
 and prints one line: `active=<n> limit=<n> ADMIT` or `... REFUSE`, followed by
 one line per active card. The count is board-wide: the assignee is a
@@ -19,6 +17,7 @@ item-list` answers the same question for about 100 points, which rate-limits
 the identity the gate runs under.
 """
 
+import argparse
 import json
 import subprocess
 import sys
@@ -48,19 +47,22 @@ def fail(msg: str) -> int:
     return 2
 
 
-def main() -> int:
-    argv = sys.argv[1:]
-    as_json = "--json" in argv
-    args = [a for a in argv if a != "--json"]
-    if len(args) != 3:
-        return fail(
-            "usage: admission.py <board-owner> <project-number> <limit> [--json]"
-        )
-    owner, number, limit_s = args
-    try:
-        limit = int(limit_s)
-    except ValueError:
-        return fail(f"limit is not an integer: {limit_s!r}")
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="admission.py",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "owner", help="login that owns the board; `user:<login>` forces the user side"
+    )
+    parser.add_argument("number", help="project number")
+    parser.add_argument(
+        "limit", type=int, help="admit only below this many active cards"
+    )
+    parser.add_argument("--json", action="store_true", help="print the verdict as JSON")
+    args = parser.parse_args(argv)
+    owner, number, limit = args.owner, args.number, args.limit
     scope, _, login = owner.rpartition(":")
     is_user = scope == "user"
     query = QUERY.replace("OWNER", "user" if is_user else "organization")
@@ -116,7 +118,7 @@ def main() -> int:
         return fail(f"partial board read: {seen} of {total}")
 
     verdict = "REFUSE" if len(cards) >= limit else "ADMIT"
-    if as_json:
+    if args.json:
         print(
             json.dumps(
                 {

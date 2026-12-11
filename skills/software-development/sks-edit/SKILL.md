@@ -4,7 +4,7 @@ description:
   "Use when a write-phase change needs authoring conventions: match edited
   files to a topic in the index and load its reference (TypeScript, Nix,
   secrets, manifests, prose, GitHub text, skills)."
-version: 0.6.4
+version: 0.6.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -40,6 +40,7 @@ eval-schema/pointer checks); run it before shipping a topic change.
 | `.ts` / `.tsx` under `apps/` or a shared package | `references/ts.md` |
 | `.nix` in a flake / module / devshell | `references/nix.md` |
 | New skill / profile under `skills/` | `references/skill.md` |
+| `.py` under `skills/` — a script or an eval runner | `references/skill.md` |
 | `secrets/*.enc.*`, `*.enc.env`, `*.enc.conf` | `references/sops-secrets.md` |
 | Kubernetes manifests, `kustomization.yaml`, overlays, `Deployment` / `STS` | `references/kubernetes-manifests.md` |
 | Docs, runbooks, commit / PR / issue body (STE prose), error messages | `references/text.md` |

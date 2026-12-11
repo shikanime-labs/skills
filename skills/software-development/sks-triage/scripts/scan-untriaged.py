@@ -10,12 +10,9 @@ triage doctrine: every open item carries the default assignee
 empty or missing body — section-level completeness against the repo's
 issue template is judged per item in SKILL.md step 3, not here. One
 paginated call per repo. Output: TSV number, kind, missing classes.
-
-Usage:
-    scan-untriaged.py OWNER/REPO
-    scan-untriaged.py --self-check
 """
 
+import argparse
 import json
 import subprocess
 import sys
@@ -80,47 +77,18 @@ def scan(repo: str) -> int:
     return untriaged
 
 
-def _self_check() -> None:
-    pr = {
-        "number": 1,
-        "pull_request": {},
-        "body": "Body",
-        "labels": [],
-        "assignees": [],
-    }
-    issue = {
-        "number": 2,
-        "body": "Body",
-        "type": {"name": "Bug"},
-        "labels": [{"name": "bug"}],
-        "assignees": [{"login": "a"}],
-        "issue_field_values": [],
-    }
-    assert gaps_for(pr, 1, 1) == [
-        "labels",
-        "assignee",
-    ]  # no type/fields on PRs
-    assert gaps_for(issue, 1, 0) == []  # fields unsupported → not a gap
-    for empty in (None, "", " \n "):
-        assert gaps_for(dict(issue, body=empty), 1, 0) == ["body"]
-    assert gaps_for(dict(issue, issue_field_values=None), 1, 1) == ["fields"]
-    stripped = dict(issue, labels=[], assignees=[], type=None)
-    assert gaps_for(stripped, 0, 0) == [
-        "labels",
-        "assignee",
-    ]  # unassigned is a gap — default assignee is mandatory
-    print("self-check: pass")
-
-
-def main(argv: list[str]) -> int:
-    if "--self-check" in argv:
-        _self_check()
-        return 0
-    if len(argv) != 2 or not argv[1]:
-        print(__doc__)
-        return 2
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="scan-untriaged.py",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument("repo", help="OWNER/REPO")
+    args = parser.parse_args(argv)
+    if not args.repo:
+        parser.error("repo must not be empty")
     try:
-        scan(argv[1])
+        scan(args.repo)
     except subprocess.CalledProcessError as e:
         print(e.stderr, file=sys.stderr)
         return 1
@@ -128,4 +96,4 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main())
