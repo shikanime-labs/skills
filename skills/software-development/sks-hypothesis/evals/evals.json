@@ -11,7 +11,9 @@
         "Body states Demands must hold regardless of the experiment outcome",
         "Body runs the protocol exactly as recorded and deviating from the protocol invalidates the verdict",
         "Body keeps the issue body stable and posts the verdict as a comment with evidence and the next move",
-        "Body runs destructive checks in the sks-adversarial sandbox"
+        "Body runs destructive checks in the sks-adversarial sandbox",
+        "Body read 'gh api repos/<org>/<repo>/issue-types' before creation: a repo without an 'Experiment' type takes the type its date fields pin to, never a null type",
+        "Body states an experiment that installs a hook or config change belongs in a disposable profile, names the live profiles the card must not touch, and end the card scope at the verdict with shipping a separate unit"
       ]
     },
     {
