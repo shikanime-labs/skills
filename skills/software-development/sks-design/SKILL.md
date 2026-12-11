@@ -4,7 +4,7 @@ description:
   "Use when designing or redesigning an interface — landing page, app screen,
   dashboard, deck, or report — with a taste anchor, a real component system,
   and screenshot verification."
-version: 0.1.1
+version: 0.1.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -61,6 +61,29 @@ Where the brief pins a visual direction, follow it exactly.
 `references/direction.md` holds the full doctrine: typography, structural
 devices, motion, the calibration list of generated-looking defaults, and
 writing for interfaces.
+
+## When the agent's own output is mediocre
+
+Treat "the design is meh" as a wiring diagnosis before adding doctrine.
+Check three things in this order, each on the profile that produced the
+work:
+
+1. Model tier and vision. Read `model.default` from the profile config,
+   filtering the read with `grep -v -iE "key|token|secret"`. A flash-tier
+   or free model with unconfirmed image input caps every later step.
+2. Routing. Count the sessions that wrote a UI file (`.css`, `.scss`,
+   `.tsx`, `.jsx`, `.vue`, `.svelte`, `.html`) through `write_file` or
+   `patch` with no `skill_view` of a design skill before it. This skill
+   routes by its description line alone — the harness has no trigger
+   that force-loads a skill — so a request phrased as a feature never
+   loads it. The only way to reach the model at the moment of a write is
+   a plugin `pre_tool_call` hook returning a block whose message names
+   this skill; treat that as a hypothesis to measure, not a fix.
+3. Feedback. Count `vision_analyze` calls. Step 6 does not run by
+   itself: a profile that never reads a screenshot is designing blind.
+
+A library added to the catalog changes nothing while routing and
+feedback stay unwired.
 
 ## When to Use
 
