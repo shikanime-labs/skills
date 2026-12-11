@@ -289,16 +289,16 @@ gracefully and keep pulling from the `sks-project` board.
   `ready`; the gateway dispatcher claims ready cards and spawns the
   assigned profile in an isolated workspace. Inter-unit dependencies are
   parent/child edges. When running under the Hermes harness, read
-  `references/harness.md` for the list/show/link primitives.
+  `sks-context` for the list/show/link primitives.
 - **Run.** The worker receives the harness task pointer naming its claimed
   card; heartbeat long units and leave notes that must survive across
-  worker runs (primitives in `references/harness.md`).
+  worker runs (primitives in `sks-context`).
 - **Close.** Complete the card with the evidence in metadata, or block it
   with a kind and reason for a structured stall — a child self-report is
-  not proof. Primitives in `references/harness.md`.
+  not proof. Primitives in `sks-context`.
 - **Time gates.** An item waiting on a time or an external event is parked
   in `scheduled` and resumes on its own — instead of being re-polled on
-  every tick of the loop. Primitive in `references/harness.md`.
+  every tick of the loop. Primitive in `sks-context`.
 
 ## Stacked work mid-loop
 
@@ -343,12 +343,15 @@ carried as a stacked unit, refused by the admission gate with the card
 left in place, or the budget expired with the standing report
 stating which. For cards worked from the harness board, apply the Close
 rule in Durable pull: verify the completion metadata against the real
-artifacts before completing the card (primitive in `references/harness.md`
+artifacts before completing the card (primitive in `sks-context`
 under the Hermes harness).
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first.
+- `sks-context` — environment and harness facts, tool choice; read it
+  first. When running under the Hermes harness, read `sks-context`
+  `references/hermes.md` for the harness primitives (execution ledger,
+  board/kanban, delegation, CLI).
 - `sks-project` — the board this loop reads.
 - `sks-plan` — the strategy plane upstream of this loop; an empty board
   with an unconverged backlog routes back there.
@@ -389,5 +392,5 @@ round, investigation phase, issue, or hypothesis check; one plain entry for a
 single short action), marked complete only when the item's gate has passed and
 the read-back confirms it, and marked skipped with a reason when the item does
 not apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `references/harness.md`
+outcomes. When running under the Hermes harness, read `sks-context`
 for the ledger toolset.
