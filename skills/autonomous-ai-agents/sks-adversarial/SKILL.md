@@ -60,7 +60,7 @@ Track the run in the execution ledger: one entry per probe (one per trial when
 `sks-async` fans the run out), marked complete only when the promote-or-discard
 verdict is recorded with its evidence, and marked skipped when a probe shape
 does not apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `references/harness.md`
+outcomes. When running under the Hermes harness, read `sks-context`
 for the ledger toolset.
 
 1. Decide the sandbox shape before opening anything:
@@ -118,7 +118,10 @@ jj status && jj log -r @ -T 'bookmarks'
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first.
+- `sks-context` — environment and harness facts, tool choice; read it
+  first. When running under the Hermes harness, read `sks-context`
+  `references/hermes.md` for the harness primitives (execution ledger,
+  board/kanban, delegation, CLI).
 - `sks-delegate` — the single-workspace primitive for one trial.
 - `sks-async` — fan-out; one workspace per trial when trials run in parallel.
 - `sks-investigate` — root-cause discipline; use before isolating a fix.

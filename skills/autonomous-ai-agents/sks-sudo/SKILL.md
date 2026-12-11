@@ -48,7 +48,7 @@ Track the switched section in the execution ledger: one entry per procedure
 step, marked complete only when the step's proof has run (`gh api user` for the
 flip, `gh auth status` for the restore), and marked skipped when a step does not
 apply — the ledger is the execution record; status prose only reports outcomes.
-When running under the Hermes harness, read `references/harness.md` for the
+When running under the Hermes harness, read `sks-context` for the
 ledger toolset.
 
 1. Acquire the identity lock — a switched section without it races every
@@ -145,7 +145,10 @@ gh auth status --hostname github.com   # active account is the expected one
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first.
+- `sks-context` — environment and harness facts, tool choice; read it
+  first. When running under the Hermes harness, read `sks-context`
+  `references/hermes.md` for the harness primitives (execution ledger,
+  board/kanban, delegation, CLI).
 - `sks-land` — Gate 3 approver posting; the canonical switch consumer.
 - `sks-pr` — push identity rules; pushes go to `origin` under the agent
   identity.
