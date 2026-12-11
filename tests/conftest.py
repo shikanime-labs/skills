@@ -10,8 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture(scope="session")
 def load_script():
-    """Load a skill script as a namespace; a hyphenated file name is not importable."""
-
     def load(relative):
         return SimpleNamespace(**runpy.run_path(str(ROOT / "skills" / relative)))
 

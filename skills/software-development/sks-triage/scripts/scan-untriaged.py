@@ -19,14 +19,12 @@ import sys
 
 
 def _gh(*args: str) -> str:
-    """Run gh, return stdout; raises CalledProcessError on failure."""
     return subprocess.run(
         ["gh", *args], check=True, capture_output=True, text=True
     ).stdout
 
 
 def _supported(repo: str, owner: str) -> tuple[int, int]:
-    """(enabled issue types, org issue fields); an absent endpoint means 0."""
     try:
         types = [
             t
@@ -43,7 +41,6 @@ def _supported(repo: str, owner: str) -> tuple[int, int]:
 
 
 def gaps_for(item: dict, types: int, fields: int) -> list[str]:
-    """Missing triage classes for one issue/PR API object."""
     kind = "pr" if "pull_request" in item else "issue"
     gaps = []
     if not (item.get("body") or "").strip():
@@ -60,7 +57,6 @@ def gaps_for(item: dict, types: int, fields: int) -> list[str]:
 
 
 def scan(repo: str) -> int:
-    """Print the untriaged TSV; return how many rows it carried."""
     owner = repo.split("/")[0]
     types, fields = _supported(repo, owner)
     print(f"# classes: type={types} fields={fields}")

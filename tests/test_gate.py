@@ -28,7 +28,6 @@ UNRULED_COMMANDS = [
 
 @pytest.fixture
 def session():
-    """A session id no other test has used, so plugin state never leaks between tests."""
     return uuid.uuid4().hex
 
 

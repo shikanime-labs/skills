@@ -1,5 +1,3 @@
-"""Block tool calls until the session has loaded the skill that owns them."""
-
 import os
 import re
 

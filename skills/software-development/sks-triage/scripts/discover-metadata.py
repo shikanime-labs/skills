@@ -15,7 +15,6 @@ import sys
 
 
 def _gh_json(*args: str, default=None):
-    """Run gh, parse stdout as JSON; default on failure (absent endpoint)."""
     try:
         out = subprocess.run(
             ["gh", *args], check=True, capture_output=True, text=True
