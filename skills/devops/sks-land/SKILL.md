@@ -3,7 +3,7 @@ name: sks-land
 description:
   Use when landing a target-org PR after reconciliation by sks-converge and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.6.2
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -96,6 +96,13 @@ is the execution record; status prose only reports outcomes. When running under
 the Hermes harness, read `sks-context` for the ledger toolset.
 
 ## Merge
+
+A lone PR lands through `scripts/land.py` in this skill's directory: `check`
+reads the gates against the signed head, `land` squash-merges pinned to it
+and proves the landed tree, `cleanup` deletes the branch once merged, each
+in its own call without a wait. The calls and what each one proves are in
+`references/landing-gates.md`. The `gh pr merge` commands in this section
+are the fallback.
 
 `gh pr merge --squash [--admin]` for a lone PR, base `main` — watch and
 merge are two separate steps, never one chain. When `gh pr merge` refuses
@@ -362,7 +369,8 @@ close/reopen kick, branch-delete lag:
 - [ ] CI green.
 - [ ] Watch and merge ran as separate steps (no `watch && merge` background
       chain); gates re-verified on the head that merged.
-- [ ] Merged a lone PR via `gh pr merge --squash [--admin]`; a stacked PR
+- [ ] Merged a lone PR with `scripts/land.py land`, or via `gh pr merge
+      --squash [--admin]` where the script cannot run; a stacked PR
       via `gh stack merge <top-pr> --yes --squash` — top first, all parents
       in one action, never link by link from the base; with the `gh stack`
       extension absent per the org rule, parent first as a lone PR, child
