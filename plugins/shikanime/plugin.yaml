@@ -1,0 +1,6 @@
+name: shikanime
+version: 0.1.0
+description: "Blocks tool calls until the session has loaded the skill that owns them: sks-context at session start, sks-design on UI-file writes, sks-pr, sks-issue, sks-review and sks-commit on their git and gh commands."
+author: Automata
+provides_hooks:
+  - pre_tool_call

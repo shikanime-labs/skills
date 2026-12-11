@@ -216,19 +216,32 @@ fill them in after install.
 one and enable it on the current profile:
 
 ```bash
-hermes plugins install plugins/design-gate
-hermes plugins enable design-gate
+hermes plugins install plugins/shikanime
+hermes plugins enable shikanime
 ```
 
 Disable it without removing it:
 
 ```bash
-hermes plugins disable design-gate
+hermes plugins disable shikanime
 ```
 
-`design-gate` blocks `write_file` and `patch` on a UI file until the session
-has loaded a design skill through `skill_view`. It blocks at most two writes
-per path per session; the third attempt passes.
+`shikanime` blocks a tool call until the session has loaded, through
+`skill_view`, the skill that owns it. Every skill it names lives in this
+catalog. The rules sit in `RULES` in `plugins/shikanime/__init__.py`:
+
+| Skill | Blocks |
+|---|---|
+| `sks-context` | the first tool call of a session |
+| `sks-design` | `write_file` and `patch` on `.css`, `.scss`, `.tsx`, `.jsx`, `.vue`, `.svelte` and `.html` files |
+| `sks-pr` | `gh pr create` and `gh pr edit` |
+| `sks-issue` | `gh issue create` |
+| `sks-review` | `gh pr review` and `pulls/<n>/reviews` |
+| `sks-commit` | `jj describe`, `jj commit` and `git commit` |
+
+Each rule blocks at most twice per session and path; the third attempt
+passes, so a session cannot loop. `uv run pytest` exercises every rule
+and fails if `RULES` names a skill the catalog lacks.
 
 ## Development
 
