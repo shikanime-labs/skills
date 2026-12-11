@@ -8,7 +8,6 @@ dev = ["pytest>=9"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# plugins/shikanime is a package where the Hermes plugin loader needs it.
 pythonpath = ["plugins"]
 
 [tool.ruff.lint.per-file-ignores]
