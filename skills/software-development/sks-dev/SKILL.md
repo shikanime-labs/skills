@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   plain gh pr merge or direct push."
-version: 0.11.3
+version: 0.11.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -41,10 +41,9 @@ cloud-pi-native/console repository. Deep recovery recipes live in
 
 ## Plan lookup
 
-Before working an item, read the `sks-plan` that produced it and use its unit
-table and dates. The plan owns Start date and Target date; never replace them
-with a guess. If no plan exists, say so and route the item back to `sks-plan`
-before proceeding.
+Before working an item, read the `sks-plan` that produced it: the plan owns
+Start and Target dates — never replace them with a guess. No plan: say so and
+route the item back to `sks-plan` before proceeding.
 
 ## When to Use
 
@@ -77,7 +76,7 @@ Escalation is one-way: `sks-delegate` → `sks-async` → `sks-swarm`. Never
 implement in the cloned checkout; never spin a swarm for one unit; never fan
 out before the issue ledger is settled.
 
-Before picking up any unit, read the Shikanime Studio board
+Before picking up any unit, read the org's board
 (`sks-project`), pass its admission gate, and take the next card from the
 rightmost active column — the board is the tactical plan; this ladder only
 picks the coordination tool for the unit you already have.
@@ -99,18 +98,10 @@ picks the coordination tool for the unit you already have.
 Never skip triage (ledger unsettled), review, or the draft→ready flip
 (`sks-pr-ready`).
 
-The kanban card is the state layer around these phases: the issue stays
-the contract, the PR the artifact, card metadata the evidence. At loop
-start, claim the unit's card if it came from the board, or create one
-(`kanban_create` with the issue reference and `parents` for dependencies)
-if the unit became executable without one. Heartbeat long builds
-(`kanban_heartbeat`), park with
-`kanban_block(kind=dependency|needs_input|capability|transient, reason)`,
-and close with `kanban_complete(summary, metadata)` — `changed_files` and
-the PR link in metadata — only after the landing is verified; a
-self-report is never proof. Durable notes across
-worker runs go in `kanban_comment`. When the harness has no kanban,
-degrade gracefully to the todo ledger below.
+The kanban card is the state layer around these phases: when the harness
+exposes `kanban_*` primitives, read `references/kanban-loop.md` and run
+the card lifecycle there — a self-report is never proof. When the harness
+has no kanban, degrade gracefully to the todo ledger below.
 
 Track the unit in the harness todo toolset (`todo_list`): one entry per
 lifecycle phase, marked complete only when the phase's gate has passed and
@@ -120,49 +111,18 @@ execution record; status prose only reports outcomes.
 
 ## Removing a producer: enumerate its consumers first
 
-A deletion that is correct at the source (a seed, an upsert, a hook, a
-column) is not correct until every consumer of the removed data is checked.
-Test the "now-empty" case explicitly: when the removed producer was the
-**only** source, its consumer renders nothing, and a green unit suite will
-not say so — the suites assert the source, not the view.
-
-1. Before deleting, grep the repo for every read of the data (`<field>`,
-   `<table>`, `<event>`), including the client and any reconciler loop.
-2. Classify each consumer: still fed by another source → leave it;
-   now starved → it needs its own change in the same unit.
-3. When a UI element loses its data source, do **not** delete the element to
-   make the symptom disappear — check what it displayed before the
-   producer existed (`jj file show -r '<introducing-commit>-' <file>`,
-   `git log -S'<expression>'`). The historical implementation is the
-   precedent: restoring it beats inventing a new model, and it already
-   handles the look the user expects.
-4. Re-add the one guard history did not need: rows written by the old
-   producer persist in existing records, so the consumer must still filter
-   them or it will render the entity twice.
-
-The tell that this step was skipped is a user report of an empty or
-missing element after a "clean" removal — treat it as a consumer you did
-not enumerate, not as a UI bug to patch over.
+When a unit deletes a seed, upsert, hook, or column, read
+`references/producer-removal.md` before touching the source; it carries
+the consumer enumeration and the skipped-step tell.
 
 ## Pre-existing defects found mid-unit
 
-Implementation sometimes reveals a defect that predates the unit (broken
-anchor, dead reference, wrong command). The unit never absorbs it silently
-and never works around it:
-
-1. File an upstream issue (`sks-issue`) with the evidence.
-2. Fix it as its own stacked link (`sks-delegate` → `sks-pr`) — same stack
-   as the current unit when the unit depends on it, otherwise the next link
-   off `main`; never a hidden hunk inside the current PR's diff.
-3. Do not leave it behind: an issue recorded without the stacked fix is an
-   open loop, not a disposition.
-
-A correction to a pushed PR is a **child commit**, never a rewrite — the
-pushed head already carries green checks and a review request. Same PR,
-same bookmark, fast-forward push (`jj bookmark move <b> --to @` → `jj git
-push --bookmark <b>`). Restoring a wrongly-deleted hunk in that child is
-`jj restore --from <base> --to @ <file>`; name the file — a bare `.` resets
-the whole tree (`references/jj-recovery.md`).
+Implementation sometimes reveals a defect that predates the unit. The
+unit never absorbs it silently and never works around it: file it
+(`sks-issue`), fix it as its own stacked link, never as a hidden hunk in
+the current PR's diff. A correction to a pushed PR is a child commit,
+never a rewrite. Full procedure: `references/pitfalls.md`
+("Pre-existing defects found mid-unit").
 
 ## Core rule: push to the org repo
 
@@ -177,10 +137,10 @@ trailer (`sks-commit`).
 
 ## Workspace (every unit) + post-push verification
 
-Every implementation unit runs in a fresh `jj` workspace pinned to
-`main@origin` (`sks-delegate` owns the recipe; the cloned checkout is never the
-working surface). After push, verify from the isolation workspace — it is a
-jj repo with no `.git`, so use jj-native commands and pass `-R` to gh:
+Every unit runs in a fresh `jj` workspace pinned to `main@origin`
+(`sks-delegate` owns the recipe; the cloned checkout is never the working
+surface). After push, verify from it — a jj repo has no `.git`, so use
+jj-native commands and pass `-R` to gh:
 
 ```bash
 jj diff -r 'main@origin..@' --git --stat   # intended scope only
@@ -193,8 +153,7 @@ gh pr view <n> -R <org>/<repo> --json headRefOid   # must equal @
 Probe and RECORD each; an unmet requirement is a reported blocker, never a
 silent scope change:
 
-- `sks-context` owns the gh identity and push-right probes, with the org
-  quirks behind them
+- `sks-context` owns the gh identity and push-right probes
 - jj repo: `.jj/` / `jj status` → `jj bookmark track` before push
 - issue exists and is triaged (issue-first) — else `sks-issue` then
   `sks-triage`; an untriaged issue routes there before implementation
@@ -220,13 +179,11 @@ surfaced.
 
 ## Rebuilding a branch whose bookmark is immutable
 
-A pushed bookmark is immutable — `jj rebase -d main -r <branch>` fails with
-"Commit ... is immutable". Rebuild on a fresh trunk commit with
-`jj restore --from` (ONLY the intended files — unrelated edits to the same
-file ride along, so diff against `main` before pushing), then
-`jj bookmark set --allow-backwards` and push (lease semantics). Full
-recipe: `references/jj-recovery.md` ("Rebuilding a branch whose bookmark is
-immutable").
+A pushed bookmark is immutable — `jj rebase` onto a new base fails with
+"Commit ... is immutable". Rebuild on a fresh trunk commit; the recipe
+(`jj restore --from` intended files only, `bookmark set
+--allow-backwards`, lease push) is in `references/jj-recovery.md`
+("Rebuilding a branch whose bookmark is immutable").
 
 ## Push flow
 
@@ -285,29 +242,26 @@ anchor can get duplicated — remove the stray copy before pushing.
 English across the family; `#N` for standalone refs; commit↔PR parity.
 Exact shapes live in the owning skills:
 
-| Surface    | Owner          | Shape                                                |
-| ---------- | -------------- | ---------------------------------------------------- |
-| Commit     | `sks-commit`   | plain capitalized title, labeled body, Automata co-author trailer + repo-mandated `Signed-off-by` |
-| Issue      | `sks-issue`    | stable problem statement + `- [ ]` ledger           |
-| Discussion | `sks-discussion` | RFC: context + open question; no acceptance criteria |
-| Comment    | `sks-comment`  | findings/proofs, cited evidence, one finding per comment; directed-value bar and look-back owned there |
-| PR         | `sks-pr`       | title = commit subject; body = queried repo/org template or fallback shape (`sks-edit` references/github-text.md); issue link = Development metadata |
+| Surface    | Owner            | Shape                              |
+| ---------- | ---------------- | ---------------------------------- |
+| Commit     | `sks-commit`     | plain title, org trailer, sign-off |
+| Issue      | `sks-issue`      | problem statement + `- [ ]` ledger |
+| Discussion | `sks-discussion` | context + open question            |
+| Comment    | `sks-comment`    | one finding per comment            |
+| PR         | `sks-pr`         | title = commit subject             |
 
-Prose mechanics (no-wrap, `@` escaping, full URLs, evidence style, template
-detection) are owned by ``sks-edit` SKILL.md —
-load it when drafting any of the above. A ledger item is
-command-decidable and done only once its
-check ran; close the linked issue deliberately after N-of-N verified.
-NEVER pass bodies inline via `--body "..."` — shell expansion mangles
-backticks/`$`. Write to a file, pass `--body-file`, then re-read the stored
-body.
+Prose mechanics (no-wrap, `@` escaping, full URLs, evidence style,
+template detection) are owned by `sks-edit` — load it when drafting any
+of the above. NEVER pass bodies inline via `--body "..."` — shell
+expansion mangles backticks/`$`; write to a file, pass `--body-file`,
+then re-read the stored body.
 
 ## Authoring-skill identification (write phase)
 
 When the unit writes code or docs, load `sks-edit` — the umbrella under
-`skills/software-development/` — and use its match table to pick the
-`sks-edit-<subject>` skill for the files being edited; apply that skill's
-rules and its no-double-apply rules. Shared write conventions (comment
+`skills/software-development/` — and use its match table to apply the matched
+topic file's rules (`sks-edit` `references/ts.md`, `nix.md`,
+`text.md`, …) with its no-double-apply rules. Shared write conventions (comment
 policy, prose caps) live in
 `skills/software-development/sks-edit/references/text.md`.
 
@@ -320,32 +274,16 @@ output:
   create/merge; the push command's own success lines prove nothing.
 - Re-measure any number (commits, PRs, files) before stating it; label
   unverified figures as such.
-- GitHub's web diff pads file context — never size a PR from it. Re-measure
-  with `gh pr view <n> --json files` / `jj diff -r <branch> --git --stat`.
-  Narrow title + large stat = scope-creep check against `main@origin`.
 - Surface blocked steps (branch protection, 403 wrong account, jj tracking
   conflict) with recovery — never silently skip.
-- **Quote jj `-T` templates.** `jj log -r @ -T 'commit_id.short()'` — an
-  unquoted `()` is a bash syntax error, not a jj one, and the wrapper gets
-  blamed for it. Same for any `$(…)` whose inner command carries a quoted
-  revset: write the command to a script file instead of nesting quotes.
-- **Compare shas at one fixed width.** A parentage guard that cuts a remote
-  sha to 9 chars and compares it against a 12-char local one fires on every
-  branch; `${PARENT:0:9}` both sides, then assert.
-- **A commits endpoint that 422s with `files: null` right after a push is
-  read-after-write lag**, not a bad push — the compare endpoint is
-  consistent: `gh api "repos/<org>/<repo>/compare/<base>...<head>" --jq
-  '.files[].filename'`.
+- **Quote jj `-T` templates and compare shas at one fixed width.** The
+  recipes are in `references/jj-recovery.md` (quote jj -T templates,
+  compare shas at one fixed width).
 - **Size the PR from a stat, never from the push output** — `jj diff -r
   'main@origin..@' --git --stat` is the number that goes in the PR body.
-- **Prove cross-branch parity with `--from/--to`, not `-r`.** The same fix
-  ported to two branches is done when the net diff against each base is
-  byte-identical: `jj diff --from <base>@origin --to <head> --git <file>`
-  for each side, then `diff` the two outputs. `-r` and `--from` are
-  mutually exclusive — `jj diff -r <rev> --from <base>` is a usage error,
-  and a failed parity check is not a passed one. Re-measure the net diff
-  after every child commit: a fix pushed on top of a wrong earlier commit
-  shows the *sum*, not the intended change, in the PR's file view.
+- **Prove cross-branch parity with `--from/--to`, not `-r`.** The recipe
+  is in `references/jj-recovery.md` (cross-branch parity check); a failed
+  parity check is not a passed one.
 - **Post-landing coherence check:** the unit leaves the codebase with
   the same or fewer dominant paradigms than it found; when it cannot
   (a genuinely new domain), the unit carries the ADR-style
@@ -367,9 +305,8 @@ output:
 ## Keep AGENTS.md current
 
 Append a SHORT note (1–2 lines) when a change/convention/quirk would alter
-future agent behavior: enforced hooks (gitlint/commitlint/DCO), branch
-protection, push-to-origin policy, mid-task quirks (e.g. broken `#N`
-shorthand → use full URL). Skip per-task detail.
+future agent behavior: enforced hooks, branch protection, push policy,
+mid-task quirks. Skip per-task detail.
 
 ## Pitfall index (load on demand)
 
@@ -393,9 +330,15 @@ Deep recipes live in `references/`; read the file when its condition fires:
   no `--json` on create, no `--head-ref`, head-branch immutability,
   credential-helper account split, `-R` inside jj workspaces, inline review
   comment payloads.
-- `references/cloud-pi-native.md` — working in
-  `shikanime-labs/cloud-pi-native-core` (Alchemy v2 library; NOT the
-  cloud-pi-native/console repo): commit envelope, gates, Renovate shape.
+- `references/cloud-pi-native.md` — working in either cloud-pi-native
+  repo: `cloud-pi-native-core` (Alchemy v2 library: commit envelope,
+  gates, Renovate shape) or the `cloud-pi-native/console` repository
+  (French artifacts, checkout layout, toolchain commands,
+  unsalted-token/ArgoCD/GitLab-409 pitfalls, migration parity, jj/git
+  snapshot desync, preview deploys on `labeled` only, reading the
+  reference checkout without `update-stale`).
+- `references/cdp-attach.md` — driving a GitHub page through the Chrome
+  debug port for UI-only recipes (Origin-suppressed WS attach).
 - `references/pitfalls.md` — dual-clone discipline (skill mirror vs the
   org repo root), dirty working copies, kustomize generator-not-found,
   two `patches:` blocks, alias-in-prose, body wrapping.
@@ -428,11 +371,6 @@ Deep recipes live in `references/`; read the file when its condition fires:
   worktree devenv, per-package tsc, import rewrites, ghstack poisoning.
 - `references/orphaned-record-drift.md` — live records drifting from
   manifests (orphaned CRs, stale state).
-- `references/cloud-pi-native.md` — working in the
-  cloud-pi-native/console repository: French artifacts, checkout path and
-  layout, toolchain commands, unsalted-token/ArgoCD/GitLab-409 pitfalls,
-  migration parity, jj/git snapshot desync, preview deploys on `labeled`
-  only, reading the reference checkout without `update-stale`.
 
 ## Verification
 
@@ -440,9 +378,8 @@ Deep recipes live in `references/`; read the file when its condition fires:
 jj status && jj log -r @ -T 'bookmarks ++ " "'
 ```
 
-Then verify the card matches reality: `kanban_show` reports the card
-`done` with the summary and metadata (`changed_files`, PR link) the unit
-actually produced — never completed on the worker's own say-so.
+Then verify the card matches reality per
+`references/kanban-loop.md` — never completed on the worker's own say-so.
 
 ## See also
 
@@ -464,20 +401,12 @@ unit lands or is abandoned.
 ### Isolation workspace
 
 Implementation units run in a fresh workspace
-(`../<repo>.fix`, or per-unit dirs via `sks-delegate`).
-`jj workspace forget <name>` removes the registration only —
-the directory stays. Remove both:
-
-```bash
-jj workspace forget <name>
-rm -rf ../<repo>.fix
-```
-
-Verify with `jj workspace list`.
+(`../<repo>.fix`, or per-unit dirs via `sks-delegate`). Reclaim the
+registration and the directory together via `sks-gc`
+(skill-created workspaces); verify with `jj workspace list`.
 
 ### Scratch copies
 
-Manual `/tmp/wip*` copies exist outside jj tracking. They are
-removed by hand only when they are yours: list first, confirm
-ownership from content, then delete. Never sweep another
-session's scratch by glob.
+Manual `/tmp/wip*` copies are outside jj tracking. Remove only your
+own: list, confirm ownership from content, then delete. Never sweep
+another session's scratch by glob.

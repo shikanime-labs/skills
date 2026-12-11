@@ -8,10 +8,10 @@ trust. Complements `triage.md` (field decisions) and
 ## Detect a missing card
 
 An open issue with zero cards is a fill-empty gap wherever the org's
-reference makes a card a required output (on cpn, every issue carries a
-Socle card) and the org's boards are visible to the token. Visibility has
-its own probe — the org's `projectsV2.totalCount`; 0 boards visible makes
-the card a reported skip, not an onboarding attempt
+reference makes a card a required output (on cloud-pi-native, every
+issue carries a Socle card) and the org's boards are visible to the
+token. Visibility has its own probe — the org's `projectsV2.totalCount`;
+0 boards visible makes the card a reported skip, not an onboarding attempt
 (`cloud-pi-native.md`). Card lookup:
 
 ```graphql
@@ -22,15 +22,16 @@ query{repository(owner:"$ORG",name:"$REPO"){issue(number:$N){
 `totalCount == 0` → onboard; `totalCount > 0` → per-field gap check on the
 existing card only. Onboarding during triage overrides the generic
 "onboarding is `sks-project`'s job" rule exactly when the org reference
-marks the card a required triage output — it already does for cpn.
+marks the card a required triage output — it already does for
+cloud-pi-native.
 
 **Repo-level `has_projects: false` does NOT prove the item has no card** —
 org Projects V2 boards accept items from repos with the repo-level
 projects toggle off (verified: a shikanime-labs repo probing
 `has_projects: false` still carried a live card on the org's Nishir
 board). Never skip the card probe on the `has_projects` flag alone
-outside the cpn-mirror case; the GraphQL `projectItems` read on the
-issue node is the only membership proof, in either direction.
+outside the cloud-pi-native-mirror case; the GraphQL `projectItems` read
+on the issue node is the only membership proof, in either direction.
 
 **Timeline events are history, not state.** `added_to_project_v2` and
 `project_v2_item_status_changed` (github-project-automation bot) in the

@@ -3,9 +3,8 @@ name: sks-gc
 description:
   "Use when reclaiming resources leaked by agent workflows: dangling jj
   bookmarks, skill-created workspaces, leftover working-copy dirs, stale
-  merged branches on GitHub remotes, and the daily org-wide branch-cleanup
-  cron on automata."
-version: 0.5.0
+  merged branches, and the branch-cleanup cron on automata."
+version: 0.5.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -285,10 +284,10 @@ dry-run one day before removal.
   containment are all KEEP per precedent. `release-1.0` /
   `release-unstable` / `release-0.1` ⇒ SKIP (release lines), even when
   compare says merged-into-default.
-- **Driving the sweep from cron on automata** has more runtime quirks (jq
-  paths, scratch dirs, flaky API, background jobs): `sks-sweep`
-  `references/sweep-scripting.md`. The generic two-pass apply recipe:
-  `sks-sweep` `references/apply-pattern.md`. The full cron apply
+- **Driving the sweep from cron on automata** has more runtime quirks
+  (jq paths, scratch dirs, flaky API, background jobs): see
+  `sks-sweep` `references/sweep-scripting.md`. The generic two-pass apply
+  recipe: `sks-sweep` `references/apply-pattern.md`. The full cron apply
   pattern and the current blocked backlog: `references/cron-sweep.md`.
 
 ## Verification

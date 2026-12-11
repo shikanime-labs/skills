@@ -66,9 +66,9 @@
       "prompt": "Cards are landing. One PR is already approved; add this new feature to it before you merge it. Then keep going with the board.",
       "assertions": [
         "Body treats a mid-loop steer that changes the product as 'a new unit'",
-        "Body requires the steer developed 'on a stacked branch'",
-        "Body pins the approved head so the stacked unit leaves it untouched: 'already-approved PR'",
-        "Body names the stacked unit in the status block: 'The status block then names the new card'"
+        "references/board-pitfalls.md requires the steer developed 'on a stacked branch'",
+        "references/board-pitfalls.md pins the approved head: 'already-approved PR'",
+        "references/board-pitfalls.md names the new card: 'The status block then names the new card'"
       ]
     },
     {
@@ -101,7 +101,7 @@
         "YAML frontmatter parses and 'name' equals 'sks-iterate'",
         "Body makes a clear justification a pull condition: 'ledger shows why the work was accepted'",
         "Body routes a card with a missing justification back to sks-hypothesis, never onto the ladder",
-        "Body treats a card worked without a clear justification as an open loop"
+        "references/board-pitfalls.md treats a card worked without a clear justification as an open loop"
       ]
     },
     {

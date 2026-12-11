@@ -4,7 +4,7 @@ description:
   "Use when reviewing code, a diff, a PR, or an issue — including
   unattended org-repo reviews: route by surface to the PR, issue,
   nixpkgs, NixOS-module, or catalog-skill topic."
-version: 0.15.0
+version: 0.15.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -172,7 +172,9 @@ cloned head ref goes with it. Local reviews create no checkout.
 Diff dumps and delegated-reviewer inputs live in `/tmp` or the
 scratch dir. Remove the ones this review created once the
 review is posted and read back. Posted comments and reviews
-are records on the PR, never cleanup targets.
+are records on the PR, never cleanup targets. A delegated
+review that stalls or a subagent that loses its inputs:
+`references/execution-pitfalls.md`.
 
 ## Execution ledger
 

@@ -4,7 +4,7 @@ description:
   "Use when maintaining the org's repos, fleet, and runtimes: renovate and
   language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR →
   land → post-merge validation loop."
-version: 0.2.0
+version: 0.2.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -122,8 +122,8 @@ execution record; status prose only reports outcomes.
    manifests. Commit per `sks-commit`.
 
 6. Open the PR per `sks-pr`: body shape from the queried repo/org
-   template (fallback per `sks-edit`
-   references/fallback-templates.md), where a section the
+   template (fallback: `sks-edit` `references/github-text.md`, Fallback
+   Body Shapes), where a section the
    selected shape offers names the post-merge checks step 8 will run.
    Add no heading the shape lacks. Link the issue as Development
    metadata; review it per `sks-review` before requesting the human gate.

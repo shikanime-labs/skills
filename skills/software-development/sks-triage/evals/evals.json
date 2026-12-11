@@ -47,7 +47,8 @@
         "Body reports ready, completed, duplicate, not planned and blocked verdicts and points closure to sks-triage",
         "Body permits ledger ticks only from verified diff/check evidence and strikes impossible criteria with a comment instead of dropping them",
         "Body leaves the ledger untouched when blocked and reports closure candidates during a sweep instead of closing",
-        "Close discipline: 'close \u003cN\u003e', 'Measure the claim live before closing', 'sorted', 'chronologically', 'Close with a criteria table', 'manufacture a grouping', 'actionable'."
+        "Close discipline per references/issue-sweep.md: 'close \u003cN\u003e', 'Measure the claim live before closing', 'Close with a criteria table', 'manufacture a grouping', 'actionable'.",
+        "Body reads the queue window 'sorted chronologically'"
       ]
     },
     {
@@ -80,7 +81,7 @@
       "assertions": [
         "Body treats the org issue-fields 404 as a visibility/scope artifact, never proof of absence",
         "Body instructs re-running discovery under the identity with org visibility and reporting the class as blocked when no such identity is available",
-        "Body keeps a reference-required board such as the cpn Socle as a required output even while the listing reads empty",
+        "Body keeps a reference-required board such as the cloud-pi-native Socle as a required output even while the listing reads empty",
         "Body points to references/issue-fields.md and references/triage-field-rules.md for mechanics"
       ]
     },

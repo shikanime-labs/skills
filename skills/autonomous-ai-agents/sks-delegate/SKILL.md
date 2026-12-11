@@ -4,7 +4,7 @@ description:
   Use when isolating one unit of work in a fresh jj workspace — the mandatory
   entry to implementation for every unit, so concurrent WIP never folds in
   and bookmarks/pushes stay scoped.
-version: 0.3.4
+version: 0.3.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -120,7 +120,7 @@ execution record; status prose only reports outcomes.
    co-author trailer — value per `references/shikanime.md`). Current jj has
    no `add` subcommand: edited files already tracked in the parent
    auto-snapshot into `@`; `jj file track <path>` for brand-new files
-   (`references/jj-recovery.md`). Name the change:
+   (`sks-dev` `references/jj-recovery.md`). Name the change:
 
    ```bash
    jj file track <new files>   # only if not already tracked

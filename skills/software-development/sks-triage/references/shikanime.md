@@ -36,8 +36,8 @@ from `discover-metadata.py`. An issue whose body cites a SEP path (e.g. a
 `seps/<org>/<n>-...` draft line) is a proposal in flight — assign
 `stage:provisional` alongside the meaning-match label, since a proposal
 item left stage-less never enters the SEP lifecycle. Derive the stage only
-from what the body states (draft cited → provisional); never promote a
-stage without evidence, and stage changes on an already-staged item are
+from what the body states (a cited draft means provisional); never promote
+a stage without evidence, and stage changes on an already-staged item are
 requalification (trail comment required), not fill.
 
 ## Per-repo calibration

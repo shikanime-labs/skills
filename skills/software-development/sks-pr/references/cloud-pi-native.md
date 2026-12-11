@@ -4,6 +4,9 @@ Load when opening a PR in a cloud-pi-native org repo — these override the
 shikanime org defaults (plain-English title, Why/What/References body) while
 the generic procedure in SKILL.md still applies.
 
+Open with the bare `--head <branch>`: the `<org>:` prefix is a fork
+cross-reference and belongs only on a branch that lives in a fork.
+
 - Repos: `cloud-pi-native/*`; strictest is `cloud-pi-native/console`; doc
   repos `documentation` / `documentation-interne-socle` require `doc:`-prefixed
   commit subjects (conventional PR title still expected everywhere).
@@ -20,7 +23,7 @@ the generic procedure in SKILL.md still applies.
   gh pr create \
     --repo <org>/<repo> \
     --base main \
-    --head <org>:<branch> \
+    --head <branch> \
     --draft \
     --title "fix: <short summary>" \
     --body "$(cat <<'EOF'
