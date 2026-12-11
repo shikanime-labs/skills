@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   plain gh pr merge or direct push."
-version: 0.11.4
+version: 0.11.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -322,7 +322,8 @@ Deep recipes live in `references/`; read the file when its condition fires:
   workspace, rebase onto moved `main`, stale working-copy clobber,
   mine-a-revert backport, re-applying a stale PR diff (reverts newer
   main as a rider), pathless `restore` wiping the whole tree, discarding an
-  unpushed child, cross-branch parity check.
+  unpushed child, cross-branch parity check, splitting a snapshot edit out
+  of an already-pushed `@`, headless squash of a conflicted commit.
 - `references/git-commit-pitfalls.md` — any git-based repo
   (`manifests`): commit envelope (gitlint CC1), DU conflicts, autosquash
   duplicate subjects, polluted PRs, parallel agents on a shared checkout,
@@ -349,7 +350,8 @@ Deep recipes live in `references/`; read the file when its condition fires:
   unwrapped binary, INI store traps, extension-driven format, live-config
   seeding.
 - `references/route-audit.md` — auditing Gateway routes: hostname dupes,
-  nishir/nishir-tailnet split, forbidden annotations.
+  nishir/nishir-tailnet split, forbidden annotations, reading the live
+  Envoy route table from the gateway admin config dump.
 - `references/lws-router-mode.md` — llama.cpp router mode, LWS capacity on
   the Halo nodes, or the inference gateway plane (Backend /
   AIServiceBackend / preset ConfigMap).

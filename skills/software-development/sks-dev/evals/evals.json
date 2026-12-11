@@ -28,7 +28,9 @@
         "Body contains at least one '##' heading",
         "Body requires 'jj bookmark track \u003cbranch\u003e --remote=origin' before push",
         "Body says to push working branches to 'origin' the org repo",
-        "Body contains 'jj does not auto-track bookmarks'"
+        "Body contains 'jj does not auto-track bookmarks'",
+        "Body pitfall index routes splitting a snapshot edit out of an already-pushed '@' and headless squash of a conflicted commit to references/jj-recovery.md",
+        "Body pitfall index routes reading the live Envoy route table from the gateway admin config dump to references/route-audit.md"
       ]
     },
     {

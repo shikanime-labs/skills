@@ -58,6 +58,16 @@
         "Frontmatter parses as YAML with a top-level 'name' key",
         "'Kubernetes Manifests Authoring'"
       ]
+    },
+    {
+      "id": 6,
+      "expected_output": "Enumerates every consumer of the port in both repos (Service, HTTPRoute backendRefs, KubeVirt masquerade list, JSON6902 patches, firewall, README), probes the live front with tailscale serve status, and ships the port move in the same PR as the image bump.",
+      "files": [],
+      "prompt": "We are moving the copyparty app off port 3923 to 8080. What has to change before I promise anyone it is done?",
+      "assertions": [
+        "'Kubernetes Manifests Authoring'",
+        "Body enumerate every port consumer in both repos and probe the live front before moving a port; the port change ships in the same PR as the image bump"
+      ]
     }
   ],
   "skill_name": "sks-edit"

@@ -23,6 +23,7 @@
       "assertions": [
         "Frontmatter 'name' equals the directory basename 'sks-maintenance'",
         "Body points at 'references/renovate.md' for the dependency pass",
+        "Body's load-on-demand list names references/renovate.md for the dependency pass and the fleet landing mechanics",
         "Body proves a dependency bump with 'the repo's CI on the exact head'",
         "Body lists 'renovate' among the triggers it fires on"
       ]

@@ -76,6 +76,19 @@
         "Frontmatter parses as YAML with a top-level 'name' key",
         "'Nix Authoring'"
       ]
+    },
+    {
+      "id": 7,
+      "expected_output": "Warns that nix fmt can revert your own edit through the dev-shell enter hook (re-hash written files and trust the hash, not the formatter summary), purges the fetch caches before investigating any ENOSPC shape, reads a 'services.firewall does not exist' error as a mangled parent block, and proves a pure reorder with line-multiset hash equality plus derivation-path identity.",
+      "files": [],
+      "prompt": "nix fmt printed success but my edited file is unmodified, and a nix eval died with 'No space left on device'. Also my module errors with: The option `services.firewall` does not exist. And how do I prove a pure key reorder changed nothing?",
+      "assertions": [
+        "'Nix Authoring'",
+        "Body states nix fmt can revert your own edit through the dev shell enter hook; trust the hash, never the formatter summary line",
+        "Body retry after purge the fetch caches when nix eval dies with ENOSPC in any shape, before reading anything into the error",
+        "Body states the option 'services.firewall' does not exist names a mangled parent block, not a typo",
+        "Body cover a pure reorder with line multiset equality and derivation path identity for the whole config"
+      ]
     }
   ],
   "skill_name": "sks-edit"

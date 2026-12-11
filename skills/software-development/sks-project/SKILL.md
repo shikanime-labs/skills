@@ -3,7 +3,7 @@ name: sks-project
 description:
   "Use when tracking issue/PR advancement on an org board: resolve the board
   from context or provision one, set Status to the real phase, audit drift."
-version: 0.6.0
+version: 0.6.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -166,6 +166,13 @@ Column names differ per board beyond the lifecycle five: some boards encode a
 domain pipeline (production stages, a discovery funnel) and resolve as-is —
 map the phase onto the nearest domain column instead of renaming it.
 
+A Status write that dies with `single select option Id does not belong to
+the field` is usually option drift, not a typo: a sibling session can
+rebuild a field's options between two writes (new ids, renamed values,
+extra options). Re-run `field-list`, map names to ids fresh, and read the
+item's current value back before re-writing — re-issuing the same call
+with the stale id fails again and masks the real state.
+
 ## When to Use
 
 - An issue or PR is created, triaged, opened, merged, or reset.
@@ -200,11 +207,14 @@ gh project item-add <number> --owner <board-owner> \
 # PRs: same command with the PR URL; content.type tells them apart
 ```
 
-An added card lands with Status unset. Set it immediately (step 3) — an unset
-status is invisible on every board view. `item-add` prints the item id
-(`PVTI_…`) in its success output — keep it: on boards over 200 items the
-`item-list` verification can miss the new card (limit truncation), and the
-printed id is the reliable handle for the Status edit.
+An added card lands with Status unset. Set it immediately (step 3) — an
+unset status is invisible on every board view. `item-add` prints the item
+id (`PVTI_…`) in its success output, but capture it through `--format json`
+or take it from the `item-list` read in step 1 by issue number — the text
+output elides a long id with `…`, and the elided id fails `item-edit` with
+`Could not resolve to a node` while the item still lands in the backlog. On
+boards over 200 items the `item-list` verification can miss the new card
+(limit truncation), so keep a captured id as the fallback handle.
 
 ### 3. Set Status to the real phase
 

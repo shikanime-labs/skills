@@ -31,8 +31,11 @@ subject keyphrase — search syntax and the older-gh fallback:
 `references/issue.md`. Verify a recurring bug's fix against the
 issue's root cause, not the symptom it names. Do not re-flag a tradeoff a
 closed issue already accepted. Cite an open issue that covers the same
-change. If the search finds nothing and the diff touches a
-domain-specific area (infra, auth, storage), consult agent memory
+change. Read the linked issue's comments, not only its body: the author's
+own follow-up notes can name a correction the diff then skipped, and a
+correction named there and absent from the diff is a finding. If the search
+finds nothing and the diff touches a domain-specific area (infra, auth,
+storage), consult agent memory
 for known pitfalls first. Never skip the search on the
 assumption memory already covers the area.
 
@@ -165,8 +168,13 @@ empty determinable field is a failure, not a detail to skip);
 Development linkage read back through `closingIssuesReferences` with no
 closing keyword or issue-link line in the body; and `mergeable`,
 `mergeStateStatus`, `reviewDecision`, and unresolved-thread count
-re-read from the live PR. This ledger is PR metadata and body shape,
-distinct from the code conventions in step 5. Record each item
+re-read from the live PR, plus the head commit's signature state —
+`required_signatures` on the base protection makes an unsigned head
+unmergeable even once APPROVED (`gh api
+repos/<org>/<repo>/commits/<head-sha> --jq .commit.verification`), so
+report it as a gate note before the approval is spent. This ledger is PR
+metadata and body shape, distinct from the code conventions in step 5.
+Record each item
 pass/fail; a determinable failure is posted as a finding under the
 `## Flag test` and blocks `APPROVE` and thread resolution until the
 author or triager fixes it or waives it on the PR — the reviewer

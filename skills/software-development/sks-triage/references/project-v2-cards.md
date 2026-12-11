@@ -177,6 +177,11 @@ carry no Priority/Effort fields to set.
   `--project-number`, `-n`, or `--number` flag; every nonexistent-flag
   error dumps full help that reads like the whole command failed — one
   failed call proves the flag set, do not try a third variant.
+- **`item-edit` machine flags are `--id` / `--field-id` / `--project-id`** —
+  there is no `--item-id`; the human path (`--url` + `--field` + `--value`)
+  and the machine path do not mix. `item-add` accepts `--format json` only
+  (no `--json`) and echoes the created item's `id` — capture it there instead
+  of re-querying.
 - **`--format json` cannot combine with `--field`/`--field-id`** — gh
   aborts with "cannot use `--format` with `--field`" before running. To
   read custom card field values (Status, Queue), drop `--format`
@@ -297,7 +302,17 @@ applies with its usual force.
   Projects V2 schema differs per type, so every guessed field costs a
   round trip; one `{__type(name:"…"){fields{name}}}` settles the whole
   shape. Guessing twice without introspecting is the failure mode.
-- `ProjectV2` exposes `title`, not `name`.
+- `ProjectV2` exposes `title`, not `name`, and has **no `item(number:)`
+  accessor** — locate a card from the ISSUE side
+  (`repository.issue.projectItems`); `projectV2.items` `orderBy` also
+  rejects `UPDATED_AT`.
+- **Single-select option ids are not stable across board edits** — a
+  board-side rebuild of a field's options changes every option id AND
+  silently nulls values previously set with the old ids. Resolve option
+  ids live immediately before each write; a write rejected with "The
+  single select option Id does not belong to the field" means re-resolve,
+  never retry. After any board-side edit, re-read your own items' values
+  before trusting them — a Status set minutes ago can read back null.
 - The single-select option text is
   `ProjectV2ItemFieldSingleSelectValue.name` — there is no `.value` and
   no `.title` on that type.

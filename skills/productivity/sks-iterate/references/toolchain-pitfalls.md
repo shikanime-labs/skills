@@ -48,6 +48,15 @@ the first branch or push of a unit.
   (both parents positional) and run the suite on that tree; then fix as a
   child of the branch tip and push fast-forward.
 
+- **A branch head that moved with no local `jj op log` entry has another
+  writer; find it before touching the branch.** Enumerate the candidates:
+  cron jobs (`~/.hermes/cron/jobs.json`, plus the `mtime` of each
+  `~/.hermes/cron/output/<job_id>/`), running cards on every kanban
+  board, and pushes under the other `gh` identity on the shared login.
+  Pause the writer (`cronjob_manage pause`) rather than racing it, and
+  prefer keeping the extra commit over a force-push while the operator is
+  reviewing that head.
+
 ## gh
 
 - **`gh pr list --json body` hangs on a large repo.** Body text in a
@@ -63,6 +72,19 @@ the first branch or push of a unit.
   Counting `pass` lines as "pending" prints `PENDING=9` beside a green
   run; read `mergeStateStatus` and the per-check states, and treat a loop
   counter as a hint only.
+
+- **A "non-SUCCESS check" count is not a failure count.** Path-filtered
+  workflows register as `SKIPPED`/`COMPLETED` on every PR they do not
+  apply to, so "bad = conclusion != SUCCESS" prints 2 beside a green
+  run and turns a merge verdict into an investigation. Count failures as
+  `conclusion != "SUCCESS" and conclusion != "SKIPPED"`, and name the
+  non-success conclusions (`SKIPPED`/`NEUTRAL`) when reporting a rollup
+  as green.
+
+- **`gh`'s JSON booleans lowercase to `true`/`false` in `--jq .field`
+  output.** An expected value of `True` (Python casing) fails a correct
+  check on every run; assert the lowercase form, or parse with `--json`
+  plus a real JSON parser instead of string-matching jq output.
 
 ## gh: project board API
 
@@ -82,6 +104,16 @@ Traps in hand-written `gh api graphql` board reads and writes. Prefer
   through
   `updateProjectV2ItemFieldValue(input:{... value:{singleSelectOptionId:}})`,
   never a flat `singleSelectOptionId:` argument.**
+- **Single-select options are mutable state, not constants.** A sibling
+  session can rebuild a field's options (new ids, renamed or added values)
+  between two writes: option ids cached earlier in the same session are
+  then rejected ("single select option Id does not belong to the field").
+  Resolve the option id live immediately before EVERY column write,
+  never from an earlier call. And when a write reports success but the
+  item's Status reads back `null`, that can be a stale read rather than
+  a lost write — re-read through the issue-side `projectItems` path (or
+  a fresh query) before re-writing; blind re-writes with stale ids then
+  fail on the option-id check and mask the real state.
 
 ## Shell
 

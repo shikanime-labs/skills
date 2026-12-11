@@ -17,6 +17,15 @@
       ]
     },
     {
+      "id": "route-markdown",
+      "expected_output": "edit. Match: markdown files under skills/, docs/, READMEs — markdown-prose.md for mechanics, text.md for sentence content.",
+      "prompt": "I'm rewriting the README and the docs pages in this repo. Which authoring reference applies?",
+      "assertions": [
+        "Body routes markdown files in skills/, docs/, and READMEs to `references/markdown-prose.md`",
+        "Body takes one markdown file as two layers: markdown-prose.md owns the mechanics and text.md owns the sentence content"
+      ]
+    },
+    {
       "id": "route-edge-no-double-apply",
       "expected_output": "No double-apply. The .nix module uses edit; the generated YAML would be edit' surface, but it is a different file \u2014 the Nix side is Nix-only.",
       "prompt": "A .nix module emits YAML via sopsFile. Does it also need edit for the generated file?",
