@@ -210,6 +210,26 @@ persona, settings, and cron are distribution-owned; memories, sessions, and
 credentials are never touched. Credential values are blanked in this repo —
 fill them in after install.
 
+### Plugins
+
+`plugins/<name>/` carries Hermes plugins. From a clone of this repo, install
+one and enable it on the current profile:
+
+```bash
+hermes plugins install plugins/design-gate
+hermes plugins enable design-gate
+```
+
+Disable it without removing it:
+
+```bash
+hermes plugins disable design-gate
+```
+
+`design-gate` blocks `write_file` and `patch` on a UI file until the session
+has loaded a design skill through `skill_view`. It blocks at most two writes
+per path per session; the third attempt passes.
+
 ## Development
 
 ```bash

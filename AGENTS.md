@@ -25,6 +25,8 @@ keeps its `sks-*`/`cpn-*` name and org specifics stay in per-skill
   board loops, reporting, context, docs, gists
 - `skills/autonomous-ai-agents/` — agent orchestration and substrate
   (fan-out, swarm, curation, identity switching, sandbox)
+- `plugins/` — Hermes plugins; `design-gate` blocks UI-file writes until a
+  design skill is loaded
 - `README.md` — Installation and usage documentation
 
 ## Workflow

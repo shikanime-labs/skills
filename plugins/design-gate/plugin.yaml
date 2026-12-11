@@ -1,0 +1,6 @@
+name: design-gate
+version: 0.1.0
+description: "Blocks write_file and patch on UI files until the session has loaded a design skill. Two blocks per path at most."
+author: Automata
+provides_hooks:
+  - pre_tool_call
