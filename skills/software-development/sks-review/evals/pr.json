@@ -64,6 +64,16 @@
       ]
     },
     {
+      "id": "pr-empty-refuse-viewed-mark",
+      "expected_output": "Refuses the empty PR with a warning and posts no review or approval; after a normal review marks every reviewed file as viewed and reads the state back.",
+      "prompt": "Review PR #7: it shows 0 files changed. Separately, after reviewing a normal PR, what do you do about the Files changed view?",
+      "assertions": [
+        "Body states an empty change is refused with a warning and no review, verdict, or approval",
+        "Body states an empty commit inside a real diff posts as a warning finding",
+        "Body states every file the pass read is marked viewed by the posting identity and read back VIEWED"
+      ]
+    },
+    {
       "id": "pr-security-scan",
       "expected_output": "Security scan of added lines: any match is blocking.",
       "prompt": "A diff adds shell interpolation from request input. How is it classified?",

@@ -16,7 +16,10 @@ Unattended org-repo PR review (webhook from automata): fetch per
 
 ## Procedure
 
-**1 — Scope.** Diff + stat. Empty diff → tell user. >15k chars → split by file.
+**1 — Scope.** Diff + stat. Empty change → refuse: warn, post no review,
+give no verdict; an empty commit inside a real diff posts as a warning
+finding. Recipe: `references/commands.md`, empty-change gate.
+>15k chars → split by file.
 Command cheat-sheet: `references/commands.md`. Review the diff that would
 merge, not the branch tip: `main@origin..@` locally; a PR's merge-base diff
 against `main`. Unattended PR fetch, big-PR fallbacks, and the
@@ -123,6 +126,12 @@ body (author amends — reviewer never pushes).
 Posting mechanics — payload file and head pin, and the re-fire
 rule: `references/posting.md` — load before posting a PR review.
 
+Mark viewed: once the review is accepted, mark the files the pass read as
+viewed under the identity that posted it, then read the state back over
+the whole PR (`references/commands.md`). A file left `UNVIEWED` was not
+reviewed — review it before closing the pass. A `DISMISSED` file changed
+since the last pass: re-review it, never only re-mark it.
+
 Verdict-choice rules (look-back corroboration, the
 requested-review COMMENT case, bot-authored PRs):
 `references/posting.md`.
@@ -136,8 +145,10 @@ requested-review COMMENT case, bot-authored PRs):
 
 ## Verification
 
-Done when: all findings posted inline (severity-prefixed) in one review
-pinned to the current head, the skills ledger (`references/skills.md`,
+Done when: an empty change ended as a warning with no review posted;
+all findings posted inline (severity-prefixed) in one review
+pinned to the current head, every reviewed file read back `VIEWED`
+by the posting identity, the skills ledger (`references/skills.md`,
 step 1d) discharged or its failures posted as findings in that
 review, body = verdict + praise (2-3 sentences),
 corrected commit message suggested, and the posted review read back

@@ -4,7 +4,7 @@ description:
   "Use when reviewing code, a diff, a PR, or an issue — including
   unattended org-repo reviews: route by surface to the PR, issue,
   nixpkgs, NixOS-module, or catalog-skill topic."
-version: 0.15.1
+version: 0.16.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -60,6 +60,13 @@ mapping.
 Cross-strategy invariants:
 
 - Reports only — never auto-commit, merge, or fix; a human approves.
+- An empty change is refused, never reviewed: a PR or diff with no
+  changes gets a warning and no review, verdict, or approval; an empty
+  commit inside a real diff posts as a warning finding
+  (`references/pr.md` step 1).
+- Every file the pass read is marked viewed on the PR by the posting
+  identity and read back `VIEWED` before the pass closes
+  (`references/pr.md` Posting).
 - GitHub reviews post only on PRs (`references/pr.md`
   Posting); issue findings post as issue comments
   (`references/issue.md`); session-level findings stay in
@@ -121,7 +128,8 @@ posting findings.
 
 ## Pitfalls
 
-- Empty diff → check `jj status`, tell user nothing to verify.
+- Empty diff → refuse per the invariant above; check `jj status` to say
+  why it is empty.
 - Large diff (>15k chars) → split by file, review each.
 - Delegated reviewer non-JSON → treat as FAIL (fail-closed).
 - False positives → note intentional patterns, don't block.
@@ -142,10 +150,11 @@ contrastive grading, staged fixture evals, cleanup).
 ## Verification
 
 Done when the matched topic's own Verification section is
-discharged: the PR pass posts its head-pinned review, the issue
-pass reads its comments back, and a surface topic's ledger
-failures are posted as findings in that pass. A request routed
-to a surface topic verifies per that topic.
+discharged: an empty change ended as a warning with no review posted;
+the PR pass posts its head-pinned review and reads every reviewed file
+back `VIEWED`; the issue pass reads its comments back; and a surface
+topic's ledger failures are posted as findings in that pass. A request
+routed to a surface topic verifies per that topic.
 
 ## See also
 
