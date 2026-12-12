@@ -153,9 +153,9 @@ PR, review, and the merge gate.
 - `sks-converge` — Use when resolving a PR's review conversations, including
   CodeRabbit review comments, checking the DoD ledger, and reconciling before
   merge (no merge itself).
-- `sks-review` — Use when reviewing code, a diff, or a PR: route the org-repo
-  pass (YAGNI lens, security scan, issue cross-check) or the upstream
-  NixOS/nixpkgs PR review strategy.
+- `sks-review` — Use when reviewing code, a diff, a PR, or an issue — including
+  unattended org-repo reviews: route by surface to the PR, issue, nixpkgs,
+  NixOS-module, or catalog-skill topic.
 - `sks-land` — Use when landing a target-org PR after reconciliation
   (sks-converge) and review approval gates pass; closes the linked issue
   deliberately.
