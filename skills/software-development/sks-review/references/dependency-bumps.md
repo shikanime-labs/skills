@@ -577,9 +577,10 @@ local build/vet/test/ vendor-sync proof from 2d on the head yourself: that local
 proof IS the validation, and then a red that reproduces on main is pre-existing
 noise and APPROVE is correct, with the local proof, sum.golang.org match,
 build/vet/test pass, `go mod vendor` byte-identical, named in the body so the
-approve does not read as ignoring CI. The strongest signal is main itself: `gh
-run list --repo <org>/<repo> --branch main --limit 5` plus `gh run view <main-
-run> --log-failed` — if the identical failure line, same task, same exit,
+approve does not read as ignoring CI. The strongest signal is main itself:
+`gh run list --repo <org>/<repo> --branch main --limit 5` plus
+`gh run view <main-run> --log-failed` — if the identical failure line, same
+task, same exit,
 reproduces on main, the red is pre-existing breakage, not this bump; say so
 explicitly in the review body so an approve doesn't read as ignoring CI. The
 same comparison verdicts the flip direction: the identical check green on main's
