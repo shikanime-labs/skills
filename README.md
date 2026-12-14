@@ -231,17 +231,16 @@ hermes plugins disable shikanime
 `skill_view`, the skill that owns it. Every skill it names lives in this
 catalog. The plugin follows the standard Hermes plugin layout — a full
 `plugin.yaml` manifest, a thin `__init__.py` entry point that only
-registers hooks, one module per concern, and bundled docs:
+registers hooks, one flat module per concern, and bundled docs:
 
 ```text
 plugins/shikanime/
 ├── plugin.yaml      # manifest: metadata, platforms, tags, provides_hooks
-├── __init__.py      # entry point: register(ctx) wires the hook
-├── gating.py        # RULES and the pre_tool_call gate
+├── __init__.py      # RULES, check_skill_gate, post_completion_receipt, register
 └── docs/README.md   # gate-rule reference
 ```
 
-The rules sit in `RULES` in `plugins/shikanime/gating.py`:
+The rules sit in `RULES` in `plugins/shikanime/__init__.py`:
 
 | Skill | Blocks |
 |---|---|
@@ -251,10 +250,22 @@ The rules sit in `RULES` in `plugins/shikanime/gating.py`:
 | `sks-issue` | `gh issue create` |
 | `sks-review` | `gh pr review` and `pulls/<n>/reviews` |
 | `sks-commit` | `jj describe`, `jj commit` and `git commit` |
+| `sks-milestone` | `kanban_create` |
 
 Each rule blocks at most twice per session and path; the third attempt
 passes, so a session cannot loop. `uv run pytest` exercises every rule
 and fails if `RULES` names a skill the catalog lacks.
+
+### Kanban integration
+
+Kanban workers run inside the gate like any other session, with two
+extras:
+
+- **Auto-seed** — a tool call carrying a `task_id` (a dispatched worker)
+  counts `sks-context` as loaded, so workers never pay the first-call block.
+- **Receipt** — on `kanban_task_completed`, the plugin comments on the
+  task with the skills each worker session loaded and the rules that
+  gated it before load, posted through `kanban_comment`.
 
 ## Development
 
@@ -272,6 +283,14 @@ Run the test suite before committing:
 
 ```bash
 uv run pytest
+```
+
+Lint and type-check the plugin surface (`plugins/` is strict-typed;
+skills scripts and tests keep the repo baseline):
+
+```bash
+uv run ruff check .
+uv run ty check
 ```
 
 ### Evals
