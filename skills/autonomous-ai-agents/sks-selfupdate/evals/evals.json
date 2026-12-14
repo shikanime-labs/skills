@@ -41,6 +41,8 @@
         "Body contains at least one '##' heading",
         "Body routes harness-specific resync to references/hermes-resync.md",
         "Body enumerates installed profiles and resyncs each via hermes profile update",
+        "Body refreshes the distribution checkout (fast-forward to origin/main) before dispatching hermes profile update",
+        "Body installs profile distributions from a durable clone path, never a scratch/tmp dir a sweeper can remove",
         "Body treats a catalog profile that is not installed as a gap to install, not a skip",
         "Body verifies the resync against the installed skill list",
         "Body: land first, resync second — resync only after the change lands on 'main'"
