@@ -3,7 +3,7 @@ name: sks-land
 description:
   Use when landing a target-org PR after reconciliation by sks-converge and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.7.1
+version: 0.8.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -103,6 +103,14 @@ and proves the landed tree, `cleanup` deletes the branch once merged, each
 in its own call without a wait. The calls and what each one proves are in
 `references/landing-gates.md`. The `gh pr merge` commands in this section
 are the fallback.
+
+A base that requires a merge queue takes none of them: `scripts/land.py
+land`, `gh pr merge --admin` and the sha-guarded PUT are refused, because
+the queue is the only lane onto `main`. Run gates 1–5 unchanged, then arm
+auto-merge bound to the head, wait for the queue's `merge_group` build, and
+read the landed sha once the PR reports merged. A red `merge_group` run is
+an ejection to triage, not a failed merge. The shikanime-labs queue repos
+and the call: `references/shikanime.md`.
 
 `gh pr merge --squash [--admin]` for a lone PR, base `main` — watch and
 merge are two separate steps, never one chain. When `gh pr merge` refuses
@@ -377,6 +385,8 @@ close/reopen kick, branch-delete lag:
       in one action, never link by link from the base; with the `gh stack`
       extension absent per the org rule, parent first as a lone PR, child
       re-verified after.
+- [ ] On a merge-queue base: armed bound to the head after approval, the
+      `merge_group` run green, the landed sha read after the merge.
 - [ ] Issue closed deliberately with rationale.
 - [ ] Landing bookmark removed locally and reconciled on origin.
 - [ ] Plan updated: board card reads `Done` — read before write, the merge
@@ -405,6 +415,10 @@ gh pr checks "$N" --repo "$R"   # all green before merge; bookmark absent after
 ```
 
 ## Repo-specific notes
+
+Read the merge-queue section of `references/shikanime.md` before landing
+on `shikanime-labs/skills`, `machines` or `manifests`: `main` requires a
+merge queue there and refuses every direct merge.
 
 Read `references/cloud-pi-native.md` when landing in a cloud-pi-native
 repo: the Gate 5 flip, the SonarQube gate, the French post-merge rationale.
