@@ -396,6 +396,13 @@ EOF
 - Landing stacked links one by one from the base — old procedure. Merge the
   top PR with `gh stack merge` so GitHub waterfalls every parent in one action.
 - Merge after new commits without re-review — approval binds to a head commit.
+- Pushing after the approval lands voids it under
+  `dismiss_stale_reviews_on_push`, so each follow-up commit restarts the
+  whole approval cycle — an async or offline approver stalls the PR for
+  hours. Batch every pending follow-up (docs sync, version bump, in-thread
+  nit) into ONE push before requesting review; when a post-approval push is
+  unavoidable, post the delta as a PR comment and request the re-review in
+  the same breath instead of merging on the now-stale approval.
 - Joining the CI watch and the merge with a shell conjunction in one
   background terminal — the merge fires unattended while gates move. Watch
   reports; merge is a separate deliberate step on a re-verified head.
