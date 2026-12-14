@@ -7,7 +7,8 @@ The reviewer never verifies its own work. Two layers, both fail-closed:
    reviewer.
 2. **Independent reviewer subagent** — a delegation child (`delegate_task` on
    Hermes; harness mapping: `sks-async/references/harness-delegation.md`)
-   with ONLY the diff + scan results. No shared context. Returns JSON;
+   with ONLY the pass-1 bundle: diff + scan results + caller/test map. No other
+   shared context. Returns JSON;
    unparseable = FAIL.
 
 ## Self-review checklist

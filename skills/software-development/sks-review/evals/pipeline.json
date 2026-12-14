@@ -1,0 +1,46 @@
+{
+  "evals": [
+    {
+      "id": "pipeline-scaling",
+      "expected_output": "Small diffs run every pass inline; fan-out only for large or unattended reviews.",
+      "prompt": "This PR diff is 8k chars. Do you spawn four specialist subagents?",
+      "assertions": [
+        "'small diff runs every pass inline'",
+        "'~30k chars'",
+        "'fan out only when the diff exceeds one head'"
+      ]
+    },
+    {
+      "id": "specialist-fanout",
+      "expected_output": "Each specialist gets the full bundle inline and returns the fail-closed JSON contract.",
+      "prompt": "What do the pass-2 specialists receive and what must they return?",
+      "assertions": [
+        "'fail-closed json contract'",
+        "'unparseable = fail'",
+        "'correctness & edge cases'",
+        "'tests & testability'"
+      ]
+    },
+    {
+      "id": "critic-grounding",
+      "expected_output": "The critic drops any finding it cannot ground; ungrounded findings never survive as nits.",
+      "prompt": "A specialist reports a blocking finding but the line number does not exist at the head sha. Post it?",
+      "assertions": [
+        "'the line number is real at the head sha'",
+        "'dropped, never softened'",
+        "'dropped, not downgraded'"
+      ]
+    },
+    {
+      "id": "living-memory",
+      "expected_output": "Record the established convention in the project-local skill or persistent memory so the next pass does not re-flag it.",
+      "prompt": "The author pushed back: this pattern is an intentional repo-wide convention. What do you do after posting?",
+      "assertions": [
+        "'project-local skill or persistent memory'",
+        "'known intentional patterns'",
+        "'consult agent memory'"
+      ]
+    }
+  ],
+  "skill_name": "sks-review"
+}

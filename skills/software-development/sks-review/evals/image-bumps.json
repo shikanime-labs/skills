@@ -1,0 +1,35 @@
+{
+  "evals": [
+    {
+      "id": "digest-and-arch",
+      "expected_output": "Query the registry: the tag header digest must equal the pinned digest and the index must carry every scheduled arch.",
+      "prompt": "Review the image bump PR: the body claims tag v1.2.3 pins digest sha256:abc.",
+      "assertions": [
+        "'header must equal the pinned digest'",
+        "'every arch the fleet schedules must be present'",
+        "'without whitespace tolerance'"
+      ]
+    },
+    {
+      "id": "major-engine-bump",
+      "expected_output": "A database-engine major against retained old-major data crashloops: blocking without a named dump/restore plan.",
+      "prompt": "Postgres image major bump 15 to 16; the StatefulSet keeps PVCs on Retain.",
+      "assertions": [
+        "'persistentvolumeclaimretentionpolicy'",
+        "'dump/restore migration plan'",
+        "'crashloops'"
+      ]
+    },
+    {
+      "id": "rollback-path",
+      "expected_output": "HEAD the old digest: a 200 means the previous pin is still pullable \u2014 a clean rollback path worth naming.",
+      "prompt": "Anything cheap to check about the previous pin before approving?",
+      "assertions": [
+        "'previous pin is still pullable'",
+        "'rollback path'",
+        "'http 200'"
+      ]
+    }
+  ],
+  "skill_name": "sks-review"
+}
