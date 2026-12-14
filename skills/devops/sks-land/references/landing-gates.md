@@ -181,7 +181,7 @@ deciding.
 
 ## Merge procedure
 
-Land a lone PR with `gh pr merge --squash [--admin]`. For a stacked PR, land
+Land a lone PR with `scripts/land.py`, per Step 2. For a stacked PR, land
 the TOP-most unmerged PR: `gh stack merge <top-pr> --yes --squash`. GitHub
 merges that PR and every unmerged layer below it in ONE all-or-nothing stack
 merge, bottom-up internally — never merge links one at a time from the base.
@@ -206,50 +206,40 @@ gh run watch --exit-status --repo <org>/<repo> \
 Re-run after each fresh push. A failing run exits non-zero — red never
 merges. When it returns, STOP and re-verify the merge gates on the current
 head (`gh pr view <M> --json reviews,headRefOid,mergeable`) before merging;
-Step 2 binds the merge to that head with `--match-head-commit`.
+Step 2 binds the merge to that head.
 
 Step 2 — merge (act; foreground, deliberate, never auto-chained to the
-watch):
+watch). `scripts/land.py` in this skill's directory runs from a checkout of
+the repository, in three calls that each stop with the reason when a gate
+fails:
 
 ```bash
-# not headRefOid — see pitfall
-HEAD=$(gh api repos/<org>/<repo>/pulls/<M> --jq .head.sha)
-gh pr merge <M> --repo <org>/<repo> --squash --match-head-commit "$HEAD" \
-  -t "<PR title> (#<PR number>)" \
-  -b "$(cat <<'EOF'
-<body: one coherent change, no jj * bullets / --------- separators>
-
-Signed-off-by: <user name> <user email>
-Co-authored-by: Automata <automata@shikanime.studio>
-EOF
-)"
+python3 scripts/land.py check --repo <org>/<repo> --pr <M> --head <signed head>
+python3 scripts/land.py land --repo <org>/<repo> --pr <M> --head <signed head>
+python3 scripts/land.py cleanup --repo <org>/<repo> --pr <M>
 ```
 
-> `-b` REPLACES GitHub's default squash body — it does not add to it. Pass
-> the FULL trailer block, every required line, or the landed commit is
-> missing trailers that no later step can restore (`main` is not
-> rewritten). Omit `-b` entirely only when the default body (branch commit
-> messages) already carries them; with a one-commit branch, prefer `-b` with
-> the explicit block. Then read the landed message back before reporting:
->
-> ```bash
-> gh api repos/<org>/<repo>/commits/<merge_sha> --jq '.commit.message' \
->   | grep -cE '^(Signed-off-by|Co-authored-by)'
-> ```
->
-> A count below the required number is a defect to disclose on the issue, never
-> to leave unmentioned. Verify a squash body on the FIRST landing of a session
-> before the next one reuses the command from muscle memory — a passing PR
-> gate is not evidence that the merge body carried the trailers.
->
-> Read the trailer block by NAME, not by count: `grep -cE '^(Signed-off-by|Co-authored-by)'`
-> is 3 when GitHub appends the commit author as an extra `Co-authored-by` —
-> and a count of 1 can be a body that dropped `Signed-off-by` entirely.
-> Check each required line is PRESENT (`grep -c '^Signed-off-by'` AND the
-> org co-author line), and read the merge method before trusting the body:
-> a REST `PUT pulls/<N>/merge` with only `commit_title` lands the PR body
-> as the message and silently loses the DCO line that `-b` would have
-> carried. Always pass the full `-b`/`commit_message` trailer block.
+`check` names every gate the head fails, from the pull request, its review
+decision and threads, and the head's check runs. `land` re-reads the gates,
+merges pinned to `--head`, and proves the landed tree: equal to the signed
+tree, or equal to `git merge-tree` of the signed head onto the squash
+commit's parent when `main` moved first. It sends the head commit's subject
+as `commit_title` with the `(#<M>)` suffix and its body as `commit_message`,
+so the trailer block rides in once whatever the repo's
+`squash_merge_commit_message` default is, and reads every trailer back by
+name from the landed commit. `cleanup` deletes the branch with one
+`gh api -X DELETE` and reads its absence back, only once the pull request
+reads merged. A pull request that already reads merged is proved without a
+second merge call.
+
+Without the script, `gh pr merge <M> --squash --match-head-commit "$HEAD"`
+with `-t` and `-b` per the squash hygiene below; `-b` REPLACES GitHub's
+default squash body.
+
+> A REST `PUT pulls/<N>/merge` with only `commit_title` lands the PR body as
+> the message and silently loses the DCO line. A landed commit missing a
+> trailer is a defect to disclose on the issue, never to leave unmentioned —
+> `main` is not rewritten.
 >
 > Gotcha: `gh run watch <run-id>` exits 0 even on FAIL — always pass
 > `--exit-status`. It takes a `<run-id>` (no `--branch`); resolve via
