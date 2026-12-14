@@ -5,6 +5,9 @@ agent:
     - x_search
   max_turns: 150
   verify_on_stop: true
+approvals:
+  mode: smart
+  timeout: 60
 browser:
   cloud_provider: nous
   use_gateway: false
