@@ -33,7 +33,8 @@
         "Body lands a stacked PR by merging the top PR with gh stack merge so all parent layers land in one action",
         "Body shows the explicit 'gh api -X DELETE' teardown for a branch that survives the merge",
         "The repo's merge settings read squash_merge_commit_title and squash_merge_commit_message; where the default is COMMIT_MESSAGES, pass commit_title and commit_message explicitly on the REST merge",
-        "A stale or wrong message on one commit of a multi-commit head is not a reason to rewrite the branch, and a force-push over a head the operator is reviewing is never the lazy option"
+        "A stale or wrong message on one commit of a multi-commit head is not a reason to rewrite the branch, and a force-push over a head the operator is reviewing is never the lazy option",
+        "Body warns that pushing after the approval lands voids it under dismiss_stale_reviews_on_push and directs batching every follow-up commit into one push before requesting review"
       ]
     },
     {
