@@ -1,0 +1,7 @@
+name: reviewer
+version: 0.1.0
+description: Dedicated code reviewer for the org review loop — reviews PRs and
+  diffs against the issue acceptance ledger, triages incoming issues and PRs,
+  and resolves review conversations. Covers the Review phase of the SDLC.
+author: Shikanime Deva <22115108+shikanime@users.noreply.github.com>
+license: Apache-2.0
