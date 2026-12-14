@@ -32,7 +32,7 @@
     },
     {
       "id": 3,
-      "expected_output": "Resyncs a landed skill into local agents via the harness's skill-manager update, routing Hermes-specific tap, copy, and profile paths to references/hermes-resync.md.",
+      "expected_output": "Resyncs a landed skill into local agents via the harness's skill-manager update, dispatching across every installed profile (hermes profile update per profile, install-if-missing for catalog profiles), routing Hermes-specific tap, copy, and profile paths to references/hermes-resync.md.",
       "files": [],
       "prompt": "Resync the skills I just merged into my local Hermes setup.",
       "assertions": [
@@ -40,6 +40,8 @@
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
         "Body routes harness-specific resync to references/hermes-resync.md",
+        "Body enumerates installed profiles and resyncs each via hermes profile update",
+        "Body treats a catalog profile that is not installed as a gap to install, not a skip",
         "Body verifies the resync against the installed skill list",
         "Body: land first, resync second — resync only after the change lands on 'main'"
       ]
