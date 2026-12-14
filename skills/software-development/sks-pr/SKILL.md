@@ -283,7 +283,7 @@ PRID=$(gh api graphql -f query='{ repository(owner:"<org>",name:"<repo>"){
 IID=$(gh api graphql -f query='{ repository(owner:"<org>",name:"<repo>"){
   issue(number:<ISSUE>){ id } } }' --jq .data.repository.issue.id)
 gh api graphql -f query='mutation($pr:ID!){ addCloseIssueReferences(input:{
-  issueId:"'"$IID"'",pullRequestIds:[$pr]){ clientMutationId } }' -f pr="$PRID"
+  issueId:"'"$IID"'",pullRequestIds:[$pr]}){ clientMutationId } }' -f pr="$PRID"
 gh api graphql -f query='{ repository(owner:"<org>",name:"<repo>"){
   pullRequest(number:<PR>){
     closingIssuesReferences(first:5){ nodes{ number } } } } }' \
