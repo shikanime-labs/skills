@@ -229,7 +229,19 @@ hermes plugins disable shikanime
 
 `shikanime` blocks a tool call until the session has loaded, through
 `skill_view`, the skill that owns it. Every skill it names lives in this
-catalog. The rules sit in `RULES` in `plugins/shikanime/__init__.py`:
+catalog. The plugin follows the standard Hermes plugin layout — a full
+`plugin.yaml` manifest, a thin `__init__.py` entry point that only
+registers hooks, one module per concern, and bundled docs:
+
+```text
+plugins/shikanime/
+├── plugin.yaml      # manifest: metadata, platforms, tags, provides_hooks
+├── __init__.py      # entry point: register(ctx) wires the hook
+├── gating.py        # RULES and the pre_tool_call gate
+└── docs/README.md   # gate-rule reference
+```
+
+The rules sit in `RULES` in `plugins/shikanime/gating.py`:
 
 | Skill | Blocks |
 |---|---|

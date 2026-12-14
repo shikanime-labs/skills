@@ -25,8 +25,9 @@ keeps its `sks-*`/`cpn-*` name and org specifics stay in per-skill
   board loops, reporting, context, docs, gists
 - `skills/autonomous-ai-agents/` — agent orchestration and substrate
   (fan-out, swarm, curation, identity switching, sandbox)
-- `plugins/` — Hermes plugins; `shikanime` blocks a tool call until the session
-  has loaded the skill that owns it
+- `plugins/` — Hermes plugins in the standard layout (manifest, thin
+  `__init__.py` entry point, one module per concern, `docs/`); `shikanime`
+  blocks a tool call until the session has loaded the skill that owns it
 - `tests/` — pytest suite for `plugins/` and the skills' `scripts/`; run
   `uv run pytest`
 - `README.md` — Installation and usage documentation
