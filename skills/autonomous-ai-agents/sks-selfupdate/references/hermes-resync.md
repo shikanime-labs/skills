@@ -28,17 +28,26 @@ profile is active (`~/.hermes/profiles/<name>/skills/...`), never hardcode
 ## Profiles
 
 The resync dispatches across every installed profile, not just the default
-agent. Enumerate first, then update each one in place — do not reinstall an
-existing profile:
+agent. Refresh the distribution checkout first — fast-forward it to
+`origin/main` — then enumerate the profiles and update each one in place;
+do not reinstall an existing profile:
 
 ```bash
+git -C <checkout> fetch origin main && git -C <checkout> merge --ff-only origin/main
 hermes profile list
 hermes profile update <name>   # once per installed profile
 ```
 
-`hermes profile update <name>` re-pulls the distribution and refreshes the
-skills it ships while preserving user data (memories, sessions, auth;
-config unless `--force-config`).
+`hermes profile update <name>` re-pulls the distribution from the local
+checkout, so a stale checkout replays stale content; the fast-forward is
+what makes the dispatch current. It refreshes the skills it ships while
+preserving user data (memories, sessions, auth; config unless
+`--force-config`).
+
+Install profile distributions from a durable clone path (e.g.
+`~/work/skills-profiles`), never a scratch or `/tmp` dir a sweeper can
+remove — a dead source path leaves every profile installed from it
+unrefreshable.
 
 A profile that exists in the catalog (`profiles/<name>/`) but is installed
 nowhere is a gap, not a skip: install it —
