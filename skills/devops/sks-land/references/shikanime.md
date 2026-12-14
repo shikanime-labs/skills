@@ -120,6 +120,74 @@
   constraints: correctness and durability outrank turnaround time; take the
   time to do it properly.
 
+## Merge-queue landing
+
+`main` requires a merge queue on `shikanime-labs/skills`, `machines` and
+`manifests`: squash method, `ALLGREEN` grouping, `Integration` among the
+required checks. Confirm the lane per repo before choosing a merge command:
+
+```bash
+gh api repos/<o>/<r>/rules/branches/main \
+  --jq '[.[] | select(.type=="merge_queue")] | length'
+```
+
+A non-zero count means the queue is the only lane: `scripts/land.py land`,
+`gh pr merge --admin` and the sha-guarded PUT are refused, and no bypass
+actor exists. The landing is asynchronous, so gates come first and the
+merge step becomes arm, wait, read:
+
+1. Gates 1–5 as usual. Approval still comes first and binds to the head.
+   Every required context must also be green on the PR head, where
+   `Integration` reports `skipped`, which counts. The trailers
+   (`Signed-off-by`, `Co-authored-by`) must sit on the branch commits: the
+   queue builds the squash message from the repo's `COMMIT_OR_PR_TITLE` and
+   `COMMIT_MESSAGES` settings, so no merge-time `-t` or `-b` reaches it.
+
+2. Arm, bound to the frozen head:
+
+   ```bash
+   PRID=$(gh api graphql -f query='{ repository(owner:"<o>",name:"<r>){
+     pullRequest(number:<M>){ id } } }' \
+     --jq .data.repository.pullRequest.id)
+   gh api graphql \
+     -f query='mutation($id:ID!,$sha:GitObjectID!){
+       enablePullRequestAutoMerge(input:{
+       pullRequestId:$id,expectedHeadOid:$sha}){ clientMutationId } }' \
+     -F id="$PRID" -f sha=<head>
+   ```
+
+   `gh pr merge <M> --match-head-commit <head>` makes the same call on a
+   queue base; its "will be added to the merge queue for main when ready"
+   line means armed, not merged. Read the arm back before waiting:
+
+   ```bash
+   gh api graphql -f query='{ repository(owner:"<o>",name:"<r>"){
+     pullRequest(number:<M>){ state isInMergeQueue mergeCommit{ oid }
+       autoMergeRequest{ enabledAt mergeMethod }
+       mergeQueueEntry{ state position } } } }'
+   ```
+
+3. Wait for the queue group. With every requirement met GitHub enqueues
+   the PR itself (skills#897: approved 20:33:55Z, `added_to_merge_queue`
+   20:34:00Z, merged 20:37:31Z). The `merge_group` build runs on
+   `gh-readonly-queue/main/pr-<M>-<base sha>`; poll the read above until
+   `state` is `MERGED`. `autoMergeRequest` reads null once the PR is
+   enrolled, which is normal. An armed PR that stays out of the queue has
+   an unmet admission gate: re-read step 1, never re-fire the arm.
+
+4. Read the landed sha from `mergeCommit.oid` only after `state` is
+   `MERGED`, then continue post-merge from its proof step. The queue's
+   `Integration` verdict lives on that sha in
+   `commits/<mergeCommit.oid>/check-runs`, not in `gh pr checks`, which
+   reads the PR head.
+
+5. A red `merge_group` run, or a check that outruns the ruleset's
+   `check_response_timeout_minutes`, ejects the PR:
+   `removed_from_merge_queue` lands on the timeline, the PR stays OPEN and
+   nothing merged. That is CI red to triage (`references/red-ci-triage.md`),
+   not a merge failure to retry: reproduce on `main`, fix forward on the
+   branch, re-approve when the head moved, then re-arm.
+
 ## Wiki-sync doctrine
 
 - The repo wiki is the canonical home of technical docs — in-repo `docs/`
