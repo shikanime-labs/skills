@@ -3,7 +3,7 @@ permissions:
   contents: read
 jobs:
   nix:
-    if: ${{ github.event_name == 'workflow_call' || github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false }}
+    if: ${{ github.event_name == 'workflow_call' || github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group' || github.event.pull_request.draft == false }}
     permissions:
       contents: read
       packages: write
@@ -13,7 +13,20 @@ jobs:
     uses: $/.github/workflows/nix.yaml
     with:
       cachix-name: shikanime-studio
+  integration:
+    name: Integration
+    if: ${{ always() && github.event_name == 'merge_group' }}
+    runs-on: ubuntu-latest
+    needs:
+      - nix
+    steps:
+      - env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.result == "success")' <<< "$NEEDS"
 "on":
+  merge_group:
+    types:
+      - checks_requested
   pull_request:
     branches:
       - main
