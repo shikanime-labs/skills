@@ -17,7 +17,7 @@ agent:
   verbose: false
   verify_on_stop: true
 approvals:
-  mode: manual
+  mode: smart
   timeout: 60
 browser:
   cloud_provider: nous
