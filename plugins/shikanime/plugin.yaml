@@ -1,6 +1,18 @@
 name: shikanime
-version: 0.1.0
-description: "Blocks tool calls until the session has loaded the skill that owns them: sks-context at session start, sks-design on UI-file writes, sks-pr, sks-issue, sks-review and sks-commit on their git and gh commands."
+version: 0.2.0
+manifest_version: 2
+api_version: 1
+requires_hermes: ">=0.0.0"
+description: "Skill-load gate: blocks a tool call until the session has loaded the skill that owns it — sks-context at session start, sks-design on UI-file writes, sks-pr, sks-issue, sks-review and sks-commit on their git and gh commands."
 author: Automata
+license: Apache-2.0
+platforms:
+  - linux
+  - macos
+  - windows
+tags:
+  - skill-gates
+  - workflow
+  - governance
 provides_hooks:
   - pre_tool_call
