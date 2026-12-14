@@ -14,9 +14,10 @@
   approval but does not substitute for it — post an APPROVED review from
   the account that is NOT the PR author, read back
   `reviewDecision == APPROVED`, then merge pinned with
-  `--squash --match-head-commit`. When `yorha-operator` authored the PR the
-  approval comes from `shikanime`; `--admin` is not needed and never
-  satisfies a code-owner review. `require_last_push_approval` reads the
+  `scripts/land.py land --head <signed head>`, run as `shikanime`. When
+  `yorha-operator` authored the PR the approval comes from `shikanime`;
+  `--admin` is not needed and never satisfies a code-owner review.
+  `require_last_push_approval` reads the
   BRANCH PUSH-ACTOR SET: once `shikanime` has pushed to the PR branch — even
   one sideways force-push under its token — every later approval from it is
   discounted and the merge refuses with `require approval from someone
