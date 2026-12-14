@@ -1,9 +1,9 @@
 name: shikanime
-version: 0.2.0
+version: 0.3.0
 manifest_version: 2
 api_version: 1
 requires_hermes: ">=0.0.0"
-description: "Skill-load gate: blocks a tool call until the session has loaded the skill that owns it — sks-context at session start, sks-design on UI-file writes, sks-pr, sks-issue, sks-review and sks-commit on their git and gh commands."
+description: "Skill-load gate: blocks a tool call until the session has loaded the skill that owns it — sks-context at session start, sks-design on UI-file writes, sks-pr, sks-issue, sks-review and sks-commit on their git and gh commands, sks-milestone on kanban_create. Kanban workers are auto-seeded with sks-context and get a skill-gate receipt comment on task completion."
 author: Automata
 license: Apache-2.0
 platforms:
@@ -14,5 +14,7 @@ tags:
   - skill-gates
   - workflow
   - governance
+  - kanban
 provides_hooks:
   - pre_tool_call
+  - kanban_task_completed
