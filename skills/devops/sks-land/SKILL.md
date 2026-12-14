@@ -3,7 +3,7 @@ name: sks-land
 description:
   Use when landing a target-org PR after reconciliation by sks-converge and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.7.0
+version: 0.7.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -346,7 +346,9 @@ abandonment, queue enrollment hangs, stale approvals after a push, and
 the approval that never clears because the approver once pushed the
 branch — read the push-actor set before the committer — live in
 `references/landing-gates.md`. Ruleset walls and `gh api`/GraphQL
-traps: `references/merge-gates.md`. Red-CI ladder:
+traps: `references/merge-gates.md`. Auto-merge ruleset authoring
+(required-context stability, ruleset API param traps):
+`references/github-rulesets.md`. Red-CI ladder:
 `references/red-ci-triage.md`. Raw-API merge fallback:
 `references/raw-api-merge.md`. DNS outages on the DoH path, rate limits,
 watcher scripting, clone-free reads, stale head bindings and the
