@@ -20,7 +20,9 @@ jobs:
     needs:
       - nix
     steps:
-      - run: jq -e 'all(.result == "success")' <<< '${{ toJSON(needs) }}'
+      - env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.result == "success")' <<< "$NEEDS"
 "on":
   merge_group:
     types:
