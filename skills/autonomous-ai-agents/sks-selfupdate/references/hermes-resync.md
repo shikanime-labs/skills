@@ -27,9 +27,27 @@ profile is active (`~/.hermes/profiles/<name>/skills/...`), never hardcode
 
 ## Profiles
 
-Profiles resync in place — do not reinstall: `hermes profile update <name>`
-re-pulls the distribution and refreshes the skills it ships while preserving
-user data (memories, sessions, auth; config unless `--force-config`).
+The resync dispatches across every installed profile, not just the default
+agent. Enumerate first, then update each one in place — do not reinstall an
+existing profile:
+
+```bash
+hermes profile list
+hermes profile update <name>   # once per installed profile
+```
+
+`hermes profile update <name>` re-pulls the distribution and refreshes the
+skills it ships while preserving user data (memories, sessions, auth;
+config unless `--force-config`).
+
+A profile that exists in the catalog (`profiles/<name>/`) but is installed
+nowhere is a gap, not a skip: install it —
+`hermes profile install --name <name> --force profiles/<name>` — then
+confirm with `hermes profile info <name>`.
+
+Verify per profile: `hermes profile info <name>` prints the refreshed
+manifest, and the profile's skill bodies under
+`$HERMES_HOME/profiles/<name>/skills/` carry the new content.
 
 ## Verify
 

@@ -3,7 +3,7 @@ name: sks-selfupdate
 description:
   "Use when the whole skills catalog needs the curate, land, and resync pass:
   audit every skill, curate the defects, ship one PR, resync local Hermes agents."
-version: 0.3.1
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -98,8 +98,17 @@ under the Hermes harness, read `sks-context` for the ledger toolset.
      Harness-specific tap, manual copy, and profile installs (Hermes):
      `references/hermes-resync.md`.
 
-   - Verify the resync: list the installed skills and diff one against the
-     repo (or read the stored file) to confirm the new body landed.
+   - Dispatch across profiles: enumerate the installed profiles
+     (`hermes profile list`) and resync each one — `hermes profile update
+     <name>` per profile, install-if-missing for catalog profiles not yet
+     installed anywhere. A catalog profile nobody installed is a gap,
+     never a silent skip. Mechanics: `references/hermes-resync.md`
+     (Profiles).
+
+   - Verify the resync per surface: list the installed skills and diff one
+     against the repo (or read the stored file) to confirm the new body
+     landed, and read back every profile's manifest
+     (`hermes profile info <name>`) to confirm it refreshed.
 
 6. Manual user acceptance (deployment gate). A green merge plus a
    successful resync is a claim, not a verified outcome. After the resync
