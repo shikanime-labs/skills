@@ -4,7 +4,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from shikanime import MAX_BLOCKS, RULES, pre_tool_call, register
+from shikanime import register
+from shikanime.gating import MAX_BLOCKS, RULES, pre_tool_call
 
 UI = "src/pages/Settings.tsx"
 UI_SUFFIXES = (".css", ".scss", ".tsx", ".jsx", ".vue", ".svelte", ".html")
