@@ -35,7 +35,7 @@ them before any review work. Bump-specific deltas on top:
 evidence only:
 
 ```bash
-gh pr diff <N> -R <org>/<repo> > full.diff
+gh pr diff "<N>" -R "<org>/<repo>" > full.diff
 # swap the regex for the repo's blob: pnpm-lock\.yaml, Cargo\.lock, vendor\/, ...
 awk '/^diff --git/{keep = ($0 !~ /pnpm-lock\.yaml/)}
      {if (keep) print}' full.diff > manifests.diff
@@ -353,8 +353,8 @@ flag.
 Then actually build the head instead of trusting red CI:
 
 ```bash
-git clone --depth 50 https://github.com/<org>/<repo> <scratch-dir> && cd <scratch-dir>
-git fetch --quiet origin refs/pull/<N>/head:pr<N> && git checkout pr<N>
+git clone --depth 50 "https://github.com/<org>/<repo>" "<scratch-dir>" && cd "<scratch-dir>"
+git fetch --quiet origin "refs/pull/<N>/head:pr<N>" && git checkout "pr<N>"
 git rev-parse HEAD   # must equal the live headRefOid — re-read it
 # go.mod may require a newer go than installed; auto fetches it
 export GOTOOLCHAIN=auto
