@@ -211,61 +211,15 @@ credentials are never touched. Profiles ship no cron jobs; cron ownership
 lives in `sks-schedule` and operator-level Hermes cron. Credential values are
 blanked in this repo — fill them in after install.
 
-### Plugins
+### Skill auto-load
 
-`plugins/<name>/` carries Hermes plugins. From a clone of this repo, install
-one and enable it on the current profile:
+Each profile's `config.yaml` lists the skills it cannot work without
+under `skills.auto_load`, so every new session starts with them fully
+loaded in the system prompt. The catalog profiles carry:
 
-```bash
-hermes plugins install plugins/shikanime
-hermes plugins enable shikanime
-```
-
-Disable it without removing it:
-
-```bash
-hermes plugins disable shikanime
-```
-
-`shikanime` blocks a tool call until the session has loaded, through
-`skill_view`, the skill that owns it. Every skill it names lives in this
-catalog. The plugin follows the standard Hermes plugin layout — a full
-`plugin.yaml` manifest, a thin `__init__.py` entry point that only
-registers hooks, one flat module per concern, and bundled docs:
-
-```text
-plugins/shikanime/
-├── plugin.yaml      # manifest: metadata, platforms, tags, provides_hooks
-├── __init__.py      # RULES, check_skill_gate, post_completion_receipt, register
-└── docs/README.md   # gate-rule reference
-```
-
-The rules sit in `RULES` in `plugins/shikanime/__init__.py`:
-
-| Skill | Blocks |
-|---|---|
-| `sks-context` | the first tool call of a session |
-| `sks-design` | `write_file` and `patch` on `.css`, `.scss`, `.tsx`, `.jsx`, `.vue`, `.svelte` and `.html` files |
-| `sks-pr` | `gh pr create` and `gh pr edit` |
-| `sks-issue` | `gh issue create` |
-| `sks-review` | `gh pr review` and `pulls/<n>/reviews` |
-| `sks-commit` | `jj describe`, `jj commit` and `git commit` |
-| `sks-milestone` | `kanban_create` |
-
-Each rule blocks at most twice per session and path; the third attempt
-passes, so a session cannot loop. `uv run pytest` exercises every rule
-and fails if `RULES` names a skill the catalog lacks.
-
-### Kanban integration
-
-Kanban workers run inside the gate like any other session, with two
-extras:
-
-- **Auto-seed** — a tool call carrying a `task_id` (a dispatched worker)
-  counts `sks-context` as loaded, so workers never pay the first-call block.
-- **Receipt** — on `kanban_task_completed`, the plugin comments on the
-  task with the skills each worker session loaded and the rules that
-  gated it before load, posted through `kanban_comment`.
+- `coder`: `sks-context`, `sks-pr`, `sks-commit`
+- `reviewer`: `sks-context`, `sks-review`
+- `designer`: `sks-context`, `sks-design`
 
 ## Development
 
@@ -285,8 +239,7 @@ Run the test suite before committing:
 uv run pytest
 ```
 
-Lint and type-check the plugin surface (`plugins/` is strict-typed;
-skills scripts and tests keep the repo baseline):
+Lint and type-check the skill scripts and tests:
 
 ```bash
 uv run ruff check .

@@ -68,6 +68,10 @@ session_reset:
   idle_minutes: 1440
   mode: both
 skills:
+  auto_load:
+    - sks-context
+    - sks-pr
+    - sks-commit
   creation_nudge_interval: 15
   disabled:
     - manim-video

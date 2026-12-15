@@ -12,7 +12,6 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["plugins"]
 
 [tool.ruff]
 target-version = "py312"
@@ -24,15 +23,13 @@ select = ["E", "F", "I", "UP", "ANN", "S", "B", "C4", "SIM", "RUF", "BLE"]
 [tool.ruff.lint.per-file-ignores]
 # nix-shell dependency shebangs are line 2 by necessity
 "skills/*/*/scripts/*.py" = ["EXE005"]
-# skill scripts keep the repo baseline; the plugin is the strict-typed surface
+# skill scripts keep the repo baseline
 "skills/**" = ["ANN", "S", "BLE", "C4", "SIM", "RUF", "B", "I", "UP", "E501", "E741"]
 # tests trade annotations and strict style for readability
 "tests/**" = ["ANN", "S101", "S603", "RUF005", "E501"]
-# the hook and ctx boundaries are dynamically typed by the plugin host
-"plugins/**" = ["ANN401"]
 
 [tool.ty.src]
-include = ["plugins"]
+include = ["tests"]
 
 [tool.ty.environment]
 python-version = "3.12"
