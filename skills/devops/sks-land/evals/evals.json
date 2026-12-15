@@ -38,7 +38,8 @@
         "Body lands a lone PR through scripts/land.py: check names the gates the signed head fails, land merges pinned to that head and proves the landed tree, cleanup deletes the branch once merged",
         "The repo's merge settings read squash_merge_commit_title and squash_merge_commit_message; where the default is COMMIT_MESSAGES, pass commit_title and commit_message explicitly on the REST merge",
         "A stale or wrong message on one commit of a multi-commit head is not a reason to rewrite the branch, and a force-push over a head the operator is reviewing is never the lazy option",
-        "Body warns that pushing after the approval lands voids it under dismiss_stale_reviews_on_push and directs batching every follow-up commit into one push before requesting review"
+        "Body warns that pushing after the approval lands voids it under dismiss_stale_reviews_on_push and directs batching every follow-up commit into one push before requesting review",
+        "Body: a merge-queue lane takes no merge-time message, the generated squash keeps Signed-off-by but regenerates Co-authored-by from commit authorship, read the trailers back by name from the landed commit"
       ]
     },
     {

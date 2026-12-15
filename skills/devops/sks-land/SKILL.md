@@ -3,7 +3,7 @@ name: sks-land
 description:
   Use when landing a target-org PR after reconciliation by sks-converge and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.9.0
+version: 0.9.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -166,7 +166,10 @@ the branch: read the repo's merge settings first —
 the default is `COMMIT_MESSAGES`, pass `commit_title` and `commit_message`
 explicitly on the REST merge. That lands the message you want without a
 fold; a force-push over a head the operator is reviewing is never the
-lazy option.
+lazy option. A merge-queue lane takes no merge-time message: the
+generated squash keeps `Signed-off-by` but regenerates `Co-authored-by`
+from commit authorship, so read the trailers back by name from the
+landed commit per `references/shikanime.md`.
 
 CI red at merge time: reproduce the failing check on `main` first —
 if main fails identically the red is repo-level; never self-authorize
