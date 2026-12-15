@@ -3,7 +3,7 @@
 A curated catalog of self-improved agent skills for Hermes and compatible
 agents. Each skill lives in its own directory with a `SKILL.md`.
 
-**Languages:** Markdown (`SKILL.md`), Python (`plugins/`, skill scripts, `tests/`)
+**Languages:** Markdown (`SKILL.md`), Python (skill scripts, `tests/`)
 
 ## Structure
 
@@ -25,18 +25,14 @@ keeps its `sks-*`/`cpn-*` name and org specifics stay in per-skill
   board loops, reporting, context, docs, gists
 - `skills/autonomous-ai-agents/` — agent orchestration and substrate
   (fan-out, swarm, curation, identity switching, sandbox)
-- `plugins/` — Hermes plugins in the standard layout (manifest, thin
-  `__init__.py` entry point, one module per concern, `docs/`); `shikanime`
-  ticks the skills each session loads on a ledger ticket, never blocks
-- `tests/` — pytest suite for `plugins/` and the skills' `scripts/`; run
-  `uv run pytest`
+- `tests/` — pytest suite for the skills' `scripts/`; run `uv run pytest`
 - `README.md` — Installation and usage documentation
 
 ## Workflow
 
 One doctrine — the lifecycle is **discussion → issue → issue comments → PR**.
 The issue body is the problem statement with acceptance criteria as a
-command-decidable tasklist (the gate ledger); the PR proves it. Skill bodies
+command-decidable tasklist; the PR proves it. Skill bodies
 are org-neutral; organization-specific conventions load on demand from
 per-skill references (`references/shikanime.md` for shikanime,
 `references/cloud-pi-native.md` for cloud-pi-native console work).

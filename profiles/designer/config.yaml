@@ -51,6 +51,14 @@ plugins:
 session_reset:
   mode: none
 skills:
+  auto_load:
+    - sks-context
+    - sks-design
+    - sks-pr
+    - sks-issue
+    - sks-review
+    - sks-commit
+    - sks-milestone
   disabled:
     - gif-search
     - openhue

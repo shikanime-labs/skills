@@ -211,48 +211,22 @@ credentials are never touched. Profiles ship no cron jobs; cron ownership
 lives in `sks-schedule` and operator-level Hermes cron. Credential values are
 blanked in this repo — fill them in after install.
 
-### Plugins
+### Skill auto-load
 
-`plugins/<name>/` carries Hermes plugins. From a clone of this repo, install
-one and enable it on the current profile:
+Each profile's `config.yaml` lists the lifecycle skills under
+`skills.auto_load`, so every new session starts with them fully loaded:
 
-```bash
-hermes plugins install plugins/shikanime
-hermes plugins enable shikanime
+```yaml
+skills:
+  auto_load:
+    - sks-context
+    - sks-design
+    - sks-pr
+    - sks-issue
+    - sks-review
+    - sks-commit
+    - sks-milestone
 ```
-
-Disable it without removing it:
-
-```bash
-hermes plugins disable shikanime
-```
-
-`shikanime` records which skills each session loads through `skill_view`
-and never blocks a tool call. Every skill it tracks lives in this
-catalog. The plugin follows the standard Hermes plugin layout — a full
-`plugin.yaml` manifest, a thin `__init__.py` entry point that only
-registers hooks, one flat module per concern, and bundled docs:
-
-```text
-plugins/shikanime/
-├── plugin.yaml      # manifest: metadata, platforms, tags, provides_hooks
-├── __init__.py      # SKILLS, Ledger, record_skill_load, close_task_tickets, register
-└── docs/README.md   # ledger reference
-```
-
-The tracked skills sit in `SKILLS` in `plugins/shikanime/__init__.py`:
-`sks-context`, `sks-design`, `sks-pr`, `sks-issue`, `sks-review`,
-`sks-commit` and `sks-milestone`. Each load ticks a box on a GitHub
-ticket per session; the tick list is the progress record. `uv run
-pytest` exercises the ledger and fails if `SKILLS` names a skill the
-catalog lacks.
-
-### Kanban integration
-
-- **Ticket** — a tool call carrying a `task_id` (a dispatched worker)
-  opens the session ticket bound to that task.
-- **Close** — on `kanban_task_completed`, the task's tickets close with
-  their ticks intact.
 
 ## Development
 
@@ -272,8 +246,7 @@ Run the test suite before committing:
 uv run pytest
 ```
 
-Lint and type-check the plugin surface (`plugins/` is strict-typed;
-skills scripts and tests keep the repo baseline):
+Lint and type-check the skill scripts and tests:
 
 ```bash
 uv run ruff check .
