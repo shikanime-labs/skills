@@ -142,12 +142,18 @@ merge step becomes arm, wait, read:
    (`Signed-off-by`, `Co-authored-by`) must sit on the branch commits: the
    queue builds the squash message from the repo's `COMMIT_OR_PR_TITLE` and
    `COMMIT_MESSAGES` settings, so no merge-time `-t` or `-b` reaches it.
-   Observed in practice: the queue's squash carried
-   `Signed-off-by` but DROPPED `Co-authored-by` from a branch commit that
-   carried both — trailer presence on the branch is necessary, not
-   sufficient. After a queue landing, read the trailers back by name from
-   the landed `mergeCommit.oid` and disclose any dropped one as a PR
-   comment (the correction of record); never rewrite `main`.
+   That generation keeps the commit's prose and `Signed-off-by` but
+   rebuilds the `Co-authored-by` block from commit authorship, so a
+   hand-written co-author trailer is a coin flip, not a queue quirk: of 11
+   single-commit manifests landings that carried both trailers on the
+   head, 6 kept `Co-authored-by: Automata` and 5 dropped it, with both
+   outcomes on either side of the merge queue's introduction, and one
+   queued landing gained a spurious self `Co-authored-by` for the merging
+   identity. Trailer presence on the branch is necessary, not sufficient;
+   only a non-queue merge that passes an explicit `-b` body lands the
+   block deterministically. After a queue landing, read the trailers back
+   by name from the landed `mergeCommit.oid` and disclose any dropped one
+   as a PR comment (the correction of record); never rewrite `main`.
 
 2. Arm, bound to the frozen head:
 
