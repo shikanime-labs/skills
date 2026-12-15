@@ -88,6 +88,8 @@ Signed-off-by: Shikanime Deva <22115108+shikanime@users.noreply.github.com>
 - Require linear history (no merge commits)
 - Require signed commits
 - Squash+rebase merge only
+- Land through the merge queue: arm auto-merge after approval, the
+  `Integration` build runs on the queue batch
 
 ## Adding a New Skill
 
