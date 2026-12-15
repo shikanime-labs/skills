@@ -3,7 +3,7 @@ name: sks-land
 description:
   Use when landing a target-org PR after reconciliation by sks-converge and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.8.0
+version: 0.9.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -83,7 +83,11 @@ history is bare of PR metadata is vacuous, and a bare PR on a triaged
 repo gets the ISSUE's metadata mirrored onto it. Gate 2's ledger is
 the ISSUE body; boxes decidable only after the deploy are post-merge
 by construction — land unchecked, write the scoping down as an issue
-comment. Gate 3: `gh auth status` before any identity switch; a
+comment BEFORE the merge: it names each box, why it is undecidable
+pre-merge, and that it discharges from deployed-host evidence. An
+unscoped unchecked ledger reads as an unmet gate to the next reader,
+and a sibling automation may close the issue on the merge notification.
+Gate 3: `gh auth status` before any identity switch; a
 `maintain`-only bot has no `--admin` path. Gate 4: repo-wide removal
 claims are not evidence — grep the FULL tree at the head SHA and
 bounce. Shapes: `references/merge-gates.md`,
@@ -111,6 +115,14 @@ auto-merge bound to the head, wait for the queue's `merge_group` build, and
 read the landed sha once the PR reports merged. A red `merge_group` run is
 an ejection to triage, not a failed merge. The shikanime-labs queue repos
 and the call: `references/shikanime.md`.
+
+A PR can already sit IN the queue when the landing starts — the operator
+armed it, or a sibling session did. Before pushing or re-arming, read the
+timeline events and the queue entry live: the protected branch refuses
+updates while queued, the arm and the approval may already be actioned,
+and only issue/board/PR-side fixes stay open mid-queue. The scenario
+playbook: `references/shikanime.md` → "Operating a PR already sitting in
+the queue".
 
 `gh pr merge --squash [--admin]` for a lone PR, base `main` — watch and
 merge are two separate steps, never one chain. When `gh pr merge` refuses
@@ -256,7 +268,10 @@ claim, not a
    a sibling automation on the shared login may already have closed it on
    the merge notification with boxes unticked. That close is not a
    discharge — reopen with a comment naming the undischarged boxes, then
-   proceed.
+   proceed. Reopen bare (`gh issue reopen <N> --repo <R>`) and post the
+   rationale as a separate `gh issue comment <N> --repo <R> --body-file
+   <file>`: the reopen command takes no file-body flag, and an inline
+   rationale mangles the backticked commands the discharge conditions cite.
 
 4. Update the plan on the board card. Read the card's Status first — a merge
    or a sibling-automation close may have auto-moved it to `Done` while the

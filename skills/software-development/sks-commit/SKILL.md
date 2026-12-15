@@ -3,7 +3,7 @@ name: sks-commit
 description:
   "Use when committing in a target-org repo: plain-English imperative titles
   and repo-enforced hooks such as gitlint or DCO win."
-version: 0.5.1
+version: 0.5.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -197,6 +197,49 @@ commit only.
   the auto-stamped one carry different emails; the push succeeds and only a
   trailer read on the landed commit exposes it. Never type the sign-off
   yourself in a jj repo that signs on commit with `jj sign` or `sign-on-push`.
+
+- **Signing under a non-default identity is an ordering problem, not a config
+  problem.** The sign-off name is rendered from `templates.commit_trailers` at
+  `jj describe` time, so the identity has to ride on the describe call:
+  `jj --config 'user.name="…"' --config 'user.email="…"' describe -r @ --stdin`.
+  A `--config-file` carrying the same `[user]` block does not win over it.
+  `jj sign` takes the committer from the same flags and rewrites the commit id,
+  so the order is fixed: describe with the identity →
+  `jj <identity> metaedit -r @ --update-author` → `sign` with
+  `--config 'signing.behavior="own"'` LAST. Push with
+  `--config signing.behavior=drop --config git.sign-on-push=false` so nothing
+  signs a second pass. Then read author, committer, `verification.verified` and
+  the `Signed-off-by` count back from the API: a stamp under a third identity is
+  invisible in `jj log` and surfaces only on the landed commit.
+
+- **Identity precedence in jj: command-line `--config` wins, then the
+  environment, then repo-local and user-level config.** A checked-out
+  repo's `~/.config/jj/repos/<repo>/config.toml` and the user-level
+  settings are outvoted by `--config` and `JJ_USER`/`JJ_EMAIL` — probed on
+  jj 0.48.0 — so a commit ends up authored by the machine default only
+  when the call carries no identity flags at all. The identity that must
+  stick rides the describe call:
+  `jj --config 'user.name="…"' --config 'user.email="…"' describe --stdin`.
+  Pin `--config 'templates.commit_trailers="format_signed_off_by_trailer(self)"'`
+  when a user-level template would stamp a trailer the repo does not
+  carry (a Gerrit `Change-Id`, a duplicated sign-off) — the template
+  renders at describe time, so it lands in the stored message and only a
+  read of the raw git object exposes it. `jj metaedit --update-author`
+  flips the author to the CONFIGURED identity; scope it to identity
+  corrections and pair it with `--update-author-timestamp` so the
+  metadata change is not a no-op. A bot-authored commit keeps its author
+  under a human signing committer by carrying the author identity on the
+  describe call while the signing key supplies the committer.
+
+- **`git cherry-pick` inside a jj workspace puts the picked commit under `@`.**
+  jj snapshots it as the parent of the working copy, so `jj describe -r @` /
+  `jj sign -r @` rewrite the EMPTY child while
+  `git push origin HEAD:refs/heads/<branch>` ships the picked parent — local
+  jj output then describes a commit nobody pushed. After any force-push from
+  a jj workspace, read the remote ref and its commit from the API
+  (`author`, `committer`, `verification.verified`,
+  `parents[0].sha`) and treat that, not `jj log`, as what landed; on a
+  `required_signatures` repo the pushed commit must come back `verified: true`.
 
 - **GH007 push rejection: private email in the author.** A push fails with
   `GH007: Your push would publish a private email address` when the commit

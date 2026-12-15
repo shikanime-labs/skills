@@ -183,7 +183,20 @@ name in `readlink /run/current-system` embeds the *nixpkgs* rev and does not
 change across config-only landings, and `comin status` prints `Commit ID`
 lines under Fetcher, Builder AND Deployer — isolate the Deployer's with
 `sed -n '/Deployer/,$p' | grep -m1 'Commit ID'`; a bare `grep -m1` reads the
-Fetcher's and reports a fetched-but-undeployed host as deployed.
+Fetcher's and reports a fetched-but-undeployed host as deployed. Anchor the
+sed range to the section headers as your comin build prints them — header
+indentation has been observed both ways (two spaces on this fleet's build,
+one leading space upstream), so match the LIVE output, never a canonical
+form:
+
+```text
+sed -n '/^  Builder/,/^  Deployer/p' | grep -m1 'Commit ID'
+sed -n '/^ Builder/,/^ Deployer/p'  | grep -m1 'Commit ID'
+```
+
+The second isolates the Builder's sha on an upstream build. A
+header-tracking filter keyed on the wrong indentation never starts and
+collapses every section into one — silently swapping the two shas.
 For a multi-node roll, launch ONE bounded background watcher (per-node ssh
 poll of the Deployer Commit ID, notify on all-deployed/timeout) and do the
 independent post-merge steps (wiki sync, ledger reads) while it runs —
@@ -213,6 +226,36 @@ and will NOT self-heal when main moves: merged-but-not-deployed, report as a
 defect with the stuck commit, never a completed acceptance. Cross-check the
 stuck state against the host's disk pressure (`df -h /nix`) — full nix stores
 are a common builder-failure cause worth citing in the defect.
+
+**Builder holding the target commit while the Deployer lags behind is a
+deploy window, not a wedge, when the pipeline is live.** Read
+`journalctl -u comin --since '1 hour ago' --no-pager` (filter out the
+`ignoring substitute` noise) for `generation is evaluating` / `build of
+generation … is starting` / `deployment` lines before classifying the
+divergence: under `deploy_confirmer: mode: without` comin switches
+automatically once the build lands, so there is no manual step to take —
+hand the operator a manual `nixos-rebuild switch` only when the journal
+shows NO active build or deploy lines and the builder has been idle past
+its retry timer. A manual switch while comin's own deploy confirmer runs
+craces two writers on the system profile.
+
+**Substituter-distrust warnings in the journal are the OLD generation
+still running, not a failed trust fix.** After a landing that fixes nix
+trust config (`trusted-public-keys`), the comin journal fills with
+`ignoring substitute … not signed by any of the keys in
+'trusted-public-keys'` until the fixed generation itself switches — the
+builder subprocess inherits the RUNNING generation's nix.conf. Read the
+warnings as deploy-pending evidence, never as proof the fix failed or
+that builds are still wedged. The journal also RETAINS these lines after
+the fixed generation has switched (or its build has failed): they are
+history, not current state — judge the deploy from the current build and
+deployment lines, not from a warning's presence alone.
+
+**The PR body's deploy instructions are a pre-merge claim, not current
+state.** Before executing any manual step a merged PR prescribes (manual
+build+switch, per-host restart), re-read the hosts' live comin state —
+the blocking fault the body cites may already be fixed by a sibling
+landing that merged meanwhile, making the manual step obsolete.
 
 When the target host is itself unreachable (e.g. tailnet-offline and LAN
 ssh refused), the deploy gate becomes an external watcher: a bounded
