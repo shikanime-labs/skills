@@ -3,7 +3,7 @@ name: sks-commit
 description:
   "Use when committing in a target-org repo: plain-English imperative titles
   and repo-enforced hooks such as gitlint or DCO win."
-version: 0.5.3
+version: 0.5.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -94,10 +94,11 @@ commit/merge:
   `Co-authored-by:` or repeated `Signed-off-by:`.
 - `Signed-off-by: <user>` only where a hook/ruleset requires DCO.
 - Never rely on GitHub's auto-concatenation of branch commits — pass it
-  clean. The org squash-merge default rebuilds the trailer block from the
-  merging identity and drops the co-author (mechanism:
-  `references/shikanime.md`); the PR body does not rescue it either — only
-  an explicit `-t`/`--body-file` does:
+  clean. Under the org squash-merge default the generated body regenerates
+  the co-author block from commit authorship, so the branch trailer is a
+  coin flip, and a merge queue takes no merge-time message at all
+  (mechanism: `references/shikanime.md`); the PR body does not rescue it
+  either — only an explicit `-t`/`--body-file` off the queue does:
 
 ```bash
 gh pr merge <M> --repo <org>/<repo> --squash \
