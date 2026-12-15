@@ -7,6 +7,10 @@
       "prompt": "Commit my StorageClass fix in shikanime-labs/manifests with the right message style.",
       "assertions": [
         "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
+        "Body: metaedit '--update-author' flips the author to the configured identity; scope it to identity corrections and pair it with '--update-author-timestamp'",
+        "Body: 'git cherry-pick' inside a jj workspace 'puts the picked commit under' the working copy",
+        "Body: command-line --config wins, then the environment, then repo-local and user-level config, probed on jj 0.48.0",
+        "Body treats signing under a non-default identity as an 'ordering problem', not a config problem, and the identity rides the describe call",
         "YAML frontmatter parses and 'name' equals 'sks-commit'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",

@@ -142,6 +142,12 @@ merge step becomes arm, wait, read:
    (`Signed-off-by`, `Co-authored-by`) must sit on the branch commits: the
    queue builds the squash message from the repo's `COMMIT_OR_PR_TITLE` and
    `COMMIT_MESSAGES` settings, so no merge-time `-t` or `-b` reaches it.
+   Observed in practice: the queue's squash carried
+   `Signed-off-by` but DROPPED `Co-authored-by` from a branch commit that
+   carried both — trailer presence on the branch is necessary, not
+   sufficient. After a queue landing, read the trailers back by name from
+   the landed `mergeCommit.oid` and disclose any dropped one as a PR
+   comment (the correction of record); never rewrite `main`.
 
 2. Arm, bound to the frozen head:
 
@@ -173,7 +179,60 @@ merge step becomes arm, wait, read:
    `gh-readonly-queue/main/pr-<M>-<base sha>`; poll the read above until
    `state` is `MERGED`. `autoMergeRequest` reads null once the PR is
    enrolled, which is normal. An armed PR that stays out of the queue has
-   an unmet admission gate: re-read step 1, never re-fire the arm.
+   an unmet admission gate: re-read step 1, never re-fire the arm. Confirm
+   the group run exists through the raw API, not `gh run list --event
+   merge_queue`, which can answer `[]` while the run is live: list
+   `gh api "repos/<o>/<r>/actions/runs?per_page=10"` and filter on
+   `event=="merge_group"`. Judge the build from `.../runs/<id>/jobs` —
+   the run-level status lags the jobs, and a `queued` run row is not a
+   stall.
+   **A green `merge_group` run whose PR still reads `state=OPEN` with
+   `mergeCommit=null` and `mergeQueueEntry=null` is the post-merge read
+   lag, not an ejection** — the queue fires `removed_from_merge_queue` in
+   the same minute as the merge during teardown, and REST
+   `mergeable/mergeStateStatus` read `UNKNOWN` in the same window.
+   Arbitrate on the timeline events
+   (`gh api repos/<R>/issues/<M>/events?per_page=30`, PAGINATED — read
+   every page; a busy repo can push the queue events past page one): a
+   `merged` event naming the squash sha is the landing even when every
+   GraphQL field reads open/null, and
+   `git ls-remote https://github.com/<R>.git refs/heads/main` equal to
+   that sha is the tree proof (pass the Git URL — a bare `<R>` slug is a
+   local path to git). An ejection prints the same
+   `removed_from_merge_queue` WITHOUT a `merged` event while the PR stays
+   open — never conclude ejected-vs-merged from `mergeQueueEntry: null`
+   alone, and never re-fire the arm while a green run's landing is
+   unread.
+
+### Operating a PR already sitting in the queue
+
+- A rebase onto current `main` cannot be pushed while the PR is queued:
+  the protected branch refuses the update (`GH006 … queued for merging
+  cannot be updated`). Usually nothing is lost — the queue test-merges
+  onto current `main` by construction. Rebase locally, prove the stack's
+  per-file delta is identical pre- and post-rebase — compare PATCH
+  content (`git diff <old-base>..<old-head> -- <files>` vs
+  `<new-base>..<new-head>`), never `--stat`, which cannot distinguish a
+  preserved delta from a changed value at the same location — and let
+  the queue land it; dequeue (remove from queue, push, re-arm) only for a
+  CONFLICTED stack — dequeuing voids the pinned approval and re-enters at
+  the back of the queue.
+- An arm/rebase/lgtm instruction may already be actioned by the operator's
+  own click or a sibling session: read the timeline events
+  (`gh api repos/<R>/issues/<M>/events?per_page=30` —
+  `added_to_merge_queue`, `auto_merge_enabled`, `reviewed`) with actor and
+  timestamp before re-executing any of it, and read the approving review's
+  identity and head binding off `reviews[].commit.oid`. Re-executing a
+  done step duplicates writes or resets the queue position.
+- Branch writes are frozen once queued, but issue/board/PR-side fixes stay
+  open: a missing Development link (`closingIssuesReferences` null — the
+  close-on-merge trail) and a board card with no Status can both be
+  repaired mid-queue; do it during the wait, not after the merge.
+- Never force-push a queued branch to add a missing trailer: in
+  `COMMIT_MESSAGES` mode the squash body folds the branch commit messages,
+  so a trailer absent on the head commit can still ride in from other
+  commits — the landed `mergeCommit.oid` read-back is the verdict, and a
+  dequeue to fix one commit costs the queue position and the approval.
 
 4. Read the landed sha from `mergeCommit.oid` only after `state` is
    `MERGED`, then continue post-merge from its proof step. The queue's

@@ -190,9 +190,13 @@ holding them, and surface the premature close in the landing report.
 Exception to `do not reopen`: when the deploy gate proves the merged change is
 actively broken in production (crash-looping rollout, broken auth chain), the
 close is void — the boxes are neither pending nor impossible, the work is
-defective. Reopen with the live evidence (`gh issue reopen <N> -c "..."` —
-reopen has no `--comment-file` flag, only `-c`): the failing pod's error, the
-acceptance boxes the defect blocks, and the identity blocker holding the fix.
+defective. Reopen bare (`gh issue reopen <N>`) and post the live evidence as
+a separate `gh issue comment <N> --body-file <file>` — the reopen command
+takes no file-body flag, and an inline rationale risks mangling the
+backticked error output it quotes (shell quoting decides — an inner
+backtick survives single-quoted shells but not double-quoted ones): the
+failing pod's error, the acceptance boxes the defect
+blocks, and the identity blocker holding the fix.
 `gh pr view` has no `linkedIssues` JSON field — the
 linked issue comes from `closingIssuesReferences`, and that field is a
 plain ARRAY, not a `{nodes}` connection: `--jq

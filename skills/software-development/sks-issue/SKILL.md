@@ -4,7 +4,7 @@ description:
   "Use when opening an issue in an org repo: body is the
   problem statement, acceptance criteria as a command-decidable tasklist;
   owns the create → triage order."
-version: 0.5.1
+version: 0.5.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -137,6 +137,15 @@ to self-triage.
 Use `sks-triage/references/issue.md` for defaults and applicability:
 `Reproduce` belongs to `Bug` only, the other four fields apply to every
 issue type. An empty applicable field is drift.
+
+Clone-free field writes: `gh issue create` prints the issue URL and has no
+`--json` flag — parse the number from the URL. The issue type is a GraphQL
+write, `updateIssueIssueType(input:{issueId, issueTypeId})`, with `issueId`
+from `gh api repos/<R>/issues/<N> --jq .node_id` and `issueTypeId` read from
+a sibling issue of the DESIRED type — a same-repo sibling can carry any type,
+so copying the first sibling's id sets that sibling's type, not yours; read
+the type back with `gh issue view <N> --repo <R> --json issueType` (outside
+a Git checkout, pass `--repo` or the command cannot resolve the repository).
 
 ### 4. Filed but not planned (optional close)
 

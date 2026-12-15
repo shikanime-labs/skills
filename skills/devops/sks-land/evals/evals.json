@@ -7,6 +7,9 @@
       "prompt": "Land PR #42 on shikanime-labs/skills now that reviews and CI are green.",
       "assertions": [
         "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
+        "Body discharges the acceptance ledger from 'deployed-host evidence' with the comment before the merge",
+        "Body: 'Reopen bare' and post the rationale as a separate comment",
+        "Body: read the timeline events and the queue entry live before pushing or re-arming",
         "Frontmatter parses as YAML with a top-level 'name' key",
         "Frontmatter 'name' equals the directory basename 'sks-land'",
         "Description starts with 'Use when' and is \u003c= 200 characters",
