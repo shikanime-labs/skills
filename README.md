@@ -213,20 +213,13 @@ blanked in this repo — fill them in after install.
 
 ### Skill auto-load
 
-Each profile's `config.yaml` lists the lifecycle skills under
-`skills.auto_load`, so every new session starts with them fully loaded:
+Each profile's `config.yaml` lists the skills it cannot work without
+under `skills.auto_load`, so every new session starts with them fully
+loaded in the system prompt. The catalog profiles carry:
 
-```yaml
-skills:
-  auto_load:
-    - sks-context
-    - sks-design
-    - sks-pr
-    - sks-issue
-    - sks-review
-    - sks-commit
-    - sks-milestone
-```
+- `coder`: `sks-context`, `sks-pr`, `sks-commit`
+- `reviewer`: `sks-context`, `sks-review`
+- `designer`: `sks-context`, `sks-design`
 
 ## Development
 
