@@ -236,23 +236,23 @@ registers hooks, one flat module per concern, and bundled docs:
 ```text
 plugins/shikanime/
 ├── plugin.yaml      # manifest: metadata, platforms, tags, provides_hooks
-├── __init__.py      # SKILLS, record_skill_load, post_completion_receipt, register
+├── __init__.py      # SKILLS, Ledger, record_skill_load, close_task_tickets, register
 └── docs/README.md   # ledger reference
 ```
 
 The tracked skills sit in `SKILLS` in `plugins/shikanime/__init__.py`:
 `sks-context`, `sks-design`, `sks-pr`, `sks-issue`, `sks-review`,
-`sks-commit` and `sks-milestone`. Each load ticks a line on a GitHub
-ticket per session. `uv run pytest` exercises the ledger and fails if
-`SKILLS` names a skill the catalog lacks.
+`sks-commit` and `sks-milestone`. Each load ticks a box on a GitHub
+ticket per session; the tick list is the progress record. `uv run
+pytest` exercises the ledger and fails if `SKILLS` names a skill the
+catalog lacks.
 
 ### Kanban integration
 
 - **Ticket** — a tool call carrying a `task_id` (a dispatched worker)
   opens the session ticket bound to that task.
-- **Receipt** — on `kanban_task_completed`, the plugin comments on the
-  task with the skills each worker session loaded, posted through
-  `kanban_comment`.
+- **Close** — on `kanban_task_completed`, the task's tickets close with
+  their ticks intact.
 
 ## Development
 

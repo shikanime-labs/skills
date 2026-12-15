@@ -27,7 +27,7 @@ keeps its `sks-*`/`cpn-*` name and org specifics stay in per-skill
   (fan-out, swarm, curation, identity switching, sandbox)
 - `plugins/` — Hermes plugins in the standard layout (manifest, thin
   `__init__.py` entry point, one module per concern, `docs/`); `shikanime`
-  blocks a tool call until the session has loaded the skill that owns it
+  ticks the skills each session loads on a ledger ticket, never blocks
 - `tests/` — pytest suite for `plugins/` and the skills' `scripts/`; run
   `uv run pytest`
 - `README.md` — Installation and usage documentation
