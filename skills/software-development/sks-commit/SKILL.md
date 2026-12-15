@@ -3,7 +3,7 @@ name: sks-commit
 description:
   "Use when committing in a target-org repo: plain-English imperative titles
   and repo-enforced hooks such as gitlint or DCO win."
-version: 0.5.2
+version: 0.5.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -230,6 +230,15 @@ commit only.
   metadata change is not a no-op. A bot-authored commit keeps its author
   under a human signing committer by carrying the author identity on the
   describe call while the signing key supplies the committer.
+
+- **A follow-up `jj describe` re-renders `templates.commit_trailers` under
+  the CALLING identity — a one-line trailer append through a bare describe
+  re-stamps a second sign-off under the default email.** Carry the identity
+  and the pinned template on EVERY describe call and assemble the co-author
+  trailer into the stdin message instead of appending with a follow-up
+  describe; push the signed commit with `jj git push -b <bookmark>` — a
+  plain `jj git push` prints "Nothing changed" because the bookmark ref
+  already points at the signed commit.
 
 - **`git cherry-pick` inside a jj workspace puts the picked commit under `@`.**
   jj snapshots it as the parent of the working copy, so `jj describe -r @` /
