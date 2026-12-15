@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   plain gh pr merge or direct push."
-version: 0.11.5
+version: 0.11.6
 author: Automata
 license: Apache-2.0
 metadata:
@@ -351,9 +351,10 @@ Deep recipes live in `references/`; read the file when its condition fires:
 - `references/route-audit.md` — auditing Gateway routes: hostname dupes,
   nishir/nishir-tailnet split, forbidden annotations, reading the live
   Envoy route table from the gateway admin config dump.
-- `references/lws-router-mode.md` — llama.cpp router mode, LWS capacity on
-  the Halo nodes, or the inference gateway plane (Backend /
-  AIServiceBackend / preset ConfigMap).
+- `references/inference-router.md` — the inference topology on nishir:
+  which route keys are served locally (halogen-flash, the llama-cpp
+  embedding pool), preset ConfigMap rules, or the inference gateway plane
+  (Backend / AIServiceBackend).
 - `references/inference-gateway-probe.md` — probing the mTLS inference
   gateway (a bare probe returns 000 by design).
 - `references/nix-flake-quirks.md` — machines-class flakes: devenv shells,
