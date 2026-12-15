@@ -149,8 +149,10 @@ The harness carries a visual surface beside the six primitives:
   replays recent ones on follow-up turns.
 - Agent Screen streams a per-agent desktop: TigerVNC and Xfce are
   baked into the automata containerdisk, so
-  `hermes computer-use screen status` reports installed. The screen
-  does not autostart and the ephemeral root drops it at every boot —
-  probe status and run `hermes computer-use screen start` before any
-  `computer_use` or headed-browser unit. A human views it in Hermes
-  Desktop under Bots → this bot → Screen.
+  `hermes computer-use screen status` reports installed and stays the
+  probe. The ephemeral root drops the screen at every boot, but
+  `bot_desktop.auto_start: true` in the profile config brings it back
+  on the first `computer_use` or headed-browser call, and the idle
+  auto-stop (`bot_desktop.idle_stop_minutes`, default 30) takes it
+  down when unused. A human views it in Hermes Desktop under Bots →
+  this bot → Screen.

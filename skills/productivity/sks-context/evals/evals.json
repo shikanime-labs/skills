@@ -242,13 +242,13 @@
     },
     {
       "id": "hermes-media-screen",
-      "expected_output": "Routes the visual surface to references/hermes.md: vision_analyze loads images into the conversation, and the Agent Screen is installed but must be started after each boot.",
+      "expected_output": "Routes the visual surface to references/hermes.md: vision_analyze loads images into the conversation, and the Agent Screen is installed; the ephemeral root drops it at every boot, bot_desktop.auto_start brings it back on the first computer_use or headed-browser call, and the idle auto-stop takes it down when unused.",
       "files": [],
       "prompt": "Can you look at this screenshot? And is the agent desktop usable on this host?",
       "assertions": [
         "Body routes Hermes harness facts to 'references/hermes.md'",
         "references/hermes.md states 'vision_analyze' loads an image into the conversation",
-        "references/hermes.md states the Agent Screen does not autostart and must be started after each boot"
+        "references/hermes.md states the ephemeral root drops the Agent Screen at every boot, 'bot_desktop.auto_start' brings it back on the first 'computer_use' or headed-browser call, and the idle auto-stop 'bot_desktop.idle_stop_minutes' takes it down when unused"
       ]
     }
   ],
