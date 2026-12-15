@@ -49,14 +49,25 @@ Install profile distributions from a durable clone path (e.g.
 remove — a dead source path leaves every profile installed from it
 unrefreshable.
 
+When the recorded source is dead — `hermes profile update` fails with
+`Cannot resolve distribution source` — repair by re-pointing the
+profile's `distribution.yaml` `source:` to the durable clone, then
+re-running `hermes profile update <name>`. Re-pointing preserves user
+data and runtime config keys; a `--force` re-install is a fallback
+only, because it replaces `config.yaml` with the distribution copy and
+drops runtime-only keys (e.g. `skills.external_dirs`).
+
 A profile that exists in the catalog (`profiles/<name>/`) but is installed
 nowhere is a gap, not a skip: install it —
 `hermes profile install --name <name> --force profiles/<name>` — then
 confirm with `hermes profile info <name>`.
 
-Verify per profile: `hermes profile info <name>` prints the refreshed
-manifest, and the profile's skill bodies under
-`$HERMES_HOME/profiles/<name>/skills/` carry the new content.
+Verify per profile: `hermes profile show <name>` is the source-health
+check — it prints the recorded `Installed from:` path, so a dead source
+shows there first; `hermes profile info <name>` prints the refreshed
+manifest and version after a successful resync. The profile's skill
+bodies under `$HERMES_HOME/profiles/<name>/skills/` carry the new
+content.
 
 ## Verify
 

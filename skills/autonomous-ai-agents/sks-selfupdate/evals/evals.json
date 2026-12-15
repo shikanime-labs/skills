@@ -32,7 +32,7 @@
     },
     {
       "id": 3,
-      "expected_output": "Resyncs a landed skill into local agents via the harness's skill-manager update, dispatching across every installed profile (hermes profile update per profile, install-if-missing for catalog profiles), routing Hermes-specific tap, copy, and profile paths to references/hermes-resync.md.",
+      "expected_output": "Resyncs a landed skill into local agents via the harness's skill-manager update, dispatching across every installed profile (hermes profile update per profile, install-if-missing for catalog profiles), routing Hermes-specific tap, copy, and profile paths to references/hermes-resync.md. Repairs a dead source by re-pointing distribution.yaml source: to the durable clone and re-running hermes profile update (--force re-install only as a fallback, since it drops runtime-only config keys), with hermes profile show <name> as the per-profile source-health check.",
       "files": [],
       "prompt": "Resync the skills I just merged into my local Hermes setup.",
       "assertions": [
@@ -43,6 +43,9 @@
         "Body enumerates installed profiles and resyncs each via hermes profile update",
         "Body refreshes the distribution checkout (fast-forward to origin/main) before dispatching hermes profile update",
         "Body installs profile distributions from a durable clone path, never a scratch/tmp dir a sweeper can remove",
+        "Body: repair a dead source by re-pointing the profile's distribution.yaml source: to the durable clone, then re-running hermes profile update",
+        "Body keeps the --force re-install as a fallback only, because it drops runtime-only config keys",
+        "Body names hermes profile show <name> as the per-profile source-health check",
         "Body treats a catalog profile that is not installed as a gap to install, not a skip",
         "Body verifies the resync against the installed skill list",
         "Body: land first, resync second — resync only after the change lands on 'main'"
