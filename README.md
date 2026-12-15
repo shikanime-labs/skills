@@ -227,8 +227,8 @@ Disable it without removing it:
 hermes plugins disable shikanime
 ```
 
-`shikanime` blocks a tool call until the session has loaded, through
-`skill_view`, the skill that owns it. Every skill it names lives in this
+`shikanime` records which skills each session loads through `skill_view`
+and never blocks a tool call. Every skill it tracks lives in this
 catalog. The plugin follows the standard Hermes plugin layout — a full
 `plugin.yaml` manifest, a thin `__init__.py` entry point that only
 registers hooks, one flat module per concern, and bundled docs:
@@ -236,36 +236,23 @@ registers hooks, one flat module per concern, and bundled docs:
 ```text
 plugins/shikanime/
 ├── plugin.yaml      # manifest: metadata, platforms, tags, provides_hooks
-├── __init__.py      # RULES, check_skill_gate, post_completion_receipt, register
-└── docs/README.md   # gate-rule reference
+├── __init__.py      # SKILLS, record_skill_load, post_completion_receipt, register
+└── docs/README.md   # ledger reference
 ```
 
-The rules sit in `RULES` in `plugins/shikanime/__init__.py`:
-
-| Skill | Blocks |
-|---|---|
-| `sks-context` | the first tool call of a session |
-| `sks-design` | `write_file` and `patch` on `.css`, `.scss`, `.tsx`, `.jsx`, `.vue`, `.svelte` and `.html` files |
-| `sks-pr` | `gh pr create` and `gh pr edit` |
-| `sks-issue` | `gh issue create` |
-| `sks-review` | `gh pr review` and `pulls/<n>/reviews` |
-| `sks-commit` | `jj describe`, `jj commit` and `git commit` |
-| `sks-milestone` | `kanban_create` |
-
-Each rule blocks at most twice per session and path; the third attempt
-passes, so a session cannot loop. `uv run pytest` exercises every rule
-and fails if `RULES` names a skill the catalog lacks.
+The tracked skills sit in `SKILLS` in `plugins/shikanime/__init__.py`:
+`sks-context`, `sks-design`, `sks-pr`, `sks-issue`, `sks-review`,
+`sks-commit` and `sks-milestone`. Each load ticks a line on a GitHub
+ticket per session. `uv run pytest` exercises the ledger and fails if
+`SKILLS` names a skill the catalog lacks.
 
 ### Kanban integration
 
-Kanban workers run inside the gate like any other session, with two
-extras:
-
-- **Auto-seed** — a tool call carrying a `task_id` (a dispatched worker)
-  counts `sks-context` as loaded, so workers never pay the first-call block.
+- **Ticket** — a tool call carrying a `task_id` (a dispatched worker)
+  opens the session ticket bound to that task.
 - **Receipt** — on `kanban_task_completed`, the plugin comments on the
-  task with the skills each worker session loaded and the rules that
-  gated it before load, posted through `kanban_comment`.
+  task with the skills each worker session loaded, posted through
+  `kanban_comment`.
 
 ## Development
 

@@ -1,8 +1,8 @@
-"""Skill-load gate: blocks a tool call until the session has loaded the
-skill that owns it, seeds kanban workers, and posts completion receipts.
+"""Skill-load ledger: records the skills each session loads through
+skill_view, and posts a receipt on the kanban task at completion.
 
-Gate state is a GitHub ticket ledger: one issue per session whose body
-carries a `- [ ]` verification block over the rules. No local database."""
+Ledger state is a GitHub ticket ledger: one issue per session whose body
+carries a `- [ ]` checklist over the tracked skills. No local database."""
 
 from __future__ import annotations
 
@@ -15,27 +15,20 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-type Rule = tuple[str, tuple[str, ...] | None, str | tuple[str, ...] | None]
-type Verdict = dict[str, str]
-type HookResult = Verdict | None
+type HookResult = None
 type GhCall = Callable[[list[str]], Any]
 
-RULES: tuple[Rule, ...] = (
-    ("sks-context", None, None),
-    (
-        "sks-design",
-        ("write_file", "patch"),
-        (".css", ".scss", ".tsx", ".jsx", ".vue", ".svelte", ".html"),
-    ),
-    ("sks-pr", ("terminal",), r"\bgh pr (create|edit)\b"),
-    ("sks-issue", ("terminal",), r"\bgh issue create\b"),
-    ("sks-review", ("terminal",), r"\bgh pr review\b|\bpulls/\d+/reviews\b"),
-    ("sks-commit", ("terminal",), r"\b(jj (describe|commit)|git commit)\b"),
-    ("sks-milestone", ("kanban_create",), None),
+SKILLS: tuple[str, ...] = (
+    "sks-context",
+    "sks-design",
+    "sks-pr",
+    "sks-issue",
+    "sks-review",
+    "sks-commit",
+    "sks-milestone",
 )
-MAX_BLOCKS = 2
 TITLE_PREFIX = "skill gate:"
-LEDGER_RE = re.compile(r"^- \[([ x])\] `([^`]+)`(?: \((\d+)/\d+\))?$", re.MULTILINE)
+LEDGER_RE = re.compile(r"^- \[([ x])\] `([^`]+)`$", re.MULTILINE)
 SESSION_RE = re.compile(r"^Session: (\S+)$", re.MULTILINE)
 
 
@@ -59,21 +52,16 @@ def gh_api(args: list[str]) -> Any:
 class Ledger:
     number: int
     done: dict[str, bool]
-    blocks: dict[str, int]
     body: str
 
     @classmethod
     def parse(cls, number: int, body: str) -> Ledger:
-        done: dict[str, bool] = {}
-        blocks: dict[str, int] = {}
-        for mark, skill, count in LEDGER_RE.findall(body):
-            done[skill] = mark == "x"
-            blocks[skill] = int(count or 0)
-        return cls(number=number, done=done, blocks=blocks, body=body)
+        done = {skill: mark == "x" for mark, skill in LEDGER_RE.findall(body)}
+        return cls(number=number, done=done, body=body)
 
 
 class GateTickets:
-    """GitHub issues as the gate ledger: body = verification tasklist."""
+    """GitHub issues as the ledger: body = skill checklist."""
 
     def __init__(self, repo: str | None = None, call: GhCall | None = None) -> None:
         self.repo = repo or default_repo()
@@ -106,9 +94,9 @@ class GateTickets:
             f"Session: {session_id}",
             f"task: {task_id or 'none'}",
             "",
-            "## Verification",
+            "## Skills loaded",
         ]
-        lines += [f"- [ ] `{skill}`" for skill, _, _ in RULES]
+        lines += [f"- [ ] `{skill}`" for skill in SKILLS]
         body = "\n".join(lines) + "\n"
         created = self._call(
             [
@@ -131,18 +119,6 @@ class GateTickets:
             number,
             lambda body: body.replace(f"- [ ] `{skill}`", f"- [x] `{skill}`"),
         )
-
-    def set_blocks(self, number: int, skill: str, count: int) -> None:
-        plain = f"- [ ] `{skill}`"
-        pattern = re.compile(
-            rf"^- \[ \] `{re.escape(skill)}`(?: \(\d+/\d+\))?$", re.MULTILINE
-        )
-
-        def edit(body: str) -> str:
-            replacement = plain if count <= 0 else f"{plain} ({count}/{MAX_BLOCKS})"
-            return pattern.sub(lambda _: replacement, body, count=1)
-
-        self._patch_body(number, edit)
 
     def close(self, number: int) -> None:
         self._call(
@@ -178,7 +154,7 @@ def _skill_name(args: dict[str, Any] | None) -> str:
     return str(name).removeprefix("plugin:").rsplit("/", 1)[-1] if name else ""
 
 
-def check_skill_gate(
+def record_skill_load(
     tool_name: str = "",
     args: dict[str, Any] | None = None,
     session_id: str = "",
@@ -189,72 +165,20 @@ def check_skill_gate(
     if not session_id:
         return None
     tickets = gate if gate is not None else GateTickets()
-    ledger: Ledger | None = None
-
-    def ensure(create: bool = True) -> Ledger | None:
-        nonlocal ledger
-        if ledger is not None:
-            return ledger
-        try:
-            ledger = tickets.find_session(session_id)
-            if ledger is None and create:
-                ledger = tickets.create(session_id, task_id)
-        except Exception:  # noqa: BLE001 — the gate fails open when GitHub is down
-            return None
-        return ledger
-
-    if task_id:
-        bound = ensure()
-        if bound is not None:
-            if "task: none" in bound.body:
-                tickets.bind_task(bound.number, task_id)
-                bound.body = bound.body.replace("task: none", f"task: {task_id}")
-            if not bound.done.get("sks-context", False):
-                tickets.tick(bound.number, "sks-context")
-                bound.done["sks-context"] = True
     viewed = _skill_name(args) if tool_name == "skill_view" else ""
-    if viewed:
-        current = ensure()
-        if current is not None and not current.done.get(viewed, False):
-            tickets.tick(current.number, viewed)
-            current.done[viewed] = True
+    try:
+        ledger = tickets.find_session(session_id)
+        if ledger is None:
+            if not task_id and not viewed:
+                return None
+            ledger = tickets.create(session_id, task_id)
+        elif task_id and "task: none" in ledger.body:
+            tickets.bind_task(ledger.number, task_id)
+            ledger.body = ledger.body.replace("task: none", f"task: {task_id}")
+        if viewed and not ledger.done.get(viewed, False):
+            tickets.tick(ledger.number, viewed)
+    except Exception:  # noqa: BLE001 — the ledger fails open when GitHub is down
         return None
-
-    for skill, tools, matcher in RULES:
-        current = ensure()
-        if current is None:
-            return None
-        if current.done.get(skill, False):
-            continue
-        if tools is None:
-            pass
-        elif tool_name not in tools:
-            continue
-        elif matcher is None:
-            pass
-        elif isinstance(matcher, tuple):
-            path = (args or {}).get("path")
-            if not (isinstance(path, str) and path.endswith(matcher)):
-                continue
-        else:
-            command = (args or {}).get("command")
-            if not (isinstance(command, str) and re.search(matcher, command)):
-                continue
-        count = current.blocks.get(skill, 0) + 1
-        if count > MAX_BLOCKS:
-            tickets.set_blocks(current.number, skill, 0)
-            current.blocks[skill] = 0
-            return None
-        tickets.set_blocks(current.number, skill, count)
-        current.blocks[skill] = count
-        return {
-            "action": "block",
-            "message": (
-                f"Blocked: this session has not loaded {skill}. "
-                f'Call skill_view with name "{skill}", then retry. '
-                f"Ledger: issue #{current.number}."
-            ),
-        }
     return None
 
 
@@ -262,19 +186,13 @@ def _compliance_report(state: Ledger) -> str:
     match = SESSION_RE.search(state.body)
     sid = match.group(1) if match else "?"
     loaded = sorted(skill for skill, done in state.done.items() if done)
-    gated = sorted(skill for skill, count in state.blocks.items() if count > 0)
-    if not loaded and not gated:
+    if not loaded:
         return ""
-
-    def fmt(items: list[str]) -> str:
-        return ", ".join(f"`{item}`" for item in items) or "none"
-
-    lines = [
-        f"**Skill gate** — session `{sid[:8]}` (issue #{state.number})",
-        f"- loaded: {fmt(loaded)}",
-        f"- gated before load: {fmt(gated)}",
-    ]
-    return "\n".join(lines)
+    listed = ", ".join(f"`{item}`" for item in loaded)
+    return (
+        f"**Skill ledger** — session `{sid[:8]}` (issue #{state.number})\n"
+        f"- loaded: {listed}"
+    )
 
 
 def post_completion_receipt(
@@ -305,11 +223,11 @@ def post_completion_receipt(
 
 
 def register(ctx: Any) -> None:
-    """Register the skill-load gate hook and the kanban receipt hook."""
+    """Register the skill-load ledger hook and the kanban receipt hook."""
     if hasattr(ctx, "register_hook"):
 
         def _on_kanban_task_completed(**kwargs: Any) -> None:
             post_completion_receipt(ctx, **kwargs)
 
-        ctx.register_hook("pre_tool_call", check_skill_gate)
+        ctx.register_hook("pre_tool_call", record_skill_load)
         ctx.register_hook("kanban_task_completed", _on_kanban_task_completed)
