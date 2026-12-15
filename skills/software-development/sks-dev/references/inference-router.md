@@ -1,0 +1,84 @@
+# Inference Router (nishir)
+
+## Contents
+
+- [Architecture](#architecture)
+- [Serving workloads](#serving-workloads)
+- [Gateway plane](#gateway-plane)
+- [models-preset.ini shape](#models-presetini-shape)
+
+Verified reference for the shikanime inference topology on nishir. The
+router plane this document used to describe is gone: flash inference
+moved to the halogen-flash StatefulSet, the llama.cpp RPC pair was
+removed (manifests#2702), and `apps/llama-cpp/` is embedding-only.
+Everything the local boxes do not serve rides remote providers.
+
+## Architecture
+
+```text
+User → Envoy AI Gateway (apps/inference/) → AIGatewayRoute rules
+       matched on the x-ai-eg-model header
+         qwen/qwen4-35b-a3b      → Backend halogen-flash
+                                  → StatefulSet apps/halogen-flash
+         qwen/qwen3-embedding-4b → Backend llama-cpp
+                                  → StatefulSet apps/llama-cpp
+         everything else         → remote providers (nous, openrouter,
+                                  z-ai, mistral, hetzner, ...)
+```
+
+Route rules match the `x-ai-eg-model` request header, not the body's
+`model` field. A rule's `backendRefs` are priority-ordered: the local
+backend floors at priority 0, remote tiers fill the higher priorities,
+and each tier may rewrite the id with `modelNameOverride`.
+
+## Serving workloads
+
+Both StatefulSets land on the Strix Halo boxes: required nodeAffinity
+on `feature.node.kubernetes.io/pci-0380_1002.present`, required
+podAntiAffinity on `kubernetes.io/hostname`, and the
+`shikanime.studio/inference` toleration.
+
+- **halogen-flash** (`apps/halogen-flash/`) — two replicas, one per
+  Halo node, serves Qwen4-35B-A3B: checkpoint
+  `peonist-ai/halogen-qwen4-35b-a3b-ht4` (`.hgn` format, not GGUF),
+  served model id `halogen-qwen4-35b-a3b`, route key
+  `qwen/qwen4-35b-a3b`. The `shikanime/auto` alias falls back to it
+  behind its two z-ai tiers. 88Gi locked-RAM budget, 16 KV slots over
+  a 4,194,304-position pool, 1M context. The former local flash GGUF
+  (Qwen3.8-Flash-Next) moved to halogen-flash, which now serves
+  Qwen4-35B-A3B.
+- **llama-cpp** (`apps/llama-cpp/`) — one replica, embedding-only,
+  serves `qwen/qwen3-embedding-4b` (Qwen3-Embedding-4B-Q6_K GGUF,
+  2560 dims). The `model-prefetch` init container pulls the checkpoint
+  into the `cache-huggingface` claim; `llama-server` reads the preset
+  ConfigMap below.
+- **Everything else is remote** — z-ai, mistral, hetzner, deepseek,
+  openai, google, meta, nous, openrouter. No local LLM serving remains
+  beyond halogen-flash; do not size local GGUF capacity anymore.
+
+## Gateway plane
+
+`apps/inference/base/` carries the plane objects: `aigatewayroute.yaml`
+(the route table), `backend.yaml` and `aiservicebackend.yaml` (the
+halogen-flash and llama-cpp backends plus the remote providers),
+`backendsecuritypolicy.yaml` (provider keys), `httproute.yaml`, and
+`httproutefilter.yaml`. Do NOT merge the serving StatefulSets into
+`apps/inference/` — that was an explicit user correction.
+
+## models-preset.ini shape
+
+`apps/llama-cpp/base/llama-cpp-models-preset/models-preset.ini`, mounted
+at `/etc/llama-cpp/preset` from ConfigMap `llama-cpp-models-preset` and
+read via `LLAMA_ARG_MODELS_PRESET`:
+
+```ini
+[qwen/qwen3-embedding-4b]
+model = /models/Qwen3-Embedding-4B-Q6_K/Qwen3-Embedding-4B-Q6_K.gguf
+n-gpu-layers = 999
+embeddings = true
+```
+
+Section names are the `modelNameOverride` values the gateway sends, so
+the router resolves each request to the right local checkpoint with no
+id rewrites. The route key exists in
+`apps/inference/base/aigatewayroute.yaml`.
