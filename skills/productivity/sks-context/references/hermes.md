@@ -129,6 +129,11 @@ Hermes-specific operation loads through this file.
 - The admission gate counts active cards against the limit — REFUSE at
   or over, ADMIT below. A harness without `hermes` has no kanban read: the
   Projects verdict alone decides.
+- `terminal(background=true)` can reject `notify` — bool and list forms
+  alike, "notify must be true/false or a list" — a parameter-coercion quirk,
+  not a bad value; retrying the same parameter is the wasted round trip.
+  Launch the job with `heartbeat=<seconds>` instead: it implies
+  notify-on-exit and adds liveness ticks, harmless for a one-shot job.
 
 ```bash
 hermes kanban list --assignee <profile> --json \

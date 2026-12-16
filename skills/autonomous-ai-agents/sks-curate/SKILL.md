@@ -4,7 +4,7 @@ description:
   "Use when updating, improving, compressing, or token-optimizing a skill or
   profile in a skills catalog: rework the body, tighten it, refresh evals,
   and keep it loadable."
-version: 0.5.0
+version: 0.5.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -69,6 +69,12 @@ place. Four properties decide whether a body is worth its weight:
    `SKILL.md`, `evals/evals.json`, `.skillignore`, and any `references/`.
    Record a baseline: `wc -l SKILL.md`, a token estimate, and the evals
    assertion list. You cannot judge compression without a number to beat.
+   Whole-catalog shortcut: `scripts/catalog-audit.py <repo-root>` prints
+   the per-skill JSON audit (frontmatter fields, name↔directory match,
+   Use-when trigger, tracker line, dangling references, eval-manifest
+   parse); cross-skill pointers surface as notes and quoted
+   progressive-disclosure examples can still flag as missing — classify
+   against sibling skill directories before acting on a flag.
    Audit for the tracker line — the body must carry the
    execution-ledger line with the catalog semantics: one entry
    per procedure unit, complete only when the unit's done condition has
@@ -133,7 +139,17 @@ for the ledger toolset.
    before writing it; a hand-worded assertion fails on a synonym
    (`verdict` vs `verdicts`, `sends` vs `go`) and costs a round trip each.
    Run the pre-check in a script that exits before the write when any
-   assertion misses, never apply-and-hope.
+   assertion misses, never apply-and-hope. Three containment traps the
+   pre-check must cover: a `'quoted'` literal must sit on ONE line of the
+   wrapped body — a phrase spanning the 80-column wrap fails even though
+   the sentence is present, so check candidate literals against the actual
+   file lines, not the logical sentence; the assertion frame itself ("Body
+   directs / documents / pairs …") contributes verbs the body never uses —
+   run the frame's own words through the snippet and rewrite each miss with
+   body-native wording ("Body: read …"); and a rule that lives in a
+   `references/<file>.md` body grades against THAT file, not `SKILL.md` —
+   probe old and new on the touched surface and confirm the assertion is
+   false on the old surface (discriminative), not merely true on the new.
 5. Validate. JSON-parse both manifests touched, run the evals assertions,
    and wrap markdown at 80 columns (MD013). Prefer `nix develop -c nix fmt`
    (full formatter set); a bare `nix fmt` outside the devenv skips
@@ -234,7 +250,18 @@ naming the ceiling and the upgrade path.
   by line: parse the mirror-only hunks into rules (bullets, paragraphs,
   frontmatter version), assert each lands (`'phrase' in body` per rule —
   line-level diffs stay nonzero after a reflow), and reconcile the version
-  bump (take the mirror's higher version, never downgrade).
+  bump (take the mirror's higher version, never downgrade). Classify
+  before merging: `diff -rq` per skill dir narrows the dirty set; when
+  every repo-side-only line is old wording the mirror already corrected
+  (the mirror file is a strict superset), copy the mirror file wholesale
+  instead of hand-merging; only both-sides-unique files merge by content.
+  Join mirror paths at the mirror root plus the repo-relative
+  `skills/<category>/<name>` — never nest the two roots. The repo lint is
+  stricter than the mirror's: run the repo gate immediately after any
+  copy, because mirror text carries MD013 long lines, MD038 spaces inside
+  code spans and MD064 space runs the mirror tolerated; an inline code
+  span carrying leading spaces cannot be escaped reliably — move it into
+  a fenced code block.
 - **Bulk-append passes must assert per rule, not per run.** When consolidating
   mirror-only bullets into a section, extract each bullet from the mirror,
   verify it is absent before inserting and present after (`count >= 1` per

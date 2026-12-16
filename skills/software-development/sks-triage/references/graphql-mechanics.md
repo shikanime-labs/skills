@@ -80,9 +80,12 @@ before any state changes. Read this before writing any non-trivial
   undefinedField rule hits field names, not aliases). One bad field name
   aborts the entire query, so validate every selection when batching
   relationship reads.
-- **`ProjectV2Owner` has no `login`** — `project{owner{login}}` fails
-  `undefinedField`; identify boards by `project { number title }`
-  instead.
+- **`ProjectV2Owner` has no `login`, and `ProjectV2` has no `name`** —
+  `project{owner{login}}` fails `undefinedField`, and so does the issue
+  side card probe `projectItems(first:N){nodes{id project{name}}}`
+  (`Field 'name' doesn't exist on type 'ProjectV2'`: REST project
+  objects carry `name`, the GraphQL node carries `title`). Identify
+  boards by `project { number title }` in both shapes.
 - **`IssueType.pinnedFields` rejects the obvious projections** — it
   resolves to the `IssueFields` union: `... on ProjectV2FieldCommon {
   name }` inside it fails `cannotSpreadFragment` and a direct

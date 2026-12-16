@@ -147,6 +147,13 @@ so copying the first sibling's id sets that sibling's type, not yours; read
 the type back with `gh issue view <N> --repo <R> --json issueType` (outside
 a Git checkout, pass `--repo` or the command cannot resolve the repository).
 
+Clone-free field writes: `gh issue create` prints the issue URL and has no
+`--json` flag — parse the number from the URL. The issue type is a GraphQL
+write, `updateIssueIssueType(input:{issueId, issueTypeId})`, with `issueId`
+from `gh api repos/<R>/issues/<N> --jq .node_id` and `issueTypeId` read from
+a sibling issue's `issueType` in the same repo; read the type back with
+`gh issue view <N> --json issueType`.
+
 ### 4. Filed but not planned (optional close)
 
 When the operator wants a forensic record kept but the work is explicitly

@@ -33,6 +33,17 @@ board). Never skip the card probe on the `has_projects` flag alone
 outside the cloud-pi-native-mirror case; the GraphQL `projectItems` read
 on the issue node is the only membership proof, in either direction.
 
+**A planning-status chip is not a card field.** GitHub's native
+planning statuses (Draft/Backlog/Todo/In progress/In review/Done/Not
+planned/Duplicate) render beside the title on the web UI in exactly the
+shape a Projects card Status field takes; an "In progress" chip on an
+issue whose `projectItems.totalCount` reads 0 is the native status, not
+a card. Confirm board membership through the issue node's
+`projectItems` probe before reporting a card gap or hunting boards —
+and when a closure needs the status moved, the id comes from
+`repository.planningStatuses` (`issue-close.md`), never from a Projects
+field inventory.
+
 **Timeline events are history, not state.** `added_to_project_v2` and
 `project_v2_item_status_changed` (github-project-automation bot) in the
 issue timeline prove the item was once onboarded, not that it still sits

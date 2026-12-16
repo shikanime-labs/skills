@@ -39,7 +39,7 @@ Signed-off-by: Shikanime Deva <22115108+shikanime@users.noreply.github.com>"
 ## Push + PR envelope
 
 ```bash
-# Stage only your intended files — never git add -A after a formatter
+# Stage explicit paths only — never git add -A (see anti-patterns)
 git add apps/prowlarr/overlays/nishir/securitypolicy.yaml ...
 
 # Commit with the full trailer set
@@ -79,6 +79,15 @@ own branch, commit the formatting there, then `git checkout --` everything
 outside your scope before returning to the scoped branch.
 - **NEVER inline `--body "..."` in gh pr create** — shell expansion silently
 executes backticks/`$` as commands. Write body to file, pass `--body-file`.
+- **NEVER `git add -A` when the clone lives in the scratch directory** —
+scratch files (a `pr.md` PR-body draft, `msg.txt`, a commit-message copy)
+sit in the working tree and an amend-time sweep ships them in the commit.
+CI's `rumdl-check` lints every markdown path in the checkout, not the diff:
+swept `*.md` files appear verbatim in its options list and fail the build,
+and a merge-queue base ejects the PR (`removed_from_merge_queue`) while the
+intended files are clean. Before every push and after every amend, read
+`git show --stat HEAD` and grep it for paths outside the unit's scope — a
+`.txt` scratch copy escapes the markdown linter and lands silently.
 
 ### OIDC SecurityPolicy naming convention
 

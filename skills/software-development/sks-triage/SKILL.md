@@ -2,7 +2,7 @@
 name: sks-triage
 description:
   "Use when triaging org issues, PRs, discussions, or notification queues: sweep a repo or org, assign empty context-derivable fields, close unworkable items, requalify when evidence moved."
-version: 0.13.1
+version: 0.13.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -227,7 +227,13 @@ when the gap lives on a board card. Derive the `risk:*` tier from blast
 radius BEFORE the first label write and write it exactly once. When the
 body cites already-triaged siblings (or a meaning-match label family),
 read their field values in the same pass and calibrate against them —
-the calibration mechanics are in `references/issue.md`.
+the calibration mechanics are in `references/issue.md`. On a unit with
+no sibling citation (typically a PR), calibrate against the repo's
+recently MERGED items instead: read labels, assignees, milestone,
+project and review requests off 3–4 of them in one batch and replicate
+every class — the landed set is the repo's revealed convention for what
+"triaged" means, and a class they consistently leave null is a seen
+decision, not a gap.
 
 **Apply** (additive only). Probe the account's repo role once per repo
 before any write — a read-only repo gets a blocked-sweep report, never

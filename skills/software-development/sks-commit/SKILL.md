@@ -146,6 +146,15 @@ jj describe -m "<subject>" \
    identities for one author, and a DCO check that rejects the duplicate
    after the push. Write only the co-author; let the sign step produce the
    sign-off, then read the stored trailers and expect exactly one of each.
+   **The violation happens in the message FILE, not at the commit command** —
+   a hand-typed `Signed-off-by:` is the natural last line to append while
+   drafting, and a plausible-looking address (the co-author's) is still the
+   wrong identity. Draft the file with no sign-off line at all, grep it for
+   `^Signed-off-by` before the describe, and derive the trailer instead:
+   `jj describe --config
+   'templates.commit_trailers="format_signed_off_by_trailer(self)"' --stdin
+   < msg` renders it from the configured author. Confirm the result against
+   the previous head's own trailer, which is the address the repo accepts.
 
 3. Gate the message against the repo's own linter, not against `jj log`.
    Husky/commitlint hooks fire on `git commit`; a jj describe bypasses them,
@@ -174,6 +183,16 @@ commit only.
 ## Pitfalls
 
 - Ignoring a repo hook → local commit rejected; detect first.
+
+- **A dead pre-commit config blocks every commit before hooks run.**
+  `.pre-commit-config.yaml` as a symlink to a garbage-collected store path
+  makes `git commit` refuse with `config file not found:
+  …pre-commit-config.yaml` — the wrapper's config check, not a hook
+  failure. When copying config into a fresh worktree, `cp -L` it: a plain
+  `cp` ships the broken symlink and the refusal persists. When the target
+  is genuinely gone repo-wide, run the commit with `PREK_ALLOW_NO_CONFIG=1`
+  (the error text names it) and let the repo's CI lint jobs be the gate —
+  the hook chain is broken for every consumer, not just this worktree.
 
 - `jj describe` takes no `-F` — `jj describe -F <file>` is a usage
   error. Feed the file on stdin: `jj describe --stdin < <file>`. Write the

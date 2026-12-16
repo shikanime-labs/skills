@@ -240,6 +240,16 @@ the tier derives from the patch, never from the summary prose.
 - **A same-shape precedent issue cited in the body is corroborating
   context** for the held derivation: read its type/labels/fields in the
   same pass and report agreement.
+- **An operator root-cause re-classification is itself moved evidence.**
+  When the operator names a different cause than the body's analysis —
+  hardware or media failure where the issue investigates a reproducible
+  code gap, or the reverse — the issue stops tracking live work and
+  requalifies to closed `not_planned` on that dispatch even though every
+  metadata derivation (type, labels, assignee, Development link) still
+  holds: trail comment first (old → new state, the verdict's evidence,
+  each kept field with its value), then close. The closure is about the
+  tracking, not the truth of the analysis — the underlying finding stays
+  real, and the linked PR's disposition stays a separate dispatch.
 
 ### Concurrent writers and read-back races
 

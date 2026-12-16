@@ -439,7 +439,18 @@ full SHA pin, call that out as `praise` — supply-chain hardening beyond the
 version jump. Cheaper equality check for "is the pin exactly the tag head": `gh
 api "repos/<owner>/<repo>/git/ref/tags/<tag>" --jq .object.sha` — equal to the
 pin proves it, a pin matching both the major tag and the patch tag resolves to
-both.
+both. Caveat: for an ANNOTATED tag `.object.sha` is the tag object's sha, not
+the commit's — the comparison reads as a mismatch even when the pin is
+correct. Deref through the commits endpoint instead: `gh api
+"repos/<owner>/<repo>/commits/<tag>" --jq .sha` follows lightweight AND
+annotated tags to the commit sha — that is the value to compare against the
+pin.
+
+A pin bump that moves the ref to an OLDER sha than the base branch currently
+carries — a backward move — bundled into an unrelated PR with no mention in
+the body or commit subjects is a disclosure finding (`important`): nothing in
+the change requires the older ref, auth and action refs most of all. Revert
+the pin hunks or state in the body why the older pin is deliberate.
 
 Sweep the repo for sibling pins of the same action at head before verdicting — a
 partial bump silently leaves other workflows on the old rev:
@@ -531,8 +542,18 @@ tr -d '\n\r ' < cfg.b64 | base64 -d
 The usual shape: `postUpgradeTasks.commands` is set without a matching
 `allowedCommands`, so
 Renovate refuses to run the tasks and artifacts will fail on EVERY future
-maintenance PR. Flag `important` with the one-line fix, add the commands to
-`postUpgradeTasks.allowedCommands`. Before calling the ⚠️ banner "expected
+maintenance PR. Which fix applies depends on which Renovate runs the repo: a
+SELF-HOSTED Renovate honors a per-repo `allowedCommands` — extend it with the
+refused commands. The HOSTED (Mend) app treats `allowedCommands` as a
+global-only option — a per-repo allowlist is ignored, the task is blocked no
+matter what the repo config says, and the only fix is to REMOVE the whole
+`postUpgradeTasks` block (formatting stays gated by the repo's CI checks);
+extending the allowlist changes nothing. The non-schema `postUpgradeTasks`
+form (bare `commands`, no `allowedCommands`) is equally inert on the hosted
+app. Confirm which app runs before recommending the fix. When the PR body's
+rationale quotes a config shape the repo never had, correct the rationale in
+the review body even while approving — the verdict stands on the proof, not
+the body's history claims. Before calling the ⚠️ banner "expected
 noise", check WHAT was refused: if the refused commands are the dependency-sync
 commands themselves, `go mod tidy && go mod vendor` in a vendored repo, the
 banner is the proof the sync never ran and the committed lock is BROKEN, see

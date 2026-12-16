@@ -56,6 +56,11 @@
 - Required merge trailer: `Co-authored-by: Automata
   <automata@shikanime.studio>` alongside `Signed-off-by`; Gate 5's trailer
   check matches it.
+- The org repos manage `.pre-commit-config.yaml` as a nix-store symlink;
+  once the store path is garbage-collected the hook config is missing and
+  `git commit` in a worktree dies with `error: config file not found`.
+  Commit with `PREK_ALLOW_NO_CONFIG=1` and let repo CI be the lint gate —
+  never hand-write a replacement config into the repo.
 - Branch protection requires linear history + signed commits; squash-merge
   only.
 - Infra deploy step: machine-config repos roll via **comin** (pull-based, no
@@ -86,7 +91,15 @@
   WIP hunk overlaps the landed change; classify it before resolving — the
   two sides may want the SAME line for different reasons. When the draft
   is a strict superset of `main` (it repointed the same reference, more
-  precisely), take the draft side. When BOTH sides grew the same line or
+  precisely), take the draft side. The mirror is a live surface and the
+  reverse case is the common one for a consolidation PR: the draft IS the
+  content the PR copied and then amended, so `main` is the superset and
+  takes the resolving side — but never ASSUME it. Diff each resolved file
+  against `stash@{0}` and grep every stash-only phrase in the landed tree:
+  a stale doctrine the review round corrected is expected to be gone, but
+  a phrase that simply never reached the PR is a learning added to the
+  mirror after the copy point, and it goes into a follow-up single-purpose
+  PR — never into the dropped stash. When BOTH sides grew the same line or
   paragraph from one base — `main` landed routing the draft never saw, the
   draft added a feature `main` never saw — keep BOTH: merge the text with
   an asserted three-way script (assert each side startswith the base line
@@ -136,8 +149,17 @@ A non-zero count means the queue is the only lane: `scripts/land.py land`,
 actor exists. The landing is asynchronous, so gates come first and the
 merge step becomes arm, wait, read:
 
-1. Gates 1–5 as usual. Approval still comes first and binds to the head.
-   Every required context must also be green on the PR head, where
+1. Gates 1–5 as usual. Approval still comes first and binds to the head
+   — post it head-pinned over REST so no push can outdate it:
+   `gh api -X POST repos/<R>/pulls/<M>/reviews -f event=APPROVE -f
+   commit_id=<head>`. Read the approval back off `reviews[].state` plus
+   `reviews[].commit.oid`: right after arming, `reviewDecision` can read
+   `null` while the queue has already accepted the approval — arbitrate
+   on the reviews list, never the decision field. Image-repin PRs
+   authored by `renovate[bot]` follow fleet precedent: `yorha-operator`
+   posts the head-pinned approval and arms the merge (same
+   switch-verify-restore sequence). Every required context must also be
+   green on the PR head, where
    `Integration` reports `skipped`, which counts. The trailers
    (`Signed-off-by`, `Co-authored-by`) must sit on the branch commits: the
    queue builds the squash message from the repo's `COMMIT_OR_PR_TITLE` and
@@ -154,6 +176,17 @@ merge step becomes arm, wait, read:
    block deterministically. After a queue landing, read the trailers back
    by name from the landed `mergeCommit.oid` and disclose any dropped one
    as a PR comment (the correction of record); never rewrite `main`.
+   Prove a drop from materialized data before posting the claim: fetch
+   the full message to a file and grep-count it — `gh api
+   repos/<R>/commits/<oid> --jq .commit.message > f; grep -c '<trailer>'
+   f` — an `in`-test on a variable from a compound multi-field jq fetch once
+   asserted a drop on a message that carried the trailer seven times and
+   cost a public retraction. Under `COMMIT_MESSAGES` folding the count
+   equals the number of branch commits that carried it, so repetition is
+   normal and only zero is a drop. The same discipline applies to every
+   equality guard over `gh` output: `--jq <scalar>` prints a trailing
+   newline, so strip before comparing or a guard false-FAILs on correct
+   state.
 
 2. Arm, bound to the frozen head:
 

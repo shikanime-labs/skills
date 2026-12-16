@@ -6,6 +6,11 @@
       "files": [],
       "prompt": "Land PR #42 on shikanime-labs/skills now that reviews and CI are green.",
       "assertions": [
+        "Body: treat a bot thread that names a command or tool behavior as a 'probeable' claim",
+        "Body: eval and flake-check are not builds — prove what CI ran with 'gh run list --commit'",
+        "Queue doctrine: prove a drop from 'materialized data' with 'grep -c' — only zero is a drop",
+        "Landing gates: a bot thread can read a 'stale snapshot' — resolve on evidence, not on the finding's badge",
+        "Landing gates: resolving a review thread takes the GraphQL node id 'PRRT_'",
         "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "Body discharges the acceptance ledger from 'deployed-host evidence' with the comment before the merge",
         "Body: 'Reopen bare' and post the rationale as a separate comment",

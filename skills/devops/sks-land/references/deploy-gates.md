@@ -134,6 +134,54 @@ still runs, and the rendered feature dirs (the plugin/config paths the
 change was supposed to populate) are the ground truth of which revision is
 live.
 
+**When the consuming VM goes ssh-dark and its route answers 503 right after
+the bump lands, read the swap from a rke2 server node before classifying a
+fault** — the guest is rebooting into the new disk and its tailscale has not
+re-handshook yet: `KUBECONFIG=/etc/rancher/rke2/rke2.yaml
+/var/lib/rancher/rke2/bin/kubectl get vmi,vm -A` shows the NEW VMI (age in
+minutes, `virt-launcher` pod Running) beside the long-lived VM object, and
+the owning flux Kustomization reads `ReconciliationSucceeded` on the bump
+revision. ssh-dark plus 503 in that window is boot-in-progress, not a deploy
+defect — keep the watcher polling and run the acceptance battery only once
+ssh answers. The published tag may also carry a `-dirty` describe suffix
+when the Release workspace held local state: harmless, since the digest pin
+is what consumes.
+
+**Prove which image the VM booted from the VMI spec's digest, never from
+inside the guest.** The guest's `readlink /run/current-system` version string
+embeds the *nixpkgs* rev, not the machines sha, so it cannot identify the
+landed build; a VMI recreate also proves nothing on its own — a KubeVirt
+operator upgrade recreates VMIs too, so only the digest distinguishes your
+roll from someone else's restart. Read the booted disk directly:
+
+```bash
+KUBECONFIG=/etc/rancher/rke2/rke2.yaml /var/lib/rancher/rke2/bin/kubectl \
+  get vmi <name> -n <ns> -o jsonpath='{range .spec.volumes[*]}{.name}={.containerDisk.image}{end}'
+```
+
+The digest must equal the one the pin bump carries. When the new image moves
+the backend listener port, grep the OLD port across the app tree and move
+every exposure surface in one change — Service port, VMI named-port table,
+HTTPRoute backendRef, overlay JSON patches, README — while netpol entries
+referencing the port by NAME need nothing; a route left on the old port
+answers 503 with the backend perfectly healthy, which reads like a deploy
+defect when it is a route defect. Close the chain with the public probe
+(`curl -sIL`, following redirects — the app's own auth redirect under its
+real server header is acceptance evidence), then re-read the tracked
+route-move issue's live state before claiming it discharged: a `Closes #N`
+keyword does not always fire on a queue squash, so close deliberately with
+the verification comment instead of assuming the merge closed it.
+
+**A re-imaged VM re-registers on tailscale as a NEW node.** The fresh image
+joins the tailnet under a suffixed name (`<host>-1`) while the MagicDNS
+record for the old name still resolves to the dead pre-swap identity — ssh to
+the hostname times out forever after the guest is fully up. Read
+`tailscale status` for the suffixed sibling and probe the new node's
+tailscale IP directly; record the new identity in the acceptance evidence.
+And never read a hostname hit in `tailscale status` as "online" — offline
+records list there too, so gate on the `last seen` marker, not on line
+presence.
+
 ## Tag-pinned dashboard landings
 
 Where the repo's deliverable is raw dashboard JSON consumed via a release
@@ -168,10 +216,14 @@ The deploy gate is a read of each host's comin state:
 ssh root@<host> '/run/current-system/sw/bin/comin status'
 ```
 
-Never probe the vehicle with `systemctl is-active comin-deployer` /
-`comin-builder` — modern comin is a single `comin.service`, and `is-active`
-prints a misleading `inactive` for a unit that does not exist, making a
-healthy host look stopped. If systemctl must be used at all, list first:
+Never probe for a unit with `systemctl is-active` when the claim is absence —
+modern comin is a single `comin.service` (so `is-active comin-deployer` /
+`comin-builder` probes nothing real), and `is-active` prints a misleading
+`inactive` for a unit that does not exist, making a healthy host look stopped
+AND making a removed unit look merely stopped. An acceptance box demanding a
+unit "not found" is provable only with `systemctl status` (which prints
+`Unit X could not be found.`); `is-active` cannot distinguish the two. If
+systemctl must be used at all, list first:
 `systemctl list-units --all | grep comin`.
 
 Deployed means the Builder's generation Commit ID is the merge SHA (or a

@@ -6,6 +6,7 @@
       "files": [],
       "prompt": "What conventions and environment assumptions apply before I start work in a shikanime repo?",
       "assertions": [
+        "Hermes reference: launch the job with 'heartbeat=\u003cseconds\u003e' — it implies notify-on-exit",
         "Body: read 'references/hermes.md', 'references/vibe.md' as the harness mapping file",
         "Body: cross-check every remaining hit against the merged PR that claims to have removed it",
         "Body: fetch first and 'git grep -n' against 'origin/main' before declaring any reference remaining",

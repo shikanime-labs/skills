@@ -6,6 +6,9 @@
       "files": [],
       "prompt": "I need to add a new option to a machines profile module and wire it into the flake. Write it the shikanime way.",
       "assertions": [
+        "Nix reference: a probe that prints nothing has not run — print a 'positive sentinel' on every branch",
+        "Nix reference: silencing a stateVersion advisory is a 'real config change'",
+        "Nix reference: a review-bot finding that names an inherited-value overwrite is 'confirmed' until a 'counterfactual' disproves it",
         "'Nix Authoring'",
         "Body contains at least one '##' heading",
         "Body states nix fmt owns formatting and the file must be fmt-checked after editing",

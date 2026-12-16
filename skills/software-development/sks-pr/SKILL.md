@@ -366,6 +366,16 @@ failing any class is untriaged — run `sks-triage` before reporting done.
   alike. Read the raw response once when a mutation prints nothing, then
   verify the edge — never retry the mutation on a blank line.
 
+- **`gh api -f body=@file` posts the PATH, not the file.** Only
+  `-F/--field` expands `@<path>`; `-f/--raw-field` takes the string
+  literally, so the call exits 0 and the comment or body lands as one
+  line of filesystem path. Every write whose value comes from a file uses
+  `-F body=@<file>` (`gh pr create --body-file`, `gh pr edit --body-file`
+  and `gh pr comment --body-file` are already safe). Read the posted body
+  back and compare its byte count to the source file before reporting the
+  write — an exit 0 and a returned comment id prove only that something
+  was posted.
+
 - **The issue's `CONNECTED_EVENT` timeline is append-only history.** After a
   wrong link is removed it still lists the PR; that is a log, not the live
   edge. Only the PR's `closingIssuesReferences` is the live state.

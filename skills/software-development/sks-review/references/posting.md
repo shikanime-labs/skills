@@ -37,6 +37,19 @@ the verified-gates summary instead of `APPROVE` — the comment is the
 audit record and CODEOWNERS still owes the core approval; an approve
 from the opening account is noise, not signal.
 
+## Live human review cycle
+
+When the PR already carries a human reviewer's active `CHANGES_REQUESTED` at
+the current head — unresolved threads naming concrete defects — a second
+reviewer's job is verification, not verdict: re-check the open findings
+against the actual source (the chart template, the test guard, the config
+the finding cites), hunt for misses, and post ONLY when there is signal to
+add — a miss, a correction to a finding, or corroboration that changes the
+outcome. When the open findings stand and no miss is found, post nothing: an
+echo-review of a live human cycle is noise. Report the verification in the
+session block, mark the notification thread read, and move on — a
+review-request notification is not an obligation to post.
+
 ## Bot-authored PRs
 
 When the PR author is a bot that will not act on review feedback
