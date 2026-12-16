@@ -102,6 +102,13 @@ and confirming the new content landed.
   `skills/<name>/` (or `skills/<category>/<name>/`), which
   `hermes profile update` never touches — diff-first rsync them from the
   repo checkout when the catalog moves.
+- **Install-if-missing scopes profiles, never skills.** A profile whose
+  `skills/` holds only bundled category dirs ships no catalog copies by
+  design (the reviewer profile); a sync loop that copies every unshipped
+  skill flat into every profile installs the whole catalog where none was
+  meant to live. Target only skill dirs already present, and install a
+  missing catalog skill only where that profile already carries catalog
+  copies.
 - **A failed `--force` install leaves a half-provisioned profile shell**
   (empty `home/`, `memories/`, `cron/` next to distribution files) that
   blocks re-install and `update` alike with contradictory errors. Remove
@@ -117,4 +124,13 @@ and confirming the new content landed.
   against the landed tree; a phrase that exists in neither is a sibling
   learning added after the consolidation copy and must be recovered in a
   follow-up PR. Classification detail:
-  `sks-land` `references/shikanime.md` (skill-repo deploy step).
+  `sks-land` `references/shikanime.md` (skill-repo deploy step). Classify
+  BEFORE landing, not after: once hand-resolved conflicts are in the
+  candidate tree, diff the stash's added lines against it — a resolution
+  that kept main's compressed sentence can drop a clause the draft
+  carried, and a clause found after the merge costs a second PR.
+- **`hermes skills update` over a git-mirror skills home** dies with
+  `PermissionError` on a read-only bundled stock copy (`dr-xr-xr-x`,
+  `software-development/python-debugpy`): the stock skill stays intact
+  and the catalog is untouched. Verify catalog bodies by content and
+  report the crash; never chmod the store copy.
