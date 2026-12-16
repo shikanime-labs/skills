@@ -3,7 +3,7 @@ name: sks-commit
 description:
   "Use when committing in a target-org repo: plain-English imperative titles
   and repo-enforced hooks such as gitlint or DCO win."
-version: 0.5.4
+version: 0.5.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -140,11 +140,14 @@ jj describe -m "<subject>" \
   -m "Co-authored-by: Automata <automata@shikanime.studio>"
 ```
 
-   `jj sign -r <rev>` stamps its own `Signed-off-by` from the repo's
-   `signing` config, which holds the key's registered email, so a sign-off
-   typed into the description lands a SECOND one under a different email — two
-   identities for one author, and a DCO check that rejects the duplicate
-   after the push. Write only the co-author; let the sign step produce the
+   `jj sign -r <rev>` stamps its own `Signed-off-by` only where the repo
+   config renders it (`templates.commit_trailers`); read the stored
+   trailers after the sign instead of assuming. Where it stamps, a sign-off
+   typed into the description lands a SECOND one under a different email —
+   two identities for one author, and a DCO check that rejects the
+   duplicate after the push; where it does not, the describe below must
+   carry the template or the push goes out with no sign-off at all. Write
+   only the co-author; let the sign step produce the
    sign-off, then read the stored trailers and expect exactly one of each.
    **The violation happens in the message FILE, not at the commit command** —
    a hand-typed `Signed-off-by:` is the natural last line to append while
@@ -155,6 +158,8 @@ jj describe -m "<subject>" \
    'templates.commit_trailers="format_signed_off_by_trailer(self)"' --stdin
    < msg` renders it from the configured author. Confirm the result against
    the previous head's own trailer, which is the address the repo accepts.
+   Sign LAST: it rewrites the commit id, so any later describe leaves a
+   new commit the signature no longer covers.
 
 3. Gate the message against the repo's own linter, not against `jj log`.
    Husky/commitlint hooks fire on `git commit`; a jj describe bypasses them,

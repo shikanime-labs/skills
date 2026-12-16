@@ -55,7 +55,11 @@ profile's `distribution.yaml` `source:` to the durable clone, then
 re-running `hermes profile update <name>`. Re-pointing preserves user
 data and runtime config keys; a `--force` re-install is a fallback
 only, because it replaces `config.yaml` with the distribution copy and
-drops runtime-only keys (e.g. `skills.external_dirs`).
+drops runtime-only keys (e.g. `skills.external_dirs`). A source that is
+alive but stale (an old per-PR workspace checkout) replays that era's
+SOUL/config/cron without any error — `hermes profile show <name>` names
+it; re-point it the same way to the checkout that tracks `main`, then
+update.
 
 A profile that exists in the catalog (`profiles/<name>/`) but is installed
 nowhere is a gap, not a skip: install it —
@@ -102,6 +106,8 @@ and confirming the new content landed.
   `skills/<name>/` (or `skills/<category>/<name>/`), which
   `hermes profile update` never touches — diff-first rsync them from the
   repo checkout when the catalog moves.
+  Match each profile's existing layout when copying: flat `skills/<name>/` or
+  nested `skills/<category>/<name>/`, whichever the profile already uses.
 - **Install-if-missing scopes profiles, never skills.** A profile whose
   `skills/` holds only bundled category dirs ships no catalog copies by
   design (the reviewer profile); a sync loop that copies every unshipped
@@ -109,6 +115,9 @@ and confirming the new content landed.
   meant to live. Target only skill dirs already present, and install a
   missing catalog skill only where that profile already carries catalog
   copies.
+  Expect whole-tree drift, not just the landed PR's files (untouched
+  skills lag too), so diff the whole catalog per profile and verify with
+  `diff -rq <repo skill> <copy>` empty for every shipped skill.
 - **A failed `--force` install leaves a half-provisioned profile shell**
   (empty `home/`, `memories/`, `cron/` next to distribution files) that
   blocks re-install and `update` alike with contradictory errors. Remove
@@ -129,6 +138,8 @@ and confirming the new content landed.
   candidate tree, diff the stash's added lines against it — a resolution
   that kept main's compressed sentence can drop a clause the draft
   carried, and a clause found after the merge costs a second PR.
+  The diff is wrap-sensitive: a miss whose 8-word windows all appear in
+  the landed text is a rewrap, not a loss.
 - **`hermes skills update` over a git-mirror skills home** dies with
   `PermissionError` on a read-only bundled stock copy (`dr-xr-xr-x`,
   `software-development/python-debugpy`): the stock skill stays intact
