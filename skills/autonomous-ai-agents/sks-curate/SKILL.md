@@ -123,33 +123,32 @@ for the ledger toolset.
    of a string that legitimately appears (a skill's own name, its
    `related_skills`). Update `expected_output` for any prompt whose behavior
    you changed.
-   Contrastive probe: run the UNCHANGED assertion set over the old
-   body (`jj file show -r @- skills/<category>/<skill>/SKILL.md`) and the new body,
-   then diff the pass/fail flips per the contrastive grading
-   procedure in `sks-review` `references/toolchain.md` (inline
-   grade snippet there; exit 1 on any regression). A true-to-false flip
-   is a regression — fix the
-   body before shipping; false-to-true flips are the measured gain.
-   On a rename, the only acceptable regressions are assertions that name
-   the old slug; any other flip is a lost rule.
-   **The probe grades by literal containment:** every word of ≥4 letters
-   minus stopwords, or every `'quoted'` literal, must appear in the body
-   lowercased. Derive each new assertion FROM the body's own sentence —
-   copy its words — and pre-check with the grade snippet in `sks-review` `references/toolchain.md`
-   before writing it; a hand-worded assertion fails on a synonym
-   (`verdict` vs `verdicts`, `sends` vs `go`) and costs a round trip each.
-   Run the pre-check in a script that exits before the write when any
-   assertion misses, never apply-and-hope. Three containment traps the
-   pre-check must cover: a `'quoted'` literal must sit on ONE line of the
-   wrapped body — a phrase spanning the 80-column wrap fails even though
-   the sentence is present, so check candidate literals against the actual
-   file lines, not the logical sentence; the assertion frame itself ("Body
-   directs / documents / pairs …") contributes verbs the body never uses —
-   run the frame's own words through the snippet and rewrite each miss with
-   body-native wording ("Body: read …"); and a rule that lives in a
-   `references/<file>.md` body grades against THAT file, not `SKILL.md` —
-   probe old and new on the touched surface and confirm the assertion is
-   false on the old surface (discriminative), not merely true on the new.
+   Contrastive probe: run the UNCHANGED assertion set over the old body (`jj
+   file show -r @- skills/<category>/<skill>/SKILL.md`) and the new body, then
+   diff the pass/fail flips per the contrastive grading procedure in
+   `sks-review` `references/toolchain.md` (inline grade snippet there; exit 1 on
+   any regression). A true-to-false flip is a regression — fix the body before
+   shipping; false-to-true flips are the measured gain. On a rename, the only
+   acceptable regressions are assertions that name the old slug; any other flip
+   is a lost rule.
+   **The probe grades by literal containment:** every word of ≥4 letters minus
+   stopwords, or every `'quoted'` literal, must appear in the body lowercased.
+   Derive each new assertion FROM the body's own sentence — copy its words — and
+   pre-check with the grade snippet in `sks-review` `references/toolchain.md`
+   before writing it; a hand-worded assertion fails on a synonym (`verdict` vs
+   `verdicts`, `sends` vs `go`) and costs a round trip each. Run the pre-check
+   in a script that exits before the write when any assertion misses, never
+   apply-and-hope. Three containment traps the pre-check must cover: a
+   `'quoted'` literal must sit on ONE line of the wrapped body — a phrase
+   spanning the 80-column wrap fails even though the sentence is present, so
+   check candidate literals against the actual file lines, not the logical
+   sentence; the assertion frame itself ("Body directs / documents / pairs …")
+   contributes verbs the body never uses — run the frame's own words through the
+   snippet and rewrite each miss with body-native wording ("Body: read …"); and
+   a rule that lives in a `references/<file>.md` body grades against THAT file,
+   not `SKILL.md` — probe old and new on the touched surface and confirm the
+   assertion is false on the old surface (discriminative), not merely true on
+   the new.
    A discriminative assertion proves the text is new, not true: a command
    the curator distilled is a probeable claim — check each one against the
    binary (`<cmd> --help`, a dry-run) before it ships.
@@ -216,11 +215,6 @@ naming the ceiling and the upgrade path.
   and ordered: an earlier rename rewrites the very lines a later anchor
   quotes verbatim, so anchors either target post-rename text or the script
   stops mid-run with half the edits applied.
-  Start it with `set -e` and anchor each insert on one physical line the
-  formatter cannot rewrap (a key line, a bullet's closing words), asserting
-  exactly one match: an anchor whose sentence the 80-column wrap split
-  matches zero, and without `set -e` the aborted insert is skipped silently
-  and the commit ships without it.
 - **Running python in the catalog writes `__pycache__` into the tree**, and
   jj snapshot-tracks the `.pyc` as an added file. Run snippets with
   `PYTHONDONTWRITEBYTECODE=1`, or delete the `__pycache__` and re-read
@@ -289,8 +283,8 @@ naming the ceiling and the upgrade path.
 ```bash
 wc -l SKILL.md                # budget check
 nix develop -c nix fmt        # treefmt incl. rumdl-check (MD013)
-uvx rumdl check .             # markdown lint over SKILL.md + references/ (MD032/MD013)
-                              # — catches what a missing local rumdl binary hides
+uvx rumdl check . # markdown lint over SKILL.md + references/ (MD032/MD013)
+                  # — catches what a missing local rumdl binary hides
 # evals assertions pass, run programmatically (case-insensitive for prose)
 ```
 

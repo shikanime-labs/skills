@@ -191,19 +191,19 @@ the Vibe-side routes live in `references/vibe.md`.
 
 ## How the family fits
 
-| Concern                    | Skill                                             |
-| -------------------------- | ------------------------------------------------- |
-| Pre-issue convergence      | `sks-discussion`                                  |
+| Concern | Skill |
+| --- | --- |
+| Pre-issue convergence | `sks-discussion` |
 | Issues and the gate ledger | `sks-issue`, `sks-issue-refine`, `sks-triage` |
-| Isolation for every unit   | `sks-delegate`                                    |
-| Commits                    | `sks-commit`                                      |
-| Review                     | `sks-review`                                     |
-| PRs                        | `sks-pr`, `sks-pr-ready`, `sks-triage`         |
-| Landing                    | `sks-land`                                        |
-| Fan-out and swarm          | `sks-async`, `sks-swarm`                          |
-| Board state                | `sks-project`                                     |
-| Live execution state       | harness board primitives (see "Board substrate") |
-| End-of-loop block          | `sks-tldr`                                        |
+| Isolation for every unit | `sks-delegate` |
+| Commits | `sks-commit` |
+| Review | `sks-review` |
+| PRs | `sks-pr`, `sks-pr-ready`, `sks-triage` |
+| Landing | `sks-land` |
+| Fan-out and swarm | `sks-async`, `sks-swarm` |
+| Board state | `sks-project` |
+| Live execution state | harness board primitives (see "Board substrate") |
+| End-of-loop block | `sks-tldr` |
 
 The coordination ladder is one-way and takes the minimum rung that fits:
 `sks-delegate` — one unit; `sks-async` — N parallel units, one repo;

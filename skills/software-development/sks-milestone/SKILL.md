@@ -69,12 +69,12 @@ Milestone titles follow the same title standard as every other org surface
 capitalized text, version identifiers verbatim, no conventional prefixes, no
 kebab slugs — the milestone is not the surface to decorate or slugify them.
 
-| Milestone class | Title shape                        | Example                     |
-| --------------- | ---------------------------------- | --------------------------- |
-| Release         | `YY.MM` verbatim                   | `26.11`                     |
-| Semver train    | `X.Y.Z` verbatim                   | `9.28.0`                    |
-| Product train   | `vX.Y — <Qualifier>`               | `v1.2 — Open World & Progression` |
-| Goal            | plain English, capitalized, ≤ 72 chars | `Hetzner inference support` |
+| Milestone class | Title shape | Example |
+| --- | --- | --- |
+| Release | `YY.MM` verbatim | `26.11` |
+| Semver train | `X.Y.Z` verbatim | `9.28.0` |
+| Product train | `vX.Y — <Qualifier>` | `v1.2 — Open World & Progression` |
+| Goal | plain English, capitalized, ≤ 72 chars | `Hetzner inference support` |
 
 - Never retitle a version identifier into prose: a `YY.MM`, `X.Y.Z`, or
   `vX.Y — <Qualifier>` title already conforms — adding a `Release` prefix,

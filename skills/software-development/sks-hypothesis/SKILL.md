@@ -127,7 +127,8 @@ plus the next move.
   first. When running under the Hermes harness, read `sks-context`
   `references/hermes.md` for the harness primitives (execution ledger,
   board/kanban, delegation, CLI).
-- `sks-plan` — the plane a confirmed verdict unlocks; routes unproven goals here.
+- `sks-plan` — the plane a confirmed verdict unlocks; routes unproven goals
+  here.
 - `sks-iterate` — pulls only cards whose ledger carries a justification.
 - `sks-issue` — creation conventions this skill conforms to.
 - `sks-adversarial` — the sandbox protocols run in when destructive.

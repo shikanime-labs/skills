@@ -49,13 +49,12 @@ eval-schema/pointer checks); run it before shipping a topic change.
 
 Do not double-apply: if a `.nix` module emits YAML (`sopsFile`,
 `secretGenerator`), it is Nix-only — the generated YAML belongs to the
-Kubernetes manifests topic (`references/kubernetes-manifests.md`), not a
-second edit. If a secret file is consumed by a Nix `sopsFile`, the Nix
-side uses `references/nix.md` and the secret edit uses
-`references/sops-secrets.md` — two distinct files, two distinct topics.
-One markdown file takes two layers, not two topics: `references/markdown-prose.md`
-owns the mechanics (wrap, parentheses, cross-reference shorthand) and
-`references/text.md` owns the sentence content.
+Kubernetes manifests topic (`references/kubernetes-manifests.md`), not a second
+edit. If a secret file is consumed by a Nix `sopsFile`, the Nix side uses
+`references/nix.md` and the secret edit uses `references/sops-secrets.md` — two
+distinct files, two distinct topics. One markdown file takes two layers, not two
+topics: `references/markdown-prose.md` owns the mechanics (wrap, parentheses,
+cross-reference shorthand) and `references/text.md` owns the sentence content.
 
 ## Shared references
 

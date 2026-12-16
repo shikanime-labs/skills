@@ -58,7 +58,7 @@ jj git fetch
 gh pr list -R <org>/skills --state open --json number -q 'length' \
   # 0 or accounted for
 gh api repos/<org>/skills/commits/main/check-runs \
-  --jq '.check_runs[] | "\(.name) \(.conclusion)"'                  # all success
+  --jq '.check_runs[] | "\(.name) \(.conclusion)"' # all success
 ```
 
 Red or pending checks stop the cut — a gate doing its job, never `--admin`

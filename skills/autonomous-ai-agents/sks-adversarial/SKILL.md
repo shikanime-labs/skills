@@ -50,8 +50,8 @@ For org specifics, read
 ## When NOT to Use
 
 - One clean change with a known shape: use `sks-delegate` alone.
-- You need the root cause, not a trial: use `sks-investigate` (it proposes, never
-  applies). This skill may run a trial; keep the two separate.
+- You need the root cause, not a trial: use `sks-investigate` (it proposes,
+  never applies). This skill may run a trial; keep the two separate.
 - A finished change awaiting review: use `sks-review`.
 
 ## Procedure
