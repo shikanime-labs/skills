@@ -31,10 +31,10 @@ model:
   default: z-ai/glm-5.4
   provider: custom:shikanime
 fallback_providers:
-- provider: custom:shikanime
-  model: z-ai/glm-5.3-flash
-- provider: custom:shikanime
-  model: qwen/qwen4-35b-a3b
+  - provider: custom:shikanime
+    model: z-ai/glm-5.3-flash
+  - provider: custom:shikanime
+    model: qwen/qwen4-35b-a3b
 platform_toolsets:
   cli:
     - hermes-cli

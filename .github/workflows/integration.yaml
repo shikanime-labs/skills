@@ -1,6 +1,26 @@
 name: Integration
 permissions:
   contents: read
+"on":
+  merge_group:
+    types:
+      - checks_requested
+  pull_request:
+    branches:
+      - main
+      - gh/*/*/base
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+  workflow_call:
+    secrets:
+      CACHIX_AUTH_TOKEN:
+        required: false
+      OPERATOR_PRIVATE_KEY:
+        required: true
+  workflow_dispatch: {}
 jobs:
   nix:
     if: ${{ github.event_name == 'workflow_call' || github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group' || github.event.pull_request.draft == false }}
@@ -23,23 +43,3 @@ jobs:
       - env:
           NEEDS: ${{ toJSON(needs) }}
         run: jq -e 'all(.result == "success")' <<< "$NEEDS"
-"on":
-  merge_group:
-    types:
-      - checks_requested
-  pull_request:
-    branches:
-      - main
-      - gh/*/*/base
-    types:
-      - opened
-      - reopened
-      - synchronize
-      - ready_for_review
-  workflow_call:
-    secrets:
-      CACHIX_AUTH_TOKEN:
-        required: false
-      OPERATOR_PRIVATE_KEY:
-        required: true
-  workflow_dispatch: {}

@@ -13,9 +13,7 @@
       "id": "route-nix",
       "expected_output": "edit. Match: .nix in a flake / module / devshell.",
       "prompt": "I'm adding a devshell and a module option to shikanime-labs/machines. Which authoring skill applies?",
-      "assertions": [
-        "Body routes Nix to `references/nix.md`"
-      ]
+      "assertions": ["Body routes Nix to `references/nix.md`"]
     },
     {
       "id": "route-markdown",
@@ -28,7 +26,7 @@
     },
     {
       "id": "route-edge-no-double-apply",
-      "expected_output": "No double-apply. The .nix module uses edit; the generated YAML would be edit' surface, but it is a different file \u2014 the Nix side is Nix-only.",
+      "expected_output": "No double-apply. The .nix module uses edit; the generated YAML would be edit' surface, but it is a different file — the Nix side is Nix-only.",
       "prompt": "A .nix module emits YAML via sopsFile. Does it also need edit for the generated file?",
       "assertions": [
         "Body states the no-double-apply rule with the two distinct skills"
@@ -36,9 +34,9 @@
     },
     {
       "id": "skill-tracker-anatomy",
-      "prompt": "Does the catalog-skill anatomy checklist in skill.md require a todo tracker line?",
-      "files": [],
       "expected_output": "Yes: the anatomy lists an execution-ledger tracker line with catalog semantics as an audited requirement for procedural skills, harness toolset in sks-context references/hermes.md.",
+      "files": [],
+      "prompt": "Does the catalog-skill anatomy checklist in skill.md require a todo tracker line?",
       "assertions": [
         "Response confirms the anatomy checklist includes the execution-ledger tracker line",
         "Response states the line's semantics: complete only after read-back, skipped with a reason"

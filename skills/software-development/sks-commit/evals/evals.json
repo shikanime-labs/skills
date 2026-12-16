@@ -15,10 +15,10 @@
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body requires the unconditional default co-author trailer 'Co-authored-by: Automata <automata@shikanime.studio>' in the body itself, not only in a reference",
+        "Body requires the unconditional default co-author trailer 'Co-authored-by: Automata \u003cautomata@shikanime.studio\u003e' in the body itself, not only in a reference",
         "Body requires a plain-English capitalized imperative title with no conventional prefix",
         "Body shows a 'jj describe' command with three -m blocks",
-        "Body: a follow-up describe re-renders 'templates.commit_trailers' under the calling identity and a bare describe re-stamps a second sign-off; assemble the co-author trailer into the stdin message and push with 'jj git push -b <bookmark>'",
+        "Body: a follow-up describe re-renders 'templates.commit_trailers' under the calling identity and a bare describe re-stamps a second sign-off; assemble the co-author trailer into the stdin message and push with 'jj git push -b \u003cbookmark\u003e'",
         "Body: under the org squash-merge default the generated body regenerates the co-author block from commit authorship, the branch trailer is a coin flip, a merge queue takes no merge-time message, only an explicit body file off the queue does"
       ]
     },
