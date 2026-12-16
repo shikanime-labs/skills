@@ -351,9 +351,9 @@ Deep recipes live in `references/`; read the file when its condition fires:
 - `references/route-audit.md` — auditing Gateway routes: hostname dupes,
   nishir/nishir-tailnet split, forbidden annotations, reading the live
   Envoy route table from the gateway admin config dump.
-- `references/lws-router-mode.md` — llama.cpp router mode, LWS capacity on
-  the Halo nodes, or the inference gateway plane (Backend /
-  AIServiceBackend / preset ConfigMap).
+- `references/inference-router.md` — the nishir inference topology:
+  halogen-flash, the llama-cpp embedding StatefulSet, route keys, and
+  the preset ConfigMap.
 - `references/inference-gateway-probe.md` — probing the mTLS inference
   gateway (a bare probe returns 000 by design).
 - `references/nix-flake-quirks.md` — machines-class flakes: devenv shells,
