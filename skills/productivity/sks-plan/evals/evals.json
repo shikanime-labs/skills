@@ -73,6 +73,18 @@
         "'is reshaped to extend that owner or'",
         "'dropped; siblings must stay file-disjoint'"
       ]
+    },
+    {
+      "id": "minimal-path-undeliverable-dependency",
+      "expected_output": "Identifies the minimal path that reaches the goal (manual delivery of the export suffices). Poses the dependency on the integration ticket's tooling only for that ticket: the unit's result cannot be delivered without it there, but the manual delivery path stays unblocked — no dependency is posed on the manual path.",
+      "files": [],
+      "prompt": "Plan this milestone: a maintainer can already review and push release documents locally before tagging; a separate integration ticket would generate the release notes on demand using new tooling. Nothing else is needed.",
+      "assertions": [
+        "'minimal path'",
+        "'cannot be delivered'",
+        "Body keeps optional improvements out of the default delivery lot",
+        "Body does not make the optional automation a blocker of the manual path"
+      ]
     }
   ],
   "skill_name": "sks-plan"

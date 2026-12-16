@@ -111,9 +111,15 @@ new milestone; triage → converge → issue → board still apply.
    numbering.
 
 3. Decompose into units. One unit is one issue's worth of work,
-   complete in a single `sks-dev` pass. For each unit name its
-   dependencies and mark the independent ones — they form the fan-out
-   groups the loop will route together.
+   complete in a single `sks-dev` pass. Identify first the minimal path
+   that reaches the goal — manual if it suffices. Distinguish
+   indispensable units from optional improvements; the latter may stay
+   visible in the epic but out of the default delivery lot; never make
+   them blockers of the manual path. For each unit, pose a dependency
+   only when, without it, that unit's result cannot be delivered — an
+   integration ticket may depend on the tooling it uses without the manual
+   delivery depending on it. Mark the independent ones — they form the
+   fan-out groups the loop will route together.
    Run the incoherence gate on every unit: one that re-models what an
    existing skill already owns is reshaped to extend that owner or
    dropped; siblings must stay file-disjoint, or they become a second
