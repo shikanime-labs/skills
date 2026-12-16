@@ -4,7 +4,7 @@ description:
   "Use when closing a work loop with a status block, or when a body of work
   needs a durable analytical report — migration, incident, comparison, or
   architecture decision — measured from real snapshots."
-version: 0.2.1
+version: 0.2.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -208,6 +208,11 @@ and every claim names the file or command behind it.
   suggestions — the handoff is the tool call, not prose.
 - A Reference link that was never fetched — a wrong-org slug renders as a
   link all the same. Read every URL back before the block ships.
+- A re-query script that FAILs on correct state is a probe bug, not a
+  verdict — fix the probe and re-run before the status word moves: REST
+  `pulls/<N>` reads `merged: true` with `state: closed` where `gh pr view
+  --json state` says `MERGED`, and an existence check judged by a JSON
+  body is truthy on the error object a 404 returns.
 - A defect a SIBLING's landing left (a squash without the DCO line, a
   duplicated trailer) found during the register sweep is an unchecked Result
   item with its name — not a footnote, and not repaired by rewriting `main`.

@@ -50,3 +50,13 @@ gh api repos/<org>/<repo>/issues/<N> --jq '{state, state_reason, status}'
   gh issue comment "$N" --repo "$R" -b "Closing as completed — $REASON"
   gh issue close "$N" --repo "$R" -c "Completed: $REASON" --reason "completed"
   ```
+
+## Closing through a Development link
+
+Linking a PR that is **already merged** leaves the issue open — the
+`addCloseIssueReferences` mutation only records the link (it is
+issue-side, `issueId` + `pullRequestIds`, select `clientMutationId`;
+mechanics in `references/pr-scope.md`). Read the link back on the PR
+side, then apply the closing status above: `setIssueStatus` with `Done`
+sets state and reason together, and the status, the reason, and the
+board card's Status are each read back separately.

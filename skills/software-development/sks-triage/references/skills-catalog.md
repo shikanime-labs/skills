@@ -1,6 +1,6 @@
 # shikanime-labs/skills Triage Calibration
 
-Sibling calibration set for skill-doc issues (re-verified live 2026-12-02):
+Sibling calibration set for skill-doc issues (re-verified live 2026-12-16):
 Task + Priority=Medium + Effort=Low + risk:low is the repo norm for skill
 work generally — single-file prose fixes AND skill-behavior/process asks
 (a new audit-surface cross-check rates the same as a prose fix: internal
@@ -26,5 +26,8 @@ filtered on `risk:*` is the cheapest family harvest.
   second file the fix PR never touches (e.g. #692 cited cpn.md, PR #693
   changed only SKILL.md). Report it as a PR-triage note; never edit the
   issue body during a sweep.
-- No board card on this repo's issues is normal (Automata/Nishir boards
-  don't auto-carry skills issues); projectItems=0 is a skip, not a gap.
+- skills issues do carry board cards (live 2026-12-16: #915 and #210 on
+  Automata, #903 on Nishir, `projectItems.totalCount = 1` each). Read the
+  card's Priority and Size and mirror the org fields where they are empty
+  (Medium/Low → P2, Effort Low → S); `projectItems=0` is the reported
+  pipeline blocker, not a skip.

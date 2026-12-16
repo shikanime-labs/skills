@@ -172,7 +172,29 @@ merge step becomes arm, wait, read:
    posts the head-pinned approval and arms the merge (same
    switch-verify-restore sequence). Every required context must also be
    green on the PR head, where
-   `Integration` reports `skipped`, which counts. The trailers
+   `Integration` reports `skipped`, which counts. Green is a rollup over
+   every check-run on the head, never a name-filtered subset — the per-arch
+   jobs are `nix / Checks (<arch>)`, and a filter built from job words can
+   match only the wrapper while those are red. `--paginate` reads every
+   page of a long list — each page must satisfy the rule — and an empty
+   list is not green: right after a push no check-run is registered yet,
+   both commands print `0` and `[]`, and the read proves nothing ran.
+   Require a registered count above zero first:
+
+   ```bash
+   # registered — must print above 0
+   gh api --paginate "repos/<R>/commits/<head>/check-runs?per_page=100" \
+     --jq '.total_count' | head -1
+   # queued or running — every page must print 0
+   gh api --paginate "repos/<R>/commits/<head>/check-runs?per_page=100" \
+     --jq '[.check_runs[] | select(.status != "completed")] | length'
+   # completed and not green — every page must print []
+   gh api --paginate "repos/<R>/commits/<head>/check-runs?per_page=100" \
+     --jq '[.check_runs[] | select(.status == "completed"
+       and (.conclusion | IN("success", "skipped", "neutral") | not)) | .name]'
+   ```
+
+   The trailers
    (`Signed-off-by`, `Co-authored-by`) must sit on the branch commits: the
    queue builds the squash message from the repo's `COMMIT_OR_PR_TITLE` and
    `COMMIT_MESSAGES` settings, so no merge-time `-t` or `-b` reaches it.
@@ -234,7 +256,16 @@ merge step becomes arm, wait, read:
    `gh-readonly-queue/main/pr-<M>-<base sha>`; poll the read above until
    `state` is `MERGED`. `autoMergeRequest` reads null once the PR is
    enrolled, which is normal. An armed PR that stays out of the queue has
-   an unmet admission gate: re-read step 1, never re-fire the arm. Confirm
+   an unmet admission gate: re-read step 1, never re-fire the arm. Arming
+   is accepted on a head that is still red, so the arm proves no gate: read
+   the `added_to_merge_queue` event on the timeline before waiting — a
+   watch keyed on `auto_merge_enabled` alone can wait on a PR that never
+   enters. That add must be the newest queue event on the timeline and
+   newer than the head's push: an ejection leaves the earlier add in
+   place, so a re-armed PR reads as enrolled on a stale event. Disarm a
+   wrongly armed head with `gh pr merge <M> --disable-auto`
+   and read `autoMergeRequest` back to null, then push the fix, re-approve
+   on the new head and re-arm. Confirm
    the group run exists through the raw API, not `gh run list --event
    merge_queue`, which can answer `[]` while the run is live: list
    `gh api "repos/<o>/<r>/actions/runs?per_page=10"` and filter on

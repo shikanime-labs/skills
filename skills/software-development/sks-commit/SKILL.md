@@ -3,7 +3,7 @@ name: sks-commit
 description:
   "Use when committing in a target-org repo: plain-English imperative titles
   and repo-enforced hooks such as gitlint or DCO win."
-version: 0.5.5
+version: 0.5.6
 author: Automata
 license: Apache-2.0
 metadata:
@@ -264,6 +264,20 @@ commit only.
   describe; push the signed commit with `jj git push -b <bookmark>` — a
   plain `jj git push` prints "Nothing changed" because the bookmark ref
   already points at the signed commit.
+
+- **A sign or describe after the first push rewrites the commit the remote
+  bookmark already names, and `jj git push` refuses the non-forward move.**
+  `--allow-backwards` belongs to the bookmark, never the push (`jj git push`
+  rejects it). Read where the local bookmark points: when it already
+  sits on the rewrite, a plain `jj git push -b <bookmark>` moves the
+  remote sideways; only a bookmark still naming the old commit takes
+  `jj bookmark set <bookmark> --allow-backwards -r <rewrite>` first.
+  Re-run the message gate on a rewritten description before that push,
+  then read the remote ref
+  (`git ls-remote <repo>.git refs/heads/<bookmark>`): a filtered push
+  output that reads like a refusal can follow a push that landed, and a
+  refused push leaves the old sha there — the rewrite is the PR head only
+  when the remote ref equals it.
 
 - **`git cherry-pick` inside a jj workspace puts the picked commit under `@`.**
   jj snapshots it as the parent of the working copy, so `jj describe -r @` /

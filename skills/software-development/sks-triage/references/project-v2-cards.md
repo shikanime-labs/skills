@@ -91,11 +91,18 @@ is a plain reported no-op, never a pipeline-blocker flag.
 ## Board inventories (shikanime orgs)
 
 The shikanime-labs boards — Automata (project 5), Nishir (project 4) —
-carry no Priority/Effort card fields — their only single-selects are
-Status and Queue — so the card-mirror step is always a reported no-op
-there. Still resolve `gh project field-list <N> --owner <ORG> --format
-json` live to prove it, then report "board has no mirrorable fields"
-instead of hunting for option ids that do not exist. In that output
+carried only Status and Queue until 2026-12-16; both now also carry
+Priority (P0/P1/P2) and Size (XS/S/M/L/XL), so the card-mirror step is
+live there. Resolve the board's inventory live (`gh project field-list
+<N> --owner <ORG> --format json`, or the `node(id:"PVT_…")` query below)
+on every sweep — a stale "no mirrorable fields" note nearly skipped a
+real card gap. Mapping read off the skills cards: org Priority Medium or
+Low → P2; org Effort Low → S — follow the same-pair sibling on the same
+board when one exists; any other pair with no sibling stays empty and is
+reported as underivable, never mapped by analogy. Option ids there come
+back as raw hex database ids — inline them in the mutation's
+`singleSelectOptionId` string; a `-F` variable fails the ID! check. In
+that output
 `.fields[].type` is only ever `ProjectV2Field` or
 `ProjectV2SingleSelectField` — a `select(.type==...)` with an invented
 name (e.g. `ProjectSingleSelect`) prints nothing and reads as "no

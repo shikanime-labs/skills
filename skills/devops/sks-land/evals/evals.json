@@ -29,7 +29,10 @@
         "Body closes the linked issue deliberately",
         "Body rechecks mergeable and mergeStateStatus on stacked links before and after landing",
         "Body: 'read `references/drop-reopen.md` before acting on either'",
-        "A 'references/drop-reopen.md' file exists and carries both procedures: reading the linked issue's LIVE close state first on a drop, and restoring the branch at the exact closed sha on a reopen"
+        "A 'references/drop-reopen.md' file exists and carries both procedures: reading the linked issue's LIVE close state first on a drop, and restoring the branch at the exact closed sha on a reopen",
+        "Body gates on a rollup over every check-run on the head — none running, none failed — never a name-filtered subset",
+        "Body treats only an `added_to_merge_queue` timeline event as enrollment, because arming is accepted on a red head",
+        "A 'references/shikanime.md' file exists and carries: 'list is not green' 'That add must be the newest queue event' 'newer than the head'"
       ]
     },
     {

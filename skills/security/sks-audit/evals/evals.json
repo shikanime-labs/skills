@@ -69,7 +69,8 @@
         "Body routes Alertmanager alerts to `references/alertmanager.md`",
         "Body routes Flux readiness to `references/flux.md`",
         "Body routes source-code security audit to `references/code-security.md`",
-        "Body routes CI failures to `references/ci-failures.md`"
+        "Body routes CI failures to `references/ci-failures.md`",
+        "A 'references/monitoring-reads.md' file exists and carries: 'takes its URL directly after' 'written between them' 'fails client-side' 'arguments may not be passed when --raw is specified' 'after the URL'"
       ]
     }
   ],

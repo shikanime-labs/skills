@@ -108,6 +108,8 @@ and confirming the new content landed.
   repo checkout when the catalog moves.
   Match each profile's existing layout when copying: flat `skills/<name>/` or
   nested `skills/<category>/<name>/`, whichever the profile already uses.
+  Count presence against both layouts as well — a check that looks only at
+  the flat path reads a profile that keeps one skill nested as a skill short.
 - **Install-if-missing scopes profiles, never skills.** A profile whose
   `skills/` holds only bundled category dirs ships no catalog copies by
   design (the reviewer profile); a sync loop that copies every unshipped
@@ -138,6 +140,10 @@ and confirming the new content landed.
   candidate tree, diff the stash's added lines against it — a resolution
   that kept main's compressed sentence can drop a clause the draft
   carried, and a clause found after the merge costs a second PR.
+  Read the WIP from a patch saved at first sight, never from the live
+  tree after the wait: a sibling session may have overwritten it, and a
+  classification that finds nothing then proves only that the text left
+  the tree, not that it landed.
   The diff is wrap-sensitive: a miss whose 8-word windows all appear in
   the landed text is a rewrap, not a loss.
 - **`hermes skills update` over a git-mirror skills home** dies with

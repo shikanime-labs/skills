@@ -52,7 +52,8 @@
         "Body permits ledger ticks only from verified diff/check evidence and strikes impossible criteria with a comment instead of dropping them",
         "Body leaves the ledger untouched when blocked and reports closure candidates during a sweep instead of closing",
         "Close discipline per references/issue-sweep.md: 'close \u003cN\u003e', 'Measure the claim live before closing', 'Close with a criteria table', 'manufacture a grouping', 'actionable'.",
-        "Body reads the queue window 'sorted chronologically'"
+        "Body reads the queue window 'sorted chronologically'",
+        "Body links through the issue-side `addCloseIssueReferences` input (`issueId` + `pullRequestIds`, selecting `clientMutationId`) and, when the PR is already merged, finishes with the closing planning status because the link alone leaves the issue open"
       ]
     },
     {
@@ -130,6 +131,19 @@
         "Body carries the recategorize rules (RFC/design → Ideas, threads → General, questions → Q\u0026A) via updateDiscussion and closes with closeDiscussion after a rationale comment, never silently",
         "Body marks a Q\u0026A answer with markDiscussionCommentAsAnswer",
         "Body routes a converged discussion to sks-issue rather than solving in the thread"
+      ]
+    },
+    {
+      "id": 11,
+      "expected_output": "Repo-scope triage reads each open item's board card through projectItems, finds the board's Priority and Size fields live, and mirrors the org issue fields onto an empty card with a read-back.",
+      "files": [],
+      "prompt": "Triage shikanime-labs/skills: an open Task issue sits on the Automata board with Priority and Size empty while its org Priority is Medium and Effort is Low.",
+      "assertions": [
+        "Body reads the card through projectItems on the issue node and resolves the board's field inventory live, never assuming a shikanime-labs board carries no mirrorable fields",
+        "Body mirrors org Priority and Effort onto the empty card fields following the same-pair sibling (Medium or Low to P2, Effort Low to S)",
+        "Mapping: any other pair with no sibling stays empty and is reported as underivable, never mapped by analogy",
+        "Body inlines the option id into singleSelectOptionId in the mutation string rather than passing a hex id as a -F variable",
+        "Body reads the option names back from the card and reports kept rows for fields already set"
       ]
     }
   ],

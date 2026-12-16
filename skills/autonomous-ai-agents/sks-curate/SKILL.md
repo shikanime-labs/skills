@@ -4,7 +4,7 @@ description:
   "Use when updating, improving, compressing, or token-optimizing a skill or
   profile in a skills catalog: rework the body, tighten it, refresh evals,
   and keep it loadable."
-version: 0.5.1
+version: 0.5.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -150,6 +150,9 @@ for the ledger toolset.
    `references/<file>.md` body grades against THAT file, not `SKILL.md` —
    probe old and new on the touched surface and confirm the assertion is
    false on the old surface (discriminative), not merely true on the new.
+   A discriminative assertion proves the text is new, not true: a command
+   the curator distilled is a probeable claim — check each one against the
+   binary (`<cmd> --help`, a dry-run) before it ships.
 5. Validate. JSON-parse both manifests touched, run the evals assertions,
    and wrap markdown at 80 columns (MD013). Prefer `nix develop -c nix fmt`
    (full formatter set); a bare `nix fmt` outside the devenv skips
@@ -213,6 +216,11 @@ naming the ceiling and the upgrade path.
   and ordered: an earlier rename rewrites the very lines a later anchor
   quotes verbatim, so anchors either target post-rename text or the script
   stops mid-run with half the edits applied.
+  Start it with `set -e` and anchor each insert on one physical line the
+  formatter cannot rewrap (a key line, a bullet's closing words), asserting
+  exactly one match: an anchor whose sentence the 80-column wrap split
+  matches zero, and without `set -e` the aborted insert is skipped silently
+  and the commit ships without it.
 - **Running python in the catalog writes `__pycache__` into the tree**, and
   jj snapshot-tracks the `.pyc` as an added file. Run snippets with
   `PYTHONDONTWRITEBYTECODE=1`, or delete the `__pycache__` and re-read

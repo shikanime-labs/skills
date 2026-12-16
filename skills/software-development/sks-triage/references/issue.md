@@ -395,10 +395,12 @@ though the prose cites it. Add only when the PR plausibly delivers the
 whole issue; a "Related" mention or a partial-scope PR stays unlinked (a
 close-link on a partial fix misstates reality).
 
-**Adding a close-link to an already-merged PR closes the issue the
-moment the write lands** — the write is a close action, not a metadata
-fill: when any criterion stays open (an unticked or pending-decision
-box), skip the link and report the deliberate skip with its reason.
+**A close-link is a close action, not a metadata fill** — the linked PR
+closes the issue when it merges into the default branch; a PR already
+merged at link time closes nothing, and the issue then closes only when
+its status is set to `Done`. When any criterion stays open (an unticked
+or pending-decision box), skip the link and report the deliberate skip
+with its reason.
 
 **The timeline `connected` event IS the Development link** — unlike
 `cross-referenced` (a mention), a `connected` event carries the linked
