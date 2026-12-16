@@ -96,3 +96,25 @@ and confirming the new content landed.
   directory hash) before each `cp -r`; copying unconditionally on a
   no-change run manufactures a false-positive deliverable — the resync
   report then cites a sync that changed nothing.
+- **Catalog-skill distribution profiles ship no skills.** A distribution
+  installed from `profiles/<name>/` refreshes only SOUL/config/cron on
+  update; catalog skills reach profile homes as flat manual copies under
+  `skills/<name>/` (or `skills/<category>/<name>/`), which
+  `hermes profile update` never touches — diff-first rsync them from the
+  repo checkout when the catalog moves.
+- **A failed `--force` install leaves a half-provisioned profile shell**
+  (empty `home/`, `memories/`, `cron/` next to distribution files) that
+  blocks re-install and `update` alike with contradictory errors. Remove
+  the shell dir, `hermes profile create <name>`, then `install --force`
+  to record the source.
+- **Consumer-catalog WIP vs the resync.** If `~/.hermes/skills` (or any
+  git-based checkout) carries uncommitted work, `git stash push` before
+  detaching to `origin/main`, `git stash pop` after, then classify per
+  file: take `main`'s side when the stash side is exactly the mirror
+  content a just-landed PR consolidated (main is then a superset), keep
+  the stash side for unrelated sibling WIP that applied cleanly. Verify
+  the superset claim instead of trusting it — grep the stash-only lines
+  against the landed tree; a phrase that exists in neither is a sibling
+  learning added after the consolidation copy and must be recovered in a
+  follow-up PR. Classification detail:
+  `sks-land` `references/shikanime.md` (skill-repo deploy step).

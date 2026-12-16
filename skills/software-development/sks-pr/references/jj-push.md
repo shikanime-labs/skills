@@ -5,10 +5,16 @@ squash): the bookmark reset that makes the push move, and the guards that
 stop a rewrite from clobbering another session's work. The isolation gate
 and the conflict check stay in `SKILL.md` step 2.
 
-- Any rewrite of an already-pushed commit (rebase, `jj describe`, squash)
-  leaves the bookmark on the OLD commit; a bare `jj git push -b <branch>`
-  then reports `Nothing changed` while the PR head stays stale. Always
-  `jj bookmark set <branch> --allow-backwards -r @` before the push, then
+- After any rewrite of an already-pushed commit (rebase, `jj describe`,
+  `jj sign`, squash), read where the bookmark points before pushing:
+  `jj bookmark list` next to `jj log -r '@ | @-'`. When the bookmark
+  already sits on the rewritten commit, a plain `jj git push --bookmark
+  <branch>` is correct and prints `move sideways from <old> to <new>` —
+  `jj git push` has NO `--force` and NO `--allow-backwards`; both are
+  rejected as unexpected arguments and leave the remote on the stale head.
+  Only when the bookmark still names the OLD commit does it need
+  `jj bookmark set <branch> --allow-backwards -r @` first (the
+  `--allow-backwards` belongs to `bookmark set`, never to the push). Then
   read the remote head back through the API, not `git ls-remote` (a
   jj-native clone has no git remote).
 - Before the amend, confirm the live PR head still equals the commit you

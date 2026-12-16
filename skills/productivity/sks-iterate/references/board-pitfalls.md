@@ -200,3 +200,10 @@ write, or board read misbehaves mid-loop.
   it ticked. Criteria the decision adds are proposed to the operator, not
   authored. Do not widen into other boxes, and never tick a box on the
   strength of a decision — ticks come from live reads.
+- **ProjectV2 field writes have per-argument GraphQL types.**
+  `updateProjectV2ItemFieldValue` takes `singleSelectOptionId` as
+  `String!` — declaring the variable `ID!` fails `Type mismatch on
+  variable $o and argument singleSelectOptionId (ID! / String)` and no
+  write applies. Read option ids live from the field
+  (`node(id:<fieldId>){... on ProjectV2SingleSelectField{options{id name}}}`),
+  then read the option NAME back after the write — never the exit code.

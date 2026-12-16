@@ -116,7 +116,12 @@ working, not a reason to reach for a bypass.
 
 **Gate 4 — Conversations reconciled.** Every inline thread resolved
 (`sks-converge`'s output). If not run, do so now; if it already reported all
-reconciled, skip.
+reconciled, skip. Resolve on evidence, not on the finding's badge or file: a
+bot thread can read a stale snapshot — a file the head no longer carries, or
+a config table from the branch's pre-rebase base — so probe the named file
+in the PR head's tree against current `main` before editing; when they
+disagree and current `main` is what the squash lands onto, post the probe
+as a thread reply and resolve instead of changing correct files.
 
 **Gate 5 — `sks-commit` + `sks-pr` conventions (verified, never eyeballed).**
 Commit subject is plain-English imperative (no `fix:`/`feat:`/`chore:`
@@ -428,6 +433,21 @@ default squash body.
   (GraphQL) — `autoMergeRequest` reads null once enrolled and that is
   normal. The queue build adds its own minutes: poll
   `mergeQueueEntry.state`.
+- A merge-queue ejection on a docs-only change means the HEAD's tree, not
+  the diff: CI lints every file in the checkout, so scratch files swept
+  into the commit fail a tree-walking linter (its options list names every
+  file it checks — grep it for paths outside the unit's scope) and
+  `removed_from_merge_queue` fires while the intended files are clean.
+  Never re-arm on the same head: read `git show --stat HEAD`, strip the
+  foreign paths, and re-run every gate on the new head (the sweep rule
+  itself lives in sks-dev `references/git-commit-pitfalls.md`).
+- Resolving a review thread takes the thread's GraphQL node id
+  (`PRRT_...`), not a REST id, and the mutations have exact types:
+  `mutation{resolveReviewThread(input:{threadId:"PRRT_..."}){thread{isResolved}}}`
+  with the id inlined as a string literal; the pre-resolve reply is
+  `addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:$t,body:$p})`
+  with `$t:ID!` and `$p:String!` — `$p:ID!` fails `Type mismatch on
+  variable $p and argument body (ID! / String!)` and posts nothing.
 
 ## An approval on the head that does not clear `REVIEW_REQUIRED`
 

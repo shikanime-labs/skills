@@ -70,8 +70,12 @@ threads blocks `required_review_thread_resolution` exactly like a
 `CHANGES_REQUESTED` one. A thread landing after triage is the normal
 case: on `land`, read `.../pulls/<M>/reviews` and `reviewThreads` first;
 new unresolved threads → `sks-converge/references/pr-resolve.md` Gate 4,
-fix, re-push, re-run CI, THEN approve and
-merge. Never merge on a green that names a head older than the live one.
+fix, re-push, re-run CI, THEN approve and merge — never on a green that
+names a head older than the live one.
+
+Treat a bot thread that names a command or tool behavior as a probeable
+claim, not noise: run its probe locally before addressing or discarding
+it. The probe result edits the doctrine; no defense goes into the reply.
 
 Gate amendments: Gate 1 is a write — but a repo whose merged history is
 bare of PR metadata is vacuous, and a bare PR on a triaged
@@ -80,8 +84,17 @@ the ISSUE body; boxes decidable only after the deploy are post-merge
 by construction — land unchecked, write the scoping down as an issue
 comment BEFORE the merge: it names each box, why it is undecidable
 pre-merge, and that it discharges from deployed-host evidence. An
-unscoped unchecked ledger reads as an unmet gate,
-and a sibling automation may close the issue on the merge notification.
+unscoped unchecked ledger reads as an unmet gate, and a sibling
+automation may close the issue on the merge notification.
+
+A box phrased "green in CI on the branch head" can be structurally
+undecidable when the repo skips that CI path on PR heads: prove what
+CI ran with `gh run list --commit <head>`, and check store
+realizability (`nix path-info`, the ghcr tags list) before claiming
+"built" — eval and flake-check are not builds. Scope such a box to the
+merge-group or post-merge Release build in the scoping comment instead
+of checking it.
+
 Gate 3: `gh auth status` before any identity switch; a
 `maintain`-only bot has no `--admin` path. Gate 4: repo-wide removal
 claims are not evidence — grep the FULL tree at the head SHA and

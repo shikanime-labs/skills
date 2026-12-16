@@ -64,9 +64,10 @@ the first branch or push of a unit.
   with `number,headRefName,isDraft,updatedAt` and read the one body you
   need by `gh api repos/<o>/<r>/pulls/<N>`.
 
-- **`gh pr view --json` has no `merged` field.** It is `mergedAt` (and
-  REST `pulls/<N>` has `merged`); the field list is in the error, read it
-  once.
+- **`gh view --json` field names are not the REST names.** `gh pr view` has
+  no `merged` (it is `mergedAt`; REST `pulls/<N>` has `merged`), and
+  `gh issue view` has no `type` (it is `issueType`, an object with `name`).
+  The available-field list is printed in the error, read it once.
 
 - **A CI wait loop's own regex is not a verdict — the state string is.**
   Counting `pass` lines as "pending" prints `PENDING=9` beside a green

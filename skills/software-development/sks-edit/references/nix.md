@@ -421,6 +421,26 @@ For a single-file edit in a repo that is all-Nix (e.g. a profile module),
    files treefmt visited, not bytes it altered — a tree that was already
    clean prints the same line.
 
+**A probe that prints nothing has not run.** Empty output, an error line, and
+a genuine `<UNSET>` are indistinguishable in a transcript, and a failed
+probe reads exactly like a negative result. Three shapes fail silently:
+
+- Resolve the binary by absolute path before `env -i`: an HM-profile
+  `nu` lives on `PATH` only through the profile symlink, and stripping
+  `PATH` makes the probe fail with `No such file or directory`, not with
+  the value you wanted.
+- Print a positive sentinel on the unset branch instead of relying on
+  emptiness — `$env.X? | is-empty` then `print "<UNSET>"`; the `//`
+  fallback operator rejects a string operand on recent nushell and the
+  whole expression dies.
+- Test the probe expression on its own before composing it into the real
+  run: a syntax error inside the probe indicts the probe, not the config.
+
+Never discard a probe's stderr while establishing a fact. A missing binary
+and an unset variable produce the same empty stdout, and `2>/dev/null`
+promotes the first into the second. Keep stderr, read the exit code, and
+require a printed value on every branch before the result counts.
+
 ## 2. Sorting, fusion, and the fold
 
 **Every attrset in a `.nix` file is key-sorted, and dotted assignments
@@ -504,6 +524,34 @@ For a single-file edit in a repo that is all-Nix (e.g. a profile module),
 
    Identical drvPaths prove value-identity tree-wide, including records no
    attribute probe was written to cover.
+
+### Silencing a stateVersion advisory
+
+Home-manager warns when an option's default is about to flip at a newer
+`stateVersion`. The warning describes a BEHAVIOR change, so silencing it
+is a real config change, not a warning-only edit — prove it as one.
+
+1. Read the option in the pinned input at the locked rev and state what
+   the non-default value turns on. The default-flip path is the risk:
+   `programs.nushell.loadSessionVariables = true` makes HM manage
+   `env.nu` and source `hm-session-vars.nu`.
+2. Enumerate every context the change reaches, not the one that prompted
+   it. Ask who INHERITS a value the change now overwrites. The HM loader
+   skips only when `__HM_SESS_VARS_SOURCED` is set and its changed-set is
+   "new or different", so an inherited value that differs is replaced —
+   a remote `ssh -A host <shell>` runs as a non-login shell, the guard is
+   unset, and a forwarded `SSH_AUTH_SOCK` is clobbered by the user's
+   session-variable socket.
+3. Grep the tree for every launcher of the thing being changed. If every
+   launcher already runs under a login shell, the option adds nothing and
+   the advisory should stay. A truthful warning is cheaper than a silent
+   regression; say so in the PR body and let the title name what was
+   actually silenced.
+4. Treat a review-bot finding that names an inherited-value overwrite as
+   confirmed until a counterfactual disproves it. Reproduce it with the
+   inherited value set, the generated config sourced, and a positive
+   sentinel on each branch. A finding that reproduces is a regression the
+   diff introduced: remove the line rather than narrowing it.
 
 ## 3. let bindings and overrides
 

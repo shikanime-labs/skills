@@ -6,6 +6,9 @@
       "files": [],
       "prompt": "Sweep shikanime-labs/skills and assign whatever metadata is missing on open issues and PRs.",
       "assertions": [
+        "Body: on a unit with no sibling citation, calibrate against recently 'MERGED' items in the repo instead",
+        "Body: an operator root-cause 're-classification' is itself moved evidence — trail comment first, then close 'not_planned'",
+        "Body: a planning-status chip is not a card field — confirm board membership through the issue node's 'projectItems' probe",
         "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
         "Body enumerates open issues and PRs with one paginated gh api call per repo",
         "Body computes missing classes against what the repo supports (types, fields)",

@@ -157,12 +157,22 @@ manual PUT is the fire path.
   `Permission denied` on the first run. Always `chmod +x` in the SAME launch
   command (`chmod +x <script> && exec <script>`) — chmod before exec is
   atomic at launch and re-runs stay idempotent.
+- Arm a watcher with `heartbeat` (≥60) alone: it implies the completion
+  notification, so one knob gives liveness ticks AND a truthful exit
+  notification — no separate notify flag needed. Keep the loop's final
+  state line in the output so the completion text carries the verdict.
 - Two watchers one merge apart: a small CI-gate watcher (poll PR `merged`,
   approval count, run `{status,conclusion}`; fire the sha-pinned squash PUT)
   and a post-merge comin rollout watcher (SSH `comin status` on each CP for
   the merge sha + `Deployment succeeded`, then the live read-back). Fire the
   second ONLY after the first reports merged — a rollout watcher that starts
   before the merge burns its window on the pre-merge tip.
+- Anchor a watcher's state comparison on the FULL field value or an explicit
+  prefix glob (`case "$v" in 27.05.*)`), never a bare-suffix equality
+  (`[ "$v" = 1722c66 ]`): the watched field carries more than the suffix
+  (version prefix, arch tag), the test never matches, and the watcher
+  degrades into a timeout-only loop that declares convergence it never
+  observed.
 - Never wrap a background watcher as `cmd; echo "EXIT=$?"` — the process exit
   code the completion notification reports is the trailing echo's (always 0),
   so a watcher that died mid-run (rate-limit 403, killed watch) is announced as
