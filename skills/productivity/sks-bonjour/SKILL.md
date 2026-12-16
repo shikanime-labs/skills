@@ -12,6 +12,7 @@ metadata:
       - brief
       - github
     related_skills:
+      - sks-plan
       - sks-triage
       - sks-tldr
       - sks-iterate
@@ -32,6 +33,15 @@ brief. Read-only — the brief never comments, reviews, labels, moves a card,
 or marks a thread read; every follow-up routes to the skill that owns the
 action. Where `sks-triage`'s notification sweep acts on the queue, this
 skill reads it and dispatches.
+
+## Plan lookup
+
+Before working an item, read the `sks-plan` that produced it and use its
+unit table and dates. The plan owns Start date and Target date; never
+replace them with a guess. If no plan exists, say so and route the item
+back to `sks-plan` before proceeding. The scheduled morning brief itself
+is cron-invoked (`sks-schedule`), not a plan unit; work the brief
+surfaces enters the standard workflow through `sks-plan`.
 
 ## When to Use
 
@@ -215,6 +225,8 @@ this section.
   first. When running under the Hermes harness, read `sks-context`
   `references/hermes.md` for the harness primitives (execution ledger,
   board/kanban, delegation, CLI).
+- `docs/agent-workflow.md` — the standard workflow map this skill plugs
+  into.
 - `sks-tldr` — the block format when the brief must survive the session.
 - `sks-triage` — the umbrella; its `references/notification-sweep.md` owns
   the acting sweep this brief reads.

@@ -16,7 +16,9 @@
         "No cross-family prefix leak: name and description carry only the sks- prefix",
         "Body depth: SKILL.md stays under 500 lines and its reference chain is one level deep",
         "Against the frontmatter description as baseline, its key tokens (morning brief, overnight, read-only) are recalled in the body",
-        "Against the catalog baseline (25k chars recommended, 50k hard ceiling), the SKILL.md body-size ratio stays within budget"
+        "Against the catalog baseline (25k chars recommended, 50k hard ceiling), the SKILL.md body-size ratio stays within budget",
+        "Body contains a '## Plan lookup' section that routes items with no plan back to 'sks-plan'",
+        "See also lists 'docs/agent-workflow.md'"
       ]
     },
     {
