@@ -393,6 +393,15 @@ While a follow-up branch is still OPEN, fold new direction into it in place
 of stacking a third branch; only a MERGED PR with dropped content forces
 the fresh-branch recovery above.
 
+## Workspace forget mechanics (jj)
+
+`jj workspace forget` takes the workspace _name_ from `jj workspace list`,
+not the path — strip the trailing `:` the list prints, or the forget
+silently no-ops. After forgetting, a `jj git fetch` abandons the local-only
+commit and leaves the bookmark `(deleted)`; `jj bookmark forget <branch>`
+clears it. Then remove the workspace directory — the registration and the
+directory go together, or the directory litters the scratch surface.
+
 ## Rebuilding a PR branch onto a moved main
 
 When main advanced under a stacked branch and the rebase fights (a

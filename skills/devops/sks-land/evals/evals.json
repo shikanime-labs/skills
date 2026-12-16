@@ -17,7 +17,9 @@
         "Body contains at least one '##' heading",
         "Body lands a PR only after sks-converge reconciled it",
         "Body closes the linked issue deliberately",
-        "Body rechecks mergeable and mergeStateStatus on stacked links before and after landing"
+        "Body rechecks mergeable and mergeStateStatus on stacked links before and after landing",
+        "Body: 'read `references/drop-reopen.md` before acting on either'",
+        "A 'references/drop-reopen.md' file exists and carries both procedures: reading the linked issue's LIVE close state first on a drop, and restoring the branch at the exact closed sha on a reopen"
       ]
     },
     {
