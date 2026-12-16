@@ -17,6 +17,8 @@ metadata:
       - hypothesis
       - typescript
     related_skills:
+      - sks-plan
+      - sks-iterate
       - sks-doc
       - sks-review
       - sks-async
@@ -39,6 +41,13 @@ skill consolidates the debugging practice — the four-phase root-cause
 cycle, isolated repro, and component-attribution fan-out — into a single
 critical method, and flags where each step is commonly misapplied.
 
+## Plan lookup
+
+Before investigating an item, read the `sks-plan` that produced it and
+use its unit table and dates. The plan owns Start date and Target date;
+never replace them with a guess. If no plan exists, say so and route the
+item back to `sks-plan` before proceeding.
+
 ## When to Use
 
 - A test fails, build breaks, prod misbehaves, or behavior is unexpected.
@@ -55,8 +64,10 @@ THIS SKILL RESEARCHES AND PROPOSES. IT NEVER APPLIES A FIX.
 The deliverable is a root-cause finding plus a proposed solution, recorded in
 the linked issue's comments (issue-first). Containment that stops active damage
 is a separate, explicitly-labeled act owned by the fix skills — never folded
-silently into an investigation. Hand off the change to `sks-issue` /
-`sks-dev` / `sks-pr` once the proposal is approved.
+silently into an investigation. Once the proposal is approved, hand the
+fix to the standard workflow: `sks-plan` cuts it as a unit, `sks-iterate`
+picks the board card, and `sks-dev` applies it as a reviewed change — never
+straight to a fix branch from the investigation.
 
 ## The cycle is a fiction you keep anyway
 
@@ -237,8 +248,10 @@ echo "investigation complete: root cause + hypothesis + proposed fix" \
 - `sks-gist` — publish a verified probe script or recovery sequence for reuse
   instead of letting it die in the transcript.
 - `sks-tldr` — the end-of-loop block the finding and proposal fill.
-- `sks-issue` / `sks-dev` / `sks-pr` — receive the proposed solution
-  and apply it as a reviewed change.
+- `sks-plan` / `sks-iterate` / `sks-dev` — the standard workflow an
+  approved proposal enters: planned as a unit, picked from the board,
+  applied as a reviewed change.
+- `docs/agent-workflow.md` — the family map the handoff plugs into.
 
 ## Execution ledger
 

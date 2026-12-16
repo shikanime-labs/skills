@@ -13,7 +13,10 @@
         "Body contains a '## Two lanes' section proving a dependency bump with 'the repo's CI on the exact head' and a runtime version only by reading the system",
         "Body states a one-line diff is 'lane B' when a running system consumes the version",
         "Body opens the tracking issue before the PR and puts the post-merge running-state checks in its ledger",
-        "Body requires the rollback target before the change is applied"
+        "Body requires the rollback target before the change is applied",
+        "Body contains a '## Plan lookup' section that routes items with no plan back to 'sks-plan'",
+        "Body Cadence routes maintenance units through the standard workflow via 'sks-plan' and 'sks-iterate'",
+        "See also lists 'docs/agent-workflow.md'"
       ]
     },
     {

@@ -13,6 +13,8 @@ metadata:
       - jj
       - workflow
     related_skills:
+      - sks-plan
+      - sks-iterate
       - sks-review
       - sks-async
       - sks-delegate
@@ -49,7 +51,8 @@ route the item back to `sks-plan` before proceeding.
 
 - "Start working on a repo of the org" — end-to-end dev loop from discussion
   to landing.
-- "Push to origin and land this PR" — landing path (branch protection, stack).
+- "Push to origin and land this PR" — landing path per `sks-land`
+  (branch protection, stack).
 - "Recheck a stacked PR before landing it" — re-read every link's live merge
   state; rebase a conflicting link onto the new base.
 - "Isolate this one unit in a clean workspace" — `sks-delegate` (concurrent WIP
@@ -92,7 +95,7 @@ picks the coordination tool for the unit you already have.
 | 4   | Commit (plain-English + org trailer)         | `sks-commit`         | **commit shape**      |
 | 5   | Adversarial code review                      | `sks-review`      | **review gate**       |
 | 6   | PR: ensure issue → open → triage             | `sks-pr`    | —                     |
-| 7   | Land (`gh pr merge --squash`)                | this / `sks-land`    | **branch protection** |
+| 7   | Land (`gh pr merge --squash`)                | `sks-land`           | **branch protection** |
 | 8   | Close issue deliberately (N of N)            | `sks-issue`          | **ledger discharged** |
 
 Never skip triage (ledger unsettled), review, or the draft→ready flip
@@ -390,6 +393,10 @@ Then verify the card matches reality per
   first. When running under the Hermes harness, read `sks-context`
   `references/hermes.md` for the harness primitives (execution ledger,
   board/kanban, delegation, CLI).
+- `docs/agent-workflow.md` — the standard workflow map and coordination
+  ladder this loop plugs into.
+- `sks-plan` / `sks-iterate` — the plan plane and the loop that hands this
+  skill its units.
 - `sks-issue` / `sks-pr` — the issue and PR sides. `sks-commit` — the
   commit envelope.
 - `sks-delegate` — isolation. `sks-async` — stacked PRs. `sks-swarm` —

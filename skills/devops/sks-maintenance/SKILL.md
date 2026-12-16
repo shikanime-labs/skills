@@ -16,6 +16,8 @@ metadata:
       - nix
       - validation
     related_skills:
+      - sks-plan
+      - sks-iterate
       - sks-issue
       - sks-pr
       - sks-land
@@ -42,6 +44,15 @@ landing dependency PRs — the renovate pass, ecosystem by ecosystem, plus
 this fleet's landing mechanics, known red classes, and gh CLI quirks.
 `references/flake-input-bump.md` covers deploying a merged fix that lives
 in a repo pinned as a flake input.
+
+## Plan lookup
+
+Before working an item, read the `sks-plan` that produced it and use its
+unit table and dates. The plan owns Start date and Target date; never
+replace them with a guess. If no plan exists, say so and route the item
+back to `sks-plan` before proceeding. The dependency sweep over
+already-open renovate PRs is the one exception: it runs under standing
+authorization and reports per PR, it does not open new units.
 
 ## When to Use
 
@@ -194,9 +205,12 @@ ledger toolset.
 
 ## Cadence
 
-- Dependency sweeps run under standing authorization (green, and
-  `references/renovate.md`); runtime upgrades are deliberate, sequential, and
-  one component per train, issue, and ledger.
+- Maintenance units enter through the standard workflow
+  (`docs/agent-workflow.md`): `sks-plan` cuts the unit, the board card is
+  picked up by `sks-iterate`, and this skill runs it. Dependency sweeps
+  over already-open renovate PRs keep their standing authorization (green
+  on the exact head, `references/renovate.md`); runtime upgrades are
+  deliberate, sequential, and one component per train, issue, and ledger.
 - Priority by blast radius: control plane > data > workloads > tooling.
 - Before escalating a chronic red as a new summary issue, check the
   chronic-red trackers in `references/renovate.md`.
@@ -255,6 +269,10 @@ section.
   first. When running under the Hermes harness, read `sks-context`
   `references/hermes.md` for the harness primitives (execution ledger,
   board/kanban, delegation, CLI).
+- `docs/agent-workflow.md` — the standard workflow map this skill plugs
+  into.
+- `sks-plan` / `sks-iterate` — the plan plane and the loop that picks
+  maintenance units off the board.
 - `references/renovate.md` — the dependency pass, fleet landing
   mechanics, gh CLI quirks, known red classes, chronic-red trackers.
 - `references/flake-input-bump.md` — deploy a merged fix through a
