@@ -3,7 +3,7 @@ name: sks-land
 description:
   Use when landing a target-org PR after reconciliation by sks-converge and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.9.4
+version: 0.9.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -73,6 +73,11 @@ new unresolved threads → `sks-converge/references/pr-resolve.md` Gate 4,
 fix, re-push, re-run CI, THEN approve and merge — never on a green that
 names a head older than the live one.
 
+That green is a rollup over every check-run on the head — none queued or
+running, none failed — never a name-filtered subset: the jobs that decide
+it carry generated names (`nix / Checks (<arch>)`), and a filter built
+from job words can match only the wrapper while those are red.
+
 Treat a bot thread that names a command or tool behavior as a probeable
 claim, not noise: run its probe locally before addressing or discarding
 it: tool precedence and flags shift across versions, so even a distilled
@@ -125,7 +130,9 @@ queue is the only lane onto `main`. Run gates 1–5 unchanged, then arm
 auto-merge bound to the head, wait for the queue's `merge_group` build, and
 read the landed sha once the PR reports merged. A red `merge_group` run is
 an ejection to triage, not a failed merge. The shikanime-labs queue repos
-and the call: `references/shikanime.md`.
+and the call: `references/shikanime.md`. Arming is accepted on a head that
+is still red, so the arm proves no gate: only an `added_to_merge_queue`
+event on the timeline is the enrollment.
 
 A PR can already sit IN the queue when the landing starts — the operator
 or a sibling session armed it. Before pushing or re-arming, read the

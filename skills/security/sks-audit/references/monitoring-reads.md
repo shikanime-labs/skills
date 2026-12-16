@@ -9,6 +9,13 @@ vantage — never retry-loop.
 - vmselect `:8481` through `kubectl get --raw` proxy (both `svc` and `pod`
   forms, `http:` prefix or not) returns `Error from server (BadRequest)`
   on this fleet's API server — do not burn retries on PromQL via proxy.
+- `kubectl get --raw <url>` takes its URL directly after `--raw`: a flag
+  written between them (`--raw -v=8 <url>`) fails client-side with
+  `arguments may not be passed when --raw is specified`. A flag placed
+  after the URL (`--raw <url> --request-timeout=20s`) or before `--raw`
+  parses and sends the request. Nothing is sent on the client-side error,
+  so the text is the same for every misplaced flag and names neither a
+  server nor a proxy fault.
 - Alertmanager `/api/v2/alerts` via kubectl svc-proxy is dead for automata
   since the read+debug-only role change (Dec 2026): `services/proxy` in
   monitoring-system → `Forbidden` for user

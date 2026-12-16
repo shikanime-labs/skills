@@ -16,7 +16,8 @@
         "Result is a checkpoint of the definition of done, one checkbox per item, and unchecked items carry the reason",
         "A landing loop's Result checkpoints the landing gates: CI green, head pinned, merge state read back",
         "Body reads every Reference link back before the block ships",
-        "Body keeps the References header and writes 'None.' when none"
+        "Body keeps the References header and writes 'None.' when none",
+        "Body treats a re-query script that fails on correct state as a probe bug to fix and re-run before the status word moves, never as a red verdict"
       ]
     },
     {

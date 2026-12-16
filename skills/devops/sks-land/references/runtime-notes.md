@@ -205,7 +205,9 @@ diff may be skipped: first verify the job builds an artifact the changed
 files cannot affect, then land head-bound. Poll `gh pr checks <M>` exit
 codes (0 only when every check passes), never tab-parse the table — grep
 tab escaping misreads rows, and captured totals go stale as checks appear
-mid-run.
+mid-run. Never filter those rows by check name either: a filter built from
+job words can match only the wrapper row (`Integration`) while the
+per-arch rows (`nix / Checks (<arch>)`) are red, and a red head reads green.
 
 ## Rate-limit exhaustion mid-watch
 

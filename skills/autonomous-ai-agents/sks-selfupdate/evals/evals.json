@@ -23,7 +23,9 @@
         "Body contains at least one '##' heading",
         "Body defaults to updating every skill in the catalog",
         "Body narrows to a named subset only when the user explicitly lists skills",
-        "Body includes a resync step"
+        "Body includes a resync step",
+        "Body runs `nix fmt` before the verify-revision gate because the script only parses the evals JSON while CI's treefmt enforces escapes and array indent",
+        "Body names mirror WIP that appears after acceptance in the report and offers a follow-up cycle instead of reopening the closed one on its own"
       ]
     },
     {
@@ -58,7 +60,9 @@
         "Body names hermes profile show \u003cname\u003e as the per-profile source-health check",
         "Body treats a catalog profile that is not installed as a gap to install, not a skip",
         "Body verifies the resync against the installed skill list",
-        "Body: land first, resync second — resync only after the change lands on 'main'"
+        "Body: land first, resync second — resync only after the change lands on 'main'",
+        "Body counts profile presence against both the flat and the nested layout",
+        "Body classifies mirror WIP from a patch saved at first sight, never from the live tree after the wait"
       ]
     },
     {

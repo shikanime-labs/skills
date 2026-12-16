@@ -23,7 +23,8 @@
         "Body requires a plain-English capitalized imperative title with no conventional prefix",
         "Body shows a 'jj describe' command with three -m blocks",
         "Body: a follow-up describe re-renders 'templates.commit_trailers' under the calling identity and a bare describe re-stamps a second sign-off; assemble the co-author trailer into the stdin message and push with 'jj git push -b \u003cbookmark\u003e'",
-        "Body: under the org squash-merge default the generated body regenerates the co-author block from commit authorship, the branch trailer is a coin flip, a merge queue takes no merge-time message, only an explicit body file off the queue does"
+        "Body: under the org squash-merge default the generated body regenerates the co-author block from commit authorship, the branch trailer is a coin flip, a merge queue takes no merge-time message, only an explicit body file off the queue does",
+        "Body: `--allow-backwards` belongs to the bookmark, 'never the push'; a local bookmark already on the rewrite takes a plain `jj git push -b \u003cbookmark\u003e`, a bookmark still naming the old commit takes `jj bookmark set \u003cbookmark\u003e --allow-backwards -r \u003crewrite\u003e` first; re-run the message gate on a rewritten description; the rewrite is the PR head only when the remote ref equals it"
       ]
     },
     {

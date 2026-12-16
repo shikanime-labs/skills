@@ -3,7 +3,7 @@ name: sks-selfupdate
 description:
   "Use when the whole skills catalog needs the curate, land, and resync pass:
   audit every skill, curate the defects, ship one PR, resync local Hermes agents."
-version: 0.5.3
+version: 0.5.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -118,6 +118,11 @@ under the Hermes harness, read `sks-context` for the ledger toolset.
    merge/resync alone; only the user can confirm the deployed behavior. If
    the user rejects, treat it as a reported defect and loop back to step 3
    (curate) or step 4 (re-ship), then re-deploy and re-request acceptance.
+   Acceptance closes the pass. The consumer catalog keeps receiving new
+   learning while the pass runs; WIP present at this gate rides a
+   follow-up PR before the close, and WIP that appears after it is named
+   in the report with an offer to ship it as a follow-up cycle — the user
+   decides; never reopen a closed cycle on your own.
 
 ## Resync pitfalls
 
@@ -147,6 +152,11 @@ before the push. With no arguments it takes the paths that
 with ruff, checks the Markdown files with rumdl, parses the JSON files,
 and compares `skills.json`, `package.json` and the directory tree. The
 exit code is 1 when one gate fails.
+
+Run `nix fmt` first, every cycle: the script only parses the evals JSON,
+while CI's `treefmt` check enforces the formatter's shape — it escapes
+`<` and `>` as `\u003c` and `\u003e` and re-indents arrays, so a raw
+assertion insert passes the script and lands the PR red.
 
 ## See also
 
