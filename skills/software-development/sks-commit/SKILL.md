@@ -238,23 +238,22 @@ commit only.
   invisible in `jj log` and surfaces only on the landed commit.
 
 - **Identity precedence in jj: command-line `--config` wins, then the
-  environment, then repo-local and user-level config.** A checked-out
-  repo's `~/.config/jj/repos/<repo>/config.toml` and the user-level
-  settings are outvoted by `--config` and `JJ_USER`/`JJ_EMAIL` — probed on
-  jj 0.48.0 — so a commit ends up authored by the machine default only
-  when the call carries no identity flags at all. The identity that must
-  stick rides the describe call:
-  `jj --config 'user.name="…"' --config 'user.email="…"' describe --stdin`.
-  Pin `--config 'templates.commit_trailers="format_signed_off_by_trailer(self)"'`
-  when a user-level template would stamp a trailer the repo does not
-  carry (a Gerrit `Change-Id`, a duplicated sign-off) — the template
-  renders at describe time, so it lands in the stored message and only a
-  read of the raw git object exposes it. `jj metaedit --update-author`
-  flips the author to the CONFIGURED identity; scope it to identity
-  corrections and pair it with `--update-author-timestamp` so the
-  metadata change is not a no-op. A bot-authored commit keeps its author
-  under a human signing committer by carrying the author identity on the
-  describe call while the signing key supplies the committer.
+  environment, then repo-local and user-level config.** A checked-out repo's
+  `~/.config/jj/repos/<repo>/config.toml` and the user-level settings are
+  outvoted by `--config` and `JJ_USER`/`JJ_EMAIL` — probed on jj 0.48.0 — so a
+  commit ends up authored by the machine default only when the call carries no
+  identity flags at all. The identity that must stick rides the describe call:
+  `jj --config 'user.name="…"' --config 'user.email="…"' describe --stdin`. Pin
+  `--config 'templates.commit_trailers="format_signed_off_by_trailer(self)"'`
+  when a user-level template would stamp a trailer the repo does not carry (a
+  Gerrit `Change-Id`, a duplicated sign-off) — the template renders at describe
+  time, so it lands in the stored message and only a read of the raw git object
+  exposes it. `jj metaedit --update-author` flips the author to the CONFIGURED
+  identity; scope it to identity corrections and pair it with
+  `--update-author-timestamp` so the metadata change is not a no-op. A
+  bot-authored commit keeps its author under a human signing committer by
+  carrying the author identity on the describe call while the signing key
+  supplies the committer.
 
 - **A follow-up `jj describe` re-renders `templates.commit_trailers` under
   the CALLING identity — a one-line trailer append through a bare describe

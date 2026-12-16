@@ -2,7 +2,7 @@
 name: sks-tldr
 description:
   "Use when closing a work loop with a status block, or when a body of work
-  needs a durable analytical report — migration, incident, comparison, or
+  needs a durable analytical report — migration, incident, comparison,
   architecture decision — measured from real snapshots."
 version: 0.2.2
 author: Automata

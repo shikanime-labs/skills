@@ -204,7 +204,7 @@ trunk move relocated a directory, resolved conflicts or not.
 ```bash
 jj log -r 'conflicts()' --no-graph    # empty
 jj log -r 'divergent()' --no-graph    # empty
-jj bookmark list                      # bookmarks on the rewritten revs
+jj bookmark list # bookmarks on the rewritten revs
 jj git push --remote origin -b <branch>
 ```
 
@@ -273,7 +273,7 @@ artifacts.
 jj log -r 'conflicts()' --no-graph   # empty
 jj log -r 'divergent()' --no-graph   # empty
 jj status                            # @ restored, no stray M files
-jj bookmark list                     # bookmarks on the rewritten revs, unconflicted
+jj bookmark list # bookmarks on the rewritten revs, unconflicted
 jj git push --remote origin -b <branch>      # accepted, no conflict rejection
 ```
 

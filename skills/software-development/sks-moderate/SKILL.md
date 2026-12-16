@@ -1,7 +1,9 @@
 ---
 name: sks-moderate
 description:
-  "Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or discussions, or locking conversations: Hide-feature classifiers, GraphQL mutations, REST locks, verification."
+  "Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or
+  discussions, or locking conversations: Hide-feature classifiers, GraphQL
+  mutations, REST locks, verification."
 version: 0.2.1
 author: Automata
 license: Apache-2.0
