@@ -22,7 +22,7 @@
     },
     {
       "id": "rollback-path",
-      "expected_output": "HEAD the old digest: a 200 means the previous pin is still pullable \u2014 a clean rollback path worth naming.",
+      "expected_output": "HEAD the old digest: a 200 means the previous pin is still pullable — a clean rollback path worth naming.",
       "prompt": "Anything cheap to check about the previous pin before approving?",
       "assertions": [
         "'previous pin is still pullable'",

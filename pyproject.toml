@@ -4,11 +4,7 @@ version = "0.0.0"
 requires-python = ">=3.12"
 
 [dependency-groups]
-dev = [
-    "pytest>=9",
-    "ruff>=0.17,<0.18",
-    "ty>=1.4.0",
-]
+dev = ["pytest>=9", "ruff>=0.17,<0.18", "ty>=1.4.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -24,7 +20,19 @@ select = ["E", "F", "I", "UP", "ANN", "S", "B", "C4", "SIM", "RUF", "BLE"]
 # nix-shell dependency shebangs are line 2 by necessity
 "skills/*/*/scripts/*.py" = ["EXE005"]
 # skill scripts keep the repo baseline
-"skills/**" = ["ANN", "S", "BLE", "C4", "SIM", "RUF", "B", "I", "UP", "E501", "E741"]
+"skills/**" = [
+  "ANN",
+  "S",
+  "BLE",
+  "C4",
+  "SIM",
+  "RUF",
+  "B",
+  "I",
+  "UP",
+  "E501",
+  "E741",
+]
 # tests trade annotations and strict style for readability
 "tests/**" = ["ANN", "S101", "S603", "RUF005", "E501"]
 

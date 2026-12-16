@@ -17,8 +17,8 @@
       "assertions": [
         "'fail-closed json contract'",
         "'unparseable = fail'",
-        "'correctness & edge cases'",
-        "'tests & testability'"
+        "'correctness \u0026 edge cases'",
+        "'tests \u0026 testability'"
       ]
     },
     {

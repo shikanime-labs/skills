@@ -24,11 +24,7 @@
       "id": "already-applied-noop",
       "expected_output": "Compare head lock against main's lock byte-for-byte; a content no-op is reported, not reviewed as fresh.",
       "prompt": "This lockFileMaintenance PR looks stale. Is there anything to review?",
-      "assertions": [
-        "'byte-for-byte'",
-        "'content no-op'",
-        "'already-applied'"
-      ]
+      "assertions": ["'byte-for-byte'", "'content no-op'", "'already-applied'"]
     },
     {
       "id": "flake-rev-shape",
