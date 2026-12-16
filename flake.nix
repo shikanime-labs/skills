@@ -73,7 +73,6 @@
           devlib.devenvModules.nix
           devlib.devenvModules.python
           devlib.devenvModules.shell
-          devlib.devenvModules.shikanime-studio
         ];
       };
       systems = [
