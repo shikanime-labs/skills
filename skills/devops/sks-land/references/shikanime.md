@@ -3,9 +3,15 @@
 - Scope: `shikanime-labs/*` / `shikanime-studio/*`.
 - Mandatory approver `$APPROVER` of Gate 3:
   `yorha-operator`. Locally it is
-  a second `gh` account — `gh auth switch -h github.com -u yorha-operator`
-  posts as `yorha-operator`; switch back to `shikanime` immediately after and
-  confirm with `gh auth status --hostname github.com`. Request the review with
+  a second `gh` account — post as `yorha-operator` without touching the
+  keyring default by running under that account's token in a subshell:
+  `( export GH_TOKEN=$(gh auth token --user yorha-operator); [ "$(gh api
+  user --jq .login | tr -d '\n')" = yorha-operator ] && gh api -X POST
+  repos/<R>/pulls/<M>/reviews -f event=APPROVE -f commit_id=<head> )`,
+  then confirm `gh auth status --hostname github.com` still reads
+  `shikanime` active. `gh auth switch -h github.com -u yorha-operator`
+  works too; switch back to `shikanime` immediately after. Request the
+  review with
   `gh pr edit <M> -R "$R" --add-reviewer yorha-operator`. The
   switch-verify-restore sequence follows `sks-sudo`.
 - Self-approval is blocked by branch protection on e.g.
@@ -52,7 +58,13 @@
   showing `committer=GitHub` and `reason=valid`, so landing proceeds
   and the gap is reported as a setup finding, never fixed by re-signing
   under a key the
-  author does not own.
+  author does not own. The reverse envelope — a `shikanime`-authored PR —
+  signs with the workstation default key (`jj --config-file <f> sign -r
+  <rev>`, the file carrying the `shikanime` `[user]` plus
+  `[signing] behavior="own" backend="ssh" key=~/.ssh/id_ed25519.pub`),
+  pushes over HTTPS as `shikanime`, and takes the approval from
+  `yorha-operator`; the push-actor set then excludes the approver by
+  construction.
 - Required merge trailer: `Co-authored-by: Automata
   <automata@shikanime.studio>` alongside `Signed-off-by`; Gate 5's trailer
   check matches it.
@@ -203,7 +215,11 @@ merge step becomes arm, wait, read:
 
    `gh pr merge <M> --match-head-commit <head>` makes the same call on a
    queue base; its "will be added to the merge queue for main when ready"
-   line means armed, not merged. Read the arm back before waiting:
+   line means armed, not merged. An `accepts 1 arg(s), received 2` error
+   printed beside a successful arm or queue read comes from gh's
+   event-preview hint, not the API call — never re-fire the arm on it;
+   read the state through `gh pr view <M> --json state,isInMergeQueue`
+   or the timeline events. Read the arm back before waiting:
 
    ```bash
    gh api graphql -f query='{ repository(owner:"<o>",name:"<r>"){

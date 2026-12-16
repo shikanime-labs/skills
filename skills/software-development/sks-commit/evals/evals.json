@@ -6,6 +6,8 @@
       "files": [],
       "prompt": "Commit my StorageClass fix in shikanime-labs/manifests with the right message style.",
       "assertions": [
+        "Body: 'jj sign' stamps its own Signed-off-by 'only where the repo config renders it' — read the stored trailers after the sign",
+        "Body: 'Sign LAST' — it rewrites the commit id, so any later describe leaves a commit the signature no longer covers",
         "Body: the violation happens in the message FILE — grep it for '^Signed-off-by' before the describe",
         "Body: a dead pre-commit config blocks every commit before hooks run — 'cp -L' it",
         "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
