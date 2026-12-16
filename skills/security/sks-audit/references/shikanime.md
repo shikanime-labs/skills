@@ -8,7 +8,9 @@
 - Workstation-side reads go through
   `kubectl get --raw <svc-http:port:port/proxy/...>` — but the
   `services/proxy` and `:8481` proxies are Forbidden/BadRequest for the
-  automata SA; working vantages are in `monitoring-reads.md`.
+  automata SA, a per-identity verdict: a `BadRequest` is a suspect
+  expression until `up` answers on that route. Working vantages are in
+  `monitoring-reads.md`.
 - Assignee for filed issues: `yorha-operator` where eligible — always;
   the assignee role is participation, not machine-routability.
 - Fastlane merge mechanics and receipt comment are `sks-fastlane`'s; the

@@ -6,9 +6,13 @@ vantage — never retry-loop.
 
 ## Alertmanager / vmselect
 
-- vmselect `:8481` through `kubectl get --raw` proxy (both `svc` and `pod`
-  forms, `http:` prefix or not) returns `Error from server (BadRequest)`
-  on this fleet's API server — do not burn retries on PromQL via proxy.
+- vmselect `:8481` through the `kubectl get --raw` svc-proxy serves
+  well-formed queries. A bare `Error from server (BadRequest)` or `The
+  request is invalid: : unknown` from it is a suspect expression before it
+  is a dead route: vmselect answers 422 to a malformed expression and
+  kubectl prints a message that names neither the expression nor the
+  proxy. Send one known-good expression (`up`) through the same route —
+  when it answers, the expression is the defect.
 - `kubectl get --raw <url>` takes its URL directly after `--raw`: a flag
   written between them (`--raw -v=8 <url>`) fails client-side with
   `arguments may not be passed when --raw is specified`. A flag placed
@@ -27,8 +31,9 @@ vantage — never retry-loop.
 - Working vantages:
   - vmselect PromQL via `kubectl exec` works at
     `http://localhost:8481/select/0/prometheus/api/v1/query` (the
-    `vmapi/federate` path 400s); the `kubectl --raw` proxy to `:8481`
-    still BadRequests per above.
+    `vmapi/federate` path 400s); the `kubectl --raw` svc-proxy to the
+    same path serves well-formed queries, so `exec` is the fallback when
+    the proxy is forbidden, not when it `BadRequest`s.
   - Alertmanager read via `ssh ashira` exec of the vmalertmanager pod
     works (62 alerts at the 2026-12-04 read).
 
@@ -70,3 +75,22 @@ vantage — never retry-loop.
   kept by `failedJobsHistoryLimit`), NOT to `for:` semantics — a
   successor Complete run never clears it; only deleting the failed Job
   does.
+
+## PromQL through the kubectl proxy
+
+- Build the query by plain string concatenation, not an f-string — the
+  braces of `{label="x"} … by (…)` end the f-string's own substitution and
+  the script crashes before sending. Assert the expression's brackets
+  balance before it goes out: a missing `]` is a Python non-event and
+  reaches vmselect as the bare `Invalid` message above.
+- Retry transport faults only — a dial error, a `502` naming a backend
+  address, or a `429` throttling the API server (honour `Retry-After`
+  when it is sent). Any other 4xx or an unparsable body is a verdict about
+  the query and is never a retry candidate.
+- When the query defines a population (one series per container), compare
+  the returned series against the expected set and report INCOMPLETE on
+  any mismatch — a smaller answer is a missing measurement, never a
+  smaller fleet.
+- Gateway data-plane access log lines carry `:status`, `response_flags`,
+  `bytes_sent` and `start_time` and no `:path` key — derive the keys from
+  one raw line before parsing, and match the request path as free text.

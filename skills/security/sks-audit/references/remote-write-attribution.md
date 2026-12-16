@@ -63,8 +63,9 @@ filing, and the synthetic-reproduction eval.
   `.status.podIP`) — reachable from automata without auth, measured 2026-12-07.
   The `kubectl get --raw` svc/pod proxy and `services/proxy` are
   BadRequest/Forbidden for automata (see `sks-audit` monitoring reads); do not
-  retry-loop them. The vmauth select route answers 401 without auth from
-  automata.
+  retry-loop them. A `BadRequest` is a suspect expression until `up` answers
+  on that route and identity. The vmauth select route answers 401 without
+  auth from automata.
 - Legs are enumerated from live reads, not git: the vmagent pod args
   (`-remoteWrite.url`) prove the in-cluster leg's ingest target, and the series
   API label sets (`cluster` values, `prometheus` values per job) prove which

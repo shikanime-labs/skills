@@ -17,7 +17,8 @@
         "Body probes gh identity and push permission before work",
         "Body states org-wide sweeps skip archived and empty repos",
         "Body routes unmet assumptions to 'BLOCKED' reporting",
-        "Body points org specifics at 'references/shikanime.md'"
+        "Body points org specifics at 'references/shikanime.md'",
+        "Hermes reference: a background 'wrapper' that redirects the script output 'exits 0 whatever the script returned' — read 'exit=' from the script, or let the wrapper exit with the script's status"
       ]
     },
     {

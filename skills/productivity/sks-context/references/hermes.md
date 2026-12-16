@@ -134,6 +134,11 @@ Hermes-specific operation loads through this file.
   not a bad value; retrying the same parameter is the wasted round trip.
   Launch the job with `heartbeat=<seconds>` instead: it implies
   notify-on-exit and adds liveness ticks, harmless for a one-shot job.
+- A background wrapper that redirects a script's output and then echoes
+  its own line exits 0 whatever the script returned: a landing script
+  that stopped on `STOP: gates moved` with `exit=1` was reported as exit
+  code 0. Read the script's own `exit=` line, or let the wrapper exit
+  with the script's status.
 
 ```bash
 hermes kanban list --assignee <profile> --json \

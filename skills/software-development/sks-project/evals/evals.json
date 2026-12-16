@@ -12,7 +12,8 @@
         "Body resolves the Status field and column option ids at runtime via gh project field-list with select(.name==\"Status\"), stating ids are per board and must never be hardcoded",
         "Body's phase map maps triage completion to the ready phase and instructs setting the matching column option",
         "Body instructs verifying the move by re-reading gh project item-list",
-        "Body states the item-add text output elides a long id and the elided id fails item-edit with 'Could not resolve to a node', so capture the item id through --format json or the item-list read"
+        "Body states the item-add text output elides a long id and the elided id fails item-edit with 'Could not resolve to a node', so capture the item id through --format json or the item-list read",
+        "references/shikanime.md: read a user-level board with the bare login or '@me' — 'user:\u003clogin\u003e' fails client-side with 'unknown owner type'"
       ]
     },
     {

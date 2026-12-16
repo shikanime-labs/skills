@@ -4,7 +4,7 @@ description:
   "Use when auditing fleet or org health: security alerts, redteam, CI
   failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
   audits — dedup, file findings, fastlane fixes."
-version: 1.11.0
+version: 1.11.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -58,7 +58,9 @@ state dir, never into the catalogued ledger.
    Every section names its completion check, and a quiet read is not a
    clean surface. A vantage that answers Forbidden or BadRequest on this
    fleet is read from another vantage or declared unreadable — probe once,
-   never retry-loop; `references/monitoring-reads.md` lists which proxies are
+   never retry-loop; a `BadRequest` names a suspect expression until one
+   known-good expression (`up`) has answered on the same route and
+   identity. `references/monitoring-reads.md` lists which proxies are
    dead and what works instead.
 
 3. **Noise-filter conservatively.** Drop a class only when its section
@@ -127,7 +129,8 @@ deep-dive references:
   liveness check; strip `:8899` pins on sight and run bare.
   Detail: `references/fleet-runtime.md`.
 - Dead vantages (svc-proxy Forbidden/BadRequest, org endpoints
-  404): sweep per repo; working vantages and fallbacks in
+  404): sweep per repo; a `BadRequest` is a suspect expression until
+  `up` answers on that route, working vantages and fallbacks in
   `references/fleet-runtime.md` and
   `references/monitoring-reads.md`.
 - Sweep-script and `gh` CLI traps (silent zero-sweeps, JSON shapes, cron

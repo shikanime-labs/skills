@@ -3,7 +3,7 @@ name: sks-project
 description:
   "Use when tracking issue/PR advancement on an org board: resolve the board
   from context or provision one, set Status to the real phase, audit drift."
-version: 0.6.1
+version: 0.6.2
 author: Automata
 license: Apache-2.0
 metadata:

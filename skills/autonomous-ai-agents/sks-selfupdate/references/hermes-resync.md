@@ -146,6 +146,16 @@ and confirming the new content landed.
   the tree, not that it landed.
   The diff is wrap-sensitive: a miss whose 8-word windows all appear in
   the landed text is a rewrap, not a loss.
+- **Profiles do not follow another session's landing.** A merged PR
+  updates nothing under `~/.hermes/profiles/`: after one landing the
+  mirror sat at the merge commit while `coder` and `designer` read 0 of
+  15 skills identical. After every landing, diff the whole catalog per
+  profile and resync from a pristine export.
+- **A profile-parity check aborts unless the exported file count equals
+  the expected count.** `git archive` matched none of a script's glob
+  pathspecs, the export held zero files, and every comparison read
+  identical against an empty tree. Print `exported SKILL.md: N (want M)`
+  and stop on any mismatch before comparing.
 - **`hermes skills update` over a git-mirror skills home** dies with
   `PermissionError` on a read-only bundled stock copy (`dr-xr-xr-x`,
   `software-development/python-debugpy`): the stock skill stays intact

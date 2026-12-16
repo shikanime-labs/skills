@@ -70,7 +70,11 @@
         "Body routes Flux readiness to `references/flux.md`",
         "Body routes source-code security audit to `references/code-security.md`",
         "Body routes CI failures to `references/ci-failures.md`",
-        "A 'references/monitoring-reads.md' file exists and carries: 'takes its URL directly after' 'written between them' 'fails client-side' 'arguments may not be passed when --raw is specified' 'after the URL'"
+        "A 'references/monitoring-reads.md' file exists and carries: 'takes its URL directly after' 'written between them' 'fails client-side' 'arguments may not be passed when --raw is specified' 'after the URL'",
+        "Monitoring reads: the svc-proxy 'serves well-formed queries' — a bare 'Error from server (BadRequest)' is 'a suspect expression before it'",
+        "Monitoring reads: 'Send one known-good expression' ('up') through the same route — 'when it answers, the expression is the defect'",
+        "Monitoring reads: build the query by 'plain string concatenation, not an f-string' and assert the brackets balance",
+        "Monitoring reads: 'Retry transport faults only' — a '429' throttling the API server is a transport fault; any other 4xx or an unparsable body is 'never a retry candidate'"
       ]
     }
   ],

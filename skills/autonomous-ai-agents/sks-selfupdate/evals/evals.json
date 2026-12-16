@@ -62,7 +62,9 @@
         "Body verifies the resync against the installed skill list",
         "Body: land first, resync second — resync only after the change lands on 'main'",
         "Body counts profile presence against both the flat and the nested layout",
-        "Body classifies mirror WIP from a patch saved at first sight, never from the live tree after the wait"
+        "Body classifies mirror WIP from a patch saved at first sight, never from the live tree after the wait",
+        "Pitfalls: 'Profiles do not follow another session's landing' — a merged PR updates nothing under the profile homes, so resync from a pristine export after every landing",
+        "Pitfalls: 'A profile-parity check aborts unless the exported file count' 'equals' 'the expected count' — 'git archive' that matched no pathspecs leaves the export empty and every comparison read identical"
       ]
     },
     {

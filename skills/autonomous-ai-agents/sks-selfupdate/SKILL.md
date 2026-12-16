@@ -4,7 +4,7 @@ description:
   "Use when the whole skills catalog needs the curate, land, and resync pass:
   audit every skill, curate the defects, ship one PR, resync local Hermes
   agents."
-version: 0.5.4
+version: 0.5.5
 author: Automata
 license: Apache-2.0
 metadata:

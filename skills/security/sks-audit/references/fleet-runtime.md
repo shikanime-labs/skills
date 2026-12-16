@@ -13,7 +13,9 @@ script or read misbehaves (proxy pins, dead vantages, DNS).
   netcheck) — do not resurrect scratch proxies.
 
 - Alertmanager and vmselect reads through the kubectl svc-proxy are dead
-  on this fleet (`services/proxy` Forbidden, `:8481` proxy BadRequest);
+  on this fleet (`services/proxy` Forbidden, `:8481` proxy BadRequest for
+  the automata SA — a per-identity verdict; a `BadRequest` is a suspect
+  expression until `up` answers on that route);
   org-level `/orgs/<org>/<type>/alerts` endpoints 404 with the current
   token — sweep per repo instead. Working vantages and fallbacks:
   `references/monitoring-reads.md`.
