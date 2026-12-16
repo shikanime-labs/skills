@@ -3,7 +3,7 @@ name: sks-land
 description:
   Use when landing a target-org PR after reconciliation by sks-converge and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.9.2
+version: 0.9.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -75,7 +75,9 @@ names a head older than the live one.
 
 Treat a bot thread that names a command or tool behavior as a probeable
 claim, not noise: run its probe locally before addressing or discarding
-it. The probe result edits the doctrine; no defense goes into the reply.
+it: tool precedence and flags shift across versions, so even a distilled
+session rule can be falsified. The probe result edits the doctrine; no
+defense goes into the reply.
 
 Gate amendments: Gate 1 is a write — but a repo whose merged history is
 bare of PR metadata is vacuous, and a bare PR on a triaged
@@ -88,8 +90,9 @@ unscoped unchecked ledger reads as an unmet gate, and a sibling
 automation may close the issue on the merge notification.
 
 A box phrased "green in CI on the branch head" can be structurally
-undecidable when the repo skips that CI path on PR heads: prove what
-CI ran with `gh run list --commit <head>`, and check store
+undecidable when the repo skips that CI path on PR heads (a Packages
+leg whose setup job skips when no derivation changed): prove what CI
+ran with `gh run list --commit <head>`, and check store
 realizability (`nix path-info`, the ghcr tags list) before claiming
 "built" — eval and flake-check are not builds. Scope such a box to the
 merge-group or post-merge Release build in the scoping comment instead

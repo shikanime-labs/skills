@@ -7,6 +7,8 @@
       "prompt": "Land PR #42 on shikanime-labs/skills now that reviews and CI are green.",
       "assertions": [
         "Body: treat a bot thread that names a command or tool behavior as a 'probeable' claim",
+        "Body: a bot can falsify even a distilled session rule because 'tool precedence and flags shift across versions'",
+        "Body: a CI path skipped on PR heads looks like 'a Packages leg whose setup job skips when no derivation changed'",
         "Body: eval and flake-check are not builds — prove what CI ran with 'gh run list --commit'",
         "Queue doctrine: prove a drop from 'materialized data' with 'grep -c' — only zero is a drop",
         "Landing gates: a bot thread can read a 'stale snapshot' — resolve on evidence, not on the finding's badge",
