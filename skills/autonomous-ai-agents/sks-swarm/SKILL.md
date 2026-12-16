@@ -162,7 +162,7 @@ schedule, list/show).
 # reconcile: gh issue view <N> --repo <org>/<repo>  # units + gates listed
 # sks-gc reclaims idle agents/workspaces once reconciled
 # host reachable: a2a_discover(url) returns a parsed Agent Card
-curl --fail --silent --show-error http://<host>:9900/.well-known/agent-card.json
+curl --fail --silent --show-error https://<host>:9900/.well-known/agent-card.json
 ```
 
 Validate the Agent Card with the harness A2A discovery tool; plain curl works

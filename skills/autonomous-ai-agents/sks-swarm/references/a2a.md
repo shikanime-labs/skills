@@ -42,8 +42,8 @@ default 5) stops agent↔agent ping-pong. Stdlib only — no `a2a-sdk`.
 ## Quick test (from another agent/machine)
 
 ```bash
-curl http://your-host:9900/.well-known/agent-card.json
-curl -X POST http://your-host:9900/ -H 'Content-Type: application/json' \
+curl https://your-host:9900/.well-known/agent-card.json
+curl -X POST https://your-host:9900/ -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer ***' -H 'A2A-Version: 1.0' \
   -d '{"jsonrpc":"2.0","id":1,"method":"SendMessage",
        "params":{"message":{"messageId":"m1","role":"ROLE_USER",
