@@ -2,7 +2,7 @@
 name: sks-converge
 description:
   "Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing."
-version: 0.6.0
+version: 0.6.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -148,11 +148,21 @@ trunk move relocated a directory, resolved conflicts or not.
       jj resolve --tool :theirs <file>  # your rebased change
       ```
 
-   4. Saving the file auto-snapshots into the checked-out rev; the
+   4. Port the trunk's post-fork deltas when a whole-file restructure makes
+      a whole-side pick drop them: files split, moved, or deleted on the
+      stack side resolve cleanly at hunk level but silently discard the
+      trunk's newer semantics that lived in the dropped region — rotated
+      keys, re-pinned IPs, new plugin wiring, changed defaults. Enumerate
+      per conflicted file with `jj diff --from <fork-point> --to main@origin
+      -- <file>`, port each semantic delta into the PR structure by hand,
+      then grep the resolved tree for the stale values to confirm none
+      survived.
+
+   5. Saving the file auto-snapshots into the checked-out rev; the
       `(conflict)` tag disappears. `jj squash` only if you resolved in a
       child rev.
 
-   5. Re-scan `conflicts()` → next rev.
+   6. Re-scan `conflicts()` → next rev.
 
 3. Restore `@`. `jj edit` moved the working copy —
    `jj edit <original @ change-id>` before anything else snapshots into a
@@ -225,6 +235,15 @@ artifacts.
   more; resolve, never bypass, never force-push a stack branch.
 - **Stale trunk.** Restacking without `jj git fetch` rebases onto old
   `main@origin` — wasted resolution work.
+- **Clean `conflicts()` ≠ correct tree.** Descendant patches replayed
+  against hand-resolved parents can silently revert a file to an older
+  shape — the merge succeeds against the wrong base and jj flags no
+  conflict, so the branch pushes and fails only at eval time. Audit the
+  final tree against the pre-restack head before pushing (see
+  Verification). For Nix machines repos the concrete gate is the per-host
+  eval sweep (`nix eval .#nixosConfigurations.<h>.config.system.build.toplevel.drvPath`
+  — see `nixos-config-verification`); `nix-instantiate --parse` proves
+  syntax only, never scope or option merges.
 - **Shared working copy.** The alias's `roots(trunk()..) & mutable()` restacks
   every mutable root, including other sessions' WIP; with concurrent editors,
   prefer the scoped `jj rebase -b <branch> --onto main@origin`.
@@ -256,7 +275,9 @@ artifacts.
   twins, and every `jj abandon` of the working copy re-seeds a new merge
   child. Guard rails: (1) always `jj edit` INTO the conflicted change before
   editing files; (2) `jj squash --from @ --into <rev>` only when `<rev>` is
-  `@-` (the parent) or `@` itself; (3) after any abandon, never reference the
+  `@-` (the parent) or `@` itself — the exception is folding a deliberate
+  working-copy fixup into the owning ancestor commit, which jj replays
+  cleanly onto the descendants; (3) after any abandon, never reference the
   abandoned id again — find survivors via description search
   (`jj log -r 'description("...")'`), not by old ids. `jj new <hidden-twin>
   -d <other>` creates a MERGE, not a revival — use `jj rebase -s` instead.
@@ -276,6 +297,19 @@ jj status                            # @ restored, no stray M files
 jj bookmark list # bookmarks on the rewritten revs, unconflicted
 jj git push --remote origin -b <branch>      # accepted, no conflict rejection
 ```
+
+After a multi-commit restack, audit the final tree, not just the conflict
+state:
+
+```bash
+jj diff --from <pre-restack-head> --to <new-head> --stat
+```
+
+Account for EVERY entry as trunk content or a deliberate port — anything
+else is a silent regression. The pre-restack head stays reachable after
+the rebase: `jj log -r '::<orig-head>'` maps change-ids to the original
+commits, and `jj file show -r <orig-sha> -- <path>` recovers the intended
+content of any file.
 
 ## See also
 

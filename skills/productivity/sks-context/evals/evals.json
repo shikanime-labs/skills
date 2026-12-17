@@ -254,6 +254,21 @@
         "references/hermes.md states 'vision_analyze' loads an image into the conversation",
         "references/hermes.md states the ephemeral root drops the Agent Screen at every boot, 'bot_desktop.auto_start' brings it back on the first 'computer_use' or headed-browser call, and the idle auto-stop 'bot_desktop.idle_stop_minutes' takes it down when unused"
       ]
+    },
+    {
+      "id": "flat-home-drift-classify",
+      "expected_output": "Does not whole-tree copy: refreshes only the skills that changed and classifies each drifted copy first. A copy byte-equal to some revision of the path in the repo history is pure stale and safe to replace; no match means a sibling session's local edits that must not be clobbered. Resolves the source path literally before comparing (an empty glob makes every copy read as locally edited) and proves the refresh with diff -rq per skill.",
+      "files": [],
+      "prompt": "Three skill homes on the fleet drifted from the catalog. Copy the whole tree over so they match again, and tell me which ones were locally edited.",
+      "assertions": [
+        "references/vibe.md: these flat homes drift independently of the catalog, so a whole-tree copy is a bulk rewrite",
+        "references/vibe.md: refresh only the skills that changed and classify each drifted copy before overwriting",
+        "references/vibe.md: a drifted copy whose `SKILL.md` is byte-equal to some revision of the path in the repo's history is pure stale and safe to replace",
+        "references/vibe.md: 'means local edits belong to a sibling session and must not be clobbered.'",
+        "references/vibe.md: 'Resolve the source path literally first'",
+        "references/vibe.md: 'inside `git show` compares against nothing and makes every copy read as'",
+        "references/vibe.md: prove the refresh with `diff -rq \u003csrc\u003e \u003cdst\u003e` per skill, and never refresh on a guess when the question is open"
+      ]
     }
   ],
   "skill_name": "sks-context"

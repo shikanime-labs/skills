@@ -4,7 +4,7 @@ description:
   "Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work."
-version: 0.4.3
+version: 0.4.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -176,6 +176,10 @@ is parked on the org owner, not on the loop.
    - A box whose proof needs a client credential stays unticked and
      becomes an owner ask — a credential is never read out of a
      production pod to discharge a ledger.
+   - An owner's close instruction does not discharge a box the literal
+     check fails. Run every box's own command first; if one fails, report
+     that against the instruction and leave the issue open rather than
+     closing over its ledger.
    - Post the discharge evidence, tick the boxes, flip the card to Done,
      and only then take a real pull.
    - Tick boxes with a byte-exact body edit: fetch the body with
@@ -270,6 +274,13 @@ Two conditions suspend the loop instead of ending it. Each stops the loop to
 ask, with the evidence gathered so far and the card it holds:
 
 - **A decision only the user can make.** Ask it as one question.
+  The finding behind the question carries the same weight as the question:
+  re-read it before asking. A decision escalated on one sample gets the owner
+  choosing against a state that already moved, and a close proposed on a
+  quiet reading that the next read breaks costs a public correction on the
+  issue. Re-read the figure, run the card's acceptance boxes with their
+  literal commands, and put both readings in the question — an owner who is
+  told the loop is intermittent decides differently from one told it ended.
 - **A finding that may derive work beyond its card.** A review finding or an
   investigation that exposes a defect in a sibling skill, card or plan is
   neither absorbed into the current unit nor filed unasked: report the

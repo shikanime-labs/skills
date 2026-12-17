@@ -125,10 +125,22 @@
   sibling draft at a higher `version:` than
   `main` usually already contains the landed lines (it was drafted on the
   same content, extended); it then sits on the new `main` as a true
-  fast-forward. Verify the deployed skill's `version:` line AND that the
-  merged doctrine is present by grepping its distinctive phrase — a draft
-  shadowing a lower-versioned `main` makes the SHA alone meaningless. Drop
-  the stash only after the tree matches the draft.
+  fast-forward. The reverse shape is the one that bites on a policy PR
+  you just landed: the mirror WIP is the SAME change's superseded first
+  draft, and the reviewed text on `main` is its strict superset. The pop
+  conflicts on exactly that file, and the draft side would silently
+  revert the review corrections — take `main` wholesale and prove the
+  file byte-identical to `origin/main`. Resolve by script, never by
+  hand-editing markers: a pop conflict writes a diff3 region with a
+  `|||||||` base section, and a resolver regex built for the two-way
+  markers misses the base, so the script refuses to write — widen the
+  regex, do not drop the assertion. While the file sits `UU` never
+  `git add` it: a stray add stages the still-conflicted file and masks
+  the state, so the next read reports clean while markers are on disk —
+  undo with `git reset`. Verify the deployed skill's `version:` line AND
+  that the merged doctrine is present by grepping its distinctive phrase
+  — a draft shadowing a lower-versioned `main` makes the SHA alone
+  meaningless. Drop the stash only after the tree matches the draft.
 - The `gh stack` extension is removed in the org; plain `gh pr` for stacking
   and landing alike.
 - API-heavy sessions burn the REST rate limit on whichever token ran the

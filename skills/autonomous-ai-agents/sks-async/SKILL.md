@@ -3,7 +3,7 @@ name: sks-async
 description:
   Use when splitting multi-unit work into parallel, isolated jj workspaces
   (depth-tree fan-out) and landing as independent plain `gh pr` merges.
-version: 0.1.5
+version: 0.1.6
 author: Automata
 license: Apache-2.0
 metadata:
@@ -127,6 +127,40 @@ after re-running the leaf gate — card primitives in `sks-context`
 under the Hermes harness. Dispatch skeleton: see
 `references/harness-delegation.md`, Hermes row.
 
+**Size each leaf against the child's call budget before fan-out.** A child
+caps at roughly 50 tool calls and a measured box costs at least two (the
+read, then the second read), so cap a leaf by the number of items it must
+measure (about 12), never by a count of issues: fifteen issues holding
+forty boxes each ran three children to the cap and not one wrote a file.
+Make each child create its output file empty before its first read and
+rewrite it after every item, so a capped child leaves a valid partial
+file instead of a summary in its final message. The file is the
+deliverable; a child's final message never is.
+
+## Read-only measurement fan-out
+
+Not every fan-out lands a PR. Measuring many issues' acceptance ledgers in
+parallel is the same tree shape with a different contract: no workspace, no
+commit, one output file per leaf. Use it when the loop has more issues than
+one pass can read and the owner needs a decision-ready table.
+
+1. Slice the set so leaves are disjoint by construction (one leaf, one
+   subset of one rank slice). Prove the slice with a count: rows summed
+   across leaves equal distinct (repo, number) pairs.
+2. Write ONE contract file every child reads, holding the verdict
+   vocabulary, the read rules, the output schema and the access facts.
+   Keep it in sync with the file layout: a contract naming a leaf prefix
+   the files no longer use sends every child to a missing path.
+3. State the parked set in the contract and cross-check it against the
+   leaves before dispatch; a parked issue that is not on any leaf is a
+   wrong claim in a file every child reads.
+4. Class each issue by cost before slicing. An issue whose every box is a
+   bot control (a dependency dashboard has no acceptance heading; its
+   checkboxes are body writes) is all `needs-write` and is best filtered
+   out of a measurement fan-out altogether.
+5. Validate each returned file before any verdict in it counts, then
+   aggregate with a script, never by reading.
+
 ## Board state
 
 Mirror the fan-out tree onto the harness work board — the durable live
@@ -172,6 +206,28 @@ heartbeat, comment, complete/block, schedule, and list/show primitives.
   stream's edit set** when it lives inside the stream's scope — one PR
   carries the fix; opening a parallel fix PR forks the same hunk into two
   landings.
+- **A validator with an unchecked assertion passes bad output.** Write the
+  leaf validator before the children return, then self-test it on three
+  known-bad inputs (short count, empty evidence, a secret-shaped string)
+  and one known-good file — a guard written from the guessed API shape
+  rejects correct rows or, worse, accepts anything. Assert against fields
+  the source actually returns (`closed`/`open` lowercase, a `merged`
+  boolean), never a remembered casing.
+- **A validator that fails on every input indicts the validator.** Re-run
+  the self-test after ANY edit to it and read the failing line: a path
+  built from the leaf name breaks the day the naming scheme changes, and a
+  timestamp pattern written from memory rejects the exact format the
+  contract told children to paste (`date -u` on macOS prints a 24-hour
+  clock followed by a bare `UTC`, no meridiem). When every child's file
+  fails the same check, print the real value and match the pattern to it
+  before sending a single child back.
+- **A child reports its own tool failure as a fact about the world.** One
+  child wrote that ssh to the fleet was "refused by policy" and marked
+  five boxes undecidable on it; a single manual ssh succeeded to every
+  host. Put verified access facts in the contract (which hosts accept
+  ssh, which context is namespace-scoped), require the exact error text
+  for any failure, and re-run one of a child's "impossible" reads yourself
+  before accepting an `undecidable`.
 
 ## Verification
 

@@ -138,6 +138,26 @@
         "Body 'so does the admission gate, counted on the board'",
         "Body 'refused by the admission gate with the card' left in place"
       ]
+    },
+    {
+      "id": "owner-close-and-cross-profile-card",
+      "expected_output": "Does not close over a failing box: a close instruction from the owner does not discharge a box the literal check fails, so it reports the failure against the instruction and leaves the issue open. Treats a zero count over a log fetched by a command that exited non-zero as absent evidence, not a finding (check exit code and byte count, re-fetch with --allow-escape-sequences). Before asking the owner anything it re-reads the finding and puts both readings in the question. Advances, never completes, a card assigned to another profile: one comment naming what is discharged, what remains, and the evidence links, and the card stays in its column.",
+      "files": [],
+      "prompt": "The owner said to close issue #77 now. One acceptance box's command just failed, my grep over the fetched job log counted zero failures, and the next card on the pull belongs to the designer profile. Close the issue and take that card.",
+      "assertions": [
+        "Body: a close instruction from the owner does not discharge a box the literal check fails; run the command of every box first",
+        "Body: if one fails, report that against the instruction and leave the issue open rather than closing over its ledger",
+        "Body: 'The finding behind the question carries the same weight as the question:'",
+        "Body: re-read it before asking; a decision escalated on one sample gets the owner choosing against a state that already moved",
+        "Body: re-read the figure, run the acceptance boxes of the card with their literal commands, and put both readings in the question",
+        "references/board-pitfalls.md: 'A card assigned to ANOTHER profile is advanced, never completed.'",
+        "references/board-pitfalls.md: `kanban_complete` there dispatches its children onto that owner and into whatever quota wall it sits behind",
+        "references/board-pitfalls.md: hand the rest forward as ONE comment on the card naming what is discharged, what remains, and the evidence links",
+        "references/board-pitfalls.md: 'card in its column for the owner.'",
+        "toolchain-pitfalls.md: a job-log fetch that exits non-zero produces an EMPTY file, and a grep over it counts zero: an absent-evidence verdict, not a finding",
+        "toolchain-pitfalls.md: refuses on terminal escape sequences unless you pass `--allow-escape-sequences`, and exits 1 writing nothing",
+        "toolchain-pitfalls.md: check the exit code and `wc -c` of every log BEFORE trusting a count derived from it; re-fetch with the flag when a log reads empty for a job that ran"
+      ]
     }
   ],
   "skill_name": "sks-iterate"

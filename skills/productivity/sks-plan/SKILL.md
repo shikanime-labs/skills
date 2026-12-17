@@ -4,7 +4,7 @@ description:
   "Use when planning a milestone from a goal or a single unit: converge
   direction, decompose into dependency-ordered units, fill the milestone
   with triaged, boarded issues ready for sks-iterate."
-version: 0.5.2
+version: 0.5.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -89,6 +89,14 @@ new milestone; triage → converge → issue → board still apply.
      env-var unit, and the discovered facts (flag name, file already on
      disk, gateway route already preferring the backend) seed the
      acceptance ledgers directly.
+   - **Every consumer may already carry it.** When the goal is "make N
+     repos conform", do not read one repo and generalise: write one
+     scripted probe (a loop over the repo list, one API read each, a
+     table out) BEFORE cutting units and run it over the whole population.
+     A goal premised on a gap that the table shows already closed shrinks
+     to its real remainder. A probe that returns an empty body is a failed
+     probe, not a measurement of absence — re-point it at a path you have
+     confirmed exists before reading it as "not there".
    - **A skill may already be present and never load.** For "the agent
      does X badly" goals, read enabled state with the harness skills CLI
      (under the Hermes harness: `sks-context`) — never a

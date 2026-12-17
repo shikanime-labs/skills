@@ -86,6 +86,17 @@ responses.
   mutation and the thread id goes in the flat `pullRequestReviewThreadId`
   input field — the nested `pullRequestReviewThread:{id:...}` form dies with
   `missingRequiredInputObjectAttribute` on `pullRequestReviewThreadId`.
+- Building the document from `-f` kwargs and then hand-prefixing `query=`
+  double-loads it: `-f "query=$Q"` is correct once, but a helper that joins
+  each arg as `-f query=<name>=<val>` sends a document whose first line
+  reads `query=query…` and the API rejects the whole call. Lint the builder
+  with `py_compile` and render every document to stdout before the first
+  write; eyeball its first 80 characters.
+- `-F` for `ID!`/`Int!` variables, `-f` for strings: a mutation declaring
+  `$t:ID!` and `$p:String!` takes the thread id as `-F t=PRRT_…` and the
+  body as `-f p=<text>`; an `ID!` passed as `-f` arrives as a plain string
+  and the API answers `Type mismatch on variable $t`. Repeat the flag on
+  every variable — `-F id=$ID -f sha=$SHA`, never `-F id=$ID sha=$SHA`.
 - GraphQL connections demand explicit pagination bounds:
   `reviews`/`reviewRequests` without `first: N` die with
   `MISSING_PAGINATION_BOUNDARIES` and the whole query returns nulls

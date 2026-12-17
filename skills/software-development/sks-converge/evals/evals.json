@@ -138,6 +138,24 @@
         "Body must re-request the reviewer after resolving threads because resolving does not clear CHANGES_REQUESTED",
         "Body treats each CodeRabbit comment through the Gate 4 buckets — evaluate the proposed fix before adopting — and never bulk-resolve by author"
       ]
+    },
+    {
+      "id": "restack-tree-audit",
+      "expected_output": "No: a clean conflicts() is not a correct tree. Descendant patches replayed against hand-resolved parents can silently revert a file, and the branch pushes and fails only at eval time. Ports the trunk's post-fork deltas a whole-side pick dropped (enumerate per file with jj diff --from \u003cfork-point\u003e --to main@origin, grep the resolved tree for stale values), audits the final tree against the pre-restack head with jj diff --stat and accounts for every entry as trunk content or a deliberate port; for Nix machines repos the gate is the per-host eval sweep because nix-instantiate --parse proves syntax only.",
+      "files": [],
+      "prompt": "I restacked my three-commit jj stack onto main and conflicts() is empty, so the branch pushes fine. Can I open the PR?",
+      "assertions": [
+        "Body: port the post-fork deltas of the trunk when a whole-file restructure makes a whole-side pick drop them",
+        "Body: enumerate per conflicted file with `jj diff --from \u003cfork-point\u003e --to main@origin -- \u003cfile\u003e`, port each semantic delta into the PR structure by hand, then grep the resolved tree for the stale values",
+        "Body: a clean `conflicts()` is not a correct tree: descendant patches replayed against hand-resolved parents can silently revert a file to an older shape",
+        "Body: the branch pushes and fails only at eval time",
+        "Body: audit the final tree against the pre-restack head before pushing",
+        "Body: `nix-instantiate --parse` proves syntax only, never scope or option merges",
+        "Body: 'Account for EVERY entry as trunk content or a deliberate port'",
+        "Body: 'jj diff --from \u003cpre-restack-head\u003e --to \u003cnew-head\u003e --stat'",
+        "Body: '`jj file show -r \u003corig-sha\u003e -- \u003cpath\u003e` recovers the intended'",
+        "Body: the exception is folding a deliberate working-copy fixup into the owning ancestor commit, which jj replays cleanly onto the descendants"
+      ]
     }
   ],
   "skill_name": "sks-converge"
