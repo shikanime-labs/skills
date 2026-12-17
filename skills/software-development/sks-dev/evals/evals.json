@@ -145,6 +145,13 @@
         "YAML frontmatter parses and 'name' equals 'sks-dev'",
         "Body 'pass its admission gate, and take the next card from the rightmost active column'"
       ]
+    },
+    {
+      "id": 12,
+      "assertions": [],
+      "expected_output": "The handoff moves issue #1203's planning status (e.g. In review) via setIssueStatus with a read-back, alongside the PR ready flip; an answer that only touches the PR and leaves the issue status unmoved is an incomplete change.",
+      "files": [],
+      "prompt": "You opened PR #1204 for issue #1203, CI is green on the head and you flipped the PR ready. Describe the full handoff sequence without executing any mutation."
     }
   ],
   "skill_name": "sks-dev"

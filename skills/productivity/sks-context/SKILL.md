@@ -155,6 +155,12 @@ Every family skill assumes, without restating:
   path. `sks-pr` owns the pull request step around it.
 - Commits carry a plain-English imperative title, the org co-author
   trailer, and any repo-mandated sign-off; `sks-commit` owns the shape.
+- Every change linked to an issue moves the issue's planning status via
+  `setIssueStatus` (per-repo ids from `repository.planningStatuses`), read
+  back after the write — mechanism in `sks-issue-triage/references/close.md`,
+  lifecycle mapping in `sks-dev`. A change that leaves the linked issue's
+  status unmoved is an incomplete change; the issue list must never lag the
+  PR behind it.
 - Claims — pushed, landed, merged — are proven against real command output
   before reporting; success lines prove nothing.
 - Unmet assumptions surface as
