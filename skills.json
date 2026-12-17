@@ -97,7 +97,7 @@
     },
     {
       "name": "sks-gc",
-      "description": "Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, stale merged branches, and the branch-cleanup cron on automata.",
+      "description": "Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, stale merged branches, and branch-cleanup cron on automata.",
       "path": "skills/autonomous-ai-agents/sks-gc"
     },
     {
@@ -217,7 +217,7 @@
     },
     {
       "name": "sks-tldr",
-      "description": "Use when closing a work loop with a status block, or when a body of work needs a durable analytical report — migration, incident, comparison, or architecture decision — measured from real snapshots.",
+      "description": "Use when closing a work loop with a status block, or when a body of work needs a durable analytical report — migration, incident, comparison, architecture decision — measured from real snapshots.",
       "path": "skills/productivity/sks-tldr"
     },
     {

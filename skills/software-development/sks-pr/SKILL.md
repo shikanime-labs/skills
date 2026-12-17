@@ -3,7 +3,7 @@ name: sks-pr
 description:
   "Use when opening a PR in a target-org repo: push to origin, bare --head,
   plain-English title, issue linkage, isolation gate, opens as a draft."
-version: 0.3.4
+version: 0.3.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -274,26 +274,13 @@ happen. NEVER FORGET to self-triage.
 
 ### 3b. Development link (the sidebar edge, not the body line)
 
-`Refs #N` in the body is a textual cross-reference; the Development sidebar
-is a separate GraphQL edge. Set it explicitly and read it back from the PR:
-
-```bash
-PRID=$(gh api graphql -f query='{ repository(owner:"<org>",name:"<repo>"){
-  pullRequest(number:<PR>){ id } } }' --jq .data.repository.pullRequest.id)
-IID=$(gh api graphql -f query='{ repository(owner:"<org>",name:"<repo>"){
-  issue(number:<ISSUE>){ id } } }' --jq .data.repository.issue.id)
-gh api graphql -f query='mutation($pr:ID!){ addCloseIssueReferences(input:{
-  issueId:"'"$IID"'",pullRequestIds:[$pr]}){ clientMutationId } }' -f pr="$PRID"
-gh api graphql -f query='{ repository(owner:"<org>",name:"<repo>"){
-  pullRequest(number:<PR>){
-    closingIssuesReferences(first:5){ nodes{ number } } } } }' \
-  --jq '.data.repository.pullRequest.closingIssuesReferences.nodes[].number'
-```
-
+`Refs #N` in the body is a textual cross-reference; the Development
+sidebar is a separate GraphQL edge — `addCloseIssueReferences`, with
+the issue node id resolved for THIS unit in the same call that writes.
 The read-back is the PR's `closingIssuesReferences` — it must print the
-intended issue and nothing else. Remove a wrong edge with
-`removeCloseIssueReferences(input:{issueId, pullRequestIds})`, the same
-shape.
+intended issue and nothing else; remove a wrong edge with
+`removeCloseIssueReferences`, the same shape. Recipe:
+`sks-triage` `references/pr-scope.md`.
 
 ## Post-steps
 
@@ -340,17 +327,15 @@ failing any class is untriaged — run `sks-triage` before reporting done.
   halt, not a second `gh pr create`.
 
 - **`nix build` in the repo root drops a `result` symlink that jj
-  auto-tracks into the change.** `nix build` writes `result ->
-  /nix/store/<drv>` into the CWD; in a jj repo the new file enters the
-  working-copy commit immediately — a later push ships it even though the
-  isolation gate ran earlier. One diagnostic build turns a scoped 4-file PR
-  into a 5-file merge. Rule: run `nix build`/`nix flake check` with output
-  out of the working tree, or re-run the isolation gate (`jj diff -r @
-  --stat`, step 2) after any build command and before the final push —
-  `rm result` when it appears. Never absorb it with a `.gitignore` line
-  inside the same PR: an unrelated ignore rule breaks isolation the same
-  way the symlink did (it landed exactly this way in
-  shikanime-labs/machines #1705; cleanup in #1709).
+  auto-tracks into the change.** The new file enters the working-copy
+  commit immediately — a later push ships it even though the isolation
+  gate ran earlier, and one diagnostic build turns a scoped 4-file PR
+  into a 5-file merge. Rule: run `nix build`/`nix flake check` with
+  output out of the working tree, or re-run the isolation gate
+  (`jj diff -r @ --stat`, step 2) after any build command and before
+  the final push — `rm result` when it appears. Never absorb it with a
+  `.gitignore` line inside the same PR: an unrelated ignore rule breaks
+  isolation the same way the symlink did.
 
 - **Fetch the issue node id for THIS unit — never reuse one from the last.**
   The `addCloseIssueReferences` mutation takes an opaque `I_…` node id, and

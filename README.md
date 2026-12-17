@@ -176,7 +176,7 @@ Operates on information about work: planning, reporting, context.
 | `sks-gist` | Use when a verified command, script, config, or output would be retyped or re-derived later — publish it as a gist for DRY reuse and link it from the artifact that motivated it. |
 | `sks-iterate` | Use when running a board-driven work loop: pull the next card, apply the coordination ladder, and stop only when done or blocked, or to raise a question or a finding that may derive work. |
 | `sks-plan` | Use when planning a milestone from a goal or a single unit: converge direction, decompose into dependency-ordered units, fill the milestone with triaged, boarded issues ready for sks-iterate. |
-| `sks-tldr` | Use when closing a work loop with a status block, or when a body of work needs a durable analytical report — migration, incident, comparison, or architecture decision — measured from real snapshots. |
+| `sks-tldr` | Use when closing a work loop with a status block, or when a body of work needs a durable analytical report — migration, incident, comparison, architecture decision — measured from real snapshots. |
 
 ### Autonomous AI agents
 
@@ -190,7 +190,7 @@ Agent orchestration and substrate.
 | `sks-curate` | Use when updating, improving, compressing, or token-optimizing a skill or profile in a skills catalog: rework the body, tighten it, refresh evals, and keep it loadable. |
 | `sks-delegate` | Use when isolating one unit of work in a fresh jj workspace — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and bookmarks/pushes stay scoped. |
 | `sks-evolve` | Use when evolving the agent substrate without a hand-named target: mine experience for signals, evolve skills, profiles, memory, conventions, cron, or config, and repeat the fitness loop. |
-| `sks-gc` | Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, stale merged branches, and the branch-cleanup cron on automata. |
+| `sks-gc` | Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, stale merged branches, and branch-cleanup cron on automata. |
 | `sks-selfupdate` | Use when the whole skills catalog needs the curate, land, and resync pass: audit every skill, curate the defects, ship one PR, resync local Hermes agents. |
 | `sks-sudo` | Use when a gh operation must run under a different org identity: lock, switch to the agent account, confirm the flip, restore the operator. |
 | `sks-swarm` | Use when distributing a task across a cluster of agents over A2A — route by capability need, machine resource, and runner pressure, optionally in a disposable sks-adversarial sandbox. |

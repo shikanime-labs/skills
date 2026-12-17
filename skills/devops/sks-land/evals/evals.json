@@ -20,6 +20,7 @@
         "Body discharges the acceptance ledger from 'deployed-host evidence' with the comment before the merge",
         "Body: 'Reopen bare' and post the rationale as a separate comment",
         "Body: read the timeline events and the queue entry live before pushing or re-arming",
+        "Body: `jj bookmark forget \u003cbranch\u003e` clears the `(deleted)` tracking ref",
         "Frontmatter parses as YAML with a top-level 'name' key",
         "Frontmatter 'name' equals the directory basename 'sks-land'",
         "Description starts with 'Use when' and is \u003c= 200 characters",
