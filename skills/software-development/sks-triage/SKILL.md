@@ -295,9 +295,12 @@ match (score 1, human judgment), or no match (mint a thematic epic only where
 a repo+theme cluster holds 3+ candidates, following the org `EPIC.yml`
 template). Attach with GraphQL `addSubIssue` (parent node id as `issueId`,
 child as `subIssueId`), trail comment first, and read back through REST
-`sub_issues` on the parent — never trust the mutation return alone. The full
-procedure, including done-evidence tiers (PR-side close-link vs timeline
-mention) and the one-parent ambiguity handling, lives in
+`sub_issues` on the parent — never trust the mutation return alone. Stale
+parent links (a child whose parent is closed, typically a duplicate-closed
+epic) are repaired the same way in the same pass: re-parent to the verifiably
+open canonical successor, trail comment first, REST `sub_issues` read-back.
+The full procedure, including done-evidence tiers (PR-side close-link vs
+timeline mention) and the one-parent ambiguity handling, lives in
 `references/issue-clustering.md`.
 
 ## Pitfalls

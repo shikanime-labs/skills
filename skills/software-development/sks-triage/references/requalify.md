@@ -42,6 +42,12 @@ Two rules distinguish it from fill:
   link removed (`removeCloseIssueReferences`), missing link added
   (`addCloseIssueReferences`), trail comment old → new. Mechanics in
   `pr-scope.md` (Development link) and `references/issue.md`.
+  The parent link is re-derived the same way: read the parent's
+  `state`/`stateReason` in the same pass — a closed parent (e.g. closed
+  `duplicate` of a canonical epic) makes the link stale; re-parent to the
+  verifiably open successor (`removeSubIssue` + `addSubIssue`, trail comment
+  first, REST `sub_issues` read-back; mechanics in `references/issue.md`
+  and `references/issue-clustering.md`).
 
 - **Report old and new.** Step 5 lists each requalified field with both
   values and the evidence; items whose evidence did not move are reported
