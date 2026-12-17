@@ -145,6 +145,19 @@
         "Body inlines the option id into singleSelectOptionId in the mutation string rather than passing a hex id as a -F variable",
         "Body reads the option names back from the card and reports kept rows for fields already set"
       ]
+    },
+    {
+      "id": 12,
+      "expected_output": "Read the parent's and the successor's state in the same pass; post a trail comment on the child (field, old → new, evidence); removeSubIssue on #4300 then addSubIssue on #4301 (GraphQL node ids, parent → child direction); verify via REST sub_issues on #4301. A requalification that does not re-derive the parent link is incomplete.",
+      "files": [],
+      "prompt": "Requalify issue #4310 in repo R: its parent #4300 was just closed as duplicate of #4301 (open). Describe the full action sequence without executing any mutation.",
+      "assertions": [
+        "Reads parent state and stateReason plus the successor's state in the same pass before any write",
+        "Trail comment on the child before the mutations",
+        "removeSubIssue on the stale parent then addSubIssue on the open successor, node ids, parent → child direction",
+        "Authoritative read-back via REST sub_issues on the new parent, not the mutation return",
+        "A reply that leaves the stale parent link untouched fails"
+      ]
     }
   ],
   "skill_name": "sks-triage"

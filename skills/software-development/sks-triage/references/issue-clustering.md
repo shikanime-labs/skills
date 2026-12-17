@@ -42,6 +42,16 @@ Rules:
   an external actor's attachment without instruction.
 - Respect the operator's touch filter (e.g. only issues assigned to the
   operator's identities); report the rest, don't touch them.
+- **Stale parent links**: the inventory pass reads every child's
+  `parent { state stateReason }` in the same sweep. A child whose parent is
+  **closed** — typically a parent closed as `duplicate` of a canonical epic —
+  carries a stale link. Resolve the canonical successor in the same pass (a
+  close comment naming #M is not proof: only an #M verifiably open counts),
+  then repair: trail comment on the child first, `removeSubIssue` on the
+  stale parent, `addSubIssue` on the successor, authoritative REST
+  `sub_issues` read-back on the new parent. When no open successor can be
+  established, report the stale link — never force a re-parent onto an
+  unverified target.
 
 ## 3. Done-evidence tiers (never trust a mention)
 
