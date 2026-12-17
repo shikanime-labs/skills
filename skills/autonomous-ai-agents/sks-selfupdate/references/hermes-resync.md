@@ -41,12 +41,15 @@ hermes profile update <name>   # once per installed profile
 `hermes profile update <name>` re-fetches the distribution from its
 recorded source (the local checkout), so a stale checkout replays stale
 content. The fast-forward is what makes the dispatch current. It
-overwrites the distribution-owned files (`SOUL.md`, `mcp.json`) and the
-skills and cron jobs the distribution ships. Skills or cron jobs you
-added yourself stay in place. User data (memories, sessions, auth,
-`.env`) is never touched, and `config.yaml` is preserved unless
-`--force-config` is passed. The resync leaves that flag alone: the
-distribution copy drops runtime-only keys such as `skills.external_dirs`.
+It overwrites the distribution-owned files (`SOUL.md`, `mcp.json`) and the
+skills and cron jobs the distribution ships. A skills directory the
+distribution ships is replaced as one unit on update: a skill you added in
+its own directory stays, a file added inside a shipped skill's directory
+does not survive — keep hand-added skills in their own directories. User
+data (memories, sessions, auth, `.env`) is never touched, and
+`config.yaml` is preserved unless `--force-config` is passed. The resync
+leaves that flag alone: the distribution copy drops runtime-only keys
+such as `skills.external_dirs`.
 
 When `--ff-only` refuses, read the checkout before touching a ref. A
 profile-distribution checkout can sit on a feature branch whose tip is
@@ -180,17 +183,22 @@ and confirming the new content landed.
   15 skills identical. After every landing, diff the whole catalog per
   profile and resync from a pristine export.
 - **Drive parity from a pristine export.** Export with
-  `git archive <sha> skills profiles` into a scratch dir. Loop `diff -rq`
-  over `skills/*/*` per profile to list the drift, apply each drifted
-  skill dir with `rsync -a --delete`, then re-run the `diff -rq` loop. An
-  empty re-check is the parity proof.
+  `git archive <sha> skills profiles` into a scratch dir. Store-served
+  profiles (`skills.external_dirs`) are outside the loop: their copies
+  follow the store path, never an rsync. For the remaining profiles loop
+  `diff -rq` over `skills/*/*` but only for skill dirs already present —
+  a missing destination is not drift, and syncing it would install the
+  catalog into a profile that ships no copies (reviewer). Apply each
+  drifted dir with `rsync -a --delete`, then re-run the `diff -rq` loop.
+  An empty re-check is the parity proof.
 - **A profile-parity check aborts unless the exported file count equals
   the expected count.** `git archive` matched none of a script's glob
   pathspecs, the export held zero files, and every comparison read
   identical against an empty tree. Print `exported SKILL.md: N (want M)`
   and stop on any mismatch before comparing; `M` is the registry count
-  (the `skills.json` entries), never a number carried from an earlier
-  pass.
+  (the non-empty `skills.json` entries — an entry can be an empty object;
+  `verify-revision.py` counts the same way), never a number carried from
+  an earlier pass.
 - **`hermes skills update` over a git-mirror skills home** dies with
   `PermissionError` on a read-only bundled stock copy (`dr-xr-xr-x`,
   `software-development/python-debugpy`): the stock skill stays intact
