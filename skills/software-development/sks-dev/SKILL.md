@@ -232,35 +232,37 @@ anchor can get duplicated — remove the stray copy before pushing.
 - **Run `sks-review` before requesting merge** — it applies the
   YAGNI lens and flags over-engineering. Deliberate corner-cuts in code carry
   a `ponytail:` comment naming the ceiling and upgrade path. Reports only — a
-  human approves. When review fixes are pushed to the PR branch, run the
-  adversarial review loop below until a full pass comes up empty.
+  human approves. When review fixes move the PR head, run the adversarial
+  review loop below.
 - **Merging is `sks-land`.** Stack waterfalls, the `--admin` merge doctrine
   per org, the watch-is-not-merge rule, and the conflict recheck between
   links all live there; this skill ends at "PR open, reviewed, green".
 - **Direct push to `main`:** ONLY when the user explicitly says "push to
   main" / "land it".
 
-## Adversarial review loop (converge review with dev)
+## Adversarial review loop
 
-A review pass on a PR head that ends in fix commits pushed to that branch
-moves the head and stales the review. Run the loop until a full pass comes
-up empty:
+A review pass on a PR head that ends in fix commits pushed to that
+branch moves the head and stales the review. Run the loop until a
+full pass comes up empty:
 
-1. Open a disposable workspace at each new head (jj workspace or git
-   worktree), never the main checkout.
+1. Open a disposable workspace at each new head. Use a jj workspace or a
+   git worktree, never the main checkout.
 2. Re-verify every prior finding at the new head: read the file, run the
-   guard spec. Then probe the fix commits adversarially: mutation-test the
-   regression guard (drop the fix line, confirm the new test fails, restore),
-   trace every caller of a changed signature, grep the tree for identifiers
-   a rename was meant to eliminate, and check serialized key contracts
-   consumed outside the repo (charts, manifests, templates).
-3. Fix a new blocking or important finding (flag test: introduced by the
-   change, discrete, demonstrable call path) as a child commit in the same
-   workspace, never a rewrite; push to the same branch and verify the PR
-   head actually moved (`gh pr view -R <org>/<repo> --json headRefOid`).
+   guard spec. Then probe the fix commits adversarially. Mutation-test the
+   regression guard: drop the fix line, confirm the new test fails, restore
+   it. Trace every caller of a changed signature. Grep the tree for
+   identifiers a rename was meant to eliminate. Check serialized key
+   contracts consumed outside the repo, such as charts, manifests, and
+   templates.
+3. Fix a new blocking or important finding as a child commit in the same
+   workspace, never a rewrite. The flag test applies: the finding is
+   introduced by the change, discrete, and has a demonstrable call path.
+   Push to the same branch and verify the PR head moved with
+   `gh pr view -R <org>/<repo> --json headRefOid`.
 4. Repeat until a pass over the final head yields no new blocking or
    important finding. Post one head-pinned review per head per `sks-review`
-   `references/re-review-head-movement.md`; mark files viewed.
+   `references/re-review-head-movement.md`. Mark files viewed.
 5. "Nothing came up" is proven by the last empty pass, not by stopping
    early.
 
