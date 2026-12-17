@@ -4,7 +4,7 @@ description:
   "Use when reclaiming resources leaked by agent workflows: dangling jj
   bookmarks, skill-created workspaces, leftover working-copy dirs, stale merged
   branches, and branch-cleanup cron on automata."
-version: 0.5.1
+version: 0.5.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -183,6 +183,26 @@ dry-run one day before removal.
   yourself after confirming it is the sibling skill dir, never the repo root.
 - A dirty workspace skipped by the guard means real WIP; surface it, do not
   force.
+- **`stash@{N}` is positional and goes stale.** A stash index written on a
+  card, a comment or a runbook names its entry for the instant it was read:
+  any session's `git stash push` inserts a new `stash@{0}` and renumbers
+  every older entry, so a later `git stash drop stash@{N}` can hit a
+  sibling's unlanded work. Name a preserved stash on the card by its commit
+  SHA. At apply time re-resolve the index with
+  `git stash list --format='%gd %H'` and assert that the entry is the
+  expected SHA — git refuses `git stash drop <sha>` with
+  `is not a stash reference`, so the drop takes the index just resolved.
+  Drop, then list again and confirm the sibling entries survive. A wrong
+  drop is undone with `git stash store -m <msg> <sha>` while the commit is
+  still in the object store. Pass the original subject as `<msg>`
+  (`git log -1 --format=%s <sha>`); the entry returns as `stash@{0}`.
+- **Give every preserved stash a second handle at the stash commit.** When
+  preserving a dirty tree, create the handle in the same command as the push:
+  `git stash push -m <msg> && git branch <name> refs/stash`. `refs/stash`
+  names the entry just pushed only until the next push. The branch is what
+  survives a drop, and `git stash apply <name>` restores from it. A branch
+  at the base commit is not a handle on the preserved content. Without a
+  second handle the stash entry is the only reference to the preserved work.
 - Remote-tracking bookmarks (`origin/...`) are cleared by plain
   `jj git fetch` on jj >= 0.43 (step 3), not `bookmark forget`.
 - The canonical workspace (bare repo name, no dot/`-fix`) is never a candidate;
