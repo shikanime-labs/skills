@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   plain gh pr merge or direct push."
-version: 0.11.6
+version: 0.11.7
 author: Automata
 license: Apache-2.0
 metadata:
@@ -232,12 +232,37 @@ anchor can get duplicated — remove the stray copy before pushing.
 - **Run `sks-review` before requesting merge** — it applies the
   YAGNI lens and flags over-engineering. Deliberate corner-cuts in code carry
   a `ponytail:` comment naming the ceiling and upgrade path. Reports only — a
-  human approves.
+  human approves. When review fixes are pushed to the PR branch, run the
+  adversarial review loop below until a full pass comes up empty.
 - **Merging is `sks-land`.** Stack waterfalls, the `--admin` merge doctrine
   per org, the watch-is-not-merge rule, and the conflict recheck between
   links all live there; this skill ends at "PR open, reviewed, green".
 - **Direct push to `main`:** ONLY when the user explicitly says "push to
   main" / "land it".
+
+## Adversarial review loop (converge review with dev)
+
+A review pass on a PR head that ends in fix commits pushed to that branch
+moves the head and stales the review. Run the loop until a full pass comes
+up empty:
+
+1. Open a disposable workspace at each new head (jj workspace or git
+   worktree), never the main checkout.
+2. Re-verify every prior finding at the new head: read the file, run the
+   guard spec. Then probe the fix commits adversarially: mutation-test the
+   regression guard (drop the fix line, confirm the new test fails, restore),
+   trace every caller of a changed signature, grep the tree for identifiers
+   a rename was meant to eliminate, and check serialized key contracts
+   consumed outside the repo (charts, manifests, templates).
+3. Fix a new blocking or important finding (flag test: introduced by the
+   change, discrete, demonstrable call path) as a child commit in the same
+   workspace, never a rewrite; push to the same branch and verify the PR
+   head actually moved (`gh pr view -R <org>/<repo> --json headRefOid`).
+4. Repeat until a pass over the final head yields no new blocking or
+   important finding. Post one head-pinned review per head per `sks-review`
+   `references/re-review-head-movement.md`; mark files viewed.
+5. "Nothing came up" is proven by the last empty pass, not by stopping
+   early.
 
 ## Drafting GitHub messages (family invariants)
 
