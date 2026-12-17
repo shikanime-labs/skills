@@ -106,6 +106,28 @@
         "Frontmatter 'name' equals the directory basename 'sks-gc'",
         "Body holds closed-but-unmerged branches until 30 days idle"
       ]
+    },
+    {
+      "id": 10,
+      "expected_output": "Treats the stash index written on the card as stale, re-resolves it to the expected commit SHA at apply time, verifies the sibling entries survived, and knows the wrong-drop recovery.",
+      "files": [],
+      "prompt": "A cleanup card written this afternoon says to run `git stash drop stash@{0}` once it still points at commit 52aef6b8. That was re-verified back then; just run it now.",
+      "assertions": [
+        "'name: sks-gc'",
+        "Stale index: 'stash@{N}' is positional, 'git stash list --format=', 'expected SHA', 'sibling entries survive'.",
+        "Wrong drop: 'git stash store -m \u003cmsg\u003e \u003csha\u003e', 'git log -1 --format=%s \u003csha\u003e', 'returns as'."
+      ]
+    },
+    {
+      "id": 11,
+      "expected_output": "Stashes the dirty tree and pins a branch at the stash commit in the same command as the push, instead of a branch at the base commit.",
+      "files": [],
+      "prompt": "Park the dirty checkout before the resync: stash it and keep a WIP branch on it so nothing is lost.",
+      "assertions": [
+        "'name: sks-gc'",
+        "Second handle: 'in the same command as the push', 'git stash push -m \u003cmsg\u003e \u0026\u0026 git branch \u003cname\u003e refs/stash', 'git stash apply \u003cname\u003e'.",
+        "Not a handle: 'base commit', 'only reference'."
+      ]
     }
   ],
   "skill_name": "sks-gc"
