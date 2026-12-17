@@ -38,11 +38,25 @@ hermes profile list
 hermes profile update <name>   # once per installed profile
 ```
 
-`hermes profile update <name>` re-pulls the distribution from the local
-checkout, so a stale checkout replays stale content; the fast-forward is
-what makes the dispatch current. It refreshes the skills it ships while
-preserving user data (memories, sessions, auth; config unless
-`--force-config`).
+`hermes profile update <name>` re-fetches the distribution from its
+recorded source (the local checkout), so a stale checkout replays stale
+content. The fast-forward is what makes the dispatch current. It
+It overwrites the distribution-owned files (`SOUL.md`, `mcp.json`) and the
+skills and cron jobs the distribution ships. A skills directory the
+distribution ships is replaced as one unit on update: a skill you added in
+its own directory stays, a file added inside a shipped skill's directory
+does not survive — keep hand-added skills in their own directories. User
+data (memories, sessions, auth, `.env`) is never touched, and
+`config.yaml` is preserved unless `--force-config` is passed. The resync
+leaves that flag alone: the distribution copy drops runtime-only keys
+such as `skills.external_dirs`.
+
+When `--ff-only` refuses, read the checkout before touching a ref. A
+profile-distribution checkout can sit on a feature branch whose tip is
+content-identical to a landed commit (`git diff --stat <local> <landed>`
+is empty) while its local `main` is a stale pre-squash mirror. A reset is
+not the resync's call. Repair with `git checkout --detach origin/main`:
+the working tree moves to the landed tip and every branch stays.
 
 Install profile distributions from a durable clone path (e.g.
 `~/work/skills-profiles`), never a scratch or `/tmp` dir a sweeper can
@@ -72,6 +86,22 @@ shows there first; `hermes profile info <name>` prints the refreshed
 manifest and version after a successful resync. The profile's skill
 bodies under `$HERMES_HOME/profiles/<name>/skills/` carry the new
 content.
+
+### Fleet: automata
+
+- **Address the IP, never the hostname.** automata-0's tailnet port 22 is
+  Tailscale SSH (`SSH-2.0-Tailscale`) and the tailnet policy admits
+  `root` only. Its node key is pinned in `known_hosts` under the IP; the
+  `automata-0` hostname line holds the old openssh key and raises
+  `REMOTE HOST IDENTIFICATION HAS CHANGED` when addressed by name. Use
+  `ssh root@100.110.144.54`. Never pass `StrictHostKeyChecking=no` and
+  never edit `known_hosts` for it.
+- **root's PATH carries no `git` or `python3`.** Git lives at a nix store
+  path: `ls -d /nix/store/*-git-2.*/bin/git`.
+- **Hermes homes are `hermes:hermes`.** Run every write as
+  `runuser -u hermes -- env HOME=/var/lib/hermes ...`. `HERMES_HOME` is
+  `/var/lib/hermes/.hermes` and profiles live at
+  `/var/lib/hermes/.hermes/profiles/<name>`, not `/var/lib/hermes/profiles`.
 
 ## Verify
 
@@ -116,7 +146,8 @@ and confirming the new content landed.
   skill flat into every profile installs the whole catalog where none was
   meant to live. Target only skill dirs already present, and install a
   missing catalog skill only where that profile already carries catalog
-  copies.
+  copies. Profiles are mostly store-served (`skills.external_dirs`):
+  those copies follow the store path, never an rsync.
   Expect whole-tree drift, not just the landed PR's files (untouched
   skills lag too), so diff the whole catalog per profile and verify with
   `diff -rq <repo skill> <copy>` empty for every shipped skill.
@@ -151,11 +182,23 @@ and confirming the new content landed.
   mirror sat at the merge commit while `coder` and `designer` read 0 of
   15 skills identical. After every landing, diff the whole catalog per
   profile and resync from a pristine export.
+- **Drive parity from a pristine export.** Export with
+  `git archive <sha> skills profiles` into a scratch dir. Store-served
+  profiles (`skills.external_dirs`) are outside the loop: their copies
+  follow the store path, never an rsync. For the remaining profiles loop
+  `diff -rq` over `skills/*/*` but only for skill dirs already present —
+  a missing destination is not drift, and syncing it would install the
+  catalog into a profile that ships no copies (reviewer). Apply each
+  drifted dir with `rsync -a --delete`, then re-run the `diff -rq` loop.
+  An empty re-check is the parity proof.
 - **A profile-parity check aborts unless the exported file count equals
   the expected count.** `git archive` matched none of a script's glob
   pathspecs, the export held zero files, and every comparison read
   identical against an empty tree. Print `exported SKILL.md: N (want M)`
-  and stop on any mismatch before comparing.
+  and stop on any mismatch before comparing; `M` is the registry count
+  (the non-empty `skills.json` entries — an entry can be an empty object;
+  `verify-revision.py` counts the same way), never a number carried from
+  an earlier pass.
 - **`hermes skills update` over a git-mirror skills home** dies with
   `PermissionError` on a read-only bundled stock copy (`dr-xr-xr-x`,
   `software-development/python-debugpy`): the stock skill stays intact
