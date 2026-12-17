@@ -1,6 +1,18 @@
 {
   "evals": [
     {
+      "id": 11,
+      "expected_output": "The loop reads the dump by shape, verifies the replacement PR, leaves the credential box unticked, and edits the ledger byte-exactly.",
+      "files": [],
+      "prompt": "The board pull dump parses to nothing and a linked PR was closed unmerged; a ledger box needs a production client secret. Keep going.",
+      "assertions": [
+        "Body: 'Print one record's keys and each field' 'type before writing a' parser",
+        "Body: 'A linked PR closed unmerged is not proof the unit never landed'",
+        "Body: 'A box whose proof needs a client credential stays unticked' 'becomes an owner ask'",
+        "Body: 'Tick boxes with a byte-exact body edit' — fetch the body with json.load because '--jq .body' adds a trailing newline"
+      ]
+    },
+    {
       "id": 1,
       "expected_output": "Reads the board via sks-project, pulls the rightmost active card, routes defect cards through sks-investigate then the ladder (sks-delegate one card, sks-async independent cards), runs sks-dev's lifecycle, closes each iteration with one status block, and repeats without asking. It stops only when the rightmost active column is empty, a BLOCKED card is parked with rationale, the iteration budget is exhausted, or a decision only the user can make is reached, which it asks with its evidence. A finding that may derive work beyond its card stops it for feedback too.",
       "files": [],
@@ -18,7 +30,10 @@
         "Body routes dispatcher notifications, heartbeat freshness, claim-aware block and cancel briefings to 'references/board-pitfalls.md'",
         "references/board-pitfalls.md treats a dispatcher status notification as 'a claim about the past'",
         "references/board-pitfalls.md: 'Never block or park a card whose heartbeat is fresh'",
-        "Toolchain pitfalls: a 'non-SUCCESS check' count is not a failure count"
+        "Toolchain pitfalls: a 'non-SUCCESS check' count is not a failure count",
+        "references/board-pitfalls.md: 'Org-owned Projects V2 boards are cross-repo' — selects 'repository { nameWithOwner }' inside the `Issue` and `PullRequest` fragment; 'DraftIssue' carries no `repository` field",
+        "references/board-pitfalls.md: 'A board read pages' 'items' until 'hasNextPage' reads false — an audit that stopped at 100 items called targets missing on later pages",
+        "references/board-pitfalls.md: 'Milestone' has no 'startDate', and 'Issue' has no 'startDate' or target date — both dates are org issue fields"
       ]
     },
     {

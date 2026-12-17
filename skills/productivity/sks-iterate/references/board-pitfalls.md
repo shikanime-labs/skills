@@ -116,6 +116,18 @@ write, or board read misbehaves mid-loop.
   session recorded — the first cards of the output already give it away
   (every card in one unrelated repo is a different board, not an empty
   one).
+- **Org-owned Projects V2 boards are cross-repo.** A read selects
+  `repository { nameWithOwner }` inside each `Issue` and `PullRequest`
+  fragment, or it collides issue numbers with other repos: `#12` is one
+  card per repo on the board, never one card. `DraftIssue` carries no
+  `repository` field, and selecting it in that fragment fails the whole
+  query — read draft issues by item id.
+- **A board read pages `items` until `hasNextPage` reads false.** An
+  audit that stopped at 100 items called targets missing that sat on
+  later pages.
+- **`Milestone` has no `startDate`, and `Issue` has no `startDate` or
+  target date.** Both dates are org issue fields: read them there, never
+  off the milestone object.
 - **A dispatcher status notification is a claim about the past, not the
   board's present.** On any `completed`/`crashed`/`timed_out`/`blocked`
   notification, read the card's `task_events` tail and its heartbeat age

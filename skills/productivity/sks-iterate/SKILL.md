@@ -4,7 +4,7 @@ description:
   "Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work."
-version: 0.4.2
+version: 0.4.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -139,6 +139,11 @@ is parked on the org owner, not on the loop.
      line, not one card per line. The dump can also arrive as a
      single line holding a JSON array of page documents: check the
      top-level shape before indexing.
+   - Print one record's keys and each field's type before writing a
+     parser for a field this skill does not name: `assignees` arrives as
+     login strings on one dump and as `{nodes: […]}` on another, `items`
+     as a list or as `{nodes}` — a parser written from the guessed shape
+     crashes or returns a void read, never a smaller board.
    - Parse line by line and merge every page's `nodes`.
    - The `cards: N / total M` summary goes to stdout, not the file.
    - Take the ledger text as authoritative.
@@ -163,10 +168,23 @@ is parked on the org owner, not on the loop.
    - Stale board state is a verification pass, not a pull.
    - Resolve each card's linked PRs (`pulls/<n>` state + merged) and its
      issue state.
+   - A linked PR closed unmerged is not proof the unit never landed: its
+     last comment usually names the replacement PR, and that PR's merge
+     is the landed artifact to verify.
    - Verify the landed artifacts against the issue's remaining ledger
      boxes with live probes, never the PR body's own claims.
+   - A box whose proof needs a client credential stays unticked and
+     becomes an owner ask — a credential is never read out of a
+     production pod to discharge a ledger.
    - Post the discharge evidence, tick the boxes, flip the card to Done,
      and only then take a real pull.
+   - Tick boxes with a byte-exact body edit: fetch the body with
+     `sys.stdout.write(json.load(sys.stdin)["body"])` — `--jq .body` adds
+     a trailing newline and silently changes the body — count the open
+     boxes first (a blanket `[ ]`→`[x]` flip is safe only when exactly the
+     verified ones remain open), flip only the target markers, PATCH a
+     JSON payload built in Python, and read back the same length and the
+     new unticked count before closing.
    - Never re-derive, re-implement, or re-open a landed unit.
    - Never pull fresh work while a verified-complete card still sits in
      the active column.
