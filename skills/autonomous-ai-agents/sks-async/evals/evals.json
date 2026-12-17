@@ -108,6 +108,23 @@
         "Body: put verified access facts in the contract and require the exact error text for any failure",
         "Body: re-run one impossible read of a child yourself before accepting an `undecidable`"
       ]
+    },
+    {
+      "id": "gated-leaves-and-prefetched-inputs",
+      "expected_output": "Holds every leaf whose inputs are not past their gates (a clock box before its mark, a deploy box before the deploy) and dispatches it after the mark; points children at the pre-fetched issue bodies to save calls and names the allowed writes in each goal; and reads a child's caveat about a mismatch with the leaf input as the verdicts to re-read, reconciling it rather than treating it as noise.",
+      "files": [],
+      "prompt": "A ledger-measurement fan-out is ready to dispatch: two boxes are time-gated (a mark next Tuesday), one depends on a deploy that has not rolled, the issue bodies are already fetched to disk, and a child's summary says its count differs from the plan. Dispatch everything now.",
+      "assertions": [
+        "Body: 'Dispatch a leaf only once its inputs are past their gates.'",
+        "Body: a clock box whose mark has not passed, or a deploy box before the deploy, is undecidable in any child's hands",
+        "Body: hold that leaf and dispatch it after the mark rather than spending a child on boxes it cannot decide",
+        "Body: read the child's own caveat before its verdict",
+        "Body: a summary that flags a mismatch with the leaf input is the child naming the verdicts to re-read",
+        "Body: 'Pre-fetched inputs (issue bodies on disk) save calls'",
+        "references/harness-delegation.md: 'Name the allowed writes in the goal itself'",
+        "references/harness-delegation.md: a child that is told only what to read will decide what to write",
+        "references/harness-delegation.md: 'State the budget (calls, items) in the contract so the child paces itself.'"
+      ]
     }
   ],
   "skill_name": "sks-async"

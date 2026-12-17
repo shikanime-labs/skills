@@ -41,6 +41,28 @@
         "Response confirms the anatomy checklist includes the execution-ledger tracker line",
         "Response states the line's semantics: complete only after read-back, skipped with a reason"
       ]
+    },
+    {
+      "id": "nix-module-surgery-and-callpackage-libs",
+      "expected_output": "Greps the basename and the path form to enumerate every importer before deleting; enumerates the import graph before centralizing, moving only the universal residue; batches nix eval per host with a log read from the tail, settling success on a .drv path; and transforms lib helpers to a lib-taking recursive set with pkgs.callPackage call sites, verified by a full eval of every buildable target.",
+      "files": [],
+      "prompt": "In a fleet repo I must delete profiles/ai.nix (imported by several modules), centralize a host-level bit into the shared profile, prove the eval of 40 hosts, and make lib/*.nix helpers load via pkgs.callPackage instead of import.",
+      "assertions": [
+        "references/nix.md: 'grep the basename, not the path.'",
+        "references/nix.md: relative importers evade a path-form grep; search both forms in one pass",
+        "references/nix.md: enumerate every importer before deleting, then relocate the required residue of each importer into the profile of that importer",
+        "references/nix.md: 'Centralizing host-level bits into a shared profile'",
+        "references/nix.md: 'A bit belongs in the shared base only when every host that' imports it needs it; per-host values stay per-host",
+        "references/nix.md: 'move only the universal residue.'",
+        "references/nix.md: 'Bulk `nix eval` verification exceeds one tool call.'",
+        "references/nix.md: read the TAIL of each log, and settle success on the presence of a '.drv' path, never on the exit line",
+        "references/nix.md: 'interrupted by the user'",
+        "references/nix.md: 'pkgs.callPackage' accepts a bare '.nix' file",
+        "references/nix.md: wrap the file as '{ lib, ... }: rec { … }'; drop the per-helper lib parameter so helpers close over the package's lib",
+        "references/nix.md: 'x = pkgs.callPackage ../lib/y.nix { };'",
+        "references/nix.md: verify with a full eval of every buildable target; 'nix-instantiate --parse' cannot catch callPackage scope errors",
+        "references/nix.md: 'callPackage-able lib helpers'"
+      ]
     }
   ],
   "skill_name": "sks-edit"

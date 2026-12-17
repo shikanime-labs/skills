@@ -274,6 +274,25 @@ afterwards, see `references/nix.md`.
   chart-documented link-local constant exposed as an overridable option
   default. The systemd-resolved route-domain deep-dive is in
   `references/nix.md`.
+- **Scripted multi-indent rewrites collide across indent levels.** A
+  `str.replace('    token;\n', '')` aimed at 4-space lines also matches the
+  tail of a 6-space line, leaving an indent artifact fused onto the next
+  line. Process the deeper-indented pattern first or rewrite line-by-line,
+  and assert replacement counts per pattern.
+- **Deleting a module: grep the basename, not the path.** Relative importers
+  (`./ai.nix`) evade a path-form grep (`profiles/ai`); search both forms in
+  one pass. Enumerate every importer before deleting, then relocate each
+  importer's required residue into that importer's own profile.
+- **Centralizing host-level bits into a shared profile: enumerate the import
+  graph first.** A bit belongs in the shared base only when every host that
+  imports it needs it; per-host values (ports, key paths) stay per-host —
+  move only the universal residue.
+- **Bulk `nix eval` verification exceeds one tool call.** Batch 3–4 hosts per
+  call, redirect each host to its own log, and read the log's TAIL — the head
+  shows nix's dirty-tree warning, not the result. A batch killed by a tool
+  timeout leaves one host mid-eval (`interrupted by the user`); identify it
+  from its log and re-run only that host. Settle success on the presence of
+  a `.drv` path, never on the exit line.
 
 ## Verification
 
@@ -614,6 +633,23 @@ is a real config change, not a warning-only edit — prove it as one.
    Comments that survive this refactoring are the closed classes of
    `sks-edit` references/text.md — facts unreachable from
    the repository; the rest are deleted.
+
+## 5. callPackage-able lib helpers
+
+When a fleet repo's `lib/` helper files (`rec { mkX = …; }` pure-function
+sets) should load via `pkgs.callPackage` instead of `import`:
+
+- Verified mechanics: `pkgs.callPackage` accepts a bare `.nix` file — no
+  directory/`default.nix` needed; it injects `lib` from the pkgs scope; a
+  data-only lib works as `{ ... }: rec { … }` (the no-arg form evaluates).
+- Transform: wrap the file as `{ lib, ... }: rec { … }`; drop the per-helper
+  `lib` parameter so helpers close over the package's lib; add `pkgs` to
+  every consumer module's header; replace `x = import ../lib/y.nix;` with
+  `x = pkgs.callPackage ../lib/y.nix { };`; drop `inherit lib` from call
+  sites.
+- Verify with a full eval of EVERY buildable target (per-host toplevel
+  `.drvPath` plus package images) — `nix-instantiate --parse` cannot catch
+  callPackage scope errors.
 
 ## Repo Shape Differences: Machines vs Manifests Nix
 

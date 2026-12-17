@@ -37,3 +37,13 @@ delegate_task(
   not the parent's session context.
 - The parent re-verifies every gate against real output — child self-reports
   are claims, not evidence.
+
+## Read-only measurement fan-out
+
+When the leaves are measurements rather than code changes, the child's
+output is a file, not a commit, and the contract changes shape:
+
+- The child writes ONE out file and nothing else: no GitHub writes, no
+  cluster writes, no git push. Name the allowed writes in the goal itself,
+  since a child that is told only what to read will decide what to write.
+- State the budget (calls, items) in the contract so the child paces itself.

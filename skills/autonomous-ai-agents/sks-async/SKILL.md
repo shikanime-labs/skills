@@ -3,7 +3,7 @@ name: sks-async
 description:
   Use when splitting multi-unit work into parallel, isolated jj workspaces
   (depth-tree fan-out) and landing as independent plain `gh pr` merges.
-version: 0.1.6
+version: 0.1.7
 author: Automata
 license: Apache-2.0
 metadata:
@@ -136,6 +136,8 @@ Make each child create its output file empty before its first read and
 rewrite it after every item, so a capped child leaves a valid partial
 file instead of a summary in its final message. The file is the
 deliverable; a child's final message never is.
+Pre-fetched inputs (issue bodies on disk) save calls; tell the child where
+they are.
 
 ## Read-only measurement fan-out
 
@@ -228,6 +230,13 @@ heartbeat, comment, complete/block, schedule, and list/show primitives.
   ssh, which context is namespace-scoped), require the exact error text
   for any failure, and re-run one of a child's "impossible" reads yourself
   before accepting an `undecidable`.
+- **Dispatch a leaf only once its inputs are past their gates.** A clock box
+  whose mark has not passed, or a deploy box before the deploy, is
+  undecidable in any child's hands; hold that leaf and dispatch it after the
+  mark rather than spending a child on boxes it cannot decide. Then read the
+  child's own caveat before its verdict: a summary that flags a mismatch
+  with the leaf input — a body the bot regenerated mid-leaf, a count that
+  differs from the plan — is the child naming the verdicts to re-read.
 
 ## Verification
 

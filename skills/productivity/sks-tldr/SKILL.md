@@ -4,7 +4,7 @@ description:
   "Use when closing a work loop with a status block, or when a body of work
   needs a durable analytical report — migration, incident, comparison,
   architecture decision — measured from real snapshots."
-version: 0.2.3
+version: 0.2.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -213,10 +213,21 @@ and every claim names the file or command behind it.
 - A Reference link that was never fetched — a wrong-org slug renders as a
   link all the same. Read every URL back before the block ships.
 - A re-query script that FAILs on correct state is a probe bug, not a
-  verdict — fix the probe and re-run before the status word moves: REST
+  verdict — fix the probe and re-run before the status word moves. But
+  first ask which side moved: an assert on `main == <landed sha>` can fail
+  because `main` genuinely advanced (a sibling landed since), and that is
+  a finding for the block — name the newer commit and whether the loop's
+  output is superseded — never a state to assert away silently. Separate
+  the two by reading the compare before editing the probe. REST
   `pulls/<N>` reads `merged: true` with `state: closed` where `gh pr view
   --json state` says `MERGED`, and an existence check judged by a JSON
-  body is truthy on the error object a 404 returns.
+  body is truthy on the error object a 404 returns. `gh pr view --json`
+  takes a fixed field list that only partly overlaps GraphQL's:
+  `headRefOid` is REST `head.sha`, and `mergeQueueEntry` exists only in
+  raw GraphQL — an `Unknown JSON field` line is the probe's shape, not a
+  missing value. A hand-typed sha is a typo waiting to be a claim:
+  resolve every sha from the API response and print the first 12, never
+  from memory of an earlier read.
 - A defect a SIBLING's landing left (a squash without the DCO line, a
   duplicated trailer) found during the register sweep is an unchecked Result
   item with its name — not a footnote, and not repaired by rewriting `main`.
@@ -239,6 +250,18 @@ grep -nE 'Status: (DONE|PARTIAL|BLOCKED|FAILED)' <report.md>
 One match per block. Three `##` headers on a session reply, four on a written
 destination. An artifact additionally proves its own self-containment — see
 `references/artifact.md`.
+
+Then read the block back from where it will be READ. A scratch file that
+passes every check proves nothing about the text that reaches the operator:
+hand-retyping a verified file into the chat answer re-introduces every
+defect the suite just excluded — garbled and duplicated bullets, truncated
+shas, invented URLs — and the typed copy diverges most in exactly the long
+sections (Result, References) where the eye skims. Deliver the block as the
+verified file (`MEDIA:` its path) or paste its bytes through, never from
+recall; when the chat answer must carry the block inline, re-run the
+header/status/credential greps over the ANSWER text after composing it.
+A re-issued block with mangled lines is a worse outcome than a late one:
+retract it in one line and re-deliver from the file.
 
 ## See also
 

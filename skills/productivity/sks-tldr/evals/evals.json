@@ -165,6 +165,27 @@
         "Body 'A refused pull is `BLOCKED` naming the gate, the count and the active unit that must land'",
         "Body 'the refused card is untouched'"
       ]
+    },
+    {
+      "id": "probe-side-moved-and-read-back-delivery",
+      "expected_output": "Reads the compare to see whether main genuinely advanced before touching the probe, naming a newer commit in the block as a finding; recognizes Unknown JSON field as the probe's shape because gh's JSON field list is fixed and mergeQueueEntry is raw GraphQL only, and resolves every sha from the API; delivers the block as the verified file or pastes its bytes, never from recall, re-running the greps over the answer text when inline.",
+      "files": [],
+      "prompt": "My re-query assert on main == the landed sha went red, gh pr view --json mergeQueueEntry printed Unknown JSON field, and I want to paste the status block into chat from memory of the verified file. What do I do?",
+      "assertions": [
+        "Body: 'first ask which side moved'",
+        "Body: an assert on 'main == \u003clanded sha\u003e' can fail because main genuinely advanced",
+        "Body: 'never a state to assert away silently'",
+        "Body: separate the two by reading the compare before editing the probe",
+        "Body: an 'Unknown JSON field' line is the probe's shape, not a missing value",
+        "Body: 'mergeQueueEntry' exists only in raw GraphQL",
+        "Body: a hand-typed sha is a typo waiting to be a claim: resolve every sha from the API response",
+        "Body: 'Then read the block back from where it will be READ.'",
+        "Body: deliver the block as the verified file, or 'paste its bytes through, never from' recall",
+        "Body: 'MEDIA:' its path",
+        "Body: when the chat answer must carry the block inline, re-run the header/status/credential greps over the ANSWER text after composing it",
+        "Body: 'A re-issued block with mangled lines is a worse outcome than a late one'",
+        "Body: 'retract it in one line and re-deliver from the file.'"
+      ]
     }
   ],
   "skill_name": "sks-tldr"
