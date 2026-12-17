@@ -285,6 +285,21 @@ plus before/after untriaged counts, the untouched remainder when over CAP,
 and each failure with its reason. Never close anything during a sweep —
 closure is deliberate (`issue-scope.md` + `issue-close.md`).
 
+## Issue clustering (epics)
+
+Grouping open issues under epics is a planning-adjacent triage pass, not a
+sweep side effect. Inventory the epics first (label `epic` or
+`subIssues.totalCount > 0`, org-wide GraphQL), then attach parentless issues
+only with stated evidence: strong match (shared theme, score >= 2), weak
+match (score 1, human judgment), or no match (mint a thematic epic only where
+a repo+theme cluster holds 3+ candidates, following the org `EPIC.yml`
+template). Attach with GraphQL `addSubIssue` (parent node id as `issueId`,
+child as `subIssueId`), trail comment first, and read back through REST
+`sub_issues` on the parent — never trust the mutation return alone. The full
+procedure, including done-evidence tiers (PR-side close-link vs timeline
+mention) and the one-parent ambiguity handling, lives in
+`references/issue-clustering.md`.
+
 ## Pitfalls
 
 Replace-all writes (`--label`, field PUT), retired field endpoints,
