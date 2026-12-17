@@ -87,4 +87,6 @@ the ledger are dropped on sight.
 
 - `references/kubernetes-events.md`: events expire within the hour, which is
   the blind spot this surface closes.
+- `references/stuck-terminating.md`: the stuck-pod read above, with its
+  completion check and filing rule.
 - `references/fleet-runtime.md` for the context and vantage to read from.

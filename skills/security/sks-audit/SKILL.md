@@ -4,7 +4,7 @@ description:
   "Use when auditing fleet or org health: security alerts, redteam, CI
   failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
   audits — dedup, file findings, fastlane fixes."
-version: 1.13.0
+version: 1.14.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -124,6 +124,7 @@ deep-dive references:
 | Inference model drift | `references/inference-models.md` |
 | Sops integrity (`.enc.*` plaintext secrets) | `references/sops-integrity.md` |
 | Node liveness and restart pressure | `references/node-liveness.md` |
+| Stuck Terminating pods | `references/stuck-terminating.md` |
 
 ## Fleet runtime
 
