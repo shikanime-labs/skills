@@ -20,7 +20,9 @@ GraphQL-only; REST `POST .../parent` 404s.
 P=$(gh api repos/<R>/issues/<epic> --jq .node_id)
 C=$(gh api repos/<R>/issues/<child> --jq .node_id)
 gh api graphql \
-  -f query='mutation($p:ID!,$c:ID!){ addSubIssue(input:{issueId:$p, subIssueId:$c}){ issue{ number } } }' \
+  -f query='mutation($p:ID!,$c:ID!){
+    addSubIssue(input:{issueId:$p, subIssueId:$c}){ issue{ number } }
+  }' \
   -F p="$P" -F c="$C"
 ```
 
