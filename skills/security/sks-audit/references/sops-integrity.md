@@ -27,7 +27,8 @@ not a Nix `${...}` indirection and is not a known digest form
 not findings and must be skipped, or the dedup ledger fills with
 phantom fields: empty (`""`) and `null` values, short values under
 eight characters, and non-secret keys ending in `_path`, `_file`,
-`_id`, `_dir`, `_url`, `_name`, `_rotation`. A `-----BEGIN ... PRIVATE
+`_id`, `_dir`, `_url`, `_name`, `_rotation`, plus the exact key
+`claims_policy`, an Authelia policy reference by name. A `-----BEGIN ... PRIVATE
 KEY-----` marker is a finding on sight.
 
 Per finding record repo, file, line and field name, with two extra
