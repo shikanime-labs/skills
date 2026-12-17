@@ -103,6 +103,17 @@
       "assertions": [
         "Body requires sentence-case subjects: first word capitalized, the rest lowercase except proper nouns and catalog skill names (sks-moderate, never SKS-Moderate); no Title Case, no ALL-CAPS"
       ]
+    },
+    {
+      "id": "jj-commit-bookmark-parent",
+      "expected_output": "Explains that `jj commit` on a bookmarked branch leaves the bookmark on the PARENT: the new commit is a child of the old head, so the push reports Nothing changed while the work sits unpushed above the ref. Repoints first with `jj bookmark set \u003cbranch\u003e -r @-` right after the commit, then pushes and reads the remote ref back.",
+      "files": [],
+      "prompt": "I ran jj commit with a message on my bookmarked branch and `jj git push -b fix/retry` says Nothing changed. Why is my work not on the PR?",
+      "assertions": [
+        "Body: '`jj commit` on a bookmarked branch leaves the bookmark on the PARENT.'",
+        "Body: the new commit is a child of the old head and `jj git push -b \u003cbookmark\u003e` reports Nothing changed while the work sits unpushed above the ref",
+        "Body: '`jj bookmark set \u003cbranch\u003e -r @-` right after the commit'"
+      ]
     }
   ],
   "skill_name": "sks-commit"

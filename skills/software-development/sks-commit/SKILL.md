@@ -3,7 +3,7 @@ name: sks-commit
 description:
   "Use when committing in a target-org repo: plain-English imperative titles
   and repo-enforced hooks such as gitlint or DCO win."
-version: 0.5.6
+version: 0.5.7
 author: Automata
 license: Apache-2.0
 metadata:
@@ -263,6 +263,13 @@ commit only.
   describe; push the signed commit with `jj git push -b <bookmark>` — a
   plain `jj git push` prints "Nothing changed" because the bookmark ref
   already points at the signed commit.
+
+- **`jj commit` on a bookmarked branch leaves the bookmark on the PARENT.**
+  The new commit is a child of the old head, the bookmark still names the
+  old head, and `jj git push -b <bookmark>` reports "Nothing changed" while
+  the work sits unpushed above the ref. Repoint first
+  (`jj bookmark set <branch> -r @-` right after the commit), then push and
+  read the remote ref back.
 
 - **A sign or describe after the first push rewrites the commit the remote
   bookmark already names, and `jj git push` refuses the non-forward move.**

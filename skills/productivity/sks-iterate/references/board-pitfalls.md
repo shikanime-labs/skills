@@ -50,6 +50,14 @@ write, or board read misbehaves mid-loop.
   with both numbers on the issue, and put rewrite-in-place vs replace to
   the operator — never reconcile it by silently pushing over a PR head you
   did not cut in this session.
+- **A card assigned to ANOTHER profile is advanced, never completed.**
+  `kanban_list <status> --assignee <profile>` and the card detail name its
+  owner; `kanban_complete` there dispatches its children onto that owner
+  and into whatever quota wall it sits behind. Do the part that is yours —
+  discharge the ledger boxes the issue still holds open, tick them from
+  live reads — then hand the rest forward as ONE comment on the card naming
+  what is discharged, what remains, and the evidence links, and leave the
+  card in its column for the owner.
 - **A next-pull proposal is a claim about a card, so it takes a ledger
   read.** Before naming the next card in a status block, read that card's
   own comments and `blockedBy`: a prior investigation recorded there makes

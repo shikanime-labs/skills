@@ -427,6 +427,14 @@ default squash body.
   clock against the DEADLINE before calling a short exit a crash — a
   deadline exit reports `verdict=null` and ran its full duration.
 - Open threads — reconcile first via `sks-converge`.
+- A thread count read at PR-open time is stale by the merge instruction:
+  a bot review lands minutes later and opens inline threads on a head
+  that read `[0,0]`, so a green read taken before the bot finished proves
+  nothing about Gate 4. Re-read `reviewThreads` on the merge instruction
+  itself; new threads take the fix-forward path — amend, ONE push,
+  re-run CI on the new head, fresh head-pinned approval, re-arm. A push
+  after an approval voids it, so never approve then fix: fix, push, then
+  approve.
 - Queue-enforced repos: auto-merge enrollment can hang (PR sits CLEAN +
   armed with no queue entry for minutes/hours). Disable then re-enable
   auto-merge to re-kick enrollment; verify pickup via `mergeQueueEntry`

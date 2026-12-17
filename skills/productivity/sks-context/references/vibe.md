@@ -104,6 +104,18 @@ for d in skills/*/*/; do cp -R "$d" ~/.vibe/skills/; done
 With jj: `jj git fetch` then `jj rebase -d main@origin` in the clone
 before the copy loop.
 
+These flat homes drift independently of the catalog and hold skills the
+catalog does not ship, so a whole-tree copy is a bulk rewrite: refresh
+only the skills that changed, and classify each drifted copy before
+overwriting — if its `SKILL.md` is byte-equal to some revision of the
+path in the repo's history (`git log --format=%H -- <path>` + `cmp`
+against each `git show`), it is pure stale and safe to replace; no match
+means local edits belong to a sibling session and must not be clobbered.
+Resolve the source path literally first — a glob that expands to nothing
+inside `git show` compares against nothing and makes every copy read as
+"locally edited". Prove the refresh with `diff -rq <src> <dst>` per
+skill, and never refresh on a guess when the question is open.
+
 A running session picks up new or edited skills on its own. When it does
 not — a sandboxed session or `file_watcher_for_autocomplete` off — run
 `/reload` in the CLI; in Desktop start a new session, which reads

@@ -127,6 +127,28 @@
         "That references file names SonarQube Quality Gate as the org CI check.",
         "Body still requires mandatory approver approval on the current head before merge."
       ]
+    },
+    {
+      "id": "bot-threads-and-typed-variables",
+      "expected_output": "Does not treat the PR-open thread count as current: a bot review lands minutes later and opens inline threads, so it re-reads reviewThreads on the merge instruction itself and takes the fix-forward path (amend, ONE push, CI on the new head, fresh head-pinned approval, re-arm) instead of approving then fixing. Loads the GraphQL document's query= once, passes ID!/Int! variables with -F and strings with -f repeating the flag per variable, and renders each document to stdout before the first write.",
+      "files": [],
+      "prompt": "The PR showed zero unresolved threads when I opened it, so approve and land now. My thread resolver keeps failing with Type mismatch on variable $t when I send the thread id.",
+      "assertions": [
+        "references/landing-gates.md: 'a thread count read at PR-open time is stale by the merge instruction'",
+        "references/landing-gates.md: 'Re-read `reviewThreads` on the merge instruction'",
+        "references/landing-gates.md: new threads take the fix-forward path: amend, ONE push, re-run CI on the new head, fresh head-pinned approval, re-arm",
+        "references/landing-gates.md: 'so never approve then fix: fix, push, then'",
+        "runtime-notes.md: 'Building the document from `-f` kwargs and then hand-prefixing `query=`'",
+        "runtime-notes.md: 'and the API rejects the whole call'",
+        "runtime-notes.md: lint the builder with `py_compile` and render every document to stdout before the first write",
+        "runtime-notes.md: '`-F` for `ID!`/`Int!` variables, `-f` for strings'",
+        "runtime-notes.md: 'Type mismatch on variable $t'",
+        "runtime-notes.md: repeat the flag on every variable, never `-F id=$ID sha=$SHA`",
+        "references/shikanime.md: the mirror WIP is the SAME change's superseded first draft, and the reviewed text on `main` is its strict superset, so take `main` wholesale",
+        "references/shikanime.md: 'file byte-identical to `origin/main`'",
+        "references/shikanime.md: resolve by script, never by hand-editing markers; widen the regex, do not drop the assertion",
+        "references/shikanime.md: while the file sits `UU` never `git add` it: a stray add stages the still-conflicted file; undo with `git reset`"
+      ]
     }
   ],
   "skill_name": "sks-land"

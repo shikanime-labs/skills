@@ -69,6 +69,14 @@ the first branch or push of a unit.
   `gh issue view` has no `type` (it is `issueType`, an object with `name`).
   The available-field list is printed in the error, read it once.
 
+- **A job-log fetch that exits non-zero produces an EMPTY file, and a
+  grep over it counts zero — an absent-evidence verdict, not a finding.**
+  `gh api repos/<o>/<r>/actions/jobs/<id>/logs` refuses on terminal
+  escape sequences unless you pass `--allow-escape-sequences`, and exits 1
+  writing nothing. Check the exit code and `wc -c` of every log BEFORE
+  trusting a count derived from it; re-fetch with the flag when a log
+  reads empty for a job that ran.
+
 - **A CI wait loop's own regex is not a verdict — the state string is.**
   Counting `pass` lines as "pending" prints `PENDING=9` beside a green
   run; read `mergeStateStatus` and the per-check states, and treat a loop

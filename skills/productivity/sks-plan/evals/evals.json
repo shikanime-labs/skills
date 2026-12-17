@@ -85,6 +85,19 @@
         "Body keeps optional improvements out of the default delivery lot",
         "Body does not make the optional automation a blocker of the manual path"
       ]
+    },
+    {
+      "id": "population-probe-before-units",
+      "expected_output": "Does not generalise from one repo: writes one scripted probe over the whole population (a loop over the repo list, one API read each, a table out) BEFORE cutting units. A goal premised on a gap the table shows already closed shrinks to its real remainder, and a probe that returns an empty body is a failed probe, not a measurement of absence.",
+      "files": [],
+      "prompt": "Plan this milestone: make all 40 repos declare the Hermes profiles in their shared module. I looked at machines and it does not declare them.",
+      "assertions": [
+        "Body: 'Every consumer may already carry it.'",
+        "Body: 'do not read one repo and generalise'",
+        "Body: write one scripted probe (a loop over the repo list, one API read each, a table out) BEFORE cutting units and run it over the whole population",
+        "Body: a goal premised on a gap that the table shows already closed shrinks to its real remainder",
+        "Body: a probe that returns an empty body is a failed probe, not a measurement of absence; re-point it at a path you have confirmed exists before reading it as not there"
+      ]
     }
   ],
   "skill_name": "sks-plan"
