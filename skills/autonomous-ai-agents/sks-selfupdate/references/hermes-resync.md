@@ -89,11 +89,12 @@ content.
 
 ### NixOS-declared hosts
 
-- **Run every write as the service user.** The NixOS module runs Hermes as
-  `hermes:hermes`: commands write as `runuser -u hermes -- env
-  HOME=/var/lib/hermes ...`. `HERMES_HOME` is `/var/lib/hermes/.hermes`
-  and profiles live at `/var/lib/hermes/.hermes/profiles/<name>`, not
-  `/var/lib/hermes/profiles`.
+- **Run every write as the service user.** The NixOS module runs Hermes
+  under its configured user (default `hermes:hermes`) with the state dir
+  as home (default `/var/lib/hermes`): commands write as `runuser -u
+  <user> -- env HOME=<stateDir> ...`, and profiles live at
+  `<stateDir>/.hermes/profiles/<name>`. Read the host's module values
+  before writing — the defaults are overridable per host.
 - **root's PATH carries no `git` or `python3`.** Resolve git at its nix
   store path: `ls -d /nix/store/*-git-2.*/bin/git`.
 
