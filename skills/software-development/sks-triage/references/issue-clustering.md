@@ -19,7 +19,9 @@ GraphQL-only; REST `POST .../parent` 404s.
 ```bash
 P=$(gh api repos/<R>/issues/<epic> --jq .node_id)
 C=$(gh api repos/<R>/issues/<child> --jq .node_id)
-gh api graphql -f query='mutation($p:ID!,$c:ID!){ addSubIssue(input:{issueId:$p, subIssueId:$c}){ issue{ number } } }' -F p="$P" -F c="$C"
+gh api graphql \
+  -f query='mutation($p:ID!,$c:ID!){ addSubIssue(input:{issueId:$p, subIssueId:$c}){ issue{ number } } }' \
+  -F p="$P" -F c="$C"
 ```
 
 Rules:
@@ -64,8 +66,8 @@ label overlap) and against cross-repo theme keywords. Tiers:
 - **none** — no epic in the repo: mint a thematic epic only where a
   repo+theme cluster holds >= 3 candidates, following the org `EPIC.yml`
   template (title prefix `🌈 [EPIC] - `, label `epic`, sections Contexte /
-  Besoin et périmètre / Définition du fini / Références). Do not manufacture
-  groupings for one or two stragglers.
+  Besoin et périmètre / Définition du fini / Références). Do not
+  manufacture groupings for one or two stragglers.
 
 ## 5. Measured outcome (2026-12-17 sweep)
 
