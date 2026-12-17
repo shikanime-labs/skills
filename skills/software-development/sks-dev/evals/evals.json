@@ -167,6 +167,19 @@
         "Body contains 'comes up empty'",
         "Body contains 'head-pinned review per head'"
       ]
+    },
+    {
+      "id": 14,
+      "expected_output": "Anchors long runs to a harness goal created from the driving issue or board entry, updated only on read-back evidence, and falls back to the execution ledger when no goal tool exists.",
+      "files": [],
+      "prompt": "I am about to run a long multi-phase change tracked by issue #931. How do I anchor it if the harness supports goals?",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-dev'",
+        "Body contains at least one '##' heading",
+        "Body contains 'Goal anchoring'",
+        "Body contains 'driving issue or board entry'",
+        "Body contains 'read-back evidence'"
+      ]
     }
   ],
   "skill_name": "sks-dev"

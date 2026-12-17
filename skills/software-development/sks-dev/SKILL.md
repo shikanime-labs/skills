@@ -123,6 +123,15 @@ converged discussion) — the ledger is the execution record; status prose only
 reports outcomes. When running under the Hermes harness, read
 `sks-context` for the ledger toolset.
 
+## Goal anchoring
+
+Anchor a long multi-phase run to a goal when the harness provides a goal
+tool. Create the goal from the driving issue or board entry, never from a
+guess. The objective is the issue's acceptance as a checkable outcome.
+Update the goal only on read-back evidence. Mark it complete only when
+every requirement checks out. Without a goal tool, the execution ledger is
+the record. Probe harness support via `sks-context`.
+
 ## Pre-existing defects found mid-unit
 
 A defect that predates the unit is never absorbed silently and never
