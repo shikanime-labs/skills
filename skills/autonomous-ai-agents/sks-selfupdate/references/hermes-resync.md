@@ -87,21 +87,16 @@ manifest and version after a successful resync. The profile's skill
 bodies under `$HERMES_HOME/profiles/<name>/skills/` carry the new
 content.
 
-### Fleet: automata
+### NixOS-declared hosts
 
-- **Address the IP, never the hostname.** automata-0's tailnet port 22 is
-  Tailscale SSH (`SSH-2.0-Tailscale`) and the tailnet policy admits
-  `root` only. Its node key is pinned in `known_hosts` under the IP; the
-  `automata-0` hostname line holds the old openssh key and raises
-  `REMOTE HOST IDENTIFICATION HAS CHANGED` when addressed by name. Use
-  `ssh root@100.110.144.54`. Never pass `StrictHostKeyChecking=no` and
-  never edit `known_hosts` for it.
-- **root's PATH carries no `git` or `python3`.** Git lives at a nix store
-  path: `ls -d /nix/store/*-git-2.*/bin/git`.
-- **Hermes homes are `hermes:hermes`.** Run every write as
-  `runuser -u hermes -- env HOME=/var/lib/hermes ...`. `HERMES_HOME` is
-  `/var/lib/hermes/.hermes` and profiles live at
-  `/var/lib/hermes/.hermes/profiles/<name>`, not `/var/lib/hermes/profiles`.
+- **Run every write as the service user.** The NixOS module runs Hermes
+  under its configured user (default `hermes:hermes`) with the state dir
+  as home (default `/var/lib/hermes`): commands write as `runuser -u
+  <user> -- env HOME=<stateDir> ...`, and profiles live at
+  `<stateDir>/.hermes/profiles/<name>`. Read the host's module values
+  before writing — the defaults are overridable per host.
+- **root's PATH carries no `git` or `python3`.** Resolve git at its nix
+  store path: `ls -d /nix/store/*-git-2.*/bin/git`.
 
 ## Verify
 
