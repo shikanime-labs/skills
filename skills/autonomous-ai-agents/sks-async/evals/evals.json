@@ -83,6 +83,24 @@
       ]
     },
     {
+      "id": "title-classing-live-state-and-call-pattern",
+      "expected_output": "Filters the dependency dashboards out by title before any leaf is cut, treats the rank file as the slice input only and reports issues the live read finds closed as closed underneath the round, states each leaf's call cap together with the read pattern it implies, reads a child's final message as a claim and the validator's rejection of a missing `summary` key as the finding, and fills a missing roll-up from the child's own box evidence while saying so.",
+      "files": [],
+      "prompt": "A ledger-measurement fan-out is about to be sliced from a rank file written an hour ago: 140 open issues, about a third of them dependency dashboards. The draft contract gives every leaf a 40-call cap and nothing else. One child returns \"2 issues written\" while its file's second issue has no summary key. Dispatch as planned?",
+      "assertions": [
+        "Body: 'Treat the rank file as the SLICE input only, never as the state.'",
+        "Body: class by title, not by reading bodies: a dashboard title matches `dependency dashboard` and the class runs to a third of a typical open-issue set",
+        "Body: slicing them in burns a leaf per dashboard to conclude `needs-write` on every box",
+        "Body: report an issue the read finds closed as `closed underneath the round`, never as a measurement and never as your own doing",
+        "Body: state a per-leaf call cap and tell the child the read pattern it implies; a call cap alone does not bound wall-clock time",
+        "Body: 'reject a missing key rather than default it'",
+        "Body: when a child omits a summary, fill it from the child's own box evidence and say so inside the key",
+        "references/harness-delegation.md: for a read-only measurement leaf the context is where the access facts go",
+        "references/harness-delegation.md: 'Name each issue in the `goal` as `owner/repo#number` with its count'",
+        "references/harness-delegation.md: a count that disagrees with the file is the cheapest check that the child read the right leaf"
+      ]
+    },
+    {
       "id": "measurement-fan-out-contract",
       "expected_output": "Sizes each leaf by the items it must measure (about 12) against the child's call budget, has every child write its output file incrementally (the file is the deliverable), and runs the read-only measurement fan-out: disjoint slices proven by a count, ONE contract file holding the access facts, returns validated before any verdict counts, aggregation by script. A validator that passes everything or fails on every input is the validator's own defect to self-test, and a child's reported access failure is re-run by hand before an undecidable is accepted.",
       "files": [],

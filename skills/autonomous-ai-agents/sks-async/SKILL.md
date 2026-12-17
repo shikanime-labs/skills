@@ -3,7 +3,7 @@ name: sks-async
 description:
   Use when splitting multi-unit work into parallel, isolated jj workspaces
   (depth-tree fan-out) and landing as independent plain `gh pr` merges.
-version: 0.1.6
+version: 0.1.7
 author: Automata
 license: Apache-2.0
 metadata:
@@ -157,9 +157,27 @@ one pass can read and the owner needs a decision-ready table.
 4. Class each issue by cost before slicing. An issue whose every box is a
    bot control (a dependency dashboard has no acceptance heading; its
    checkboxes are body writes) is all `needs-write` and is best filtered
-   out of a measurement fan-out altogether.
+   out of a measurement fan-out altogether. Class by TITLE, not by reading
+   bodies: a dashboard title matches `dependency dashboard` and the class
+   runs to a third of a typical open-issue set, so slicing them in burns
+   a leaf per dashboard to conclude `needs-write` on every box.
 5. Validate each returned file before any verdict in it counts, then
    aggregate with a script, never by reading.
+6. Treat the rank file as the SLICE input only, never as the state. From
+   the first dispatch on, issues close, merge and get decided underneath
+   the loop, so each leaf's live read is the truth and the rank's `open`
+   is a claim that can be an hour stale. Report an issue the read finds
+   closed as `closed underneath the round` with its `closed_at` and who
+   acted, never as a measurement and never as your own doing; keep a
+   `closed underneath` count beside the measured count so the final
+   table's totals reconcile against the slice.
+7. State a per-leaf call cap AND tell the child the read pattern it
+   implies (two reads per box, then stop). A call cap alone does not
+   bound wall-clock time: a leaf that paces its reads to the cap can run
+   two hours on one embedding probe while the sibling leaves finish in
+   ten minutes and the wave reports only when the slowest child ends.
+   Filter issue classes out BEFORE dispatch (rule 4) — pulling them out
+   of already-dispatched leaves wastes the leaf.
 
 ## Board state
 
@@ -221,6 +239,17 @@ heartbeat, comment, complete/block, schedule, and list/show primitives.
   clock followed by a bare `UTC`, no meridiem). When every child's file
   fails the same check, print the real value and match the pattern to it
   before sending a single child back.
+- **A child's final message is not its file.** One child reported "2
+  issues written" and its file passed a glance, but the validator caught
+  a missing `summary` key on the second issue — every box was present and
+  evidenced, and only the roll-up was absent. Require the schema in the
+  contract (every issue carries `summary`, `repo`, `n`, `boxes`), make the
+  validator reject a missing key rather than default it, and when a child
+  omits one, fill it from the CHILD's own box evidence and say so inside
+  the key — never in the child's voice and never from your own reading.
+  Make `summary` a one-or-two sentence statement of whether the issue is
+  closable on evidence and the one thing blocking it: it is what lets the
+  parent read a wave in one pass instead of opening every box.
 - **A child reports its own tool failure as a fact about the world.** One
   child wrote that ssh to the fleet was "refused by policy" and marked
   five boxes undecidable on it; a single manual ssh succeeded to every

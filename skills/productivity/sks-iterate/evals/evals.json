@@ -140,6 +140,19 @@
       ]
     },
     {
+      "id": "clock-gate-read-live",
+      "expected_output": "Reads the alert or soak counter live before reporting the time gate and takes the window start from that read, instead of adding N hours to the last fire on record; names a gate that reset with its new mark, and reports the elapsed time computed with the clock it ran.",
+      "files": [],
+      "prompt": "An acceptance box reads \"alert stays clear for 72 hours\". The ledger shows the alert last fired Monday 09:00 and it is now Thursday 10:00; nothing has touched the issue since. Report the box as passed?",
+      "assertions": [
+        "references/board-pitfalls.md: 'A clock gate is read, never counted.'",
+        "references/board-pitfalls.md: a box of the form stays clear for hours has a live state and a `startsAt`, and both move without anyone touching the issue",
+        "references/board-pitfalls.md: deriving the gate's pass time by adding hours to the last fire on record is arithmetic over a stale sample",
+        "references/board-pitfalls.md: before reporting any time gate, read the alert live and take the window start from that read",
+        "references/board-pitfalls.md: when a gate has reset, say so by name with the new mark rather than letting the old one stand"
+      ]
+    },
+    {
       "id": "owner-close-and-cross-profile-card",
       "expected_output": "Does not close over a failing box: a close instruction from the owner does not discharge a box the literal check fails, so it reports the failure against the instruction and leaves the issue open. Treats a zero count over a log fetched by a command that exited non-zero as absent evidence, not a finding (check exit code and byte count, re-fetch with --allow-escape-sequences). Before asking the owner anything it re-reads the finding and puts both readings in the question. Advances, never completes, a card assigned to another profile: one comment naming what is discharged, what remains, and the evidence links, and the card stays in its column.",
       "files": [],

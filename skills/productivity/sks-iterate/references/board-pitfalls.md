@@ -133,6 +133,18 @@ write, or board read misbehaves mid-loop.
 - **A board read pages `items` until `hasNextPage` reads false.** An
   audit that stopped at 100 items called targets missing that sat on
   later pages.
+- **A clock gate is read, never counted.** A box of the form "stays clear
+  for N hours" has a live state and a `startsAt`, and both move without
+  anyone touching the issue: the alert refires, and the window restarts
+  from a time the carried ledger does not hold. Deriving the gate's pass
+  time by adding N hours to the last fire ON RECORD and reporting it as
+  passed is arithmetic over a stale sample — the gate refired before the
+  derived mark and the next read shows it active. Before reporting any
+  time gate, read the alert (or the soak counter, the restart count) live
+  and take the window start from THAT read; report the elapsed time you
+  computed with the clock you ran, and when a gate has reset, say so by
+  name with the new mark rather than letting the old one stand. A gate
+  that has been reported as due is the one most likely to have moved.
 - **`Milestone` has no `startDate`, and `Issue` has no `startDate` or
   target date.** Both dates are org issue fields: read them there, never
   off the milestone object.
