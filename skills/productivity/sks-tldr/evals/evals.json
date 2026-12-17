@@ -17,7 +17,10 @@
         "A landing loop's Result checkpoints the landing gates: CI green, head pinned, merge state read back",
         "Body reads every Reference link back before the block ships",
         "Body keeps the References header and writes 'None.' when none",
-        "Body treats a re-query script that fails on correct state as a probe bug to fix and re-run before the status word moves, never as a red verdict"
+        "Body treats a re-query script that fails on correct state as a probe bug to fix and re-run before the status word moves, never as a red verdict",
+        "Body: audit the session store's tool calls before writing 'wrote nothing' or 'read-only', because a write that was refused still happened as an attempt",
+        "Body: a rollup reported as one number hides the shape underneath, so decompose a count whenever a category is not a pass",
+        "Body: 're-grade' a block already delivered whose grading you now know was too lenient, in the next block's objective, instead of letting the earlier verdict stand uncorrected"
       ]
     },
     {
@@ -140,7 +143,16 @@
         "Body routes a block citing three or more sources or parallel children to 'references/block.md'",
         "Body requires re-querying every figure rather than writing the block from carried state",
         "Body requires the register file to be truncated before a run so every line is from one pass",
-        "Body: read 'references/block.md' first; it carries 'the register file', 'the per-figure guards', 'the failure modes'"
+        "Body: read 'references/block.md' first; it carries 'the register file', 'the per-figure guards', 'the failure modes'",
+        "references/block.md: the landed-commit sweep's defects are a dropped 'Signed-off-by' that 'a sibling's squash can drop', and a duplicated trailer line",
+        "references/block.md: 'a duplicated trailer line other than the sign-offs the fold repeats' is a defect; assert each count literally against 'the predicted count'",
+        "references/block.md: 'committed' events carry 'sha', while reviewed, force-pushed and merged events carry 'commit_id'",
+        "references/block.md: the bundled jq is not the full corelib and 'keys_unsorted' is absent, so parse JSON in the script",
+        "references/block.md: session stores hold tool results as a JSON envelope, so decode 'json.loads(content)' before substring tests",
+        "references/block.md: emit every figure as 'key=value', because a figure inside prose cannot be cited by the assembler",
+        "references/block.md: match the register's casing in assembler comparisons, since 'equal=True' is not 'equal=true'",
+        "references/block.md: the expected count follows how the squash message was written and 'a fold of the branch commits' carries one per signed commit",
+        "references/block.md: the sign-off comparison is per identity, because 'two sign-offs with A twice and B never' means a sign-off was dropped"
       ]
     },
     {

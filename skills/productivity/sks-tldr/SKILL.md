@@ -4,7 +4,7 @@ description:
   "Use when closing a work loop with a status block, or when a body of work
   needs a durable analytical report — migration, incident, comparison,
   architecture decision — measured from real snapshots."
-version: 0.2.2
+version: 0.2.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -137,6 +137,10 @@ summary — appends the fourth.
   header-count check is mechanical.
 - A loop that refused or reshaped work on coherence grounds names it in the
   block — refusals are signal, not failure.
+- A claim about the session's own conduct is a claim like any other: audit
+  the session store's tool calls before writing "wrote nothing" or
+  "read-only". A write that was refused still happened as an attempt, and
+  an attempt belongs in the block.
 
 Before delivery, the prose sections run the voice pass: `sks-humanize`
 strips the AI tells from title, objective, and prose; ledger lines,
@@ -217,6 +221,12 @@ and every claim names the file or command behind it.
   duplicated trailer) found during the register sweep is an unchecked Result
   item with its name — not a footnote, and not repaired by rewriting `main`.
   Disclose it; the operator decides.
+- A rollup reported as one number (`ok=7`) hides the shape underneath: four
+  of seven check-runs can be skipped, which means no review ran at all.
+  Decompose a count whenever a category is not a pass.
+- A block already delivered whose grading you now know was too lenient:
+  re-grade it in the next block's objective instead of letting the earlier
+  verdict stand uncorrected.
 - A status block padded into an artifact. Length is not rigor; the block is
   the honest answer until someone needs the ledger.
 

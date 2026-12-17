@@ -131,8 +131,11 @@ use it for the retroactive CI evidence instead of digging up run ids.
 Teardown on an operator-merged PR is usually a no-op — prove it rather
 than skip it — but a UI merge made without the delete-branch checkbox leaves
 the head branch alive indefinitely after the merge, so the guarded DELETE
-routinely still has to fire; on a merge that completed minutes ago a 200 from
-the branches GET is a surviving ref, not propagation lag. `gh api
+routinely still has to fire. It is the one write this audit keeps —
+verify-only withholds the merge, not the cleanup — and only while the
+branch head is still the merged PR's `head.sha`: a branch that moved on
+carries someone's follow-up. On a merge that completed minutes ago a 200
+from the branches GET is a surviving ref, not propagation lag. `gh api
 repos/<org>/<repo>/branches/<branch>` 404s when auto-delete-on-merge fired, and
 grep the checkout's bookmarks/branches for
 the branch name to confirm nothing local remains. For slash-containing branch
