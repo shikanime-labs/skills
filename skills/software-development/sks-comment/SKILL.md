@@ -4,7 +4,7 @@ description:
   "Use when reading, writing, updating, or moderating comments on issues,
   PRs, or discussions: cross-surface extraction, the directed-value bar,
   the look-back loop, and update/rectification routing."
-version: 0.1.0
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -83,8 +83,13 @@ Post a comment only when it is a message with a direction:
   evidence, a decision, a correction, an answer. The reader proceeds
   differently because it exists.
 - **Not prose** — not narration of work ("running the tests now"),
-  not status chatter, not a notebook. The durable record lives in the
-  body and the commit message; the conversation carries only value.
+  not status chatter, not a notebook, not an activity tracker: a
+  comment whose sole purpose is to record that a step ran ("gate
+  green", "pushing now", "landed") logs work the execution ledger
+  plus the commit message already log. A comment replies to the
+  conversation — it answers someone or hands its reader the next
+  action; one that explains a decision and its undo survives this
+  gate even when it names a completed step.
 
 Fail any of the three → do not post. Status the user asked for goes to
 the user (`sks-tldr`), not the thread.
