@@ -4,7 +4,7 @@ description:
   "Use when the user designates a change as trivial and asks for an
   expedited merge: run the eligibility gate — risk label first — then
   merge once CI is green."
-version: 0.2.0
+version: 0.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -146,16 +146,21 @@ PR to `sks-land` and say which criterion failed.
    `--match-head-commit` binds the merge to the exact head whose CI was
    verified — a push landing between check and merge cannot hijack it.
 
-5. Leave the receipt. The PR comment is the audit trail proving a
-   deliberate fastlane, not an unaccountable self-merge. It names the
-   risk level that justified the lane:
+5. Post the receipt — the one comment fastlane writes, and only
+   because a self-merge without review owes the thread an answer:
+   what merged, why it skipped the train, how to undo it. It names
+   the risk level that justified the lane. This is a reply to the
+   merge decision, not an activity log; fastlane posts no other
+   progress comment (per the directed-value bar in `sks-comment`).
 
    ```bash
+   SQUASH=$(gh pr view "$M" --repo "$R" --json mergeCommit \
+     --jq .mergeCommit.oid)
    printf '%s\n' \
      "Fastlane: merged via the sks-fastlane expedited path" \
      "(risk:<level> justified this lane; operator-designated trivial," \
      "CI green, eligibility passed)." \
-     "Revert freely if not trivial." \
+     "To undo: \`git revert $SQUASH\`" \
      > /tmp/fastlane-note.md
    gh pr comment "$M" --repo "$R" --body-file /tmp/fastlane-note.md
    ```

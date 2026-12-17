@@ -10,7 +10,7 @@
         "YAML frontmatter parses and 'name' equals 'sks-fastlane'.",
         "Frontmatter description starts with 'Use when' and is at most 200 characters.",
         "Body merges via 'gh pr merge' with '--squash --admin --match-head-commit'.",
-        "Body leaves a receipt PR comment after merging.",
+        "Body leaves a receipt PR comment after merging that names the risk level and the undo path — the one reply to the merge decision; no comment whose sole purpose is progress tracking is posted.",
         "Body verifies CI is green before merging.",
         "The receipt comment names the risk level that justified the lane."
       ]

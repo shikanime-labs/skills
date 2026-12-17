@@ -30,6 +30,7 @@
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
         "Body defines the directed-value bar with all three gates: directed toward a reader and objective, carries information or value, not prose or status narration",
+        "Body excludes comments whose sole purpose is progress tracking from the bar — the execution ledger and commit messages are the record — while a comment that explains a decision and its next action survives even when it names a completed step",
         "Body owns a look-back loop that extracts existing comments before posting",
         "Body routes own stale-but-alive comments to in-place update through the store's own mutation rather than posting a second copy",
         "Body routes a factually wrong own comment to rectification with an inline Edit marker, never a silent edit",
