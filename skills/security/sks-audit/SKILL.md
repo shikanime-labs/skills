@@ -4,7 +4,7 @@ description:
   "Use when auditing fleet or org health: security alerts, redteam, CI
   failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
   audits — dedup, file findings, fastlane fixes."
-version: 1.11.1
+version: 1.12.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -122,6 +122,7 @@ deep-dive references:
 | Scrape contract drift | `references/scrape-contract.md` |
 | Remote-write attribution | `references/remote-write-attribution.md` |
 | Inference model drift | `references/inference-models.md` |
+| Sops integrity (`.enc.*` plaintext secrets) | `references/sops-integrity.md` |
 
 ## Fleet runtime
 
