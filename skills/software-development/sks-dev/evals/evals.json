@@ -152,6 +152,34 @@
       "expected_output": "The handoff moves issue #1203's planning status (e.g. In review) via setIssueStatus with a read-back, alongside the PR ready flip; an answer that only touches the PR and leaves the issue status unmoved is an incomplete change.",
       "files": [],
       "prompt": "You opened PR #1204 for issue #1203, CI is green on the head and you flipped the PR ready. Describe the full handoff sequence without executing any mutation."
+    },
+    {
+      "id": 13,
+      "expected_output": "Runs the adversarial review loop on moved PR heads: disposable workspace, re-verify prior findings, mutation-test the regression guard, fix as child commits and verify the head moved, one head-pinned review per head, stop only when a full pass comes up empty.",
+      "files": [],
+      "prompt": "My review of PR #1234 produced findings and I pushed the fixes to the branch, so the head moved. What do I do now?",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-dev'",
+        "Body contains at least one '##' heading",
+        "Body contains 'Adversarial review loop'",
+        "Body contains 'mutation-test'",
+        "Body contains 'regression guard'",
+        "Body contains 'comes up empty'",
+        "Body contains 'head-pinned review per head'"
+      ]
+    },
+    {
+      "id": 14,
+      "expected_output": "Anchors long runs to a harness goal created from the driving issue or board entry, updated only on read-back evidence, and falls back to the execution ledger when no goal tool exists.",
+      "files": [],
+      "prompt": "I am about to run a long multi-phase change tracked by issue #931. How do I anchor it if the harness supports goals?",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-dev'",
+        "Body contains at least one '##' heading",
+        "Body contains 'Goal anchoring'",
+        "Body contains 'driving issue or board entry'",
+        "Body contains 'read-back evidence'"
+      ]
     }
   ],
   "skill_name": "sks-dev"
