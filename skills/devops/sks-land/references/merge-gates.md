@@ -124,7 +124,11 @@ gh api repos/<org>/<repo>/rulesets/<id>  # bypass_actors + PR rule
   sha-guarded PUT `/pulls/<M>/merge` (no `--admin`, full `-t`/`-b` squash
   payload) as the oracle — the 405 `Repository rule violations found` body names
   the exact missing gate ("Waiting on code owner review from <team>") cheaper
-  than enumerating ruleset bodies; a rejected probe costs nothing and leaves the
+  than enumerating ruleset bodies — on a base with no merge queue and on a PR
+  this run owns. A queue base refuses the same PUT and names no gate, and on a
+  PR a sibling lane armed, queued, or already merged the PUT is a landing this
+  run never authorized; there the role is verify-only. A rejected probe on your
+  own open PR costs nothing and leaves the
   PR open. A probe that SUCCEEDS IS the merge — read `merged: true` + sha as
   merge evidence and continue to post-merge. The REST PUT can SUCCEED on the
   exact head `gh pr merge` refused with a vague "the base branch policy

@@ -78,11 +78,19 @@ prints no summary, and both are partial passes, not passes.
 For any landing, walk each landed commit's message for two defects that
 merge-state reads cannot see:
 
-- exactly one `Signed-off-by` line — a sibling's squash can drop it, and with
-  no review gate on the repo nothing catches it;
-- no duplicated trailer lines.
+- a dropped `Signed-off-by`: a sibling's squash can drop it, and with no
+  review gate on the repo nothing catches it. The expected count follows
+  how the squash message was written — a fold of the branch commits
+  carries one per signed commit, a message written once exactly one — and
+  the comparison is per identity: two sign-offs with A twice and B never
+  means B's was dropped;
+- a duplicated trailer line other than the sign-offs the fold repeats.
 
 Both are unchecked Result items naming the commit, not footnotes.
+
+Assert each count literally against the predicted count.
+An inequality guard (`>= 1` sign-off) passes a squash that dropped one of
+two sign-offs and reports the item checked.
 
 ## Failure modes
 
@@ -100,3 +108,22 @@ pre-correction state — an identity restored mid-loop, a file edited since the
 read — restore first and re-run the whole register. Splicing one fresh line
 into a stale snapshot gives the Evidence section two snapshots of the same
 fact.
+
+Probe traps that cost a register re-run:
+
+- `committed` events carry `sha`, while reviewed, force-pushed and merged
+  events carry `commit_id`: reading the other field raises mid-register and
+  takes every row after it down with it.
+- The bundled `jq` is not the full corelib (`keys_unsorted` is absent), so
+  shape output with `keys` or parse JSON in the script instead.
+- Session stores (`~/.hermes/state.db`, plus the per-profile stores beside
+  it) hold tool results as a JSON envelope: decode
+  `json.loads(content)["output"]` before substring tests, or escaped quotes
+  make a figure that is present read as absent. Their timestamps are epoch
+  floats — convert from ISO rather than hand-typing bounds, because a wrong
+  window returns zero rows and reads as "no evidence".
+- Emit every figure as `key=value`. A figure inside prose cannot be cited
+  by the assembler, and prose is where a wrong number hides.
+- Match the register's casing in assembler comparisons (`equal=True` is not
+  `equal=true`). A guard that aborts on correct data teaches the next run to
+  loosen the guard instead of fixing the comparison.

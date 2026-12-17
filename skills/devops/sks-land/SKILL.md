@@ -3,7 +3,7 @@ name: sks-land
 description:
   Use when landing a target-org PR after reconciliation by sks-converge and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.9.6
+version: 0.9.7
 author: Automata
 license: Apache-2.0
 metadata:
@@ -167,8 +167,11 @@ Rulesets can veto `--admin` (empty `bypass_actors`;
 `current_user_can_bypass: never` is definitive), but pending required
 checks also read `BLOCKED` and
 self-clear when CI turns green. A sha-guarded `PUT /pulls/<M>/merge`
-is the cheapest oracle: its 405 body names the missing gate, and a
-probe that SUCCEEDS IS the merge. Walls, last-push mechanics, and
+is a write, not a read: a queue base refuses it without naming a gate,
+and wherever it answers, a success IS the merge. It names the missing
+gate only on a base with no queue, and never fire it on a PR someone
+else is landing — armed, queued, or already merged — where the role is
+verify-only. Walls, last-push mechanics, and
 `gh api`/GraphQL traps: `references/merge-gates.md`. The head commit's
 trailers die with the squash unless `-b` carries them. A stale or wrong
 message on one commit of a multi-commit head is not a reason to rewrite
