@@ -46,10 +46,12 @@ skills and cron jobs the distribution ships. A skills directory the
 distribution ships is replaced as one unit on update: a skill you added in
 its own directory stays, a file added inside a shipped skill's directory
 does not survive — keep hand-added skills in their own directories. User
-data (memories, sessions, auth, `.env`) is never touched, and
-`config.yaml` is preserved unless `--force-config` is passed. The resync
-leaves that flag alone: the distribution copy drops runtime-only keys
-such as `skills.external_dirs`.
+data (memories, sessions, auth, `.env`) is never touched.
+
+A profile's `config.yaml` is not distributed: the host's Nix
+configuration owns it (`hermesHomeFiles` in `machines`), so an install
+or update never creates or rewrites one and `--force-config` has no
+distribution copy to install.
 
 When `--ff-only` refuses, read the checkout before touching a ref. A
 profile-distribution checkout can sit on a feature branch whose tip is
@@ -67,13 +69,12 @@ When the recorded source is dead — `hermes profile update` fails with
 `Cannot resolve distribution source` — repair by re-pointing the
 profile's `distribution.yaml` `source:` to the durable clone, then
 re-running `hermes profile update <name>`. Re-pointing preserves user
-data and runtime config keys; a `--force` re-install is a fallback
-only, because it replaces `config.yaml` with the distribution copy and
-drops runtime-only keys (e.g. `skills.external_dirs`). A source that is
-alive but stale (an old per-PR workspace checkout) replays that era's
-SOUL/config/cron without any error — `hermes profile show <name>` names
-it; re-point it the same way to the checkout that tracks `main`, then
-update.
+data; a `--force` re-install is a fallback only, and it cannot supply
+a `config.yaml`: distributions ship none — the host's Nix configuration
+owns it. A source that is alive but stale (an old per-PR workspace
+checkout) replays that era's SOUL/cron without any error —
+`hermes profile show <name>` names it; re-point it the same way to the
+checkout that tracks `main`, then update.
 
 A profile that exists in the catalog (`profiles/<name>/`) but is installed
 nowhere is a gap, not a skip: install it —
@@ -126,7 +127,7 @@ and confirming the new content landed.
   no-change run manufactures a false-positive deliverable — the resync
   report then cites a sync that changed nothing.
 - **Catalog-skill distribution profiles ship no skills.** A distribution
-  installed from `profiles/<name>/` refreshes only SOUL/config/cron on
+  installed from `profiles/<name>/` refreshes only SOUL/cron on
   update; catalog skills reach profile homes as flat manual copies under
   `skills/<name>/` (or `skills/<category>/<name>/`), which
   `hermes profile update` never touches — diff-first rsync them from the
