@@ -144,7 +144,15 @@ write, or board read misbehaves mid-loop.
   it finished: the card status does not revert, the dispatcher retry is
   usually already claimed, and the correct action is none. A repeat notice
   for a card already dispositioned is an echo: one re-read to confirm the
-  state matches the known disposition, then nothing.
+  state matches the known disposition, then nothing. A `timed_out`
+  arriving with no prior `completed` event can still be "none": read the
+  card's comments before waiting on the retry — a worker that finished
+  the work and died on its iteration budget before its own
+  `kanban_complete` leaves the completion record in the comments; the
+  operator session spot-checks the claims against live state (removed
+  paths absent, backups valid archives, kept items untouched) and runs
+  `kanban_complete` itself, instead of letting the retry redo finished
+  and potentially destructive work.
 - **Never block or park a card whose heartbeat is fresh.** `kanban_block`
   on a live card reaps the in-flight run mid-write and the work is lost.
   Read `heartbeat_age_s` first; let a live run land, then park.
@@ -211,7 +219,12 @@ write, or board read misbehaves mid-loop.
   applied? replicas serving?). When an operator gate holds the artifact,
   precondition-check and park `needs_input` instead of validating an
   undeployed config, and capture any baseline the real run will need
-  while parked.
+  while parked: pre-run every rootless step (builds, evals, command-form
+  proofs), snapshot the files the gated action overwrites without backup
+  (activation-style installs), attach a runbook whose Step 1 is the one
+  gated command plus a fallback path, and block with the one-line ask
+  and any design confirmation the outcome depends on — the operator's
+  action becomes one paste and the retry starts from evidence.
 - **Recording an operator decision is one comment plus the affected box
   lines.** When the user settles a design choice after the ledger was
   written, post ONE decision comment on the issue and reword only the
