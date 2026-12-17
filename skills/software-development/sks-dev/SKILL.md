@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   plain gh pr merge or direct push."
-version: 0.11.5
+version: 0.11.6
 author: Automata
 license: Apache-2.0
 metadata:
@@ -116,12 +116,11 @@ reports outcomes. When running under the Hermes harness, read
 
 ## Pre-existing defects found mid-unit
 
-Implementation sometimes reveals a defect that predates the unit. The
-unit never absorbs it silently and never works around it: file it
-(`sks-issue`), fix it as its own stacked link, never as a hidden hunk in
-the current PR's diff. A correction to a pushed PR is a child commit,
-never a rewrite. Full procedure: `references/pitfalls.md`
-("Pre-existing defects found mid-unit").
+A defect that predates the unit is never absorbed silently and never
+worked around: file it (`sks-issue`), fix it as its own stacked link,
+never as a hidden hunk in the current PR's diff. A correction to a
+pushed PR is a child commit, never a rewrite. Full procedure:
+`references/pitfalls.md`.
 
 ## Core rule: push to the org repo
 
@@ -178,14 +177,6 @@ surfaced.
   `Signed-off-by`. Full probe commands and org examples:
   `references/branch-protection.md` — read it when probing protection or a
   push/merge is rejected.
-
-## Rebuilding a branch whose bookmark is immutable
-
-A pushed bookmark is immutable — `jj rebase` onto a new base fails with
-"Commit ... is immutable". Rebuild on a fresh trunk commit; the recipe
-(`jj restore --from` intended files only, `bookmark set
---allow-backwards`, lease push) is in `references/jj-recovery.md`
-("Rebuilding a branch whose bookmark is immutable").
 
 ## Push flow
 
@@ -282,15 +273,12 @@ output:
   recipes are in `references/jj-recovery.md`.
 - **Size the PR from a stat, never from the push output** — `jj diff -r
   'main@origin..@' --git --stat` is the number that goes in the PR body.
-- **Prove cross-branch parity with `--from/--to`, not `-r`.** The recipe
-  is in `references/jj-recovery.md`; a failed parity check is not a passed
-  one.
+- **Prove cross-branch parity with `--from/--to`, not `-r`** — recipe in
+  `references/jj-recovery.md`; a failed parity check is not a passed one.
 - **Post-landing coherence check:** the unit leaves the codebase with
-  the same or fewer dominant paradigms than it found; when it cannot
-  (a genuinely new domain), the unit carries the ADR-style
-  justification note in its description. Recoherence work is
-  finished, never parked mid-transition — parking converts one
-  transition into two.
+  the same or fewer dominant paradigms than it found; a genuinely new
+  domain carries the ADR-style justification note in its description.
+  Recoherence work is finished, never parked mid-transition.
 
 ## Repo class detection
 

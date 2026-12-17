@@ -17,6 +17,7 @@
         "Body forbids skipping triage or code review",
         "Body: track the unit in the execution ledger with one entry per lifecycle phase, ledger toolset in 'sks-context' 'references/hermes.md' under the Hermes harness",
         "Body lifecycle Land phase names 'sks-land' as the sole owner",
+        "Body: a correction to a pushed PR is a child commit, never a rewrite",
         "See also lists 'docs/agent-workflow.md'"
       ]
     },
