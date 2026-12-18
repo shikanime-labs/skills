@@ -145,6 +145,7 @@ Operates a running system: release, landing, maintenance, sweeps.
 | `sks-schedule` | Use when creating, editing, or auditing Hermes cron jobs: job naming, prompt shape, the producer contract, toolsets, continuity, idempotency keys, and one-shot cleanup. |
 | `sks-sweep` | Use when running or authoring a sweep — cron fleet audits, repo hygiene, notification scans: the silent-when-green contract, two-pass applies, and the traps that silently zero a sweep. |
 | `sks-task` | Use when a task, todo, timeline, kanban card, or GitHub tasklist needs a home or a runner: classify it by lifetime and audience, then route it to the surface and skill that owns it. |
+| `sks-watch` | Use when a pull request, check run, or issue must be watched to a terminal state before the next act: one bounded script per watch, one line per state change, distinct exits for success, failure, and timeout. |
 
 ### Software development
 

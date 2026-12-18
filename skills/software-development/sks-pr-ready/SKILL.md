@@ -143,10 +143,8 @@ for the head it validated.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-watch` — bounded watch for landing waits; the script polls, the
+  runner discharges.
 - `sks-pr` — opens the draft this gate promotes.
 - `sks-review` — the first-review gate (step 4).
 - `sks-converge` — resolves review threads before re-validation.
