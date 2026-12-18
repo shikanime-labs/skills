@@ -107,6 +107,12 @@ Default to a single SKILL.md. Split into `references/` only when BOTH hold:
 2. **Size pressure** — the body exceeds budget (recommended 25k chars, hard
    ceiling 50k; measure with `wc -c`, chars track tokens at ~4/char — line
    counts are not a metric).
+3. **Implementation layer** — forge and harness specifics (the commands,
+   API shapes, and store paths of GitHub, GitLab, Gitea, Forgejo, Hermes,
+   dsh, and friends) live in `references/`, one file per surface,
+   regardless of size. The body stays at the instruction layer: the
+   procedure and its gates, routing one hop to the detail. This holds
+   even when both conditions above say single-file.
 
 **Distribution is a veto.** A skill that must travel as one file (CLI-embedded,
 printed by a subcommand, shared by paste) stays single-file regardless of size
