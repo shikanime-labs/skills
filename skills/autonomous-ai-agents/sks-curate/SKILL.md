@@ -4,7 +4,7 @@ description:
   "Use when updating, improving, compressing, or token-optimizing a skill or
   profile in a skills catalog: rework the body, tighten it, refresh evals,
   and keep it loadable."
-version: 0.5.2
+version: 0.5.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -242,6 +242,15 @@ naming the ceiling and the upgrade path.
   duplication, and the compression checklist above is the ladder applied to
   prose. This skill finds and removes the bloat; the structural audit step
   applies the same lens whole-repo.
+- **Lessons land as catalog edits, never as mirror edits.** A session
+  that learns a durable rule records it in a dedicated jj workspace on
+  a branch and ships it as its own small PR through this curation
+  flow. The live mirror at `~/.hermes/skills` is a consumer checkout
+  that only tracks catalog `main`; in-place edits there leave the
+  mirror dirty, are dropped by the next resync, and strand the lesson
+  outside review. `git status --porcelain` in the mirror must stay
+  empty between resyncs — a non-empty result means a lesson was
+  recorded in place; port it to a workspace and PR it.
 - **The local skill mirror drifts ahead of the repo.** The operational clone
   routinely runs hundreds of lines ahead of its repo twin — months of session
   learnings accumulated only in the operational clone. When curating, DIFF BOTH
