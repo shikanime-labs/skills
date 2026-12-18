@@ -6,29 +6,11 @@ dispatch primitive; resolve it here.
 
 ## Dispatch mapping
 
-| Harness     | Dispatch primitive                                              |
-| ----------- | --------------------------------------------------------------- |
-| Hermes      | `delegate_task(tasks=[…])` — `goal` carries the contract        |
-| DSH         | `subagent` / `subagent_fork` (fresh-context child); `spawn_teammate` + `send_message` for durable teammates |
-| Claude Code | Task tool subagent, one task per leaf                           |
-| Other       | Any primitive that runs a child agent in its own context and returns a result |
-
-### Hermes skeleton
-
-```python
-delegate_task(
-    tasks=[
-        {
-            "goal": "Implement <repo>.<unit>: <contract>. Workspace: "
-            "../<repo>.<unit>. Gates: <N>. Commit plain-English + "
-            "'Co-authored-by: Automata <automata@shikanime.studio>'.",
-            "context": "repo <org>/<repo>; rooted at trunk; "
-            "one workspace per unit per sks-async.",
-            "toolsets": ["terminal", "file"],
-        },
-    ]
-)
-```
+The dispatch primitive per harness lives in `sks-context`'s mapping
+files, section (d) Delegation and fan-out — `references/hermes.md`,
+`references/dsh.md`, `references/vibe.md`, `references/autoclaw.md`.
+Claude Code has no mapping file; its dispatch is the Task tool, one
+task per leaf.
 
 ## Rules that hold everywhere
 
