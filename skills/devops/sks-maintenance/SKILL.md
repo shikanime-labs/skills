@@ -265,6 +265,8 @@ section.
 
 ## See also
 
+- `sks-watch` — bounded watch for landing waits; the script polls, the
+  runner discharges.
 - `sks-context` — environment and harness facts, tool choice; read it
   first. The mapping file `sks-context` routes to for the harness in
   use carries the concrete primitives (execution ledger, board,
