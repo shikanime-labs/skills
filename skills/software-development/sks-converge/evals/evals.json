@@ -140,6 +140,25 @@
       ]
     },
     {
+      "id": "pr-open-threads",
+      "expected_output": "Converging a PR also resolves its open review threads: once the jj plane converges and pushes, Procedure C enumerates every unresolved inline review thread, verifies each point against the current head, reconciles per the Gate 4 buckets with an evidence comment before any resolve — never silently — re-requests the reviewer because resolving threads does not clear CHANGES_REQUESTED, and reads back that every thread is resolved. Commands live in references/resolve.md, buckets in references/pr-resolve.md; landing stays sks-land.",
+      "files": [],
+      "prompt": "The restack pushed cleanly but PR #15 still shows open review threads — converge the PR.",
+      "assertions": [
+        "Body: 'Procedure C' runs when the converged bookmark backs an open PR",
+        "Body: enumerate every unresolved review thread on the PR",
+        "Body: verify each point against the current head before writing any fix",
+        "Body: never resolve silently — post one rationale comment before resolving",
+        "Body: covered threads resolve with an evidence comment citing the exact diff lines",
+        "Body: resolving threads does not clear `CHANGES_REQUESTED`",
+        "Body: re-request the reviewer on the new head after resolving",
+        "Body: read back — every thread `isResolved: true`",
+        "Body: the thread enumeration and resolve commands live in `references/resolve.md`",
+        "Body: the Gate 4 buckets live in `references/pr-resolve.md`",
+        "Body: landing stays with `sks-land` — this procedure never merges"
+      ]
+    },
+    {
       "id": "restack-tree-audit",
       "expected_output": "No: a clean conflicts() is not a correct tree. Descendant patches replayed against hand-resolved parents can silently revert a file, and the branch pushes and fails only at eval time. Ports the trunk's post-fork deltas a whole-side pick dropped (enumerate per file with jj diff --from \u003cfork-point\u003e --to main@origin, grep the resolved tree for stale values), audits the final tree against the pre-restack head with jj diff --stat and accounts for every entry as trunk content or a deliberate port; for Nix machines repos the gate is the per-host eval sweep because nix-instantiate --parse proves syntax only.",
       "files": [],
