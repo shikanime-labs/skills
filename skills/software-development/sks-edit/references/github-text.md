@@ -30,6 +30,10 @@ extraction, the directed-value bar, look-back loop, update/rectification
 - **Mention escaping**: a bare `@name` in prose pings that user/team. Wrap
   any literal `@` — NestJS `@Inject(x)`, decorators, config keys — in a code
   span or fenced block; only code disables mention parsing.
+- **Parentheses**: never in prose. One is legal only as a code span or a
+  verbatim quoted string; anything else is an aside — name the thing
+  directly or cut it. File-side mechanics live in `sks-edit`
+  references/markdown-prose.md.
 - **Labeled fields are comma-separated under one label**: when a line carries
   multiple values (`Design:`, `Related:`, `Issue:`), write `Xxx: yyy, zzz` —
   never repeat the label (`Xxx: yyy` + `Xxx: zzz` is a defect).
@@ -299,7 +303,10 @@ impact.>
 ````
 
 Keep the body a stable problem statement; findings and candidate solutions
-go in comments. The PR body never borrows the issue shape and vice versa.
+go in comments. The PR body never borrows the issue shape and vice versa,
+and never retells the issue's problem statement in new words — a paraphrase
+of the issue drifts the day the issue moves. The issue owns the problem; the
+PR body states what the diff changes and why (shape: `sks-pr`).
 Prose rules: this skill's SKILL.md.
 
 ## Fallback PR Body (Machines-Class Repos)
