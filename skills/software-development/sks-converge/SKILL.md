@@ -2,7 +2,7 @@
 name: sks-converge
 description:
   "Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing."
-version: 0.6.1
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -65,6 +65,41 @@ shikanime repos.
 Skip the rebase when the revisions already sit on the current trunk; Procedures
 A and B work on any tree state. The layout sweep in step 4 applies whenever a
 trunk move relocated a directory, resolved conflicts or not.
+
+0. Census before touching anything.
+
+   ```bash
+   git fetch -q origin main
+   for c in $(git rev-list --reverse <stack-head>..origin/main); do
+     git merge-tree --write-tree --name-only <stack-head> "$c" >/dev/null 2>&1 \
+       || echo "CONFLICT: $(git log -1 --format='%h %s' "$c")"
+   done
+   ```
+
+   This names every trunk commit the stack conflicts with, and the files,
+   before a rebase materializes a dozen conflicted revisions. One file with
+   the same conflict on every commit is ONE decision: list the trunk's delta
+   to that file (`git diff $(git merge-base <stack-head> origin/main)
+   origin/main -- <file>`) and port it once into the file's new home (step 4
+   / Procedure A.2.4).
+
+   Two decisions the census feeds:
+
+   - **Relevance is judged by the TREE at the branch head, never by its
+     ancestry.** A branch that deletes the file or moves the mechanism to
+     another layer makes a fix for it moot there, even when the branch
+     carries the commit that introduced the bug:
+     `git ls-tree -r --name-only <head>` and `git show <head>:<path>`
+     decide, not the log. Reading the log and concluding "the bug is
+     live on this branch too" is the error.
+   - **A `restack on <PR N>` instruction: read N first**
+     (`gh pr view N --json state,headRefOid,files`). When N deletes the file
+     being fixed or relocates the layer it lives in, the fix has no object
+     on N — land it on trunk as its own unit and restack N onto that trunk,
+     and tell the user the order was inverted and why before landing
+     elsewhere. Rebasing a large stack another session authored, and the
+     non-FF push that follows, is a confirm-first write: rebase locally
+     only on an explicit word, and leave the remote untouched without one.
 
 1. Baseline.
 

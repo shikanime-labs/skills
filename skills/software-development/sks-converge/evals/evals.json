@@ -156,6 +156,18 @@
         "Body: '`jj file show -r \u003corig-sha\u003e -- \u003cpath\u003e` recovers the intended'",
         "Body: the exception is folding a deliberate working-copy fixup into the owning ancestor commit, which jj replays cleanly onto the descendants"
       ]
+    },
+    {
+      "id": "restack-census",
+      "expected_output": "Names every trunk commit the stack conflicts with, and the files, via a git merge-tree census before the rebase materializes a dozen conflicted revisions; relevance is judged by the tree at the branch head, never by ancestry, and a 'restack on PR N' instruction is read (state, head, files) before acting on it.",
+      "files": [],
+      "prompt": "I have to restack my jj stack onto main, which moved a lot. How do I learn every conflict before I start rebasing?",
+      "assertions": [
+        "Body mentions a 'Census before touching anything' step",
+        "Body mentions 'git merge-tree --write-tree' to name conflicts before a rebase materializes them",
+        "Body mentions that relevance is judged by the TREE at the branch head, never by its ancestry",
+        "Body mentions a 'restack on' instruction to read the PR's files first"
+      ]
     }
   ],
   "skill_name": "sks-converge"
