@@ -89,7 +89,7 @@ Track the unit in the execution ledger: one entry per isolation unit, marked
 complete only when the unit's gates have passed and been re-read, and marked
 skipped when a phase does not apply — the ledger is the execution record; status
 prose only reports outcomes. Read `sks-context` for the ledger toolset of the
-  harness in use.
+harness in use. `sks-task` routes the task notion.
 
 0. Durable escalation check. If the unit must survive the current session
    or needs an audit trail, create the board card with the contract in the

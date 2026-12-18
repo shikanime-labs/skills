@@ -1,6 +1,6 @@
 # Agent Workflow
 
-This catalog ships 48 skills. Every one carries the sks- prefix and
+This catalog ships 46 skills. Every one carries the sks- prefix and
 shares one doctrine from sks-context. This document maps those 48 by
 concern so an agent can reach the right skill without loading the
 whole catalog.
@@ -32,6 +32,9 @@ pick-next-step decision.
 - `sks-context` — Use when working in a target org's repos or operating the
   agent harness (Hermes or Mistral Vibe): the ecosystem map, environment
   facts, and harness references every workflow skill builds on.
+- `sks-task` — Use when a task, todo, timeline, kanban card, or GitHub
+  tasklist needs a home or a runner: classify it by lifetime and audience,
+  then route it to the surface and skill that owns it.
 - `sks-dev` — Use when running the local dev loop in a target org's repos:
   branching in a fresh jj workspace, push-to-origin, jj bookmark tracking, and
   landing via plain gh pr merge or direct push.

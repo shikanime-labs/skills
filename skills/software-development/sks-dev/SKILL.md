@@ -121,7 +121,7 @@ complete only when the phase's gate has passed and the phase's work is done, and
 marked skipped when the phase does not apply (e.g. phase 0 on an already-
 converged discussion) — the ledger is the execution record; status prose only
 reports outcomes. Read `sks-context` for the ledger toolset of the harness in
-  use.
+use. `sks-task` routes the task notion.
 
 ## Goal anchoring
 

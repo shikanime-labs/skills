@@ -61,6 +61,7 @@ Track the run in the execution ledger: one entry per probe (one per trial when
 verdict is recorded with its evidence, and marked skipped when a probe shape
 does not apply — the ledger is the execution record; status prose only reports
 outcomes. Read `sks-context` for the ledger toolset of the harness in use.
+`sks-task` routes the task notion.
 
 1. Decide the sandbox shape before opening anything:
 

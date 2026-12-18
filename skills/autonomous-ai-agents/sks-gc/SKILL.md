@@ -82,7 +82,7 @@ Track the sweep in the execution ledger: one entry per reclaim class
 when verification shows the class reclaimed, and marked skipped when the host
 makes a class a no-op — the ledger is the execution record; status prose only
 reports outcomes. Read `sks-context` for the ledger toolset of the harness in
-  use.
+use. `sks-task` routes the task notion.
 
 On hosts without a `jj` binary (automata), steps 1–4 are no-ops: local
 checkouts there are plain git with no sibling `<repo>.<unit>` dirs, and

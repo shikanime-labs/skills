@@ -48,8 +48,7 @@ Track the switched section in the execution ledger: one entry per procedure
 step, marked complete only when the step's proof has run (`gh api user` for the
 flip, `gh auth status` for the restore), and marked skipped when a step does not
 apply — the ledger is the execution record; status prose only reports outcomes.
-Read `sks-context` for the
-ledger toolset.
+Read `sks-context` for the ledger toolset. `sks-task` routes the task notion.
 
 1. Acquire the identity lock — a switched section without it races every
    concurrent `gh` call:

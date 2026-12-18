@@ -77,13 +77,12 @@ a status block with padding.
 
 ## Procedure
 
-1. Collect, read-only. Track the pass in the execution ledger: one entry
-   per source, marked complete only when the source's count is read back,
-   skipped when it does not apply — the ledger is the execution record. Read
-   `sks-context` for the ledger toolset of the harness in use. Each source
-   records its state — `full`,
-   `partiel(cause)`, or `indisponible(cause)`. A failed source is a
-   reported gap, never a silent drop.
+1. Collect, read-only. Track the pass in the execution ledger: one entry per
+source, marked complete only when the source's count is read back, skipped when
+it does not apply — the ledger is the execution record. Read `sks-context` for
+the ledger toolset of the harness in use. `sks-task` routes the task notion.
+Each source records its state — `full`, `partiel(cause)`, or
+`indisponible(cause)`. A failed source is a reported gap, never a silent drop.
 
    - Unread notifications: `gh api /notifications --paginate -H 'Accept:
      application/vnd.github+json'`. Count per reason.
