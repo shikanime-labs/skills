@@ -70,8 +70,8 @@ before proceeding.
 Track the tree in the execution ledger: one entry per child unit in the fan-out,
 marked complete only when the leaf's gate has re-run in the parent and the
 stream is retired, and marked skipped when a unit does not apply — the ledger is
-the execution record; status prose only reports outcomes. When running under the
-Hermes harness, read `sks-context` for the ledger toolset.
+the execution record; status prose only reports outcomes. Read `sks-context`
+for the ledger toolset of the harness in use.
 
 1. Tree before work — decompose vs issue ledger; record tree in plan/`todo`
    with leaf gates fixed BEFORE fan-out (contracts before delegation). With a
@@ -168,8 +168,8 @@ state — with one card per leaf and parent/child edges reproducing the tree
 exactly — depth (B needs A) and joins (C needs A AND B). The board is
 durable across restarts; delegation fan-out is process-local, so the tree
 survives a crash only if it lives on the board. When running under the
-Hermes harness, read `sks-context` for the card create/link,
-heartbeat, comment, complete/block, schedule, and list/show primitives.
+card create/link, heartbeat, comment, complete/block, schedule, and
+list/show primitives.
 
 - Board auto-promotion and dispatcher mechanics: see `sks-context`
   `references/hermes.md`.
