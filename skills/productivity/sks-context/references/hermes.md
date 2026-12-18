@@ -111,7 +111,35 @@ hermes kanban create '<title>' \
   --assignee default --skill sks-curate --priority 55 \
   --created-by cron \
   --idempotency-key 'cron:<job-name>:<unit identity>' --json
-```
+
+### Store, mutations, and drift
+
+- The store is one `jobs.json` roster keyed by immutable ids; read it
+  with python for full fields — `/var/lib/hermes/.hermes/cron/jobs.json`
+  from a session shell, `~/.hermes/cron/jobs.json` in the home layout.
+- `cronjob_manage` actions `create`, `update`, `remove` are keyed by
+  `job_id`; a one-shot sets `schedule` to the wakeup time, a recurring
+  job carries its interval. Renames go through `update` with the new
+  `name` only — id and prompt unchanged.
+- Batching rule: batched `tool_call` entries must each carry `"name":
+  "cronjob_manage"`, and local tools cannot be batched into one call —
+  one entry per invocation.
+- Producer config: continuity on and the core seven toolsets —
+  `terminal`, `file`, `web`, `browser`, `code_execution`, `skills`,
+  `kanban`. Skip vision, tts, image_gen and friends — token burn, no
+  producer value. Delivery targets: `origin` lands output in the origin
+  chat, `local` hides runs — exception, not the default.
+- `no_agent: true` jobs ignore prompt and skills entirely; the script's
+  stdout is delivered verbatim, and empty stdout sends nothing — that
+  silence is the watchdog contract. `enabled: false` with a null
+  `paused_reason` is drift worth a card; the daily cron sweep owns it.
+- **The continuity-shape pitfall.** Current builds persist continuity
+  as `context_from: ['self']` and carry no `continuity` key at all,
+  while the `cronjob_manage` response still echoes `"continuity": true`
+  — verify against `context_from == ['self']` on the raw store.
+- **Two cron worlds.** Hermes cron jobs live in `jobs.json`; a kube
+  CronJob lives in the cluster. A sweep may cover both, but a kube
+  CronJob never reads or writes `jobs.json`.
 
 ## (f) CLI and config surface
 

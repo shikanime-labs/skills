@@ -30,7 +30,7 @@ time, keyed by a stable idempotency key, delivering into chats or
 kanban. This skill owns the conventions for creating, renaming, and
 auditing jobs so the fleet stays legible and idempotent. The concrete
 store, mutation tool, and read paths are harness mechanics — see this
-skill's `references/hermes.md`.
+`sks-context` `references/hermes.md`.
 
 ## When to Use
 
@@ -48,6 +48,9 @@ world keeps its own store and tooling. Running the fleet audit sweep
 is also not this skill: `sks-sweep` owns the sweep recipe and routes
 cron fleet drift via `sks-sweep` `references/cron-fleet.md`.
 
+The per-harness locator — owner file, section, and primitives for each
+scheduler surface — is `references/surfaces.md`.
+
 ## The Store and the Tool
 
 - The store: one job roster keyed by immutable ids; read it back
@@ -62,7 +65,7 @@ cron fleet drift via `sks-sweep` `references/cron-fleet.md`.
   is the watchdog contract.
 - The concrete store path, read snippet, mutation tool, batching
   rule, toolset names, and the script-only field: see this skill's
-  `references/hermes.md`.
+  `sks-context` `references/hermes.md`.
 
 ## Procedure
 
@@ -139,7 +142,7 @@ for a producer at the admission limit.
    prose dies with the session context; a job fires without it.
    Completes when the store lists the job, the job id is recorded on
    the tracker entry, and the read-back shows it — per `sks-context`
-   `references/hermes.md` for the CLI read-back.
+   `sks-context` `references/hermes.md` for the CLI read-back.
 
 5. Set the standard agent config: continuity on and the core work
    toolsets; skip the media generators — token burn, no producer
@@ -188,7 +191,7 @@ for a producer at the admission limit.
 
 Read the store back and confirm the exact fields after any mutation.
 The store path and the read snippet: see this skill's
-`references/hermes.md`.
+`sks-context` `references/hermes.md`.
 
 - Producer run: units skipped at the admission limit are counted as
   deferred in the run's counts.
@@ -208,7 +211,7 @@ The store path and the read snippet: see this skill's
   first. The mapping file `sks-context` routes to for the harness in
   use carries the concrete primitives — execution ledger, board,
   delegation, scheduler, operator surface.
-- `references/hermes.md` — this skill's harness mapping: the store
+- `sks-context` `references/hermes.md` — the harness mapping: the store
   shape, the mutation tool and its rules, and the drift pitfalls
   behind the pointers above.
 - `sks-curate` — owns the kanban card lifecycle the producer
