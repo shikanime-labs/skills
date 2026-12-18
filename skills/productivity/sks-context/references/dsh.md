@@ -90,6 +90,15 @@ before the copy loop.
 - The agent tree is the second surface (observed): `list_agents`
   reads every reachable agent and `send_message` reaches any of
   them.
+- The task tree decomposes a goal into checkable leaves (observed):
+  `timeline_tree` starts or selects the goal's tree,
+  `timeline_tasks` writes tasks in batches — id, title, parent
+  edges, status pending, active, paused, blocked, done, or retired,
+  done counts and weights — `timeline_pull` names the runnable
+  leaves in priority order with blockers named, and `timeline_read`
+  plus `timeline_reply` carry the plan, reports, and discussions.
+  Parent edges gate the leaves; a leaf closes only when its gate
+  passes and the read-back confirms it.
 - Degradation per `references/harness.md`: dsh has no kanban, so the
   issue plus the ledger carry the work state; a long-running
   objective rides a goal.

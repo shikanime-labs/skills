@@ -56,6 +56,31 @@ Neutral name: the operator surface. Provides the harness's own CLI, its
 config file and home layout, and how this catalog installs or resyncs
 into it.
 
+### Task surface selection
+
+A task notion routes to a surface by its lifetime and audience, never
+by the harness's word for it:
+
+- Session-scoped personal items: the ledger surface. One entry per
+  work item, complete only on read-back evidence.
+- Work that must outlive the session, needs an audit trail, or feeds
+  a dispatcher: the board surface. In-process, session-scoped work
+  goes to delegation instead; the fan-out dies with the session.
+- Dependency-ordered units other actors consume: the GitHub issue
+  tree — problem statement and acceptance ledger on the issue,
+  sub-issues and tasklists as the visible work set. The write
+  mechanics are `sks-triage`'s relationship procedure; this interface
+  never restates them.
+- Work gated on a time or an external event: the scheduler surface,
+  parked until the gate lifts.
+- An objective that must survive automatic continuation rounds: the
+  goals surface, where the harness maps one. A task tree layered
+  under the goal decomposes it into checkable leaves.
+
+The mapping file of the harness in use names the concrete primitives
+for each surface. A skill that plans tasks routes here; it never
+carries a second task vocabulary.
+
 ## Mapping table
 
 All mapping files live in `references/` of this skill.
