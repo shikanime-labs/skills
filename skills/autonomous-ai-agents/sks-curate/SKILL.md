@@ -82,7 +82,8 @@ place. Four properties decide whether a body is worth its weight:
    Position is free — placement follows the body's own flow. A procedural
    skill without the line fails the audit; the fix is to add it in the
    catalog-standard wording (the harness toolset behind the line is named
-   in `sks-context`, loaded when running under the Hermes harness).
+   in `sks-context`, whose mapping file loads for the
+   harness in use).
 2. Decide the operation. From the baseline and the trigger, pick one:
    - Improve — the procedure is right but guidance is thin: add pitfalls,
      exact commands, a template, a checklist. Expect the body to grow, then
@@ -101,8 +102,7 @@ Track the pass in the execution ledger: one entry per step of
 the curation procedure, marked complete only when the step's done condition
 holds and its output is verified, and marked skipped when the step does not
 apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `sks-context`
-for the ledger toolset.
+outcomes. Read `sks-context` for the ledger toolset of the harness in use.
 
 3. Apply the distillation pass. Classify each edit by axis: invariant
    edits fix cross-domain agentic deficiencies (planning, tool use, context
@@ -301,9 +301,9 @@ Flip the curating PR's board card to `Done` (`sks-project`).
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  first. The mapping file `sks-context` routes to for the harness in
+  use carries the concrete primitives (execution ledger, board,
+  delegation, scheduler, operator surface).
 - `docs/agent-workflow.md` — load when deciding which skill owns a change or
   when curating a skill that other skills point at.
 - `sks-selfupdate` — orchestrates curation, then the dev workflow, then

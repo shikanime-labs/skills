@@ -175,9 +175,9 @@ routed to a surface topic verifies per that topic.
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  first. The mapping file `sks-context` routes to for the harness in
+  use carries the concrete primitives (execution ledger, board,
+  delegation, scheduler, operator surface).
 - `sks-investigate` — root-cause research before any fix.
 - `references/nixpkgs.md` — upstream NixOS/nixpkgs PR strategy.
 - `references/nixos-modules.md` — NixOS-module repo checks.
@@ -212,5 +212,4 @@ round, investigation phase, issue, or hypothesis check; one plain entry for a
 single short action), marked complete only when the item's gate has passed and
 the read-back confirms it, and marked skipped with a reason when the item does
 not apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `sks-context`
-for the ledger toolset.
+outcomes. Read `sks-context` for the ledger toolset of the harness in use.

@@ -243,7 +243,7 @@ destination. An artifact additionally proves its own self-containment — see
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
+  first. Read `sks-context`
   `references/hermes.md` for the harness primitives (execution ledger,
   board/kanban, delegation, CLI); its environment facts are what a block's
   figures are re-queried against.
@@ -264,5 +264,4 @@ round, investigation phase, issue, or hypothesis check; one plain entry for a
 single short action), marked complete only when the item's gate has passed and
 the read-back confirms it, and marked skipped with a reason when the item does
 not apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `sks-context`
-for the ledger toolset.
+outcomes. Read `sks-context` for the ledger toolset of the harness in use.

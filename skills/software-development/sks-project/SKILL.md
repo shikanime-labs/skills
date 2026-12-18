@@ -70,7 +70,7 @@ Status maps onto card state:
 
 A card created on the harness board sits in `todo` until every parent is
 done, then auto-promotes to `ready`; the dependency edge links parent and
-child. When running under the Hermes harness, read `sks-context`
+child. Read `sks-context`
 for the create/link primitives. The drift audit checks both boards: a
 `done` card whose Projects item still sits in `active` is drift exactly
 like a merged PR whose item never moved.
@@ -78,7 +78,7 @@ like a merged PR whose item never moved.
 The two boards must not diverge. When a card completes, the Projects
 Status follows in the same unit; when a human moves a Projects item, the
 card follows via comment/state reconciliation (primitives in
-`sks-context` under the Hermes harness). A child self-report is
+`sks-context`, whose mapping carries it). A child self-report is
 never proof — verify the live issue/PR state before completing the card or
 flipping the Status. No board in the harness: degrade gracefully — the
 Projects board and the existing ledger carry the work state alone.
@@ -110,7 +110,7 @@ an org fact: read `references/shikanime.md`.
 # limit: the org's admission limit, from references/<org>.md
 LIMIT=<limit>
 python3 <skill-dir>/scripts/admission.py <board-owner> <number> "$LIMIT"
-# board card count under the Hermes harness: read `sks-context`
+# board card count per the harness mapping: read `sks-context`
 # for the CLI read and the ADMIT/REFUSE jq verdict it feeds
 ```
 
@@ -331,9 +331,9 @@ intended column.
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  first. The mapping file `sks-context` routes to for the harness in
+  use carries the concrete primitives (execution ledger, board,
+  delegation, scheduler, operator surface).
 - `sks-triage` — boards a fresh issue; this skill sets its Status.
 - `sks-triage` — PR metadata; `--add-project` before Status here.
 - `sks-issue` / `sks-pr` — the phases Status mirrors.
@@ -369,5 +369,4 @@ round, investigation phase, issue, or hypothesis check; one plain entry for a
 single short action), marked complete only when the item's gate has passed and
 the read-back confirms it, and marked skipped with a reason when the item does
 not apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `sks-context`
-for the ledger toolset.
+outcomes. Read `sks-context` for the ledger toolset of the harness in use.

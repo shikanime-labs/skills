@@ -123,9 +123,9 @@ on its next tool result) — use it for contract-bound corrections such as
 an upstream defect found mid-pass; never re-dispatch a finished leaf to
 add scope. With a board, each child works its claimed card (the worker
 receives the harness task pointer) and the parent completes the card only
-after re-running the leaf gate — card primitives in `sks-context`
-under the Hermes harness. Dispatch skeleton: see
-`references/harness-delegation.md`, Hermes row.
+after re-running the leaf gate — card primitives in
+`sks-context`, whose mapping file carries them. Dispatch skeleton: see
+`references/harness-delegation.md`, the row for that harness.
 
 **Size each leaf against the child's call budget before fan-out.** A child
 caps at roughly 50 tool calls and a measured box costs at least two (the
@@ -238,16 +238,16 @@ gh pr list --repo <org>/<repo> --state open          # PRs exist per leaf
 
 DAG matches planned tree; every leaf has a PR linked to its issue; every gate
 has in-workspace evidence. With a board, read each leaf card (show primitive
-in `sks-context` under the Hermes harness): `done` with evidence
+in `sks-context`, whose mapping carries it): `done` with evidence
 metadata or `blocked` with a kind — the parent card completes only after
 every leaf gate re-runs in the parent.
 
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  first. The mapping file `sks-context` routes to for the harness in
+  use carries the concrete primitives (execution ledger, board,
+  delegation, scheduler, operator surface).
 - `sks-dev` — parent; run its assumption-validation gate BEFORE
   fan-out.
 - `sks-commit` / `sks-pr` — commit shape (co-author trailer) and PR linkage.

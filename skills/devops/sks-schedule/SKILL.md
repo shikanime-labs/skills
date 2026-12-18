@@ -48,16 +48,15 @@ cron fleet drift via `sks-sweep` `references/cron-fleet.md`.
 ## The Store and the Tool
 
 - Store: `~/.hermes/cron/jobs.json`. Read it with python for full
-  fields; when running under the Hermes harness, read
-  `sks-context` for the CLI summary view.
+  fields; read `sks-context` for the CLI summary view of the
+  harness in use.
 - Mutations: the `cronjob_manage` tool, actions `create`, `update`,
   `remove` keyed by `job_id`. Batched `tool_call` entries must each
   carry `"name": "cronjob_manage"`, and local tools cannot be batched
   into one call — one entry per invocation.
 - `enabled_toolsets` and `continuity` are store-supported but only
   reachable through `cronjob_manage` `update`; the CLI flag surface
-  lives in `sks-context` when running under the Hermes
-  harness.
+  lives in `sks-context` for the harness in use.
 - `no_agent: true` jobs ignore prompt and skills entirely; their
   script's stdout is delivered verbatim, and EMPTY stdout sends
   nothing at all — that silence is the watchdog contract.
@@ -68,8 +67,8 @@ Track the job in the execution ledger: one entry per procedure step, marked
 complete only when the step's "Completes when" readback has passed, and marked
 skipped with a reason when a step does not apply (e.g. the watchdog wrapper on a
 producer that is not a watchdog) — the ledger is the execution record; status
-prose only reports outcomes. When running under the Hermes harness, read
-`sks-context` for the ledger toolset.
+prose only reports outcomes. Read `sks-context` for the ledger toolset of the
+  harness in use.
 
 1. Name it `<frequency>-<verb>-<subject>`: verb first naming the
    action the run takes, subject second (`daily-sweep-github`,
@@ -87,9 +86,9 @@ prose only reports outcomes. When running under the Hermes harness, read
 3. Write the producer prompt — three parts: an intro naming the
    surface (matching the job name), numbered steps enumerating
    concrete work units with unit identity defined (`<job or object
-   id>` plus drift kind), then the kanban-first block — when running
-   under the Hermes harness, read `sks-context` for the
-   exact card-create command shape.
+   id>` plus drift kind), then the kanban-first block — read `sks-context` for
+   the exact
+   card-create command shape of the harness in use.
 
    The key derives from the unit's stable identity so re-sweeps dedupe
    instead of spawning twins; close the run by delivering counts —
@@ -224,9 +223,9 @@ for j in sorted(jobs, key=lambda x: x.get('name') or ''):
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  first. The mapping file `sks-context` routes to for the harness in
+  use carries the concrete primitives (execution ledger, board,
+  delegation, scheduler, operator surface).
 - `sks-curate` — owns the kanban card lifecycle the producer enqueues into.
 - `sks-project` — owns the admission gate a producer answers to.
 - `sks-audit` — the fleet-health audit surface a sweep files findings under.

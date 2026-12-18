@@ -310,8 +310,9 @@ gracefully and keep pulling from the `sks-project` board.
   in `todo` until every parent reaches `done`, then auto-promotes to
   `ready`; the gateway dispatcher claims ready cards and spawns the
   assigned profile in an isolated workspace. Inter-unit dependencies are
-  parent/child edges. When running under the Hermes harness, read
-  `sks-context` for the list/show/link primitives.
+  parent/child edges. Read
+  `sks-context` for the list/show/link primitives of the
+  harness in use.
 - **Run.** The worker receives the harness task pointer naming its claimed
   card; heartbeat long units and leave notes that must survive across
   worker runs (primitives in `sks-context`).
@@ -365,15 +366,15 @@ carried as a stacked unit, refused by the admission gate with the card
 left in place, or the budget expired with the standing report
 stating which. For cards worked from the harness board, apply the Close
 rule in Durable pull: verify the completion metadata against the real
-artifacts before completing the card (primitive in `sks-context`
-under the Hermes harness).
+artifacts before completing the card (primitive in `sks-context`,
+whose mapping carries it).
 
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  first. The mapping file `sks-context` routes to for the harness in
+  use carries the concrete primitives (execution ledger, board,
+  delegation, scheduler, operator surface).
 - `sks-project` — the board this loop reads.
 - `sks-plan` — the strategy plane upstream of this loop; an empty board
   with an unconverged backlog routes back there.
@@ -414,5 +415,4 @@ round, investigation phase, issue, or hypothesis check; one plain entry for a
 single short action), marked complete only when the item's gate has passed and
 the read-back confirms it, and marked skipped with a reason when the item does
 not apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `sks-context`
-for the ledger toolset.
+outcomes. Read `sks-context` for the ledger toolset of the harness in use.

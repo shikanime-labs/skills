@@ -79,9 +79,9 @@ a status block with padding.
 
 1. Collect, read-only. Track the pass in the execution ledger: one entry
    per source, marked complete only when the source's count is read back,
-   skipped when it does not apply — the ledger is the execution record. When
-   running under the Hermes harness, read `sks-context` for the
-   ledger toolset. Each source records its state — `full`,
+   skipped when it does not apply — the ledger is the execution record. Read
+   `sks-context` for the ledger toolset of the harness in use. Each source
+   records its state — `full`,
    `partiel(cause)`, or `indisponible(cause)`. A failed source is a
    reported gap, never a silent drop.
 
@@ -224,9 +224,9 @@ this section.
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  first. The mapping file `sks-context` routes to for the harness in
+  use carries the concrete primitives (execution ledger, board,
+  delegation, scheduler, operator surface).
 - `docs/agent-workflow.md` — the standard workflow map this skill plugs
   into.
 - `sks-tldr` — the block format when the brief must survive the session.

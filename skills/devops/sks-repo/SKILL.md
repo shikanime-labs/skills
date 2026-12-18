@@ -59,8 +59,8 @@ Track the bootstrap in the execution ledger: one entry per procedure step,
 marked complete only when the step's gate has passed and its readback is in hand
 (rulesets byte-compared, PR merged, tag pushed), and marked skipped with a
 reason when a step does not apply — the ledger is the execution record; status
-prose only reports outcomes. When running under the Hermes harness, read
-`sks-context` for the ledger toolset.
+prose only reports outcomes. Read `sks-context` for the ledger toolset of the
+  harness in use.
 
 1. Apply the 5-ruleset template. The canonical payloads live on any
    already-protected repo in the org
@@ -282,9 +282,9 @@ gh api repos/<org>/<repo>/tags -q '.[].name'
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  first. The mapping file `sks-context` routes to for the harness in
+  use carries the concrete primitives (execution ledger, board,
+  delegation, scheduler, operator surface).
 - `sks-dev` — the loop this bootstrap feeds into (workspace, commit,
   PR, land).
 - Generated workflows land as rendered YAML; behavior changes go to the

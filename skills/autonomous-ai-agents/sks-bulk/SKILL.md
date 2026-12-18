@@ -56,8 +56,8 @@ repo (`sks-async`).
 Track the batch in the execution ledger: one entry per target (mirroring its
 plan-file row), marked complete only when the target's live state is verified
 after the batch, and marked skipped when a target drops out of the set — the
-ledger is the execution record; status prose only reports outcomes. When running
-under the Hermes harness, read `sks-context` for the ledger toolset.
+ledger is the execution record; status prose only reports outcomes. Read
+`sks-context` for the ledger toolset of the harness in use.
 
 1. Enumerate and filter targets in the query, not afterwards. Empty
    repos carry no default branch, so every later branch or commit step fails
@@ -111,8 +111,8 @@ under the Hermes harness, read `sks-context` for the ledger toolset.
    On a harness with board primitives, the board is the resumability layer
    for big batches: one card per target (or per target batch), so an
    interrupted sweep resumes from the board instead of re-driving the whole
-   plan file — when running under the Hermes harness, read
-   `sks-context` for the board primitives. The plan file stays
+   plan file — read `sks-context`
+   for the board primitives. The plan file stays
    the enumeration contract — the card references its plan row, never
    restates it. A child self-report is never proof — verify the target's
    live state before completing its card. No board in the harness: the plan
@@ -247,9 +247,9 @@ named with its reason.
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  first. The mapping file `sks-context` routes to for the harness in
+  use carries the concrete primitives (execution ledger, board,
+  delegation, scheduler, operator surface).
 - `sks-dev` — the one-repo loop this scales out.
 - `sks-delegate` — isolation workspace for the change itself.
 - `sks-commit` — commit envelope the batch commits must carry.

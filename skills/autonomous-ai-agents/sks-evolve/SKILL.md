@@ -123,9 +123,9 @@ and the issue ledger is discharged N of N.
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  first. The mapping file `sks-context` routes to for the harness in
+  use carries the concrete primitives (execution ledger, board,
+  delegation, scheduler, operator surface).
 - `sks-selfupdate` / `sks-curate` — the batch shell and the rework pass; both
   cover profiles alongside skills.
 - `sks-edit` SKILL.md — skill authoring; profiles are authored and curated
