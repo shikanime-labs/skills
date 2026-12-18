@@ -269,6 +269,32 @@
         "references/vibe.md: 'inside `git show` compares against nothing and makes every copy read as'",
         "references/vibe.md: prove the refresh with `diff -rq \u003csrc\u003e \u003cdst\u003e` per skill, and never refresh on a guess when the question is open"
       ]
+    },
+    {
+      "id": "dsh-schedule",
+      "expected_output": "Routes scheduling to references/dsh.md: schedule_create takes a name, an instruction, a start time in UTC or an IANA zone, an RFC 5545 repeat rule, and a target that delivers to this_session, new_once, or new; a profile without the Schedule service or a preset without the reminder tools records the no-op.",
+      "files": [],
+      "prompt": "I'm running under dsh and want a daily 09:00 reminder that opens a fresh conversation each time - how does that map to the harness tools?",
+      "assertions": [
+        "Body read 'references/dsh.md' when running under dsh (the DeepSeek harness)",
+        "references/dsh.md names 'schedule_create(title, prompt, rrule, target)' and an RFC 5545 repeat rule",
+        "references/dsh.md states the target delivers to 'this_session', 'new_once', or 'new'",
+        "references/dsh.md states schedule_edit pauses, resumes, or deletes one by id while keeping the task id",
+        "references/dsh.md states a profile without the Schedule service or a preset without the reminder tools records the no-op"
+      ]
+    },
+    {
+      "id": "dsh-resync",
+      "expected_output": "Install routes copy each skill directory from a clone into ~/.dsh/skills/ and/or ~/.agents/skills/, a pull-then-recopy loop refreshes after pulling main, and the load is verified through the skill tool by exact name in a fresh session with the frontmatter name equal to the directory.",
+      "files": [],
+      "prompt": "How do I get this skills catalog into my dsh home so a session can load sks-dev, and how do I refresh it after pulling main?",
+      "assertions": [
+        "Body read 'references/dsh.md' when running under dsh (the DeepSeek harness)",
+        "references/dsh.md: copy each skill directory from a clone of this repo into '~/.dsh/skills/' and/or '~/.agents/skills/'",
+        "references/dsh.md: the copy loop 'for d in skills/*/*/; do cp -R \"$d\" ~/.dsh/skills/; done'",
+        "references/dsh.md: pull-then-recopy refresh loop after pulling main, with jj git fetch then jj rebase -d main@origin in the clone",
+        "references/dsh.md: verify the skill resolves through the 'skill' tool by exact name in a fresh session and the frontmatter 'name' equals the directory"
+      ]
     }
   ],
   "skill_name": "sks-context"
