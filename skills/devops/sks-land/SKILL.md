@@ -396,9 +396,9 @@ repo: the Gate 5 flip, the SonarQube gate, the French post-merge rationale.
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  first. The mapping file `sks-context` routes to for the harness in
+  use carries the concrete primitives (execution ledger, board,
+  delegation, scheduler, operator surface).
 - `sks-investigate` — root-cause research before any fix.
 - `sks-commit`, `sks-pr` — the conventions Gate 5 enforces before merge.
 - `sks-pr-ready` — the draft→ready flip that precedes the human approval.

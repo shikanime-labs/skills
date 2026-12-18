@@ -86,8 +86,8 @@ Hermes harness, read `sks-context` for the ledger toolset.
 2. Enumerate units with their requirements — capability tag (model/tool/
    permission), target machine, and a rough resource weight (cpu/mem/io). Record
    the list in the linked issue before dispatching. Create one card per unit
-   under a parent swarm card (create primitive in `sks-context`
-   under the Hermes harness) — see *Board state*.
+   under a parent swarm card (create primitive in `sks-context`,
+   whose mapping carries it) — see *Board state*.
 
 3. Probe runner pressure before assigning. Read live load on candidate
    machines; a unit whose weight exceeds a host's headroom must move or wait.
@@ -115,8 +115,8 @@ Hermes harness, read `sks-context` for the ledger toolset.
 6. Reconcile. Collect results, surface a blocked child as a `BLOCKED:`
    report with evidence, and merge only units that passed. On a board, close
    each unit card with the evidence in metadata, or block it with a kind and
-   reason for a structured stall (primitives in `sks-context`
-   under the Hermes harness). Reclaim idle agents / workspaces with
+   reason for a structured stall (primitives in `sks-context`,
+   whose mapping carries them). Reclaim idle agents / workspaces with
    `sks-gc`.
 
 ## Board state
@@ -137,7 +137,7 @@ memory.
 - No board in the harness means fall back to the linked-issue ledger as
   before.
 
-When running under the Hermes harness, read `sks-context` for the
+Read `sks-context` for the
 board primitives (create/link, heartbeat, comment, complete/block,
 schedule, list/show).
 
@@ -167,7 +167,7 @@ curl --fail --silent --show-error https://<host>:9900/.well-known/agent-card.jso
 
 Validate the Agent Card with the harness A2A discovery tool; plain curl works
 when A2A tooling is unavailable. With a board, read the parent swarm card
-(show primitive in `sks-context` under the Hermes harness): every
+(show primitive in `sks-context`, whose mapping carries it): every
 unit has a child card, and each child ends `done` with evidence metadata or
 `blocked` with a kind — never silently missing.
 
@@ -180,9 +180,9 @@ debugging A2A delivery.
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  first. The mapping file `sks-context` routes to for the harness in
+  use carries the concrete primitives (execution ledger, board,
+  delegation, scheduler, operator surface).
 - `sks-adversarial` — wrap an uncertain swarm in a disposable sandbox.
 - `sks-async` — in-repo parallel streams when no agent cluster is needed.
 - `sks-investigate` — root-cause discipline before executing a swarm.

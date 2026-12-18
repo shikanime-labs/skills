@@ -81,8 +81,8 @@ Track the sweep in the execution ledger: one entry per reclaim class
 (workspaces, dangling bookmarks, remote branches, scratch), marked complete only
 when verification shows the class reclaimed, and marked skipped when the host
 makes a class a no-op — the ledger is the execution record; status prose only
-reports outcomes. When running under the Hermes harness, read
-`sks-context` for the ledger toolset.
+reports outcomes. Read `sks-context` for the ledger toolset of the harness in
+  use.
 
 On hosts without a `jj` binary (automata), steps 1–4 are no-ops: local
 checkouts there are plain git with no sibling `<repo>.<unit>` dirs, and
@@ -333,9 +333,9 @@ Memory-less environments skip this section.
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  first. The mapping file `sks-context` routes to for the harness in
+  use carries the concrete primitives (execution ledger, board,
+  delegation, scheduler, operator surface).
 - `sks-async` — the fan-out that creates the workspaces/bookmarks this skill
   reclaims.
 - `sks-dev` — isolation workspace pattern (`../<repo>.fix`).

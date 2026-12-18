@@ -106,7 +106,7 @@ per host/service validated, marked complete only when the phase's gate has
 passed and the live state has been read back, and marked skipped with a reason
 when a phase does not apply (e.g. lane A's running-state validation on a trivial
 fix) — the ledger is the execution record; status prose only reports outcomes.
-When running under the Hermes harness, read `sks-context` for the
+Read `sks-context` for the
 ledger toolset.
 
 1. Classify the lane and pick exactly one component. Two versions in one
@@ -266,9 +266,9 @@ section.
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `sks-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+  first. The mapping file `sks-context` routes to for the harness in
+  use carries the concrete primitives (execution ledger, board,
+  delegation, scheduler, operator surface).
 - `docs/agent-workflow.md` — the standard workflow map this skill plugs
   into.
 - `sks-plan` / `sks-iterate` — the plan plane and the loop that picks
