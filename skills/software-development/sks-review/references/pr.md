@@ -161,6 +161,12 @@ Verdict-choice rules (look-back corroboration, the
 requested-review COMMENT case, bot-authored PRs):
 `references/posting.md`.
 
+Stale-review dismissal: when the head moved, a `CHANGES_REQUESTED`
+review pinned to the superseded head should have been auto-dismissed
+on push — if it survived (setting off or GitHub incident), dismiss it
+per `references/re-review-head-movement.md` before posting the new
+review.
+
 ## Pitfalls
 
 - Flaky/long-latency providers stall delegated reviews: see

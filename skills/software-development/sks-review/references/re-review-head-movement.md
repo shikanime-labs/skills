@@ -66,3 +66,44 @@ When every finding is resolved at the new head, post a body-only COMMENT
 review (no inline comments) whose body lists what was re-verified — the
 new head earns its own review record and the body is the audit trail for
 the verdict change.
+
+## Auto-dismiss did not fire: dismiss the stale review yourself
+
+Pushing a new head is supposed to auto-dismiss a stale
+`CHANGES_REQUESTED` review (the repo's "dismiss stale pull request
+reviews" setting), but it sometimes does not happen — the setting is
+off, or a GitHub incident leaves the review stuck while the web UI
+cannot reach it. A review pinned to a superseded head then blocks the
+PR forever. When re-reviewing at a moved head, list the live reviews —
+all pages — and dismiss your own stale ones:
+
+```bash
+you=$(gh api user --jq .login)
+head=$(gh api repos/<org>/<repo>/pulls/<N> --jq .head.sha)
+gh api --paginate repos/<org>/<repo>/pulls/<N>/reviews --jq '.[]' \
+  | jq -r --arg you "$you" --arg head "$head" \
+      'select(.state=="CHANGES_REQUESTED" and .commit_id != $head)
+       | [.id, .commit_id, .user.login] | @tsv' \
+  | while IFS=$'\t' read -r id commit author; do
+      head=$(gh api repos/<org>/<repo>/pulls/<N> --jq .head.sha)
+      [ "$commit" = "$head" ] && continue   # live head: never dismiss
+      if [ "$author" != "$you" ]; then
+        echo "report to operator, not dismissed: review $id by $author"
+        continue
+      fi
+      gh api -X PUT repos/<org>/<repo>/pulls/<N>/reviews/$id/dismissals \
+        -f event=DISMISS \
+        -f message="Stale review on superseded head $commit."
+      gh api repos/<org>/<repo>/pulls/<N>/reviews/$id --jq .state
+    done
+```
+
+Rules: dismiss only reviews you authored (`user.login == $you`) — a
+human reviewer's stale `CHANGES_REQUESTED` is a human gate, not yours
+to dismiss; the loop prints those for the operator to decide instead.
+Re-read the head before each dismissal and skip a review pinned to
+that fresh head: a live `CHANGES_REQUESTED` on the current head gates
+the merge until re-reviewed; never dismiss it. Verify by read-back
+per review id — `GET .../reviews/<id>` must print `DISMISSED` — not
+by the mutation return, and not by `reviewDecision`, which still reads
+`CHANGES_REQUESTED` while any live review remains on the head.
