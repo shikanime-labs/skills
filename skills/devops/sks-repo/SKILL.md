@@ -60,7 +60,7 @@ marked complete only when the step's gate has passed and its readback is in hand
 (rulesets byte-compared, PR merged, tag pushed), and marked skipped with a
 reason when a step does not apply — the ledger is the execution record; status
 prose only reports outcomes. Read `sks-context` for the ledger toolset of the
-  harness in use.
+harness in use. `sks-task` routes the task notion.
 
 1. Apply the 5-ruleset template. The canonical payloads live on any
    already-protected repo in the org

@@ -112,7 +112,7 @@ Track the landing in the execution ledger: one entry per landing gate, marked
 complete only when the gate's check has passed on the current head and been read
 back, and marked skipped with a reason when the gate does not apply — the ledger
 is the execution record; status prose only reports outcomes. Read `sks-context`
-for the ledger toolset of the harness in use.
+for the ledger toolset of the harness in use. `sks-task` routes the task notion.
 
 ## Merge
 

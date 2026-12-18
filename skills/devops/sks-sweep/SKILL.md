@@ -58,7 +58,7 @@ marked complete only when that unit's pass has run and its counts (found,
 enqueued, deduped) have been delivered, and marked skipped with a reason when a
 unit is out of scope for this run — the ledger is the execution record; status
 prose only reports outcomes. Read `sks-context` for the ledger toolset of the
-  harness in use.
+harness in use. `sks-task` routes the task notion.
 
 ## Match table
 

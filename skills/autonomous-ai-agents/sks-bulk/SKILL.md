@@ -57,7 +57,8 @@ Track the batch in the execution ledger: one entry per target (mirroring its
 plan-file row), marked complete only when the target's live state is verified
 after the batch, and marked skipped when a target drops out of the set — the
 ledger is the execution record; status prose only reports outcomes. Read
-`sks-context` for the ledger toolset of the harness in use.
+`sks-context` for the ledger toolset of the harness in use. `sks-task` routes
+the task notion.
 
 1. Enumerate and filter targets in the query, not afterwards. Empty
    repos carry no default branch, so every later branch or commit step fails

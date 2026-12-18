@@ -1,0 +1,44 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Classifies by lifetime and audience per sks-context references/harness.md: work that outlives the session routes to the board surface — sks-project sets the cards, sks-iterate runs them.",
+      "files": [],
+      "prompt": "I have a pile of todos for the storage migration and I keep losing track across sessions. Where do these go?",
+      "assertions": [
+        "Body classifies by lifetime and audience",
+        "Routes work that outlives the session to sks-project and sks-iterate"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "The GitHub issue tree surface: sks-plan cuts the units, sks-triage wires the relationships.",
+      "files": [],
+      "prompt": "These three units must be cut into dependency-ordered issues the dispatcher can pick up.",
+      "assertions": [
+        "Routing index maps the GitHub issue tree to sks-plan and sks-triage"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Near-miss: that is a review, not a task notion — sks-review fires and sks-task does not.",
+      "files": [],
+      "prompt": "Review the diff on this PR for formatting drift.",
+      "assertions": [
+        "Body does not claim review or authoring work",
+        "Body routes only task notions"
+      ]
+    },
+    {
+      "id": 4,
+      "expected_output": "The routing index only, in the sks-edit mold; the selection doctrine lives in sks-context references/harness.md and the runners keep their procedures.",
+      "files": [],
+      "prompt": "Anatomy check: what does this skill's body own?",
+      "assertions": [
+        "Body carries the routing index and never restates the surface mapping",
+        "Frontmatter name equals the directory sks-task"
+      ]
+    }
+  ],
+  "skill_name": "sks-task"
+}

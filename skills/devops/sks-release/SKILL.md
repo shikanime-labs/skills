@@ -49,7 +49,7 @@ complete only when the step's verification has run and read back (the green
 gate, the tag signature, the body-length readback), and marked skipped with a
 reason when a step does not apply — the ledger is the execution record; status
 prose only reports outcomes. Read `sks-context` for the ledger toolset of the
-  harness in use.
+harness in use. `sks-task` routes the task notion.
 
 ### 1. Gate: green main at the remote tip
 

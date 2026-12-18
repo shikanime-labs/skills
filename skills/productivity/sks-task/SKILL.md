@@ -1,0 +1,90 @@
+---
+name: sks-task
+description:
+  "Use when a task, todo, timeline, kanban card, or GitHub tasklist needs a
+  home or a runner: classify it by lifetime and audience, then route it to
+  the surface and skill that owns it."
+version: 0.1.0
+author: Automata
+license: Apache-2.0
+metadata:
+  hermes:
+    tags:
+      - tasks
+      - routing
+    related_skills:
+      - sks-plan
+      - sks-project
+      - sks-iterate
+      - sks-triage
+      - sks-context
+platforms:
+  - linux
+  - macos
+  - windows
+---
+
+# Task Routing
+
+## When to Use
+
+- A task, todo, timeline, kanban card, or GitHub tasklist needs a home
+  or a runner.
+- An agent must classify where work lives before creating it.
+
+Not for executing the routed unit — the runner owns that.
+
+## Routing index
+
+This catalog's router for the task axis, in the `sks-edit` mold: the
+body carries the index, the doctrine lives at the owners. The selection
+rule — a task notion routes to a surface by its lifetime and audience,
+never by the harness's word for it — is `sks-context`
+`references/harness.md`. This skill names the runner; the per-harness
+locator is `references/surfaces.md`.
+
+| Task notion | Surface | Runner |
+| --- | --- | --- |
+| Session-scoped personal items | ledger | the current skill; toolset per `sks-context` |
+| Work that outlives the session, or feeds a dispatcher | board | `sks-plan` plans, `sks-project` boards, `sks-iterate` runs |
+| An objective decomposed into dependency-ordered units | GitHub issue tree | `sks-plan` cuts it, `sks-triage` wires it |
+| A tasklist or sub-issue write | GitHub relationships | `sks-triage` |
+| Recurring or time-gated work | scheduler | `sks-schedule` for the producer contract |
+
+## Procedure
+
+1. Classify the notion by lifetime and audience per
+   `sks-context` `references/harness.md`; the owner file, section, and
+   primitives for the surface are in `references/surfaces.md`.
+2. Route to the runner above; the runner owns the shape and its
+   procedure.
+3. One notion, one surface: never mirror a task into a second surface.
+
+## Pitfalls
+
+- **A wrapper for the mapping.** The surface mapping has one owner;
+  routing here never restates it.
+- **Mirrored tasks.** The same work in a board card and a goal leaf is
+  two ledgers. Pick the surface the lifetime demands and move the
+  task, not copy it.
+
+## Verification
+
+- Both manifests parse and list sks-task exactly once; the README
+  table carries the row.
+- The routed runner loads: its frontmatter name matches its directory.
+
+## See also
+
+- `sks-context` — the harness surface selection rule this router
+  applies.
+- `sks-plan`, `sks-project`, `sks-iterate`, `sks-triage`,
+  `sks-schedule` — the runners.
+
+## Execution ledger
+
+Track the routing in the execution ledger: one entry per routed
+notion, marked complete only when the runner accepted it and the
+read-back confirms it, and marked skipped with a reason when the item
+does not apply. Read `sks-context` for the ledger toolset of the
+harness in use.

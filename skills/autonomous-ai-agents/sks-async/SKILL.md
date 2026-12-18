@@ -70,8 +70,8 @@ before proceeding.
 Track the tree in the execution ledger: one entry per child unit in the fan-out,
 marked complete only when the leaf's gate has re-run in the parent and the
 stream is retired, and marked skipped when a unit does not apply — the ledger is
-the execution record; status prose only reports outcomes. Read `sks-context`
-for the ledger toolset of the harness in use.
+the execution record; status prose only reports outcomes. Read `sks-context` for
+the ledger toolset of the harness in use. `sks-task` routes the task notion.
 
 1. Tree before work — decompose vs issue ledger; record tree in plan/`todo`
    with leaf gates fixed BEFORE fan-out (contracts before delegation). With a

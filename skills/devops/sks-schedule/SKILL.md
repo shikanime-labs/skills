@@ -66,13 +66,12 @@ cron fleet drift via `sks-sweep` `references/cron-fleet.md`.
 
 ## Procedure
 
-Track the job in the execution ledger: one entry per procedure step,
-marked complete only when the step's "Completes when" readback has
-passed, and marked skipped with a reason when a step does not apply,
-such as the watchdog wrapper on a producer that is not a watchdog —
-the ledger is the execution record; status prose only reports
-outcomes. Read `sks-context` for the ledger toolset of the harness in
-use.
+Track the job in the execution ledger: one entry per procedure step, marked
+complete only when the step's "Completes when" readback has passed, and marked
+skipped with a reason when a step does not apply, such as the watchdog wrapper
+on a producer that is not a watchdog — the ledger is the execution record;
+status prose only reports outcomes. Read `sks-context` for the ledger toolset of
+the harness in use. `sks-task` routes the task notion.
 
 1. Name it `<frequency>-<verb>-<subject>`: verb first naming the
    action the run takes, subject second: `daily-sweep-github`,

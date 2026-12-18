@@ -106,8 +106,7 @@ per host/service validated, marked complete only when the phase's gate has
 passed and the live state has been read back, and marked skipped with a reason
 when a phase does not apply (e.g. lane A's running-state validation on a trivial
 fix) — the ledger is the execution record; status prose only reports outcomes.
-Read `sks-context` for the
-ledger toolset.
+Read `sks-context` for the ledger toolset. `sks-task` routes the task notion.
 
 1. Classify the lane and pick exactly one component. Two versions in one
    PR make a failed validation unattributable.

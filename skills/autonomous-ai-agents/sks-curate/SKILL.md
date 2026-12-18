@@ -65,46 +65,40 @@ place. Four properties decide whether a body is worth its weight:
 
 ## Curation procedure
 
-1. Scope. Confirm the target skill exists and read its current
-   `SKILL.md`, `evals/evals.json`, `.skillignore`, and any `references/`.
-   Record a baseline: `wc -l SKILL.md`, a token estimate, and the evals
-   assertion list. You cannot judge compression without a number to beat.
-   Whole-catalog shortcut: `scripts/catalog-audit.py <repo-root>` prints
-   the per-skill JSON audit (frontmatter fields, name↔directory match,
-   Use-when trigger, tracker line, dangling references, eval-manifest
-   parse); cross-skill pointers surface as notes and quoted
-   progressive-disclosure examples can still flag as missing — classify
-   against sibling skill directories before acting on a flag.
-   Audit for the tracker line — the body must carry the
-   execution-ledger line with the catalog semantics: one entry
-   per procedure unit, complete only when the unit's done condition has
-   passed and been read back, skipped with a reason when it does not apply.
-   Position is free — placement follows the body's own flow. A procedural
-   skill without the line fails the audit; the fix is to add it in the
-   catalog-standard wording (the harness toolset behind the line is named
-   in `sks-context`, whose mapping file loads for the
-   harness in use).
-2. Decide the operation. From the baseline and the trigger, pick one:
-   - Improve — the procedure is right but guidance is thin: add pitfalls,
-     exact commands, a template, a checklist. Expect the body to grow, then
-     re-compress the rest to hold the budget.
-   - Compress — the body is over budget, wordy, or padded with what the
-     agent already knows: cut prose, merge duplicate phases, prefer tables and
-     lists over sentences, delete content that repeats `related_skills`.
-   - Update — the workflow it describes changed: revise commands, gates,
-     and pitfalls; reconcile the `## When to Use` triggers.
-   Curation measures the catalog, not vibes: a skill whose body
-   duplicates a sibling's rule is folded into its owner (translation
-   surface shrink). The audit reports the count of dominant paradigms
-   per family as a number, and the pass targets bringing that number
-   down or holding it flat — never up without justification.
-Track the pass in the execution ledger: one entry per step of
-the curation procedure, marked complete only when the step's done condition
-holds and its output is verified, and marked skipped when the step does not
-apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-context` for the ledger toolset of the harness in use.
-
-3. Apply the distillation pass. Classify each edit by axis: invariant
+1. Scope. Confirm the target skill exists and read its current `SKILL.md`,
+`evals/evals.json`, `.skillignore`, and any `references/`. Record a baseline:
+`wc -l SKILL.md`, a token estimate, and the evals assertion list. You cannot
+judge compression without a number to beat. Whole-catalog shortcut:
+`scripts/catalog-audit.py <repo-root>` prints the per-skill JSON audit
+(frontmatter fields, name↔directory match, Use-when trigger, tracker line,
+dangling references, eval-manifest parse); cross-skill pointers surface as notes
+and quoted progressive-disclosure examples can still flag as missing — classify
+against sibling skill directories before acting on a flag. Audit for the tracker
+line — the body must carry the execution-ledger line with the catalog semantics:
+one entry per procedure unit, complete only when the unit's done condition has
+passed and been read back, skipped with a reason when it does not apply.
+Position is free — placement follows the body's own flow. A procedural skill
+without the line fails the audit; the fix is to add it in the catalog-standard
+wording (the harness toolset behind the line is named in `sks-context`, whose
+mapping file loads for the harness in use). 2. Decide the operation. From the
+baseline and the trigger, pick one: - Improve — the procedure is right but
+guidance is thin: add pitfalls, exact commands, a template, a checklist. Expect
+the body to grow, then re-compress the rest to hold the budget. - Compress — the
+body is over budget, wordy, or padded with what the agent already knows: cut
+prose, merge duplicate phases, prefer tables and lists over sentences, delete
+content that repeats `related_skills`. - Update — the workflow it describes
+changed: revise commands, gates, and pitfalls; reconcile the `## When to Use`
+triggers. Curation measures the catalog, not vibes: a skill whose body
+duplicates a sibling's rule is folded into its owner (translation surface
+shrink). The audit reports the count of dominant paradigms per family as a
+number, and the pass targets bringing that number down or holding it flat —
+never up without justification. Track the pass in the execution ledger: one
+entry per step of the curation procedure, marked complete only when the step's
+done condition holds and its output is verified, and marked skipped when the
+step does not apply — the ledger is the execution record; status prose only
+reports outcomes. Read `sks-context` for the ledger toolset of the harness in
+use. `sks-task` routes the task notion.
+2. Apply the distillation pass. Classify each edit by axis: invariant
    edits fix cross-domain agentic deficiencies (planning, tool use, context
    management, delegation); domain edits carry the knowledge, procedures,
    and constraints of the skill's own domain. Rework the body against the four
@@ -114,7 +108,7 @@ outcomes. Read `sks-context` for the ledger toolset of the harness in use.
    reference detail into `references/` with an explicit load condition ("read
    `references/api-errors.md` when the API returns a non-200"), never a generic
    "see references/".
-4. Refresh `evals/evals.json`. Write the new assertions FIRST, derived
+3. Refresh `evals/evals.json`. Write the new assertions FIRST, derived
    from the old body plus the intended delta — never after reading the
    reworked body (self-authored exams grade themselves as passing); then
    make them self-consistent with the final body. Re-run the assertions
@@ -152,7 +146,7 @@ outcomes. Read `sks-context` for the ledger toolset of the harness in use.
    A discriminative assertion proves the text is new, not true: a command
    the curator distilled is a probeable claim — check each one against the
    binary (`<cmd> --help`, a dry-run) before it ships.
-5. Validate. JSON-parse both manifests touched, run the evals assertions,
+4. Validate. JSON-parse both manifests touched, run the evals assertions,
    and wrap markdown at 80 columns (MD013). Prefer `nix develop -c nix fmt`
    (full formatter set); a bare `nix fmt` outside the devenv skips
    rumdl-check. **Also run `rumdl` directly** over every file you touched,
@@ -166,7 +160,7 @@ outcomes. Read `sks-context` for the ledger toolset of the harness in use.
    attribute its "N changed" count against `jj status` — treefmt re-touches
    an already-formatted tree, so the committed diff, not that counter, is
    the proof.
-6. Report the delta. State lines and tokens before/after, what you cut or
+5. Report the delta. State lines and tokens before/after, what you cut or
    added, and whether the evals changed. "Compressed" is a claim — prove it
    with the numbers.
 

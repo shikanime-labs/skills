@@ -59,7 +59,8 @@ Track the pass in the execution ledger: one entry per in-scope skill or profile,
 marked complete only when its delta is reported and the acceptance gate has
 passed, and marked skipped with a reason when a skill is out of scope — the
 ledger is the execution record; status prose only reports outcomes. Read
-`sks-context` for the ledger toolset of the harness in use.
+`sks-context` for the ledger toolset of the harness in use. `sks-task` routes
+the task notion.
 
 1. Scope. Decide the target set:
    - Full pass (default): enumerate the catalog from `README.md` (or the
