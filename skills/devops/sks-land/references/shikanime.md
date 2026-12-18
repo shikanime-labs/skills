@@ -281,7 +281,11 @@ merge step becomes arm, wait, read:
    the group run exists through the raw API, not `gh run list --event
    merge_queue`, which can answer `[]` while the run is live: list
    `gh api "repos/<o>/<r>/actions/runs?per_page=10"` and filter on
-   `event=="merge_group"`. Judge the build from `.../runs/<id>/jobs` —
+   `event=="merge_group"`. Filter on the run's BRANCH too —
+   `sort_by created_at | last` returns the newest run in the repo, which
+   with two entries queued is the FOLLOWER's build, not yours: match
+   `head_branch` against `pr-<M>-`. Judge the build from
+   `.../runs/<id>/jobs` —
    the run-level status lags the jobs, and a `queued` run row is not a
    stall.
    **A green `merge_group` run whose PR still reads `state=OPEN` with
@@ -331,6 +335,25 @@ merge step becomes arm, wait, read:
   so a trailer absent on the head commit can still ride in from other
   commits — the landed `mergeCommit.oid` read-back is the verdict, and a
   dequeue to fix one commit costs the queue position and the approval.
+- A bump PR can go stale behind its upstream while it waits: read
+  `compare/<pinned>...main` on the UPSTREAM repo at status time, not only
+  at cut time — a landing there during the queue wait is a finding, never
+  an assert to delete. Classify it before the status word: content the
+  consumer does not read is a follow-up bump (let the queued one land and
+  cut the next from the new tip); a file the consumer still consumes
+  (a profile config the host declares elsewhere, a module export) means
+  the two repos are out of step and the follow-up is urgent. Dequeue only
+  for a conflict — it costs the position and the pinned approval, and the
+  follow-up bump is cheaper than a re-arm. Re-cut the follow-up from the
+  tip the moment the first lands: `ahead_by` is read again, never carried.
+- A second PR queued behind yours is not a stall. The queue test-merges
+  each entry on the previous entry's test-merge (`gh-readonly-queue/main/
+  pr-<N>-<base>`), so a newer run's base sha is YOUR test-merge sha, and
+  the two land as back-to-back squashes, not one group merge. Read the
+  entries in order (`mergeQueue(branch:"main"){ entries(first: 10){
+  nodes{ position pullRequest{ number } } } }`) before judging pace, and
+  confirm the follower does not collide with your files — a shared path
+  means its green run proves the stack, not yours alone.
 
 4. Read the landed sha from `mergeCommit.oid` only after `state` is
    `MERGED`, then continue post-merge from its proof step. The queue's
