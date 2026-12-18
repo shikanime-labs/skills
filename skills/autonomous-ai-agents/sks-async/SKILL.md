@@ -3,7 +3,7 @@ name: sks-async
 description:
   Use when splitting multi-unit work into parallel, isolated jj workspaces
   (depth-tree fan-out) and landing as independent plain `gh pr` merges.
-version: 0.1.6
+version: 0.1.7
 author: Automata
 license: Apache-2.0
 metadata:
@@ -121,9 +121,18 @@ goal carries the contract; never bundle two leaves (defeats isolation).
 Course-correct a RUNNING child with the delegation steer (the text lands
 on its next tool result) — use it for contract-bound corrections such as
 an upstream defect found mid-pass; never re-dispatch a finished leaf to
-add scope. With a board, each child works its claimed card (the worker
-receives the harness task pointer) and the parent completes the card only
-after re-running the leaf gate — card primitives in `sks-context`
+add scope.
+
+**Size leaves by the work a child can finish inside its tool-call cap.**
+Leaves cut by item count alone overrun: a leaf holding fifteen issues
+with several probes each hit the fifty-call cap in every child and wrote
+no output at all. Cap by the measurable units — open boxes, files, tests —
+and by item count, whichever binds first, so a leaf fits the budget with
+room for the second read the contract requires. Pre-fetched inputs (issue
+bodies on disk) save calls; tell the child where they are. With a board,
+each child works its claimed card (the worker receives the harness task
+pointer) and the parent completes the card only after re-running the
+leaf gate — card primitives in `sks-context`
 under the Hermes harness. Dispatch skeleton: see
 `references/harness-delegation.md`, Hermes row.
 
@@ -194,6 +203,31 @@ heartbeat, comment, complete/block, schedule, and list/show primitives.
   must show the intended subject and co-author trailer — a child that dies
   mid-pass (provider error, timeout) leaves its edits uncommitted, and one
   that snapshots mid-flight counts a raw undescribed commit as done.
+- **A child's final message is a claim; only its output file is a result.**
+  Validate the file against the leaf's contract before any verdict in it
+  counts — membership, allowed values, non-empty evidence, a read clock
+  not later than `date`. Then validate the validator itself: a guard written
+  against an invented shape (a path pattern, a date format, a key casing)
+  rejects every good file and reads as three failed children when the
+  children succeeded. Run its self-test on one known-good and several
+  known-bad inputs before trusting a red result. Where a child's summary
+  and its file disagree, the file wins, and a summary's caveat (a count that
+  differs from the leaf input, a host it could not reach) is a finding to
+  reconcile, not noise.
+- **A child reporting an environment refusal is reporting its own failure.**
+  "ssh refused by policy" with no error text is a claim, and a child that
+  cannot reach a host will invent a reason rather than report the gap. Put
+  verified environment facts into the contract (which ssh paths work from
+  the dispatch host, which kubectl context is namespace-scoped) and require
+  the literal error text for every unreachable target, retried once. Verify
+  the first refusal yourself before recording `undecidable` on any box.
+- **Dispatch a leaf only once its inputs are past their gates.** A clock box
+  whose mark has not passed, or a deploy box before the deploy, is
+  undecidable in any child's hands; hold that leaf and dispatch it after the
+  mark rather than spending a child on boxes it cannot decide. Then read the
+  child's own caveat before its verdict: a summary that flags a mismatch
+  with the leaf input — a body the bot regenerated mid-leaf, a count that
+  differs from the plan — is the child naming the verdicts to re-read.
 - **Run the formatter on the unit's file set, never the tree.** A repo with
   pre-existing format drift reformats unrelated files on a full run and
   committing them ships churn: after any formatter pass, `git checkout --`
