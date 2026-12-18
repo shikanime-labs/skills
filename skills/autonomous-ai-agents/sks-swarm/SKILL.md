@@ -74,8 +74,8 @@ before proceeding.
 Track the wave in the execution ledger: one entry per unit in the swarm, marked
 complete only when the unit's gate has re-run in the parent and its board card
 is reconciled, and marked skipped when a unit does not apply — the ledger is the
-execution record; status prose only reports outcomes. When running under the
-Hermes harness, read `sks-context` for the ledger toolset.
+execution record; status prose only reports outcomes. Read `sks-context` for
+the ledger toolset of the harness in use.
 
 1. Enable A2A on every host that will run a unit. Publish the inbound
    Agent Card and register peers (config keys and enablement command per
