@@ -132,6 +132,9 @@ authoring rules, and bulk edits.
   kubernetes-events, fleet-host-health, sdlc-efficiency, security,
   resource-efficiency) — read the surface, dedup, file findings, fastlane
   fixes.
+- `sks-watch` — Use when a pull request, check run, or issue must be
+  watched to a terminal state before the next act: one bounded script,
+  distinct exits, the discharge left to the runner.
 - `sks-maintenance` — Use when maintaining the org's repos, fleet, and runtimes:
   renovate and language dependency bumps, nixpkgs/runtime upgrades, and the
   issue → PR → land → post-merge validation loop.
