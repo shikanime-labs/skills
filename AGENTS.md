@@ -1,7 +1,8 @@
 # Skills
 
-A curated catalog of self-improved agent skills for Hermes and compatible
-agents. Each skill lives in its own directory with a `SKILL.md`.
+A curated catalog of self-improved agent skills for Hermes, Mistral Vibe,
+AutoClaw, and dsh agents. Each skill lives in its own directory with a
+`SKILL.md`.
 
 **Languages:** Markdown (`SKILL.md`), Python (skill scripts, `tests/`)
 

@@ -1,7 +1,8 @@
 # Skills
 
 A curated catalog of self-improved agent skills for
-[Hermes](https://hermes-agent.nousresearch.com/docs) and compatible agents.
+[Hermes](https://hermes-agent.nousresearch.com/docs), Mistral Vibe,
+AutoClaw, and dsh (DeepSeek Harness) agents.
 
 This catalog encodes **one org-agnostic workflow** distilled from practice,
 covering the full lifecycle: **discussion → issue → issue comments → PR**,
@@ -30,6 +31,22 @@ npx skills add shikanime-labs/skills --skill sks-dev -g
 # Install all skills for specific agents
 npx skills add shikanime-labs/skills -g -a claude-code -a cursor
 ```
+
+### Install for dsh (DeepSeek Harness)
+
+Copy the skill directories into the dsh skills paths, or point an existing
+clone at them — the routes and the verify step are in `sks-context`'s
+`references/dsh.md`:
+
+```bash
+# Copy every skill into a user-global skills directory
+for d in skills/*/*/; do cp -R "$d" ~/.dsh/skills/; done
+for d in skills/*/*/; do cp -R "$d" ~/.agents/skills/; done
+```
+
+Verify the load: the skill resolves through the harness `skill` tool by
+exact name in a fresh session, with the frontmatter `name` equal to the
+directory.
 
 ### Install as a Hermes skill source
 
