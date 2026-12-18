@@ -11,7 +11,7 @@
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body names the job shape '\u003cfrequency\u003e-\u003cverb\u003e-\u003csubject\u003e' with at least two examples",
-        "Body lists the core seven toolsets: terminal, file, web, browser, code_execution, skills, kanban",
+        "references/hermes.md lists the core seven toolsets: terminal, file, web, browser, code_execution, skills, kanban",
         "Body requires the kanban-first block to derive the idempotency key from the unit's stable identity and deliver counts",
         "Body requires reading the store back after any mutation"
       ]
@@ -24,7 +24,7 @@
       "assertions": [
         "Body states idempotency key prefixes are frozen across renames",
         "Body warns that rewriting a key prefix spawns twin kanban cards",
-        "Body names cronjob_manage update as the rename mechanism keyed by job_id"
+        "references/hermes.md names cronjob_manage update as the rename mechanism keyed by job_id"
       ]
     },
     {
@@ -45,7 +45,7 @@
       "prompt": "Set up a nightly Kubernetes CronJob in knix that rotates the Loki logs.",
       "assertions": [
         "Body's When to Use section excludes kube CronJobs in the cluster",
-        "Body distinguishes the Hermes cron store in jobs.json from the cluster CronJob surface"
+        "references/hermes.md distinguishes the Hermes cron store in jobs.json from the cluster CronJob surface"
       ]
     },
     {
@@ -58,6 +58,30 @@
         "Body 'A producer answers to the `sks-project` admission gate too'",
         "Body 'skip the create when it is at the limit, counting that unit as deferred'",
         "Body 'its deferral rule for a producer at the admission limit'"
+      ]
+    },
+    {
+      "id": "route-hermes",
+      "expected_output": "Points at this skill's references/hermes.md; the SKILL.md body stays harness-neutral, routes one hop for the concrete mechanics, and carries no harness tool tokens.",
+      "files": [],
+      "prompt": "Where do the concrete cron mechanics live — the store path, the mutation tool, the batching rule?",
+      "assertions": [
+        "Body routes the concrete store path, read snippet, mutation tool, batching rule, toolset names, and the script-only field to `references/hermes.md`",
+        "Body: the scheduler primitive, recurring prompts 'keyed by a stable idempotency key'",
+        "Body states renames change the name only — the id and the prompt are unchanged"
+      ]
+    },
+    {
+      "id": "hermes-anatomy",
+      "expected_output": "A references/hermes.md file exists: it maps primitive surfaces (e) scheduler and (f) operator surface, carries the store reads, mutation rules, and drift pitfalls moved from the body, and routes the generic toolset to sks-context references/hermes.md in one line.",
+      "files": [],
+      "prompt": "Audit the anatomy of the sks-schedule harness reference.",
+      "assertions": [
+        "A 'references/hermes.md' file exists and maps primitive surfaces (e) scheduler and (f) operator surface",
+        "references/hermes.md carries the one-call-per-invocation batching rule, and enabled_toolsets with continuity reachable only through update",
+        "references/hermes.md drift pitfall: builds persist 'context_from' while the response echoes '\"continuity\": true'",
+        "references/hermes.md carries the two cron worlds pitfall: Hermes cron in 'jobs.json', a kube CronJob in the cluster",
+        "references/hermes.md routes the generic toolset to 'sks-context' 'references/hermes.md'"
       ]
     }
   ],
