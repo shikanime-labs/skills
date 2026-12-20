@@ -57,8 +57,8 @@ Track the sweep in the execution ledger: one entry per host/service swept,
 marked complete only when that unit's pass has run and its counts (found,
 enqueued, deduped) have been delivered, and marked skipped with a reason when a
 unit is out of scope for this run — the ledger is the execution record; status
-prose only reports outcomes. Read `sks-context` for the ledger toolset of the
-harness in use. `sks-task` routes the task notion.
+prose only reports outcomes. Read `sks-task` for the ledger toolset of the
+harness in use.
 
 ## Match table
 
@@ -87,10 +87,10 @@ This skill is the recipe, not the palate.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it
-  first. The mapping file `sks-context` routes to for the harness in
-  use carries the concrete primitives (execution ledger, board,
-  delegation, scheduler, operator surface).
+- `sks-context` — environment and harness facts, tool choice; read it first. The
+  mapping table in its `references/harness.md` names, per surface, the skill
+  that carries the concrete primitives (execution ledger, board, delegation,
+  scheduler, operator surface).
 - `sks-schedule` — owns cron job creation, naming, and idempotency keys.
 - `sks-gc` — owns what makes a branch/workspace garbage.
 - `sks-audit` — owns the fleet-health finding surfaces.

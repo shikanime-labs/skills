@@ -73,7 +73,7 @@
     },
     {
       "id": "hermes-anatomy",
-      "expected_output": "A references/hermes.md file exists: it maps primitive surfaces (e) scheduler and (f) operator surface, carries the store reads, mutation rules, and drift pitfalls moved from the body, and routes the generic toolset to sks-context references/hermes.md in one line.",
+      "expected_output": "A references/hermes.md file exists: it maps primitive surfaces (e) scheduler and (f) operator surface, carries the store reads, mutation rules, and drift pitfalls moved from the body, and carries the generic toolset: the CLI read-back and the kanban-first card shape.",
       "files": [],
       "prompt": "Audit the anatomy of the sks-schedule harness reference.",
       "assertions": [
@@ -81,7 +81,7 @@
         "references/hermes.md carries the one-call-per-invocation batching rule, and enabled_toolsets with continuity reachable only through update",
         "references/hermes.md drift pitfall: builds persist 'context_from' while the response echoes '\"continuity\": true'",
         "references/hermes.md carries the two cron worlds pitfall: Hermes cron in 'jobs.json', a kube CronJob in the cluster",
-        "references/hermes.md routes the generic toolset to 'sks-context' 'references/hermes.md'"
+        "references/hermes.md carries the generic toolset: the CLI read-back and the kanban-first card shape"
       ]
     }
   ],

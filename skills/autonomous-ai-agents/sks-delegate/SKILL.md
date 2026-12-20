@@ -4,7 +4,7 @@ description:
   Use when isolating one unit of work in a fresh jj workspace — the mandatory
   entry to implementation for every unit, so concurrent WIP never folds in
   and bookmarks/pushes stay scoped.
-version: 0.3.5
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -71,13 +71,12 @@ work board — a durable work queue that survives restarts while in-process
 delegation does not — when the unit must outlive the current session, needs
 an audit trail, or belongs to a different profile.
 
-- Create the card with the full delegation contract in the body; read
-  `sks-context` for the create/link/heartbeat/comment
-  primitives. Board auto-promotion and
-  dispatcher mechanics: see `sks-context` `references/hermes.md`; the
+- Create the card with the full delegation contract in the body; read `sks-task`
+  for the create/link/heartbeat/comment primitives. Board auto-promotion and
+  dispatcher mechanics: `sks-task` `references/hermes.md`; the
   dispatcher's isolated workspace is where this skill's jj recipe runs.
 - The worker receives the harness task pointer naming its claimed card and
-  closes or stalls it with the board primitives in `sks-context`.
+  closes or stalls it with the board primitives in `sks-task`.
 - The delegator verifies the card's completion metadata against the real
   artifacts before closing the card; the child's self-report is not proof.
 - When the harness has no board, degrade gracefully: keep the in-process
@@ -88,8 +87,8 @@ an audit trail, or belongs to a different profile.
 Track the unit in the execution ledger: one entry per isolation unit, marked
 complete only when the unit's gates have passed and been re-read, and marked
 skipped when a phase does not apply — the ledger is the execution record; status
-prose only reports outcomes. Read `sks-context` for the ledger toolset of the
-harness in use. `sks-task` routes the task notion.
+prose only reports outcomes. Read `sks-task` for the ledger toolset of the
+harness in use.
 
 0. Durable escalation check. If the unit must survive the current session
    or needs an audit trail, create the board card with the contract in the
@@ -175,14 +174,14 @@ gh pr view <N> --repo <org>/<repo> --json state,headRefName   # after PR step
 For a board-delegated unit, read the card's state and verify its completion
 metadata (`changed_files`/`findings`) against the real artifacts before
 closing it — a child self-report is not proof. Board read primitive:
-`sks-context`, whose mapping carries it.
+`sks-task`, whose reference for the harness in use carries it.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it
-  first. The mapping file `sks-context` routes to for the harness in
-  use carries the concrete primitives (execution ledger, board,
-  delegation, scheduler, operator surface).
+- `sks-context` — environment and harness facts, tool choice; read it first. The
+  mapping table in its `references/harness.md` names, per surface, the skill
+  that carries the concrete primitives (execution ledger, board, delegation,
+  scheduler, operator surface).
 - `sks-dev` — full loop; this skill is its stack isolation lane.
 - `sks-async` — fan-out; each stream uses this same workspace recipe.
 - `sks-adversarial` — disposable sandbox; composes this skill + `sks-async`.

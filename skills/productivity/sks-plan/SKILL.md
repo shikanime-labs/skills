@@ -251,8 +251,8 @@ new milestone; triage → converge → issue → board still apply.
    the graph (parents at create or a link after), time-gated and event-gated
    units are parked instead of claimed early, and the worker lifecycle
    (heartbeat, notes, verified handoff, structured stall) runs on the card.
-   Read `sks-context` for
-   the board primitives and the shell CLI. No board in the harness →
+   Read `sks-task` for the board primitives and `sks-context` for the shell CLI.
+   No board in the harness →
    degrade gracefully: the GitHub board and issue ledger stay the state,
    record the no-op.
 
@@ -309,10 +309,10 @@ hand-off to `sks-iterate`.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it
-  first. The mapping file `sks-context` routes to for the harness in
-  use carries the concrete primitives (execution ledger, board,
-  delegation, scheduler, operator surface).
+- `sks-context` — environment and harness facts, tool choice; read it first. The
+  mapping table in its `references/harness.md` names, per surface, the skill
+  that carries the concrete primitives (execution ledger, board, delegation,
+  scheduler, operator surface).
 - `docs/agent-workflow.md` — load when the unit depends on other skills or
   when the milestone spans more than one concern.
 - `sks-discussion` — convergence gate before decomposition.
@@ -333,5 +333,4 @@ round, investigation phase, issue, or hypothesis check; one plain entry for a
 single short action), marked complete only when the item's gate has passed and
 the read-back confirms it, and marked skipped with a reason when the item does
 not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-context` for the ledger toolset of the harness in use.
-`sks-task` routes the task notion.
+outcomes. Read `sks-task` for the ledger toolset of the harness in use.

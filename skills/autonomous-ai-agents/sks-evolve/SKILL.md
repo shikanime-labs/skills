@@ -69,8 +69,8 @@ semantics live in `references/loop.md`.
 Track the cycle in the execution ledger: one entry per target skill in the pass,
 marked complete only when the cycle's fitness numbers are recorded for it, and
 marked skipped with a reason when a target is dropped — the ledger is the
-execution record; status prose only reports outcomes. Read `sks-context` for the
-ledger toolset of the harness in use. `sks-task` routes the task notion.
+execution record; status prose only reports outcomes. Read `sks-task` for the
+ledger toolset of the harness in use.
 
 1. Harvest signals — sweep memory, recent sessions, and the results
    recent skill-governed work produced (the retrospective); list each signal
@@ -122,10 +122,10 @@ and the issue ledger is discharged N of N.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it
-  first. The mapping file `sks-context` routes to for the harness in
-  use carries the concrete primitives (execution ledger, board,
-  delegation, scheduler, operator surface).
+- `sks-context` — environment and harness facts, tool choice; read it first. The
+  mapping table in its `references/harness.md` names, per surface, the skill
+  that carries the concrete primitives (execution ledger, board, delegation,
+  scheduler, operator surface).
 - `sks-selfupdate` / `sks-curate` — the batch shell and the rework pass; both
   cover profiles alongside skills.
 - `sks-edit` SKILL.md — skill authoring; profiles are authored and curated

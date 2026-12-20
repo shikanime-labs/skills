@@ -19,8 +19,8 @@
         "Body: never reuse ids or 'names read in an earlier session'",
         "Body: when a date field is absent, 'carry Start/Target dates in' the plan comment on the issue",
         "Body takes the item id for item-edit from 'gh project item-list' filtered on content.number",
-        "Body: event-gated units are parked instead of claimed early, board primitives in 'sks-context' 'references/hermes.md' under the Hermes harness",
-        "Body: read 'sks-context' 'references/hermes.md' for the board primitives and the shell CLI"
+        "Body: event-gated units are parked instead of claimed early, board primitives in 'sks-task' 'references/hermes.md' under the Hermes harness",
+        "Body: read 'sks-task' 'references/hermes.md' for the board primitives and 'sks-context' 'references/hermes.md' for the shell CLI"
       ]
     },
     {

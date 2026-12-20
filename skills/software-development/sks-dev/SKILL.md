@@ -110,8 +110,8 @@ only through the deliberate close. A change whose linked issue status did
 not move is an incomplete change — the issue list must never lag the PR
 behind it.
 
-The work board card is the state layer around these phases: read
-`sks-context` for the board primitives and run the card lifecycle
+The work board card is the state layer around these phases: read `sks-task` for
+the board primitives and run the card lifecycle
 there — a self-report is never
 proof. When the harness has no board, degrade gracefully to the execution
 ledger below.
@@ -120,8 +120,7 @@ Track the unit in the execution ledger: one entry per lifecycle phase, marked
 complete only when the phase's gate has passed and the phase's work is done, and
 marked skipped when the phase does not apply (e.g. phase 0 on an already-
 converged discussion) — the ledger is the execution record; status prose only
-reports outcomes. Read `sks-context` for the ledger toolset of the harness in
-use. `sks-task` routes the task notion.
+reports outcomes. Read `sks-task` for the ledger toolset of the harness in use.
 
 ## Goal anchoring
 
@@ -178,7 +177,7 @@ silent scope change:
 Report unmet requirements as
 `BLOCKED: <requirement> — <evidence> — <recovery>`,
 and park the unit's card on the board naming the block kind (board
-primitives: `sks-context`, whose mapping file carries them).
+primitives: `sks-task`, whose reference for the harness in use carries them).
 Independent unblocked streams may fan out (`sks-async`) while the blocker is
 surfaced.
 
@@ -416,15 +415,15 @@ Deep recipes live in `references/`; read the file when its condition fires:
 jj status && jj log -r @ -T 'bookmarks ++ " "'
 ```
 
-Then verify the card matches reality per
-`sks-context` — never completed on the worker's own say-so.
+Then verify the card matches reality per `sks-task` — never completed on the
+worker's own say-so.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it
-  first. The mapping file `sks-context` routes to for the harness in
-  use carries the concrete primitives (execution ledger, board,
-  delegation, scheduler, operator surface).
+- `sks-context` — environment and harness facts, tool choice; read it first. The
+  mapping table in its `references/harness.md` names, per surface, the skill
+  that carries the concrete primitives (execution ledger, board, delegation,
+  scheduler, operator surface).
 - `docs/agent-workflow.md` — the standard workflow map and coordination
   ladder this loop plugs into.
 - `sks-plan` / `sks-iterate` — the plan plane and the loop that hands this

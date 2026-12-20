@@ -4,7 +4,7 @@ description:
   "Use when creating, editing, or auditing scheduled agent jobs — cron
   for the agent, Hermes cron: job naming, prompt shape, producer
   contract, toolsets, continuity, idempotency keys, one-shot cleanup."
-version: 0.3.2
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -62,7 +62,8 @@ cron fleet drift via `sks-sweep` `references/cron-fleet.md`.
   is the watchdog contract.
 - The concrete store path, read snippet, mutation tool, batching
   rule, toolset names, and the script-only field: see this skill's
-  `references/hermes.md`.
+  `references/hermes.md`; under dsh, Mistral Vibe, or AutoClaw, read that
+  harness's file beside it.
 
 ## Procedure
 
@@ -70,8 +71,8 @@ Track the job in the execution ledger: one entry per procedure step, marked
 complete only when the step's "Completes when" readback has passed, and marked
 skipped with a reason when a step does not apply, such as the watchdog wrapper
 on a producer that is not a watchdog — the ledger is the execution record;
-status prose only reports outcomes. Read `sks-context` for the ledger toolset of
-the harness in use. `sks-task` routes the task notion.
+status prose only reports outcomes. Read `sks-task` for the ledger toolset of
+the harness in use.
 
 1. Name it `<frequency>-<verb>-<subject>`: verb first naming the
    action the run takes, subject second: `daily-sweep-github`,
@@ -89,9 +90,8 @@ the harness in use. `sks-task` routes the task notion.
 3. Write the producer prompt — three parts: an intro naming the
    surface, matching the job name; numbered steps enumerating
    concrete work units with unit identity defined as `<job or object
-   id>` plus drift kind; then the kanban-first block — read
-   `sks-context` for the exact card-create command shape of the
-   harness in use.
+   id>` plus drift kind; then the kanban-first block — read this skill's
+   `references/hermes.md` for the exact card-create command shape.
 
    The key derives from the unit's stable identity so re-sweeps dedupe
    instead of spawning twins; close the run by delivering counts —
@@ -137,7 +137,7 @@ for a producer at the admission limit.
    is marked with the job id and stays incomplete. "Check back later"
    prose dies with the session context; a job fires without it.
    Completes when the store lists the job, the job id is recorded on
-   the tracker entry, and the read-back shows it — per `sks-context`
+   the tracker entry, and the read-back shows it — per this skill's
    `references/hermes.md` for the CLI read-back.
 
 5. Set the standard agent config: continuity on and the core work
@@ -203,14 +203,16 @@ The store path and the read snippet: see this skill's
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it
-  first. The mapping file `sks-context` routes to for the harness in
-  use carries the concrete primitives — execution ledger, board,
-  delegation, scheduler, operator surface.
-- `references/hermes.md` — this skill's harness mapping: the store
-  shape, the mutation tool and its rules, and the drift pitfalls
-  behind the pointers above.
-- `sks-curate` — owns the kanban card lifecycle the producer
+- `sks-context` — environment and harness facts, tool choice; read it first. The
+  mapping table in its `references/harness.md` names, per surface, the skill
+  that carries the concrete primitives (execution ledger, board, delegation,
+  scheduler, operator surface).
+- This skill's harness references — `references/hermes.md`: the store shape, the
+  mutation tool and its rules, the read-back gate, the kanban-first card shape,
+  and the drift pitfalls behind the pointers above; `references/dsh.md`,
+  `references/vibe.md`, and `references/autoclaw.md`: those harnesses' scheduler
+  mechanics.
+- `sks-task` — carries the kanban card lifecycle, per harness, that the producer
   enqueues into.
 - `sks-project` — owns the admission gate a producer answers to.
 - `sks-audit` — the fleet-health audit surface a sweep files findings
