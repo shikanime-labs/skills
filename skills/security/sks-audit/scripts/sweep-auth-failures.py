@@ -16,8 +16,9 @@ DEFAULT_STATE_PATH = os.path.join(
 FILING_REPO = "shikanime-labs/manifests"
 FILING_ISSUE = 3628
 MARKER_PATTERN = re.compile(
-    r"Unauthorized|image pull access denied|authentication required"
-    r"|no basic auth credentials|x509|certificate signed by unknown authority",
+    r"(?-i:Unauthorized|UNAUTHORIZED)|image pull access denied"
+    r"|authentication required|no basic auth credentials|x509:\s"
+    r"|certificate signed by unknown authority",
     re.IGNORECASE,
 )
 HASH_SUFFIX = re.compile(r"^[a-z0-9]{1,10}$")
