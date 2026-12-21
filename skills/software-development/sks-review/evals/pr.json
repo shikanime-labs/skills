@@ -80,6 +80,20 @@
       "assertions": [
         "Body states a security scan of added lines where any match is blocking"
       ]
+    },
+    {
+      "id": "pr-stale-review-dismissal",
+      "expected_output": "Dismiss only your own stale CHANGES_REQUESTED reviews pinned to superseded heads via the REST dismissals endpoint, all pages, verified per review id by read-back; human reviews are reported not dismissed; a live one on the current head is never dismissed.",
+      "files": [],
+      "prompt": "I pushed fixes to PR #42 and the old changes-requested review is still blocking it — the auto-dismiss did not fire. What does the re-review do?",
+      "assertions": [
+        "Body states a CHANGES_REQUESTED review pinned to a superseded head is stale and is dismissed when the auto-dismiss did not fire",
+        "Body gives the dismissals endpoint `gh api -X PUT .../reviews/\u003cid\u003e/dismissals` with `event=DISMISS`",
+        "Body fetches every page of reviews with `--paginate`",
+        "Body dismisses only reviews authored by the acting identity and reports other humans' stale reviews to the operator instead",
+        "Body states a live CHANGES_REQUESTED on the current head is never dismissed",
+        "Body states verification is per review id via `GET .../reviews/\u003cid\u003e` printing DISMISSED, not the mutation return and not the aggregate reviewDecision"
+      ]
     }
   ],
   "skill_name": "sks-review"
