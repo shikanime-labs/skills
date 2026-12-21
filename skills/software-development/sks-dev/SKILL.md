@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   a plain PR merge or direct push."
-version: 0.12.0
+version: 0.14.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -155,7 +155,7 @@ Every unit runs in a fresh `jj` workspace pinned to `main@origin`
 (`sks-delegate` owns the recipe; the cloned checkout is never the working
 surface). After push, verify from it — a jj repo has no `.git`, so use
 jj-native commands, and read the PR head with the repo named explicitly
-(the head query lives in `references/gh-cli-gaps.md`; it must equal `@`):
+(the head query lives in `references/github.md`; it must equal `@`):
 
 ```bash
 jj diff -r 'main@origin..@' --git --stat   # intended scope only
@@ -206,7 +206,7 @@ jj does not auto-track bookmarks — without `track`, push is rejected. Never
 trust a success line: a rewrite can leave the bookmark behind and `git push`
 then reports "Everything up-to-date" while pushing nothing. Verify the
 bookmark and PR head actually moved (`jj bookmark list`; the PR head read
-against the local commit is in `references/gh-cli-gaps.md`). Recovery:
+against the local commit is in `references/github.md`). Recovery:
 `references/jj-recovery.md`.
 
 An **unpushed** child that went wrong (`jj abandon @`) is the cheapest
@@ -232,11 +232,11 @@ anchor can get duplicated — remove the stray copy before pushing.
 - **PR (default):** `sks-pr` → push `origin`, create the PR from the
   pushed branch with the repo named explicitly (`<org>` is the repo OWNER,
   not the gh login), base `main` — the create flags live in `sks-pr` and
-  `references/gh-cli-gaps.md`. Run the `sks-pr` duplicate/stack check
+  `references/github.md`. Run the `sks-pr` duplicate/stack check
   first: no new PR if an open one already delivers the change; stack on
   that PR's branch when your change depends on it. Inside a jj isolation
   workspace gh has no git remote — name the repo on every gh call
-  (`references/gh-cli-gaps.md`).
+  (`references/github.md`).
 - **Run `sks-review` before requesting merge** — it applies the
   YAGNI lens and flags over-engineering. Deliberate corner-cuts in code carry
   a `ponytail:` comment naming the ceiling and upgrade path. Reports only — a
@@ -267,7 +267,7 @@ full pass comes up empty:
    workspace, never a rewrite. The flag test applies: the finding is
    introduced by the change, discrete, and has a demonstrable call path.
    Push to the same branch and verify the PR head moved (the head read
-   is in `references/gh-cli-gaps.md`).
+   is in `references/github.md`).
 4. Repeat until a pass over the final head yields no new blocking or
    important finding. Post one head-pinned review per head per `sks-review`
    `references/re-review-head-movement.md`. Mark files viewed.
@@ -291,7 +291,7 @@ Prose mechanics (no-wrap, `@` escaping, full URLs, evidence style,
 template detection) are owned by `sks-edit` — load it when drafting any
 of the above. NEVER pass bodies inline on the command line — shell
 expansion mangles backticks/`$`; write to a file, pass the file, then
-re-read the stored body (the flags are in `references/gh-cli-gaps.md`).
+re-read the stored body (the flags are in `references/github.md`).
 
 ## Authoring-skill identification (write phase)
 
@@ -308,7 +308,7 @@ policy, prose caps) live in
 output:
 
 - Verify landing: read the PR's state, URL and head after create/merge
-  (the read-back is in `references/gh-cli-gaps.md`); the push command's
+  (the read-back is in `references/github.md`); the push command's
   own success lines prove nothing.
 - Re-measure any number (commits, PRs, files) before stating it; label
   unverified figures as such.
@@ -363,7 +363,7 @@ Deep recipes live in `references/`; read the file when its condition fires:
   (`manifests`): commit envelope (gitlint CC1), DU conflicts, autosquash
   duplicate subjects, polluted PRs, parallel agents on a shared checkout,
   staging only your hunks.
-- `references/gh-cli-gaps.md` — a `gh` flag errors or a PR verifies wrong,
+- `references/github.md` — a `gh` flag errors or a PR verifies wrong,
   web-diff padding, the commits-list lag after create: missing flags on
   create and on head reads, head-branch immutability, credential-helper
   account split, naming the repo inside jj workspaces, inline review

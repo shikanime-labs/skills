@@ -34,8 +34,10 @@ layer — triggers, ordered steps, gates, exit conditions, pitfalls —
 written host-neutral and org-neutral. `references/` is the implementation
 layer, one file per surface: `references/github.md` for GitHub mechanics
 (`gh` commands, GraphQL and REST shapes, field names, exit codes,
-merge-queue and bot mechanics; split by subtopic as `github-<subtopic>.md`
-past ~100 lines), `references/<host>.md` for another forge or harness,
+merge-queue and bot mechanics). The GitHub surface always carries the
+`github` prefix — `github.md` when single, `github-<subtopic>.md` when a
+skill splits that surface past ~100 lines — never `gh-*`. Then
+`references/<host>.md` for another forge or harness and
 `references/<org>.md` for organization conventions. A command that would
 change if the forge changed is implementation and moves; the skill's own
 substrate (`jj`, `nix`, `uv`) stays. The body routes one hop with an

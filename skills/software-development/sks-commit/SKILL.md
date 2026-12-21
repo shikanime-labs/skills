@@ -3,7 +3,7 @@ name: sks-commit
 description:
   "Use when committing in a target-org repo: plain-English imperative titles
   and repo-enforced hooks such as gitlint or DCO win."
-version: 0.6.0
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -67,7 +67,7 @@ shape:
   cross-org identity, not an org fact.
   One logical fix per commit. Subject ≤ 72 chars — GitHub
   truncates a longer first line at 72 bytes with `…`, breaking
-  title-parity checks downstream (`references/github-commit.md`).
+  title-parity checks downstream (`references/github.md`).
   - Good: `Force NFS v4.0 on RWX StorageClasses` + trailer.
   - Bad: `fix: force nfs v4.0` — the conventional prefix is not used here.
 - **Doc repos**: `doc:` prefix, else same shape. No `(...)` in titles/labels.
@@ -99,7 +99,7 @@ commit/merge:
   coin flip, and a merge queue takes no merge-time message at all
   (mechanism: `references/shikanime.md`); the PR body does not rescue it
   either — only an explicit body file passed off the queue does (the
-  merge command and its flag trap: `references/github-commit.md`).
+  merge command and its flag trap: `references/github.md`).
 
 ## Repo-enforced overrides
 
@@ -192,7 +192,7 @@ commit only.
 - `jj describe` takes no `-F` — `jj describe -F <file>` is a usage
   error. Feed the file on stdin: `jj describe --stdin < <file>`. Write the
   message to a scratch file first anyway, same reason as the merge's body
-  file (`references/github-commit.md`): inline `-m` strings lose backticks and `$`
+  file (`references/github.md`): inline `-m` strings lose backticks and `$`
   to the shell.
 
 - **Use `--stdin`, not a string of concatenated `-m`**, when the body is
@@ -226,7 +226,7 @@ commit only.
   `--config signing.behavior=drop --config git.sign-on-push=false` so nothing
   signs a second pass. Then read author, committer, the signature verdict
   and the `Signed-off-by` count back from the API (query in
-  `references/github-commit.md`): a stamp under a third identity is
+  `references/github.md`): a stamp under a third identity is
   invisible in `jj log` and surfaces only on the landed commit.
 
 - **Identity precedence in jj: command-line `--config` wins, then the
@@ -283,13 +283,13 @@ commit only.
   `git push origin HEAD:refs/heads/<branch>` ships the picked parent — local
   jj output then describes a commit nobody pushed. After any force-push from
   a jj workspace, read the remote ref and its commit from the API (fields in
-  `references/github-commit.md`) and treat that, not `jj log`, as what
+  `references/github.md`) and treat that, not `jj log`, as what
   landed; on a repo that requires signatures the pushed commit must come
   back verified.
 
 - **Push rejected for a private author email.** A push fails with the
   forge's private-email rejection (GitHub's error text is in
-  `references/github-commit.md`) when the commit author email is the account's
+  `references/github.md`) when the commit author email is the account's
   private address (the default `user.email` on fresh clones). Fix by
   rewriting the author, not by touching account email settings:
 
@@ -308,9 +308,9 @@ commit only.
 - **Self-authored PRs cannot self-approve.** On repos whose CODEOWNERS
   gate is an org team such as `* @<org>/<team>`, approving your own PR is
   refused by the forge even when branch protection is absent (the refusal
-  and the protection read: `references/github-commit.md`). Park the PR In
+  and the protection read: `references/github.md`). Park the PR In
   Progress awaiting a human review; a verbal `lgtm` from the operator
-  authorizes an admin squash merge (`references/github-commit.md`) — never
+  authorizes an admin squash merge (`references/github.md`) — never
   admin-bypass a security-sensitive change (ACLs, grants) without it.
 
 ## Verification
@@ -354,7 +354,7 @@ lint does not catch a `NameError` on the hit path.
 - `sks-dev` — branch discipline this feeds into.
 - cloud-pi-native commitlint rules (English conventional commits,
   `body-leading-blank`, no DCO): `references/cloud-pi-native.md`.
-- `references/github-commit.md` — the GitHub plane: squash-merge message passing,
+- `references/github.md` — the GitHub plane: squash-merge message passing,
   landed-commit read-back, and the push/review refusals.
 
 ## Execution ledger

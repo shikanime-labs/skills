@@ -4,7 +4,7 @@ description:
   "Use when triaging org issues, PRs, discussions, or notification queues: sweep
   a repo or org, assign empty context-derivable fields, close unworkable items,
   requalify when evidence moved."
-version: 0.14.0
+version: 0.16.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -50,7 +50,7 @@ PR, `references/discussion-scope.md` when it names a discussion, and
 `references/write-permissions.md` before the first write of a sweep,
 `references/graphql-mechanics.md` and `references/issue.md`
 when GraphQL reads or link writes are involved,
-`references/gh-cli-mechanics.md` when `gh` misbehaves or the scripts won't
+`references/github.md` when `gh` misbehaves or the scripts won't
 run, and `references/evidence-grounding.md` when a verdict leans on cited
 artifacts, linked PRs, or moved evidence.
 
@@ -59,7 +59,7 @@ artifacts, linked PRs, or moved evidence.
 Run them as `python <skill-dir>/scripts/...` — paths resolve against the
 skill directory, not the target repo. The scripts are Python: **never
 `bash <script>.py`** (its failure signature, and the interpreter-PATH
-fallback, are in `references/gh-cli-mechanics.md`).
+fallback, are in `references/github.md`).
 
 - `scripts/discover-metadata.py REPO` — every triage-relevant value the
   repo or its org offers: labels, projects, assignees, enabled issue
@@ -67,7 +67,7 @@ fallback, are in `references/gh-cli-mechanics.md`).
   value it does not list. The script swallows failed `gh` calls into
   empty/default sections — during a transport flake, re-probe each empty
   section with a direct API call before treating the class as absent
-  (the probes are in `references/gh-cli-mechanics.md`).
+  (the probes are in `references/github.md`).
 - `scripts/scan-untriaged.py REPO` — open issues and PRs whose metadata
   is incomplete, including `body` (empty or missing body). Columns:
   number, kind, missing classes. Milestones are not a triage gap: a
@@ -75,17 +75,17 @@ fallback, are in `references/gh-cli-mechanics.md`).
   trust the scan as the full gap list — its blind spots (header-only
   output = clean repo, `fields` fires only when entirely empty,
   open-items-only, useless on a single-item dispatch) are catalogued in
-  `references/gh-cli-mechanics.md`.
+  `references/github.md`.
 - `scripts/ghretry.py OUTFILE gh-args...` — retry a `gh` call up to 6
   times with incremental sleeps; stdout lands in OUTFILE, the last error
   prints on exhaustion. Invoke via `bash`; gh-args start at gh's
   SUBCOMMAND (the bare-subcommand trap is in
-  `references/gh-cli-mechanics.md`). Use it for every read and write
+  `references/github.md`). Use it for every read and write
   during a transport-flake burst.
 
 When the scripts won't run at all, discover with plain `gh` — the
 verified-equivalent per-class probes and the issue-types 404 trap are in
-`references/gh-cli-mechanics.md`.
+`references/github.md`.
 
 A not-found answer from the org issue-fields read, or an empty `projects`
 listing, is a visibility/scope artifact, never proof of absence. The
@@ -144,14 +144,14 @@ Done when scope ∈ {org, repo, issue, pr}.
 - `OWNER/REPO` means **repo**.
 - `N` means **item**; classify with one call — the kind probe (a PR is an
   item carrying a pull-request marker) lives in
-  `references/gh-cli-mechanics.md`.
+  `references/github.md`.
 
 A not-found answer means the number is not an issue or PR; if the user
 said discussion, it is one — load `references/discussion-scope.md`. On an
 item-level dispatch, collapse this probe and the step-3 item read into
 ONE envelope call — one read returns kind, state, and every current
 metadata class (type, labels, assignees, issue fields) at once (the
-envelope shape is in `references/gh-cli-mechanics.md`).
+envelope shape is in `references/github.md`).
 
 **Read state before anything else on a single-item dispatch, and re-check
 immediately before applying** — an item can close between enumeration and
@@ -173,7 +173,7 @@ python <skill-dir>/scripts/scan-untriaged.py "$R"
 ```
 
 - **org**: enumerate repos — drop archived and empty ones, then scan each
-  (the roster query lives in `references/gh-cli-mechanics.md`).
+  (the roster query lives in `references/github.md`).
 
 Done when the work list exists (number, kind, missing classes per item) and
 its size is recorded; anything above CAP stays reported as untouched.
@@ -320,11 +320,11 @@ the first silent no-op.
   `scripts/ghretry.py`; a write that printed the connect error may have
   landed — the read-back decides. The recovery playbook (stale
   `HTTPS_PROXY`, GraphQL-only flake bursts) is in
-  `references/gh-cli-mechanics.md`.
+  `references/github.md`.
 - **An empty filtered output is ambiguous** — a wrong field path and a true
   absence print the same nothing. Never let a bare empty result or a
   `grep -c` 0 prove absence; prove negatives with the authoritative
-  endpoint. Mechanics in `references/gh-cli-mechanics.md`.
+  endpoint. Mechanics in `references/github.md`.
 - **A negative board-membership claim is unproven until the board-item
   count on the issue node confirms it** — the project item listing
   truncates and its envelope shape varies. Lookup mechanics in
@@ -337,7 +337,7 @@ the first silent no-op.
   run.** The endpoint path must carry the repo segment and the full
   commit sha — the org-only path and a shortened sha are refused
   identically. Read the PR for its full head sha first, then probe (the
-  paths are in `references/gh-cli-mechanics.md`).
+  paths are in `references/github.md`).
 
 ## Verification
 
