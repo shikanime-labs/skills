@@ -262,6 +262,18 @@ header/status/credential greps over the ANSWER text after composing it.
 A re-issued block with mangled lines is a worse outcome than a late one:
 retract it in one line and re-deliver from the file.
 
+Then read the block back from where it will be READ. A scratch file that
+passes every check proves nothing about the text that reaches the operator:
+hand-retyping a verified file into the chat answer re-introduces every
+defect the suite just excluded — garbled and duplicated bullets, truncated
+shas, invented URLs — and the typed copy diverges most in exactly the long
+sections (Result, References) where the eye skims. Deliver the block as the
+verified file (`MEDIA:` its path) or paste its bytes through, never from
+recall; when the chat answer must carry the block inline, re-run the
+header/status/credential greps over the ANSWER text after composing it.
+A re-issued block with mangled lines is a worse outcome than a late one:
+retract it in one line and re-deliver from the file.
+
 ## See also
 
 - `sks-context` — environment and harness facts, tool choice; read it

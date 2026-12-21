@@ -40,5 +40,6 @@
         "Body states the discharge stays with the runner skill"
       ]
     }
-  ]
+  ],
+  "skill_name": "sks-watch"
 }

@@ -251,6 +251,13 @@ complete/block, schedule, and list/show primitives.
   ssh, which context is namespace-scoped), require the exact error text
   for any failure, and re-run one of a child's "impossible" reads yourself
   before accepting an `undecidable`.
+- **Dispatch a leaf only once its inputs are past their gates.** A clock box
+  whose mark has not passed, or a deploy box before the deploy, is
+  undecidable in any child's hands; hold that leaf and dispatch it after the
+  mark rather than spending a child on boxes it cannot decide. Then read the
+  child's own caveat before its verdict: a summary that flags a mismatch
+  with the leaf input — a body the bot regenerated mid-leaf, a count that
+  differs from the plan — is the child naming the verdicts to re-read.
 
 ## Verification
 
