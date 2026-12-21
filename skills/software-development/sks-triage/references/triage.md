@@ -65,6 +65,27 @@ context**; nothing else:
   (`shikanime.md`) unless they authored the PR (GitHub
   422); then another collaborator; skip if none works.
 
+## Apply and verify recipes
+
+The step-3 write and read-back commands. `$ASSIGNEE` / `$REVIEWER` come
+from the Decide step; org defaults live in `shikanime.md`; issue fields
+are `issue.md`'s read, merge, write — never a bare `gh issue edit` there.
+
+```bash
+gh issue edit "$N" --repo "$R" --type Bug --add-label bug \
+  --add-assignee "$ASSIGNEE"
+gh pr edit "$N" --repo "$R" --add-label bug --add-assignee "$ASSIGNEE" \
+  --add-reviewer "$REVIEWER"
+```
+
+```bash
+gh api "repos/$R/issues/$N" --jq '{type: (.type.name // "-"),
+  labels: [.labels[].name], assignees: [.assignees[].login],
+  fields: [.issue_field_values[] |
+    "\(.issue_field_name)=\(.single_select_option.name // .value)"]}'
+<skill-dir>/scripts/scan-untriaged.py "$R"  # untriaged set shrank
+```
+
 ## Completeness gaps and placeholder bodies
 
 A `body` class from the scan — or a section missing against the repo's

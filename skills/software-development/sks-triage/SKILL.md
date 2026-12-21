@@ -4,7 +4,7 @@ description:
   "Use when triaging org issues, PRs, discussions, or notification queues: sweep
   a repo or org, assign empty context-derivable fields, close unworkable items,
   requalify when evidence moved."
-version: 0.13.3
+version: 0.13.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -172,14 +172,8 @@ no-op. Closure-state probes live in `references/evidence-grounding.md`.
 python <skill-dir>/scripts/scan-untriaged.py "$R"
 ```
 
-- **org**: enumerate repos (drop archived and empty), then scan each:
-
-```bash
-gh repo list "$ORG" --limit 200 \
-  --json name,isArchived,defaultBranchRef \
-  --jq '.[] | select(.isArchived | not)
-       | select(.defaultBranchRef != null) | .name'
-```
+- **org**: enumerate repos (drop archived and empty), then scan each —
+  the enumeration recipe is in `references/gh-cli-mechanics.md`.
 
 Done when the work list exists (number, kind, missing classes per item) and
 its size is recorded; anything above CAP stays reported as untouched.
@@ -241,16 +235,8 @@ decision, not a gap.
 before any write — a read-only repo gets a blocked-sweep report, never
 one failed write per field (`references/write-permissions.md`). Run
 metadata writes and trail-comment posts as separate calls, each verified
-by its own read-back, never one `&&` pipeline:
-
-```bash
-# $ASSIGNEE / $REVIEWER from the Decide step (org defaults live in references/)
-gh issue edit "$N" --repo "$R" --type Bug --add-label bug \
-  --add-assignee "$ASSIGNEE"
-gh pr edit "$N" --repo "$R" --add-label bug --add-assignee "$ASSIGNEE" \
-  --add-reviewer "$REVIEWER"
-# issue fields: merge then write — see references/issue.md
-```
+by its own read-back, never one `&&` pipeline; the per-class write and
+read-back recipes are in `references/triage.md`.
 
 **Verify** each item by re-reading it; every assigned value must appear in
 the read-back. A rejected write is a reported failure, never a silent skip.
@@ -349,13 +335,9 @@ the first silent no-op.
 
 ## Verification
 
-```bash
-gh api "repos/$R/issues/$N" --jq '{type: (.type.name // "-"),
-  labels: [.labels[].name], assignees: [.assignees[].login],
-  fields: [.issue_field_values[] |
-    "\(.issue_field_name)=\(.single_select_option.name // .value)"]}'
-<skill-dir>/scripts/scan-untriaged.py "$R"  # untriaged set shrank
-```
+Run the read-back recipe in `references/triage.md` (Apply and verify
+recipes): every assigned value must appear in it, and `scan-untriaged.py`
+must show the untriaged set shrank.
 
 ## Memory loop
 

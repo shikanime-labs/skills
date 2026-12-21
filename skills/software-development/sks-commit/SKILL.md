@@ -3,7 +3,7 @@ name: sks-commit
 description:
   "Use when committing in a target-org repo: plain-English imperative titles
   and repo-enforced hooks such as gitlint or DCO win."
-version: 0.5.7
+version: 0.5.8
 author: Automata
 license: Apache-2.0
 metadata:
@@ -98,25 +98,15 @@ commit/merge:
   the co-author block from commit authorship, so the branch trailer is a
   coin flip, and a merge queue takes no merge-time message at all
   (mechanism: `references/shikanime.md`); the PR body does not rescue it
-  either — only an explicit `-t`/`--body-file` off the queue does:
-
-```bash
-gh pr merge <M> --repo <org>/<repo> --squash \
-  -t "<plain-English subject> (#<PR number>)" \
-  --body-file <file>   # coherent body; no * bullets, no ----- separators;
-                        # exactly one Automata co-author trailer — append
-                        # only if the body does not already carry it
-```
-
-`-m` is the `--merge` strategy boolean, not a message flag —
-`gh pr merge -m "subject" -m "body"` fails with "accepts at most 1 arg(s)".
+  either — only an explicit `-t`/`--body-file` off the queue does. The
+  merge recipe and the `-m` flag trap are in
+  `references/commit-mechanics.md`.
 
 ## Repo-enforced overrides
 
-```bash
-ls .gitlint .commitlintrc* commitlint.config.* 2>/dev/null
-grep -rl "Signed-off-by" .github/ 2>/dev/null
-```
+Detect the enforcement with the probes in
+`references/commit-mechanics.md` — gitlint and commitlint configs,
+DCO sign-off rules.
 
 - A gitlint-enforced repo enforces a **body** under B6, "body message is
   missing", and a `Signed-off-by` under CC1. A commit with both + no
@@ -164,14 +154,9 @@ jj describe -m "<subject>" \
 3. Gate the message against the repo's own linter, not against `jj log`.
    Husky/commitlint hooks fire on `git commit`; a jj describe bypasses them,
    so `jj log -1` showing the message proves nothing about whether CI will
-   accept it. Run the linter on the STORED description:
-
-   ```bash
-   jj log -r @ --no-graph -T 'description' > /tmp/msg.txt
-   npx --no-install commitlint --edit /tmp/msg.txt
-   ```
-
-   Exit 0 is the proof. Also grep the stored description for trailers the
+   accept it. Run the linter on the STORED description — the gate commands
+   are in `references/commit-mechanics.md`; exit 0 is the proof. Also grep
+   the stored description for trailers the
    repo forbids, such as session footers or duplicated co-author — jj config and
    hooks may append trailers the hand-written file did not carry.
 
@@ -298,16 +283,8 @@ commit only.
 - **GH007 push rejection: private email in the author.** A push fails with
   `GH007: Your push would publish a private email address` when the commit
   author email is the account's private address (the default `user.email`
-  on fresh clones). Fix by rewriting the author, not by touching GitHub
-  email settings:
-
-  ```bash
-  git commit -q --amend \
-    --author="<Org Author Name> <org-author@users.noreply.github.com>" \
-    -m "$(git log -1 --pretty=%B)
-  Co-authored-by: Automata <automata@shikanime.studio>"
-  git push origin <branch>
-  ```
+  on fresh clones). Fix by rewriting the author with the amend recipe in
+  `references/commit-mechanics.md`, not by touching GitHub email settings.
 
   Set the author identity at commit time (via `-c user.name=... -c
   user.email=...` or the envelope above) to avoid the amend round-trip
