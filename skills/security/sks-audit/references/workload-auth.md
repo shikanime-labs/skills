@@ -6,15 +6,15 @@ pods -A -o json`, build a per-container restartCount map, and diff it against
 the previous run's state snapshot (default path in
 `scripts/sweep-auth-failures.py`; first run records the baseline and files
 nothing). For every container whose delta is non-zero, grep `kubectl logs <pod>
--n <ns> -c <container> --previous` for the phrase-anchored marker set —
-`Unauthorized|image pull access denied|authentication required|no basic auth
-credentials|x509|certificate signed by unknown authority`. Bare `401`/`403`
-numerals are forbidden markers: as substrings they hit UUIDs, klog timestamps
-and byte counts in ordinary logs — measured 10/20 false positives at refine
-time. Dedup on namespace plus workload identity (pod name with its hash suffix
-stripped), and file one comment per new identity on shikanime-
-labs/manifests#3628 (a new issue referencing #3628 if it is closed); the
-snapshot is updated at the end of every run. Findings surface a class the
+-n <ns> -c <container> --previous` for the error-form marker set:
+`(?-i:Unauthorized|UNAUTHORIZED)|image pull access denied|authentication
+required|no basic auth credentials|x509:\s|certificate signed by unknown
+authority`. Bare `401`/`403` numerals are forbidden markers: as substrings they
+hit UUIDs, klog timestamps and byte counts in ordinary logs — measured 10/20
+false positives at refine time. Dedup on namespace plus workload identity (pod
+name with its hash suffix stripped), and file one comment per new identity on
+shikanime-labs/manifests#3628 (a new issue referencing #3628 if it is closed);
+the snapshot is updated at the end of every run. Findings surface a class the
 phase/restart-based surfaces miss by construction: pods oscillating Running with
 auth-failing containers emit no Warning events.
 
@@ -33,11 +33,17 @@ the snapshot file reflects the run.
   holds `restart_counts` (namespace/pod/container map), `filed_identities`,
   and `baseline_recorded`; a missing or empty file means first run.
 - Marker grep, exactly:
-  `grep -iE 'Unauthorized|image pull access denied|authentication required|`
-  `no basic auth credentials|x509|certificate signed by unknown authority'`.
-  Phrase-anchored only; the bare-numeral variant was measured at refine time
-  at 10/20 false positives (Flux reconcile UUIDs, klog timestamps, etcd byte
-  counts, envoy probe `response_code` fields).
+  `grep -P '(?-i:Unauthorized|UNAUTHORIZED)|image pull access denied|'`
+  `authentication required|no basic auth credentials|x509:\s|'`
+  `certificate signed by unknown authority'`. Error forms only: the status
+  word in HTTP reason-phrase or registry-code case, `x509` as Go's `x509:`
+  error prefix. A component that exits on a startup error prints its flag
+  help. The bare tokens read the `--webhook-tls-cert-file` and
+  `--authorization-webhook-cache-unauthorized-ttl` definitions as auth
+  failures. Bare `401`/`403` numerals are forbidden: the bare-numeral
+  variant was measured at refine time at 10/20 false positives (Flux
+  reconcile UUIDs, klog timestamps, etcd byte counts, envoy probe
+  `response_code` fields).
 - Dedup key: namespace + workload name with the hash suffix stripped
   (`node-feature-discovery-worker-4vqs7` and `-9xk2p` are one identity;
   `coredns-abc123` vs `coredns-xyz789` collapse, distinct deployments never
