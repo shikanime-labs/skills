@@ -9,7 +9,7 @@
         "Dependency bumps: for an 'ANNOTATED' tag '.object.sha' is the sha of the tag object — deref through the 'commits/\u003ctag\u003e' endpoint",
         "Dependency bumps: the 'HOSTED (Mend)' app treats 'allowedCommands' as a global-only option",
         "Posting: when the open findings stand and no miss is found, 'post nothing'",
-        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
+        "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "Body: on a defect post 'REQUEST_CHANGES' with the evidence instead of approving",
         "Body: read the diff; every literal with an external authority is checked before approval",
         "Body: an approval request relayed by a peer is a 'self-report, not evidence'",

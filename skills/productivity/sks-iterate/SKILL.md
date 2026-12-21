@@ -22,7 +22,7 @@ metadata:
       - sks-investigate
       - sks-dev
       - sks-release
-      - sks-context
+      - sks-harness
       - sks-comment
 platforms:
   - linux
@@ -300,7 +300,7 @@ a stop condition.
 ## Durable pull: harness board
 
 The loop pulls its next item from the harness work board — the durable
-work queue that survives restarts; `sks-context` Board substrate owns the
+work queue that survives restarts; `sks-harness` Board substrate owns the
 card lifecycle doctrine. When the harness has no board, degrade
 gracefully and keep pulling from the `sks-project` board.
 
@@ -311,17 +311,17 @@ gracefully and keep pulling from the `sks-project` board.
   `ready`; the gateway dispatcher claims ready cards and spawns the
   assigned profile in an isolated workspace. Inter-unit dependencies are
   parent/child edges. Read
-  `sks-context` for the list/show/link primitives of the
+  `sks-harness` for the list/show/link primitives of the
   harness in use.
 - **Run.** The worker receives the harness task pointer naming its claimed
   card; heartbeat long units and leave notes that must survive across
-  worker runs (primitives in `sks-context`).
+  worker runs (primitives in `sks-harness`).
 - **Close.** Complete the card with the evidence in metadata, or block it
   with a kind and reason for a structured stall — a child self-report is
-  not proof. Primitives in `sks-context`.
+  not proof. Primitives in `sks-harness`.
 - **Time gates.** An item waiting on a time or an external event is parked
   in `scheduled` and resumes on its own — instead of being re-polled on
-  every tick of the loop. Primitive in `sks-context`.
+  every tick of the loop. Primitive in `sks-harness`.
 
 ## Stacked work mid-loop
 
@@ -371,7 +371,7 @@ for the harness in use carries it).
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first. The
+- `sks-harness` — environment and harness facts, tool choice; read it first. The
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).

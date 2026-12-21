@@ -6,7 +6,7 @@
       "files": [],
       "prompt": "Plan the SSO milestone — console and fleet gateways, one coherent rollout. Break it into issues we can iterate.",
       "assertions": [
-        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
+        "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-plan'",
         "Body routes unconverged goals to sks-discussion before decomposition",
         "Body presents the unit table for approval before opening issues (gated batch)",
@@ -20,7 +20,7 @@
         "Body: when a date field is absent, 'carry Start/Target dates in' the plan comment on the issue",
         "Body takes the item id for item-edit from 'gh project item-list' filtered on content.number",
         "Body: event-gated units are parked instead of claimed early, board primitives in 'sks-task' 'references/hermes.md' under the Hermes harness",
-        "Body: read 'sks-task' 'references/hermes.md' for the board primitives and 'sks-context' 'references/hermes.md' for the shell CLI"
+        "Body: read 'sks-task' 'references/hermes.md' for the board primitives and 'sks-harness' 'references/hermes.md' for the shell CLI"
       ]
     },
     {
@@ -34,7 +34,7 @@
         "Body drops units not required to reach the goal (cut step)",
         "Body restates no child procedure: no issue template, no triage field list, no board commands",
         "Body closes the planning loop with the sks-tldr report block",
-        "Body: a skill 'may already be present and never load' — read enabled state with the harness skills CLI per 'sks-context' 'references/hermes.md'"
+        "Body: a skill 'may already be present and never load' — read enabled state with the harness skills CLI per 'sks-harness' 'references/hermes.md'"
       ]
     },
     {

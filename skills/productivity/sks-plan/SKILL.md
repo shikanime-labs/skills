@@ -23,7 +23,7 @@ metadata:
       - sks-iterate
       - sks-dev
       - sks-tldr
-      - sks-context
+      - sks-harness
 platforms:
   - linux
   - macos
@@ -99,7 +99,7 @@ new milestone; triage → converge → issue → board still apply.
      confirmed exists before reading it as "not there".
    - **A skill may already be present and never load.** For "the agent
      does X badly" goals, read enabled state with the harness skills CLI
-     (the harness in use: `sks-context`) — never a
+     (the harness in use: `sks-harness`) — never a
      directory listing of
      the skills tree, where catalog skills sit one category deeper than a
      scan expects — and count the sessions that did the work without a
@@ -159,7 +159,7 @@ new milestone; triage → converge → issue → board still apply.
    the plan message — leading with it gets "what are you after" back.
 
 5. Fill the milestone. Org-wide planning skips archived and empty repos
-   per `sks-context`. Attach the milestone the user names when one
+   per `sks-harness`. Attach the milestone the user names when one
    exists; otherwise create one titled after the goal — in every repo
    holding units when the set spans repos — but only where the repo
    tracks no release milestones: a repo on semver release trains takes
@@ -251,7 +251,7 @@ new milestone; triage → converge → issue → board still apply.
    the graph (parents at create or a link after), time-gated and event-gated
    units are parked instead of claimed early, and the worker lifecycle
    (heartbeat, notes, verified handoff, structured stall) runs on the card.
-   Read `sks-task` for the board primitives and `sks-context` for the shell CLI.
+   Read `sks-task` for the board primitives and `sks-harness` for the shell CLI.
    No board in the harness →
    degrade gracefully: the GitHub board and issue ledger stay the state,
    record the no-op.
@@ -309,7 +309,7 @@ hand-off to `sks-iterate`.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first. The
+- `sks-harness` — environment and harness facts, tool choice; read it first. The
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).

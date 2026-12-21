@@ -1,7 +1,7 @@
 # Shikanime Org Environment Facts
 
 Environment facts for running the workflow family in shikanime repos
-(loaded by `sks-context` when operating in shikanime repos):
+(loaded by `sks-harness` when operating in shikanime repos):
 
 - Org identity: `shikanime-labs`, `shikanime-studio` and `shikanime-x`
   GitHub orgs.

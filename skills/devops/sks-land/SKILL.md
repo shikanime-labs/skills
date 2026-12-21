@@ -19,7 +19,7 @@ metadata:
       - sks-sudo
       - sks-issue
       - sks-review
-      - sks-context
+      - sks-harness
       - sks-project
 platforms:
   - linux
@@ -320,7 +320,7 @@ route.
 ### Close the board card
 
 When the harness carries a work board (close/hold primitives:
-`sks-context`), close the card with verified state after the merge and
+`sks-harness`), close the card with verified state after the merge and
 the deliberate issue close above — a worker self-report is never proof —
 or hold it while landing is blocked (unresolved review threads, red CI,
 a ruleset wall), so the board reflects reality instead of a card stuck
@@ -373,7 +373,7 @@ close/reopen kick, branch-delete lag:
       progress` while the issue stays open undischarged or landing is
       blocked; Target-date slip recorded if `mergedAt` ran past plan;
       epic surfaced when its last child closed; primitives in
-      `sks-context`, no-op recorded when the harness has no board.
+      `sks-harness`, no-op recorded when the harness has no board.
 - [ ] User accepted the deployed change (post-merge step 2) — merge
       alone is not the end state; a comin-deployed change blocked on a
       host-side fault is recorded as BLOCKED on the issue, never
@@ -397,7 +397,7 @@ repo: the Gate 5 flip, the SonarQube gate, the French post-merge rationale.
 
 - `sks-watch` — bounded watch for landing waits; the script polls, the
   runner discharges.
-- `sks-context` — environment and harness facts, tool choice; read it first. The
+- `sks-harness` — environment and harness facts, tool choice; read it first. The
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).

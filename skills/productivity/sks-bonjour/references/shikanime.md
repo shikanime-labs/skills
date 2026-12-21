@@ -6,7 +6,7 @@
 - Reply identity `yorha-operator` — but the morning brief posts nothing;
   all writes route through the owning skills.
 - Cloud-pi-native console repos are in scope only when the operator names
-  them (`sks-context` owns the ecosystem map).
+  them (`sks-harness` owns the ecosystem map).
 - Noise classes and known-red CI signatures: `sks-triage`'s
   `references/known-noise.md` when present — match before spending a brief
   bullet; when the file is absent, report the calibration gap and classify

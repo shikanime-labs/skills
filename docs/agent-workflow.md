@@ -1,7 +1,7 @@
 # Agent Workflow
 
 This catalog ships 46 skills. Every one carries the sks- prefix and
-shares one doctrine from sks-context. This document maps those 48 by
+shares one doctrine from sks-harness. This document maps those 48 by
 concern so an agent can reach the right skill without loading the
 whole catalog.
 
@@ -29,7 +29,7 @@ description.
 Open here when a task enters the family. These skills own the doctrine and the
 pick-next-step decision.
 
-- `sks-context` — Use when working in a target org's repos or operating the
+- `sks-harness` — Use when working in a target org's repos or operating the
   agent harness (Hermes or Mistral Vibe): the ecosystem map, environment
   facts, and harness references every workflow skill builds on.
 - `sks-task` — Use when a task, todo, timeline, kanban card, or GitHub
@@ -242,4 +242,4 @@ the issue ledger is settled.
 
 - `docs/authoring-practices.md` — the rules for authoring and compressing these
 skills.
-- `sks-context` — the shared doctrine and the environment probes.
+- `sks-harness` — the shared doctrine and the environment probes.

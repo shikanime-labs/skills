@@ -1,7 +1,7 @@
 # Shikanime Org Conventions
 
 Facts extracted from the SKILL.md body (environment facts live in the
-`sks-context` skill):
+`sks-harness` skill):
 
 - Ruleset-backed repo example: `manifests` reads as unprotected via the
   classic branch-protection endpoint — detect via rulesets (body, Branch
@@ -22,4 +22,4 @@ Facts extracted from the SKILL.md body (environment facts live in the
   `Related:` URL convention (body, Repo class detection).
 - Checkouts at `~/Source/Repos/github.com/<org>/<repo>` (orgs
   `shikanime-labs`, `shikanime-studio`).
-- Working doctrine: see `sks-context` `references/org-scope.md`.
+- Working doctrine: see `sks-harness` `references/org-scope.md`.

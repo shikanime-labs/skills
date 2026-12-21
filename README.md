@@ -35,7 +35,7 @@ npx skills add shikanime-labs/skills -g -a claude-code -a cursor
 ### Install for dsh (DeepSeek Harness)
 
 Copy the skill directories into the dsh skills paths, or point an existing
-clone at them — the routes and the verify step are in `sks-context`'s
+clone at them — the routes and the verify step are in `sks-harness`'s
 `references/dsh.md`:
 
 ```bash
@@ -190,7 +190,7 @@ Operates on information about work: planning, reporting, context.
 | Skill | Description |
 | --- | --- |
 | `sks-bonjour` | Use when the operator asks for the morning brief or the day's opening state: collect overnight signals, classify, present the decision brief, route actions. |
-| `sks-context` | Use when working in a target org's repos or operating the agent harness (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment facts, and harness references. |
+| `sks-harness` | Use when working in a target org's repos or operating the agent harness (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment facts, and harness references. |
 | `sks-doc` | Use when documenting a project's technical knowledge in its in-repo docs/ and GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and syncing both after a behavior-changing PR. |
 | `sks-gist` | Use when a verified command, script, config, or output would be retyped or re-derived later — publish it as a gist for DRY reuse and link it from the artifact that motivated it. |
 | `sks-iterate` | Use when running a board-driven work loop: pull the next card, apply the coordination ladder, and stop only when done or blocked, or to raise a question or a finding that may derive work. |
@@ -235,9 +235,9 @@ Each profile's `config.yaml` lists the skills it cannot work without
 under `skills.auto_load`, so every new session starts with them fully
 loaded in the system prompt. The catalog profiles carry:
 
-- `coder`: `sks-context`, `sks-pr`, `sks-commit`
-- `reviewer`: `sks-context`, `sks-review`
-- `designer`: `sks-context`, `sks-design`
+- `coder`: `sks-harness`, `sks-pr`, `sks-commit`
+- `reviewer`: `sks-harness`, `sks-review`
+- `designer`: `sks-harness`, `sks-design`
 
 ## Development
 

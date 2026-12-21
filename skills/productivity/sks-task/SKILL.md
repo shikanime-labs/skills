@@ -17,7 +17,7 @@ metadata:
       - sks-project
       - sks-iterate
       - sks-triage
-      - sks-context
+      - sks-harness
 platforms:
   - linux
   - macos
@@ -39,7 +39,7 @@ Not for executing the routed unit — the runner owns that.
 This catalog's router for the task axis, in the `sks-edit` mold: the
 body carries the index, the doctrine lives at the owners. The selection
 rule — a task notion routes to a surface by its lifetime and audience,
-never by the harness's word for it — is `sks-context`
+never by the harness's word for it — is `sks-harness`
 `references/harness.md`. This skill names the runner; `references/surfaces.md`
 is the entry index over the per-harness implementation files beside it.
 
@@ -54,7 +54,7 @@ is the entry index over the per-harness implementation files beside it.
 ## Procedure
 
 1. Classify the notion by lifetime and audience per
-   `sks-context` `references/harness.md`; the implementation file and section
+   `sks-harness` `references/harness.md`; the implementation file and section
    for the surface are in `references/surfaces.md`.
 2. Route to the runner above; the runner owns the shape and its
    procedure.
@@ -63,7 +63,7 @@ is the entry index over the per-harness implementation files beside it.
 ## Pitfalls
 
 - **A wrapper for the selection rule.** The selection rule has one owner,
-  `sks-context`; the body routes and never restates it, and the per-harness
+  `sks-harness`; the body routes and never restates it, and the per-harness
   implementations live in `references/`.
 - **Mirrored tasks.** The same work in a board card and a goal leaf is
   two ledgers. Pick the surface the lifetime demands and move the
@@ -77,7 +77,7 @@ is the entry index over the per-harness implementation files beside it.
 
 ## See also
 
-- `sks-context` — the harness surface selection rule this router
+- `sks-harness` — the harness surface selection rule this router
   applies.
 - `sks-plan`, `sks-project`, `sks-iterate`, `sks-triage`,
   `sks-schedule` — the runners.

@@ -21,7 +21,7 @@ metadata:
       - sks-commit
       - sks-pr
       - sks-converge
-      - sks-context
+      - sks-harness
 platforms:
   - linux
   - macos
@@ -196,7 +196,7 @@ branch.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first. The
+- `sks-harness` — environment and harness facts, tool choice; read it first. The
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).

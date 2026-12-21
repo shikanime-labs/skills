@@ -1,7 +1,7 @@
 # Cloud-pi-native Org Environment Facts
 
 Environment facts for running the workflow family in cloud-pi-native repos
-(loaded by `sks-context` when operating in cloud-pi-native repos):
+(loaded by `sks-harness` when operating in cloud-pi-native repos):
 
 - Org identity: `cloud-pi-native`; default repo `console`. Artifact language
   for user-facing text (issues, discussions, PRs) is French; commits are

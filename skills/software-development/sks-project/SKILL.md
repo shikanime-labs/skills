@@ -18,7 +18,7 @@ metadata:
       - sks-pr
       - sks-land
       - sks-plan
-      - sks-context
+      - sks-harness
 platforms:
   - linux
   - macos
@@ -70,7 +70,7 @@ Status maps onto card state:
 
 A card created on the harness board sits in `todo` until every parent is
 done, then auto-promotes to `ready`; the dependency edge links parent and
-child. Read `sks-context`
+child. Read `sks-harness`
 for the create/link primitives. The drift audit checks both boards: a
 `done` card whose Projects item still sits in `active` is drift exactly
 like a merged PR whose item never moved.
@@ -110,7 +110,7 @@ an org fact: read `references/shikanime.md`.
 # limit: the org's admission limit, from references/<org>.md
 LIMIT=<limit>
 python3 <skill-dir>/scripts/admission.py <board-owner> <number> "$LIMIT"
-# board card count per the harness mapping: read `sks-context`
+# board card count per the harness mapping: read `sks-harness`
 # for the CLI read and the ADMIT/REFUSE jq verdict it feeds
 ```
 
@@ -330,7 +330,7 @@ intended column.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first. The
+- `sks-harness` — environment and harness facts, tool choice; read it first. The
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).

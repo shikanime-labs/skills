@@ -24,7 +24,7 @@ metadata:
       - sks-bulk
       - sks-issue
       - sks-dev
-      - sks-context
+      - sks-harness
       - sks-humanize
       - sks-doc
       - sks-adversarial
@@ -276,7 +276,7 @@ retract it in one line and re-deliver from the file.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it
+- `sks-harness` — environment and harness facts, tool choice; read it
   first. The mapping table in its `references/harness.md` names, per surface,
   the skill that carries the harness primitives (execution ledger, board/kanban,
   delegation, scheduler, CLI); its environment facts are what a block's

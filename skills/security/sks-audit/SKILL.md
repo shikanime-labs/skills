@@ -25,7 +25,7 @@ metadata:
       - sks-maintenance
       - sks-schedule
       - sks-sweep
-      - sks-context
+      - sks-harness
 platforms:
   - linux
   - macos
@@ -156,7 +156,7 @@ findings, confirmed resolutions, and carry-over.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first. The
+- `sks-harness` — environment and harness facts, tool choice; read it first. The
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).

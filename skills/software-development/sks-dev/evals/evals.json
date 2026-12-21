@@ -7,7 +7,7 @@
       "prompt": "Walk me through taking this bug in shikanime-labs/machines from nothing to a merged fix.",
       "assertions": [
         "Git pitfalls: the CI 'rumdl-check' job lints every markdown path in the checkout, not the diff — read 'git show --stat HEAD'",
-        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
+        "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-dev'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
@@ -64,7 +64,7 @@
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body points to sks-context for environment probes before work",
+        "Body points to sks-harness for environment probes before work",
         "Body reports unmet requirements as 'BLOCKED' with evidence and recovery",
         "Body treats 'pushed' or 'merged' as unproven until verified"
       ]

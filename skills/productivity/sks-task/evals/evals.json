@@ -2,7 +2,7 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Classifies by lifetime and audience per sks-context references/harness.md: work that outlives the session routes to the board surface — sks-project sets the cards, sks-iterate runs them.",
+      "expected_output": "Classifies by lifetime and audience per sks-harness references/harness.md: work that outlives the session routes to the board surface — sks-project sets the cards, sks-iterate runs them.",
       "files": [],
       "prompt": "I have a pile of todos for the storage migration and I keep losing track across sessions. Where do these go?",
       "assertions": [
@@ -31,7 +31,7 @@
     },
     {
       "id": 4,
-      "expected_output": "The routing index only, in the sks-edit mold; the selection doctrine lives in sks-context references/harness.md and the runners keep their procedures.",
+      "expected_output": "The routing index only, in the sks-edit mold; the selection doctrine lives in sks-harness references/harness.md and the runners keep their procedures.",
       "files": [],
       "prompt": "Anatomy check: what does this skill's body own?",
       "assertions": [
@@ -45,7 +45,7 @@
       "files": [],
       "prompt": "I have four independent refactors to do in shikanime-labs/machines and want to run them in parallel without them stepping on each other. How should I set this up?",
       "assertions": [
-        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
+        "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-task'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",

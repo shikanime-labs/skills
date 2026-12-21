@@ -63,11 +63,11 @@ the prose topic: `references/text.md`. Topic files point at them from there.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first. The
+- `sks-harness` — environment and harness facts, tool choice; read it first. The
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
-`sks-dev` (dev loop write phase), `sks-commit`, `sks-pr`, `sks-context`.
+`sks-dev` (dev loop write phase), `sks-commit`, `sks-pr`, `sks-harness`.
 
 ## Verification
 

@@ -19,7 +19,7 @@ metadata:
       - sks-discussion
       - sks-bulk
       - sks-adversarial
-      - sks-context
+      - sks-harness
 platforms:
   - linux
   - macos
@@ -98,7 +98,7 @@ gh gist view <id> --files      # file list matches what you published
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first. The
+- `sks-harness` — environment and harness facts, tool choice; read it first. The
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).

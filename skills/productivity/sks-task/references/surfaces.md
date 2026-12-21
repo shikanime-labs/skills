@@ -1,6 +1,6 @@
 # Task Surface Locators
 
-The selection rule lives in `sks-context` `references/harness.md`;
+The selection rule lives in `sks-harness` `references/harness.md`;
 every implementation file below lives in this skill's `references/`. This
 locator names the implementation file, section, and primitives for each task
 surface so routing is one hop. Procedures are never restated here.

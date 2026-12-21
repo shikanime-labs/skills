@@ -18,7 +18,7 @@ metadata:
       - sks-project
       - sks-plan
       - sks-bulk
-      - sks-context
+      - sks-harness
 platforms:
   - linux
   - macos
@@ -165,7 +165,7 @@ scan).
 Units of a milestone that are in execution mirror onto board cards via
 `sks-plan` — the card references the issue, never restates it. Run the
 audit with the board read primitives alongside the GitHub
-state (read `sks-context` for the board-read primitives): a
+state (read `sks-harness` for the board-read primitives): a
 card
 stuck `running` or `blocked` whose issue has moved — closed, retitled, or
 off the milestone — is drift between the board and GitHub; surface it in
@@ -218,7 +218,7 @@ An empty audit output means every title conforms.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first. The
+- `sks-harness` — environment and harness facts, tool choice; read it first. The
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).

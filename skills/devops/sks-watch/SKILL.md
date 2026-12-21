@@ -87,5 +87,5 @@ Not for the follow-up act itself — the runner skill owns that.
 Track the watch in the execution ledger: one entry per watched target,
 marked complete only when the terminal state and the discharge are both
 confirmed, and marked skipped with a reason when the watch does not
-apply. Read `sks-context` for the ledger toolset of the harness in
+apply. Read `sks-harness` for the ledger toolset of the harness in
 use.

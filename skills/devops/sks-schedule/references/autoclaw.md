@@ -1,6 +1,6 @@
 # sks-schedule: AutoClaw reference
 
-The AutoClaw scheduler mechanics, behind the scheduler surface of `sks-context`
+The AutoClaw scheduler mechanics, behind the scheduler surface of `sks-harness`
 `references/autoclaw.md`.
 
 ## (e) Scheduling

@@ -1,6 +1,6 @@
 # sks-schedule: dsh reference
 
-The dsh scheduler mechanics, behind the scheduler surface of `sks-context`
+The dsh scheduler mechanics, behind the scheduler surface of `sks-harness`
 `references/dsh.md`.
 
 ## (e) Scheduling
@@ -24,6 +24,6 @@ The dsh scheduler mechanics, behind the scheduler surface of `sks-context`
 - Docs: the `standard`, `cordis`, and `ptc` presets declare the four
   reminder tools; `minimal` and `chat` declare neither; a delegated
   subagent sees the tools but every call is refused. Degradation per
-  `sks-context` `references/harness.md`: a profile without the Schedule service
+  `sks-harness` `references/harness.md`: a profile without the Schedule service
   or a preset without the reminder tools records the no-op (the
   observed `headless` profile's bundles list none).

@@ -2,7 +2,7 @@
 
 The AutoClaw implementation of the task surfaces — the execution
 ledger, (b), and the work board, (c). `surfaces.md` is the entry index;
-the generic interface and the degradation rule live in `sks-context`
+the generic interface and the degradation rule live in `sks-harness`
 `references/harness.md`.
 
 ## (b) Execution ledger
@@ -24,5 +24,5 @@ the generic interface and the degradation rule live in `sks-context`
 - Per-agent state lives under `agents/<id>/` (`agent/`, `sessions/`,
   `workspace/`).
 - No card graph exists: dependency wiring and joins ride the issue plus
-  the goals ledger (the degradation rule of `sks-context`
+  the goals ledger (the degradation rule of `sks-harness`
   `references/harness.md`).

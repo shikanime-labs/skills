@@ -19,7 +19,7 @@ metadata:
       - sks-converge
       - sks-triage
       - sks-land
-      - sks-context
+      - sks-harness
 platforms:
   - linux
   - macos

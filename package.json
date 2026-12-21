@@ -50,9 +50,9 @@
         "path": "skills/software-development/sks-commit"
       },
       {
-        "name": "sks-context",
+        "name": "sks-harness",
         "description": "Use when working in a target org's repos or operating the agent harness (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment facts, and harness references.",
-        "path": "skills/productivity/sks-context"
+        "path": "skills/productivity/sks-harness"
       },
       {
         "name": "sks-converge",

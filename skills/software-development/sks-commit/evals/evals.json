@@ -10,7 +10,7 @@
         "Body: 'Sign LAST' — it rewrites the commit id, so any later describe leaves a commit the signature no longer covers",
         "Body: the violation happens in the message FILE — grep it for '^Signed-off-by' before the describe",
         "Body: a dead pre-commit config blocks every commit before hooks run — 'cp -L' it",
-        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
+        "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "Body: metaedit '--update-author' flips the author to the configured identity; scope it to identity corrections and pair it with '--update-author-timestamp'",
         "Body: 'git cherry-pick' inside a jj workspace 'puts the picked commit under' the working copy",
         "Body: command-line --config wins, then the environment, then repo-local and user-level config, probed on jj 0.48.0",

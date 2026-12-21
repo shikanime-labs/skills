@@ -176,7 +176,7 @@ schedule.
 ## Shikanime Triage Conventions
 
 Org conventions shared by the triage surfaces. Scope, artifact
-language, and working doctrine live in `sks-context`
+language, and working doctrine live in `sks-harness`
 `shikanime.md`; this file adds the triage-specific rules
 the triage skills route to.
 
