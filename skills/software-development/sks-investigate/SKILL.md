@@ -21,7 +21,7 @@ metadata:
       - sks-iterate
       - sks-doc
       - sks-review
-      - sks-async
+      - sks-task
       - sks-delegate
       - sks-issue
       - sks-dev
@@ -177,7 +177,7 @@ wrong tool — capture the live trace and isolate from there.
 
 For a system with several moving parts, dispatch one delegated agent per
 _component boundary_ (delegation mapping:
-`sks-async/references/harness-delegation.md`; carrying the Phase-1 contract:
+`sks-task/references/fan-out.md`; carrying the Phase-1 contract:
 observed vs expected, the exact failure) and converge on the failing
 component. Same isolation discipline
 as the parallel-implementation skills, applied to a trace instead of parallel
@@ -242,7 +242,7 @@ echo "investigation complete: root cause + hypothesis + proposed fix" \
   with new known cycles, with the wiki index linking to them.
 - `sks-review` — the review gate enforces the same root-cause discipline on
   incoming PRs.
-- `sks-async` — the isolation pattern, for parallel implementation rather than
+- `sks-task` — the isolation pattern, for parallel implementation rather than
   parallel debugging.
 - `sks-delegate` — canonical single-workspace isolation recipe before a fix.
 - `sks-gist` — publish a verified probe script or recovery sequence for reuse

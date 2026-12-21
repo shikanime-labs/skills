@@ -17,7 +17,7 @@ metadata:
       - sks-pr
       - sks-land
       - sks-repo
-      - sks-async
+      - sks-task
 platforms:
   - linux
   - macos
@@ -171,7 +171,7 @@ section.
   Home-in-UI step.
 - `sks-issue` / `sks-pr` — code changes still go through issue → PR; the
   wiki documents the result.
-- `sks-async` — fan-out mechanics; its per-repo technical detail belongs in
+- `sks-task` — fan-out mechanics; its per-repo technical detail belongs in
   each repo's `docs/` under this skill, with the wiki as an index.
 
 ## Execution ledger

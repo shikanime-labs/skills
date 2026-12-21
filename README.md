@@ -109,7 +109,7 @@ Shared doctrine:
 4. **Validate assumptions before work** — probe identity, push rights,
    toolchain, and issue existence; report `BLOCKED:` with evidence and a
    recovery path rather than silently narrowing scope.
-5. **Parallelize in a graph** — `sks-async` splits multi-unit work into jj
+5. **Parallelize in a graph** — `sks-task` fan-out splits multi-unit work into jj
    workspaces (fan-out), joins with multi-parent commits, lands as independent
    PRs or stacked chains.
 6. **Many-to-many linkage** — link PRs to issues via Development metadata
@@ -204,7 +204,6 @@ Agent orchestration and substrate.
 | Skill | Description |
 | --- | --- |
 | `sks-adversarial` | Use when probing uncertain results in a disposable sandbox — large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change. |
-| `sks-async` | Use when splitting multi-unit work into parallel, isolated jj workspaces (depth-tree fan-out) and landing as independent plain `gh pr` merges. |
 | `sks-bulk` | Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result. |
 | `sks-curate` | Use when updating, improving, compressing, or token-optimizing a skill or profile in a skills catalog: rework the body, tighten it, refresh evals, and keep it loadable. |
 | `sks-delegate` | Use when isolating one unit of work in a fresh jj workspace — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and bookmarks/pushes stay scoped. |

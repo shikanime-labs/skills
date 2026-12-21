@@ -30,7 +30,7 @@ map — is the shared input for every pass-2 specialist, the dispatch input
 ## Pass 2 — Parallel specialist subagents
 
 Fan out via `delegate_task`; harness mapping:
-`sks-async/references/harness-delegation.md`. One task per specialist. Each
+`sks-task/references/fan-out.md`. One task per specialist. Each
 child receives the full bundle inline in its own context — a child knows
 nothing about this session — and
 returns the fail-closed JSON contract of `references/review.md`, unparseable =

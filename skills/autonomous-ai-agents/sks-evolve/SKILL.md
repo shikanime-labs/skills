@@ -19,7 +19,7 @@ metadata:
       - sks-selfupdate
       - sks-curate
       - sks-delegate
-      - sks-async
+      - sks-task
       - sks-swarm
       - sks-adversarial
       - sks-context
@@ -100,7 +100,7 @@ ledger toolset of the harness in use.
   profiles AND memory tooling is three cycles. Split it.
 - **Fitness is measured, not asserted.** "Tightened the skill" is not
   fitness; "-38% SKILL.md tokens, evals 4/4" is. Revert when numbers disagree.
-- **Fan-out is not default.** Independent targets only (`sks-async`);
+- **Fan-out is not default.** Independent targets only (`sks-task`);
   interdependent targets go in one cycle, sequenced.
 - **A panel of clones is theater.** Two CLIs serving the same underlying
   model agree for free; diversity counts only across vendors or model
@@ -130,5 +130,5 @@ and the issue ledger is discharged N of N.
   cover profiles alongside skills.
 - `sks-edit` SKILL.md — skill authoring; profiles are authored and curated
   through `sks-curate`.
-- `sks-delegate` / `sks-async` / `sks-swarm` — divide-and-conquer fan-out.
+- `sks-delegate` / `sks-task` / `sks-swarm` — divide-and-conquer fan-out.
 - `sks-adversarial` — the sandbox primitive the Measure panel fans out.

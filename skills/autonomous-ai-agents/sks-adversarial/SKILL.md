@@ -17,7 +17,7 @@ metadata:
       - jj
     related_skills:
       - sks-delegate
-      - sks-async
+      - sks-task
       - sks-investigate
       - sks-review
       - sks-gc
@@ -32,7 +32,7 @@ platforms:
 
 Try a change where failure costs nothing. This skill builds a disposable
 sandbox around an uncertain result and promotes only what survives. It composes
-`sks-delegate`, `sks-async`, and `sks-investigate`; it adds only the sandbox
+`sks-delegate`, `sks-task`, and `sks-investigate`; it adds only the sandbox
 shape and the promote-or-discard decision. It does NOT replace those skills.
 
 For org specifics, read
@@ -44,7 +44,7 @@ For org specifics, read
   break, silent corruption).
 - "Spike this", "validate in a throwaway branch", "white-room test the fix",
   "UAT the change in isolation", "probe the data before trusting it".
-- The probe may fork several independent trials — use `sks-async` to fan them
+- The probe may fork several independent trials — use `sks-task` to fan them
   out.
 
 ## When NOT to Use
@@ -57,7 +57,7 @@ For org specifics, read
 ## Procedure
 
 Track the run in the execution ledger: one entry per probe (one per trial when
-`sks-async` fans the run out), marked complete only when the promote-or-discard
+`sks-task` fans the run out), marked complete only when the promote-or-discard
 verdict is recorded with its evidence, and marked skipped when a probe shape
 does not apply — the ledger is the execution record; status prose only reports
 outcomes. Read `sks-task` for the ledger toolset of the harness in use.
@@ -66,14 +66,14 @@ outcomes. Read `sks-task` for the ledger toolset of the harness in use.
 
    - Single trial, one hypothesis: one `sks-delegate` workspace.
    - N independent trials, or trials that must run in parallel: one workspace
-     per trial via `sks-async` (fan-out).
+     per trial via `sks-task` (fan-out).
    - Known reproduction + unknown fix: `sks-investigate` first, then isolate
      the candidate fix into its own workspace.
 
 2. Open the sandbox with the chosen primitive — never the main checkout:
 
    - One unit: `sks-delegate` (fresh `jj workspace add -r main@origin`).
-   - Many units: `sks-async` (one workspace per leaf, dot-qualified name
+   - Many units: `sks-task` (one workspace per leaf, dot-qualified name
      `<repo>.<trial>`).
 
 3. Run the probe. Observe, measure, record. A trial that cannot be repeated
@@ -122,7 +122,7 @@ jj status && jj log -r @ -T 'bookmarks'
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
 - `sks-delegate` — the single-workspace primitive for one trial.
-- `sks-async` — fan-out; one workspace per trial when trials run in parallel.
+- `sks-task` — fan-out; one workspace per trial when trials run in parallel.
 - `sks-investigate` — root-cause discipline; use before isolating a fix.
 - `sks-review` — the review gate a promoted change must still pass.
 - `sks-gc` — reclaim the sandbox once the trial is done.

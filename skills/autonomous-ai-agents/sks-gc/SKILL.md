@@ -18,7 +18,7 @@ metadata:
       - github
       - branches
     related_skills:
-      - sks-async
+      - sks-task
       - sks-dev
       - sks-land
       - sks-context
@@ -46,7 +46,7 @@ first.
 
 ## When to Use
 
-- After a finished or stalled `sks-async` fan-out or `sks-dev`
+- After a finished or stalled `sks-task` fan-out or `sks-dev`
   isolation pass: workspaces and bookmarks pile up.
 - "Clean up my dangling branches / orphan jj workspaces."
 - "Delete the merged branches on GitHub" — the org-wide remote-branch sweep.
@@ -165,7 +165,7 @@ dry-run one day before removal.
 
 ## What "resources from other skills" covers
 
-- `sks-async` → one `jj workspace add ../<repo>.<unit>` per stream and a
+- `sks-task` → one `jj workspace add ../<repo>.<unit>` per stream and a
   bookmark + PR branch per link on `origin`.
 - `sks-dev` → `jj workspace add ../<repo>.fix` isolation dirs and
   `/tmp/wip*` scratch copies (the latter are manual — list, but never
@@ -335,7 +335,7 @@ Memory-less environments skip this section.
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
-- `sks-async` — the fan-out that creates the workspaces/bookmarks this skill
+- `sks-task` — the fan-out that creates the workspaces/bookmarks this skill
   reclaims.
 - `sks-dev` — isolation workspace pattern (`../<repo>.fix`).
 - `sks-land` — lands PRs (this skill only reclaims after landing, never

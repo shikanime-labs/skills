@@ -113,7 +113,7 @@ default, not the only lane. For each work unit the producer decides:
 
 - Async lane — the fix is mechanical, safe, reversible, and fully
   codified in the producer's context. Dispatch an isolated worker per
-  unit via `sks-async` — delegate fan-out, plain git worktrees on
+  unit via `sks-task` — delegate fan-out, plain git worktrees on
   jj-less hosts; the worker implements and lands through the owning
   skill's PR contract, re-verifying the drift still exists before
   writing anything.

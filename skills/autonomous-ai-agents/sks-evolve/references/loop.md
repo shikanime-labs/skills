@@ -27,11 +27,11 @@ graph LR
    curate an existing skill or profile (`sks-curate`), run a batch catalog/profile
    refresh (`sks-selfupdate`), author a profile distribution (`sks-curate`), update
    memory, conventions (`AGENTS.md`), cron, harness, or config by their own update
-   rules, or fan out independent targets (`sks-delegate`, `sks-async`,
+   rules, or fan out independent targets (`sks-delegate`, `sks-task`,
    `sks-swarm`). Token efficiency is a first-class selection pressure: a change
    is worth landing only when it measurably reduces load cost or failure rate.
    Recursion has two shapes: width — fan out k candidates in parallel
-   (`sks-async`) and compose from the shared pool; depth — chain k refine steps
+   (`sks-task`) and compose from the shared pool; depth — chain k refine steps
    carrying accumulated evidence. Choose width to explore, depth to refine.
 
 ## Act and measure
@@ -51,7 +51,7 @@ graph LR
 
 For judgment-laden changes (wording, structure,
 curations), optionally widen the judge: fan out one `sks-adversarial` sandbox
-per (agent CLI, model) pair via `sks-async` — claude-code, codex, and hermes
+per (agent CLI, model) pair via `sks-task` — claude-code, codex, and hermes
 hosting different vendors' models (Opus, GPT, GLM, DeepSeek, Qwen) — each
 returning an independent keep/revert verdict on the same diff. Diversity must be
 vendor- or harness-deep: N instances of one model are one judge, not a panel.

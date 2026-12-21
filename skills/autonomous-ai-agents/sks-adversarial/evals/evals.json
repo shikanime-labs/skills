@@ -31,14 +31,14 @@
     },
     {
       "id": 3,
-      "expected_output": "Fans the independent experiments out as one jj workspace per trial via sks-async, not a single shared checkout.",
+      "expected_output": "Fans the independent experiments out as one jj workspace per trial via sks-task, not a single shared checkout.",
       "files": [],
       "prompt": "Fan out five independent experiments in parallel sandboxes so they don't share a working copy.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-adversarial'",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body mentions 'sks-async'",
+        "Body mentions 'sks-task'",
         "Body states one workspace per trial"
       ]
     },

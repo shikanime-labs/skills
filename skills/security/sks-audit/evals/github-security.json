@@ -2,7 +2,7 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Enumerates code-scanning, secret-scanning, and dependabot alerts per org, keeps open ones, explores paths the feeds do not model as sandboxed trials composed with sks-adversarial and fanned out with sks-async, self-audits the sweep's own path, and files new alerts in the affected repos.",
+      "expected_output": "Enumerates code-scanning, secret-scanning, and dependabot alerts per org, keeps open ones, explores paths the feeds do not model as sandboxed trials composed with sks-adversarial and fanned out with sks-task fan-out, self-audits the sweep's own path, and files new alerts in the affected repos.",
       "files": [],
       "prompt": "Run the security audit across shikanime-labs and shikanime-studio and file what's new.",
       "assertions": [
@@ -11,7 +11,7 @@
         "Body enumerates 'code-scanning', 'secret-scanning', and 'dependabot' alerts",
         "Body keeps only alerts with 'state==\"open\"' state",
         "Body composes exploration of paths the 'feeds do not model' with 'sks-adversarial' sandboxed trials",
-        "Body fans out independent trials via 'sks-async'",
+        "Body fans out independent trials via 'sks-task' fan-out",
         "Body audits the sweep path; stopping at CVE or GitHub alert absence is 'blind, not clean'",
         "Body names `references/sdlc-efficiency.md` behind an explicit load condition (deep-dive commands)"
       ]

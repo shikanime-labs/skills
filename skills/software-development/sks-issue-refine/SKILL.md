@@ -74,7 +74,7 @@ acceptance criteria converge (wayfinder's fog cycle on the thread).
    scratchpad (never post raw).
 3. Classify each question into one of the four kinds.
 4. Resolve AFK in parallel — `research` fans out via delegation (one
-   child per independent fact; isolate on `research/<name>` per `sks-async` if
+   child per independent fact; isolate on `research/<name>` per `sks-task` if
    it touches the repo; read-only, never edits product code — see
    `references/delegate-research.md`). `grilling`/`prototype` engage the human
    serially — one question, wait, next.
@@ -161,7 +161,7 @@ cloud-pi-native repo (French refinement comments, ledger wording).
 - `sks-issue` — opens the iterated issue.
 - `sks-discussion` — RFC/edge; use before problem is statable.
 - `sks-pr` — solver; links back via Development metadata.
-- `sks-async` — isolation for parallel `research` fan-out.
+- `sks-task` — isolation for parallel `research` fan-out.
 - `sks-triage` — assign metadata once converged.
 - `sks-investigate` — defect root-cause research; use it when the issue is a
   diagnosed bug needing its cause, not a foggy problem needing framing.

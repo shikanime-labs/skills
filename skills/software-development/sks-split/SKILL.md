@@ -17,7 +17,7 @@ metadata:
       - single-responsibility
     related_skills:
       - sks-delegate
-      - sks-async
+      - sks-task
       - sks-commit
       - sks-pr
       - sks-converge
@@ -34,7 +34,7 @@ Decide and execute the split of one oversized commit or in-flight stack into
 units with a single responsibility each, as parallel siblings or a
 parent/child stack. This skill owns the decision and the split mechanics,
 in jj form and in git-only form (fleet checkouts carry no jj);
-`sks-delegate` owns unit isolation and `sks-async` owns fan-out after the
+`sks-delegate` owns unit isolation and `sks-task` owns fan-out after the
 shape is settled.
 
 ## When to Use
@@ -46,7 +46,7 @@ shape is settled.
 - A PR turned out to carry mixed responsibilities (the range check found
   stray commits) and must be split into sibling PRs.
 
-Not for: choosing units before any work exists (`sks-async`), moving a whole
+Not for: choosing units before any work exists (`sks-task`), moving a whole
 existing stack onto a moved base (`sks-converge`), or isolating one unit you
 already know is single (`sks-delegate`).
 
@@ -201,7 +201,7 @@ branch.
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
 - `sks-delegate` — isolate one already-single unit.
-- `sks-async` — fan-out once units and contracts are settled.
+- `sks-task` — fan-out once units and contracts are settled.
 - `sks-converge` — move an existing stack onto a moved base, then resolve.
 - `sks-land` — landing order for stacked PRs.
 

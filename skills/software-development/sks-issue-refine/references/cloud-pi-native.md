@@ -9,7 +9,7 @@ generic loop in SKILL.md is unchanged; these are the org overrides.
 - Run every `gh` command against `--repo cloud-pi-native/console`.
 - `research` fan-out: one `delegate_task` child per independent fact — never
   bundle several questions into a single `goal`. Isolate each child on a
-  `research/<name>` branch (via `sks-async`) when the repo is touched;
+  `research/<name>` branch (via `sks-task`) when the repo is touched;
   read-only, post only the conclusion as a comment, never edit product code.
 - Suggested fan-out shape (French):
 

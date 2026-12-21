@@ -1,6 +1,6 @@
 # Agent Workflow
 
-This catalog ships 47 skills. Every one carries the sks- prefix and
+This catalog ships 46 skills. Every one carries the sks- prefix and
 shares one doctrine from sks-context. This document maps those 48 by
 concern so an agent can reach the right skill without loading the
 whole catalog.
@@ -90,7 +90,8 @@ conflicts, and cleanup.
 - `sks-delegate` — Use when isolating one unit of work in a fresh jj workspace —
   the mandatory entry to implementation for every unit, so concurrent WIP never
   folds in and bookmarks/pushes stay scoped.
-- `sks-async` — Use when splitting multi-unit work into parallel, isolated jj
+- `sks-task` — tasks and their fan-out execution: classify, route, and split
+  ti-unit work into parallel, isolated jj
   workspaces (depth-tree fan-out) and landing as independent plain `gh pr`
   merges.
 - `sks-swarm` — Use when distributing a task across a cluster of agents over A2A
@@ -227,7 +228,7 @@ gracefully to the issue/`todo` ledger.
 Use the smallest rung that fits the unit count and the infrastructure.
 
 - `sks-delegate` for one unit in one fresh workspace.
-- `sks-async` for N parallel units in one repo.
+- `sks-task` fan-out for N parallel units in one repo.
 - `sks-swarm` for units that need different machines or capabilities.
 
 Every rung runs on the board substrate: units above a single session's

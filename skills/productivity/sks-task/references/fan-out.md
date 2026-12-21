@@ -1,57 +1,51 @@
----
-name: sks-async
-description:
-  Use when splitting multi-unit work into parallel, isolated jj workspaces
-  (depth-tree fan-out) and landing as independent plain `gh pr` merges.
-version: 0.2.0
-author: Automata
-license: Apache-2.0
-metadata:
-  hermes:
-    tags:
-      - jj
-      - workspaces
-      - parallel
-      - stacked-prs
-      - gh-stack
-      - delegation
-      - github
-    related_skills:
-      - sks-dev
-      - sks-pr
-      - sks-context
-platforms:
-  - linux
-  - macos
-  - windows
----
+# Fan-Out Execution
 
-# Parallel Streams
+Execution details for tracked work fanned out to isolated children: the
+workspace mechanics, the leaf contract, the board mirror, and the
+per-harness dispatch mapping.
 
-Decompose a multi-unit change into parallel, isolated streams; land each as an
-independent PR or stacked chain. Distills unlazy depth-tree delegation fan-out
-onto jj's commit DAG as plain `gh pr` merges. Core splitting component of
-`sks-dev`.
+## Harness Delegation Mapping
 
-Org specifics live in `references/`: `references/shikanime.md` when operating
-in a shikanime org (remote split);
-`references/cloud-pi-native.md` when working in the cloud-pi-native/console
-repository (French artifacts, co-author trailer, draft PRs with `Refs #N`).
+The fan-out contract is harness-neutral: one child per leaf, the goal carries
+the contract, the parent re-verifies every gate. Skill bodies never name the
+dispatch primitive; resolve it here. The mechanics below now live with
+the fan-out carrier in `sks-task`.
 
-## Plan lookup
+### Rules that hold everywhere
 
-Before working an item, read the `sks-plan` that produced it and use its unit
-table and dates. The plan owns Start date and Target date; never replace them
-with a guess. If no plan exists, say so and route the item back to `sks-plan`
-before proceeding.
+- One child per leaf; never bundle two leaves (defeats isolation).
+- The child receives the contract (workspace path, unit gates, commit shape),
+  not the parent's session context.
+- The parent re-verifies every gate against real output — child self-reports
+  are claims, not evidence.
 
-## When to Use
+### Measurement-only sweeps
 
-- Several units, some independent.
-- Parallel agents (delegation fan-out) must not share a working copy.
-- Shape: B needs A: depth (stack); C needs A AND B: join.
+When the leaves are measurements rather than code changes, the child's
+output is a file, not a commit, and the contract changes shape:
 
-## Model: work is a DAG, jj executes it
+- The child writes ONE out file and nothing else: no GitHub writes, no
+  cluster writes, no git push. Name the allowed writes in the goal itself,
+  since a child that is told only what to read will decide what to write.
+- Require the out file to exist with an empty list before the first read and
+  be rewritten after every item. A child that dies mid-leaf then leaves a
+  partial file instead of nothing, and a batch that hits its call cap still
+  returns what it measured.
+- Give each item one of a fixed verdict vocabulary and require non-empty
+  evidence per verdict. An unconstrained child invents verdict words the
+  parent then has to reconcile by hand.
+- Put VERIFIED environment facts in the contract, not assumptions: which
+  hosts accept ssh from the dispatch host, which kubectl context is
+  namespace-scoped, which hosts are known unreachable. A child that cannot
+  reach a host reports a refusal as environment fact unless the contract
+  tells it the truth and demands literal error text.
+- State the budget (calls, items) in the contract so the child paces itself.
+- Parent: validate every out file against the leaf's membership and the
+  vocabulary before counting it. A validator bug here reads as failed
+  children — self-test the validator on a known-good and known-bad file
+  first.
+
+### Fan-Out Mechanics
 
 - Fan-out — N children of one trunk commit = parallel independent units.
 - **Depth** — child of a child = dependent unit; each root-to-leaf chain is a
@@ -65,7 +59,7 @@ before proceeding.
   from its siblings' and it imports none of their NEW code. Otherwise it is a
   dependent unit (depth) or a join (merge).
 
-## Procedure
+#### Procedure
 
 Track the tree in the execution ledger: one entry per child unit in the fan-out,
 marked complete only when the leaf's gate has re-run in the parent and the
@@ -111,7 +105,9 @@ the ledger toolset of the harness in use.
    re-runs them (subagent self-reports aren't evidence). Retire with
    `jj workspace forget <name>`; refresh idle with `jj workspace update-stale`.
 
-## Fan-out via delegation
+#### Fan-out via delegation
+
+Fan-out via delegation
 
 Each child: workspace path, unit gates, commit shape (plain English + the org
 co-author trailer). Parent re-verifies every gate via `terminal` in each
@@ -144,7 +140,9 @@ date format, a key casing) rejects every good file and reads as failed
 children when the children succeeded — run its self-test on one
 known-good and several known-bad inputs before trusting a red result.
 
-## Read-only measurement fan-out
+#### Read-only measurement sweeps
+
+Read-only measurement fan-out
 
 Not every fan-out lands a PR. Measuring many issues' acceptance ledgers in
 parallel is the same tree shape with a different contract: no workspace, no
@@ -168,7 +166,100 @@ one pass can read and the owner needs a decision-ready table.
 5. Validate each returned file before any verdict in it counts, then
    aggregate with a script, never by reading.
 
-## Board state
+#### Board state
+
+Board state*.
+
+2. Fan out — ALWAYS a NEW jj workspace; never an existing one (default is
+   for trunk observation). One workspace per unit, rooted at trunk; name
+   `<repo-name>.<unit>` (repo-global, dot-qualified):
+
+   ```bash
+   jj workspace add ../<repo-name>.<unit> --name <repo-name>.<unit>
+   ```
+
+   New workspace's working copy is a child of `@`; for depth > 1 root with
+   `jj new <parent>`.
+
+3. Work each stream in its dir; commit per `sks-commit` — every commit
+   carries the Automata co-author trailer:
+
+   ```bash
+   jj describe -m "<subject>" -m "<co-author trailer>"
+   ```
+
+4. Land (push to `origin`, PRs with `--head <org>:<branch>`; see
+   `sks-dev`):
+   - Independent unit: own bookmark + standalone PR (or single-member stack).
+   - Dependent chain: one bookmark per link; open each PR per `sks-pr`
+     (body via `--body-file`, never inline `--body`), link the base-chained
+     PRs into a native stack, then land the TOP link with
+     `gh stack merge <top-pr> --yes --squash` — GitHub waterfalls every
+     parent below in one action (see `sks-land`). Base chaining alone is
+     not a stack.
+   - PR↔issue linkage and duplicate/stack checks belong to `sks-pr`;
+     Development-link mechanics to `sks-triage/references/pr-scope.md`.
+
+5. Verify bottom-up — each leaf's checks run IN its workspace; dispatcher
+   re-runs them (subagent self-reports aren't evidence). Retire with
+   `jj workspace forget <name>`; refresh idle with `jj workspace update-stale`.
+
+Each child: workspace path, unit gates, commit shape (plain English + the org
+co-author trailer). Parent re-verifies every gate via `terminal` in each
+workspace before reporting done. Dispatch the harness delegation primitive
+(mapping: `references/harness-delegation.md`): **one task per leaf**, the
+goal carries the contract; never bundle two leaves (defeats isolation).
+Course-correct a RUNNING child with the delegation steer (the text lands
+on its next tool result) — use it for contract-bound corrections such as
+an upstream defect found mid-pass; never re-dispatch a finished leaf to
+add scope. With a board, each child works its claimed card (the worker
+receives the harness task pointer) and the parent completes the card only
+after re-running the leaf gate — card primitives in `sks-task`, whose
+`references/hermes.md` carries them. Dispatch skeleton: see
+`references/harness-delegation.md`.
+
+**Size each leaf by the work a child can finish inside its call budget.**
+A child caps at roughly 50 tool calls and a measured box costs at least
+two (the read, then the second read), so cap a leaf by the measurable
+units — open boxes, files, tests — and by item count, whichever binds
+first: fifteen issues holding forty boxes each ran three children to the
+cap and not one wrote a file. Pre-fetched inputs (issue bodies on disk)
+save calls; tell the child where they are. Make each child create its
+output file empty before its first read and rewrite it after every item,
+so a capped child leaves a valid partial file instead of a summary in
+its final message — for measurement leaves the output file is the
+deliverable and a child's final message never is; a code-change leaf's
+result is its workspace commit, verified by the parent's own gate run. A guard
+written against an invented shape (a path pattern, a
+date format, a key casing) rejects every good file and reads as failed
+children when the children succeeded — run its self-test on one
+known-good and several known-bad inputs before trusting a red result.
+
+### Read-only measurement fan-out
+
+Not every fan-out lands a PR. Measuring many issues' acceptance ledgers in
+parallel is the same tree shape with a different contract: no workspace, no
+commit, one output file per leaf. Use it when the loop has more issues than
+one pass can read and the owner needs a decision-ready table.
+
+1. Slice the set so leaves are disjoint by construction (one leaf, one
+   subset of one rank slice). Prove the slice with a count: rows summed
+   across leaves equal distinct (repo, number) pairs.
+2. Write ONE contract file every child reads, holding the verdict
+   vocabulary, the read rules, the output schema and the access facts.
+   Keep it in sync with the file layout: a contract naming a leaf prefix
+   the files no longer use sends every child to a missing path.
+3. State the parked set in the contract and cross-check it against the
+   leaves before dispatch; a parked issue that is not on any leaf is a
+   wrong claim in a file every child reads.
+4. Class each issue by cost before slicing. An issue whose every box is a
+   bot control (a dependency dashboard has no acceptance heading; its
+   checkboxes are body writes) is all `needs-write` and is best filtered
+   out of a measurement fan-out altogether.
+5. Validate each returned file before any verdict in it counts, then
+   aggregate with a script, never by reading.
+
+### Board state
 
 Mirror the fan-out tree onto the harness work board — the durable live
 state — with one card per leaf and parent/child edges reproducing the tree
@@ -186,113 +277,15 @@ complete/block, schedule, and list/show primitives.
 - No board in the harness: keep the issue/execution ledger as the tree
   record.
 
-## Pitfalls
+#### Cleanup
 
-- **A child reporting an environment refusal is reporting its own
-  failure.** "ssh refused by policy" with no error text is a claim, and a
-  child that cannot reach a host will invent a reason rather than report
-  the gap. Put verified environment facts into the contract (which ssh
-  paths work from the dispatch host, which kubectl context is
-  namespace-scoped) and require the literal error text for every
-  unreachable target, retried once. Verify the first refusal yourself
-  before recording `undecidable` on any box.
-- **Dispatch a leaf only once its inputs are past their gates.** A clock
-  box whose mark has not passed, or a deploy box before the deploy, is
-  undecidable in any child's hands; hold that leaf and dispatch it after
-  the mark rather than spending a child on boxes it cannot decide. Then
-  read the child's own caveat before its verdict: a summary that flags a
-  mismatch with the leaf input — a body the bot regenerated mid-leaf, a
-  count that differs from the plan — is the child naming the verdicts to
-  re-read.
-- **Pseudo-independent units** (overlapping file sets) mean merge conflicts at
-  join; fix the decomposition, not the conflict.
-- **Workspaces share the repo** — bookmarks and the commit graph are GLOBAL:
-  one bookmark per unit, never two streams on one bookmark.
-- **Fan-out before contracts** — spawning children without fixed gates
-  reproduces the prose-enforcement failure the gates exist to prevent.
-- Forgetting `jj workspace update-stale` on a workspace left idle while the
-  trunk advanced — it does not auto-advance.
-- **A child's "committed" status is not evidence.** Read each workspace
-  before landing: `git status --porcelain` must be empty and `git log -1`
-  must show the intended subject and co-author trailer — a child that dies
-  mid-pass (provider error, timeout) leaves its edits uncommitted, and one
-  that snapshots mid-flight counts a raw undescribed commit as done.
-- **Run the formatter on the unit's file set, never the tree.** A repo with
-  pre-existing format drift reformats unrelated files on a full run and
-  committing them ships churn: after any formatter pass, `git checkout --`
-  every touched file outside the unit's scope before the commit.
-- **A repo hook can refuse a child's commit** (Signed-off-by demands, lint
-  hooks): bypass with `git -c core.hooksPath=/dev/null commit` only when
-  the gate is enforced elsewhere (signing at push) — never skip the
-  substantive gate.
-- **An upstream defect found during one stream's pass is steered into that
-  stream's edit set** when it lives inside the stream's scope — one PR
-  carries the fix; opening a parallel fix PR forks the same hunk into two
-  landings.
-- **A validator with an unchecked assertion passes bad output.** Write the
-  leaf validator before the children return, then self-test it on three
-  known-bad inputs (short count, empty evidence, a secret-shaped string)
-  and one known-good file — a guard written from the guessed API shape
-  rejects correct rows or, worse, accepts anything. Assert against fields
-  the source actually returns (`closed`/`open` lowercase, a `merged`
-  boolean), never a remembered casing.
-- **A validator that fails on every input indicts the validator.** Re-run
-  the self-test after ANY edit to it and read the failing line: a path
-  built from the leaf name breaks the day the naming scheme changes, and a
-  timestamp pattern written from memory rejects the exact format the
-  contract told children to paste (`date -u` on macOS prints a 24-hour
-  clock followed by a bare `UTC`, no meridiem). When every child's file
-  fails the same check, print the real value and match the pattern to it
-  before sending a single child back.
-- **A child reports its own tool failure as a fact about the world.** One
-  child wrote that ssh to the fleet was "refused by policy" and marked
-  five boxes undecidable on it; a single manual ssh succeeded to every
-  host. Put verified access facts in the contract (which hosts accept
-  ssh, which context is namespace-scoped), require the exact error text
-  for any failure, and re-run one of a child's "impossible" reads yourself
-  before accepting an `undecidable`.
-- **Dispatch a leaf only once its inputs are past their gates.** A clock box
-  whose mark has not passed, or a deploy box before the deploy, is
-  undecidable in any child's hands; hold that leaf and dispatch it after the
-  mark rather than spending a child on boxes it cannot decide. Then read the
-  child's own caveat before its verdict: a summary that flags a mismatch
-  with the leaf input — a body the bot regenerated mid-leaf, a count that
-  differs from the plan — is the child naming the verdicts to re-read.
-
-## Verification
-
-```bash
-jj workspace list && jj log -r 'all()' --limit 20   # tree shape on screen
-gh pr list --repo <org>/<repo> --state open          # PRs exist per leaf
-```
-
-DAG matches planned tree; every leaf has a PR linked to its issue; every gate
-has in-workspace evidence. With a board, read each leaf card (show primitive
-in `sks-task`, whose reference for the harness in use carries it): `done` with
-evidence metadata or `blocked` with a kind — the parent card completes only
-after every leaf gate re-runs in the parent.
-
-## See also
-
-- `sks-context` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
-- `sks-dev` — parent; run its assumption-validation gate BEFORE
-  fan-out.
-- `sks-commit` / `sks-pr` — commit shape (co-author trailer) and PR linkage.
-- `sks-tldr` — the end-of-loop block each child returns and the parent
-  re-emits per unit.
-- Harness board primitives — the durable board behind *Board state*; fall
-  back to the issue/execution ledger when absent.
-
-## Cleanup
+Cleanup
 
 Resources one fan-out creates, and their removal. Run per
 stream when its unit lands or is abandoned, and once more when
 the whole wave closes.
 
-### Stream workspaces
+##### Stream workspaces
 
 Each stream gets `jj workspace add ../<repo>.<unit>`.
 `jj workspace forget <name>` removes the registration only —
@@ -306,7 +299,7 @@ rm -rf ../<repo>.<unit>
 Verify with `jj workspace list` before reporting the wave done; on a board,
 record the retirement in the unit card's metadata.
 
-### Stream bookmarks and sessions
+##### Stream bookmarks and sessions
 
 Delete each unit bookmark (`jj bookmark delete <unit>`) once
 its commit merged or was abandoned, per the landing rules.

@@ -16,7 +16,7 @@ metadata:
     related_skills:
       - sks-dev
       - sks-delegate
-      - sks-async
+      - sks-task
       - sks-land
       - sks-review
       - sks-gc
@@ -412,7 +412,7 @@ content of any file.
 - `sks-delegate` — isolate before resolving when the main checkout is
   crowded; mandatory fresh-workspace isolation for every implementation
   unit.
-- `sks-async` — multi-link stacks whose streams each need this loop.
+- `sks-task` — multi-link stacks whose streams each need this loop.
 - `sks-gc` — reclaim empty revs and stale workspaces afterwards.
 
 ## Execution ledger

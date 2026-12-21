@@ -57,7 +57,7 @@ execution ledger carry the work state alone; record the no-op.
   assignee set to the profile that will run the unit, priority mirroring
   the plan ordering; dependency order rides the graph, and time-gated
   units park with `kanban_schedule` against their Start date.
-- `sks-async` mirrors the fan-out tree onto the board: one card per leaf
+- `sks-task` mirrors the fan-out tree onto the board: one card per leaf
   with `parents=[ids]` / `kanban_link` edges reproducing the tree
   exactly — depth (B needs A) and joins (C needs A and B); the parent
   re-verifies each leaf gate before closing its card.
