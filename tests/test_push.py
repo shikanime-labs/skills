@@ -2,7 +2,7 @@ import subprocess
 
 import pytest
 
-SCRIPT = "productivity/sks-context/scripts/push.py"
+SCRIPT = "productivity/sks-harness/scripts/push.py"
 OK = subprocess.CompletedProcess([], 0, stdout="")
 ARGS = ["--repo", "o/r", "--branch", "b", "--push-as", "yorha-operator"]
 OPEN = ["--title", "T", "--body-file", "body.md", "--label", "enhancement"]

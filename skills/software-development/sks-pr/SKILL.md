@@ -3,7 +3,7 @@ name: sks-pr
 description:
   "Use when opening a PR in a target-org repo: push to origin, bare --head,
   plain-English title, issue linkage, isolation gate, opens as a draft."
-version: 0.3.5
+version: 0.3.6
 author: Automata
 license: Apache-2.0
 metadata:
@@ -156,14 +156,8 @@ jj rebase -d main
 Run BOTH PR-template probes before writing any body (drafting before the
 probe returns is the miss), not after the first push — the repo-local probe
 alone misses an org-level template, and a PR
-opened in the fallback shape has to be reshaped after the fact:
-
-```bash
-ls .github/PULL_REQUEST_TEMPLATE* 2>/dev/null || echo "no repo template"
-ORG=${REPO%/*}
-gh api repos/$ORG/.github/contents/.github --jq '.[].name' 2>/dev/null \
-  | grep -i pull_request_template || echo "no org template"
-```
+opened in the fallback shape has to be reshaped after the fact; the probe
+recipes are in `references/github-mechanics.md`.
 
 When an org template is present its headings win verbatim, even when recent
 merged PRs in that repo used a different shape (they predate it or skipped
@@ -172,15 +166,8 @@ reporting done.
 
 Same bar as `sks-issue` step 0, on the PR side. Search open AND recently-closed
 (~30d) PRs by title similarity before opening ANY new PR; halt on a
-duplicate title:
-
-```bash
-gh pr list --repo "$ORG/<repo>" --state all \
-  --search "<title keywords> updated:>=<30 days ago>" \
-  --json number,title,state
-gh pr list --repo "$ORG/<repo>" --state open --json number,title,headRefName \
-  --jq '.[] | "\(.number)\t\(.title)\t\(.headRefName)"'
-```
+duplicate title — the search commands are in
+`references/github-mechanics.md`.
 
 - Duplicate (halt) — an open PR with a near-identical title already
   delivers this change (same files/intent): HALT, report the `#N`, do NOT
@@ -196,18 +183,9 @@ gh pr list --repo "$ORG/<repo>" --state open --json number,title,headRefName \
 
 ### 2c. Push to origin + open PR
 
-```bash
-ORG=<org>
-jj git remote add origin "git@github.com:$ORG/<repo>.git" 2>/dev/null || true
-jj bookmark track <branch> --remote=origin
-jj git push --remote origin
-gh pr create --repo "$ORG/<repo>" --base main --head "$branch" \
-  --title "TITLE" --body-file <body-file>   # body: queried template or
-                                            # the fallback shape from
-                                            # sks-edit; issue link =
-                                            # Development metadata added
-                                            # at triage, not a body line
-```
+Push the branch and open with the explicit `--head`, `--base main`, a
+plain-English title, and the queried-template or fallback body in one
+sequence — the recipe is in `references/github-mechanics.md`.
 
 Always pass `--head` explicitly: without it `gh pr create` can abort with
 "you must first push the current branch" right after a successful push —
@@ -232,25 +210,15 @@ is still incomplete.
 
 ### 2d. Verify mergeable after submit
 
-```bash
-gh pr view <N> --repo "<org>/<repo>" --json mergeable,mergeStateStatus
-# expect mergeable="MERGEABLE"; "CONFLICTING" = rebase didn't take,
-# "BEHIND" = main advanced (rebase again)
-```
-
-GitHub's `mergeable` is computed lazily — a fresh `jj rebase -d main` + re-push
-forces recompute. Don't declare done on stale `CONFLICTING`.
-
-After the push, `gh pr view <N> --json commits` must list EXACTLY the
-intended commit(s) before `gh pr ready` — a foreign commit in the list
-means rebase the branch, not merge-and-apologize.
-
-Read the pushed commit's signature through the API, not locally:
-`gh api repos/<org>/<repo>/commits/<head-sha> --jq '.commit.verification.verified'`
-must be `true`. Verify the remote head equals the local bookmark head the same
-way (`.../git/ref/heads/<branch>`), and grep the CI log for warnings the
-green check still carries — a passing `test` step can emit a drift or
-deprecation warning that the pass/fail column hides.
+Read the pushed PR back through the API before `gh pr ready`: mergeable
+state `MERGEABLE`, a commit list holding exactly the intended commits,
+`verified: true` on the head's signature, and a remote head equal to the
+local bookmark. The read-back recipes are in
+`references/github-mechanics.md`; GitHub's `mergeable` is computed lazily —
+a fresh `jj rebase -d main` + re-push forces recompute, so don't declare
+done on stale `CONFLICTING`. Grep the CI log for warnings the green check
+still carries — a passing `test` step can emit a drift or deprecation
+warning that the pass/fail column hides.
 
 ### 2e. On revision (PR already open): reconcile review threads
 
@@ -305,13 +273,9 @@ intended issue and nothing else; remove a wrong edge with
 
 ## Verification
 
-```bash
-gh pr view <N> --repo <org>/<repo> \
-  --json title,baseRefName,body,labels,assignees,milestone,projectItems,reviewRequests
-```
-
-Confirm base is `main` (or repo default), title is plain-English/`doc:`, body
-links the correct issue, and `mergeable="MERGEABLE"` (step 2d). Step 3
+Run the final read-back from `references/github-mechanics.md`. Confirm base
+is `main` (or repo default), title is plain-English/`doc:`, body links the
+correct issue, and `mergeable="MERGEABLE"` (step 2d). Step 3
 read-back covers every class — labels non-empty, assignee per
 `sks-triage`, reviewer requested when CODEOWNERS left none, board
 card when one exists, milestone null only as a seen decision. A PR

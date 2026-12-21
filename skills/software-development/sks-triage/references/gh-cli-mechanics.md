@@ -55,6 +55,17 @@ gh api orgs/$ORG/issue-fields --jq \
 '.[] | "\(.id)\t\(.name)\t\(.data_type)\t\([.options[]?.name]|join(","))"'
 ```
 
+Org-scope enumeration without the scan: list the org's scannable repos —
+archived and branch-less ones dropped — then run `scan-untriaged.py` on
+each:
+
+```bash
+gh repo list "$ORG" --limit 200 \
+  --json name,isArchived,defaultBranchRef \
+  --jq '.[] | select(.isArchived | not)
+       | select(.defaultBranchRef != null) | .name'
+```
+
 **`repos/<R>/issues/types` 404s even when issue types ARE enabled** —
 never conclude "no types, skip the type field" from that REST 404. The
 hyphenated REST path `repos/<R>/issue-types` works directly (`--jq '.[]
