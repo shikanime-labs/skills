@@ -3,8 +3,10 @@ name = "shikanime-skills"
 version = "0.0.0"
 requires-python = ">=3.12"
 
+# Python tools are tracked as exact pins here and locked in uv.lock; the
+# interpreter comes from uv (.python-version). Bump deliberately.
 [dependency-groups]
-dev = ["pytest>=9", "ruff>=0.17,<0.18", "ty>=1.4.0"]
+dev = ["pytest==9.2.0", "ruff==0.17.8", "ty==1.4.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

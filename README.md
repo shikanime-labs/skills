@@ -255,14 +255,14 @@ nix fmt
 Run the test suite before committing:
 
 ```bash
-uv run pytest
+uv run --locked pytest
 ```
 
 Lint and type-check the skill scripts and tests:
 
 ```bash
-uv run ruff check .
-uv run ty check
+uv run --locked ruff check .
+uv run --locked ty check
 ```
 
 ### Evals
