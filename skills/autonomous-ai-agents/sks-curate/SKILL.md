@@ -4,7 +4,7 @@ description:
   "Use when updating, improving, compressing, or token-optimizing a skill or
   profile in a skills catalog: rework the body, tighten it, refresh evals,
   and keep it loadable."
-version: 0.5.2
+version: 0.5.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -245,6 +245,21 @@ naming the ceiling and the upgrade path.
   by line: parse the mirror-only hunks into rules (bullets, paragraphs,
   frontmatter version), assert each lands (`'phrase' in body` per rule —
   line-level diffs stay nonzero after a reflow), and reconcile the version
+- **Lessons land as catalog edits, never as mirror edits.** A session
+  that learns a durable rule records it in a dedicated jj workspace on
+  a branch and ships it as its own small PR through this curation
+  flow. The live mirror at `~/.hermes/skills` is a consumer checkout
+  that only tracks catalog `main`; in-place edits there leave the
+  mirror dirty, are dropped by the next resync, and strand the lesson
+  outside review. The mirror check has three steps. First, scope:
+  `git status --porcelain` needs a Git checkout — the manual install
+  route copies directories into `~/.hermes/skills` without one, and
+  there the check is skipped rather than run. Second, committed
+  lessons: an empty status does not prove clean — a lesson committed
+  in place leaves the tree dirty against the catalog tip, so diff the
+  mirror tree against `main` too. Third, classify: a non-empty result
+  can hold sibling-session work that is not a lesson — port only the
+  hunks that read as durable rules, through a workspace and a PR.
   bump (take the mirror's higher version, never downgrade). Classify
   before merging: `diff -rq` per skill dir narrows the dirty set; when
   every repo-side-only line is old wording the mirror already corrected
