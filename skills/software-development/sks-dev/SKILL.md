@@ -16,7 +16,7 @@ metadata:
       - sks-plan
       - sks-iterate
       - sks-review
-      - sks-async
+      - sks-task
       - sks-delegate
       - sks-swarm
       - sks-commit
@@ -57,7 +57,7 @@ route the item back to `sks-plan` before proceeding.
   state; rebase a conflicting link onto the new base.
 - "Isolate this one unit in a clean workspace" — `sks-delegate` (concurrent WIP
   must not fold in).
-- "Fan out this work into parallel streams" — `sks-async` parallel split.
+- "Fan out this work into parallel streams" — `sks-task` parallel split.
 - "Distribute across a cluster of agents" — `sks-swarm` (A2A routing).
 - Assumption validation gate fails — probe and report blockers before work.
 
@@ -70,12 +70,12 @@ the ladder takes the minimum tool that fits:
 | ---------------------------------- | ----------- | -------------------------------------- |
 | One unit (always, even trivial)    | `sks-delegate` | fresh jj workspace pinned to           |
 |                                    |             | `main@origin`, bookmark scoped to it   |
-| N parallel units, one repo         | `sks-async` | one workspace per unit; fix shared     |
+| N parallel units, one repo         | `sks-task` | one workspace per unit; fix shared     |
 |                                    |             | contracts before fan-out               |
 | Units needing different machines   | `sks-swarm` | A2A routing by capability tag,         |
 | or capabilities                    |             | machine, live runner pressure          |
 
-Escalation is one-way: `sks-delegate` → `sks-async` → `sks-swarm`. Never
+Escalation is one-way: `sks-delegate` → `sks-task` → `sks-swarm`. Never
 implement in the cloned checkout; never spin a swarm for one unit; never fan
 out before the issue ledger is settled.
 
@@ -178,7 +178,7 @@ Report unmet requirements as
 `BLOCKED: <requirement> — <evidence> — <recovery>`,
 and park the unit's card on the board naming the block kind (board
 primitives: `sks-task`, whose reference for the harness in use carries them).
-Independent unblocked streams may fan out (`sks-async`) while the blocker is
+Independent unblocked streams may fan out (`sks-task`) while the blocker is
 surfaced.
 
 ## Branch discipline
@@ -430,7 +430,7 @@ worker's own say-so.
   skill its units.
 - `sks-issue` / `sks-pr` — the issue and PR sides. `sks-commit` — the
   commit envelope.
-- `sks-delegate` — isolation. `sks-async` — stacked PRs. `sks-swarm` —
+- `sks-delegate` — isolation. `sks-task` — stacked PRs. `sks-swarm` —
   agent cluster.
 - `sks-review` — phase 5. `sks-pr-ready` — draft to ready before landing.
 - `sks-tldr` — the end-of-loop block closes the loop.

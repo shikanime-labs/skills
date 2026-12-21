@@ -15,7 +15,7 @@ metadata:
       - isolation
     related_skills:
       - sks-dev
-      - sks-async
+      - sks-task
       - sks-commit
       - sks-pr
       - sks-gc
@@ -32,7 +32,7 @@ Open a fresh `jj` workspace for ONE unit of work. This is **mandatory for every
 implementation unit** — not only when WIP is present — so an in-flight working
 folder (full of other editors' WIP you must not touch) never folds your change
 into the wrong commit, and so the working surface is always isolated and
-reproducible. This is the single-stream primitive behind `sks-async`'s per-unit
+reproducible. This is the single-stream primitive behind `sks-task`'s per-unit
 fan-out and the isolation lane of `sks-dev`.
 
 Org specifics live in `references/`: `references/shikanime.md` when operating
@@ -61,7 +61,7 @@ before proceeding.
   isolation escape hatch for WIP; it is the default working surface (Phase 3 of
   `sks-dev`). The cloned checkout is never where edits are made.
 - A checkout holding concurrent uncommitted WIP you must not lose or mix.
-- One unit only — for N parallel units, use `sks-async`.
+- One unit only — for N parallel units, use `sks-task`.
 
 ## Durable escalation: harness board
 
@@ -183,8 +183,8 @@ closing it — a child self-report is not proof. Board read primitive:
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
 - `sks-dev` — full loop; this skill is its stack isolation lane.
-- `sks-async` — fan-out; each stream uses this same workspace recipe.
-- `sks-adversarial` — disposable sandbox; composes this skill + `sks-async`.
+- `sks-task` — fan-out; each stream uses this same workspace recipe.
+- `sks-adversarial` — disposable sandbox; composes this skill + `sks-task`.
 - `sks-investigate` — root-cause discipline; use before isolating a fix.
 - `sks-pr` — open the PR from the pushed bookmark.
 - `sks-pr-ready` — flip that PR from draft to ready once its gates pass.

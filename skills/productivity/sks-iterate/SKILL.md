@@ -18,7 +18,7 @@ metadata:
       - sks-hypothesis
       - sks-project
       - sks-delegate
-      - sks-async
+      - sks-task
       - sks-investigate
       - sks-dev
       - sks-release
@@ -233,7 +233,7 @@ is parked on the org owner, not on the loop.
 2. Route. Defect cards go through `sks-investigate` first (root cause +
    proposal in issue comments settles the ledger; the investigation emits
    its own summary block). Every card then takes the ladder: one card takes
-   `sks-delegate`; independent cards run together through `sks-async`.
+   `sks-delegate`; independent cards run together through `sks-task` fan-out.
    The gate is on the ISSUE, not in private state: a card routes to the
    ladder only after its acceptance ledger is settled in the issue's
    comments. A defect card also needs its root cause and fix decision
@@ -381,7 +381,7 @@ for the harness in use carries it).
 - `sks-dev` — the unit lifecycle each card runs, and the owner of the
   stacked-branch rule.
 - `sks-land` — landing a stack, top link first.
-- `sks-delegate` / `sks-async` — the ladder rungs.
+- `sks-delegate` / `sks-task` fan-out — the ladder rungs.
 - `sks-investigate` — defect routing before the ladder.
 - `sks-milestone` / `sks-release` — milestone close and the release cut at
   milestone end.
@@ -392,7 +392,7 @@ Resources one loop iteration creates, and their removal.
 
 ### Unit workspaces
 
-Units run through `sks-delegate` or `sks-async` workspaces.
+Units run through `sks-delegate` or `sks-task` fan-out workspaces.
 When a unit lands or is abandoned, remove its workspace per
 that skill's cleanup (`jj workspace forget` plus `rm -rf` of
 the directory). A leftover workspace from a finished unit is

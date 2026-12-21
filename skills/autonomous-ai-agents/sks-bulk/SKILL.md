@@ -49,7 +49,7 @@ policy, commit envelope, and the ruleset-approval resolution — read
 - Any other single instruction with an enumerable target set.
 
 Not for: a single target (`sks-dev`), or parallel units inside one
-repo (`sks-async`).
+repo (`sks-task`).
 
 ## Procedure
 

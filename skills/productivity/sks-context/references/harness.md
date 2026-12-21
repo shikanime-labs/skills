@@ -94,7 +94,7 @@ matching section of the mapping file is a one-line locator to it.
 | (a) skill surface    | `hermes.md`                           | `vibe.md`                           | `autoclaw.md`                           | `dsh.md`                            |
 | (b) ledger           | `sks-task` `references/hermes.md`     | `sks-task` `references/vibe.md`     | `sks-task` `references/autoclaw.md`     | `sks-task` `references/dsh.md`      |
 | (c) board            | `sks-task` `references/hermes.md`     | `sks-task` `references/vibe.md`     | `sks-task` `references/autoclaw.md`     | `sks-task` `references/dsh.md`      |
-| (d) delegation       | `sks-async` `references/harness-delegation.md`   | `sks-async` `references/harness-delegation.md` | `sks-async` `references/harness-delegation.md`     | `sks-async` `references/harness-delegation.md` |
+| (d) delegation       | `sks-task` `references/harness-delegation.md`   | `sks-task` `references/harness-delegation.md` | `sks-task` `references/harness-delegation.md`     | `sks-task` `references/harness-delegation.md` |
 | (e) scheduler        | `sks-schedule` `references/hermes.md` | `sks-schedule` `references/vibe.md` | `sks-schedule` `references/autoclaw.md` | `sks-schedule` `references/dsh.md`  |
 | (f) operator surface | `hermes.md`                           | `vibe.md`                           | `autoclaw.md`                           | `dsh.md`                            |
 

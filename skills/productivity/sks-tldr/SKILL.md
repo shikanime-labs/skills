@@ -19,7 +19,7 @@ metadata:
       - artifact
       - migration
     related_skills:
-      - sks-async
+      - sks-task
       - sks-investigate
       - sks-bulk
       - sks-issue
@@ -281,7 +281,7 @@ retract it in one line and re-deliver from the file.
   the skill that carries the harness primitives (execution ledger, board/kanban,
   delegation, scheduler, CLI); its environment facts are what a block's
   figures are re-queried against.
-- `sks-async` — fan-out; the child contract returns this block.
+- `sks-task` — fan-out; the child contract returns this block.
 - `sks-bulk` — N/M batch reporting; the aggregation rule.
 - `sks-investigate` — the finding plus proposal fills the block; its root
   cause is what an artifact then binds to evidence.

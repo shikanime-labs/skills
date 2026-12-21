@@ -29,12 +29,12 @@
     },
     {
       "id": 3,
-      "expected_output": "Routes to sks-async: units are already known before work exists, nothing to split. sks-split only restructures changes that already grew mixed.",
+      "expected_output": "Routes to sks-task: units are already known before work exists, nothing to split. sks-split only restructures changes that already grew mixed.",
       "files": [],
       "prompt": "I need to open three parallel workspaces for three new features we scoped in the issue ledger.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-split'",
-        "Body's When to Use section routes choosing units before work exists to sks-async",
+        "Body's When to Use section routes choosing units before work exists to sks-task",
         "Body's When to Use section routes moving an existing stack onto a moved base to sks-converge",
         "Body's When to Use section routes isolating one already-single unit to sks-delegate"
       ]

@@ -18,7 +18,7 @@ metadata:
       - resource-aware
     related_skills:
       - sks-adversarial
-      - sks-async
+      - sks-task
       - sks-investigate
       - sks-gc
       - sks-context
@@ -43,7 +43,7 @@ French issue language, no-swarm-for-siblings rule).
 
 This skill is a router, not a transport. It decides *what goes where*; A2A and
 the harness delegation primitive (mapping:
-`sks-async/references/harness-delegation.md`) do the delivery. It does NOT
+`sks-task/references/fan-out.md`) do the delivery. It does NOT
 replace them.
 
 ## Plan lookup
@@ -63,7 +63,7 @@ before proceeding.
 
 ## When NOT to Use
 
-- A few sibling PRs in one repo: use `sks-async` (jj workspaces, no
+- A few sibling PRs in one repo: use `sks-task` (jj workspaces, no
   cluster).
 - One unit, one machine: use `sks-delegate`; do not spin up a swarm.
 - Root cause only: use `sks-investigate`; this skill executes, not
@@ -184,7 +184,7 @@ debugging A2A delivery.
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
 - `sks-adversarial` — wrap an uncertain swarm in a disposable sandbox.
-- `sks-async` — in-repo parallel streams when no agent cluster is needed.
+- `sks-task` — in-repo parallel streams when no agent cluster is needed.
 - `sks-investigate` — root-cause discipline before executing a swarm.
 - `sks-gc` — reclaim idle agents / workspaces after reconcile.
 - `sks-tldr` — one block per swarm unit at reconcile.

@@ -6,7 +6,7 @@ The reviewer never verifies its own work. Two layers, both fail-closed:
    before an independent pass. Caught issues are fixed by the author, not the
    reviewer.
 2. **Independent reviewer subagent** — a delegation child (`delegate_task` on
-   Hermes; harness mapping: `sks-async/references/harness-delegation.md`)
+   Hermes; harness mapping: `sks-task/references/fan-out.md`)
    with ONLY the pass-1 bundle: diff + scan results + caller/test map. No other
    shared context. Returns JSON;
    unparseable = FAIL.

@@ -110,7 +110,7 @@ fits inside the current work and the parent will verify and fold in the
 result itself; card it when the unit must outlive the session, needs an
 audit trail, belongs to a different profile, or the join must survive the
 parent crashing. The two compose: a delegated parent may mirror its tree
-to cards (see `sks-async`).
+to cards (see `sks-task`).
 
 A child self-report is never proof: verify the artifact before the card
 moves to done. When the harness has no board, degrade gracefully to the
@@ -192,7 +192,7 @@ locate the skill that implements them:
   surface.
 
 The mapping table in `references/harness.md` names, per surface, the detail
-owner: `sks-task` carries the ledger and the board, `sks-async` the delegation
+owner: `sks-task` carries the ledger and the board, `sks-task` the delegation
 mapping, `sks-schedule` the scheduler. Catalog resync on the Hermes side is
 `sks-selfupdate`; the Vibe-side routes live in `references/vibe.md`.
 
@@ -207,13 +207,13 @@ mapping, `sks-schedule` the scheduler. Catalog resync on the Hermes side is
 | Review | `sks-review` |
 | PRs | `sks-pr`, `sks-pr-ready`, `sks-triage` |
 | Landing | `sks-land` |
-| Fan-out and swarm | `sks-async`, `sks-swarm` |
+| Fan-out and swarm | `sks-task`, `sks-swarm` |
 | Board state | `sks-project` |
 | Live execution state | harness board primitives (see "Board substrate") |
 | End-of-loop block | `sks-tldr` |
 
 The coordination ladder is one-way and takes the minimum rung that fits:
-`sks-delegate` — one unit; `sks-async` — N parallel units, one repo;
+`sks-delegate` — one unit; `sks-task` — N parallel units, one repo;
 `sks-swarm` — units needing different machines or capabilities.
 
 ## Procedure

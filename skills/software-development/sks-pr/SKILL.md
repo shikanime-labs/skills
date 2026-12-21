@@ -402,7 +402,7 @@ required-checks-vs-runner-queue diagnosis.
   scheduler, operator surface).
 - `sks-edit` SKILL.md (prose rules) · `sks-commit`
   (parity rule) · `sks-issue-refine` (converged issue) ·
-  `sks-async` (stacked PRs) · `sks-triage` (metadata).
+  `sks-task` (stacked PRs) · `sks-triage` (metadata).
 
 ## Execution ledger
 

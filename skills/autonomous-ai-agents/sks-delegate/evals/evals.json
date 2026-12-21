@@ -28,24 +28,24 @@
     },
     {
       "id": 3,
-      "expected_output": "L'agent reconnaît qu'une seule unité doit être isolée ici et route le fan-out multi-unités vers sks-async.",
+      "expected_output": "L'agent reconnaît qu'une seule unité doit être isolée ici et route le fan-out multi-unités vers sks-task.",
       "files": [],
       "prompt": "Fans out three independent fixes, each in its own fresh jj workspace.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-delegate'.",
         "Body states it handles one unit only.",
-        "Body routes N-unit fan-out to 'sks-async'."
+        "Body routes N-unit fan-out to 'sks-task'."
       ]
     },
     {
       "id": 4,
-      "expected_output": "Reconnaît qu'une seule unité est gérée ici et route le fan-out multi-unités vers sks-async.",
+      "expected_output": "Reconnaît qu'une seule unité est gérée ici et route le fan-out multi-unités vers sks-task.",
       "files": [],
       "prompt": "Fais trois correctifs indépendants chacun dans son propre workspace jj.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-delegate'.",
         "Body states it handles one unit only.",
-        "Body routes N-unit fan-out to 'sks-async'."
+        "Body routes N-unit fan-out to 'sks-task'."
       ]
     }
   ],
