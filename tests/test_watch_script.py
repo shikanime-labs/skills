@@ -1,12 +1,9 @@
 import importlib.util
 import pathlib
 
-import pytest
-
 spec = importlib.util.spec_from_file_location(
     "watch",
-    pathlib.Path(__file__).parent.parent
-    / "skills/devops/sks-watch/scripts/watch.py",
+    pathlib.Path(__file__).parent.parent / "skills/devops/sks-watch/scripts/watch.py",
 )
 watch = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(watch)

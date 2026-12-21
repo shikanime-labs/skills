@@ -36,9 +36,7 @@ def fetch(kind, repo, target):
         out = gh("pr", "view", target, "-R", repo, "--json", "state")
         return json.loads(out)["state"]
     if kind == "run":
-        out = gh(
-            "run", "view", target, "-R", repo, "--json", "status", "conclusion"
-        )
+        out = gh("run", "view", target, "-R", repo, "--json", "status", "conclusion")
         d = json.loads(out)
         if d["status"] != "completed":
             return "RUNNING"
