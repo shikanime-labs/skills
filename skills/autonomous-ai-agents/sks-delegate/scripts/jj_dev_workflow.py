@@ -122,8 +122,6 @@ def _find_repo(path: Path | None) -> Path:
     raise StepError(["jj"], 127, "", f"no jj checkout found near {path or 'cwd'}")
 
 
-
-
 def snapshot_wip(wip_files: list[Path], dest: Path = WIP_DEST) -> list[Path]:
     """Copy *wip_files* into *dest* (sibling workspace dir of the checkout)."""
     dest.mkdir(parents=True, exist_ok=True)
@@ -165,8 +163,6 @@ def open_isolation_workspace(
     return workspace
 
 
-
-
 def create_bookmark(branch: str) -> subprocess.CompletedProcess[str]:
     """``jj bookmark create <branch> -r @`` — brand-new branch FIRST."""
     return run(["jj", "bookmark", "create", branch, "-r", "@"])
@@ -186,8 +182,6 @@ def push_branch(
     """``jj git push --remote origin -b <branch>`` — no force; pushes the
     bookmark ref sideways."""
     return run(["jj", "git", "push", "--remote", remote, "-b", branch])
-
-
 
 
 @dataclass
@@ -286,8 +280,6 @@ def verify_push(org: str, repo: str, branch: str) -> PushVerification:
     return v
 
 
-
-
 def rebuild_immutable_bookmark(
     branch: str, main_rev: str = "main@origin"
 ) -> subprocess.CompletedProcess[str]:
@@ -301,8 +293,6 @@ def rebuild_immutable_bookmark(
         ["jj", "restore", "--from", main_rev, "--to", "@", branch],
         cwd=_find_repo(Path(".")),
     )
-
-
 
 
 def probe_gh_identity() -> str:
@@ -336,8 +326,6 @@ def probe_push_rights(org: str, repo: str) -> bool:
     if val == "false":
         raise StepError(r.cmd, 1, r.stdout, f"no push right on {org}/{repo}")
     return True
-
-
 
 
 def _build_parser() -> argparse.ArgumentParser:
