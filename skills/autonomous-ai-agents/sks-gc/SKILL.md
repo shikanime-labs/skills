@@ -4,7 +4,7 @@ description:
   "Use when reclaiming resources leaked by agent workflows: dangling jj
   bookmarks, skill-created workspaces, leftover working-copy dirs, stale merged
   branches, and branch-cleanup cron on automata."
-version: 0.5.2
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -125,40 +125,36 @@ dry-run one day before removal.
 
    ```bash
    jj workspace list && jj bookmark list
-   gh pr list --state open
+   # open PRs still listed: the read lives in references/github.md
    ```
 
 5. **GitHub remote-branch sweep** (when the target is merged remote branches,
-   not local jj state):
+   not local jj state). Every call this step names — the branch listing, the
+   compare, the PR-history reads, the delete and the read-back — lives in
+   `references/github.md`; read it when the step runs.
+
+   A branch is stale when its head is an ancestor of the default branch (the
+   compare and its status values are in `references/github.md`) or its PR is
+   closed/merged. Never touch the default branch, protected branches,
+   `release/*` tags, or ghstack role branches (`<prefix>/base|head|orig`) —
+   gate ghstack branches on the stack PR: OPEN means blocked, MERGED means
+   the head/base pair is deletable, CLOSED-unmerged follows the 30-day rule.
+   Delete stale branches older than 7 days — the REST delete is in
+   `references/github.md`, or after a depth-1 clone:
 
    ```bash
-   gh api repos/<repo>/branches --paginate
-   ```
-
-   A branch is stale when its head is an ancestor of the default branch
-   (`gh api repos/<repo>/compare/<default>...<branch>` with
-   `status=="identical"` or `behind`) or its PR is closed/merged. Never touch
-   the default branch, protected branches, `release/*` tags, or ghstack role
-   branches (`<prefix>/base|head|orig`) — gate ghstack branches on the stack
-   PR: OPEN means blocked, MERGED means the head/base pair is deletable,
-   CLOSED-unmerged follows the 30-day rule. Delete stale branches older
-   than 7 days:
-
-   ```bash
-   gh api -X DELETE repos/<repo>/git/refs/heads/<branch>
-   # or, after a depth-1 clone:
    git push origin --delete <branch>
    ```
 
    Branches of closed-but-unmerged PRs are deleted only after 30 days idle.
 
    Squash-merged branches report `diverged` in compare (squash rewrites the
-   commit). Cross-check in this order before classifying:
+   commit). Cross-check in this order before classifying — the queries live
+   in `references/github.md`:
 
-   1. `gh pr list --state all --head <b> --limit 1000` — state MERGED means
-      stale.
-   2. compare `identical|behind` means merged.
-   3. reverse compare `<branch>...<default>` with `behind_by==0` means fully
+   1. The branch's own PR history — state MERGED means stale.
+   2. The compare against the default — merged or behind means merged.
+   3. The reverse compare — nothing ahead of the default means fully
       contained.
 
    Only then treat CLOSED (>30d) / no-PR per the rules above.
@@ -240,50 +236,41 @@ dry-run one day before removal.
   bookmarks); don't revert to awk on the default output.
 - **Remote-branch staleness is per-repo.** The default branch name varies
   (`main`, `master`, `trunk`); read it per repo
-  (`gh repo view --json defaultBranchRef`) instead of assuming — comparing
-  against a hardcoded name marks everything stale on the wrong base. In
-  REST responses the field is `.default_branch` (snake_case);
-  `.defaultBranch` is the GraphQL name and renders empty in `gh api` jq
-  filters — an empty default makes every branch compare against "".
-- **Pre-parse `gh api` JSON defensively**: a proxied/rate-limited response
-  can be a bare JSON string, so `json.loads` succeeds and
-  `[p["state"] for p in pl]` dies with `string indices must be integers`.
-  Guard with `isinstance(v, list)` after loads, not just JSONDecodeError.
-- **The branches LIST endpoint does NOT expose
-  `commit.commit.committer.date`** — `.[] | .commit.commit.committer.date`
-  renders empty for every row, so a `pushed<7d` guard built on it silently
-  never fires (2026-11-07 classify had 0 pushed<7d hits; the 2026-11-08
-  apply re-check found 34/84 pending lines were actually <7d). Read the
-  head date per-branch via the SINGLE-branch endpoint
-  `repos/<org>/<repo>/branches/<name>` (the field exists there). Same trap
-  as `.defaultBranch`: a field present on one endpoint may be absent on the
-  sibling — never assume list and single responses match.
-- **`gh api repos/<r> --jq "{}"` renders `{}` — an EMPTY object, not the
-  repo JSON** — a `default_branch` read through it is always None and every
-  repo SCANERRs identically (2026-11-20 classify pass 1: 22/22 "no
-  default_branch"). Drop `--jq` and parse the raw response in Python.
+  instead of assuming — comparing against a hardcoded name marks everything
+  stale on the wrong base. The read, its field names and the empty-object
+  filter trap are in `references/github.md`; an empty default makes every
+  branch compare against "".
+- **Pre-parse API JSON defensively**: a proxied/rate-limited response can
+  be a bare JSON string, so `json.loads` succeeds and a list comprehension
+  over it dies with `string indices must be integers`. Guard with
+  `isinstance(v, list)` after loads, not just JSONDecodeError.
+- **The branch list does not expose the head commit date** — a `pushed<7d`
+  guard built on the list silently never fires (2026-11-07 classify had 0
+  pushed<7d hits; the 2026-11-08 apply re-check found 34/84 pending lines
+  were actually <7d). Read the head date per-branch via the single-branch
+  read (both endpoints in `references/github.md`). Same trap as the
+  default-branch field: a field present on one endpoint may be absent on
+  the sibling — never assume list and single responses match.
+- **An empty-object jq filter renders `{}` — an EMPTY object, not the repo
+  JSON** — a default-branch read through it is always None and every repo
+  SCANERRs identically (2026-11-20 classify pass 1: 22/22 "no
+  default_branch"). Drop the filter and parse the raw response in Python
+  (the exact form is in `references/github.md`).
 - The GitHub compare API caps at 250 commits per side; a very long-lived
-  branch reports `ahead` even when fully merged — cross-check with the PR
-  state (`gh pr list --head <branch> --state merged`) before deleting.
-  `gh pr list --head <branch>` defaults to `--limit 30`: a repo with >30
-  closed PRs silently returns `[]` for older heads, making merged branches
-  look like no-PR KEEP. Always pass `--limit 1000`.
-- **Resolve a head's full PR history, not only its own PR.**
-  `pulls?head=<org>:<branch>&state=all` gives the head's PRs, and
-  `search/issues?q=org:<org>+is:pr+base:<branch>` gives the PRs stacked on
-  it **as base**. Deleting a base branch auto-closes every open PR targeting
-  it — a closed head PR does not make the branch dead.
-- REST `DELETE /repos/{o}/{r}/branches/{b}` and `git/refs/heads/{b}` return
-  404 for a `maintain`-level actor on a non-admined repo — the 404 is a
-  permission mask, not absence. The repo reports `push: true` and the raw
-  protocol accepts the same delete: clone the repo (the commit must be in
-  the local object store), then `git push <url> --delete <branch>`. Read
-  every row back with `branches/{b}` expecting `Branch not found`; a `204`
-  from the REST path proves nothing when the path itself 404s.
-- Restore a wrongly deleted head from its recorded sha with
-  `git push <url> <sha>:refs/heads/<name>` while the commit is still
-  reachable, then read the PR back: `mergeStateStatus` and the compare's
-  `ahead_by` prove the diff survived.
+  branch reports `ahead` even when fully merged — cross-check with the
+  branch's merged-PR state before deleting (query in
+  `references/github.md`). The PR listing defaults to 30 results: a repo
+  with >30 closed PRs silently returns nothing for older heads, making
+  merged branches look like no-PR KEEP. Always raise it to 1000.
+- **Resolve a head's full PR history, not only its own PR.** The head's
+  own PRs and the PRs stacked on it **as base** are two different reads
+  (both in `references/github.md`). Deleting a base branch auto-closes
+  every open PR targeting it — a closed head PR does not make the branch
+  dead.
+- REST branch deletes return 404 for a `maintain`-level actor on a
+  non-admined repo — the 404 is a permission mask, not absence; the repo
+  reports `push: true`, and the raw protocol accepts the same delete after
+  a clone. Recipe, read-back and restore: `references/github.md`.
 - **`cloud-pi-native` is pull-only** for the agent identity — the
   remote-branch sweep is stranded there: report, never retry per-repo;
   archived repos are out of scope. Access and scope facts:
@@ -293,12 +280,12 @@ dry-run one day before removal.
   (`machines`, `manifests`, `hakurei`, `websites` all retain merged-PR
   branches). Expect a mix; `ALREADY-GONE` is success, not failure — still
   re-validate each line's PR state before trusting it.
-- **Renovate re-opens PRs on the same branch head.** A pending
-  `pr-merged#N` line on a `renovate/*` branch often re-validates as
-  BLOCKED open-pr#M — renovate pushed new commits and opened a fresh PR on
+- **A dependency bot re-opens PRs on the same branch head.** A pending
+  `pr-merged#N` line on a bot-managed branch often re-validates as
+  BLOCKED open-pr#M — the bot pushed new commits and opened a fresh PR on
   the same branch after the old one merged (2026-11-07: 12/78 survivors
   were exactly this). Keep the survivor line; it resolves when the new PR
-  merges.
+  merges (the bot and its branch prefix: `references/github.md`).
 - **Classification precedents (org sweep).** No-PR + diverged branches ⇒
   KEEP (unmerged work), NOT the noPR>7d delete rule — `push-*`,
   `sapling-pr-archive-*`, `refactor/*` with no PR and no ancestry
@@ -315,10 +302,9 @@ dry-run one day before removal.
 
 ```bash
 jj workspace list && jj bookmark list
-gh pr list --state open   # no protected bookmark forgotten,
-                          # canonical working copy untouched
-gh api repos/<repo>/branches --paginate --jq '.[].name'
-                          # deleted branches absent
+# open PRs still listed (no protected bookmark forgotten, canonical
+# working copy untouched) and deleted branches absent — the two reads
+# live in references/github.md
 ```
 
 ## Memory loop

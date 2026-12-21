@@ -4,7 +4,7 @@ description:
   Use when a verified command, script, config, or output would be retyped or
   re-derived later — publish it as a gist for DRY reuse and link it from the
   artifact that motivated it.
-version: 0.1.0
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -46,28 +46,21 @@ instead.
 
 ## Procedure
 
-1. Create the gist from files; it is SECRET by default — never pass `-p`
-   unless reuse requires discoverability:
-
-   ```bash
-   gh gist create <file>... -d "<what + when to reuse>" | grep -o '[0-9a-f]\{32\}$'
-   ```
+1. Create the gist from files; it is SECRET by default — never make it
+   public unless reuse requires discoverability. The create command and
+   its flag semantics live in `references/github.md`; read it when
+   creating a gist.
 
 2. Link it where the motivation lives, full URL: issue or PR comment,
    discussion RFC, or the agent transcript summary. An unlinked gist is
    indistinguishable from a lost one.
 
-3. Maintain by edit, not re-create — the URL is stable:
+3. Maintain by edit, not re-create — the URL is stable. The edit command
+   lives in `references/github.md`.
 
-   ```bash
-   gh gist edit <id> -a <file>... -d "<updated description>"
-   ```
-
-4. Delete when superseded (explicit consent required in agent runs):
-
-   ```bash
-   gh gist delete <id> --yes
-   ```
+4. Delete when superseded (explicit consent required in agent runs —
+   the delete command and its confirmation flag live in
+   `references/github.md`).
 
 ## Promotion path
 
@@ -77,24 +70,20 @@ instead.
 
 ## Pitfalls
 
-- There is no `--secret` flag — gists are secret unless `-p`; the
-  unknown-flag error is the tell you were about to pass a no-op.
 - **Secret means unlisted, not private** — anyone holding the URL reads it.
   Tokens, credentials, and internal hostnames never go into gists.
-- **`edit -a` renames the file when the name differs** — a rename changes the
-  raw URL any consumer already embeds.
-- **`delete` refuses without `--yes`** when stdin is not a TTY — agent runs
-  must pass it.
-- **`gh search gists` only searches your own gists** and takes no `--limit`;
-  it is not a discovery tool.
+- **An edit under a different file name renames the file** — a rename
+  changes the raw URL any consumer already embeds; keep the name stable
+  when refreshing (the flag is in `references/github.md`).
+- **Gist search only covers your own gists** and is not a discovery tool
+  (the command is in `references/github.md`).
 - The handle in URLs and every subcommand is the full 32-hex id — do not
   shorten it.
 
 ## Verification
 
-```bash
-gh gist view <id> --files      # file list matches what you published
-```
+The gist's file list matches what you published — the read-back command
+lives in `references/github.md`.
 
 ## See also
 
@@ -102,6 +91,9 @@ gh gist view <id> --files      # file list matches what you published
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
+- `references/github.md` — the `gh gist` commands and flag semantics this
+  body defers; load it when creating, refreshing, deleting or verifying
+  a gist.
 - `sks-edit` SKILL.md — promotion path when a snippet
 becomes a procedure.
 - `sks-investigate` — common producer of reusable artifacts.

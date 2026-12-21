@@ -4,7 +4,7 @@ description:
   "Use when triaging org issues, PRs, discussions, or notification queues: sweep
   a repo or org, assign empty context-derivable fields, close unworkable items,
   requalify when evidence moved."
-version: 0.13.4
+version: 0.14.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -66,8 +66,8 @@ fallback, are in `references/gh-cli-mechanics.md`).
   types, org issue fields. The source of truth for step 3; never set a
   value it does not list. The script swallows failed `gh` calls into
   empty/default sections — during a transport flake, re-probe each empty
-  section with a direct `gh api` call before treating the class as
-  absent (`references/gh-cli-mechanics.md`).
+  section with a direct API call before treating the class as absent
+  (the probes are in `references/gh-cli-mechanics.md`).
 - `scripts/scan-untriaged.py REPO` — open issues and PRs whose metadata
   is incomplete, including `body` (empty or missing body). Columns:
   number, kind, missing classes. Milestones are not a triage gap: a
@@ -79,25 +79,26 @@ fallback, are in `references/gh-cli-mechanics.md`).
 - `scripts/ghretry.py OUTFILE gh-args...` — retry a `gh` call up to 6
   times with incremental sleeps; stdout lands in OUTFILE, the last error
   prints on exhaustion. Invoke via `bash`; gh-args start at gh's
-  SUBCOMMAND (`api graphql ...` — bare `graphql` dies with
-  `unknown command`). Use it for every read and write during a
-  transport-flake burst.
+  SUBCOMMAND (the bare-subcommand trap is in
+  `references/gh-cli-mechanics.md`). Use it for every read and write
+  during a transport-flake burst.
 
 When the scripts won't run at all, discover with plain `gh` — the
 verified-equivalent per-class probes and the issue-types 404 trap are in
 `references/gh-cli-mechanics.md`.
 
-A 404 from `orgs/<org>/issue-fields` or an empty `projects` listing is a
-visibility/scope artifact, never proof of absence. The endpoint answers
-404 to identities without org field visibility even where fields exist,
-and a scoped token may see no projects even when boards exist. Re-run
+A not-found answer from the org issue-fields read, or an empty `projects`
+listing, is a visibility/scope artifact, never proof of absence. The
+endpoint refuses identities without org field visibility even where
+fields exist, and a scoped token may see no projects even when boards
+exist (the 404 is detailed in `references/issue-fields.md`). Re-run
 that discovery under the identity with org visibility; when none is
 available, report the class as blocked, never absent. Known org
 reference ids are not live values. A reference-required board
 such as the cloud-pi-native Socle stays a required output — as a
 blocked/delegated entry — while the listing reads empty. Mechanics and
-per-org field sets live in `references/issue-fields.md`; write rules live
-in `references/triage-field-rules.md`.
+per-org field sets live in `references/issue-fields.md`; write rules
+live in `references/triage-field-rules.md`.
 
 ## When to Use
 
@@ -141,27 +142,26 @@ Done when scope ∈ {org, repo, issue, pr}.
 
 - `ORG` alone means **org**.
 - `OWNER/REPO` means **repo**.
-- `N` means **item**; classify with one call:
+- `N` means **item**; classify with one call — the kind probe (a PR is an
+  item carrying a pull-request marker) lives in
+  `references/gh-cli-mechanics.md`.
 
-```bash
-kind=$(gh api "repos/$R/issues/$N" \
-  --jq 'if has("pull_request") then "pr" else "issue" end')
-```
-
-A 404 means the number is not an issue or PR; if the user said discussion,
-it is one — load `references/discussion-scope.md`. On an item-level
- dispatch, collapse this
-probe and the step-3 item read into ONE envelope call —
-`gh api "repos/$R/issues/$N"` returns kind, `state`, and every current
-metadata class (type, labels, assignees, `issue_field_values`) in one jq.
+A not-found answer means the number is not an issue or PR; if the user
+said discussion, it is one — load `references/discussion-scope.md`. On an
+item-level dispatch, collapse this probe and the step-3 item read into
+ONE envelope call — one read returns kind, state, and every current
+metadata class (type, labels, assignees, issue fields) at once (the
+envelope shape is in `references/gh-cli-mechanics.md`).
 
 **Read state before anything else on a single-item dispatch, and re-check
 immediately before applying** — an item can close between enumeration and
 write. A closed item is not a skip — split by closure reason: `completed`
-closures still take fill-empty writes from the closure evidence;
-`not_planned` is the true zero-write case (report the derived values as a
-no-op citing the closure comment); an item closed mid-sweep is a reported
-no-op. Closure-state probes live in `references/evidence-grounding.md`.
+write. A closed item is not a skip — split by closure reason: a
+completed closure still takes fill-empty writes from the closure
+evidence; a not-planned closure is the true zero-write case (report the
+derived values as a no-op citing the closure comment); an item closed
+mid-sweep is a reported no-op. Closure-state probes and the reason values
+live in `references/evidence-grounding.md`.
 
 ### 2. Enumerate the scope
 
@@ -172,8 +172,8 @@ no-op. Closure-state probes live in `references/evidence-grounding.md`.
 python <skill-dir>/scripts/scan-untriaged.py "$R"
 ```
 
-- **org**: enumerate repos (drop archived and empty), then scan each —
-  the enumeration recipe is in `references/gh-cli-mechanics.md`.
+- **org**: enumerate repos — drop archived and empty ones, then scan each
+  (the roster query lives in `references/gh-cli-mechanics.md`).
 
 Done when the work list exists (number, kind, missing classes per item) and
 its size is recorded; anything above CAP stays reported as untouched.
@@ -182,8 +182,9 @@ its size is recorded; anything above CAP stays reported as untouched.
 scan 0-untriaged while every open item lacks its `risk:*` tier — the
 dominant real gap on this fleet. Run a risk audit as a mandatory second
 pass after the scan on every repo that offers risk labels: bulk
-`/issues?state=open`, filter `labels[] | startswith("risk:")`, flag
-items without exactly one tier.
+read every open item, keep the risk-labelled ones, and flag items
+without exactly one tier (the audit shape lives in
+`references/triage.md`).
 
 ### 2b. Issue sweep: staleness and silence detection
 
@@ -225,7 +226,7 @@ body cites already-triaged siblings (or a meaning-match label family),
 read their field values in the same pass and calibrate against them —
 the calibration mechanics are in `references/issue.md`. On a unit with
 no sibling citation (typically a PR), calibrate against the repo's
-recently MERGED items instead: read labels, assignees, milestone,
+recently merged items instead: read labels, assignees, milestone,
 project and review requests off 3–4 of them in one batch and replicate
 every class — the landed set is the repo's revealed convention for what
 "triaged" means, and a class they consistently leave null is a seen
@@ -235,8 +236,11 @@ decision, not a gap.
 before any write — a read-only repo gets a blocked-sweep report, never
 one failed write per field (`references/write-permissions.md`). Run
 metadata writes and trail-comment posts as separate calls, each verified
-by its own read-back, never one `&&` pipeline; the per-class write and
-read-back recipes are in `references/triage.md`.
+by its own read-back, never one `&&` pipeline. Additive flags only; the
+issue and PR write blocks (assignee and reviewer taken from the Decide
+step, org defaults from the org reference) live in
+`references/issue-scope.md` and `references/pr-scope.md`; issue fields
+merge then write per `references/issue.md`.
 
 **Verify** each item by re-reading it; every assigned value must appear in
 the read-back. A rejected write is a reported failure, never a silent skip.
@@ -247,12 +251,13 @@ fresh GET is the truth, and a still-valid foreign derivation is left
 standing with the discrepancy reported (`references/evidence-grounding.md`).
 
 On an item-level dispatch the Discover reads (envelope,
-`discover-metadata.py`, `orgs/$ORG/issue-fields`) are independent — issue
-them as one parallel batch; the study reads (permission probe, sibling
-calibration, `projectItems` card probe, timeline) form a second batch. A
+`discover-metadata.py`, the org issue-fields read) are independent —
+issue them as one parallel batch; the study reads (permission probe,
+sibling calibration, the board-card probe, timeline) form a second batch. A
 clean fill-empty run closes in four rounds: discover, study, writes,
 verify. Report already-set classes as explicit "kept" rows with their
-existing values — the reader must see every class was considered.
+existing values (option names, not ids) — the reader must see every class
+was considered.
 
 ### 4. Requalify a previously triaged item
 
@@ -274,24 +279,24 @@ closure is deliberate (`issue-scope.md` + `issue-close.md`).
 ## Issue clustering (epics)
 
 Grouping open issues under epics is a planning-adjacent triage pass, not a
-sweep side effect. Inventory the epics first (label `epic` or
-`subIssues.totalCount > 0`, org-wide GraphQL), then attach parentless issues
+sweep side effect. Inventory the epics first (label `epic` or existing
+sub-issues, org-wide GraphQL), then attach parentless issues
 only with stated evidence: strong match (shared theme, score >= 2), weak
 match (score 1, human judgment), or no match (mint a thematic epic only where
 a repo+theme cluster holds 3+ candidates, following the org `EPIC.yml`
-template). Attach with GraphQL `addSubIssue` (parent node id as `issueId`,
-child as `subIssueId`), trail comment first, and read back through REST
-`sub_issues` on the parent — never trust the mutation return alone. Stale
+template). Attach through the sub-issue mutation, trail comment first,
+and read back through REST sub-issues on the parent — never trust the
+mutation return alone. Stale
 parent links (a child whose parent is closed, typically a duplicate-closed
 epic) are repaired the same way in the same pass: re-parent to the verifiably
-open canonical successor, trail comment first, REST `sub_issues` read-back.
-The full procedure, including done-evidence tiers (PR-side close-link vs
-timeline mention) and the one-parent ambiguity handling, lives in
-`references/issue-clustering.md`.
+open canonical successor, trail comment first, REST read-back. The full
+procedure — the mutation and read-back shapes, done-evidence tiers
+(PR-side close-link vs timeline mention) and the one-parent ambiguity
+handling — lives in `references/issue-clustering.md`.
 
 ## Pitfalls
 
-Replace-all writes (`--label`, field PUT), retired field endpoints,
+Replace-all writes (a replacing label flag, field PUT), retired field endpoints,
 PR-scoped skips, silent reviewer/assignee no-ops, token-scope
 under-reporting, and board-item truncation are catalogued in
 `references/triage.md` - read before a sweep, not after
@@ -303,9 +308,10 @@ the first silent no-op.
   before issuing a verdict — the ticket body is the claim, the workflow
   run list is the evidence. A CI criterion (`a green run after <date>`,
   `no longer failing continuously`) is settled by reading the workflow's
-  runs (`repos/<R>/actions/workflows/<id>/runs`, filtered on the
-  triggering event), not by the ticket's narrative. Print the full window
-  sorted chronologically: over a wide window a raw success ratio
+  runs, filtered on the triggering event (the read path lives in
+  `references/evidence-grounding.md`), not by the ticket's narrative.
+  Print the full window sorted chronologically: over a wide window a
+  raw success ratio
   (22 green / 14 red) reads as failure while the ordered view shows every
   red was a per-item retry gone green within the hour, and the current
   streak is what the criterion asks for — name the last failure and the
@@ -315,29 +321,34 @@ the first silent no-op.
   landed — the read-back decides. The recovery playbook (stale
   `HTTPS_PROXY`, GraphQL-only flake bursts) is in
   `references/gh-cli-mechanics.md`.
-- **An empty `--jq` output is ambiguous** — a wrong field path and a true
+- **An empty filtered output is ambiguous** — a wrong field path and a true
   absence print the same nothing. Never let a bare empty result or a
   `grep -c` 0 prove absence; prove negatives with the authoritative
   endpoint. Mechanics in `references/gh-cli-mechanics.md`.
-- **A negative board-membership claim is unproven until GraphQL
-  `projectItems.totalCount` on the issue node confirms it** —
-  `gh project item-list` truncates and its envelope shape varies. Lookup
-  mechanics in `references/project-v2-cards.md`.
-- **GraphQL call traps** (`-f` vs `-F`, `@file` expansion, the
-  `{"data":...}` jq envelope, pagination bounds, node-type matching) are
-  catalogued in `references/graphql-mechanics.md` — one bad selection
-  aborts the whole query.
-- **A check-runs 404 can be a wrong path, not an absent run.** The
-  endpoint path must carry the repo segment —
-  `repos/ORG/REPO/commits/<full-sha>/check-runs`; `repos/ORG/commits/…`
-  404s identically, and a shortened sha behaves the same. Read
-  `pulls/N` for the full head sha first, then probe.
+- **A negative board-membership claim is unproven until the board-item
+  count on the issue node confirms it** — the project item listing
+  truncates and its envelope shape varies. Lookup mechanics in
+  `references/project-v2-cards.md`.
+- **GraphQL call traps** (flag typing, file expansion, the data
+  envelope, pagination bounds, node-type matching) are catalogued in
+  `references/graphql-mechanics.md` — one bad selection aborts the whole
+  query.
+- **A not-found on a check-run read can be a wrong path, not an absent
+  run.** The endpoint path must carry the repo segment and the full
+  commit sha — the org-only path and a shortened sha are refused
+  identically. Read the PR for its full head sha first, then probe (the
+  paths are in `references/gh-cli-mechanics.md`).
 
 ## Verification
 
-Run the read-back recipe in `references/triage.md` (Apply and verify
-recipes): every assigned value must appear in it, and `scan-untriaged.py`
-must show the untriaged set shrank.
+Re-read the item: type, labels, assignees and every issue field written
+must appear in the read-back (the read-back queries live in
+`references/issue-scope.md` and `references/pr-scope.md`), and the
+untriaged set shrank:
+
+```bash
+<skill-dir>/scripts/scan-untriaged.py "$R"  # untriaged set shrank
+```
 
 ## Memory loop
 

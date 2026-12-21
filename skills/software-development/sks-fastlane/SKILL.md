@@ -4,7 +4,7 @@ description:
   "Use when the user designates a change as trivial and asks for an
   expedited merge: run the eligibility gate — risk label first — then
   merge once CI is green."
-version: 0.3.0
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -59,16 +59,9 @@ Run every check before merging. A `False` is not negotiable: route the
 PR to `sks-land` and say which criterion failed.
 
 1. Risk label. Read the `risk:*` label from the PR and its linked
-   issues in one call:
-
-   ```bash
-   gh pr view <M> --repo <org>/<repo> \
-     --json labels,closingIssuesReferences \
-     --jq '[.labels[].name] +
-           [.closingIssuesReferences[].labels[].name]'
-   ```
-
-   The verdict is the highest-severity `risk:*` name found:
+   issues in one call — the label query lives in
+   `references/github.md`. The verdict is the highest-severity `risk:*`
+   name found:
 
    - `risk:high` — never fastlane; route to `sks-land`.
    - `risk:medium` — review required before landing; route to
@@ -87,30 +80,17 @@ PR to `sks-land` and say which criterion failed.
 
 3. Small diff. ≤5 files and ≤100 changed lines:
 
-   ```bash
-   gh pr view <M> --repo <org>/<repo> --json files \
-     --jq '{files: (.files | length),
-            lines: ([.files[].additions + .files[].deletions] | add)}'
-   ```
+   the file and line count query lives in `references/github.md`.
 
 4. No trust boundary. No auth, secrets, credentials, network
    policy, IAM, TLS, or dependency-lock changes. A lockfile, `*.enc.*`,
    or anything under `secrets/` disqualifies regardless of diff size:
-
-   ```bash
-   gh pr view <M> --repo <org>/<repo> --json files \
-     --jq '.files[].path' | grep -Ei 'lock|secret|\.enc\.|auth|iam|cert|token' \
-     && echo DISQUALIFIED
-   ```
+   the changed-path screen lives in `references/github.md`.
 
 5. No schema, migration, or public API surface change.
 
 6. CI green on the current head — a red or pending check never
-   fastlanes:
-
-   ```bash
-   gh pr checks <M> --repo <org>/<repo>
-   ```
+   fastlanes; the checks command lives in `references/github.md`.
 
 ## Procedure
 
@@ -123,28 +103,18 @@ PR to `sks-land` and say which criterion failed.
 
 3. Keep the conventions gate (`sks-land` Gate 5): commit subject
    plain-English imperative, no conventional prefix, PR title equals
-   the commit subject. Verify before merging:
-
-   ```bash
-   gh pr view <M> --repo <org>/<repo> --json commits,title \
-     --jq '.commits[0].messageHeadline, .title'
-   ```
-
-   `messageHeadline` arrives truncated (~70 chars + `…`) for long subjects;
-   a truncated headline that prefixes the title is parity, not a mismatch.
-   Run the mechanical check via `sks-land`'s Gate 5 block, which accepts it.
+   the commit subject. Verify before merging — the parity query lives in
+   `references/github.md`. A truncated commit headline that prefixes the
+   title is parity, not a mismatch (the headline read truncates long
+   subjects; the detail lives with the query). Run the mechanical check
+   via `sks-land`'s Gate 5 block, which accepts it.
 
 4. Merge pinned to the verified head:
 
-   ```bash
-   R=<org>/<repo>; M=<PR>
-   HEAD=$(gh pr view "$M" -R "$R" --json headRefOid -q .headRefOid)
-   gh pr merge "$M" --repo "$R" --squash --admin --match-head-commit "$HEAD"
-   ```
-
-   `--admin` bypasses the branch protection on `main`;
-   `--match-head-commit` binds the merge to the exact head whose CI was
-   verified — a push landing between check and merge cannot hijack it.
+   the merge binds to the exact head whose CI was verified, so a push
+   landing between check and merge cannot hijack it, and it bypasses the
+   branch protection on `main`. The commands and their flags live in
+   `references/github.md`.
 
 5. Post the receipt — the one comment fastlane writes, and only
    because a self-merge without review owes the thread an answer:
@@ -152,23 +122,14 @@ PR to `sks-land` and say which criterion failed.
    the risk level that justified the lane. This is a reply to the
    merge decision, not an activity log; fastlane posts no other
    progress comment (per the directed-value bar in `sks-comment`).
+   The receipt template and the comment command live in
+   `references/github.md`.
 
-   ```bash
-   SQUASH=$(gh pr view "$M" --repo "$R" --json mergeCommit \
-     --jq .mergeCommit.oid)
-   printf '%s\n' \
-     "Fastlane: merged via the sks-fastlane expedited path" \
-     "(risk:<level> justified this lane; operator-designated trivial," \
-     "CI green, eligibility passed)." \
-     "To undo: \`git revert $SQUASH\`" \
-     > /tmp/fastlane-note.md
-   gh pr comment "$M" --repo "$R" --body-file /tmp/fastlane-note.md
-   ```
-
-6. Close out. Verify `state == MERGED`; delete the landing bookmark
-   and drop the workspace per `sks-land` post-merge steps 6–7. If an
-   issue is linked, leave it open for the user's acceptance — fastlane
-   never auto-closes a ledger.
+6. Close out. Verify the PR reads merged (the read-back lives in
+   `references/github.md`); delete the landing bookmark and drop the
+   workspace per `sks-land` post-merge steps 6–7. If an issue is linked,
+   leave it open for the user's acceptance — fastlane never auto-closes
+   a ledger.
 
 ## Pitfalls
 
@@ -189,11 +150,9 @@ PR to `sks-land` and say which criterion failed.
 
 ## Verification
 
-```bash
-gh pr view "$M" --repo "$R" --json state,mergeCommit   # MERGED
-gh pr view "$M" --repo "$R" --json comments \
-  --jq '.comments[-1].body'   # receipt present, names the risk level
-```
+The PR reads merged on the verified head, and the last comment is the
+receipt, present and naming the risk level. The read-back queries live
+in `references/github.md`.
 
 ## See also
 

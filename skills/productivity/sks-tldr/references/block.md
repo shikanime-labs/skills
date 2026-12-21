@@ -2,7 +2,8 @@
 
 Read when a block cites figures from three or more sources, or from parallel
 children. A small unit does not need this file — one script, one assert per
-figure, done.
+figure, done. The probe traps at the end also cover the GitHub API shapes
+any re-query probe reads, whatever the source count.
 
 ## The register
 
@@ -109,11 +110,18 @@ read — restore first and re-run the whole register. Splicing one fresh line
 into a stale snapshot gives the Evidence section two snapshots of the same
 fact.
 
-Probe traps that cost a register re-run:
+Probe traps that cost a register re-run (the artifact's snapshot-side reads
+live in `references/artifact.md`):
 
 - `committed` events carry `sha`, while reviewed, force-pushed and merged
   events carry `commit_id`: reading the other field raises mid-register and
   takes every row after it down with it.
+- `gh pr view --json` field names differ from GraphQL's (`headRefOid` is
+  REST `head.sha`; `mergeQueueEntry` exists only in raw GraphQL) — an
+  `Unknown JSON field` line is the probe's shape, not a missing value.
+  REST `pulls/<N>` reads `merged: true` with `state: closed` where
+  `gh pr view --json state` says `MERGED`, and an existence check judged
+  by a JSON body is truthy on the error object a 404 returns.
 - The bundled `jq` is not the full corelib (`keys_unsorted` is absent), so
   shape output with `keys` or parse JSON in the script instead.
 - Session stores (`~/.hermes/state.db`, plus the per-profile stores beside

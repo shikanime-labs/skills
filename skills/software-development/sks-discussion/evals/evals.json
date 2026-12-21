@@ -26,7 +26,7 @@
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body probes 'has_discussions' via gh api before creating",
+        "references/github.md: Body probes 'has_discussions' via gh api before creating",
         "Body routes cross-repo RFCs to the org-level '.github' repo",
         "Body forbids faking a discussion as an issue"
       ]
@@ -42,8 +42,8 @@
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
         "Body uses GraphQL rather than REST for discussions",
-        "Body warns against '-F variables=@file' and requires the '--input' envelope",
-        "Body includes a GraphQL verification query"
+        "references/create.md: Body warns against '-F variables=@file' and requires the '--input' envelope",
+        "references/github.md: Body includes a GraphQL verification query"
       ]
     },
     {

@@ -3,7 +3,7 @@ name: sks-repo
 description:
   "Use when creating a new org repo: apply the 5-ruleset protection template,
   bootstrap the devlib devenv scaffold, and tag v0.1.0."
-version: 0.1.0
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -40,18 +40,19 @@ loop: that work goes through `sks-dev` instead of running a bootstrap.
 
 ## Prerequisites (probe first, report blockers)
 
-- `gh api user --jq .login` — org-member account.
+- An org-member account — confirm the active login (the read:
+  `references/github.md`).
 - Resolve the repo's OWNER ORG before probing anything: a repo name taken
-  from a tracker issue can live in a sibling org (try `GET
-  repos/<org>/<name>` across the orgs the account is in; the first 200
-  wins). Org membership does NOT imply repo admin — `gh api
-  repos/<org>/<repo> --jq .permissions.admin` must be `true` PER REPO
-  (ruleset create/delete and ref writes need it); an admin on other
-  repos of the same org can still read `admin=false` here.
+  from a tracker issue can live in a sibling org (probe the repo across
+  the orgs the account is in; the first that answers wins — the reads:
+  `references/github.md`). Org membership does NOT imply repo admin — the
+  repo-level admin permission must read true PER REPO (ruleset
+  create/delete and ref writes need it); an admin on other repos of the
+  same org can still read admin=false here.
 - jj signing configured (`jj config get signing.backend` → `ssh`); the Main
-  protections ruleset enforces `required_signatures`.
-- The repo may already exist (possibly empty). Check
-  `gh api repos/<org>/<repo> --jq .size` — `0` means empty.
+  protections ruleset enforces signed commits.
+- The repo may already exist (possibly empty): a size read of `0` means
+  empty (the read: `references/github.md`).
 
 ## Procedure
 
@@ -65,41 +66,32 @@ harness in use.
 1. Apply the 5-ruleset template. The canonical payloads live on any
    already-protected repo in the org
    (org examples in
-   `references/shikanime.md`). Fetch each ruleset
-   by id (the list endpoint OMITS `rules` — always fetch
-   `repos/<org>/<repo>/rulesets/<id>`), strip server fields (`id`, `node_id`,
-   `source`, `source_type`, timestamps, `_links`,
-   `current_user_can_bypass`), and POST to the target. The five, in creation
-   order:
+   `references/shikanime.md`). Fetch each ruleset by id — the list
+   endpoint omits the rules — strip the server fields, and POST to the
+   target (the fetch, the field list and the rule identifiers:
+   `references/github.md`). The five, in creation order:
 
-   - `Main branch protections` (branch, `refs/heads/main`):
-     `required_linear_history` + `required_signatures`.
-   - `Landing protections` (branch, `refs/heads/main`): `pull_request` with
-     `require_code_owner_review`, `require_last_push_approval`,
-     `require_extra_approval_for_unattributed_changes`, thread resolution,
-     squash/rebase only, 0 required approvals.
+   - `Main branch protections` (branch, `refs/heads/main`): linear
+     history + signed commits.
+   - `Landing protections` (branch, `refs/heads/main`): code-owner review,
+     last-push approval, extra approval for unattributed changes, thread
+     resolution, squash/rebase only, 0 required approvals.
    - `Enforce branch naming` (branch, `refs/heads/*`, exclude
-     main/master/release-*):
-     `^(main|(feat|fix|chore|docs|refactor|test|ci|build|perf|renovate)/
-     [a-z0-9][a-z0-9._/-]*|release-[0-9]+\.[0-9]+)$`.
-     The regex is long; fetch the exact pattern from the template repo
+     main/master/release-*): the branch-naming regex. The regex is long;
+     fetch the exact pattern from the template repo
      rather than retyping it. Scope includes to `refs/heads/*` — see
-     Pitfalls (`~ALL` blocks tag pushes).
-   - `Enforce tag naming` (tag, `refs/tags/*`):
-     `^v[0-9]+\.[0-9]+\.[0-9]+$`.
-   - `Copilot review for default branch` (branch, `~DEFAULT_BRANCH`):
-     `deletion` + `non_fast_forward` + `copilot_code_review`.
+     Pitfalls (an all-refs target blocks tag pushes).
+   - `Enforce tag naming` (tag, `refs/tags/*`): `vX.Y.Z` only.
+   - `Copilot review for default branch` (branch, the default-branch ref
+     filter): no deletion, no non-fast-forward, Copilot code review.
 
-   Hand-writing a payload instead of copying a template (e.g. the minimal
-   default-branch variant: `deletion` + `non_fast_forward` with a
-   `RepositoryRole` `actor_id: 5`, `bypass_mode: always` bypass):
-   repository rulesets take `conditions` as an OBJECT —
-   `{"ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}}` — not
-   the array form org-level rulesets use; the array form 422s with
-   "`/conditions` … is not of type `object`".
+   Hand-writing a payload instead of copying a template: repository
+   rulesets take `conditions` as an OBJECT, not the array form org-level
+   rulesets use — the minimal variant, the shape and the refusal text
+   are in `references/github.md`.
 
-   Verify by re-fetching each id and byte-comparing
-   `enforcement`/`conditions`/`rules`/`bypass_actors` against the template.
+   Verify by re-fetching each id and byte-comparing enforcement,
+   conditions, rules and bypass actors against the template.
 
 2. Scaffold the repo content. Copy from the org's most minimal devlib
    consumer (donor example in
@@ -158,35 +150,36 @@ harness in use.
    devenv tasks run devlib:github:workflows:install
    ```
 
-   Turn off automatic issue closing: uncheck **Auto-close issues with
-   merged linked pull requests** under Settings → General → Issues. It
-   defaults on, and a merged linked pull request would then close its issue
-   before the ledger is verified — issues here close deliberately. No API
+   Turn off automatic issue closing before the first merge: it defaults
+   on, and a merged linked pull request would then close its issue before
+   the ledger is verified — issues here close deliberately. No API
    covers the setting (REST, GraphQL, and the CLI all omit it), so the
-   checkbox is the only read/write path: click it in the UI, or drive the
-   settings page over CDP when the browser exposes a debug port (full
-   procedure: `references/autoclose-cdp.md`). The same recipe covers
-   backfill sweeps over existing repos — #301's org-wide pass ran on it.
+   settings checkbox is the only read/write path: click it in the UI, or
+   drive the settings page over CDP when the browser exposes a debug port
+   (the click path and the full procedure:
+   `references/autoclose-cdp.md`). The same recipe covers backfill sweeps
+   over existing repos — #301's org-wide pass ran on it.
 
 5. Land via PR (never direct to main). Branch `feat/<slug>` (branch-naming
    ruleset), commit with the Automata co-author trailer + `Signed-off-by`
-   (value per `references/shikanime.md`), push, open PR with
-   `--head <org>:<branch>`. Track files only AFTER `.gitignore` exists — the
+   (value per `references/shikanime.md`), push, open the PR from the
+   pushed branch (the create command: `references/github.md`). Track
+   files only AFTER `.gitignore` exists — the
    devenv run drops `.direnv/` and `.devenv/` caches plus a
    `.pre-commit-config.yaml` symlink that must not enter the commit
    (gitignore covers them only if it landed first).
 
 6. Merge — expect the review gate. CI green is necessary but the Landing
    protections require an approval from someone other than the last pusher;
-   `gh pr merge --squash --admin` fails with "New changes require approval
-   from someone other than the last pusher" even as admin. Surface the gate to
-   the user for a human approval. Only if the user explicitly authorizes an
-   exception, temporarily delete + recreate the Landing ruleset with review
-   requirements off (PATCH on rulesets 404s for classic PATs — use
-   DELETE+POST), merge, then restore the exact template ruleset and
-   byte-verify. After `mergedAt` confirms live, flip the bootstrap PR's
-   board card to `Done` (`sks-project`) — the new repo's issues and PRs
-   board on Shikanime Studio from here on.
+   even an admin merge fails on that gate (the merge command and the
+   refusal text: `references/github.md`). Surface the gate to the user for
+   a human approval. Only if the user explicitly authorizes an exception,
+   temporarily delete + recreate the Landing ruleset with review
+   requirements off (the update call is refused for classic tokens — use
+   delete + recreate), merge, then restore the exact template ruleset and
+   byte-verify. After the merge reads live, flip the bootstrap PR's board
+   card to `Done` (`sks-project`) — the new repo's issues and PRs board
+   on Shikanime Studio from here on.
 
 7. Tag. On merged main, push a signed annotated tag via git — jj tag
    pushes get declined by the rules (pre_receive violations):
@@ -197,7 +190,8 @@ harness in use.
    git push origin v0.1.0
    ```
 
-   The tag-naming ruleset rejects anything but `^v[0-9]+\.[0-9]+\.[0-9]+$`.
+   The tag-naming ruleset accepts only `vX.Y.Z` (the exact pattern:
+   `references/github.md`).
    If a tag name was ever rejected mid-push, GitHub can hold a phantom
    "immutable release" server-side that permanently blocks that exact tag
    (ruleset removal does not clear it) — skip to the next patch version
@@ -205,16 +199,16 @@ harness in use.
 
 ## Pitfalls
 
-- **`~ALL` on branch-name rulesets pattern-matches tags as branches.** A
-  branch-naming ruleset targeting `~ALL` makes every tag push fail with
-  GH013 "Cannot create ref due to creations being restricted", because tag
-  names like `v0.1.0` don't match the branch regex. `exclude:
-  ["refs/tags/*"]` is rejected ("Invalid target patterns"); the fix is to
-  scope includes to `refs/heads/*` and, on the tag ruleset, `refs/tags/*`.
-  When replicating from a template repo, rewrite these conditions rather
-  than copying them verbatim.
+- **An all-refs target on the branch-name ruleset pattern-matches tags as
+  branches.** A branch-naming ruleset targeting every ref makes each tag
+  push fail, because tag names like `v0.1.0` don't match the branch
+  regex, and excluding the tag refs is rejected as an invalid target
+  pattern; the fix is to scope includes to `refs/heads/*` and, on the tag
+  ruleset, `refs/tags/*`. When replicating from a template repo, rewrite
+  these conditions rather than copying them verbatim (the error texts:
+  `references/github.md`).
 - **Ruleset APIs need a public repo on the free plan.** Both repo-level and
-  org-level ruleset endpoints 403 on private repos (org rulesets need
+  org-level ruleset endpoints refuse private repos (org rulesets need
   Team). Bootstrap order: create the repo public, or defer rulesets until
   visibility flips.
 - **devlib `*:install` tasks may not exist on the minimal consumer** —
@@ -227,28 +221,27 @@ harness in use.
   first pushed branch becomes the default branch and immediately falls under
   the default-branch rulesets (non-fast-forward, deletion) — it can then be
   neither rewritten nor deleted. Push the signed "Initial commit" to
-  `feat/bootstrap`, create `refs/heads/main` at that sha via the refs API
-  (`gh api -X POST repos/<org>/<repo>/git/refs -f ref=refs/heads/main -f
-  sha=<sha>`), flip the default branch with `gh api -X PATCH
-  repos/<org>/<repo> -f default_branch=main`, delete the stale branch, then
-  re-push the feature branch on top of the Initial commit.
-- **Ruleset PATCH 404s with a classic PAT** even with `admin:org` —
-  update-via-PATCH is denied while POST/DELETE work. Route all ruleset
-  changes through delete + recreate.
-- **A 404 or 422 on a ruleset POST has four distinct causes — probe in
-  this order before rewriting the payload.** (1) wrong identity: `gh api
-  user --jq .login`; a second keyring identity that cannot see the repo
-  404s identically to a schema bug. (2) token lacks the repo: GET the
-  repo under that token — a 404 with NO `x-github-sso` response header
-  is plain missing access (an SSO-pending grant shows the header).
-  (3) free-plan private repo (403). (4) payload schema (422 names the
-  offending property — usually the `conditions` object/array mix).
-- **Never build a `--jq` expression by shell interpolation** — a repo
+  `feat/bootstrap`, create `refs/heads/main` at that sha via the refs API,
+  flip the repo's default branch to it, delete the stale branch, then
+  re-push the feature branch on top of the Initial commit (the calls:
+  `references/github.md`).
+- **Ruleset updates are refused for classic tokens** even with
+  `admin:org` — the update call is denied while create and delete work.
+  Route all ruleset changes through delete + recreate.
+- **A refused ruleset create has four distinct causes — probe in this
+  order before rewriting the payload** (the status codes and probe calls:
+  `references/github.md`). (1) wrong identity: a second keyring identity
+  that cannot see the repo reads identically to a schema bug. (2) token
+  lacks the repo: GET the repo under that token — a missing-access answer
+  carries NO SSO header, an SSO-pending grant shows it. (3) free-plan
+  private repo. (4) payload schema — the refusal names the offending
+  property, usually the `conditions` object/array mix.
+- **Never build an output filter by shell interpolation** — a repo
   name interpolated raw into the expression breaks jq parsing, which
   surfaces AFTER the write already succeeded and reads like a failed
   apply. Print the write's id plainly, then verify with single-quoted
   expressions.
-- **The ruleset LIST endpoint omits `rules`** — fetching the list and
+- **The ruleset LIST endpoint omits the rules** — fetching the list and
   comparing shows false MISMATCH for everything. Fetch each ruleset by id for
   verification.
 - **`nix develop` directly fails** in flake-mode devenv ("was not able to
@@ -259,25 +252,21 @@ harness in use.
 - **Deleting a branch that has an open PR auto-closes the PR** — reopen by
   creating a new PR; the old one stays CLOSED.
 - **The auto-close setting is UI-only — drive the checkbox via CDP.** No REST,
-  GraphQL, or CLI field exists; the settings checkbox (id `issues_auto_close`)
-  is the only read/write path. When the operator's browser exposes a debug
-  port, the full shell recipe — tab discovery, `suppress_origin=True` WS
-  connect, label-regex locate, `scrollIntoView` + `Input.dispatchMouseEvent`,
-  fresh-navigation verify, backfill sweep shape — lives in
+  GraphQL, or CLI field exists; the settings checkbox is the only
+  read/write path. When the operator's browser exposes a debug port, the
+  full shell recipe — tab discovery, the websocket connect, label-regex
+  locate, scroll-then-click, fresh-navigation verify, backfill sweep
+  shape — lives in
   `references/autoclose-cdp.md`. Plain `curl` cannot read the state.
 
 ## Verification
 
-```bash
-# rulesets: 5, all active, byte-equal to template
-gh api repos/<org>/<repo>/rulesets -q '.[] | "\(.id) \(.name) \(.enforcement)"'
-# per-id fetch and compare enforcement/conditions/rules/bypass_actors
-# CI green on the bootstrap PR
-gh pr checks <n> -R <org>/<repo>
-# PR merged, tag exists
-gh pr view <n> -R <org>/<repo> --json state,mergedAt
-gh api repos/<org>/<repo>/tags -q '.[].name'
-```
+Read every condition back before reporting; the commands live in
+`references/github.md`:
+
+- Rulesets: 5, all active, byte-equal to the template.
+- CI green on the bootstrap PR.
+- PR merged, tag `v0.1.0` exists.
 
 ## See also
 

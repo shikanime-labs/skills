@@ -29,12 +29,27 @@ keeps its `sks-*`/`cpn-*` name and org specifics stay in per-skill
 - `tests/` — pytest suite for the skills' `scripts/`; run `uv run --locked pytest`
 - `README.md` — Installation and usage documentation
 
+**Instruction versus implementation.** `SKILL.md` is the instruction
+layer — triggers, ordered steps, gates, exit conditions, pitfalls —
+written host-neutral and org-neutral. `references/` is the implementation
+layer, one file per surface: `references/github.md` for GitHub mechanics
+(`gh` commands, GraphQL and REST shapes, field names, exit codes,
+merge-queue and bot mechanics; split by subtopic as `github-<subtopic>.md`
+past ~100 lines), `references/<host>.md` for another forge or harness,
+`references/<org>.md` for organization conventions. A command that would
+change if the forge changed is implementation and moves; the skill's own
+substrate (`jj`, `nix`, `uv`) stays. The body routes one hop with an
+explicit load condition ("read `references/github.md` when a required
+check is red"), never a bare "see references/". Full rule:
+`docs/authoring-practices.md`, Single file versus references/.
+
 ## Workflow
 
 One doctrine — the lifecycle is **discussion → issue → issue comments → PR**.
 The issue body is the problem statement with acceptance criteria as a
 command-decidable tasklist; the PR proves it. Skill bodies
-are org-neutral; organization-specific conventions load on demand from
+are host-neutral and org-neutral (Instruction versus implementation,
+under Structure); organization-specific conventions load on demand from
 per-skill references (`references/shikanime.md` for shikanime,
 `references/cloud-pi-native.md` for cloud-pi-native console work).
 
@@ -110,10 +125,10 @@ authoring or materially editing any SKILL.md.
 
 ## Skill Categories
 
-Three directories in `skills/`: `workflow/` (lifecycle), `edit/` (authoring
-families, shared base references in `sks-edit-text/references/`), and
-`audit/` (audit surfaces around the `sks-audit` umbrella). Bodies are
-generic; org specifics live in per-skill references loaded on demand.
+The five `skills/` directories are listed under Structure; the
+categorization table and tie-breakers live in `docs/authoring-practices.md`.
+Bodies stay at the instruction layer; implementation and org specifics
+live in per-skill references loaded on demand.
 
 _Each skill must include a valid `SKILL.md` with YAML frontmatter. Test against
 the target agent before submitting_

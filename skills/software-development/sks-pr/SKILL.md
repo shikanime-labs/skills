@@ -3,7 +3,7 @@ name: sks-pr
 description:
   "Use when opening a PR in a target-org repo: push to origin, bare --head,
   plain-English title, issue linkage, isolation gate, opens as a draft."
-version: 0.3.6
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -42,12 +42,12 @@ before proceeding.
 
 - "Open a PR in a target-org repo."
 - "Ensure issue linkage before creating a PR."
-- "Push to origin and land via plain `gh pr` (`gh stack` for stacking, plain
-  `gh pr merge` for landing)."
+- "Push to origin and land through the plain pull-request path" (stacking
+  and landing recipes in `references/pr-conventions.md`).
 - The trigger is the act of opening a PR in an org repo, not being asked
   to "open a PR": when a fix session ends with a push, run this whole
-  procedure unprompted — template-probed body, `--draft`, isolation gate,
-  duplicate check, triage. Retrofitting the gates after the fact (body
+  procedure unprompted — template-probed body, draft state, isolation
+  gate, duplicate check, triage. Retrofitting the gates after the fact (body
   rewritten to the template late, triage deferred, no draft state) reads
   as an unmanaged PR and costs an extra edit round per gate.
 
@@ -59,25 +59,27 @@ webhooks) react. Prove runtime behavior with live cluster/API reads plus
 local render evidence instead, then delete the branch without landing
 anything. A PR must change the repo's intended steady state; if the
 mechanism already exists in-repo, the change is nothing, and "nothing"
-lands as nothing. Close such a branch the same turn
-(`gh pr close --comment <reason> --delete-branch`), and record the
-live-read evidence on the owning issue instead of a merge.
+lands as nothing. Close such a branch the same turn, the reason as its
+closing comment and the branch deleted (the close command lives in
+`references/github-mechanics.md`), and record the live-read evidence on the owning
+issue instead of a merge.
 
 ## Internal policy: push to origin
 
 All PRs open from `origin` (the cloned org repo). Push the branch to `origin`
 and open with the bare `--head <branch>`: `<org>:<branch>` is a fork
-cross-reference, so on a branch that already lives in the base repo GitHub
-looks for a fork named `<org>` and fails with "No commits between … Head ref
-must be a branch". Use the `<org>:` prefix only when the branch lives in a
-fork. Where the local clone path and the gh remote disagree on owner spelling
-(see `references/shikanime.md`), trust the gh remote as canonical.
+cross-reference that fails on a branch that already lives in the base repo
+(the failure text is in `references/github-mechanics.md`). Use the `<org>:` prefix
+only when the branch lives in a fork. Where the local clone path and the gh
+remote disagree on owner spelling (see `references/shikanime.md`), trust the
+gh remote as canonical.
 
 ## Prerequisites
 
-- `gh` authenticated; active identity is a collaborator with push right. Do NOT
-  `gh auth switch`; push to `origin` directly — `sks-sudo` owns identity
-  switches when one is genuinely required.
+- Authenticated to the org on the forge CLI; the active identity is a
+  collaborator with push right. Do NOT switch identity here; push to
+  `origin` directly — `sks-sudo` owns identity switches when one is genuinely
+  required.
 - Linked issue exists and is triaged (entry gates owned by `sks-issue`, then
   `sks-triage`; an untriaged issue routes there before this skill
   proceeds); verify it matches the change
@@ -134,9 +136,9 @@ jj rebase -d main
 
 - Conflict or `<<<<<<<` markers: STOP. Resolve (keep `main`'s additions AND the
   fix), then `jj squash` / `jj resolve`. Never push conflict markers.
-  Remote cross-check: `gh pr view <N> --json mergeable,mergeStateStatus` —
-  `CONFLICTING`/`DIRTY` = real conflict; `BLOCKED` = pending CI, not
-  conflict.
+  Remote cross-check: a conflicting or dirty merge state is a real conflict;
+  a blocked state is pending CI, not conflict (the merge-state read and its
+  values live in `references/github-mechanics.md`).
 - `jj rebase` rewrites commits and drops signatures (jj auto-sign does not fire)
   — re-sign with `jj sign -r @` and re-point the bookmark
   (`jj bookmark set <branch> -r @`) before pushing (see `sks-dev`).
@@ -151,23 +153,23 @@ jj rebase -d main
   way. `sks-investigate` owns hypothesis testing; probe recipes are in
   `sks-issue-refine` `references/premise-probes.md`.
 
-### 2b. Duplicate / stack check (MANDATORY before `gh pr create`)
+### 2b. Duplicate / stack check (MANDATORY before opening the PR)
 
 Run BOTH PR-template probes before writing any body (drafting before the
 probe returns is the miss), not after the first push — the repo-local probe
-alone misses an org-level template, and a PR
-opened in the fallback shape has to be reshaped after the fact; the probe
-recipes are in `references/github-mechanics.md`.
+alone misses an org-level template, and a PR opened in the fallback shape
+has to be reshaped after the fact. Both probes — the repo's `.github/`
+directory and the org `.github` repo — live in `references/github-mechanics.md`.
 
 When an org template is present its headings win verbatim, even when recent
 merged PRs in that repo used a different shape (they predate it or skipped
-it). When a template exists, reshape with `gh pr edit --body-file` before
-reporting done.
+it). When a template exists, reshape the body from the file before
+reporting done (the edit command lives in `references/github-mechanics.md`).
 
 Same bar as `sks-issue` step 0, on the PR side. Search open AND recently-closed
 (~30d) PRs by title similarity before opening ANY new PR; halt on a
-duplicate title — the search commands are in
-`references/github-mechanics.md`.
+duplicate title — the title-keyword search and the open-PR list with head
+branches live in `references/github-mechanics.md`.
 
 - Duplicate (halt) — an open PR with a near-identical title already
   delivers this change (same files/intent): HALT, report the `#N`, do NOT
@@ -177,20 +179,26 @@ duplicate title — the search commands are in
   never silently re-open it.
 - **Stack required** — an open PR touches the same area and your change depends
   on it (or conflicts without it): base your branch ON that PR's head branch,
-  not `main`. Open yours `--base <their-branch>` (re-base to `main` after theirs
-  lands). Record both PR URLs in `## References`.
-- **Neither** — proceed with `--base main`.
+  not `main`. Open yours with that branch as the base (re-base to `main`
+  after theirs lands). Record both PR URLs in `## References`.
+- **Neither** — proceed with `main` as the base.
 
 ### 2c. Push to origin + open PR
 
-Push the branch and open with the explicit `--head`, `--base main`, a
-plain-English title, and the queried-template or fallback body in one
-sequence — the recipe is in `references/github-mechanics.md`.
+```bash
+ORG=<org>
+jj git remote add origin "git@github.com:$ORG/<repo>.git" 2>/dev/null || true
+jj bookmark track <branch> --remote=origin
+jj git push --remote origin
+```
 
-Always pass `--head` explicitly: without it `gh pr create` can abort with
-"you must first push the current branch" right after a successful push —
-on a brand-new branch or a `--repo`-addressed repo gh cannot infer the
-head; pass `--head <branch>` instead of re-pushing.
+Then open the PR with the create command in `references/github-mechanics.md` — repo,
+base `main`, the bare head, plain-English title, body from the probed
+template or the fallback shape from `sks-edit`. Always pass the head
+explicitly: on a brand-new branch gh cannot infer it and aborts right after
+a successful push — name the head instead of re-pushing (the failure text
+is in the same file). The issue link is Development metadata added at
+triage, not a body line.
 
 `sks-harness` ships `scripts/push.py`, which runs this sequence for a jj
 workspace under the `gh` account that `--push-as` names.
@@ -199,26 +207,34 @@ PRs assign no reviewer at opening: the repo's CODEOWNERS auto-requests
 the owners. Only `sks-triage` requests a reviewer, and only when the
 PR carries none (`references/shikanime.md`).
 
-Use `--draft` at creation — every PR opens as a draft. The promotion gate
-train belongs to `sks-pr-ready`; this skill does not flip the draft. A
-draft is a holding state, not a park: in repos whose CI workflow skips
-draft PRs (the skills repo's `Integration` workflow — check runs report
-`skipped` and `gh pr checks` prints nothing) a parked draft can never
-satisfy the green gate; flip to ready via `sks-pr-ready` as soon as the
-change itself is complete, and hold the PR in draft only while the change
-is still incomplete.
+Open every PR as a draft at creation. The promotion gate train belongs to
+`sks-pr-ready`; this skill does not flip the draft. A draft is a holding
+state, not a park: in repos whose CI workflow skips draft PRs (the skills
+repo's `Integration` workflow — its checks read prints nothing for a
+skipped draft) a parked draft can never satisfy the green gate; flip to
+ready via `sks-pr-ready` as soon as the change itself is complete, and hold
+the PR in draft only while the change is still incomplete.
 
 ### 2d. Verify mergeable after submit
 
-Read the pushed PR back through the API before `gh pr ready`: mergeable
-state `MERGEABLE`, a commit list holding exactly the intended commits,
-`verified: true` on the head's signature, and a remote head equal to the
-local bookmark. The read-back recipes are in
-`references/github-mechanics.md`; GitHub's `mergeable` is computed lazily —
-a fresh `jj rebase -d main` + re-push forces recompute, so don't declare
-done on stale `CONFLICTING`. Grep the CI log for warnings the green check
-still carries — a passing `test` step can emit a drift or deprecation
-warning that the pass/fail column hides.
+The merge must read mergeable on the remote: a conflicting state means the
+rebase didn't take, a behind state means `main` advanced (rebase again) —
+the read and its values are in `references/github-mechanics.md`.
+
+The mergeable verdict is computed lazily — a fresh `jj rebase -d main` +
+re-push forces the recompute. Don't declare done on a stale conflicting
+verdict.
+
+After the push, the PR's commit list (same file) must list EXACTLY the
+intended commit(s) before the PR is flipped to ready — a foreign commit in
+the list means rebase the branch, not merge-and-apologize.
+
+Read the pushed commit's signature through the API, not locally — it must
+read verified (`true`). Verify the remote head equals the local bookmark head
+the same way (both reads live in `references/github-mechanics.md`), and grep
+the CI log for warnings the green check still carries — a passing `test`
+step can emit a
+drift or deprecation warning that the pass/fail column hides.
 
 ### 2e. On revision (PR already open): reconcile review threads
 
@@ -243,12 +259,12 @@ happen. NEVER FORGET to self-triage.
 ### 3b. Development link (the sidebar edge, not the body line)
 
 `Refs #N` in the body is a textual cross-reference; the Development
-sidebar is a separate GraphQL edge — `addCloseIssueReferences`, with
+sidebar is a separate link edge — the closing-issue link mutation, with
 the issue node id resolved for THIS unit in the same call that writes.
-The read-back is the PR's `closingIssuesReferences` — it must print the
-intended issue and nothing else; remove a wrong edge with
-`removeCloseIssueReferences`, the same shape. Recipe:
-`sks-triage` `references/pr-scope.md`.
+The read-back is the PR's closing-issues references — it must print the
+intended issue and nothing else; remove a wrong edge with the matching
+unlink mutation, the same shape. The mutations and the read-back live in
+`references/github-mechanics.md`; recipe: `sks-triage` `references/pr-scope.md`.
 
 ## Post-steps
 
@@ -256,13 +272,13 @@ intended issue and nothing else; remove a wrong edge with
   separate approving review may be mandatory; don't self-merge if blocked.
 - **Merging**: `sks-land` owns the merge recipes and gates — read it before
   any merge. The self-approval-blocked default (operator `lgtm` authorizes
-  an APPROVED review from the non-author account; merge pinned with
-  `--match-head-commit`, never with an empty body — the required trailer
-  goes in the merge body) lives in `references/pr-conventions.md`
-  (Landing) and `references/shikanime.md`. Other repos: merge per allowed
-  strategy once green + reviewed.
+  an APPROVED review from the non-author account; merge pinned to the head
+  commit, never with an empty body — the required trailer goes in the merge
+  body) lives in `references/pr-conventions.md` (Landing) and
+  `references/shikanime.md`. Other repos: merge per allowed strategy once
+  green + reviewed.
 - **CODEOWNERS-gated repos** (`machines`, `knix`): agent merges are
-  blocked from every direction and `--admin` does NOT bypass — read
+  blocked from every direction and the admin bypass does NOT lift it — read
   `references/landing-protections.md` before attempting any merge
   variant, and surface the approve link instead of retrying variants.
 - **Direct landing**: user authorizing "push to main" / "land it" overrides the
@@ -273,9 +289,10 @@ intended issue and nothing else; remove a wrong edge with
 
 ## Verification
 
-Run the final read-back from `references/github-mechanics.md`. Confirm base
-is `main` (or repo default), title is plain-English/`doc:`, body links the
-correct issue, and `mergeable="MERGEABLE"` (step 2d). Step 3
+Read the PR back — title, base, body, labels, assignees, milestone, project
+items and review requests (the read is in `references/github-mechanics.md`). Confirm
+base is `main` (or repo default), title is plain-English/`doc:`, body links
+the correct issue, and the mergeable verdict is positive (step 2d). Step 3
 read-back covers every class — labels non-empty, assignee per
 `sks-triage`, reviewer requested when CODEOWNERS left none, board
 card when one exists, milestone null only as a seen decision. A PR
@@ -288,7 +305,7 @@ failing any class is untriaged — run `sks-triage` before reporting done.
   churn — merged in shikanime-labs/skills #589, its twin closed as #584.
   An open-only enumeration does not catch it: a near-identical title against
   an open PR, or an identical title+body against a recently-closed one, is a
-  halt, not a second `gh pr create`.
+  halt, not a second PR.
 
 - **`nix build` in the repo root drops a `result` symlink that jj
   auto-tracks into the change.** The new file enters the working-copy
@@ -302,32 +319,32 @@ failing any class is untriaged — run `sks-triage` before reporting done.
   isolation the same way the symlink did.
 
 - **Fetch the issue node id for THIS unit — never reuse one from the last.**
-  The `addCloseIssueReferences` mutation takes an opaque `I_…` node id, and
-  a node id carried over from a previous unit links the new PR to the old
-  issue: the write succeeds, the body still reads `Refs #N` for the right
-  one, and nothing errors. Resolve the node id by `issue(number:N)` in the
-  same call that writes, and verify through the PR's
-  `closingIssuesReferences`.
+  The link mutation takes an opaque node id, and a node id carried over
+  from a previous unit links the new PR to the old issue: the write
+  succeeds, the body still reads `Refs #N` for the right one, and nothing
+  errors. Resolve the node id by issue number in the same call that
+  writes, and verify through the PR's closing-issues references (the
+  mutation shape is in `references/github-mechanics.md`).
 
-- **`clientMutationId: null` is the success payload, not a no-op.** The
-  link/unlink mutations return nothing else; a `--jq '.data…clientMutationId //
-  .errors[0].message'` filter prints a blank line on success and on silence
-  alike. Read the raw response once when a mutation prints nothing, then
-  verify the edge — never retry the mutation on a blank line.
+- **A `null` mutation receipt is the success payload, not a no-op.** The
+  link/unlink mutations return nothing else; the response filter prints a
+  blank line on success and on silence alike (the filter lives in
+  `references/github-mechanics.md`). Read the raw response once when a
+  mutation prints nothing, then verify the edge — never retry the mutation
+  on a blank line.
 
-- **`gh api -f body=@file` posts the PATH, not the file.** Only
-  `-F/--field` expands `@<path>`; `-f/--raw-field` takes the string
-  literally, so the call exits 0 and the comment or body lands as one
-  line of filesystem path. Every write whose value comes from a file uses
-  `-F body=@<file>` (`gh pr create --body-file`, `gh pr edit --body-file`
-  and `gh pr comment --body-file` are already safe). Read the posted body
-  back and compare its byte count to the source file before reporting the
-  write — an exit 0 and a returned comment id prove only that something
-  was posted.
+- **A file-valued API write can post the PATH, not the file.** Only the
+  field flag expands `@<path>`; the raw-field flag takes the string
+  literally, so the call exits 0 and the comment or body lands as one line
+  of filesystem path — the flags and the safe body-file forms live in
+  `references/github-mechanics.md`. Read the posted body back and compare its byte
+  count to the source file before reporting the write — an exit 0 and a
+  returned comment id prove only that something was posted.
 
-- **The issue's `CONNECTED_EVENT` timeline is append-only history.** After a
+- **The issue's connected-events timeline is append-only history.** After a
   wrong link is removed it still lists the PR; that is a log, not the live
-  edge. Only the PR's `closingIssuesReferences` is the live state.
+  edge. Only the PR's closing-issues references is the live state (the
+  event name is in `references/github-mechanics.md`).
 
 - **Keep the edited config/code comment-free.** The operator strips
   explanatory comments from merged manifests/configs (repeated
@@ -338,10 +355,9 @@ failing any class is untriaged — run `sks-triage` before reporting done.
 - **A user-pushed branch may be invisible to local clones**: fleet clones
   use a main-only fetch refspec, so `git fetch origin` never shows
   feature branches and an empty `git log origin/main..origin/<branch>`
-  proves nothing. Locate the repo with
-  `gh api repos/<org>/<repo>/branches --jq '.[].name' | grep <branch>`
-  per candidate repo, then `git fetch origin <branch>` and work off
-  `FETCH_HEAD`.
+  proves nothing. Locate the repo with the branch-list read in
+  `references/github-mechanics.md`, filtered to the branch, per candidate
+  repo, then `git fetch origin <branch>` and work off `FETCH_HEAD`.
 
 ## Repo-specific notes
 
@@ -364,6 +380,9 @@ required-checks-vs-runner-queue diagnosis.
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
+- `references/github-mechanics.md` — the GitHub plane (template probes, duplicate
+  search, create, merge-state and signature reads, Development link,
+  verification read-back); the body names the load condition at each step.
 - `sks-edit` SKILL.md (prose rules) · `sks-commit`
   (parity rule) · `sks-issue-refine` (converged issue) ·
   `sks-task` (stacked PRs) · `sks-triage` (metadata).

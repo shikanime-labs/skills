@@ -4,7 +4,7 @@ description:
   "Use when auditing fleet or org health: security alerts, redteam, CI
   failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
   audits — dedup, file findings, fastlane fixes."
-version: 1.14.1
+version: 1.15.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -70,10 +70,11 @@ state dir, never into the catalogued ledger.
    routine they look.
 
 4. **Dedup** against the filing repo and the fleet ledger:
-   `gh issue list -R <repo> --state open`, matching on object identity
-   (repo+alert, object+reason, namespace/name), never on message text —
-   flapping sources re-file every sweep otherwise. Tracked findings are
-   listed in the report, never re-filed; known flappers in
+   list the filing repo's open issues (the read:
+   `references/github.md`), matching on object identity (repo+alert,
+   object+reason, namespace/name), never on message text — flapping
+   sources re-file every sweep otherwise. Tracked findings are listed in
+   the report, never re-filed; known flappers in
    `references/findings-ledger.md` are dropped on sight, not re-verified.
 
 5. **File each new finding** via `sks-issue`, then `sks-triage` for
@@ -145,9 +146,8 @@ deep-dive references:
 
 ## Verification
 
-```bash
-gh issue list -R <repo> --state open --search "<object identity>"
-```
+Read each filed finding back by its object identity against the filing
+repo's open issues (the search command: `references/github.md`).
 
 Report states: surface(s) read, findings found, drops with reasons,
 issues filed (links), PRs left open, resolutions since last sweep, top

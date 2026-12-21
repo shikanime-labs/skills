@@ -269,10 +269,12 @@ merge step becomes arm, wait, read:
    `state` is `MERGED`. `autoMergeRequest` reads null once the PR is
    enrolled, which is normal. An armed PR that stays out of the queue has
    an unmet admission gate: re-read step 1, never re-fire the arm. Arming
-   is accepted on a head that is still red, so the arm proves no gate: read
-   the `added_to_merge_queue` event on the timeline before waiting — a
-   watch keyed on `auto_merge_enabled` alone can wait on a PR that never
-   enters. That add must be the newest queue event on the timeline and
+   is accepted on a head that is still red, so the arm proves no gate:
+   enrollment is only the `added_to_merge_queue` event on the timeline,
+   because the arm is accepted before the gates turn — read it before
+   waiting; a watch keyed on `auto_merge_enabled` alone can wait on a PR
+   that never enters. That add must be the newest queue event on the
+   timeline and
    newer than the head's push: an ejection leaves the earlier add in
    place, so a re-armed PR reads as enrolled on a stale event. Disarm a
    wrongly armed head with `gh pr merge <M> --disable-auto`

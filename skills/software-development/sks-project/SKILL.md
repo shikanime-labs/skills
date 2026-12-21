@@ -3,7 +3,7 @@ name: sks-project
 description:
   "Use when tracking issue/PR advancement on an org board: resolve the board
   from context or provision one, set Status to the real phase, audit drift."
-version: 0.6.2
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -89,8 +89,9 @@ Pick the board from the unit's family, never by habit. The board-per-family
 table — and the per-team default each org falls back to when no family
 matches — are org facts (read `references/shikanime.md`).
 
-Ambiguous context: `gh project list --owner <board-owner>`, read the titles,
-and ask the user once if still unresolved. A unit lives on exactly one board.
+Ambiguous context: list the owner's boards, read the titles, and ask the user
+once if still unresolved (the board list is in `references/github.md`). A
+unit lives on exactly one board.
 No pertinent board exists: provision one
 (`references/provisioning-audit.md`), never misfile a unit onto
 an unrelated board.
@@ -146,29 +147,24 @@ card.
 ## Vocabulary discovery (per board, at runtime)
 
 Status field id and column option ids are **per board** — never hardcode
-them. Resolve before every edit:
-
-```bash
-gh project field-list <number> --owner <board-owner> --format json \
-  --jq '.fields[] | select(.name == "Status")'
-```
-
-Read `.id` (the Status field id) and `options[].id`/`options[].name` from the
-output; the phase map above tells you which option name the next move needs.
-The command is the source of truth — boards may gain or rename columns. It
-carries ids and names only — `color` and `description` are dropped from its
-JSON, so read those through GraphQL
+them. Resolve before every edit with the vocabulary read in
+`references/github.md`: it returns the Status field id and every column
+option's id and name, and the phase map above tells you which option name
+the next move needs. The read is the source of truth — boards may gain or
+rename columns. It carries ids and names only — color and description are
+dropped from its output, so read those through GraphQL
 (`references/provisioning-audit.md`) before claiming an option is uncolored.
 Column names differ per board beyond the lifecycle five: some boards encode a
 domain pipeline (production stages, a discovery funnel) and resolve as-is —
 map the phase onto the nearest domain column instead of renaming it.
 
-A Status write that dies with `single select option Id does not belong to
-the field` is usually option drift, not a typo: a sibling session can
-rebuild a field's options between two writes (new ids, renamed values,
-extra options). Re-run `field-list`, map names to ids fresh, and read the
-item's current value back before re-writing — re-issuing the same call
-with the stale id fails again and masks the real state.
+A Status write that dies because the option id does not belong to the field
+is usually option drift, not a typo: a sibling session can rebuild a
+field's options between two writes (new ids, renamed values, extra
+options). Re-run the field list read (`references/github.md`), map names to
+ids fresh, and read the item's current value back before re-writing —
+re-issuing the same call with the stale id fails again and masks the real
+state.
 
 ## When to Use
 
@@ -183,14 +179,10 @@ with the stale id fails again and masks the real state.
 
 ### 1. Resolve the board, then the item id
 
-`gh project item-list` takes the project number/owner, not a repo, so one
-call covers every repo the board tracks. **Always pass `--limit 200`** — the
-default 30 truncates and returns "no item" for real cards:
-
-```bash
-gh project item-list <number> --owner <board-owner> --limit 200 --format json \
-  --jq '.items[] | select(.content.number == <N>) | {id, status, title}'
-```
+The item read takes the project number/owner, not a repo, so one call covers
+every repo the board tracks. **Always read a full page of 200 items** — the
+default 30 truncates and returns "no item" for real cards. The item-list
+command, its limit and its filter live in `references/github.md`.
 
 A missing hit means the card is not onboarded — add it in step 2. Entry
 gate: the issue is triaged (`sks-triage`) before it boards — Status
@@ -198,110 +190,69 @@ mirrors the triaged phase, and an untriaged card has no phase to mirror.
 
 ### 2. Onboard if absent
 
-```bash
-gh project item-add <number> --owner <board-owner> \
-  --url https://github.com/<org>/<repo>/issues/<N>
-# PRs: same command with the PR URL; content.type tells them apart
-```
-
-An added card lands with Status unset. Set it immediately (step 3) — an
-unset status is invisible on every board view. `item-add` prints the item
-id (`PVTI_…`) in its success output, but capture it through `--format json`
-or take it from the `item-list` read in step 1 by issue number — the text
-output elides a long id with `…`, and the elided id fails `item-edit` with
-`Could not resolve to a node` while the item still lands in the backlog. On
-boards over 200 items the `item-list` verification can miss the new card
-(limit truncation), so keep a captured id as the fallback handle.
+Add the issue — or the PR, the add takes either URL — with the item-add
+command in `references/github.md`. An added card lands with Status unset.
+Set it immediately (step 3) — an unset status is invisible on every board
+view. Capture the new item id in machine-readable form, or take it from the
+step-1 read by issue number, never from the add's text output: the text
+output elides a long id, and the elided id fails the edit while the item
+still lands in the backlog (the failure text is in `references/github.md`).
+On boards over 200 items the step-1 read can miss the new card (page
+truncation), so keep a captured id as the fallback handle.
 
 ### 3. Set Status to the real phase
 
-```bash
-gh project item-edit --id <item-id> --project-id <project-node-id> \
-  --field-id <status-field-id> --single-select-option-id <option-id>
-```
-
-Take the ids from vocabulary discovery and `gh project list`. Read the phase
-from live state — the issue ledger, PR reviews, or merge state — never from
-the last command you ran. `gh pr view <N> --json state,mergedAt` decides
-`Done`; a review request decides `review`.
+Set Status with the item-edit command in `references/github.md`, taking the
+ids from vocabulary discovery and the board list. Read the phase from live
+state — the issue ledger, PR reviews, or merge state — never from the last
+command you ran. The live merge-state read (same file) decides `Done`; a
+review request decides `review`.
 
 ### 4. Verify
 
-```bash
-gh project item-list <number> --owner <board-owner> --limit 200 --format json \
-  --jq '.items[] | select(.content.number == <N>) | .status'
-```
-
+Re-read the item's Status with the verify read in `references/github.md`.
 The printed status equals the intended column, or the move did not happen.
 
 ## Pitfalls
 
-- `gh project list --org` is not a flag — the boards belong to the org's
-  board-owner user (an org fact, per `references/shikanime.md`); pass
-  `--owner <board-owner>`. The orgs themselves own no boards.
+- The boards belong to the org's board-owner user (an org fact, per
+  `references/shikanime.md`), never to the org itself: address the owner
+  explicitly on every board read (the flag that fails is noted in
+  `references/github.md`).
 
 - **Board must match the unit's family.** A card on another family's board
-  is misfiled: resolve again, then `item-delete` + re-add if wrong.
+  is misfiled: resolve again, then delete the item and re-add it if wrong
+  (`references/github.md`).
 
 - **Item ids are scoped per project.** Never reuse an id resolved on one
   board against another.
 
 - **Field/option ids are not names and are per board.** Resolve them with
-  `gh project field-list` at runtime; a hardcode rots the moment a column is
-  renamed — and an option id retyped by hand from an earlier probe silently
-  lands on the neighboring option (single-select ids differ by a few hex
-  digits); capture the id programmatically at write time, never from reading
-  an earlier output. Boards created independently mint different ids for
-  same-named columns.
+  the vocabulary read (`references/github.md`) at runtime; a hardcode rots
+  the moment a column is renamed — and an option id retyped by hand from an
+  earlier probe silently lands on the neighboring option (single-select ids
+  differ by a few hex digits); capture the id programmatically at write
+  time, never from reading an earlier output. Boards created independently
+  mint different ids for same-named columns.
 
-- **`item-delete` in scripts** needs the project number positional plus
-  `--owner` — omit either and it refuses: "project number is required when
-  not running interactively".
+- **The item delete in scripts** needs the project number and the owner
+  explicitly — omit either and it refuses (the refusal text is in
+  `references/github.md`).
 
-- **Unset Status after `item-add`** is silent: no error, no column. Always
+- **Unset Status after an add** is silent: no error, no column. Always
   follow an add with an edit.
 
-- **Direct GraphQL probing of ProjectV2 has standing traps — prefer the
-  `gh project` CLI (item-list/field-list), it carries the schema for you.**
-  When GraphQL is unavoidable: (1) `fieldValueItems` does not exist on
-  `ProjectV2Item` — the field values live at `fieldValues { nodes { ... } }`;
-  (2) the query must be brace-balanced — a single dropped `}` dies with
-  `Expected one of SCHEMA, SCALAR, TYPE ...` and reads as a broken server;
-  count braces before sending; (3) break the shape into its own `--jq`
-  filter — piping the raw query through `grep`/`head` hides which of the two
-  failed; (4) **introspect before guessing any name** — invented mutations
-  and doc-era type names each cost a round trip:
+- **Direct GraphQL probing of the Projects V2 board has standing traps —
+  prefer the board CLI, it carries the schema for you.** When GraphQL is
+  unavoidable, read the four traps (the field-values path, brace balance, a
+  filter of its own, introspect before guessing a name) and the node-id
+  read in `references/github.md`. Reading a blank mutation echo and
+  linking/unlinking PRs to issues are `sks-pr` pitfalls — the mutation echo
+  is a success, not a no-op.
 
-  ```bash
-  gh api graphql -f query='{ __type(name:"Mutation"){ fields{ name } } }' \
-    --jq '.data.__type.fields[].name' | grep -i <verb>
-  ```
-
-  The command lists the real mutation names, and
-  `__type(name:"ProjectV2ItemFieldValue"){possibleTypes{name}}` names the
-  field-value union members — schema drift makes copied doc names fail (the
-  single-select member is `ProjectV2ItemFieldSingleSelectValue`). Reading a
-  card's values by node id:
-
-  ```bash
-  gh api graphql -f query='query($i:ID!){ node(id:$i){ ... on ProjectV2Item {
-    fieldValues(first:20){ nodes{ ... on ProjectV2ItemFieldSingleSelectValue {
-      name } } } } } }'
-  ```
-
-  with a `--jq` filter on the non-null nodes — bare `field{name}` on item values
-  comes back null, so assert on the value name (option names distinguish the
-  fields), or select it through the inline fragment
-  `field{... on ProjectV2SingleSelectField{name}}` when you need to filter by
-  field, and the REST route
-  `repos/<owner>/<repo>/projects/<num>/items/<cardId>` 404s: node-id reads
-  are GraphQL, or `gh project item-list` when the number is at hand. Reading
-  a blank mutation echo and linking/unlinking PRs to issues are `sks-pr`
-  pitfalls — the mutation echo is a success, not a no-op.
-
-- **Stale output lies after merge.** `gh pr merge` success lines prove
-  nothing; flip to `done` only after re-reading
-  `gh pr view <N> --json state,mergedAt`.
+- **Stale output lies after merge.** The merge command's success lines prove
+  nothing; flip to `done` only after re-reading the live merge state
+  (`references/github.md`).
 
 ## Bulk mutation gate
 
@@ -325,8 +276,7 @@ read it again, then write.
 
 ## Verification
 
-Run step 4's item-list read-back: the printed status must equal the
-intended column.
+Run step 4's read-back: the printed status must equal the intended column.
 
 ## See also
 
@@ -334,8 +284,12 @@ intended column.
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
+- `references/github.md` — the GitHub board commands (board list, Status
+  vocabulary, item read/add/edit/delete, the live merge-state read, GraphQL
+  traps); the body names the load condition at each step.
 - `sks-triage` — boards a fresh issue; this skill sets its Status.
-- `sks-triage` — PR metadata; `--add-project` before Status here.
+- `sks-triage` — PR metadata; the PR joins the board before Status is set
+  here.
 - `sks-issue` / `sks-pr` — the phases Status mirrors.
 - `sks-land` — the merge gate that fires `done`.
 - `sks-plan` — the strategy plane whose approved unit sets this board
@@ -351,8 +305,8 @@ this session added by mistake or as scaffolding.
 ### Board items
 
 An item added to the wrong project or duplicated during
-boarding is removed from the project (`gh project
-item-delete`), leaving any underlying issue or PR untouched.
+boarding is removed from the project (the item-delete command is in
+`references/github.md`), leaving any underlying issue or PR untouched.
 Verify removal on the board before reporting done.
 
 ### Draft issues

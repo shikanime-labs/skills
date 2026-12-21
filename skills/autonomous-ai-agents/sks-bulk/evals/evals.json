@@ -22,8 +22,8 @@
       "prompt": "Close and label 'wontfix-stale' every open issue in the repo matching the stale-bug query.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-bulk'",
-        "Body includes issue enumeration via gh issue list among the target examples",
-        "Body states issue and PR targets are applied via gh api inside the plan-file loop",
+        "references/github.md: Body includes issue enumeration via gh issue list among the target examples",
+        "references/github.md: Body states issue and PR targets are applied via gh api inside the plan-file loop",
         "Body requires reading each issue mutation back to confirm the write"
       ]
     },
@@ -37,7 +37,7 @@
         "Body pushes branches and forbids pushing to the default branch",
         "Body verifies the batch by re-querying every target and reporting N/M with named failures",
         "Body states that a push command's own success line proves nothing",
-        "Body mentions verifying merges with 'gh pr view' rather than the merge command output",
+        "references/github.md: Body mentions verifying merges with 'gh pr view' rather than the merge command output",
         "Body requires classifying pre-existing CI red before landing a revived workflow"
       ]
     },

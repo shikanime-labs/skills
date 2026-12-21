@@ -8,10 +8,10 @@
       "assertions": [
         "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-milestone'",
-        "Body (or its shikanime reference) discovers the roster live: gh repo list filtered to non-archived, probed for a root flake.nix via repos/\u003corg\u003e/\u003crepo\u003e/contents/flake.nix — never acting on the snapshot alone",
+        "references/github.md: Body (or its shikanime reference) discovers the roster live: gh repo list filtered to non-archived, probed for a root flake.nix via repos/\u003corg\u003e/\u003crepo\u003e/contents/flake.nix — never acting on the snapshot alone",
         "Body (or its shikanime reference) states the milestone shape: title YY.MM, due_on as full ISO UTC timestamp from references/nixpkgs-calendar.md, description '\u003crelease\u003e (\u003ccode name\u003e)'",
         "Body makes provisioning idempotent (create only when the title is absent) and full-roster rolls a gated sks-bulk batch table",
-        "Body instructs reading back repos/\u003corg\u003e/\u003crepo\u003e/milestones to verify the plane"
+        "references/github.md: Body instructs reading back repos/\u003corg\u003e/\u003crepo\u003e/milestones to verify the plane"
       ]
     },
     {
@@ -21,7 +21,7 @@
       "prompt": "PR #120 in shikanime-labs/machines bumps flake.lock to nixpkgs 26.11. Put it on the release milestone.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-milestone'",
-        "Body assigns via gh pr edit --milestone with the TITLE (26.11), warning the number form fails with \"'12' not found\"",
+        "references/github.md: Body assigns via gh pr edit --milestone with the TITLE (26.11), warning the number form fails with \"'12' not found\"",
         "Body's shikanime reference ties assignability to diffs moving flake.lock or touching nixpkgs-derived packages/modules",
         "Body states unrelated work stays milestone-less — an empty milestone is honest, a wrong one is noise"
       ]

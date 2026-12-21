@@ -19,6 +19,12 @@ re-read the ledger (unchecked box blocks merge):
 gh issue view <N> --repo <org>/<repo> --json body --jq .body
 ```
 
+A box phrased "green in CI on the branch head" whose CI path the repo
+skips on PR heads: prove what CI ran on the head with
+`gh run list --commit <head>` — eval and flake-check are not builds; scope
+the box to the queue group or post-merge Release build in the scoping
+comment instead of checking it.
+
 **Gate 3 — mandatory approver approval (non-bypassable).** The org designates
 one approver account (`references/shikanime.md`); before any other
 review consideration, the merge is blocked until that account has an APPROVED
@@ -296,9 +302,21 @@ default squash body.
 - Stacked (multiple PRs off `main`): Step 2's `gh pr merge` is for a lone PR.
   For a stack, link the PRs, run Gates 2–5 for every PR the merge will land,
   then merge the TOP PR with `gh stack merge <top-pr> --yes --squash`. The
-  waterfall lands that PR and all unmerged parents below in one action —
-  never base first. Stack merges cannot bypass merge requirements; no
-  `--admin`.
+  waterfall lands that PR and all unmerged parent layers below in one
+  action — never base first. Before that merge, and again after any link
+  lands, recheck every remaining link's live state
+  (`gh pr view <n> --json mergeable,mergeStateStatus`). A `CONFLICTING` /
+  `DIRTY` link is `BLOCKED`: rebase onto the new base, re-push, re-approve,
+  re-run CI, recheck until `MERGEABLE` / `CLEAN`. Stack merges cannot
+  bypass merge requirements; no `--admin`.
+- A draft PR refuses even an admin merge: `gh pr ready <M>` first, then
+  re-read `headRefOid` and fire the head-bound merge; a `skipping` row
+  satisfies CI-green — only `pending` or failed rows block.
+- Squash message settings: read the repo's merge settings first —
+  `gh api repos/<o>/<r> --jq
+  '{squash_merge_commit_title,squash_merge_commit_message}'` — and where
+  the default is `COMMIT_MESSAGES`, pass `commit_title` and
+  `commit_message` explicitly on the REST merge.
 - Branch protection may require linear history + signed commits (org example
   in `references/shikanime.md`); squash-merge satisfies both.
 

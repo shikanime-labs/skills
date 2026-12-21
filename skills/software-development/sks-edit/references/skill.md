@@ -172,7 +172,9 @@ Every `references/*.md` in the catalog obeys:
      menu.
    - The body stays at the instruction layer: forge and harness
      implementation details — commands, API shapes, store paths — live in
-     `references/`, one file per surface, and the body routes one hop.
+     `references/`, one file per surface (`references/github.md` for
+     GitHub mechanics), and the body routes one hop with an explicit load
+     condition.
    - Headings state scope conditions, never paraphrase the title or a
      sibling heading; a restated title adds noise and MD024 duplicates.
    - The body H1 is a Title Case noun phrase of at most three words, with no

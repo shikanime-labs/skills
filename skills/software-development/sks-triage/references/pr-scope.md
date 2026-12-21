@@ -80,6 +80,10 @@ gh api -X PATCH "repos/$R/issues/$N" -F milestone=<number>
 gh pr edit "$N" --repo "$R" --add-reviewer <login>
 ```
 
+The sweep applies PR metadata writes with these additive flags only
+(`--add-label`, `--add-assignee`, never `--label`); issue fields merge
+then write per `references/issue.md`.
+
 Set the milestone by its **number** from the step-2 milestone list, as a
 typed field (`-F`, not `-f`) on the `issues` endpoint — a PR is an issue
 there. `gh pr edit --milestone "<title>"` and a string-typed `-f` PATCH

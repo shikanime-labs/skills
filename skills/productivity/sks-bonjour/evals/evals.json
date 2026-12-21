@@ -98,9 +98,9 @@
       "files": [],
       "prompt": "Include the Nishir board state in this morning's brief.",
       "assertions": [
-        "Body warns projectV2(id:) no longer exists on Query and routes project reads through node(id:)",
-        "Body warns item ids come from items(first:, after:) edges, not gh issue view --json projectItems",
-        "Body warns a first:100 scan can miss a card on a 100-card board"
+        "references/github.md: Body warns projectV2(id:) no longer exists on Query and routes project reads through node(id:)",
+        "references/github.md: Body warns item ids come from items(first:, after:) edges, not gh issue view --json projectItems",
+        "references/github.md: Body warns a first:100 scan can miss a card on a 100-card board"
       ]
     },
     {

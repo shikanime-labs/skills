@@ -4,7 +4,7 @@ description:
   "Use when working in a target org's repos or operating the agent harness
   (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment
   facts, and harness references."
-version: 0.4.0
+version: 0.5.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -58,9 +58,10 @@ The lifecycle is **discussion → issue → issue comments → PR**:
   N-of-N.
 - The PR↔issue link is Development metadata added at triage, never a body
   line.
-- Landing is `gh pr merge --squash` for a lone PR; a native stack lands
-  top-first with `gh stack merge` (`sks-land`). A direct push to `main`
-  needs explicit user authorization.
+- Landing is a squash merge for a lone PR; a native stack lands top-first
+  with the stack merge command (`sks-land`; the commands live in
+  `references/github.md`). A direct push to `main` needs explicit user
+  authorization.
 
 The working stance behind every unit: prefer the long-term solution, fix the
 root cause, never land a tactical patch that accrues debt. There is no hard
@@ -135,19 +136,20 @@ Before any new skill, module or doc, run this gate:
 Every family skill assumes, without restating:
 
 - Work runs as an agent account with org membership. Probe before work:
-  `gh api user --jq .login` and
-  `gh api repos/<org>/<repo> --jq '{push: .permissions.push, triage: .permissions.triage}'`.
-  `triage: false` rejects every issue-metadata write class (each with a
-  different misleading error) — delegate the writes to the identity with
-  rights (`shikanime` on cpn) and report a blocked sweep, never a
-  field-by-field retry; `sks-triage` → `references/write-permissions.md`
-  is the canonical home for the probe and its false case.
-- Org-wide sweeps skip archived and empty repos. Enumerate with
-  `gh repo list <org> --json name,isArchived,defaultBranchRef`, and intersect
-  `search/issues?q=org:` counts with that filtered set — the search API has
-  no archived filter and counts archived repos.
+  the account identity, and the repo's push and triage permission (the
+  probes live in `references/github.md`). A triage permission that reads
+  false rejects every issue-metadata write class (each with a different
+  misleading error) — delegate the writes to the identity with rights
+  (`shikanime` on cpn) and report a blocked sweep, never a field-by-field
+  retry; `sks-triage` → `references/write-permissions.md` is the canonical
+  home for the probe and its false case.
+- Org-wide sweeps skip archived and empty repos. Enumerate the org's repos
+  with their archived flag and default branch, and intersect the
+  issue-search counts with that filtered set — the search API has no
+  archived filter and counts archived repos (the enumeration lives in
+  `references/github.md`).
 - Trunk is `main@origin` and may be protected by rulesets — the classic
-  branch-protection endpoint reads ruleset-backed repos as unprotected.
+  branch-protection read reports ruleset-backed repos as unprotected.
 - Every implementation unit runs in a fresh jj workspace pinned to
   `main@origin`; the cloned checkout is a read-only reference surface.
 - A push that must run as a given `gh` account goes through
@@ -156,10 +158,11 @@ Every family skill assumes, without restating:
   path. `sks-pr` owns the pull request step around it.
 - Commits carry a plain-English imperative title, the org co-author
   trailer, and any repo-mandated sign-off; `sks-commit` owns the shape.
-- Every change linked to an issue moves the issue's planning status via
-  `setIssueStatus` (per-repo ids from `repository.planningStatuses`), read
-  back after the write — mechanism in `sks-triage/references/issue-close.md`,
-  lifecycle mapping in `sks-dev`. A change that leaves the linked issue's
+- Every change linked to an issue moves the issue's planning status, read
+  back after the write — the mutation and its per-repo ids are in
+  `references/github.md`, the mechanism in
+  `sks-triage/references/issue-close.md`, the lifecycle mapping in
+  `sks-dev`. A change that leaves the linked issue's
   status unmoved is an incomplete change; the issue list must never lag the
   PR behind it.
 - Claims — pushed, landed, merged — are proven against real command output
@@ -167,9 +170,9 @@ Every family skill assumes, without restating:
 - Unmet assumptions surface as
   `BLOCKED: <requirement> — <evidence> — <recovery>`,
   never as a silent scope change.
-- The account's hourly GraphQL budget is shared with the fleet's cron jobs, so
-  `gh` writes can fail mid-flow while plain REST keeps working: read
-  `references/gh-api-budget.md` when any `gh` call reports a rate limit.
+- The account's API budget is shared with the fleet's cron jobs, so API
+  writes can fail mid-flow: read `references/gh-api-budget.md` when any
+  `gh` call reports a rate limit.
 
 ## Harness surfaces
 
@@ -241,9 +244,10 @@ The coordination ladder is one-way and takes the minimum rung that fits:
 
 ## Verification
 
+The identity and permission probes read back the account and its rights
+(`references/github.md`), and the workspace sits on the current trunk:
+
 ```bash
-gh api user --jq .login
-gh api repos/<org>/<repo> --jq '{push: .permissions.push, triage: .permissions.triage}'
 test -d .jj && jj log -r 'main@origin' -n 1 --no-graph -T 'commit_id.short()'
 ```
 
@@ -255,6 +259,9 @@ test -d .jj && jj log -r 'main@origin' -n 1 --no-graph -T 'commit_id.short()'
 - `sks-delegate` — the isolation entry every unit passes through.
 - `sks-commit` / `sks-land` — the commit and landing shapes.
 - `sks-selfupdate` — the whole-catalog curate, land, and resync pass.
+- `references/github.md` — the `gh` probes and commands the environment
+  assumptions name: identity and permissions, org repo enumeration,
+  landing, the planning-status write.
 
 ## Execution ledger
 

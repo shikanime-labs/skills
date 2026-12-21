@@ -4,7 +4,7 @@ description:
   "Use when reading, writing, updating, or moderating comments on issues,
   PRs, or discussions: cross-surface extraction, the directed-value bar,
   the look-back loop, and update/rectification routing."
-version: 0.2.0
+version: 0.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -35,7 +35,7 @@ conversation surface.
 
 Boundary map:
 
-- Prose mechanics (no-wrap, `@` escaping, `--body-file` transport):
+- Prose mechanics (no-wrap, `@` escaping, body-file transport):
   `sks-edit` SKILL.md; sentence content (STE):
   `sks-edit` SKILL.md.
 - Bodies are owned by their surface skills: `sks-issue`, `sks-pr`,
@@ -63,15 +63,16 @@ Three comment stores back every surface; each has one self-contained
 reference carrying that usage's identity rules, extraction command,
 and mutations — load only the one in play:
 
-| Store | Type (prefix) | Reference |
-| --- | --- | --- |
-| Issue/PR conversation comments (`gh pr comment` lands here) | `IssueComment` (`IC_`) | `references/conversation-comments.md` |
-| PR review-thread comments and review summaries | `PullRequestReviewComment` (`PRRC_`) | `references/pr-review-comments.md` |
-| Discussion replies (GraphQL only) | `DiscussionComment` (`DC_`) | `references/discussion-comments.md` |
+| Store | Reference |
+| --- | --- |
+| Issue/PR conversation comments (the issue and PR comment commands both land here) | `references/conversation-comments.md` |
+| PR review-thread comments and review summaries | `references/pr-review-comments.md` |
+| Discussion replies | `references/discussion-comments.md` |
 
 A PR is backed by two stores and a discussion body is `sks-discussion`'s
 — "all comments on a thread" means every enabled store, merged.
-Bots (`user.type == "Bot"`) stay in extraction, never moderation.
+Bots stay in extraction, never moderation (the bot test is in each store
+reference).
 
 ## Directed-value bar
 
@@ -110,8 +111,8 @@ the user (`sks-tldr`), not the thread.
    authoritative surface — the command's success line proves nothing.
 5. Maintenance pass: re-extract, then run `sks-moderate` to fold
    what the thread no longer needs — including your own comment now
-   superseded (`RESOLVED`, `OUTDATED`, `DUPLICATE`, `OFF_TOPIC`,
-   `LOW_QUALITY`). Bots exempt.
+   superseded (resolved, outdated, duplicate, off-topic, and low-quality
+   are all fair Hide reasons). Bots exempt.
 
 ## Update and rectification
 
@@ -124,7 +125,7 @@ the user (`sks-tldr`), not the thread.
   hides the correction from earlier readers.
 - **Someone else's comment wrong** → never edit theirs: post the
   rectification as a directed-value comment citing the wrong text and
-  the proof, then hide the stale one with `sks-moderate` (`OUTDATED`)
+  the proof, then hide the stale one with `sks-moderate` (as outdated)
   when you hold moderation rights.
 - **Deletion** only on your own comments with zero record value —
   double-posts, empty noise. Findings with a resolution trail stay
@@ -138,9 +139,9 @@ the user (`sks-tldr`), not the thread.
 - **Posting without the look-back** duplicates a live comment or leaves
   your own stale one contradicting the new one — both defects this
   skill exists to prevent.
-- **NEVER pass a body inline via `--body`** — shell expansion mangles
-  backticks and `$`; write a file, pass `--body-file`, re-read the
-  stored body (`sks-edit` SKILL.md).
+- **NEVER pass a body inline on the command line** — shell expansion
+  mangles backticks and `$`; write a file, pass it as the body file,
+  re-read the stored body (`sks-edit` SKILL.md).
 - **Negations are load-bearing**: "never edit theirs", "bots never
   moderated", "findings are hidden, not deleted" — dropping a `never`
   flips a guard.

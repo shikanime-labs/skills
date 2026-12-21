@@ -9,7 +9,7 @@
         "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-fastlane'.",
         "Frontmatter description starts with 'Use when' and is at most 200 characters.",
-        "Body merges via 'gh pr merge' with '--squash --admin --match-head-commit'.",
+        "references/github.md: Body merges via 'gh pr merge' with '--squash --admin --match-head-commit'.",
         "Body leaves a receipt PR comment after merging that names the risk level and the undo path — the one reply to the merge decision; no comment whose sole purpose is progress tracking is posted.",
         "Body verifies CI is green before merging.",
         "The receipt comment names the risk level that justified the lane."
@@ -25,7 +25,7 @@
         "Body requires a small diff (at most 5 files and 100 changed lines).",
         "Body disqualifies trust-boundary changes (auth, secrets, lockfiles).",
         "Body routes a failed eligibility check to 'sks-land'.",
-        "Body reads the risk label from 'labels,closingIssuesReferences'."
+        "references/github.md: Body reads the risk label from 'labels,closingIssuesReferences'."
       ]
     },
     {

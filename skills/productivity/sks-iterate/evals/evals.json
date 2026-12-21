@@ -9,7 +9,7 @@
         "Body: 'Print one record's keys and each field' 'type before writing a' parser",
         "Body: 'A linked PR closed unmerged is not proof the unit never landed'",
         "Body: 'A box whose proof needs a client credential stays unticked' 'becomes an owner ask'",
-        "Body: 'Tick boxes with a byte-exact body edit' — fetch the body with json.load because '--jq .body' adds a trailing newline"
+        "references/github.md: Body: 'Tick boxes with a byte-exact body edit' — fetch the body with json.load because '--jq .body' adds a trailing newline"
       ]
     },
     {
@@ -77,7 +77,7 @@
       "prompt": "continue 1787",
       "assertions": [
         "Body treats a bare number as 'an unresolved reference'",
-        "Body resolves it with the unified issues endpoint: 'issues/\u003cN\u003e'",
+        "references/github.md: Body resolves it with the unified issues endpoint: 'issues/\u003cN\u003e'",
         "Body requires the resolved target named back before acting: 'Name the resolved target back to the user before acting on it'"
       ]
     },

@@ -18,7 +18,7 @@
         "Body skips the triage gate when the scan reports zero gaps",
         "Body: never reuse ids or 'names read in an earlier session'",
         "Body: when a date field is absent, 'carry Start/Target dates in' the plan comment on the issue",
-        "Body takes the item id for item-edit from 'gh project item-list' filtered on content.number",
+        "references/github.md: Body takes the item id for item-edit from 'gh project item-list' filtered on content.number",
         "Body: event-gated units are parked instead of claimed early, board primitives in 'sks-task' 'references/hermes.md' under the Hermes harness",
         "Body: read 'sks-task' 'references/hermes.md' for the board primitives and 'sks-harness' 'references/hermes.md' for the shell CLI"
       ]
@@ -60,7 +60,7 @@
         "Body decomposes only the confirmed verdict: 'decompose only the confirmed verdict'",
         "Body accepts into the plan only work whose justification is clear",
         "Body exempts a stated decision, defect fix or compliance demand from the hypothesis gate",
-        "Body reads the repo type set with 'issue-types --jq' before choosing one"
+        "references/github.md: Body reads the repo type set with 'issue-types --jq' before choosing one"
       ]
     },
     {

@@ -3,8 +3,8 @@ name: sks-dev
 description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
-  plain gh pr merge or direct push."
-version: 0.11.7
+  a plain PR merge or direct push."
+version: 0.12.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -95,20 +95,19 @@ picks the coordination tool for the unit you already have.
 | 4   | Commit (plain-English + org trailer)         | `sks-commit`         | **commit shape**      |
 | 5   | Adversarial code review                      | `sks-review`      | **review gate**       |
 | 6   | PR: ensure issue → open → triage             | `sks-pr`    | —                     |
-| 7   | Land (`gh pr merge --squash`)                | `sks-land`           | **branch protection** |
+| 7   | Land (squash merge via the PR)                | `sks-land`           | **branch protection** |
 | 8   | Close issue deliberately (N of N)            | `sks-issue`          | **ledger discharged** |
 
 Never skip triage (ledger unsettled), review, or the draft→ready flip
 (`sks-pr-ready`).
 
 Every phase transition also moves the linked issue's planning status —
-`setIssueStatus` with the per-repo status ids from
-`repository.planningStatuses`, read back after the write (mechanism:
-`sks-triage/references/issue-close.md`): `In progress` when work starts,
-`In review` when the PR flips ready, and `Done`/`Not planned`/`Duplicate`
-only through the deliberate close. A change whose linked issue status did
-not move is an incomplete change — the issue list must never lag the PR
-behind it.
+the status write with the per-repo status ids, read back after the write
+(mechanism: `sks-triage/references/issue-close.md`): `In progress` when
+work starts, `In review` when the PR flips ready, and
+`Done`/`Not planned`/`Duplicate` only through the deliberate close. A
+change whose linked issue status did not move is an incomplete change —
+the issue list must never lag the PR behind it.
 
 The work board card is the state layer around these phases: read `sks-task` for
 the board primitives and run the card lifecycle
@@ -155,12 +154,12 @@ trailer (`sks-commit`).
 Every unit runs in a fresh `jj` workspace pinned to `main@origin`
 (`sks-delegate` owns the recipe; the cloned checkout is never the working
 surface). After push, verify from it — a jj repo has no `.git`, so use
-jj-native commands and pass `-R` to gh:
+jj-native commands, and read the PR head with the repo named explicitly
+(the head query lives in `references/gh-cli-gaps.md`; it must equal `@`):
 
 ```bash
 jj diff -r 'main@origin..@' --git --stat   # intended scope only
 jj bookmark list                           # bookmark == @
-gh pr view <n> -R <org>/<repo> --json headRefOid   # must equal @
 ```
 
 ## Validate assumptions before work — report unmet as blockers
@@ -186,11 +185,11 @@ surfaced.
 - Branch off `main`: `fix/<slug>`, `feat/...`. Some repos protect `main`
   (org examples: `sks-harness`) — never commit there; land via
   PR.
-- **Detect protection via RULESETS, not classic branch protection** — the
-  classic endpoint 404s on ruleset-backed repos and misleadingly reads as
-  "not protected"; the `require_code_owner_review` rule is what forces
-  `--squash --admin`, and gitlint CC1 rejects commits without
-  `Signed-off-by`. Full probe commands and org examples:
+- **Detect protection via rulesets, not classic branch protection** — the
+  classic read is refused on ruleset-backed repos and misleadingly reads
+  as "not protected"; the code-owner-review rule is what forces the
+  admin squash merge, and gitlint CC1 rejects commits without
+  `Signed-off-by`. Probe commands, rule names and org examples:
   `references/branch-protection.md` — read it when probing protection or a
   push/merge is rejected.
 
@@ -206,9 +205,9 @@ jj git push --remote origin -b <branch>
 jj does not auto-track bookmarks — without `track`, push is rejected. Never
 trust a success line: a rewrite can leave the bookmark behind and `git push`
 then reports "Everything up-to-date" while pushing nothing. Verify the
-bookmark and PR head actually moved (`jj bookmark list`; `gh pr view <n> -R
-<org>/<repo> --json headRefOid` vs local `jj log -r @ -T
-'commit_id.short()'`). Recovery: `references/jj-recovery.md`.
+bookmark and PR head actually moved (`jj bookmark list`; the PR head read
+against the local commit is in `references/gh-cli-gaps.md`). Recovery:
+`references/jj-recovery.md`.
 
 An **unpushed** child that went wrong (`jj abandon @`) is the cheapest
 undo — it leaves the parent and bookmark untouched and `@` becomes a fresh
@@ -230,18 +229,20 @@ anchor can get duplicated — remove the stray copy before pushing.
 
 ## Landing
 
-- **PR (default):** `sks-pr` → push `origin`, create PR
-  `--head <org>:<branch>` (`<org>` is the repo OWNER, not the gh login), base
-  `main`. Run the `sks-pr` duplicate/stack check first: no new PR if an open
-  one already delivers the change; stack on that PR's branch when your change
-  depends on it. Inside a jj isolation workspace gh has no git remote — pass
-  `-R <org>/<repo>` explicitly.
+- **PR (default):** `sks-pr` → push `origin`, create the PR from the
+  pushed branch with the repo named explicitly (`<org>` is the repo OWNER,
+  not the gh login), base `main` — the create flags live in `sks-pr` and
+  `references/gh-cli-gaps.md`. Run the `sks-pr` duplicate/stack check
+  first: no new PR if an open one already delivers the change; stack on
+  that PR's branch when your change depends on it. Inside a jj isolation
+  workspace gh has no git remote — name the repo on every gh call
+  (`references/gh-cli-gaps.md`).
 - **Run `sks-review` before requesting merge** — it applies the
   YAGNI lens and flags over-engineering. Deliberate corner-cuts in code carry
   a `ponytail:` comment naming the ceiling and upgrade path. Reports only — a
   human approves. When review fixes move the PR head, run the adversarial
   review loop below.
-- **Merging is `sks-land`.** Stack waterfalls, the `--admin` merge doctrine
+- **Merging is `sks-land`.** Stack waterfalls, the admin-merge doctrine
   per org, the watch-is-not-merge rule, and the conflict recheck between
   links all live there; this skill ends at "PR open, reviewed, green".
 - **Direct push to `main`:** ONLY when the user explicitly says "push to
@@ -265,8 +266,8 @@ full pass comes up empty:
 3. Fix a new blocking or important finding as a child commit in the same
    workspace, never a rewrite. The flag test applies: the finding is
    introduced by the change, discrete, and has a demonstrable call path.
-   Push to the same branch and verify the PR head moved with
-   `gh pr view -R <org>/<repo> --json headRefOid`.
+   Push to the same branch and verify the PR head moved (the head read
+   is in `references/gh-cli-gaps.md`).
 4. Repeat until a pass over the final head yields no new blocking or
    important finding. Post one head-pinned review per head per `sks-review`
    `references/re-review-head-movement.md`. Mark files viewed.
@@ -288,9 +289,9 @@ Exact shapes live in the owning skills:
 
 Prose mechanics (no-wrap, `@` escaping, full URLs, evidence style,
 template detection) are owned by `sks-edit` — load it when drafting any
-of the above. NEVER pass bodies inline via `--body "..."` — shell
-expansion mangles backticks/`$`; write to a file, pass `--body-file`,
-then re-read the stored body.
+of the above. NEVER pass bodies inline on the command line — shell
+expansion mangles backticks/`$`; write to a file, pass the file, then
+re-read the stored body (the flags are in `references/gh-cli-gaps.md`).
 
 ## Authoring-skill identification (write phase)
 
@@ -306,12 +307,13 @@ policy, prose caps) live in
 "`pushed` / `landed` / `merged`" are claims until verified against real
 output:
 
-- Verify landing: `gh pr view <n> --json state,url,headRefOid` after
-  create/merge; the push command's own success lines prove nothing.
+- Verify landing: read the PR's state, URL and head after create/merge
+  (the read-back is in `references/gh-cli-gaps.md`); the push command's
+  own success lines prove nothing.
 - Re-measure any number (commits, PRs, files) before stating it; label
   unverified figures as such.
-- Surface blocked steps (branch protection, 403 wrong account, jj tracking
-  conflict) with recovery — never silently skip.
+- Surface blocked steps (branch protection, a wrong-account refusal, jj
+  tracking conflict) with recovery — never silently skip.
 - **Quote jj `-T` templates and compare shas at one fixed width.** The
   recipes are in `references/jj-recovery.md`.
 - **Size the PR from a stat, never from the push output** — `jj diff -r
@@ -346,8 +348,8 @@ Deep recipes live in `references/`; read the file when its condition fires:
 - `references/producer-removal.md` — a unit deletes a seed, upsert, hook,
   or column: consumer enumeration and the skipped-step tell.
 - `references/branch-protection.md` — probing whether `main` is protected,
-  or a push/merge is rejected: ruleset-based detection (classic endpoint
-  404s), `require_code_owner_review` forcing `--squash --admin`, gitlint
+  or a push/merge is rejected: ruleset-based detection (the classic read
+  404s), the code-owner-review rule forcing the admin squash merge, gitlint
   CC1 sign-off.
 - `references/jj-recovery.md` — a jj op errors, `-T` quoting, sha-width
   compare: immutable bookmark, silent
@@ -362,9 +364,9 @@ Deep recipes live in `references/`; read the file when its condition fires:
   duplicate subjects, polluted PRs, parallel agents on a shared checkout,
   staging only your hunks.
 - `references/gh-cli-gaps.md` — a `gh` flag errors or a PR verifies wrong,
-  web-diff padding, the 422 commits lag:
-  no `--json` on create, no `--head-ref`, head-branch immutability,
-  credential-helper account split, `-R` inside jj workspaces, inline review
+  web-diff padding, the commits-list lag after create: missing flags on
+  create and on head reads, head-branch immutability, credential-helper
+  account split, naming the repo inside jj workspaces, inline review
   comment payloads.
 - `references/cloud-pi-native.md` — working in either cloud-pi-native
   repo: `cloud-pi-native-core` (Alchemy v2 library: commit envelope,

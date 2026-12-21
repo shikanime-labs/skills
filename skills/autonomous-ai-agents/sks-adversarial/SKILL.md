@@ -4,7 +4,7 @@ description:
   Use when probing uncertain results in a disposable sandbox — large
   investigation, development, debugging, testing, UAT, white-room, or data
   validation before promoting a change.
-version: 0.1.2
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -111,7 +111,8 @@ uncommitted real change is not. Commit or `jj squash` first, then reclaim via
 ```bash
 jj workspace list                       # sandbox present, clean
 jj status && jj log -r @ -T 'bookmarks'
-# promotion path: gh pr view <N> --repo <org>/<repo> --json state,headRefName
+# promotion path: the PR's state and head read back from
+#   references/github.md
 # discard path:   sks-gc reclaimed the workspace + bookmark
 ```
 

@@ -3,7 +3,8 @@
 ## Create envelope
 
 Create or update via the `--input` envelope — **NOT** `-F variables=@file`
-(fails: `invalid value`):
+(fails: `invalid value`). The skill warns against the `-F` form and
+requires the envelope:
 
 ```json
 {
@@ -22,8 +23,9 @@ chatter. Interim comments may be deleted once the thread converges.
 
 ## Edit / pitfalls
 
-- **Disabled repo → creation 404s.** Probe first (SKILL.md); do not assume
-  parity with `cloud-pi-native/console`.
+- **Disabled repo → creation 404s.** Probe first; do not assume parity
+  with `cloud-pi-native/console` — the probe is in
+  `references/github.md`.
 - `-F variables=@file.json` fails; always the `--input` envelope.
 - No `gh discussion edit`; body edits go through the `updateDiscussion` mutation
   with the discussion's node `id`.

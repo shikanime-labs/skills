@@ -4,7 +4,7 @@ description:
   "Use when the operator asks for the morning brief or the day's opening state:
   collect overnight signals, classify, present the decision brief, route
   actions."
-version: 0.3.0
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -84,16 +84,15 @@ ledger toolset of the harness in use.
 Each source records its state — `full`, `partiel(cause)`, or
 `indisponible(cause)`. A failed source is a reported gap, never a silent drop.
 
-   - Unread notifications: `gh api /notifications --paginate -H 'Accept:
-     application/vnd.github+json'`. Count per reason.
-   - Review requests and own open PRs: one aliased GraphQL query per org
-     (batch the orgs into one call; retry on transport flakes) — review
-     requests (direct and team), open authored PRs with head sha, review
-     state, CI bucket. Drafts and PRs already approved on the current head
-     are not pending reviews.
-   - Boards: Status of every open card on the scope boards, via
-     `node(id:)` on the project, `fieldValueByName`, items edges with
-     pagination.
+   - Unread notifications: the paginated notification read (the query
+     lives in `references/github.md`). Count per reason.
+   - Review requests and own open PRs: one batched query per org (the
+     query lives in `references/github.md`; retry on transport flakes) —
+     review requests (direct and team), open authored PRs with head sha,
+     review state, CI bucket. Drafts and PRs already approved on the
+     current head are not pending reviews.
+   - Boards: Status of every open card on the scope boards (the board
+     query lives in `references/github.md`).
    - Overnight runs: newest file per job dir under the scheduler's
      output directory — status, what landed, links. The concrete path
      per harness is `references/hermes.md`. A file older than the
@@ -184,27 +183,28 @@ destination does not extend this chat-side block — route there through
 - **Zero signals is a scope question, not an answer.** Prove token
   visibility per org (the sweep reference owns the probes) before reporting
   a quiet morning.
-- **ProjectV2 schema drift:** `projectV2(id:)` no longer exists on
-  `Query` — reach a project via `node(id:$projectId)`. Item ids (PVTI…)
-  come from the project's `items(first:, after:)` edges, not from
-  `gh issue view --json projectItems`; a `first:100` scan can miss a card
-  on a 100-card board. Read fields back with `fieldValueByName` and alias
-  repeated selections.
-- **Team review requests are human-gated.** REST `requested_reviewers` can
-  be empty while GraphQL `reviewRequests` is not — check GraphQL before
-  calling a PR unclaimed.
+- **ProjectV2 schema drift:** the board schema moves between sessions —
+  reach a project by node id, take item ids from the project's item
+  edges rather than the issue view, and page those edges: a 100-item
+  scan can miss a card on a 100-card board. Read fields back by field
+  name and alias repeated selections (the shapes live in
+  `references/github.md`).
+- **Team review requests are human-gated.** The REST read of requested
+  reviewers can be empty while the GraphQL read of review requests is
+  not — check GraphQL before calling a PR unclaimed (field names in
+  `references/github.md`).
 - **An approval on an older sha leaves the PR pending.** Compare the head
   sha against the approved sha before classifying as done.
-- **`gh --jq` silently drops a line whose interpolated array is empty**
-  (rc 0): never interpolate an open-ended iterator inside a string.
+- **The JSON filter silently drops a line whose interpolated array is
+  empty** (rc 0): never interpolate an open-ended iterator inside a
+  string.
 - A missing cron output dir means the job did not run, not that it produced
   nothing — report it as `indisponible`.
 
 ## Verification
 
-```bash
-gh api /notifications --paginate -H 'Accept: application/vnd.github+json' --jq 'length'
-```
+The unread count read back from the live notification queue matches the
+brief's figure — the count query lives in `references/github.md`.
 
 - Four `##` headers on the session brief; the coverage line names every
   source state that is not `full`.
@@ -228,6 +228,9 @@ this section.
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
+- `references/github.md` — the GitHub queries this body defers:
+  notifications, review requests, board status and the schema pitfalls;
+  load it when collecting the brief or verifying its counts.
 - `docs/agent-workflow.md` — the standard workflow map this skill plugs
   into.
 - `sks-tldr` — the block format when the brief must survive the session.
