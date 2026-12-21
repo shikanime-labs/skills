@@ -2,7 +2,7 @@
 
 The Hermes implementation of the task surfaces — the execution ledger,
 (b), and the work board, (c). `surfaces.md` is the entry index; the
-generic interface and the degradation rule live in `sks-context`
+generic interface and the degradation rule live in `sks-harness`
 `references/harness.md`.
 
 ## (b) Execution ledger

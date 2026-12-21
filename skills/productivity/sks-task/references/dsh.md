@@ -2,7 +2,7 @@
 
 The dsh implementation of the task surfaces — the execution ledger,
 (b), and the work board, (c). `surfaces.md` is the entry index; the
-generic interface and the degradation rule live in `sks-context`
+generic interface and the degradation rule live in `sks-harness`
 `references/harness.md`.
 
 ## (b) Execution ledger
@@ -43,6 +43,6 @@ generic interface and the degradation rule live in `sks-context`
   plus `timeline_reply` carry the plan, reports, and discussions.
   Parent edges gate the leaves; a leaf closes only when its gate
   passes and the read-back confirms it.
-- Degradation per `sks-context` `references/harness.md`: dsh has no kanban, so
+- Degradation per `sks-harness` `references/harness.md`: dsh has no kanban, so
   the issue plus the ledger carry the work state; a long-running
   objective rides a goal.

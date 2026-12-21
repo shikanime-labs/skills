@@ -23,7 +23,7 @@ metadata:
       - sks-pr
       - sks-land
       - sks-converge
-      - sks-context
+      - sks-harness
 platforms:
   - linux
   - macos
@@ -35,7 +35,7 @@ platforms:
 End-to-end local dev loop for the target org's repos: branching, pushing to
 `origin`, jj bookmark tracking, landing (PR vs direct push). Environment facts
 (org identity, repo paths, toolchain, branch protection, push policy, pre-work
-probes) live in `sks-context` and its org references — read it when
+probes) live in `sks-harness` and its org references — read it when
 operating in any target-org repo. Cloud-pi-native console repo facts live in
 `references/cloud-pi-native.md` — read it when working in the
 cloud-pi-native/console repository. Deep recovery recipes live in
@@ -129,7 +129,7 @@ tool. Create the goal from the driving issue or board entry, never from a
 guess. The objective is the issue's acceptance as a checkable outcome.
 Update the goal only on read-back evidence. Mark it complete only when
 every requirement checks out. Without a goal tool, the execution ledger is
-the record. Probe harness support via `sks-context`.
+the record. Probe harness support via `sks-harness`.
 
 ## Pre-existing defects found mid-unit
 
@@ -144,7 +144,7 @@ pushed PR is a child commit, never a rewrite. Full procedure:
 Push working branches to `origin` — the cloned org repo. The gh remote is
 canonical even when the local path says otherwise (the org remote split).
 Operate at the org's standard repo checkout root (org path layout per
-`sks-context`, org references).
+`sks-harness`, org references).
 
 **Agent mode:** agent gh account holds org membership, pushes to `origin`,
 opens PRs from `origin` branches, commits carry the Automata co-author
@@ -168,7 +168,7 @@ gh pr view <n> -R <org>/<repo> --json headRefOid   # must equal @
 Probe and RECORD each; an unmet requirement is a reported blocker, never a
 silent scope change:
 
-- `sks-context` owns the gh identity and push-right probes
+- `sks-harness` owns the gh identity and push-right probes
 - jj repo: `.jj/` / `jj status` → `jj bookmark track` before push
 - issue exists and is triaged (issue-first) — else `sks-issue` then
   `sks-triage`; an untriaged issue routes there before implementation
@@ -184,7 +184,7 @@ surfaced.
 ## Branch discipline
 
 - Branch off `main`: `fix/<slug>`, `feat/...`. Some repos protect `main`
-  (org examples: `sks-context`) — never commit there; land via
+  (org examples: `sks-harness`) — never commit there; land via
   PR.
 - **Detect protection via RULESETS, not classic branch protection** — the
   classic endpoint 404s on ruleset-backed repos and misleadingly reads as
@@ -420,7 +420,7 @@ worker's own say-so.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first. The
+- `sks-harness` — environment and harness facts, tool choice; read it first. The
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).

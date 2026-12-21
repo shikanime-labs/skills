@@ -1,7 +1,7 @@
 # sks-schedule: Mistral Vibe reference
 
 The Mistral Vibe scheduler mechanics, behind the scheduler surface of
-`sks-context` `references/vibe.md`.
+`sks-harness` `references/vibe.md`.
 
 ## (e) Scheduling
 

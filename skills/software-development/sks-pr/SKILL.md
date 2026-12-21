@@ -17,7 +17,7 @@ metadata:
       - sks-converge
       - sks-pr-ready
       - sks-land
-      - sks-context
+      - sks-harness
 platforms:
   - linux
   - macos
@@ -214,7 +214,7 @@ Always pass `--head` explicitly: without it `gh pr create` can abort with
 on a brand-new branch or a `--repo`-addressed repo gh cannot infer the
 head; pass `--head <branch>` instead of re-pushing.
 
-`sks-context` ships `scripts/push.py`, which runs this sequence for a jj
+`sks-harness` ships `scripts/push.py`, which runs this sequence for a jj
 workspace under the `gh` account that `--push-as` names.
 
 PRs assign no reviewer at opening: the repo's CODEOWNERS auto-requests
@@ -396,7 +396,7 @@ required-checks-vs-runner-queue diagnosis.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it first. The
+- `sks-harness` — environment and harness facts, tool choice; read it first. The
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).

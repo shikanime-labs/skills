@@ -2,7 +2,7 @@
 
 Triage-family conventions: defaults and per-surface field rules live
 in `references/triage.md` (this skill owns them); scope,
-artifact language, and working doctrine live in `sks-context`
+artifact language, and working doctrine live in `sks-harness`
 `references/org-scope.md`.
 
 Default assignee on every new issue and PR: `yorha-operator`,

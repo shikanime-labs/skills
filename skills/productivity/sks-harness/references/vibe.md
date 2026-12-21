@@ -135,10 +135,10 @@ only at startup, so restart the app for those.
 
 ### Migration from sks-vibe
 
-The former `sks-vibe` skill was folded into `sks-context`; its directory no
+The former `sks-vibe` skill was folded into `sks-harness`; its directory no
 longer ships in this catalog. When installing or resyncing, remove any
 pre-existing copy from both user-global Vibe skill dirs so the old
-instructions do not linger next to `sks-context`:
+instructions do not linger next to `sks-harness`:
 
 ```bash
 rm -rf ~/.vibe/skills/sks-vibe ~/.agents/skills/sks-vibe
@@ -315,9 +315,9 @@ plugins; authoring one is the `create-plugin` domain.
 ## Verification
 
 ```bash
-# frontmatter name equals the directory sks-context, description under 200 chars
+# frontmatter name equals the directory sks-harness, description under 200 chars
 # the / menu shows the skill with a user scope prefix in CLI or Desktop
 # config parses:
 # python3 -c 'import tomllib; tomllib.load(open("~/.vibe/config.toml", "rb"))'
-# registered: grep -c sks-context README.md skills.json package.json
+# registered: grep -c sks-harness README.md skills.json package.json
 ```

@@ -16,7 +16,7 @@
         "Queue doctrine: prove a drop from 'materialized data' with 'grep -c' — only zero is a drop",
         "Landing gates: a bot thread can read a 'stale snapshot' — resolve on evidence, not on the finding's badge",
         "Landing gates: resolving a review thread takes the GraphQL node id 'PRRT_'",
-        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
+        "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "Body discharges the acceptance ledger from 'deployed-host evidence' with the comment before the merge",
         "Body: 'Reopen bare' and post the rationale as a separate comment",
         "Body: read the timeline events and the queue entry live before pushing or re-arming",

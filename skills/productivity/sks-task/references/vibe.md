@@ -2,7 +2,7 @@
 
 The Mistral Vibe implementation of the task surfaces — the execution
 ledger, (b), and the work board, (c). `surfaces.md` is the entry index;
-the generic interface and the degradation rule live in `sks-context`
+the generic interface and the degradation rule live in `sks-harness`
 `references/harness.md`.
 
 ## (b) Execution ledger
@@ -17,5 +17,5 @@ record; status prose only reports outcomes.
 
 Vibe has no board primitive — no kanban, goals, or team store. Sessions
 under `~/.vibe/logs/session/` and the session list are the closest
-registry of live work. Degradation per `sks-context` `references/harness.md`:
+registry of live work. Degradation per `sks-harness` `references/harness.md`:
 the issue plus the ledger carry the work state; record the no-op.

@@ -6,7 +6,7 @@
       "files": [],
       "prompt": "Open an issue in our studio's async library repo for the flaky retry loop, with clear acceptance criteria and no root-cause dumping in the body.",
       "assertions": [
-        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
+        "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "Body: 'gh issue create' prints the URL with no json flag; parse the number from the URL",
         "Body: the issue type is a GraphQL write 'updateIssueIssueType(input:{issueId, issueTypeId})'",
         "Frontmatter parses as valid YAML.",

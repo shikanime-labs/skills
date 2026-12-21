@@ -16,7 +16,7 @@
         "Pitfalls: the stash line diff is 'wrap-sensitive' — a miss whose '8-word windows' all appear in the landed text is a rewrap, not a loss",
         "Pitfalls: a failed '--force' install leaves a half-provisioned profile shell",
         "Pitfalls: 'git stash push' before detaching to 'origin/main'",
-        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
+        "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-selfupdate'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",

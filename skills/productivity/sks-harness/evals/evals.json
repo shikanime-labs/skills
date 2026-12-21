@@ -10,7 +10,7 @@
         "Body: read 'references/hermes.md', 'references/vibe.md' as the harness mapping file",
         "Body: cross-check every remaining hit against the merged PR that claims to have removed it",
         "Body: fetch first and 'git grep -n' against 'origin/main' before declaring any reference remaining",
-        "YAML frontmatter parses and 'name' equals 'sks-context'",
+        "YAML frontmatter parses and 'name' equals 'sks-harness'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body states the discussion, issue, issue comments, PR lifecycle",
@@ -27,7 +27,7 @@
       "files": [],
       "prompt": "Which skill isolates a unit and which one lands PRs in this workflow family?",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-context'",
+        "YAML frontmatter parses and 'name' equals 'sks-harness'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Body contains at least one '##' heading",
         "'the family table routes it'",
@@ -41,7 +41,7 @@
       "files": [],
       "prompt": "Resolve the jj conflicts blocking this repo after the tree move.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-context'",
+        "YAML frontmatter parses and 'name' equals 'sks-harness'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter description names 'the ecosystem map'",
         "Family table routes PRs to 'sks-pr'"
@@ -297,5 +297,5 @@
       ]
     }
   ],
-  "skill_name": "sks-context"
+  "skill_name": "sks-harness"
 }

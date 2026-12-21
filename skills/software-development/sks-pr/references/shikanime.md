@@ -27,4 +27,4 @@
   repo.
 - The `gh stack` extension is removed in the org; plain `gh pr` for stacking
   and landing alike.
-- Working doctrine: see `sks-context` `references/org-scope.md`.
+- Working doctrine: see `sks-harness` `references/org-scope.md`.
