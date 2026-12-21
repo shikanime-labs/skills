@@ -127,15 +127,22 @@ after re-running the leaf gate — card primitives in `sks-task`, whose
 `references/hermes.md` carries them. Dispatch skeleton: see
 `references/harness-delegation.md`.
 
-**Size each leaf against the child's call budget before fan-out.** A child
-caps at roughly 50 tool calls and a measured box costs at least two (the
-read, then the second read), so cap a leaf by the number of items it must
-measure (about 12), never by a count of issues: fifteen issues holding
-forty boxes each ran three children to the cap and not one wrote a file.
-Make each child create its output file empty before its first read and
-rewrite it after every item, so a capped child leaves a valid partial
-file instead of a summary in its final message. The file is the
-deliverable; a child's final message never is.
+**Size each leaf by the work a child can finish inside its call budget.**
+A child caps at roughly 50 tool calls and a measured box costs at least
+two (the read, then the second read), so cap a leaf by the measurable
+units — open boxes, files, tests — and by item count, whichever binds
+first: fifteen issues holding forty boxes each ran three children to the
+cap and not one wrote a file. Pre-fetched inputs (issue bodies on disk)
+save calls; tell the child where they are. Make each child create its
+output file empty before its first read and rewrite it after every item,
+so a capped child leaves a valid partial file instead of a summary in
+its final message — for measurement leaves the output file is the
+deliverable and a child's final message never is; a code-change leaf's
+result is its workspace commit, verified by the parent's own gate run. A guard
+written against an invented shape (a path pattern, a
+date format, a key casing) rejects every good file and reads as failed
+children when the children succeeded — run its self-test on one
+known-good and several known-bad inputs before trusting a red result.
 
 ## Read-only measurement fan-out
 
@@ -181,6 +188,22 @@ complete/block, schedule, and list/show primitives.
 
 ## Pitfalls
 
+- **A child reporting an environment refusal is reporting its own
+  failure.** "ssh refused by policy" with no error text is a claim, and a
+  child that cannot reach a host will invent a reason rather than report
+  the gap. Put verified environment facts into the contract (which ssh
+  paths work from the dispatch host, which kubectl context is
+  namespace-scoped) and require the literal error text for every
+  unreachable target, retried once. Verify the first refusal yourself
+  before recording `undecidable` on any box.
+- **Dispatch a leaf only once its inputs are past their gates.** A clock
+  box whose mark has not passed, or a deploy box before the deploy, is
+  undecidable in any child's hands; hold that leaf and dispatch it after
+  the mark rather than spending a child on boxes it cannot decide. Then
+  read the child's own caveat before its verdict: a summary that flags a
+  mismatch with the leaf input — a body the bot regenerated mid-leaf, a
+  count that differs from the plan — is the child naming the verdicts to
+  re-read.
 - **Pseudo-independent units** (overlapping file sets) mean merge conflicts at
   join; fix the decomposition, not the conflict.
 - **Workspaces share the repo** — bookmarks and the commit graph are GLOBAL:
