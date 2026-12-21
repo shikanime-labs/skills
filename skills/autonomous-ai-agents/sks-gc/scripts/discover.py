@@ -25,7 +25,6 @@ def discover(repo_dir: str) -> None:
     if not (repo / ".jj").exists():
         raise SystemExit(f"Error: {repo} has no .jj/ — run from a jj repo root.")
 
-    # protected names: trunk + any bookmark with an open PR
     open_prs = {
         p["headRefName"]
         for p in json.loads(

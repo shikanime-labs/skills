@@ -103,7 +103,7 @@ def find_repo(start: Path | None = None) -> Path | None:
         if candidate is not None and candidate.exists():
             return candidate.parent
         for probe in root.rglob(".jj"):
-            return probe.parent.parent  # skip the `.jj` dir's parent
+            return probe.parent.parent
     return None
 
 
@@ -120,9 +120,6 @@ def _find_repo(path: Path | None) -> Path:
         if found is not None:
             return found
     raise StepError(["jj"], 127, "", f"no jj checkout found near {path or 'cwd'}")
-
-
-# --- isolated-workspace open -----------------------------------------------
 
 
 def snapshot_wip(wip_files: list[Path], dest: Path = WIP_DEST) -> list[Path]:
@@ -166,9 +163,6 @@ def open_isolation_workspace(
     return workspace
 
 
-# --- bookmark + push -------------------------------------------------------
-
-
 def create_bookmark(branch: str) -> subprocess.CompletedProcess[str]:
     """``jj bookmark create <branch> -r @`` — brand-new branch FIRST."""
     return run(["jj", "bookmark", "create", branch, "-r", "@"])
@@ -188,9 +182,6 @@ def push_branch(
     """``jj git push --remote origin -b <branch>`` — no force; pushes the
     bookmark ref sideways."""
     return run(["jj", "git", "push", "--remote", remote, "-b", branch])
-
-
-# --- post-push verification (DONE IS PROVEN, NOT ASSERTED) -------------------
 
 
 @dataclass
@@ -289,9 +280,6 @@ def verify_push(org: str, repo: str, branch: str) -> PushVerification:
     return v
 
 
-# --- jj recovery (immutable bookmark) --------------------------------------
-
-
 def rebuild_immutable_bookmark(
     branch: str, main_rev: str = "main@origin"
 ) -> subprocess.CompletedProcess[str]:
@@ -305,9 +293,6 @@ def rebuild_immutable_bookmark(
         ["jj", "restore", "--from", main_rev, "--to", "@", branch],
         cwd=_find_repo(Path(".")),
     )
-
-
-# --- gh assumption-validation gates ----------------------------------------
 
 
 def probe_gh_identity() -> str:
@@ -341,9 +326,6 @@ def probe_push_rights(org: str, repo: str) -> bool:
     if val == "false":
         raise StepError(r.cmd, 1, r.stdout, f"no push right on {org}/{repo}")
     return True
-
-
-# --- CLI -------------------------------------------------------------------
 
 
 def _build_parser() -> argparse.ArgumentParser:

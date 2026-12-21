@@ -103,7 +103,6 @@ def backend_service(backend):
 
 
 def route_service_index(routes, aiservices, backends, services):
-    # (ns, name) -> resolved in-cluster service (ns, normalized name) or None
     resolved = {}
     for backend in backends.get("items", []):
         meta = backend.get("metadata", {})
@@ -122,7 +121,7 @@ def route_service_index(routes, aiservices, backends, services):
         (m.get("namespace", ""), normalize_service(m.get("name", "")))
         for m in services.get("items", [])
     }
-    index = {}  # (svc_ns, svc_name) -> list of (route_ns, route_name, models)
+    index = {}
     for route in routes.get("items", []):
         meta = route.get("metadata", {})
         ns = meta.get("namespace", "")
