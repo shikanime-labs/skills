@@ -2,7 +2,7 @@
 name: sks-converge
 description:
   "Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing."
-version: 0.7.0
+version: 0.8.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -33,8 +33,8 @@ Bring a jj repo of the target org back to pushable after its tree moves:
 **restack** the stack onto the moved trunk, then resolve the two states that
 block it — **conflicted revisions** and **divergent changes**. Reusable
 standalone — any skill may call this loop directly, with or without the
-restack. Exit condition: `conflicts()` and `divergent()` empty and bookmarks
-unconflicted.
+restack. Exit condition: `conflicts()` and `divergent()` empty, bookmarks
+unconflicted, and every open review thread on the PR resolved.
 
 For org specifics, read `references/shikanime.md` when operating in
 shikanime repos.
@@ -52,6 +52,9 @@ shikanime repos.
   `Error: Bookmark <name> is conflicted` — come here before improvising.
 - Another checkout rewrote a commit you also rewrote (stacked agents, two
   machines).
+- The branch backs an open PR: "converge the PR" runs the jj plane above
+  plus Procedure C — every open review thread resolved before the handoff
+  to `sks-land`.
 
 ## Prerequisites
 
@@ -123,10 +126,11 @@ trunk move relocated a directory, resolved conflicts or not.
    onto trunk. Rebase auto-moves bookmarks; confirm with `jj bookmark list`
    after. Completion: no "skipped" lines for your revs.
 
-3. Converge. Continue with Procedure A, then B. Resolve bottom-up so each
-   fix's parent stays stable — the oldest conflicted revision first. Procedure
-   A ends with `@` restored, so every later edit below lands in the stack
-   revision it targets, never in a new working-copy child.
+3. Converge. Continue with Procedure A, then B, then C when the bookmark
+   backs an open PR. Resolve bottom-up so each fix's parent stays stable —
+   the oldest conflicted revision first. Procedure A ends with `@`
+   restored, so every later edit below lands in the stack revision it
+   targets, never in a new working-copy child.
 
 4. Sweep the old layout when the trunk move relocated a directory your PR
    also touches. Unconditional on conflicts: trunk commits that ADD files
@@ -244,6 +248,40 @@ trunk move relocated a directory, resolved conflicts or not.
    jj bookmark list                       # no (conflicted), no name??
    ```
 
+## Procedure C — open review threads on the PR
+
+Runs when the converged bookmark backs an open PR: Procedures 0, A, and B
+made the branch pushable, this procedure makes the PR reconciled. The
+reconciliation buckets and gate detail live in `references/pr-resolve.md`
+Gate 4, the thread enumeration and resolve commands live in
+`references/resolve.md`, and the bot-comment evaluation in
+`references/coderabbit.md`.
+
+1. Enumerate every unresolved review thread on the PR. Issue-level and
+   PR-level comments do not gate — only inline threads count. Completion:
+   every thread with `isResolved: false` listed with author, path, and
+   first comment.
+
+2. Verify each point against the current head before writing any fix — a
+   review is a snapshot of a past head, and post-review commits often
+   already deliver the point. Completion: every thread classified as
+   covered by the head tree or still open.
+
+3. Reconcile per the Gate 4 buckets. Covered threads resolve with an
+   evidence comment citing the exact diff lines or command output; still
+   open pertinent threads get fixed in the PR workspace, pushed, then
+   resolved; not-pertinent threads post one rationale comment before
+   resolving — never resolve silently. A fix with no stated root cause
+   routes to `sks-investigate` instead of resolving as done.
+
+4. Re-request the reviewer on the new head — remove then re-add the review
+   request. Resolving threads does not clear `CHANGES_REQUESTED`; that
+   state comes from submitted reviews, not thread state.
+
+5. Read back: every thread `isResolved: true`, approval re-verified on the
+   current `headRefOid`. Landing stays with `sks-land` — this procedure
+   reconciles, it never merges.
+
 ## Push gate (all procedures)
 
 ```bash
@@ -261,13 +299,19 @@ repos for the exact flags; the host re-signs server-side on squash-merge.
 After a successful push, run `sks-gc`: restacking rewrites commits, so the
 old revs turn up empty (`jj log -r 'empty()'`) and any isolation workspace
 whose unit is finished is now stale. Dry-run first, then forget the finished
-artifacts.
+artifacts. When the pushed bookmark backs an open PR, convergence is not
+done until Procedure C has reconciled its review threads — report only
+after both planes pass the read-back.
 
 ## Pitfalls
 
 - **Push rejects conflicts.** `Won't push commit ... since it has conflicts`
   and `Bookmark <name> is conflicted` are the gate doing its job — converge
   more; resolve, never bypass, never force-push a stack branch.
+- **Pushable is not reconciled.** A green push with open review threads is
+  half a convergence: when the bookmark backs a PR, Procedure C still owes
+  every open thread an evidence comment and a resolve before the run
+  reports.
 - **Stale trunk.** Restacking without `jj git fetch` rebases onto old
   `main@origin` — wasted resolution work.
 - **Clean `conflicts()` ≠ correct tree.** Descendant patches replayed
@@ -331,6 +375,8 @@ jj log -r 'divergent()' --no-graph   # empty
 jj status                            # @ restored, no stray M files
 jj bookmark list # bookmarks on the rewritten revs, unconflicted
 jj git push --remote origin -b <branch>      # accepted, no conflict rejection
+# PR plane, when the branch backs an open PR: enumeration query in
+# references/resolve.md — every thread must read back isResolved: true
 ```
 
 After a multi-commit restack, audit the final tree, not just the conflict
@@ -357,8 +403,9 @@ content of any file.
 - `sks-land` — rewritten stack PRs land there; never force-push stack
   branches.
 - `references/pr-resolve.md` — the GitHub plane (review threads, DoD
-  ledger, red required checks, approvals): Gate 1 routes there and its
-  Gate 3 drives this convergence loop back onto the PR.
+  ledger, red required checks, approvals): Procedure C runs its Gate 4
+  thread loop, Gate 1 routes here, and Gate 3 drives this loop back onto
+  the PR.
 - `sks-dev` — landing gates; never force-push stack branches.
 - `sks-split` — carve the stack into units before resolving when one commit
   mixes them.

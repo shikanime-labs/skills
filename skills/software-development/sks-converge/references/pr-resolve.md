@@ -5,10 +5,11 @@ reconciliation: resolve review conversations (incl. CodeRabbit), check
 the linked issue DoD ledger, converge red required checks, reconcile
 conflicts before merge. **Never lands the PR** — landing is `sks-land`.
 
-Division of labor: this reference owns the GitHub plane (threads, ledger,
-CI, approvals); the parent `SKILL.md` owns the jj plane (restack,
-conflicted revisions, divergent twins). Gate 1 routes between them, and
-the merge-queue pre-check runs from the parent's isolated workspace.
+Division of labor: this reference owns the GitHub plane detail (threads,
+ledger, CI, approvals); the parent `SKILL.md` owns the jj plane (restack,
+conflicted revisions, divergent twins) and drives this plane from its
+Procedure C. Gate 1 routes between them, and the merge-queue pre-check
+runs from the parent's isolated workspace.
 
 - Thread/CI GraphQL mechanics: `resolve.md`.
 - CodeRabbit evaluation rules: `coderabbit.md`.
