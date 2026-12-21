@@ -149,6 +149,24 @@
         "references/shikanime.md: resolve by script, never by hand-editing markers; widen the regex, do not drop the assertion",
         "references/shikanime.md: while the file sits `UU` never `git add` it: a stray add stages the still-conflicted file; undo with `git reset`"
       ]
+    },
+    {
+      "id": "merge-queue-follower-and-stale-bump",
+      "expected_output": "Filters merge_group runs on head_branch pr-\u003cM\u003e- because the newest run can be the follower's; reads the queue entries in order before judging pace and confirms the follower does not share files; reads compare/\u003cpinned\u003e...main on the upstream at status time and classifies a landing there as a finding — a follow-up bump, urgent only when the consumer still reads the changed file — dequeueing only for a conflict.",
+      "files": [],
+      "prompt": "My PR is in the merge queue behind another entry and the newest merge_group run in the repo is red; the bump PR has also been waiting an hour while its upstream may have moved. Is my build failing, and should I dequeue and re-cut?",
+      "assertions": [
+        "references/shikanime.md: match 'head_branch' against 'pr-\u003cM\u003e-'",
+        "references/shikanime.md: the newest run in the repo, which with two entries queued, is the follower's build, not yours",
+        "references/shikanime.md: 'A second PR queued behind yours is not a stall.'",
+        "references/shikanime.md: the two land as back-to-back squashes, not one group merge",
+        "references/shikanime.md: read the entries in order before judging pace, and confirm the follower does not collide with your files",
+        "references/shikanime.md: 'entries(first: 10){'",
+        "references/shikanime.md: 'A bump PR can go stale behind its upstream while it waits'",
+        "references/shikanime.md: read 'compare/\u003cpinned\u003e...main' on the upstream repo at status time, not only at cut time",
+        "references/shikanime.md: 'Dequeue only' 'for a conflict' — it costs the position and the pinned approval",
+        "references/shikanime.md: 'ahead_by' is read again, never carried"
+      ]
     }
   ],
   "skill_name": "sks-land"

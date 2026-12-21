@@ -158,6 +158,22 @@
         "toolchain-pitfalls.md: refuses on terminal escape sequences unless you pass `--allow-escape-sequences`, and exits 1 writing nothing",
         "toolchain-pitfalls.md: check the exit code and `wc -c` of every log BEFORE trusting a count derived from it; re-fetch with the flag when a log reads empty for a job that ran"
       ]
+    },
+    {
+      "id": "timed-out-without-completed-and-parked-prep",
+      "expected_output": "Reads the timed-out card's comments before waiting on the retry, spot-checks the completion claims against live state and runs kanban_complete itself when the work is done, instead of letting the retry redo it; and while parked pre-runs every rootless step, snapshots the files the gated command overwrites, attaches a runbook whose Step 1 is the gated command plus a fallback, and blocks with the one-line ask.",
+      "files": [],
+      "prompt": "A card shows a timed_out outcome with no completed event before it and the retry is already queued; separately a card must park for an operator-gated install command. Handle both.",
+      "assertions": [
+        "references/board-pitfalls.md: a timed_out notice 'arriving with no prior' a completed event can still be none",
+        "references/board-pitfalls.md: read the card's comments before waiting on the retry",
+        "references/board-pitfalls.md: died on its iteration budget before its own 'kanban_complete' leaves the completion record in the comments",
+        "references/board-pitfalls.md: spot-checks the claims against live state and runs 'kanban_complete' itself, instead of letting the retry redo finished",
+        "references/board-pitfalls.md: 'pre-run every rootless step'",
+        "references/board-pitfalls.md: snapshot the files the gated action overwrites without backup",
+        "references/board-pitfalls.md: attach a runbook whose Step 1 is the one gated command plus a fallback path",
+        "references/board-pitfalls.md: the operator's action becomes one paste and the retry starts from evidence"
+      ]
     }
   ],
   "skill_name": "sks-iterate"
