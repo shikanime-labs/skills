@@ -26,7 +26,7 @@ keeps its `sks-*`/`cpn-*` name and org specifics stay in per-skill
   board loops, reporting, context, docs, gists
 - `skills/autonomous-ai-agents/` — agent orchestration and substrate
   (fan-out, swarm, curation, identity switching, sandbox)
-- `tests/` — pytest suite for the skills' `scripts/`; run `uv run pytest`
+- `tests/` — pytest suite for the skills' `scripts/`; run `uv run --locked pytest`
 - `README.md` — Installation and usage documentation
 
 ## Workflow
