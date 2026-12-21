@@ -3,8 +3,6 @@ name = "shikanime-skills"
 version = "0.0.0"
 requires-python = ">=3.12"
 
-# Python tools are tracked as exact pins here and locked in uv.lock; the
-# interpreter comes from uv (.python-version). Bump deliberately.
 [dependency-groups]
 dev = ["pytest==9.2.0", "ruff==0.17.8", "ty==1.4.0"]
 
@@ -19,9 +17,7 @@ extend-exclude = ["**/*.md"]
 select = ["E", "F", "I", "UP", "ANN", "S", "B", "C4", "SIM", "RUF", "BLE"]
 
 [tool.ruff.lint.per-file-ignores]
-# nix-shell dependency shebangs are line 2 by necessity
 "skills/*/*/scripts/*.py" = ["EXE005"]
-# skill scripts keep the repo baseline
 "skills/**" = [
   "ANN",
   "S",
@@ -35,7 +31,6 @@ select = ["E", "F", "I", "UP", "ANN", "S", "B", "C4", "SIM", "RUF", "BLE"]
   "E501",
   "E741",
 ]
-# tests trade annotations and strict style for readability
 "tests/**" = ["ANN", "S101", "S603", "RUF005", "E501"]
 
 [tool.ty.src]
