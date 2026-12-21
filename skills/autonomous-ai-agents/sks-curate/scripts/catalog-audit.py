@@ -44,7 +44,6 @@ def frontmatter(text):
 
 skill_md_files = sorted(ROOT.glob("skills/*/*/SKILL.md"))
 
-# relpath (e.g. references/x.md) -> owning skill dirs, across the whole tree
 index = {}
 for skill_md in skill_md_files:
     d = skill_md.parent
@@ -83,7 +82,6 @@ for skill_md in skill_md_files:
         if owners:
             notes.append(f"cross-skill reference {rf} -> {'; '.join(owners)}")
         else:
-            # can still be a quoted progressive-disclosure example; classify by hand
             issues.append(f"referenced file missing: {rf}")
     evals = [p for p in sorted(d.rglob("*.json")) if "evals" in str(p.relative_to(d))]
     if not evals:

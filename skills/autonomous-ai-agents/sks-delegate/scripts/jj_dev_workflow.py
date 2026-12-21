@@ -42,8 +42,6 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-# Repos live at these roots (per sks-delegate/references/shikanime.md and the
-# sks-dev/references/shikanime.md facts). Order matters: check them in turn.
 REPO_ROOTS = (
     Path.home() / "Source/Repos/github.com/shikanime-labs",
     Path.home() / "Source/Repos/github.com/shikanime-studio",
@@ -103,7 +101,7 @@ def find_repo(start: Path | None = None) -> Path | None:
         if candidate is not None and candidate.exists():
             return candidate.parent
         for probe in root.rglob(".jj"):
-            return probe.parent.parent  # skip the `.jj` dir's parent
+            return probe.parent.parent
     return None
 
 
@@ -122,7 +120,6 @@ def _find_repo(path: Path | None) -> Path:
     raise StepError(["jj"], 127, "", f"no jj checkout found near {path or 'cwd'}")
 
 
-# --- isolated-workspace open -----------------------------------------------
 
 
 def snapshot_wip(wip_files: list[Path], dest: Path = WIP_DEST) -> list[Path]:
@@ -166,7 +163,6 @@ def open_isolation_workspace(
     return workspace
 
 
-# --- bookmark + push -------------------------------------------------------
 
 
 def create_bookmark(branch: str) -> subprocess.CompletedProcess[str]:
@@ -190,7 +186,6 @@ def push_branch(
     return run(["jj", "git", "push", "--remote", remote, "-b", branch])
 
 
-# --- post-push verification (DONE IS PROVEN, NOT ASSERTED) -------------------
 
 
 @dataclass
@@ -289,7 +284,6 @@ def verify_push(org: str, repo: str, branch: str) -> PushVerification:
     return v
 
 
-# --- jj recovery (immutable bookmark) --------------------------------------
 
 
 def rebuild_immutable_bookmark(
@@ -307,7 +301,6 @@ def rebuild_immutable_bookmark(
     )
 
 
-# --- gh assumption-validation gates ----------------------------------------
 
 
 def probe_gh_identity() -> str:
@@ -343,7 +336,6 @@ def probe_push_rights(org: str, repo: str) -> bool:
     return True
 
 
-# --- CLI -------------------------------------------------------------------
 
 
 def _build_parser() -> argparse.ArgumentParser:

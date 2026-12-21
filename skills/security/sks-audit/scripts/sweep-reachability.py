@@ -91,7 +91,7 @@ def resolve(hostname):
 def probe_https(hostname):
     context = (
         ssl._create_unverified_context()
-    )  # probe parity with curl -k; reachability only
+    )
     request = urllib.request.Request(f"https://{hostname}/", method="GET")
     try:
         with urllib.request.urlopen(
