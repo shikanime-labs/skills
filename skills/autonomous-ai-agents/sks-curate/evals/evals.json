@@ -24,7 +24,8 @@
         "Body distinguishes 'invariant' and 'domain' edit axes",
         "Body requires assertions 'FIRST' derived from the old body",
         "Body keeps safety and gate steps during compression",
-        "Body requires a multi-edit script to start with `set -e` and to anchor each insert on one physical line the formatter cannot rewrap, asserting exactly one match"
+        "Body requires a multi-edit script to start with `set -e` and to anchor each insert on one physical line the formatter cannot rewrap, asserting exactly one match",
+        "Body: `git status --porcelain` in the mirror must stay empty between resyncs"
       ]
     },
     {
