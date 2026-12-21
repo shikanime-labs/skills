@@ -48,8 +48,8 @@ Track the cut in the execution ledger: one entry per procedure step, marked
 complete only when the step's verification has run and read back (the green
 gate, the tag signature, the body-length readback), and marked skipped with a
 reason when a step does not apply — the ledger is the execution record; status
-prose only reports outcomes. Read `sks-context` for the ledger toolset of the
-harness in use. `sks-task` routes the task notion.
+prose only reports outcomes. Read `sks-task` for the ledger toolset of the
+harness in use.
 
 ### 1. Gate: green main at the remote tip
 
@@ -189,10 +189,10 @@ both manifests read the released version on main.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it
-  first. The mapping file `sks-context` routes to for the harness in
-  use carries the concrete primitives (execution ledger, board,
-  delegation, scheduler, operator surface).
+- `sks-context` — environment and harness facts, tool choice; read it first. The
+  mapping table in its `references/harness.md` names, per surface, the skill
+  that carries the concrete primitives (execution ledger, board, delegation,
+  scheduler, operator surface).
 - `sks-milestone` — the release plane this cut closes out.
 - `sks-land` — landing the version-bump commit.
 - `sks-edit` SKILL.md — notes prose and tooling discipline.

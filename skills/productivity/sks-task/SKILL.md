@@ -4,7 +4,7 @@ description:
   "Use when a task, todo, timeline, kanban card, or GitHub tasklist needs a
   home or a runner: classify it by lifetime and audience, then route it to
   the surface and skill that owns it."
-version: 0.1.0
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -40,12 +40,12 @@ This catalog's router for the task axis, in the `sks-edit` mold: the
 body carries the index, the doctrine lives at the owners. The selection
 rule — a task notion routes to a surface by its lifetime and audience,
 never by the harness's word for it — is `sks-context`
-`references/harness.md`. This skill names the runner; the per-harness
-locator is `references/surfaces.md`.
+`references/harness.md`. This skill names the runner; `references/surfaces.md`
+is the entry index over the per-harness implementation files beside it.
 
 | Task notion | Surface | Runner |
 | --- | --- | --- |
-| Session-scoped personal items | ledger | the current skill; toolset per `sks-context` |
+| Session-scoped personal items | ledger | the current skill; toolset per `sks-task` `references/` |
 | Work that outlives the session, or feeds a dispatcher | board | `sks-plan` plans, `sks-project` boards, `sks-iterate` runs |
 | An objective decomposed into dependency-ordered units | GitHub issue tree | `sks-plan` cuts it, `sks-triage` wires it |
 | A tasklist or sub-issue write | GitHub relationships | `sks-triage` |
@@ -54,16 +54,17 @@ locator is `references/surfaces.md`.
 ## Procedure
 
 1. Classify the notion by lifetime and audience per
-   `sks-context` `references/harness.md`; the owner file, section, and
-   primitives for the surface are in `references/surfaces.md`.
+   `sks-context` `references/harness.md`; the implementation file and section
+   for the surface are in `references/surfaces.md`.
 2. Route to the runner above; the runner owns the shape and its
    procedure.
 3. One notion, one surface: never mirror a task into a second surface.
 
 ## Pitfalls
 
-- **A wrapper for the mapping.** The surface mapping has one owner;
-  routing here never restates it.
+- **A wrapper for the selection rule.** The selection rule has one owner,
+  `sks-context`; the body routes and never restates it, and the per-harness
+  implementations live in `references/`.
 - **Mirrored tasks.** The same work in a board card and a goal leaf is
   two ledgers. Pick the surface the lifetime demands and move the
   task, not copy it.
@@ -86,5 +87,5 @@ locator is `references/surfaces.md`.
 Track the routing in the execution ledger: one entry per routed
 notion, marked complete only when the runner accepted it and the
 read-back confirms it, and marked skipped with a reason when the item
-does not apply. Read `sks-context` for the ledger toolset of the
+does not apply. Read this skill's `references/` for the ledger toolset of the
 harness in use.

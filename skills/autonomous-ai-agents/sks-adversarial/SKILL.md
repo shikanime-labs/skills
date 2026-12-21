@@ -60,8 +60,7 @@ Track the run in the execution ledger: one entry per probe (one per trial when
 `sks-async` fans the run out), marked complete only when the promote-or-discard
 verdict is recorded with its evidence, and marked skipped when a probe shape
 does not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-context` for the ledger toolset of the harness in use.
-`sks-task` routes the task notion.
+outcomes. Read `sks-task` for the ledger toolset of the harness in use.
 
 1. Decide the sandbox shape before opening anything:
 
@@ -118,10 +117,10 @@ jj status && jj log -r @ -T 'bookmarks'
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it
-  first. The mapping file `sks-context` routes to for the harness in
-  use carries the concrete primitives (execution ledger, board,
-  delegation, scheduler, operator surface).
+- `sks-context` — environment and harness facts, tool choice; read it first. The
+  mapping table in its `references/harness.md` names, per surface, the skill
+  that carries the concrete primitives (execution ledger, board, delegation,
+  scheduler, operator surface).
 - `sks-delegate` — the single-workspace primitive for one trial.
 - `sks-async` — fan-out; one workspace per trial when trials run in parallel.
 - `sks-investigate` — root-cause discipline; use before isolating a fix.

@@ -74,8 +74,8 @@ before proceeding.
 Track the wave in the execution ledger: one entry per unit in the swarm, marked
 complete only when the unit's gate has re-run in the parent and its board card
 is reconciled, and marked skipped when a unit does not apply — the ledger is the
-execution record; status prose only reports outcomes. Read `sks-context` for the
-ledger toolset of the harness in use. `sks-task` routes the task notion.
+execution record; status prose only reports outcomes. Read `sks-task` for the
+ledger toolset of the harness in use.
 
 1. Enable A2A on every host that will run a unit. Publish the inbound
    Agent Card and register peers (config keys and enablement command per
@@ -86,8 +86,8 @@ ledger toolset of the harness in use. `sks-task` routes the task notion.
 2. Enumerate units with their requirements — capability tag (model/tool/
    permission), target machine, and a rough resource weight (cpu/mem/io). Record
    the list in the linked issue before dispatching. Create one card per unit
-   under a parent swarm card (create primitive in `sks-context`,
-   whose mapping carries it) — see *Board state*.
+   under a parent swarm card (create primitive in `sks-task`, whose reference
+   for the harness in use carries it) — see *Board state*.
 
 3. Probe runner pressure before assigning. Read live load on candidate
    machines; a unit whose weight exceeds a host's headroom must move or wait.
@@ -115,8 +115,8 @@ ledger toolset of the harness in use. `sks-task` routes the task notion.
 6. Reconcile. Collect results, surface a blocked child as a `BLOCKED:`
    report with evidence, and merge only units that passed. On a board, close
    each unit card with the evidence in metadata, or block it with a kind and
-   reason for a structured stall (primitives in `sks-context`,
-   whose mapping carries them). Reclaim idle agents / workspaces with
+   reason for a structured stall (primitives in `sks-task`, whose reference for
+   the harness in use carries them). Reclaim idle agents / workspaces with
    `sks-gc`.
 
 ## Board state
@@ -137,8 +137,8 @@ memory.
 - No board in the harness means fall back to the linked-issue ledger as
   before.
 
-Read `sks-context` for the
-board primitives (create/link, heartbeat, comment, complete/block,
+Read `sks-task` for the board primitives (create/link, heartbeat, comment,
+complete/block,
 schedule, list/show).
 
 ## Pitfalls
@@ -167,9 +167,9 @@ curl --fail --silent --show-error https://<host>:9900/.well-known/agent-card.jso
 
 Validate the Agent Card with the harness A2A discovery tool; plain curl works
 when A2A tooling is unavailable. With a board, read the parent swarm card
-(show primitive in `sks-context`, whose mapping carries it): every
-unit has a child card, and each child ends `done` with evidence metadata or
-`blocked` with a kind — never silently missing.
+(show primitive in `sks-task`, whose reference for the harness in use carries
+it): every unit has a child card, and each child ends `done` with evidence
+metadata or `blocked` with a kind — never silently missing.
 
 ## A2A API
 
@@ -179,10 +179,10 @@ debugging A2A delivery.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it
-  first. The mapping file `sks-context` routes to for the harness in
-  use carries the concrete primitives (execution ledger, board,
-  delegation, scheduler, operator surface).
+- `sks-context` — environment and harness facts, tool choice; read it first. The
+  mapping table in its `references/harness.md` names, per surface, the skill
+  that carries the concrete primitives (execution ledger, board, delegation,
+  scheduler, operator surface).
 - `sks-adversarial` — wrap an uncertain swarm in a disposable sandbox.
 - `sks-async` — in-repo parallel streams when no agent cluster is needed.
 - `sks-investigate` — root-cause discipline before executing a swarm.

@@ -1,13 +1,14 @@
 # Mistral Vibe reference
 
-Read this file when running under Mistral Vibe — the Vibe CLI, Vibe
-Desktop, or editors connected through ACP — or when the user asks
-anything about Vibe itself, even by indirect name ("this tool", "you"):
-how to configure it, where a setting or file lives, or why the agent did
-or did not act. Catalog skill bodies stay harness-neutral and name Vibe
-specifics only through this file. Sections below are tagged with the
-primitive surfaces of `references/harness.md`. Hermes-side operation —
-taps and the `hermes skills` resync — is `sks-selfupdate`, not this file.
+Read this file when running under Mistral Vibe — the Vibe CLI, Vibe Desktop, or
+editors connected through ACP — or when the user asks anything about Vibe
+itself, even by indirect name ("this tool", "you"): how to configure it, where a
+setting or file lives, or why the agent did or did not act. Catalog skill bodies
+stay harness-neutral and name Vibe specifics only through this file. Sections
+below are tagged with the primitive surfaces of `references/harness.md`.
+Hermes-side operation — taps and the `hermes skills` resync — is
+`sks-selfupdate`, not this file. The ledger, board, delegation, and scheduler
+sections each locate the skill that carries that detail.
 
 Mistral Vibe is a coding agent on three surfaces: the Vibe CLI, Vibe
 Desktop, and editors connected through ACP. This file carries the shared
@@ -145,37 +146,19 @@ rm -rf ~/.vibe/skills/sks-vibe ~/.agents/skills/sks-vibe
 
 ## (b) Execution ledger
 
-The ledger is the `todo` tool of the Vibe toolset (`read` / `write`
-actions): one entry per work item, marked complete only when the item's
-gate has passed and the read-back confirms it, and marked skipped with a
-reason when the item does not apply — the ledger is the execution
-record; status prose only reports outcomes.
+Carried in `sks-task` `references/vibe.md`.
 
 ## (c) Work board
 
-Vibe has no board primitive — no kanban, goals, or team store. Sessions
-under `~/.vibe/logs/session/` and the session list are the closest
-registry of live work. Degradation per `references/harness.md`: the
-issue plus the ledger carry the work state; record the no-op.
+Carried in `sks-task` `references/vibe.md`.
 
 ## (d) Delegation and fan-out
 
-- Subagents are spawned through the built-in `agents_spawn` tool: the
-  model-facing `explore` subagent for read-only exploration, plus custom
-  subagents declared as `~/.vibe/agents/<name>.toml` with
-  `agent_type = "subagent"`. A subagent runs inside the parent session,
-  inherits its hooks, and its turns join the parent's trace; the fan-out
-  dies with the session.
-- Desktop additionally exposes sessions as first-class objects (start,
-  message, archive) through the session tools and the Subagents panel.
+Carried in `sks-async` `references/harness-delegation.md`.
 
 ## (e) Scheduling
 
-The `cron` tool of the Vibe toolset (`schedule` / `list` / `cancel`)
-manages recurring prompts per agent: an interval in seconds or a
-five-field cron expression, persisted across resumes. The loop's stable
-id is the idempotency key — re-scheduling with the same id updates instead
-of spawning a twin.
+Carried in `sks-schedule` `references/vibe.md`.
 
 ## (f) CLI and config surface
 

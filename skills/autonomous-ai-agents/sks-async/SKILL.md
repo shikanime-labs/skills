@@ -3,7 +3,7 @@ name: sks-async
 description:
   Use when splitting multi-unit work into parallel, isolated jj workspaces
   (depth-tree fan-out) and landing as independent plain `gh pr` merges.
-version: 0.1.6
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -70,8 +70,8 @@ before proceeding.
 Track the tree in the execution ledger: one entry per child unit in the fan-out,
 marked complete only when the leaf's gate has re-run in the parent and the
 stream is retired, and marked skipped when a unit does not apply — the ledger is
-the execution record; status prose only reports outcomes. Read `sks-context` for
-the ledger toolset of the harness in use. `sks-task` routes the task notion.
+the execution record; status prose only reports outcomes. Read `sks-task` for
+the ledger toolset of the harness in use.
 
 1. Tree before work — decompose vs issue ledger; record tree in plan/`todo`
    with leaf gates fixed BEFORE fan-out (contracts before delegation). With a
@@ -123,10 +123,9 @@ on its next tool result) — use it for contract-bound corrections such as
 an upstream defect found mid-pass; never re-dispatch a finished leaf to
 add scope. With a board, each child works its claimed card (the worker
 receives the harness task pointer) and the parent completes the card only
-after re-running the leaf gate — card primitives in
-`sks-context`, whose mapping file carries them. Dispatch skeleton: see
-`references/harness-delegation.md`, whose dispatch pointer
-routes to `sks-context`'s mapping files.
+after re-running the leaf gate — card primitives in `sks-task`, whose
+`references/hermes.md` carries them. Dispatch skeleton: see
+`references/harness-delegation.md`.
 
 **Size each leaf against the child's call budget before fan-out.** A child
 caps at roughly 50 tool calls and a measured box costs at least two (the
@@ -168,11 +167,11 @@ Mirror the fan-out tree onto the harness work board — the durable live
 state — with one card per leaf and parent/child edges reproducing the tree
 exactly — depth (B needs A) and joins (C needs A AND B). The board is
 durable across restarts; delegation fan-out is process-local, so the tree
-survives a crash only if it lives on the board. When running under the
-card create/link, heartbeat, comment, complete/block, schedule, and
-list/show primitives.
+survives a crash only if it lives on the board. Under the Hermes harness, read
+`sks-task` `references/hermes.md` for the card create/link, heartbeat, comment,
+complete/block, schedule, and list/show primitives.
 
-- Board auto-promotion and dispatcher mechanics: see `sks-context`
+- Board auto-promotion and dispatcher mechanics: see `sks-task`
   `references/hermes.md`.
 - The parent re-verifies each leaf gate before closing its card; a child
   self-report is not proof.
@@ -239,16 +238,16 @@ gh pr list --repo <org>/<repo> --state open          # PRs exist per leaf
 
 DAG matches planned tree; every leaf has a PR linked to its issue; every gate
 has in-workspace evidence. With a board, read each leaf card (show primitive
-in `sks-context`, whose mapping carries it): `done` with evidence
-metadata or `blocked` with a kind — the parent card completes only after
-every leaf gate re-runs in the parent.
+in `sks-task`, whose reference for the harness in use carries it): `done` with
+evidence metadata or `blocked` with a kind — the parent card completes only
+after every leaf gate re-runs in the parent.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it
-  first. The mapping file `sks-context` routes to for the harness in
-  use carries the concrete primitives (execution ledger, board,
-  delegation, scheduler, operator surface).
+- `sks-context` — environment and harness facts, tool choice; read it first. The
+  mapping table in its `references/harness.md` names, per surface, the skill
+  that carries the concrete primitives (execution ledger, board, delegation,
+  scheduler, operator surface).
 - `sks-dev` — parent; run its assumption-validation gate BEFORE
   fan-out.
 - `sks-commit` / `sks-pr` — commit shape (co-author trailer) and PR linkage.

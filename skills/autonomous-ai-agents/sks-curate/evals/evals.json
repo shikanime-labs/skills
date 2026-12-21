@@ -74,7 +74,7 @@
     },
     {
       "id": 6,
-      "expected_output": "Fails the audit for a missing tracker line and prescribes adding the catalog-standard execution-ledger wording (harness toolset in sks-context references/hermes.md).",
+      "expected_output": "Fails the audit for a missing tracker line and prescribes adding the catalog-standard execution-ledger wording (harness toolset in sks-task references/hermes.md).",
       "files": [],
       "prompt": "Audit the curation copy in /tmp/fake-skill: it has frontmatter and a procedure but does the body pass the tracker-line check?",
       "assertions": [

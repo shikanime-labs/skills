@@ -127,7 +127,7 @@
     },
     {
       "id": "hermes-resync",
-      "expected_output": "Hermes-side resync is sks-selfupdate; when running under the Hermes harness, read references/hermes.md for the execution-ledger toolset and board primitives.",
+      "expected_output": "Hermes-side resync is sks-selfupdate; when running under the Hermes harness, read references/hermes.md for the install routes.",
       "files": [],
       "prompt": "How do I resync this catalog into Hermes after pulling main?",
       "assertions": [
@@ -216,14 +216,14 @@
         "'references/harness.md'",
         "Body names the six primitive surfaces in 'references/harness.md'",
         "Body names the primitive surfaces 'skill surface', 'ledger', 'board', 'delegation', 'scheduler', 'operator surface'",
-        "The mapping table routes each primitive to its mapping file",
+        "The mapping table names, per surface, the detail owner",
         "Body read 'references/autoclaw.md' when running under AutoClaw",
         "Body read 'references/dsh.md' when running under dsh (the DeepSeek harness)"
       ]
     },
     {
       "id": "neg-harness-cli",
-      "expected_output": "Near-miss: an application's own board CLI is out of scope - harness board primitives reach a skill body only through the mapping files routed by references/harness.md. It does not fire.",
+      "expected_output": "Near-miss: an application's own board CLI is out of scope - harness board primitives reach a skill body only through the file the mapping table in references/harness.md names. It does not fire.",
       "files": [],
       "prompt": "How do I script creating a card on my project's kanban board from the shell?",
       "assertions": [
@@ -272,15 +272,15 @@
     },
     {
       "id": "dsh-schedule",
-      "expected_output": "Routes scheduling to references/dsh.md: schedule_create takes a name, an instruction, a start time in UTC or an IANA zone, an RFC 5545 repeat rule, and a target that delivers to this_session, new_once, or new; a profile without the Schedule service or a preset without the reminder tools records the no-op.",
+      "expected_output": "Routes scheduling to sks-schedule references/dsh.md: schedule_create takes a name, an instruction, a start time in UTC or an IANA zone, an RFC 5545 repeat rule, and a target that delivers to this_session, new_once, or new; a profile without the Schedule service or a preset without the reminder tools records the no-op.",
       "files": [],
       "prompt": "I'm running under dsh and want a daily 09:00 reminder that opens a fresh conversation each time - how does that map to the harness tools?",
       "assertions": [
         "Body read 'references/dsh.md' when running under dsh (the DeepSeek harness)",
-        "references/dsh.md names 'schedule_create(title, prompt, rrule, target)' and an RFC 5545 repeat rule",
-        "references/dsh.md states the target delivers to 'this_session', 'new_once', or 'new'",
-        "references/dsh.md states schedule_edit pauses, resumes, or deletes one by id while keeping the task id",
-        "references/dsh.md states a profile without the Schedule service or a preset without the reminder tools records the no-op"
+        "sks-schedule references/dsh.md names 'schedule_create(title, prompt, rrule, target)' and an RFC 5545 repeat rule",
+        "sks-schedule references/dsh.md states the target delivers to 'this_session', 'new_once', or 'new'",
+        "sks-schedule references/dsh.md states schedule_edit pauses, resumes, or deletes one by id while keeping the task id",
+        "sks-schedule references/dsh.md states a profile without the Schedule service or a preset without the reminder tools records the no-op"
       ]
     },
     {

@@ -6,11 +6,79 @@ dispatch primitive; resolve it here.
 
 ## Dispatch mapping
 
-The dispatch primitive per harness lives in `sks-context`'s mapping
-files, section (d) Delegation and fan-out — `references/hermes.md`,
-`references/dsh.md`, `references/vibe.md`, `references/autoclaw.md`.
-Claude Code has no mapping file; its dispatch is the Task tool, one
-task per leaf.
+| Harness      | Dispatch primitive                                                                                          |
+| ------------ | ----------------------------------------------------------------------------------------------------------- |
+| Hermes       | `delegate_task(tasks=[…])` — `goal` carries the contract                                                    |
+| DSH          | `subagent` / `subagent_fork` (fresh-context child); `spawn_teammate` + `send_message` for durable teammates |
+| Claude Code  | Task tool subagent, one task per leaf                                                                       |
+| Other        | Any primitive that runs a child agent in its own context and returns a result                               |
+| Mistral Vibe | `agents_spawn`, one child per leaf; custom subagents from `~/.vibe/agents/<name>.toml`                      |
+| AutoClaw     | a named agent spawned from `agents.list[]`, under the fan-out caps                                          |
+
+### Hermes skeleton
+
+```python
+delegate_task(
+    tasks=[
+        {
+            "goal": "Implement <repo>.<unit>: <contract>. Workspace: "
+            "../<repo>.<unit>. Gates: <N>. Commit plain-English + "
+            "'Co-authored-by: Automata <automata@shikanime.studio>'.",
+            "context": "repo <org>/<repo>; rooted at trunk; "
+            "one workspace per unit per sks-async.",
+            "toolsets": ["terminal", "file"],
+        },
+    ]
+)
+```
+
+## Per-harness detail
+
+The (d) section of each `sks-context` mapping file, moved here; the section left
+there is a one-line locator back to this file.
+
+### Hermes
+
+Delegation to child agents uses the `delegate_task` toolset: children are
+in-process — same session, results return to the parent directly, and the
+fan-out dies with the session. The body's delegation-vs-cards rule
+decides which of the two to use.
+
+### Mistral Vibe
+
+- Subagents are spawned through the built-in `agents_spawn` tool: the
+  model-facing `explore` subagent for read-only exploration, plus custom
+  subagents declared as `~/.vibe/agents/<name>.toml` with
+  `agent_type = "subagent"`. A subagent runs inside the parent session,
+  inherits its hooks, and its turns join the parent's trace; the fan-out
+  dies with the session.
+- Desktop additionally exposes sessions as first-class objects (start,
+  message, archive) through the session tools and the Subagents panel.
+
+### AutoClaw
+
+- `agents.list[]` in `openclaw.json` defines named agents, each with its
+  own `workspace` and `model` (observed: `main`, `auto-coder`,
+  `auto-designer`, `auto-legal-global`). Spawning a named agent is the
+  delegation primitive.
+- `agents.list[].subagents.allowAgents` gates who may spawn whom;
+  `agents.defaults.subagents` caps the fan-out: `maxConcurrent = 16`,
+  `maxChildrenPerAgent = 10`, `runTimeoutSeconds = 1200`.
+- Upstream docs: `autoclaw batch tasks.jsonl -y -c 4 --resume` runs swarm
+  tasks in parallel with resume support.
+
+### dsh
+
+- `subagent(description, prompt, name?, provider/model?)` spawns a
+  fresh-context child that returns its result to the parent;
+  `subagent_fork` instead inherits the conversation's completed
+  turns (observed). `workflow` scripts large multi-agent fan-outs.
+  `send_message` steers a running child or continues a finished
+  one; `list_agents` reads the tree (observed).
+- The fan-out dies with the session, like any in-process delegation
+  (observed). Per `sks-async`'s delegation mapping: one
+  fresh-context child per leaf and the goal carries the contract;
+  session records carry each child's `delegationDepth`.
 
 ## Rules that hold everywhere
 

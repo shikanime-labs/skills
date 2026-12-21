@@ -111,8 +111,8 @@ bounce. Shapes: `references/merge-gates.md`,
 Track the landing in the execution ledger: one entry per landing gate, marked
 complete only when the gate's check has passed on the current head and been read
 back, and marked skipped with a reason when the gate does not apply — the ledger
-is the execution record; status prose only reports outcomes. Read `sks-context`
-for the ledger toolset of the harness in use. `sks-task` routes the task notion.
+is the execution record; status prose only reports outcomes. Read `sks-task` for
+the ledger toolset of the harness in use.
 
 ## Merge
 
@@ -395,10 +395,10 @@ repo: the Gate 5 flip, the SonarQube gate, the French post-merge rationale.
 
 ## See also
 
-- `sks-context` — environment and harness facts, tool choice; read it
-  first. The mapping file `sks-context` routes to for the harness in
-  use carries the concrete primitives (execution ledger, board,
-  delegation, scheduler, operator surface).
+- `sks-context` — environment and harness facts, tool choice; read it first. The
+  mapping table in its `references/harness.md` names, per surface, the skill
+  that carries the concrete primitives (execution ledger, board, delegation,
+  scheduler, operator surface).
 - `sks-investigate` — root-cause research before any fix.
 - `sks-commit`, `sks-pr` — the conventions Gate 5 enforces before merge.
 - `sks-pr-ready` — the draft→ready flip that precedes the human approval.

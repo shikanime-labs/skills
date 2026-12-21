@@ -4,7 +4,7 @@ description:
   "Use when working in a target org's repos or operating the agent harness
   (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment
   facts, and harness references."
-version: 0.3.4
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -45,7 +45,8 @@ with each other.
   ("this tool", "you") — how it is configured, where a setting or file
   lives, or why the agent did or did not act.
 - A task needs this catalog installed into the harness, or the harness's
-  operation explained — the matching reference below carries the detail.
+  operation explained — the matching reference below carries or locates the
+  detail.
 
 ## One doctrine
 
@@ -96,8 +97,8 @@ add-on. The three surfaces keep distinct roles:
 A card is created when a unit becomes executable — by `sks-plan` when a
 unit is scheduled, by `sks-iterate` when work is picked up — wired to its
 dependencies and closed only on verified evidence with the harness board
-primitives; `references/harness.md` routes the board surface to the
-mapping file of the harness in use. One card per unit of work: the card
+primitives; `references/harness.md` names the file that implements the board
+surface for the harness in use. One card per unit of work: the card
 references the issue, it never restates it — no duplicate ledgers.
 
 Delegation vs cards: delegated children are in-process — same session,
@@ -175,25 +176,25 @@ Every family skill assumes, without restating:
 Skill bodies stay harness-neutral. The generic primitive interface —
 the six surfaces every harness maps — lives in `references/harness.md`;
 read it whenever a body names a primitive (skill surface, ledger, board,
-delegation, scheduler, operator surface). Each harness's concrete
-mapping loads on demand:
+delegation, scheduler, operator surface). Each harness's mapping file loads on
+demand and carries skill discovery and the operator surface; its other sections
+locate the skill that implements them:
 
-- When running under the Hermes harness, read `references/hermes.md` for
-  the execution-ledger toolset, the board primitives, and the media and
-  screen surface.
+- When running under the Hermes harness, read `references/hermes.md` for skill
+  discovery, the CLI and config surface, and the media and screen surface.
 - When running under Mistral Vibe, read `references/vibe.md` for skill
   discovery, the config and env surface, Desktop-vs-CLI differences,
   plugins, and this catalog's resync routes.
-- When running under AutoClaw, read `references/autoclaw.md` for the
-  skills directory, the goals ledger, the team sessions board, the job
-  scheduler, and the config file surface.
+- When running under AutoClaw, read `references/autoclaw.md` for the skills
+  directory and the config file surface.
 - When running under dsh (the DeepSeek harness), read
-  `references/dsh.md` for the profiles and sessions layout, the ledger
-  toolset, and the plugin surface.
+  `references/dsh.md` for the profiles and sessions layout and the plugin
+  surface.
 
-The mapping table in `references/harness.md` routes each primitive to
-its mapping file. Catalog resync on the Hermes side is `sks-selfupdate`;
-the Vibe-side routes live in `references/vibe.md`.
+The mapping table in `references/harness.md` names, per surface, the detail
+owner: `sks-task` carries the ledger and the board, `sks-async` the delegation
+mapping, `sks-schedule` the scheduler. Catalog resync on the Hermes side is
+`sks-selfupdate`; the Vibe-side routes live in `references/vibe.md`.
 
 ## How the family fits
 
@@ -262,5 +263,5 @@ round, investigation phase, issue, or hypothesis check; one plain entry for a
 single short action), marked complete only when the item's gate has passed and
 the read-back confirms it, and marked skipped with a reason when the item does
 not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `references/harness.md` for the primitive interface; the
-mapping file of the harness in use carries the ledger toolset.
+outcomes. Read `references/harness.md` for the primitive interface; `sks-task`
+carries the ledger toolset of the harness in use.

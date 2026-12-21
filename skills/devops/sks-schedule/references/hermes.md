@@ -4,9 +4,8 @@ Read this file when running `sks-schedule` against the Hermes
 harness: the cron store shape, the `cronjob_manage` mutation rules,
 and the drift pitfalls behind the routed pointers in `SKILL.md` and
 its references. It maps primitive surfaces (e) scheduler and (f)
-operator surface. The generic toolset — CLI summary read-back,
-kanban-first card shape — lives in `sks-context`
-`references/hermes.md`.
+operator surface. The read-back gate and the kanban-first card shape are in this
+file too, under "Read-back and producers".
 
 ## (e) Scheduler
 
@@ -62,6 +61,22 @@ for j in sorted(jobs, key=lambda x: x.get('name') or ''):
   CronJob lives in the cluster. A sweep may cover both, but each
   surface keeps its own tooling and its own unit identity — a kube
   CronJob never reads or writes `jobs.json`.
+
+### Read-back and producers
+
+- `hermes cron list` shows the job summary used as the read-back gate;
+  `hermes cron edit` has no `--toolsets` flag.
+- Cron producers create their card kanban-first; the idempotency key
+  derives from the unit's stable identity so re-sweeps dedupe instead of
+  spawning twins:
+
+```text
+hermes kanban create '<title>' \
+  --body '<id, drift found, one-line fix>' \
+  --assignee default --skill sks-curate --priority 55 \
+  --created-by cron \
+  --idempotency-key 'cron:<job-name>:<unit identity>' --json
+```
 
 ## (f) Operator surface
 
