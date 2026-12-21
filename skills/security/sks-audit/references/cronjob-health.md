@@ -100,3 +100,11 @@ CP-admin vantage (`ssh root@ashira`,
   before the limit trips. The 24h recency window keeps `helm-install-*`
   history jobs from filing forever; longhorn cleanup jobs' retried
   `FailureTarget` pods still exhaust their limit and file.
+
+## State directory
+
+The filing sweeps keep dedup state under one state dir:
+`HERMES_TRIAGE_STATE_DIR` overrides; else `~/.hermes/triage-state`.
+Files: `cronjob-sweep-state.json`, `tls-expiry-sweep-state.json`,
+`remote-write-attribution-sweep-state.json`, and the advisory
+cross-check state file.

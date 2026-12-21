@@ -64,7 +64,7 @@ harness in use.
 
 | Trigger | Topic file |
 | --- | --- |
-| Auditing the cron fleet (`jobs.json` drift, naming, toolsets) | `references/cron-fleet.md` |
+| Auditing the cron fleet (store drift, naming, toolsets) | `references/cron-fleet.md` |
 | A destructive sweep that applies (delete branches, remove jobs) | `references/apply-pattern.md` |
 | A sweep silently reports nothing, or the cron runtime fights the script | `references/sweep-scripting.md` |
 | At-rest sops integrity: plaintext secret-shaped values in `.enc.` files | `references/sops-integrity.md` |
