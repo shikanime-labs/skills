@@ -104,7 +104,7 @@ Never skip triage (ledger unsettled), review, or the draft→ready flip
 Every phase transition also moves the linked issue's planning status —
 `setIssueStatus` with the per-repo status ids from
 `repository.planningStatuses`, read back after the write (mechanism:
-`sks-issue-triage/references/close.md`): `In progress` when work starts,
+`sks-triage/references/issue-close.md`): `In progress` when work starts,
 `In review` when the PR flips ready, and `Done`/`Not planned`/`Duplicate`
 only through the deliberate close. A change whose linked issue status did
 not move is an incomplete change — the issue list must never lag the PR
