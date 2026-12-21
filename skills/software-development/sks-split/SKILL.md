@@ -4,7 +4,7 @@ description:
   "Use when one commit or in-flight stack (jj or plain git) has grown
   multiple responsibilities and must be split into parallel sibling units
   or a parent/child stack, per unit pair by dependency."
-version: 0.2.0
+version: 0.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -129,8 +129,8 @@ already know is single (`sks-delegate`).
    no stack, so landing order is free. Commit per unit with the repo's
    required inline signing/author `-c` flags, push all sibling branches in
    one push, open one draft PR per unit, then close the mixed PR. Siblings
-   land in any order; a native stack lands top-first with `gh stack merge`
-   (`sks-land`). Commit descriptions follow `sks-commit`.
+   land in any order; a native stack lands top-first through `sks-land`.
+   Commit descriptions follow `sks-commit`.
 
 ## Pitfalls
 
@@ -169,8 +169,8 @@ already know is single (`sks-delegate`).
 - **Repurposing the mixed PR as one unit** (operator: "split the PR") keeps
   its issue cross-links and CI history: `git reset --hard origin/main` on
   the mixed branch, apply only that unit's hunks, sign-commit, force-push,
-  then `gh pr edit` the title/body. The other unit gets a fresh branch and
-  PR. When both units touch the same option line, the second PR must rebase
+  then edit the PR title/body. The other unit gets a fresh branch and PR.
+  When both units touch the same option line, the second PR must rebase
   onto main after the first merges.
 - **A trivial correctness fix and a design-level change riding the same
   commit are separate units, and the design unit ships as a DRAFT** — the

@@ -34,6 +34,10 @@ context**; nothing else:
   from a closing PR, read its actual patch, not its title
   (`references/evidence-grounding.md`). `sks-fastlane` consumes the label
   as an eligibility input; its gate is its own.
+  The sweep's mandatory second pass is the **risk audit**: the scan only
+  checks label presence, so bulk-read `/issues?state=open`, filter
+  `labels[] | startswith("risk:")`, and flag items without exactly one
+  tier.
 - **assignee** — if none: the org default assignee
   (`shikanime.md`) when present in the eligible list; else
   `$(gh api user --jq .login)`. Always assign — the role is

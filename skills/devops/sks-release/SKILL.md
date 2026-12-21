@@ -4,7 +4,7 @@ description:
   "Use when cutting a release of the skills catalog: verify green main, bump
   manifest versions, signed tag, published notes, RC pre-release when
   unproven."
-version: 0.1.0
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -55,14 +55,12 @@ harness in use.
 
 ```bash
 jj git fetch
-gh pr list -R <org>/skills --state open --json number -q 'length' \
-  # 0 or accounted for
-gh api repos/<org>/skills/commits/main/check-runs \
-  --jq '.check_runs[] | "\(.name) \(.conclusion)"' # all success
 ```
 
-Red or pending checks stop the cut — a gate doing its job, never `--admin`
-past it.
+Then read the remote tip: zero open PRs (or every one accounted for) and
+every check on `main` concluded success — the two reads live in
+`references/github.md`. Red or pending checks stop the cut — a gate doing
+its job, never an admin bypass past it.
 
 ### 2. Pick the version from the tag range
 
@@ -128,15 +126,11 @@ release notes: highlights up front, themed groups, linked refs):
 <only when something was removed or renamed — else drop the section>
 ```
 
-```bash
-gh release create vX.Y.Z -R <org>/skills \
-  --target main --verify-tag \
-  --title "vX.Y.Z" --notes-file /tmp/notes.md
-gh release view vX.Y.Z -R <org>/skills --json body -q '.body | length'   # > 0
-```
-
-Release body prose rules: see `sks-edit` SKILL.md — write the body to a
-file, never free inline text, and never wrap the text.
+Publish the release from the notes file with the release-create command
+in `references/github.md`, then read the published body's length back
+(the read is in the same file) — greater than 0 is the gate. Release body
+prose rules: see `sks-edit` SKILL.md — write the body to a file, never
+free inline text, and never wrap the text.
 
 ### 6. Milestone close-off
 
@@ -146,30 +140,25 @@ restates its provisioning plane.
 ## RC pre-release
 
 Main ahead of the last tag but validation unproven — cut `vX.Y.Z-rc.N`:
+sign and push the tag with the plain-git commands of step 4, then publish
+it as a pre-release (the create command: `references/github.md`).
 
-```bash
-git tag -s vX.Y.Z-rc.N -m "Release vX.Y.Z-rc.N"
-git push origin vX.Y.Z-rc.N
-gh release create vX.Y.Z-rc.N -R <org>/skills \
-  --target main --verify-tag --prerelease \
-  --title "vX.Y.Z-rc.N" --notes-file /tmp/notes.md
-```
-
-`--prerelease` is not optional: without it the RC hijacks Latest. Iterate N
-per validation round; promote by running the full procedure at the final
-version — a fresh tag and release, never editing the RC into one.
+The pre-release flag is not optional: without it the RC hijacks Latest.
+Iterate N per validation round; promote by running the full procedure at
+the final version — a fresh tag and release, never editing the RC into
+one.
 
 ## Pitfalls
 
-- **Empty release body.** `gh release create` without notes succeeds
+- **Empty release body.** A release created without notes succeeds
   silently — v2.0.0 proves it. The body-length readback in step 5 is the
   gate.
 - **Tag before the version bump lands.** The release then advertises the
   previous version in its own manifests. Order is bump → land → tag.
 - **jj refuses the signed tag push** with `pre_receive` — recover by pushing
   the same tag object from the main checkout with plain git.
-- **An RC without `--prerelease` becomes Latest** and every
-  `skills.sh`/installer consumer pins it. Same failure editing a published
+- **An RC published without the pre-release flag becomes Latest** and
+  every `skills.sh`/installer consumer pins it. Same failure editing a published
   RC's tag — delete the release object first, never move a pushed tag.
 - **Notes from a stale fetch** miss the last landed commits — `jj git fetch`
   (or `git pull`) in step 1 is what makes the range honest.
@@ -178,14 +167,14 @@ version — a fresh tag and release, never editing the RC into one.
 
 ```bash
 git tag -v vX.Y.Z                          # signature verifies
-gh release view vX.Y.Z -R <org>/skills \
-  --json isLatest,body -q '"\(.isLatest) \(.body | length)"'
 python3 -c "import json; assert json.load(open('skills.json'))['version'] \
   == json.load(open('package.json'))['version'] == 'X.Y.Z'"
 ```
 
-Done when: tag verifies signed, release is Latest with a non-empty body, and
-both manifests read the released version on main.
+Read the release back with the command in `references/github.md`.
+
+Done when: tag verifies signed, release is Latest with a non-empty body,
+and both manifests read the released version on main.
 
 ## See also
 

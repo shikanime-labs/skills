@@ -76,7 +76,7 @@
       },
       {
         "name": "sks-dev",
-        "description": "Use when running the local dev loop in a target org's repos: branching in a fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via plain gh pr merge or direct push.",
+        "description": "Use when running the local dev loop in a target org's repos: branching in a fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via a plain PR merge or direct push.",
         "path": "skills/software-development/sks-dev"
       },
       {
@@ -171,7 +171,7 @@
       },
       {
         "name": "sks-pr-ready",
-        "description": "Use when switching an org PR from draft to ready for human review: verify CI green on the pushed head, first review done, triage complete, body reconciled with the diff, then gh pr ready.",
+        "description": "Use when switching an org PR from draft to ready for human review: verify CI green on the pushed head, first review done, triage complete, body reconciled with the diff, then mark the PR ready.",
         "path": "skills/software-development/sks-pr-ready"
       },
       {

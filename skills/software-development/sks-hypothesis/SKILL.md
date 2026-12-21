@@ -4,7 +4,7 @@ description:
   "Use when a goal rests on an unproven belief before any planning: state
   the hypothesis, run the experiment, record the verdict, and hand only
   confirmed outcomes to sks-plan."
-version: 0.1.1
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -70,9 +70,9 @@ a hypothesis decides a belief, not a bug.
    what must hold regardless of the outcome, as a command-decidable
    tasklist; Protocol states the measurement, candidate set, and duration.
    Keep the form's `question` label; triage still runs
-   (`sks-triage`). Read `gh api repos/<org>/<repo>/issue-types` before
-   creation: a repo without an `Experiment` type takes the type its date
-   fields pin to (`Feature`), never a null type.
+   (`sks-triage`). Check the repo's issue types before creation and never
+   open with a null type — the query and the fallback rule live in
+   `references/github.md`.
 3. Run the protocol exactly as recorded — in the `sks-adversarial`
    sandbox when the checks are destructive. Deviating from the protocol
    invalidates the verdict: amend the issue first, then run. Every demand
@@ -110,12 +110,10 @@ a hypothesis decides a belief, not a bug.
 
 ## Verification
 
-```bash
-gh issue view <N> --repo <org>/<repo> --json title,labels,body
-# body carries Hypothesis, Demands, Protocol sections; parent linked
-gh issue view <N> --repo <org>/<repo> --json comments
-# verdict comment present: confirmed or invalidated, evidence cited
-```
+Read the issue and its comments back (the queries live in
+`references/github.md`): body carries Hypothesis, Demands, Protocol
+sections; parent linked; verdict comment present — confirmed or
+invalidated, evidence cited.
 
 Done when the hypothesis issue is triaged and boarded, the protocol ran as
 recorded, and the verdict comment states the outcome with cited evidence

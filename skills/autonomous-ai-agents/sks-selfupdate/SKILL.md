@@ -4,7 +4,7 @@ description:
   "Use when the whole skills catalog needs the curate, land, and resync pass:
   audit every skill, curate the defects, ship one PR, resync local Hermes
   agents."
-version: 0.5.5
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -86,9 +86,10 @@ ledger is the execution record; status prose only reports outcomes. Read
      carrying the whole curated set (one objective, reviewed in one sitting);
      split into stacked PRs only when the change set grows past a comfortable
      review size.
-   - Run `sks-review` before requesting merge, then land per `sks-land`
-     (or `sks-dev` landing rules). Verify the merge:
-     `gh pr view <N> --json state,url`.
+    - Run `sks-review` before requesting merge, then land per `sks-land`
+      (or `sks-dev` landing rules). Verify the merge:
+      read the PR's state back (the read lives in
+      `references/github.md`).
 
 5. Resync to local agents — After the change lands on `main`, pull
    every updated skill into local agents so future sessions load the new body:
@@ -139,8 +140,8 @@ ledger is the execution record; status prose only reports outcomes. Read
 ## Verification
 
 Complete when every in-scope skill or profile is curated (delta reported
-per skill), merged to `main` (`gh pr view <N> --json state` = `MERGED`),
-local agents
+per skill), merged to `main` (the PR state reads `MERGED` — the read lives
+in `references/github.md`), local agents
 load the new bodies (installed-skill list + content check), **and the user has
 explicitly accepted the deployed change** (manual acceptance, step 6). Any
 unmet step is a blocker — say `BLOCKED:` with evidence and recovery, never

@@ -127,7 +127,9 @@ gh api repos/<org>/<repo>/rulesets/<id>  # bypass_actors + PR rule
   than enumerating ruleset bodies — on a base with no merge queue and on a PR
   this run owns. A queue base refuses the same PUT and names no gate, and on a
   PR a sibling lane armed, queued, or already merged the PUT is a landing this
-  run never authorized; there the role is verify-only. A rejected probe on your
+  run never authorized; there the role is verify-only. The sha-guarded
+  `PUT /pulls/<M>/merge` is a write, not a read, so never fire it on a PR
+  someone else is landing. A rejected probe on your
   own open PR costs nothing and leaves the
   PR open. A probe that SUCCEEDS IS the merge — read `merged: true` + sha as
   merge evidence and continue to post-merge. The REST PUT can SUCCEED on the
@@ -213,6 +215,12 @@ cites the human's approval is the verbal lgtm; when the human's latest
 action on the new head is a COMMENTED confirming the fix (not a change
 request), treat the approval as carried forward, note the stale binding in
 the landing report, and let the human's re-approval or merge close the gate.
+
+Gate 3 opens with `gh auth status` before any identity switch, and a
+`maintain`-only bot has no `--admin` path. Pushing after the approval
+lands voids it under `dismiss_stale_reviews_on_push`: the body warns
+against it and directs batching every follow-up commit into one push
+before requesting review.
 
 ## Last-push approval wall — requeue, then re-approve
 

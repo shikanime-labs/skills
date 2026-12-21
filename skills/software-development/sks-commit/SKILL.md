@@ -3,7 +3,7 @@ name: sks-commit
 description:
   "Use when committing in a target-org repo: plain-English imperative titles
   and repo-enforced hooks such as gitlint or DCO win."
-version: 0.5.8
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -65,9 +65,9 @@ shape:
   trailer ALWAYS, by default:
   `Co-authored-by: Automata <automata@shikanime.studio>` — the agent's
   cross-org identity, not an org fact.
-  One logical fix per commit. Subject ≤ 72 chars — GitHub's
-  `messageHeadline` truncates the first line at 72 bytes with `…`, breaking
-  title-parity checks downstream.
+  One logical fix per commit. Subject ≤ 72 chars — GitHub
+  truncates a longer first line at 72 bytes with `…`, breaking
+  title-parity checks downstream (`references/github-commit.md`).
   - Good: `Force NFS v4.0 on RWX StorageClasses` + trailer.
   - Bad: `fix: force nfs v4.0` — the conventional prefix is not used here.
 - **Doc repos**: `doc:` prefix, else same shape. No `(...)` in titles/labels.
@@ -79,7 +79,7 @@ stamp the approver into the author set): `references/shikanime.md`.
 
 ## Squash / multi-commit hygiene
 
-`jj squash` / `gh pr merge --squash` emit INTERNAL artifacts — strip before
+`jj squash` / a squash merge emit INTERNAL artifacts — strip before
 commit/merge:
 
 - `*` bullet lines separating former descriptions.
@@ -98,15 +98,15 @@ commit/merge:
   the co-author block from commit authorship, so the branch trailer is a
   coin flip, and a merge queue takes no merge-time message at all
   (mechanism: `references/shikanime.md`); the PR body does not rescue it
-  either — only an explicit `-t`/`--body-file` off the queue does. The
-  merge recipe and the `-m` flag trap are in
-  `references/commit-mechanics.md`.
+  either — only an explicit body file passed off the queue does (the
+  merge command and its flag trap: `references/github-commit.md`).
 
 ## Repo-enforced overrides
 
-Detect the enforcement with the probes in
-`references/commit-mechanics.md` — gitlint and commitlint configs,
-DCO sign-off rules.
+```bash
+ls .gitlint .commitlintrc* commitlint.config.* 2>/dev/null
+grep -rl "Signed-off-by" .github/ 2>/dev/null
+```
 
 - A gitlint-enforced repo enforces a **body** under B6, "body message is
   missing", and a `Signed-off-by` under CC1. A commit with both + no
@@ -154,9 +154,14 @@ jj describe -m "<subject>" \
 3. Gate the message against the repo's own linter, not against `jj log`.
    Husky/commitlint hooks fire on `git commit`; a jj describe bypasses them,
    so `jj log -1` showing the message proves nothing about whether CI will
-   accept it. Run the linter on the STORED description — the gate commands
-   are in `references/commit-mechanics.md`; exit 0 is the proof. Also grep
-   the stored description for trailers the
+   accept it. Run the linter on the STORED description:
+
+   ```bash
+   jj log -r @ --no-graph -T 'description' > /tmp/msg.txt
+   npx --no-install commitlint --edit /tmp/msg.txt
+   ```
+
+   Exit 0 is the proof. Also grep the stored description for trailers the
    repo forbids, such as session footers or duplicated co-author — jj config and
    hooks may append trailers the hand-written file did not carry.
 
@@ -186,8 +191,9 @@ commit only.
 
 - `jj describe` takes no `-F` — `jj describe -F <file>` is a usage
   error. Feed the file on stdin: `jj describe --stdin < <file>`. Write the
-  message to a scratch file first anyway, same reason as `--body-file`:
-  inline `-m` strings lose backticks and `$` to the shell.
+  message to a scratch file first anyway, same reason as the merge's body
+  file (`references/github-commit.md`): inline `-m` strings lose backticks and `$`
+  to the shell.
 
 - **Use `--stdin`, not a string of concatenated `-m`**, when the body is
   French or carries non-ASCII punctuation — guillemets inside a shell
@@ -218,8 +224,9 @@ commit only.
   `jj <identity> metaedit -r @ --update-author` → `sign` with
   `--config 'signing.behavior="own"'` LAST. Push with
   `--config signing.behavior=drop --config git.sign-on-push=false` so nothing
-  signs a second pass. Then read author, committer, `verification.verified` and
-  the `Signed-off-by` count back from the API: a stamp under a third identity is
+  signs a second pass. Then read author, committer, the signature verdict
+  and the `Signed-off-by` count back from the API (query in
+  `references/github-commit.md`): a stamp under a third identity is
   invisible in `jj log` and surfaces only on the landed commit.
 
 - **Identity precedence in jj: command-line `--config` wins, then the
@@ -275,29 +282,36 @@ commit only.
   `jj sign -r @` rewrite the EMPTY child while
   `git push origin HEAD:refs/heads/<branch>` ships the picked parent — local
   jj output then describes a commit nobody pushed. After any force-push from
-  a jj workspace, read the remote ref and its commit from the API
-  (`author`, `committer`, `verification.verified`,
-  `parents[0].sha`) and treat that, not `jj log`, as what landed; on a
-  `required_signatures` repo the pushed commit must come back `verified: true`.
+  a jj workspace, read the remote ref and its commit from the API (fields in
+  `references/github-commit.md`) and treat that, not `jj log`, as what
+  landed; on a repo that requires signatures the pushed commit must come
+  back verified.
 
-- **GH007 push rejection: private email in the author.** A push fails with
-  `GH007: Your push would publish a private email address` when the commit
-  author email is the account's private address (the default `user.email`
-  on fresh clones). Fix by rewriting the author with the amend recipe in
-  `references/commit-mechanics.md`, not by touching GitHub email settings.
+- **Push rejected for a private author email.** A push fails with the
+  forge's private-email rejection (GitHub's error text is in
+  `references/github-commit.md`) when the commit author email is the account's
+  private address (the default `user.email` on fresh clones). Fix by
+  rewriting the author, not by touching account email settings:
+
+  ```bash
+  git commit -q --amend \
+    --author="<Org Author Name> <org-author@users.noreply.github.com>" \
+    -m "$(git log -1 --pretty=%B)
+  Co-authored-by: Automata <automata@shikanime.studio>"
+  git push origin <branch>
+  ```
 
   Set the author identity at commit time (via `-c user.name=... -c
   user.email=...` or the envelope above) to avoid the amend round-trip
   entirely.
 
 - **Self-authored PRs cannot self-approve.** On repos whose CODEOWNERS
-  gate is an org team such as `* @<org>/<team>`, `gh pr review
-  --approve` on your own PR dies with GraphQL `Can not approve your own
-  pull request` even when branch protection is absent (protection API
-  404 ≠ no gate). Park the PR In Progress awaiting a human review; a
-  verbal `lgtm` from the operator authorizes `gh pr merge --squash
-  --admin` — never admin-bypass a security-sensitive change (ACLs,
-  grants) without it.
+  gate is an org team such as `* @<org>/<team>`, approving your own PR is
+  refused by the forge even when branch protection is absent (the refusal
+  and the protection read: `references/github-commit.md`). Park the PR In
+  Progress awaiting a human review; a verbal `lgtm` from the operator
+  authorizes an admin squash merge (`references/github-commit.md`) — never
+  admin-bypass a security-sensitive change (ACLs, grants) without it.
 
 ## Verification
 
@@ -340,6 +354,8 @@ lint does not catch a `NameError` on the hit path.
 - `sks-dev` — branch discipline this feeds into.
 - cloud-pi-native commitlint rules (English conventional commits,
   `body-leading-blank`, no DCO): `references/cloud-pi-native.md`.
+- `references/github-commit.md` — the GitHub plane: squash-merge message passing,
+  landed-commit read-back, and the push/review refusals.
 
 ## Execution ledger
 

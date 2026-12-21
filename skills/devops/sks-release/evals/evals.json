@@ -10,7 +10,7 @@
         "YAML frontmatter parses and 'name' equals 'sks-release'",
         "Body bumps the version fields of skills.json and package.json in a landed commit BEFORE tagging",
         "Body creates a signed annotated tag (git tag -s) and pushes it via plain git from the main checkout, citing the jj pre_receive failure",
-        "Body publishes notes via --notes-file with a mandatory body-length readback gate",
+        "references/github.md: Body publishes notes via --notes-file with a mandatory body-length readback gate",
         "Body picks minor for new skills/features, patch for fixes only"
       ]
     },
@@ -21,8 +21,8 @@
       "prompt": "Ship a release candidate so we can validate the catalog before the final cut.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-release'",
-        "Body uses the RC tag shape vX.Y.Z-rc.N and gh release create --prerelease",
-        "Body warns an RC without --prerelease hijacks Latest",
+        "references/github.md: Body uses the RC tag shape vX.Y.Z-rc.N and gh release create --prerelease",
+        "references/github.md: Body warns an RC without --prerelease hijacks Latest",
         "Body promotes to the final cut as a fresh tag and release, never by editing the published RC"
       ]
     },

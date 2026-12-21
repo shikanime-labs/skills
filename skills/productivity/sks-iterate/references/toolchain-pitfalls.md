@@ -113,6 +113,13 @@ Traps in hand-written `gh api graphql` board reads and writes. Prefer
   through
   `updateProjectV2ItemFieldValue(input:{... value:{singleSelectOptionId:}})`,
   never a flat `singleSelectOptionId:` argument.**
+- **After a column move, read the item back before naming the next
+  card.** Write through `updateProjectV2ItemFieldValue`, then read the
+  item's Status through `fieldValueByName(name:"Status")`. The item id
+  comes from the board pull, matched by repo and issue number — never
+  from memory or the previous unit's write: a guessed `PVTI_…` is
+  rejected `NOT_FOUND` (harmless, a wasted call), and a remembered one
+  for a different card moves the wrong card.
 - **Single-select options are mutable state, not constants.** A sibling
   session can rebuild a field's options (new ids, renamed or added values)
   between two writes: option ids cached earlier in the same session are

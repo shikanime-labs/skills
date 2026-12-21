@@ -154,6 +154,11 @@ gh issue view "$N" --repo "$R" --json number,title,labels,assignees,milestone,pr
 gh api repos/"$R"/issues/"$N" \
   --jq '{type: (.type // ""), parent: (.parent_issue.number // null)}' \
   # confirm type + parent landed
+gh api repos/"$R"/issues/"$N" --jq '{type: (.type.name // "-"),
+  labels: [.labels[].name], assignees: [.assignees[].login],
+  fields: [.issue_field_values[] |
+    "\(.issue_field_name)=\(.single_select_option.name // .value)"]}' \
+  # sweep read-back: every class written shows in one envelope
 gh api graphql -f query='{ repository(owner:"<org>", name:"<repo>")
   { pinnedIssues(last:20) { nodes { issue { number } } } } }' \
   # confirm pin landed (or came off) in the read-back — never the mutation return

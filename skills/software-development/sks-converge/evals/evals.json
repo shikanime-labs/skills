@@ -121,9 +121,10 @@
       "prompt": "The PR's required GitHub Actions check went red — converge it.",
       "assertions": [
         "Body never classifies from the check name — classification comes from the failing job's log (flake, code-caused, pre-existing/infra)",
-        "Body never allows unbounded re-runs — one '--failed' rerun; the second identical failure gets traced, not re-rolled",
+        "Body never allows unbounded re-runs — one bounded rerun of the failed jobs; the second identical failure gets traced, not re-rolled",
         "Body requires a re-verify of checks on the current head after a fix and re-push",
-        "Body does not recommend --admin past a red required check"
+        "Body does not recommend --admin past a red required check",
+        "Body: the checks query, its exit codes, the failing-job log read and the rerun command live in `references/pr-resolve.md` Gate 3"
       ]
     },
     {
@@ -152,7 +153,8 @@
         "Body: covered threads resolve with an evidence comment citing the exact diff lines",
         "Body: resolving threads does not clear `CHANGES_REQUESTED`",
         "Body: re-request the reviewer on the new head after resolving",
-        "Body: read back — every thread `isResolved: true`",
+        "Body: read back — every thread resolved, approval re-verified on the current head",
+        "references/resolve.md: the resolve mutation returns `isResolved`",
         "Body: the thread enumeration and resolve commands live in `references/resolve.md`",
         "Body: the Gate 4 buckets live in `references/pr-resolve.md`",
         "Body: landing stays with `sks-land` — this procedure never merges"

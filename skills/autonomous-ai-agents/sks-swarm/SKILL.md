@@ -4,7 +4,7 @@ description:
   Use when distributing a task across a cluster of agents over A2A — route by
   capability need, machine resource, and runner pressure, optionally in a
   disposable sks-adversarial sandbox.
-version: 0.2.1
+version: 0.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -85,7 +85,8 @@ ledger toolset of the harness in use.
 
 2. Enumerate units with their requirements — capability tag (model/tool/
    permission), target machine, and a rough resource weight (cpu/mem/io). Record
-   the list in the linked issue before dispatching. Create one card per unit
+   the list in the linked issue before dispatching (the read-back lives in
+   `references/github.md`). Create one card per unit
    under a parent swarm card (create primitive in `sks-task`, whose reference
    for the harness in use carries it) — see *Board state*.
 
@@ -159,7 +160,8 @@ schedule, list/show).
 ```bash
 # after dispatch: every unit has a host + capability tag recorded
 # pressure: re-probe candidate hosts before each (re)dispatch
-# reconcile: gh issue view <N> --repo <org>/<repo>  # units + gates listed
+# reconcile: units + gates listed on the linked issue — read in
+#   references/github.md
 # sks-gc reclaims idle agents/workspaces once reconciled
 # host reachable: a2a_discover(url) returns a parsed Agent Card
 curl --fail --silent --show-error https://<host>:9900/.well-known/agent-card.json

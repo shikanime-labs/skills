@@ -195,6 +195,15 @@ the tier derives from the patch, never from the summary prose.
   the criterion names must show `conclusion: "success"`;
   `queued`/`in_progress` means the run is still in flight, not failed,
   and the recorded verification stands until it completes.
+- **A CI criterion over a window (`a green run after <date>`, `no longer
+  failing continuously`) is settled by reading the workflow's runs**
+  (`repos/<R>/actions/workflows/<id>/runs`, filtered on the triggering
+  event), not by the ticket's narrative. Print the full window sorted
+  chronologically: over a wide window a raw success ratio (22 green / 14
+  red) reads as failure while the ordered view shows every red was a
+  per-item retry gone green within the hour, and the current streak is
+  what the criterion asks for — name the last failure and the streak
+  since it.
 
 ### Requalification evidence discipline
 

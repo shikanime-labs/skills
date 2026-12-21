@@ -3,7 +3,7 @@ name: sks-discussion
 description:
   "Use when opening an RFC Discussion in the target org as the pre-issue
   stage: converge on the problem, then derive the issue."
-version: 0.2.1
+version: 0.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -52,51 +52,31 @@ can be stated yet.
 
 Which repos have Discussions enabled is an org fact (for the shikanime
 surface, read `references/shikanime.md` when operating in a shikanime
-org). Probe before assuming:
-
-```bash
-gh api repos/<org>/<repo> --jq .has_discussions
-```
+org). Probe before assuming — read `references/github.md` when a repo's
+discussion surface is in doubt; it carries the probe and the enable
+command.
 
 - Cross-repo / org-level RFC → the org-level `.github` repo (the only
   enabled surface in the shikanime org — per `references/shikanime.md`).
-- Repo-specific RFC → ask user, or if administering: verify
-  `gh api repos/<org>/<repo> --jq .viewerCanAdminister` first, then
-  `gh api -X PATCH repos/<org>/<repo> -f has_discussions=true`.
+- Repo-specific RFC → ask user, or if administering: verify admin rights
+  on the repo first, then enable Discussions there (both commands in
+  `references/github.md`).
 - NEVER fake a discussion as an issue; if no surface is available, say so and
   stop.
 
 ## How to Run (GraphQL — no REST)
 
-English. Get ids:
-
-```bash
-gh api graphql -f query='
-query {
-  repository(owner:"<org>", name:"<repo>") {
-    id
-    discussionCategories(first:10){ nodes { id name slug } }
-  }
-}'
-```
-
-Create/update via the `--input` envelope — **NOT** `-F variables=@file` (fails:
-`invalid value`). Mutation, body shape, and the `updateDiscussion` edit path:
-see `references/create.md`. Replies on the discussion (reading all comments,
-replying, updating or moderating old ones) are comment mechanics — owned by
-`sks-comment`; the body above is this skill's only surface.
+English. Get the repository and category ids with the query in
+`references/github.md`, then create or update per `references/create.md` —
+read it before the first write: the request envelope rule, the mutation,
+the body shape, and the edit path live there. Replies on the discussion
+(reading all comments, replying, updating or moderating old ones) are
+comment mechanics — owned by `sks-comment`; the body above is this
+skill's only surface.
 
 ## Verification
 
-```bash
-gh api graphql -f query='query {
-  repository(owner: "<org>", name: "<repo>") {
-    discussion(number: N) {
-      title body labels(first:10){ nodes { name } } category { name }
-    }
-  }
-}'
-```
+Read the discussion back — the query lives in `references/github.md`.
 
 Confirm title/body/category + body stays context + open questions. Label
 coverage mirrors `sks-triage`; a discussion has no assignee,

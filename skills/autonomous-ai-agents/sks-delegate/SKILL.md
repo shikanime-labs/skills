@@ -4,7 +4,7 @@ description:
   Use when isolating one unit of work in a fresh jj workspace — the mandatory
   entry to implementation for every unit, so concurrent WIP never folds in
   and bookmarks/pushes stay scoped.
-version: 0.4.0
+version: 0.5.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -147,10 +147,11 @@ harness in use.
   `sks-gc` reclaims it after landing.
 - Don't `rm -rf` the isolation dir while it holds uncommitted work — that is WIP
   loss. Retire via `sks-gc`.
-- `gh pr create` failing with "a pull request already exists" on your head
+- The PR-open call failing with "a pull request already exists" on your head
   bookmark is not an error to work around: your push already stacked onto that
-  PR. Verify `gh pr view <branch> --json headRefOid` equals local `@`, then
-  document the delta in a PR comment instead of opening a duplicate.
+  PR. Verify the PR's head equals local `@` (the read lives in
+  `references/github.md`), then document the delta in a PR comment instead
+  of opening a duplicate.
 - `git show`/`git ls-remote <remote>` fail in jj workspaces (git CLI does not
   see jj remotes or the shared store). Use `jj file show -r <commit> <path>`
   for file content and `git ls-remote <repo-url>` for push verification.
@@ -168,7 +169,8 @@ harness in use.
 ```bash
 jj workspace list                       # new <repo>.<unit> present, clean
 jj status && jj log -r @ -T 'bookmarks'
-gh pr view <N> --repo <org>/<repo> --json state,headRefName   # after PR step
+# after the PR step, the PR's state and head read back from
+# references/github.md
 ```
 
 For a board-delegated unit, read the card's state and verify its completion

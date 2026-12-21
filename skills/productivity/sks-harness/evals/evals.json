@@ -65,7 +65,7 @@
       "files": [],
       "prompt": "What do I probe before working in a cloud-pi-native repo, and what happens when triage comes back false?",
       "assertions": [
-        "Body probes 'permissions.triage' alongside 'permissions.push' before work",
+        "references/github.md: Body probes 'permissions.triage' alongside 'permissions.push' before work",
         "Body states a triage:false result delegates the writes to the identity with rights instead of retrying field by field",
         "Body routes cloud-pi-native repos to references/cloud-pi-native.md"
       ]

@@ -7,8 +7,8 @@
       "prompt": "Sweep shikanime-labs/skills and assign whatever metadata is missing on open issues and PRs.",
       "assertions": [
         "Body: on a unit with no sibling citation, calibrate against recently 'MERGED' items in the repo instead",
-        "Body: an operator root-cause 're-classification' is itself moved evidence — trail comment first, then close 'not_planned'",
-        "Body: a planning-status chip is not a card field — confirm board membership through the issue node's 'projectItems' probe",
+        "references/evidence-grounding.md: Body: an operator root-cause 're-classification' is itself moved evidence — trail comment first, then close 'not_planned'",
+        "references/project-v2-cards.md: Body: a planning-status chip is not a card field — confirm board membership through the issue node's 'projectItems' probe",
         "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "Body enumerates open issues and PRs with one paginated gh api call per repo",
         "Body computes missing classes against what the repo supports (types, fields)",
@@ -99,7 +99,7 @@
         "Body requires the discover step before any field write and never invents a value the repo lacks",
         "Body fills only fields empty on the issue and derivable from its content",
         "Body assigns the org default assignee (per shikanime org reference) when present in the repo's eligible assignee list, else the current user — always",
-        "Body uses '--add-label', never '--label'",
+        "references/pr-scope.md: Body uses '--add-label', never '--label'",
         "Body requires the completeness audit against the repo's template, one comment naming the exact sections, never a field inference from emptiness",
         "Body closes unworkable issues with a rationale comment, never silently",
         "Body inventories board custom fields with gh project field-list and decides every field — filled when derivable, human-owned skipped with a named reason",
@@ -113,7 +113,7 @@
       "prompt": "Triage PR #21 in shikanime-labs/actions: add labels, assignee, milestone, reviewers, and link the issue.",
       "assertions": [
         "Body assigns PR labels, assignee, milestone, and reviewers only when empty and derivable, never inventing a repo-lacking value",
-        "Body applies PR metadata with additive '--add-label' and '--add-assignee' writes",
+        "references/pr-scope.md: Body applies PR metadata with additive '--add-label' and '--add-assignee' writes",
         "Body sets the PR milestone through a typed PATCH on the issues endpoint and reads the field back",
         "Body requests the org default reviewer unless they authored the PR, falling back to another collaborator",
         "Body never closes PRs",
@@ -139,7 +139,7 @@
       "files": [],
       "prompt": "Triage shikanime-labs/skills: an open Task issue sits on the Automata board with Priority and Size empty while its org Priority is Medium and Effort is Low.",
       "assertions": [
-        "Body reads the card through projectItems on the issue node and resolves the board's field inventory live, never assuming a shikanime-labs board carries no mirrorable fields",
+        "references/project-v2-cards.md: Body reads the card through projectItems on the issue node and resolves the board's field inventory live, never assuming a shikanime-labs board carries no mirrorable fields",
         "Body mirrors org Priority and Effort onto the empty card fields following the same-pair sibling (Medium or Low to P2, Effort Low to S)",
         "Mapping: any other pair with no sibling stays empty and is reported as underivable, never mapped by analogy",
         "Body inlines the option id into singleSelectOptionId in the mutation string rather than passing a hex id as a -F variable",

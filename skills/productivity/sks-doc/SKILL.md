@@ -4,7 +4,7 @@ description:
   "Use when documenting a project's technical knowledge in its in-repo docs/
   and GitHub wiki: writing canonical docs/, enabling and indexing the wiki,
   and syncing both after a behavior-changing PR."
-version: 0.5.0
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -57,9 +57,9 @@ of duplicating.
    strictly SELF: pages document THIS repo's own internals, never another
    repo's automation. Cross-repo topics belong to their own repo's docs; at
    most link them.
-2. One UI-only gate. The wiki flag is API-settable (`gh repo edit
-   --enable-wiki`), but the FIRST page can only be created in the web UI — no
-   REST or GraphQL endpoint covers page creation, and the `.wiki.git` remote
+2. One UI-only gate. The wiki flag is API-settable (the command lives
+   in `references/github.md`), but the FIRST page can only be created in the
+   web UI — no API endpoint covers page creation, and the `.wiki.git` remote
    does not exist until a page exists. Do it once by hand, record it as a
    manual step (same pattern as `sks-repo`'s auto-close toggle; CDP recipe:
    `references/wiki-home-cdp.md`), then every later change is a plain push.
@@ -78,19 +78,16 @@ of duplicating.
 
 Repo scoping rule: read `references/shikanime.md` when scoping the
 target repo — it names the orgs and the validation rule. Validate repo `R`
-(`OWNER/REPO`) there, then:
-
-```bash
-gh api repos/OWNER/REPO --jq .has_wiki          # probe
-gh repo edit OWNER/REPO --enable-wiki           # flip if false
-gh api repos/OWNER/REPO --jq .has_wiki          # verify: true
-```
+(`OWNER/REPO`) there, then probe the wiki flag, flip it when false and
+verify it reads true — the commands live in `references/github.md`.
 
 ### 2. Create the first page (UI-only, once)
 
-Open `https://github.com/OWNER/REPO/wiki` in a browser and create `Home`
-with a one-line index. This is the only manual step; record it as such
-("manual: Home created in UI"). Skip if the wiki already renders.
+Create `Home` with a one-line index in the wiki's web UI — the page URL
+is in `references/github.md`; a browser-automation recipe for the same
+step is `references/wiki-home-cdp.md`. This is the only manual step;
+record it as such ("manual: Home created in UI"). Skip if the wiki
+already renders.
 
 ### 3. Write the canonical `docs/` page first
 
@@ -102,12 +99,8 @@ the wiki, and delete the duplicate — never keep two copies.
 
 ### 4. Seed or sync index pages (normal git from here)
 
-```bash
-git clone git@github.com:OWNER/REPO.wiki.git && cd REPO.wiki.git
-# pages are *.md files at the repo root; Home.md is the index
-$EDITOR Home.md Page.md
-git add . && git commit -m "Add <page>" && git push
-```
+Clone the wiki remote, edit the index and the pages at its root, and
+push — the commands live in `references/github.md`.
 
 Seeding a full docset (backfill): write every index page locally first, then
 land them in ONE commit — `Home.md` index plus one page per concern. Each page
@@ -120,16 +113,13 @@ relative Markdown links. Head each page:
 
 ### 5. Verify
 
-```bash
-git -C REPO.wiki.git log --oneline -1        # push landed
-git ls-remote git@github.com:OWNER/REPO.wiki.git HEAD
-# open https://github.com/OWNER/REPO/wiki — Home renders and lists pages
-```
+The push landed on the wiki remote and `Home` renders in the UI listing
+every page — the read-back commands live in `references/github.md`.
 
 ## Pitfalls
 
-- **Page-creation API does not exist.** REST `repos/.../wiki/pages` 404s and
-  GraphQL has no wiki mutations or types (introspected). The `.wiki.git`
+- **Page-creation API does not exist.** No API covers wiki page creation
+  (the probed endpoints are in `references/github.md`). The `.wiki.git`
   remote 404s until the first UI page exists — do not retry the clone before
   then.
 - **Wiki pushes bypass review.** No ruleset, no branch protection, no PR.
@@ -144,11 +134,9 @@ git ls-remote git@github.com:OWNER/REPO.wiki.git HEAD
 
 ## Verification
 
-```bash
-gh api repos/OWNER/REPO --jq .has_wiki   # true (flag: gh repo edit --enable-wiki)
-git ls-remote git@github.com:OWNER/REPO.wiki.git HEAD
-# Home renders in the UI and lists every page
-```
+The wiki flag reads true, the wiki remote has a HEAD, and `Home` renders
+in the UI listing every page — the read-back commands live in
+`references/github.md`.
 
 ## Memory loop
 
@@ -165,6 +153,10 @@ section.
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
+- `references/github.md` — the GitHub mechanics this body defers: the wiki
+  flag flip, the first-page web UI step, the page-creation API gap and the
+  wiki git remote; load it when enabling, creating, syncing or verifying
+  a wiki.
 - `docs/agent-workflow.md` — load when the documentation task needs the
   family map or the coordination ladder.
 - `sks-repo` — new-repo bootstrap; flips the wiki flag and records the

@@ -19,6 +19,10 @@ installed but off the default PATH** — they live at
 `export PATH="$HOME/.local/bin:/etc/profiles/per-user/<user>/bin:$PATH"`
 in the persistent shell before falling back to plain-`gh` discovery.
 
+**`scripts/ghretry.py` passes its arguments to `gh` verbatim** — they
+start at gh's SUBCOMMAND (`api graphql ...`); a bare `graphql` dies with
+`unknown command`.
+
 ## scan-untriaged blind spots (never trust it as the full gap list)
 
 **A scan that prints only its `# classes:` header line found zero
@@ -84,6 +88,28 @@ script run that reports empty sections, re-probe each empty class with a
 direct `gh api` call (the plain-gh probes above) before treating the class
 as absent; only a clean direct call that returns nothing proves the class
 is empty.
+
+## Scope reads (steps 1–2)
+
+The sweep's own reads, not covered by the per-scope references:
+
+```bash
+# step 1 — classify N as issue or PR; the same envelope read returns
+# kind, state and every current metadata class (type, labels, assignees,
+# issue_field_values) in one jq: collapse probe and step-3 item read
+kind=$(gh api "repos/$R/issues/$N" \
+  --jq 'if has("pull_request") then "pr" else "issue" end')
+# step 2 — org roster: the enumeration recipe under Discovery without
+# the scripts, then scan each
+```
+
+A 404 on the item read means the number is not an issue or PR.
+
+**A check-runs 404 can be a wrong path, not an absent run.** The endpoint
+path must carry the repo segment —
+`repos/ORG/REPO/commits/<full-sha>/check-runs`; `repos/ORG/commits/…`
+404s identically, and a shortened sha behaves the same. Read `pulls/N`
+for the full head sha first, then probe.
 
 ## Transport flakes (mid-sweep)
 

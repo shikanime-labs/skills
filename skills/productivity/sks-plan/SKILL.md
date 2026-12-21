@@ -4,7 +4,7 @@ description:
   "Use when planning a milestone from a goal or a single unit: converge
   direction, decompose into dependency-ordered units, fill the milestone
   with triaged, boarded issues ready for sks-iterate."
-version: 0.5.3
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -80,9 +80,8 @@ new milestone; triage → converge → issue → board still apply.
    before cutting units — they often converge the goal on the spot and
    collapse the plan:
    - **Upstream may already ship it.** Search the upstream repo's issues:
-     `gh issue list -R <upstream> --search "<feature>" --state all
-     --json number,title,state` — a CLOSED-COMPLETED feature issue means
-     the work is config, not code.
+     (the query lives in `references/github.md`) — a feature issue
+     closed as completed means the work is config, not code.
    - **The deployment may already hold the artifact.** Read the live state
      (sts env dump, files on the model/data volume via `kubectl exec ...
      ls`) — a feature present but unflagged reduces the plan to one
@@ -107,16 +106,16 @@ new milestone; triage → converge → issue → board still apply.
      makes the unit routing or measurement; distributing it again is a
      unit cut on a false premise.
    - **The milestone convention is visible in the live milestone list**
-     (`gh api repos/<org>/<repo>/milestones --jq '.[].title'`) — a repo
-     already carrying goal-titled milestones alongside the release train
+     (the query lives in `references/github.md`) — a repo already
+     carrying goal-titled milestones alongside the release train
      accepts a goal-titled milestone; confirm before minting.
    One search pass over goal-adjacent issues and board cards in the target
-   repo (`gh issue list --search "<topic>" --state all`) makes the unit cut
-   extend the existing set instead of duplicating it. A goal continuing an
-   already-shipped project usually already has a goal-titled milestone
-   holding the original (closed) unit issues — extend that milestone and
-   continue its U-numbering rather than minting a new one or restarting the
-   numbering.
+   repo (the issue query lives in `references/github.md`) makes the unit
+   cut extend the existing set instead of duplicating it. A goal
+   continuing an already-shipped project usually already has a
+   goal-titled milestone holding the original (closed) unit issues —
+   extend that milestone and continue its U-numbering rather than
+   minting a new one or restarting the numbering.
 
 3. Decompose into units. One unit is one issue's worth of work,
    complete in a single `sks-dev` pass. Identify first the minimal path
@@ -171,7 +170,7 @@ new milestone; triage → converge → issue → board still apply.
    Create or attach the milestone per `sks-milestone`, which owns the
    creation command, payload shape and due-date discipline.
 
-   No `due_on` unless a real deadline exists: a due date is a commitment,
+   No due date unless a real deadline exists: a due date is a commitment,
    never invented to fill the field (rule owned by `sks-milestone`).
 
 6. Open and triage every issue (`sks-issue` then `sks-triage`):
@@ -186,14 +185,13 @@ new milestone; triage → converge → issue → board still apply.
 
    Units that already exist as open issues are attached, not re-opened:
    reuse the issue and complete its triage instead. Link it to the parent
-   epic with GraphQL `addSubIssue` (`issueId` is the parent, `subIssueId`
-   the child; `addParentIssue` does not exist on this API) and read the
-   parent back per unit before reporting the tree.
+   epic as a sub-issue (the mutation lives in `references/github.md`)
+   and read the parent back per unit before reporting the tree.
 
-   Read the repo's type set before choosing one
-   (`gh api repos/<org>/<repo>/issue-types --jq '.[].name'`): it is
-   per-repo, and a repo without an Experiment type takes a hypothesis
-   as `Feature`, which carries the dates this step pins.
+   Read the repo's type set before choosing one (the query lives in
+   `references/github.md`): it is per-repo, and a repo without an
+   Experiment type takes a hypothesis as `Feature`, which carries the
+   dates this step pins.
 
    Set `Start date` and `Target date` on every unit here. The plan owns
    those fields because it owns the sequence: Start date is the planned
@@ -202,47 +200,41 @@ new milestone; triage → converge → issue → board still apply.
    triage default when a plan exists. Use
    `sks-triage/references/issue.md` for the write mechanics.
 
-   Firing the approved batch: `gh issue create` differs from `gh issue
-   edit` in two ways that abort the whole batch call — the assignee flag is
-   `--assignee` (`--add-assignee` is edit-only → "unknown flag"), and
-   create accepts no `--json`/`--jq`; the new issue URL prints to stdout,
-   parse it there. Dependencies ride creation itself via `--blocked-by`,
-   so open the chain in dependency order in one pass instead of a second
-   edit round.
+   Firing the approved batch: issue creation differs from issue edit in
+   ways that abort the whole batch call — read `references/github.md`
+   before composing it. Dependencies ride creation itself, so open the
+   chain in dependency order in one pass instead of a second edit round.
 
 7. Board the set (`sks-project`): every card Status `Ready` on the
    family board — the board is what `sks-iterate` reads; no board, no
-   loop. Probe the board owner live before filing: `gh project list
-   --owner <org>` lists the org-owned family boards (infra/fleet/
-   manifests domain → `Nishir`; agent/AI domain → `Automata`) — file infra
-   units on the org-owned domain board. Their Status vocabulary is
+   loop. Probe the board owner live before filing — file infra units
+   on the org-owned domain board (the owner probe and the org board map
+   live in `references/github.md`). Their Status vocabulary is
    per-board live state and drifts — boards rebuild options and rename
    columns between sessions (the family board's Status has carried
    both `Todo` / `In Progress` / `Done` and `Backlog` / `Ready` /
    `In progress` / `In review` / `Done` spellings). Resolve column
-   names and option ids at runtime with `gh project field-list` or the
-   `ProjectV2SingleSelectField.options` GraphQL probe; never reuse ids
-   or names read in an earlier session. The field SET drifts the same
-   way — date, effort and custom fields vanish and priority vocabularies
-   change between sessions — so read every field you intend to write at
-   write time; when a date field is absent, carry Start/Target dates in
-   the unit's plan comment on the issue instead of leaving them unset.
-   `gh project item-add` + `item-edit` work for
-   these boards even when a metadata probe reports "no accessible projects
-   (needs project scope)" — that probe uses a different auth path and its
-   empty result is not a gate. An infra board may also carry a `Queue`
+   names and option ids at runtime (the probes live in
+   `references/github.md`); never reuse ids or
+   names read in an earlier session. The field SET drifts the same
+   way — date, effort and custom fields vanish and priority
+   vocabularies change between sessions — so read every field you
+   intend to write at write time; when a date field is absent,
+   carry Start/Target dates in the unit's plan comment on the issue
+   instead of leaving them unset. Adding and editing items works on
+   these boards even when a metadata probe reports "no accessible
+   projects (needs project scope)" — that probe uses a different auth
+   path and its empty result is not a gate (the commands live in
+   `references/github.md`). An infra board may also carry a `Queue`
    single-select (Ready to land / In review / Blocked / Draft) beside
-   Status: a freshly triaged card is Status `Todo` with Queue UNSET — do
-   not park new units in `Draft`. `gh project item-edit` can set a Queue
-   value but never clear one; clearing needs GraphQL
-   `clearProjectV2ItemFieldValue` with `projectId` = the PROJECT node id
-   and `itemId` = the ITEM id — swapping the two fails NOT_FOUND.
-
-   Take the item id for `item-edit` from `gh project item-list` filtered
-   on `content.number`: `item-add` prints a long node id that a
-   `grep -oE | head` capture truncates, and the truncated id fails with
-   "Could not resolve to a node" while the item sits in the default
-   column.
+   Status: a freshly triaged card is Status `Todo` with Queue UNSET —
+   do not park new units in `Draft`. The item edit can set a Queue
+   value but never clear one; clearing needs the GraphQL mutation in
+   `references/github.md`; swapping its project and item ids fails.
+   Take the item id for the edit from the item list filtered on the
+   issue number, never from the add command's printed node id — a
+   truncated id fails while the item sits in the default column (the
+   command and its error text live in `references/github.md`).
 
 8. Project onto the work board. One card per unit with the issue link and
    an acceptance-criteria pointer in the body — the card references the
@@ -291,13 +283,12 @@ new milestone; triage → converge → issue → board still apply.
 
 ## Verification
 
-```bash
-gh api repos/<org>/<repo>/milestones --jq '.[].title'   # milestone exists
-gh issue list -R <org>/<repo> --json number,milestone \
-  --jq '.[] | select(.milestone.title == "<goal>") | .number'
-gh project item-list <board> --owner <board-owner> --limit 200 --format json \
-  --jq '.items[] | select(.status == "Ready") | .content.number'
-```
+Read back from the live milestone, issue list and board before the
+report — the read-back queries live in `references/github.md`:
+
+- the milestone exists and carries the goal title;
+- every approved unit is an open issue on that milestone;
+- every card sits on the board with Status `Ready`.
 
 Done when the triage gate passed and every approved unit is an open,
 triaged issue on the milestone,
@@ -313,6 +304,9 @@ hand-off to `sks-iterate`.
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
+- `references/github.md` — the GitHub mechanics this body defers:
+  milestone, issue, issue-type and board commands; load it when a step
+  names it.
 - `docs/agent-workflow.md` — load when the unit depends on other skills or
   when the milestone spans more than one concern.
 - `sks-discussion` — convergence gate before decomposition.

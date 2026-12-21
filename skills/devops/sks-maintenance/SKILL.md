@@ -4,7 +4,7 @@ description:
   "Use when maintaining the org's repos, fleet, and runtimes: renovate and
   language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR →
   land → post-merge validation loop."
-version: 0.2.1
+version: 0.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -59,14 +59,15 @@ authorization and reports per PR, it does not open new units.
 - Renovate or Dependabot PRs to land, per language ecosystem — the
   daily pass across the org's repos; which orgs live in
   `references/shikanime.md`.
-- Judging green/red on renovate PRs with `gh pr checks`.
+- Judging green/red on renovate PRs from their checks (the read and its
+  quirks: `references/renovate.md`).
 - A runtime, pin, or digest to bump: a flake input or nixpkgs pin, a
   cluster runtime such as knix/RKE2, kernel, or containerd, an OCI image,
   a vendored source.
 - A pinned dependency misbehaving — read its released changelog before
   touching the repo.
 - A merge refused with "All comments must be resolved" or "Required status
-  check X is expected" despite `--admin`.
+  check X is expected" despite an admin bypass.
 - After any maintenance merge: validate the running state, then close
   tracking.
 
@@ -86,7 +87,7 @@ The symptom says which layer is lying; read it before editing anything:
 
 | Symptom                                | Check                                            |
 | -------------------------------------- | ------------------------------------------------ |
-| Host missed a merged `machines` commit | `comin status` on the host; its Deployer sha vs `gh api repos/<org>/machines/commits/main --jq .sha` |
+| Host missed a merged `machines` commit | `comin status` on the host; its Deployer sha vs the remote tip of `main` (the tip read: `references/shikanime.md`) |
 | Node NotReady or offline               | `kubectl get nodes -o wide`; `kubectl describe node <n>` |
 | Flux Kustomization not Ready           | `kubectl get kustomizations -A -o json` → the Ready condition message |
 | Rendered manifest ≠ live cluster       | diff the overlay against `kubectl get <kind> <name> -o yaml` |
@@ -225,12 +226,13 @@ Read `sks-task` for the ledger toolset.
 - Closing the issue on merge leaves its running-state items unproven.
 - A fleet-wide pin bump puts every host on the same closure at once: a slow
   host is contention, not a broken config.
-- `--admin` bypasses approvals and rulesets-with-bypass-actors, never a
-  missing required status check: a required check no workflow emits on PRs
-  makes the PR unmergeable — escalate as an issue, do not retry.
+- An admin bypass covers approvals and rulesets that name bypass actors,
+  never a missing required status check: a required check no workflow
+  emits on PRs makes the PR unmergeable — escalate as an issue, do not
+  retry.
 - "All comments must be resolved" can be your OWN `learning:` inline notes
-  from a prior approval — resolve self-authored threads via GraphQL
-  `resolveReviewThread`, never a foreign reviewer's.
+  from a prior approval — resolve self-authored threads (the mutation:
+  `references/renovate.md`), never a foreign reviewer's.
 - Renovate re-creates a PR on the same branch within minutes of a merge:
   check for an open PR on the branch before any branch teardown.
 - A stateful-DB major renders green, automerges, then crashloops the live
@@ -245,10 +247,12 @@ Read `sks-task` for the ledger toolset.
 ## Verification
 
 ```bash
-gh pr checks <M> --repo <org>/<repo>              # green on the exact head
 comin status && readlink /run/current-system      # on the host, after merge
 kubectl get nodes -o wide && kubectl rollout status deploy/<name> -n <ns>
 ```
+
+The PR's checks read green on the exact head (the read and its quirks:
+`references/renovate.md`).
 
 Report states: component, lane, issue and PR links, the validated
 running-state evidence, rollback target, board card state.

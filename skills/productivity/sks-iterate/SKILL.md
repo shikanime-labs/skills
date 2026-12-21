@@ -4,7 +4,7 @@ description:
   "Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work."
-version: 0.4.5
+version: 0.5.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -65,17 +65,14 @@ status block so the loop is visibly bound to the board, not to the chat.
 ## A bare number is an unresolved reference
 
 "continue N" / "land N" / "what about N" names a number, not a repo or a
-type. Resolve it across the whole candidate space before reporting anything:
+type. Resolve it across the whole candidate space before reporting
+anything — the issue or PR itself, a title-and-body search, and the branch
+names (the commands live in `references/github.md`):
 
-```bash
-gh api repos/<o>/<r>/issues/<N> --jq '{title,state,pull_request}'
-gh pr list --repo <o>/<r> --state all --search '<N> in:title,body'
-git ls-remote --heads https://github.com/<o>/<r>.git | grep <N>   # branch names
-```
-
-- `gh pr view <N>` 404s on an issue, and `gh issue view <N>` on a PR — the
-  per-type commands hide half the space. The unified `issues/<N>` endpoint
-  returns both (`pull_request` is non-null for a PR).
+- The per-type views each 404 on the other type — the PR view on an issue,
+  the issue view on a PR — and hide half the space. The unified issue read
+  returns both; a PR shows a non-null pull-request pointer (the endpoints
+  are in `references/github.md`).
 - Numbers are per-repo and collide across them: the same number is a merged
   PR in one repo, an open epic in another, and a closed request in a third.
   Enumerate every org repo the user works in, under every `gh` identity in
@@ -166,8 +163,8 @@ is parked on the org owner, not on the loop.
      state.**
    - The unit landed and nobody flipped the card.
    - Stale board state is a verification pass, not a pull.
-   - Resolve each card's linked PRs (`pulls/<n>` state + merged) and its
-     issue state.
+   - Resolve each card's linked PRs (state and merged flag) and its
+     issue state (the reads live in `references/github.md`).
    - A linked PR closed unmerged is not proof the unit never landed: its
      last comment usually names the replacement PR, and that PR's merge
      is the landed artifact to verify.
@@ -182,23 +179,22 @@ is parked on the org owner, not on the loop.
      closing over its ledger.
    - Post the discharge evidence, tick the boxes, flip the card to Done,
      and only then take a real pull.
-   - Tick boxes with a byte-exact body edit: fetch the body with
-     `sys.stdout.write(json.load(sys.stdin)["body"])` — `--jq .body` adds
-     a trailing newline and silently changes the body — count the open
-     boxes first (a blanket `[ ]`→`[x]` flip is safe only when exactly the
-     verified ones remain open), flip only the target markers, PATCH a
-     JSON payload built in Python, and read back the same length and the
-     new unticked count before closing.
+   - Tick boxes with a byte-exact body edit — the body fetch, the marker
+     flip and the write-back mechanics live in `references/github.md`:
+     count the open boxes first (a blanket `[ ]`→`[x]` flip is safe only
+     when exactly the verified ones remain open), flip only the target
+     markers, and read back the same length and the new unticked count
+     before closing.
    - Never re-derive, re-implement, or re-open a landed unit.
    - Never pull fresh work while a verified-complete card still sits in
      the active column.
-   - Write the move through `updateProjectV2ItemFieldValue`, then read the
-     item back through `fieldValueByName(name:"Status")` before naming
-     the next card.
+   - Write the move, then read the item's Status back before naming the
+     next card (the write and the read-back are in
+     `references/toolchain-pitfalls.md`, project board API).
    - The item id comes from the board pull, matched by repo and issue
      number.
    - Never take it from memory or the previous unit's write.
-   - A guessed `PVTI_…` is rejected `NOT_FOUND`: harmless, a wasted call.
+   - A guessed item id is rejected: harmless, a wasted call.
    - A remembered one for a different card moves the wrong card.
    - **When every card in the rightmost column is owned by another
      session, that column is not the pull.**
@@ -355,11 +351,9 @@ freshness, claim-aware block, cancel briefings: read
 
 ## Verification
 
-```bash
-# per iteration: the card moved and the evidence exists
-gh issue view <N> -R <org>/<repo> --json state,comments -q '.state'
-gh pr view <PR> -R <org>/<repo> --json state,url -q '"\(.state) \(.url)"'
-```
+Per iteration the card moved and the evidence exists: the issue's state
+and comments, and the linked PR's state and URL, read back live (the
+commands live in `references/github.md`).
 
 Done when: every pulled card is landed, parked BLOCKED with rationale,
 carried as a stacked unit, refused by the admission gate with the card
@@ -385,6 +379,9 @@ for the harness in use carries it).
 - `sks-investigate` — defect routing before the ladder.
 - `sks-milestone` / `sks-release` — milestone close and the release cut at
   milestone end.
+- `references/github.md` — the `gh` reads and writes the loop defers:
+  bare-number resolution, linked PR and issue reads, byte-exact ledger
+  ticks, the per-iteration read-back.
 
 ## Cleanup
 

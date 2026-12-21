@@ -4,7 +4,7 @@ description:
   "Use when reviewing code, a diff, a PR, or an issue — including
   unattended org-repo reviews: route by surface to the PR, issue,
   nixpkgs, NixOS-module, or catalog-skill topic."
-version: 0.16.2
+version: 0.17.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -67,7 +67,7 @@ Cross-strategy invariants:
   commit inside a real diff posts as a warning finding
   (`references/pr.md` step 1).
 - Every file the pass read is marked viewed on the PR by the posting
-  identity and read back `VIEWED` before the pass closes
+  identity and read back as viewed before the pass closes
   (`references/pr.md` Posting).
 - GitHub reviews post only on PRs (`references/pr.md`
   Posting); issue findings post as issue comments
@@ -134,7 +134,8 @@ the whole diff after the first one. Nothing qualifies at any tier → say
 ## Severity Labels
 
 `blocking` / `important` / `nit` / `suggestion` / `learning` / `praise`.
-Inline-anchoring syntax and `gh api` template: `references/inline-comments.md`.
+Inline-anchoring syntax and the posting template:
+`references/inline-comments.md`.
 
 ## Finding format
 
@@ -150,9 +151,10 @@ posting findings.
 - Delegated reviewer non-JSON → treat as FAIL (fail-closed).
 - False positives → note intentional patterns, don't block.
 - Lint/test tools absent → skip that check silently; verdict still runs.
-- In jj workspaces `gh` can fail to resolve the repo; always pass `-R
-  <org>/<repo>` to issue and PR queries. Report a failed or empty search;
-  it never blocks the review.
+- In jj workspaces `gh` can fail to resolve the repo; always scope issue
+  and PR queries to the explicit `org/repo`
+  (`references/verify-pr-claims.md`). Report a failed or empty search; it
+  never blocks the review.
 
 ## Toolchain
 
@@ -168,7 +170,7 @@ contrastive grading, staged fixture evals, cleanup).
 Done when the matched topic's own Verification section is
 discharged: an empty change ended as a warning with no review posted;
 the PR pass posts its head-pinned review and reads every reviewed file
-back `VIEWED`; the issue pass reads its comments back; and a surface
+back as viewed; the issue pass reads its comments back; and a surface
 topic's ledger failures are posted as findings in that pass. A request
 routed to a surface topic verifies per that topic.
 

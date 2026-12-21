@@ -32,6 +32,9 @@ and some failures are silent or misleading. Verified on this machine.
   Same for any `gh` subcommand that infers the remote locally.
 - `gh pr create` stdout can be EMPTY on success (or print only a URL without
   the number). If `gh pr list` confirms creation, do not retry.
+- Landing read-back after create/merge: `gh pr view <n> -R <org>/<repo>
+  --json state,url,headRefOid`; the push command's own success lines prove
+  nothing.
 - GraphQL can be rate-locked (point budget: `gh api graphql` returns
   `RATE_LIMIT "API rate limit already exceeded"`) while REST still has
   quota (`gh api rate_limit` shows healthy `.resources.core` but near-zero

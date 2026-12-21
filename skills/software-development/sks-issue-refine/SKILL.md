@@ -3,7 +3,7 @@ name: sks-issue-refine
 description:
   Use when iterating a problem to convergence inside its GitHub issue via
   research and comments before deriving the PR.
-version: 0.1.1
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -68,8 +68,9 @@ acceptance criteria converge (wayfinder's fog cycle on the thread).
 
 ## Procedure
 
-1. Load — `gh issue view <N>`; read body + comments. If the problem can't
-   yet be stated, route to `sks-discussion`.
+1. Load — read the issue's body + comments (the read lives in
+   `references/github.md`). If the problem can't yet be stated, route to
+   `sks-discussion`.
 2. Enumerate the fog — one line per open question in your in-agent
    scratchpad (never post raw).
 3. Classify each question into one of the four kinds.
@@ -79,12 +80,13 @@ acceptance criteria converge (wayfinder's fog cycle on the thread).
    `references/delegate-research.md`). `grilling`/`prototype` engage the human
    serially — one question, wait, next.
 5. Post only the conclusion as a comment — each resolution is a single
-   `gh issue comment` stating the decision reached, nothing more. No finding
+   issue comment stating the decision reached, nothing more. No finding
    dumps, candidate lists, or reference trails; body stays the stable problem
-   statement. Durable References move into the body via `gh issue edit`. Keep
-   any reply to the human short and on-point. Comment shape: decision first,
-   evidence second (diff lines or command output), nothing else — one
-   resolution per comment, no nested parentheticals, asides become sentences.
+   statement. Durable References move into the body by editing it (both
+   commands: `references/github.md`). Keep any reply to the human short and
+   on-point. Comment shape: decision first, evidence second (diff lines or
+   command output), nothing else — one resolution per comment, no nested
+   parentheticals, asides become sentences.
 6. Convergence test — stop when: no item reads "build the X"; fog clears;
    body is a clean problem statement + decidable `- [ ]` ledger.
 7. Hand off — route to `sks-pr`/branch phase (`sks-dev` phase 3+).
@@ -129,9 +131,7 @@ acceptance criteria converge (wayfinder's fog cycle on the thread).
 
 ## Verification
 
-```bash
-gh issue view <N> --repo <org>/<repo> --json number,title,comments
-```
+Read the thread back — the query lives in `references/github.md`.
 
 Every open question has a resolution comment; body holds a problem statement +
 References only; convergence passes before `sks-pr` handoff.
@@ -146,6 +146,8 @@ References only; convergence passes before `sks-pr` handoff.
   vehicles, resolver, log alerting, wiki/docs census, ssh census, port
   holders, phantom citations, tailscale tags, fix order, auth proxy, audit
   log.
+- `references/github.md` — the issue read, resolution comment, body edit,
+  and read-back commands.
 
 ## Repo-specific notes
 

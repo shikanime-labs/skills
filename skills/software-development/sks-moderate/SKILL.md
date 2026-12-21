@@ -4,7 +4,7 @@ description:
   "Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or
   discussions, or locking conversations: Hide-feature classifiers, GraphQL
   mutations, REST locks, verification."
-version: 0.2.1
+version: 0.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -27,8 +27,9 @@ platforms:
 
 # Comment Moderation
 
-Moderate issues, PRs, and discussions with GitHub's Hide feature; the
-GraphQL operations are named minimize and unminimize. Moderation exists
+Moderate issues, PRs, and discussions with the Hide feature — a hide is a
+minimize and an unhide is an unminimize; the operations live in
+`references/minimize-procedure.md`. Moderation exists
 to improve readability: fold what a reader should skip, keep everything
 reversible — Hide never deletes and never edits, every moderation is
 one mutation away from undone.
@@ -50,15 +51,15 @@ surface moderation targets route their fold decisions here.
 
 ## Procedure
 
-Six steps, mechanics in `references/minimize-procedure.md`: permission
-pre-check (`viewerCanMinimize`), resolve the comment's GraphQL node ID
-(`IC_`/`PRRC_`/`DC_` - never the REST databaseId), hide
-(`minimizeComment` + classifier), verify by read-back not mutation
-return, unhide (`unminimizeComment`), and for PR review threads -
-hide is not resolve (`sks-converge` owns thread resolution).
+Six steps, mechanics in `references/minimize-procedure.md` — read it when
+executing a moderation: permission pre-check (moderation rights on the
+repo), resolve the comment's node ID (never the numeric id the REST read
+returns), hide with the matching classifier, verify by read-back not
+mutation return, unhide, and for PR review threads - hide is not resolve
+(`sks-converge` owns thread resolution).
 
 Locking conversations (freeze participation, reason recorded) is also
-in the reference - GraphQL for discussions, REST for issues/PRs.
+in the reference.
 
 Done when the targeted comment flipped and only that comment changed state.
 

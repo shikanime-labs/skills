@@ -4,7 +4,7 @@ description:
   "Use when provisioning, assigning or auditing GitHub milestones: milestone
   shape and title convention, release planes per org, drift audit, rename
   backfill."
-version: 0.4.2
+version: 0.5.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -52,7 +52,7 @@ known.
 | title    | per the Title convention below                              |
 | due_on   | the release's ship date, full ISO UTC timestamp             |
 | state    | open until the release ships, then closed                   |
-| description | the release with its code name — e.g. `26.11 (Zokor)`   |
+| description | `<release> (<code name>)` — e.g. `26.11 (Zokor)`       |
 
 The table is the release shape. A goal-class milestone carries `title` and
 `state` only — no `due_on` (there is no ship date to commit to; never invent
@@ -79,8 +79,8 @@ kebab slugs — the milestone is not the surface to decorate or slugify them.
 - Never retitle a version identifier into prose: a `YY.MM`, `X.Y.Z`, or
   `vX.Y — <Qualifier>` title already conforms — adding a `Release` prefix,
   a code name, or any other decoration breaks the addressing contract
-  (`gh issue edit --milestone` and `gh pr edit --milestone` take the title
-  verbatim).
+  (milestones are addressed by title; the edit commands live in
+  `references/github.md` and take the title verbatim).
 - A goal title is capitalized text, not a slug: `Hetzner inference support`,
   never `hetzner-inference-support` or `Add the Hetzner inference support
   milestone`. No conventional prefix (`feat:`) — the family bans prefixes on
@@ -89,13 +89,8 @@ kebab slugs — the milestone is not the surface to decorate or slugify them.
 ### Backfill rename
 
 Fixing a drifted title is a PATCH on the milestone — the number is stable,
-items and audit history follow the title:
-
-```bash
-gh api repos/<org>/<repo>/milestones/<number> -X PATCH \
-  -F title="<conforming title>"        # -F: no expansion; the title is literal
-gh api repos/<org>/<repo>/milestones  --jq '.[].title'   # read back
-```
+items and audit history follow the title. The rename command and its
+read-back live in `references/github.md`.
 
 Batch shape: every rename lands behind the gated sks-bulk table — repo,
 milestone number, old title, new title — approved before the first PATCH.
@@ -107,35 +102,20 @@ milestone number, old title, new title — approved before the first PATCH.
 Live enumeration, never a snapshot alone — the roster shifts with renames,
 archives, and new repos. The roster test (which repos a plane covers) is an
 org fact; `references/shikanime.md` ships the nixpkgs plane's `flake.nix`
-probe:
-
-```bash
-# ORGS — the target orgs (org fact)
-for org in $ORGS; do
-  gh repo list "$org" --limit 200 --json name,isArchived \
-    --jq '.[] | select(.isArch | not) | .name' \
-    | while read -r r; do
-        gh api "repos/$org/$r/contents/flake.nix" --jq .name >/dev/null 2>&1 \
-          && echo "$org/$r"
-      done
-done
-```
+probe. Read `references/github.md` when running the loop: it lists every
+non-archived repo of the target orgs and probes each for a root
+`flake.nix`.
 
 When the live count disagrees with the org reference's snapshot, the live
 scan wins — update the snapshot in the same unit.
 
 ### 2. Provision (or verify) the milestone
 
-Idempotent per repo — create only when the title is absent:
-
-```bash
-gh api repos/<org>/<repo>/milestones --input payload.json
-# payload.json: {"title": "<title>", "state": "open",
-#                "description": "<release> (<code name>)",
-#                "due_on": "<ISO UTC ship date>"}   # midday UTC — midnight
-#                anchors a day early in western timezones (date-only storage)
-gh api repos/<org>/<repo>/milestones --jq '.[].title'   # read back
-```
+Idempotent per repo — create only when the title is absent. The shape is
+the table above; the due date is a full ISO UTC timestamp anchored at
+midday, because a midnight anchor lands a day early in western timezones
+(the forge stores the date only). The create call, its payload and the
+read-back live in `references/github.md`.
 
 A full-roster roll is a gated batch (`sks-bulk` shape): present the table —
 repo, action (create / exists / skip), title, due — and wait for approval.
@@ -150,10 +130,8 @@ milestone is honest, a wrong one is noise.
 
 ### 4. Audit
 
-```bash
-gh api repos/<org>/<repo>/milestones \
-  --jq '.[] | "\(.title) open=\(.open_issues) closed=\(.closed_issues)"'
-```
+Read every roster repo's milestones with their open and closed counts —
+the audit query lives in `references/github.md`.
 
 Offenders: a roster repo missing the current title; a shipped release whose
 milestone is still open; items the plane's eligibility rule marks
@@ -174,10 +152,12 @@ harness → skip this step; the GitHub state is the state.
 
 ## Pitfalls
 
-- **Milestones are addressed by title.** `--milestone 12` fails with
-  "'12' not found"; the number is not an identifier.
+- **Milestones are addressed by title.** The number is not an identifier;
+  the number form is refused (the error text lives in
+  `references/github.md`).
 - **`due_on` needs a full ISO timestamp with timezone**
-  (`2026-11-23T12:00:00Z`), not a bare date; a bare date 422s.
+  (`2026-11-23T12:00:00Z`), not a bare date; the API refuses a bare date
+  (the error lives in `references/github.md`).
 - **The roster is live, not memorized.** Re-run discovery every cycle; the
   org reference's snapshot dates fast.
 - **Closing a milestone does not close its items.** GitHub leaves orphan
@@ -194,27 +174,12 @@ harness → skip this step; the GitHub state is the state.
 
 ## Verification
 
-```bash
-gh api repos/<org>/<repo>/milestones --jq '.[].title'   # plane present
-gh api repos/<org>/<repo>/issues/<N> --jq .milestone.title   # assignment landed
-```
+Read back the plane on every roster repo, and the assignment on the item
+(the read-back queries live in `references/github.md`).
 
 Conformance audit — every title across the target orgs against the Title
-convention table (`$ORGS` from the org reference):
-
-```bash
-for org in $ORGS; do
-  for r in $(gh repo list "$org" --limit 300 --json name,isArchived \
-      --jq '.[] | select(.isArch | not) | .name'); do
-    gh api "repos/$org/$r/milestones?state=all" \
-      --jq '.[] | .title
-      | select(test("^[a-z]|^Release") and (test("^v[0-9]") | not))' \
-      | sed "s|^|$org/$r: |"
-  done
-done
-```
-
-An empty audit output means every title conforms.
+convention table (`$ORGS` from the org reference); the audit loop lives in
+`references/github.md`. An empty audit output means every title conforms.
 
 ## See also
 

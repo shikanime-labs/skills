@@ -4,7 +4,7 @@ description:
   "Use when closing a work loop with a status block, or when a body of work
   needs a durable analytical report — migration, incident, comparison,
   architecture decision — measured from real snapshots."
-version: 0.2.5
+version: 0.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -218,21 +218,19 @@ and every claim names the file or command behind it.
   because `main` genuinely advanced (a sibling landed since), and that is
   a finding for the block — name the newer commit and whether the loop's
   output is superseded — never a state to assert away silently. Separate
-  the two by reading the compare before editing the probe. REST
-  `pulls/<N>` reads `merged: true` with `state: closed` where `gh pr view
-  --json state` says `MERGED`, and an existence check judged by a JSON
-  body is truthy on the error object a 404 returns. `gh pr view --json`
-  field names differ from GraphQL's (`headRefOid` is REST `head.sha`;
-  `mergeQueueEntry` exists only in GraphQL) — an `Unknown JSON field`
-  line is the probe's shape, not a missing value. A hand-typed sha is a
-  typo waiting to be a claim: resolve every sha from the API response
-  and print the first 12, never from memory of an earlier read.
+  the two by reading the compare before editing the probe. The API
+  surfaces disagree on shape — a merged pull's state, an existence check
+  judged by a JSON body, and the CLI's JSON field names each read wrong
+  in a predictable way; the shapes live in `references/block.md`. A
+  hand-typed sha is a typo waiting to be a claim: resolve every sha from
+  the API response and print the first 12, never from memory of an
+  earlier read.
 - A defect a SIBLING's landing left (a squash without the DCO line, a
   duplicated trailer) found during the register sweep is an unchecked Result
   item with its name — not a footnote, and not repaired by rewriting `main`.
   Disclose it; the operator decides.
 - A rollup reported as one number (`ok=7`) hides the shape underneath: four
-  of seven check-runs can be skipped, which means no review ran at all.
+  of seven checks can be skipped, which means no review ran at all.
   Decompose a count whenever a category is not a pass.
 - A block already delivered whose grading you now know was too lenient:
   re-grade it in the next block's objective instead of letting the earlier

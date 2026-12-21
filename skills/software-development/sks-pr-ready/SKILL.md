@@ -3,8 +3,8 @@ name: sks-pr-ready
 description:
   "Use when switching an org PR from draft to ready for human review: verify
   CI green on the pushed head, first review done, triage complete, body
-  reconciled with the diff, then gh pr ready."
-version: 0.1.0
+  reconciled with the diff, then mark the PR ready."
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -30,8 +30,10 @@ platforms:
 
 Flip a PR from draft to ready — the handoff from agent work to human review.
 Every PR opens as a draft (`sks-pr`); this skill is the validation gate that
-must pass before `gh pr ready`. It never merges: approval and landing stay
-with the human (`sks-land`).
+must pass before the PR leaves draft. It never merges: approval and landing
+stay with the human (`sks-land`). Every GitHub read and the flip command
+itself live in `references/github.md`; read it when a step below names a
+query.
 
 ## When to Use
 
@@ -49,12 +51,12 @@ earlier gate — restart at step 1.
 1. Pin the head.
 
    ```bash
-   gh pr view <N> --repo <org>/<repo> --json headRefOid,isDraft,state
    jj log -r @ -T 'commit_id' --no-graph
    ```
 
-   `headRefOid` must equal the local commit the validation ran against.
-   `isDraft=false` already means nothing to do: report and stop.
+   The PR's head must equal the local commit the validation ran against —
+   read `references/github.md` for the head query. A PR already out of
+   draft means nothing to do: report and stop.
 
 2. Reconcile the body with the diff. On every push or update to the PR,
    the body must be reconciled before the flip — diff is the source of
@@ -66,11 +68,9 @@ earlier gate — restart at step 1.
 
 3. CI green on that head.
 
-   ```bash
-   gh pr checks <N> --repo <org>/<repo>
-   ```
-
-   Every check `pass` or `skip`. `fail` or `pending` means wait or fix; a red
+   Read the checks on that head — every check green or explicitly skipped;
+   the checks command and its status vocabulary live in
+   `references/github.md`. A red or pending check means wait or fix; a red
    check is a gate doing its job, never flipped past. Code-quality gates
    like SonarQube count as CI here.
 
@@ -80,42 +80,28 @@ earlier gate — restart at step 1.
    voids prior reviews.
 
 5. Triage complete. `sks-triage` has filled the empty derivable
-   fields — labels, assignee, milestone — and the Development link exists:
-
-   ```bash
-   gh pr view <N> --repo <org>/<repo> --json labels,assignees,milestone,\
-   closingIssuesReferences
-   ```
-
-   `closingIssuesReferences` non-empty; an empty array means the issue link
-   was never created — run the Development-link procedure in
+   fields — labels, assignee, milestone — and the Development link exists
+   (the metadata query lives in `references/github.md`). The linked issue
+   must be present; an empty link means the issue link was never created —
+   run the Development-link procedure in
    `sks-triage/references/pr-scope.md` before the flip.
 
 6. Parity and mergeability.
 
-   ```bash
-   gh pr view <N> --repo <org>/<repo> --json title,mergeable,mergeStateStatus
-   ```
-
-   PR title equals the commit subject; `mergeable="MERGEABLE"`;
-   `CONFLICTING`/`DIRTY` means rebase onto `main` and restart at step 1.
-   `mergeable` is computed lazily — a fresh recompute is cheaper than a
-   stale `CONFLICTING`.
+   PR title equals the commit subject; the PR must be mergeable with no
+   conflict against `main` — a conflicting state means rebase onto `main`
+   and restart at step 1. Mergeability is computed lazily — a fresh
+   recompute is cheaper than a stale conflict verdict. The query and its
+   status vocabulary live in `references/github.md`.
 
 7. Flip.
 
-   ```bash
-   gh pr view <N> --repo <org>/<repo> --json headRefOid -q .headRefOid
-   gh pr ready <N> --repo <org>/<repo>
-   gh pr view <N> --repo <org>/<repo> --json headRefOid,isDraft
-   ```
-
-   Re-read `headRefOid` immediately before the flip — it must still equal
-   the validated commit, full ID against full ID. After the flip, re-check:
-   a changed head means `gh pr ready --undo` (back to draft) and restart at
-   step 1, never a success report. Report the gate results with the flip.
-   From here the human reviews; their approval (`sks-land`) merges — never
-   this skill.
+   Re-read the head immediately before the flip — it must still equal the
+   validated commit, full ID against full ID. After the flip, re-check: a
+   changed head means back to draft (the flip and its undo live in
+   `references/github.md`) and restart at step 1, never a success report.
+   Report the gate results with the flip. From here the human reviews;
+   their approval (`sks-land`) merges — never this skill.
 
 ## Pitfalls
 
@@ -126,20 +112,17 @@ earlier gate — restart at step 1.
 - Flipping with a red check to "unblock" review — surface the failure,
   fix the head, re-run the gates.
 - Skipping the issue link: triage fields look complete while
-  `closingIssuesReferences` is empty — check it explicitly.
-- The approving review comes from the operator, not the agent; GitHub
-  rejects review requests aimed at the PR author (422).
-- `mergeable` read once and cached — re-query after any rebase or push.
+  the linked issue is empty — check it explicitly.
+- The approving review comes from the operator, not the agent; the forge
+  rejects a review request aimed at the PR author (the error code lives in
+  `references/github.md`).
+- Mergeability read once and cached — re-query after any rebase or push.
 
 ## Verification
 
-```bash
-gh pr view <N> --repo <org>/<repo> --json isDraft,headRefOid,mergeable
-```
-
-`isDraft=false`, `headRefOid` still the validated commit, `mergeable`
-unchanged. A later push re-opens the gate train — the flip is only valid
-for the head it validated.
+Out of draft, the head still the validated commit, mergeability unchanged —
+the read-back query lives in `references/github.md`. A later push re-opens
+the gate train — the flip is only valid for the head it validated.
 
 ## See also
 

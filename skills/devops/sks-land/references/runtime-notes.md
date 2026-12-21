@@ -344,6 +344,15 @@ force-delete flag reads as dangerous); delete the local ref with
 squash commit makes it "not fully merged" — don't chase that hint, the
 squash on `main` IS the merge.
 
+The plain-git teardown shows the explicit guarded probe — it exits 0 only
+while the branch survives the merge, and a "Nothing changed" push proves
+nothing:
+
+```bash
+gh api repos/<org>/<repo>/branches/<branch> >/dev/null 2>&1 \
+  && gh api -X DELETE repos/<org>/<repo>/git/refs/heads/<branch>
+```
+
 When the local branch never existed (only its remote-tracking ref does), the
 API delete plus `git remote prune origin` is the full teardown — prune is the
 settle step that clears the stale `origin/<branch>` ref; verify with

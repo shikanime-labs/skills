@@ -3,6 +3,14 @@
 Reference commands for this reference. Not needed at default skill load; read
 when actually reconciling review threads.
 
+## Read a PR's state, head and files
+
+The read a `restack on <PR N>` instruction needs before any rebase.
+
+```bash
+gh pr view <N> --repo <org>/<repo> --json state,headRefOid,files
+```
+
 ## Check approval on current head
 
 ```bash

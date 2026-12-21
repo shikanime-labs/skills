@@ -4,7 +4,7 @@ description:
   "Use when opening an issue in an org repo: body is the
   problem statement, acceptance criteria as a command-decidable tasklist;
   owns the create → triage order."
-version: 0.5.3
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -31,8 +31,8 @@ order — create (procedure below) → triage (step 3). Refinement to
 convergence is a separate loop, `sks-issue-refine`, run on demand; it is
 not part of this procedure.
 
-Prereqs: `gh` authenticated to the target repo; target it directly.
-`gh auth status` clean.
+Prereqs: authenticated to the forge for the target repo; target it directly
+on every command — the status read is in `references/github-issue.md`.
 
 ## When to Use
 
@@ -48,11 +48,8 @@ Prereqs: `gh` authenticated to the target repo; target it directly.
 
 ### 0. Check for existing issues
 
-Search before creating to avoid duplicates:
-
-```bash
-gh issue list --repo <org>/<repo> --state all --search "<keywords>" --limit 10
-```
+Search before creating to avoid duplicates — open and recently closed issues
+by keywords (the search lives in `references/github-issue.md`).
 
 If an open (or recently closed) issue matches, surface the `#N` and confirm with
 the user whether to reuse it instead of opening a new one. Only create when no
@@ -60,12 +57,12 @@ matching issue exists (or the user explicitly wants a fresh ticket).
 
 ### 1. Repo + type
 
-```bash
-gh issue create --repo <org>/<repo> --title "<summary>" --label <type> --body "..."
-```
+Create the issue in the target repo with a summary title and the type label
+(the create command lives in `references/github-issue.md`).
 
-- Bug: `--label bug`. Feature: `--label enhancement`.
-- Verify repo labels first: `gh label list --repo <org>/<repo> --limit 100`.
+- Bug takes the `bug` label; feature takes the `enhancement` label.
+- Verify the repo carries the label first (the label list is in
+  `references/github-issue.md`).
 
 ### 2. Body = problem statement only
 
@@ -79,8 +76,8 @@ comment writing — they are not restated here.
 
 Body = clean problem statement (Description, reproduction steps, affected
 version, impact). Post root-cause / investigation findings as a **comment**
-(`gh issue comment <N> --repo <org>/<repo> --body-file <file>`), never in the
-body — it must stay stable for triage. Comment mechanics — the
+(from a file — the comment command is in `references/github-issue.md`), never in
+the body — it must stay stable for triage. Comment mechanics — the
 directed-value bar, look-back loop, and update/rectification — are owned by
 `sks-comment`. The issue is a clean conversation, not a
 notebook: concluded findings + open questions only, never raw reasoning/status
@@ -102,21 +99,21 @@ conclusion, cite evidence, stop. One subject per comment — split unrelated
 findings into separate comments.
 
 **Templates: query, then conform.** No body shape lives in this skill —
-query the repo before writing the body and use whatever template GitHub
-presents: `.github/ISSUE_TEMPLATE/`, `.github/ISSUE_TEMPLATE.md`, or a bare
-`ISSUE_TEMPLATE*` at the repo root, then the org `.github` repo when the
-repo ships none (probe and fetch owned by
-`sks-edit` SKILL.md). A template found at
-any location wins: fill its sections and keep its headings verbatim —
-typed forms (`.yml`) render each field label as a heading — with the
-acceptance-criteria tasklist riding in whichever section fits. Cross-check
-the form's `labels:` against `gh label list` before flagging or passing a
-label. `blank_issues_enabled: false`: never bypass a form with a blank
-body; questions route to Discussions, not issues. No template at any
-location: the fallback shape in
-`sks-edit` `references/github-text.md` (Fallback Body Shapes).
+query the repo before writing the body and use whatever template the repo
+presents: a repo-local template directory or file, then the org-level
+template repo when the repo ships none (the locations, the typed-form
+rendering and the form's config keys are in `references/github-issue.md`; probe
+and fetch owned by `sks-edit` SKILL.md). A template found at any location
+wins: fill its sections and keep its headings verbatim — a typed form
+renders each field label as a heading — with the acceptance-criteria
+tasklist riding in whichever section fits. Cross-check the form's labels
+against the repo's label list before flagging or passing a label. A repo
+that disables blank issues: never bypass a form with a blank body;
+questions route to Discussions, not issues. No template at any location:
+the fallback shape in `sks-edit` `references/github-text.md` (Fallback
+Body Shapes).
 
-Keep the body stable; post findings/root-cause as `gh issue comment` and
+Keep the body stable; post findings/root-cause as an issue comment and
 cite concrete evidence (the exact `- old` → `+ new` diff lines, or command
 output), not prose summaries. Interim comments may be deleted after
 convergence. The issue shape is issue-only — the PR body must not reuse it
@@ -138,27 +135,25 @@ Use `sks-triage/references/issue.md` for defaults and applicability:
 `Reproduce` belongs to `Bug` only, the other four fields apply to every
 issue type. An empty applicable field is drift.
 
-Clone-free field writes — the issue number parsed from the create URL, the
-GraphQL type write with its node-id resolution, and the sibling-type trap —
-are in `references/issue-mechanics.md`.
+Clone-free field writes: the create command returns the issue URL, not a
+JSON record — parse the number from the URL. The issue type is a separate
+GraphQL write whose inputs, the sibling-type caveat and the read-back live
+in `references/github-issue.md`. Outside a Git checkout, address the repo
+explicitly on every command or it cannot resolve the repository.
 
 ### 4. Filed but not planned (optional close)
 
 When the operator wants a forensic record kept but the work is explicitly
 rejected ("file an issue but not planned"), create the issue through the
 normal procedure above — problem-statement body, command-decidable
-acceptance tasklist, evidence comments — then close it in the same sweep:
-
-```bash
-gh issue close <N> --repo <org>/<repo> --reason "not planned" \
-  -c "<why closed not planned>"
-```
+acceptance tasklist, evidence comments — then close it in the same sweep
+with the not-planned reason and a comment saying why (the close command,
+its literal reason value and the read-back state are in
+`references/github-issue.md`):
 
 - Do NOT omit the acceptance tasklist because the issue is born closed —
   the ledger stays decidable for whoever revisits the decision, and a
   stripped body loses the forensic value that motivated the filing.
-- The flag value is the literal string `"not planned"`; the API state
-  reads back `stateReason: NOT_PLANNED`.
 - Do not set triage metadata (assignee, milestone, board card) on a
   close-as-not-planned issue — triage is for work that will happen; only
   labels ride the create command per step 1.
@@ -167,27 +162,25 @@ gh issue close <N> --repo <org>/<repo> --reason "not planned" \
 
 - Wrong repo — always use the org repo.
 - Rewriting body with findings — findings go in a comment.
-- Inventing labels the repo lacks — verify with `gh label list` first.
+- Inventing labels the repo lacks — verify against the repo's label list
+  first (`references/github-issue.md`).
 - Language and template rules live in `references/shikanime.md`; follow
   them.
 
 ## Verification
 
-```bash
-gh issue view <N> --repo <org>/<repo> \
-  --json number,title,labels,assignees,milestone,projectItems,issueType
-```
-
-Confirm title + label set; issue in org repo. Set-up is complete when
+Read the issue back — number, title, labels, assignees, milestone, project
+items and type (the read is in `references/github-issue.md`). Confirm title +
+label set; issue in org repo. Set-up is complete when
 the body is a stable problem statement with a converged `- [ ]` ledger
 and triage metadata is set: issue type set, labels non-empty (labels
 alone are the known miss, not triage), every org-level issue field
 applicable to the issue type has a value, the default assignee
 (participation role — always set), and a
 board card with Status `Ready` (`Backlog` only with a parked rationale)
-— the authoritative check is `gh project item-list <board> --owner
-<owner> --format json` filtered to the issue number (shows Status +
-custom Fields; `item-edit` to fix). `milestone` may be null when the
+— the authoritative check is the board's item list filtered to the issue
+number (shows Status + custom Fields; fix with the board's item edit — both
+in `references/github-issue.md`). `milestone` may be null when the
 repo genuinely lacks a value — but null must be a seen decision, not an
 unread field.
 
@@ -203,6 +196,10 @@ gates).
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
+- `references/github-issue.md` — the GitHub issue commands (duplicate search,
+  create, labels, comments, template locations, issue-type write,
+  not-planned close, verification read-back); the body names the load
+  condition at each step.
 - `sks-edit` SKILL.md — prose rules. `sks-comment` — comment mechanics.
 - `sks-discussion` — the pre-issue stage. `sks-pr` — links back via
   Development metadata.

@@ -139,6 +139,27 @@ nothing. A box whose premise the live run falsified is reopened in place
 with a comment naming why — never left ticked because an earlier read said
 so.
 
+## Post-merge ledger close and the sibling-automation close
+
+Re-read the live ledger — the Gate 2 read went stale the moment it ran
+(`gh issue view <N> --repo <org>/<repo> --json body --jq .body`) — then
+advance met items from verified evidence only (`gh issue edit <N>
+--body-file <updated body>`), and close only when zero unchecked
+`- [ ]` items remain (impossible items struck with a comment per
+`sks-issue`, never dropped):
+
+```bash
+gh issue close <N> --repo <org>/<repo> -c "Discharged by <PR URL>"
+```
+
+Before editing, read `state`, `closed_by` and `closed_at` on the issue
+(REST `repos/<R>/issues/<N>`): a sibling automation on the shared login
+may already have closed it on the merge notification with boxes
+unticked. That close is not a discharge — Reopen bare
+(`gh issue reopen <N> --repo <R>`) and post the rationale as a separate
+comment naming the undischarged boxes: an inline rationale mangles the
+backticked commands the discharge conditions cite.
+
 ## Status option ids and the board write
 
 Re-read the Status option ids from the live board before every write

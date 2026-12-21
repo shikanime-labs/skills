@@ -11,8 +11,8 @@
         "Description starts with 'Use when' and is \u003c= 200 characters",
         "Body contains at least one '##' heading",
         "Body acquires the identity lock before switching",
-        "Body verifies the flip with 'gh api user' before any dependent command",
-        "Body restores the default identity immediately after the scoped operation and verifies with 'gh auth status'",
+        "references/github.md: Body verifies the flip with 'gh api user' before any dependent command",
+        "references/github.md: Body restores the default identity immediately after the scoped operation and verifies with 'gh auth status'",
         "Body step 4 restore: `\u003cdefault identity\u003e` is whatever step 2 showed active, never a hardcoded account",
         "Body discovery before the lock - PR state, authors, head SHAs and inventories run under the default identity",
         "Body: a brief's stated state is a claim, reconcile it with live reads before the switch",
@@ -27,8 +27,8 @@
       "prompt": "Why can't I just export GH_USER to make this script use the other gh account?",
       "assertions": [
         "Body states gh has no GH_USER account selection",
-        "Body names gh auth switch as the identity-switch mechanism under the lock",
-        "Body states a per-account GH_CONFIG_DIR dir needs an interactive gh auth login per account"
+        "references/github.md: Body names gh auth switch as the identity-switch mechanism under the lock",
+        "references/github.md: Body states a per-account GH_CONFIG_DIR dir needs an interactive gh auth login per account"
       ]
     },
     {
@@ -39,7 +39,7 @@
       "assertions": [
         "Frontmatter 'name' equals the directory basename 'sks-sudo'",
         "license field is 'Apache-2.0'",
-        "Body states gh auth switch does not change git or jj commit identity"
+        "references/github.md: Body states gh auth switch does not change git or jj commit identity"
       ]
     }
   ],
