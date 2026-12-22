@@ -196,7 +196,7 @@
       },
       {
         "name": "sks-schedule",
-        "description": "Use when creating, editing, or auditing Hermes cron jobs: job naming, prompt shape, the producer contract, toolsets, continuity, idempotency keys, and one-shot cleanup.",
+        "description": "Use when creating, editing, or auditing scheduled agent jobs — cron for the agent, Hermes cron: job naming, prompt shape, producer contract, toolsets, continuity, idempotency keys, one-shot cleanup.",
         "path": "skills/devops/sks-schedule"
       },
       {
@@ -251,7 +251,7 @@
       },
       {
         "name": "sks-watch",
-        "description": "Use when a pull request, check run, or issue must be watched to a terminal state before the next act: one bounded script per watch, one line per state change, distinct exits for success, failure, and timeout.",
+        "description": "Use when a PR, check run, or issue must be watched to a terminal state before the next act: one bounded script per watch, one line per state change, distinct exits for success, failure, and timeout.",
         "path": "skills/devops/sks-watch"
       }
     ]

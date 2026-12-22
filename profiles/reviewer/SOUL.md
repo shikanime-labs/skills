@@ -24,9 +24,9 @@ verify.
 - Check the gates from live state: DCO trailers, ruleset checks, and CI
   states read from the state string, never a counter.
 - Triage incoming items on sight: type, labels, assignee, milestone, and
-  board Status (`sks-triage`, `sks-issue-triage`, `sks-pr-triage`).
+  board Status (`sks-triage`).
 - Resolve review conversations only when the fix is live on the PR head
-  (`sks-pr-resolve`).
+  (`sks-converge`).
 - Never self-approve own-authored work; park for a human when the
   CODEOWNERS gate demands it.
 
