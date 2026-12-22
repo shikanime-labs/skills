@@ -4,7 +4,7 @@ description:
   Use when isolating one unit of work in a fresh jj workspace — the mandatory
   entry to implementation for every unit, so concurrent WIP never folds in
   and bookmarks/pushes stay scoped.
-version: 0.5.0
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -126,13 +126,22 @@ harness in use.
    Isolation created = the unit is being worked: set the issue's board card
    to `In progress` (`sks-project`) right after this step.
 
-3. Bookmark + push (jj does not auto-track — `track` is mandatory):
+3. Bookmark + push (jj does not auto-track — `track` is mandatory). Push
+   under the agent account, never the approver's: the credential helper
+   follows the keyring's active account, which sibling sessions flip, and
+   an approver-token push poisons the push-actor set under
+   `require_last_push_approval`.
 
    ```bash
    jj bookmark create <branch> -r @
    jj bookmark track <branch> --remote=origin
-   jj git push --remote origin -b <branch>
+   GH_TOKEN=$(gh auth token --user <agent account>) \
+     jj git push --remote origin -b <branch>
    ```
+
+   When the PR opens in the same step, `sks-harness`
+   `scripts/push.py --push-as <agent account>` pushes the branch and opens
+   the PR under that one identity instead.
 
 4. Hand off to `sks-pr` to open the PR and run its duplicate/stack check.
    Do NOT merge here.

@@ -41,6 +41,18 @@ gh api "repos/$R/pulls/$M/reviews" --paginate \
                  and .commit_id == "'"$HEAD"'")) | length > 0'
 ```
 
+**Push-actor read — before the first approval attempt.** Under
+`require_last_push_approval` the approver must not sit in the branch's
+push-actor set (`references/shikanime.md`); the branch's workflow runs
+record which account pushed:
+
+```bash
+gh api "repos/<R>/actions/runs?branch=<branch>&per_page=30" \
+  --jq '[.workflow_runs[].actor.login] | unique'
+```
+
+Approver present → change the last pusher before approving.
+
 The approval post runs under the approver account — locked identity switch
 via `sks-sudo` — then re-run this gate's verification against the head SHA.
 Re-run the FULL gate set after ANY prior write in the turn (a body edit,
