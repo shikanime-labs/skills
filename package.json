@@ -135,6 +135,11 @@
         "path": "skills/software-development/sks-issue-refine"
       },
       {
+        "name": "sks-learn",
+        "description": "Use when the user asks to learn, absorb, or turn a source — a doc URL, a code directory, a book, a spec, pasted notes — into a reusable skill: one tight body or a knowledge-base layout.",
+        "path": "skills/software-development/sks-learn"
+      },
+      {
         "name": "sks-iterate",
         "description": "Use when running a board-driven work loop: pull the next card, apply the coordination ladder, and stop only when done or blocked, or to raise a question or a finding that may derive work.",
         "path": "skills/productivity/sks-iterate"
