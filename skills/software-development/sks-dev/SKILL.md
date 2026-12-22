@@ -4,7 +4,7 @@ description:
   "Use when running the local dev loop in a target org's repos: branching in a
   fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
   a plain PR merge or direct push."
-version: 0.14.0
+version: 0.15.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -199,8 +199,15 @@ surfaced.
 jj git remote add origin "git@github.com:<org>/<repo>.git" 2>/dev/null || true
 jj bookmark create <branch> -r @        # brand-new branch FIRST, then track
 jj bookmark track <branch> --remote=origin
-jj git push --remote origin -b <branch>
+GH_TOKEN=$(gh auth token --user <agent account>) \
+  jj git push --remote origin -b <branch>
 ```
+
+Push under the agent account, never the approver's: the credential helper
+follows the keyring's active account, which sibling sessions flip, and an
+approver-token push poisons the push-actor set under
+`require_last_push_approval`. `sks-delegate` step 3 carries the
+`sks-harness` `scripts/push.py --push-as` variant.
 
 jj does not auto-track bookmarks — without `track`, push is rejected. Never
 trust a success line: a rewrite can leave the bookmark behind and `git push`
@@ -221,8 +228,10 @@ Narrowing an already-pushed PR in place (drop a file/hunk, no new PR):
 jj restore --from @- --to @ <file-to-drop>
 jj diff -s                                  # ONLY intended files remain
 jj describe -m "<same subject>"             # re-signs + re-points bookmark
-jj git push --remote origin -b <branch>     # "move sideways" — no force
 ```
+
+Then push the sideways move under the agent token per the Push flow above
+— no force.
 
 After a multi-line block deletion, re-read the file: a trailing comment
 anchor can get duplicated — remove the stray copy before pushing.

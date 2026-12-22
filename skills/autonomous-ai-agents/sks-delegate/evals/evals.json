@@ -11,7 +11,8 @@
         "Frontmatter license field is 'Apache-2.0'.",
         "Body contains at least one '##' heading.",
         "Body opens the workspace via `jj workspace add ../\u003crepo\u003e.\u003cunit\u003e -r 'main@origin'`.",
-        "Body pins `-r 'main@origin'` so the workspace forks from the remote tip."
+        "Body pins `-r 'main@origin'` so the workspace forks from the remote tip.",
+        "Body: step 3 pushes under the agent account via `gh auth token --user \u003cagent account\u003e` — the credential helper follows the keyring's active account and an approver-token push poisons the push-actor set under `require_last_push_approval`"
       ]
     },
     {

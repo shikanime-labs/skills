@@ -3,7 +3,7 @@ name: sks-land
 description:
   Use when landing a target-org PR after reconciliation by sks-converge and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.10.0
+version: 0.11.0
 author: Automata
 license: Apache-2.0
 metadata:

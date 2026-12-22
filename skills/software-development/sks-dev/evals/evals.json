@@ -35,7 +35,8 @@
         "Body says to push working branches to 'origin' the org repo",
         "Body contains 'jj does not auto-track bookmarks'",
         "Body pitfall index routes splitting a snapshot edit out of an already-pushed '@' and headless squash of a conflicted commit to references/jj-recovery.md",
-        "Body pitfall index routes reading the live Envoy route table from the gateway admin config dump to references/route-audit.md"
+        "Body pitfall index routes reading the live Envoy route table from the gateway admin config dump to references/route-audit.md",
+        "Body: the Push flow runs `gh auth token --user \u003cagent account\u003e` before `jj git push` — the credential helper follows the keyring's active account and an approver-token push poisons the push-actor set under `require_last_push_approval`"
       ]
     },
     {

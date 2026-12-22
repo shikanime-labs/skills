@@ -33,7 +33,8 @@
         "A 'references/drop-reopen.md' file exists and carries both procedures: reading the linked issue's LIVE close state first on a drop, and restoring the branch at the exact closed sha on a reopen",
         "Body gates on a rollup over every check-run on the head — none running, none failed — never a name-filtered subset",
         "references/shikanime.md: Body treats only an `added_to_merge_queue` timeline event as enrollment, because arming is accepted on a red head",
-        "A 'references/shikanime.md' file exists and carries: 'list is not green' 'That add must be the newest queue event' 'newer than the head'"
+        "A 'references/shikanime.md' file exists and carries: 'list is not green' 'That add must be the newest queue event' 'newer than the head'",
+        "references/landing-gates.md: Gate 3 reads the push-actor set with `repos/\u003cR\u003e/actions/runs?branch=\u003cbranch\u003e\u0026per_page=30` before the first approval attempt — approver present, change the last pusher before approving"
       ]
     },
     {
