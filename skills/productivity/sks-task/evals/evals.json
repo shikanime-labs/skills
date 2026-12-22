@@ -45,13 +45,13 @@
       "files": [],
       "prompt": "I have four independent refactors to do in shikanime-labs/machines and want to run them in parallel without them stepping on each other. How should I set this up?",
       "assertions": [
-        "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
+        "See also: 'sks-harness' — the harness surface selection rule this router applies",
         "YAML frontmatter parses and 'name' equals 'sks-task'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body mentions 'jj workspace add' for fan-out",
-        "Body references dependency-order landing for dependent chains"
+        "references/fan-out.md: 'jj workspace add' for fan-out",
+        "references/fan-out.md: each root-to-leaf chain is a DEPENDENT CHAIN, each link its own PR; land the top link"
       ]
     },
     {
@@ -64,9 +64,9 @@
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body says to record the tree before fan-out",
-        "Body states one delegated child per leaf and never bundles leaves",
-        "Body mentions 'jj workspace forget' to retire workspaces"
+        "references/fan-out.md: Tree before work; record tree in plan",
+        "references/fan-out.md: one child per leaf; never bundle two leaves",
+        "references/fan-out.md: Retire with 'jj workspace forget'"
       ]
     },
     {
@@ -79,8 +79,8 @@
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body requires the dispatcher to re-run checks in each workspace",
-        "Body mentions 'jj workspace list' or 'jj log' for verification"
+        "references/fan-out.md: Parent re-verifies every gate via terminal in each workspace before reporting done",
+        "references/fan-out.md: Verify with 'jj workspace list' before reporting the wave done"
       ]
     },
     {
@@ -127,25 +127,25 @@
       "files": [],
       "prompt": "Forty issues on the board each hold acceptance boxes and the owner needs every box measured in a decision-ready table tonight. Fan the reads out to children; one child already reported that ssh to the fleet is refused by policy.",
       "assertions": [
-        "Body: 'caps at roughly 50 tool calls and a measured box costs at least two'",
-        "Body: cap a leaf by the number of items it must measure, never by a count of issues",
-        "Body: 'Make each child create its output file empty before its first read'",
-        "Body: 'rewrite it after every item, so a capped child leaves a valid partial'",
-        "Body: the file is the deliverable; the final message of a child never is",
-        "Body: slice the set so leaves are disjoint by construction and prove the slice with a count: rows summed across leaves equal distinct (repo, number) pairs",
-        "Body: write ONE contract file every child reads, holding the verdict vocabulary, the read rules, the output schema and the access facts",
-        "Body: 'the files no longer use sends every child to a missing path'",
-        "Body: a parked issue that is not on any leaf is a wrong claim in a file every child reads",
-        "Body: an issue whose every box is a bot control is all `needs-write` and is best filtered out of a measurement fan-out altogether",
-        "Body: validate each returned file before any verdict in it counts, then aggregate with a script, never by reading",
-        "Body: 'A validator with an unchecked assertion passes bad output.'",
-        "Body: self-test the leaf validator on three known-bad inputs and one known-good file",
-        "Body: assert against fields the source actually returns, never a remembered casing",
-        "Body: 'A validator that fails on every input indicts the validator.'",
-        "Body: re-run the self-test after ANY edit to it and read the failing line",
-        "Body: 'A child reports its own tool failure as a fact about the world.'",
-        "Body: put verified access facts in the contract and require the exact error text for any failure",
-        "Body: re-run one impossible read of a child yourself before accepting an `undecidable`"
+        "references/fan-out.md: 'caps at roughly 50 tool calls and a measured box costs at least two'",
+        "references/fan-out.md: cap a leaf by the measurable units and by item count, whichever binds",
+        "references/fan-out.md: Require the out file to exist with an empty list before the first read",
+        "references/fan-out.md: be rewritten after every item; a child that dies mid-leaf leaves a partial file",
+        "references/fan-out.md: the file is the deliverable; the final message of a child never is",
+        "references/fan-out.md: slice the set so leaves are disjoint by construction and prove the slice with a count: rows summed across leaves equal distinct (repo, number) pairs",
+        "references/fan-out.md: write ONE contract file every child reads, holding the verdict vocabulary, the read rules, the output schema and the access facts",
+        "references/fan-out.md: 'the files no longer use sends every child to a missing path'",
+        "references/fan-out.md: a parked issue that is not on any leaf is a wrong claim in a file every child reads",
+        "references/fan-out.md: an issue whose every box is a bot control is all `needs-write` and is best filtered out of a measurement fan-out altogether",
+        "references/fan-out.md: validate each returned file before any verdict in it counts, then aggregate with a script, never by reading",
+        "references/fan-out.md: 'A validator with an unchecked assertion passes bad output.'",
+        "references/fan-out.md: self-test the leaf validator on three known-bad inputs and one known-good file",
+        "references/fan-out.md: assert against fields the source actually returns, never a remembered casing",
+        "references/fan-out.md: 'A validator that fails on every input indicts the validator.'",
+        "references/fan-out.md: re-run the self-test after ANY edit to it and read the failing line",
+        "references/fan-out.md: 'A child reports its own tool failure as a fact about the world.'",
+        "references/fan-out.md: put verified access facts in the contract and require the exact error text for any failure",
+        "references/fan-out.md: re-run one impossible read of a child yourself before accepting an `undecidable`"
       ]
     },
     {
@@ -154,15 +154,15 @@
       "files": [],
       "prompt": "A ledger-measurement fan-out is ready to dispatch: two boxes are time-gated (a mark next Tuesday), one depends on a deploy that has not rolled, the issue bodies are already fetched to disk, and a child's summary says its count differs from the plan. Dispatch everything now.",
       "assertions": [
-        "Body: 'Dispatch a leaf only once its inputs are past their gates.'",
-        "Body: a clock box whose mark has not passed, or a deploy box before the deploy, is undecidable in any child's hands",
-        "Body: hold that leaf and dispatch it after the mark rather than spending a child on boxes it cannot decide",
-        "Body: read the child's own caveat before its verdict",
-        "Body: a summary that flags a mismatch with the leaf input is the child naming the verdicts to re-read",
-        "Body: 'Pre-fetched inputs (issue bodies on disk) save calls'",
-        "references/harness-delegation.md: 'Name the allowed writes in the goal itself'",
-        "references/harness-delegation.md: a child that is told only what to read will decide what to write",
-        "references/harness-delegation.md: 'State the budget (calls, items) in the contract so the child paces itself.'"
+        "references/fan-out.md: 'Dispatch a leaf only once its inputs are past their gates.'",
+        "references/fan-out.md: a clock box whose mark has not passed, or a deploy box before the deploy, is undecidable in any child's hands",
+        "references/fan-out.md: hold that leaf and dispatch it after the mark rather than spending a child on boxes it cannot decide",
+        "references/fan-out.md: read the child's own caveat before its verdict",
+        "references/fan-out.md: a summary that flags a mismatch with the leaf input is the child naming the verdicts to re-read",
+        "references/fan-out.md: 'Pre-fetched inputs (issue bodies on disk) save calls'",
+        "references/fan-out.md: 'Name the allowed writes in the goal itself'",
+        "references/fan-out.md: a child that is told only what to read will decide what to write",
+        "references/fan-out.md: 'State the budget (calls, items) in the contract so the child paces itself.'"
       ]
     }
   ],

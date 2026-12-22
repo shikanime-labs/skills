@@ -4,7 +4,7 @@ description:
   "Use when a task, todo, timeline, kanban card, or GitHub tasklist needs a
   home or a runner: classify it by lifetime and audience, then route it to
   the surface and skill that owns it."
-version: 0.2.0
+version: 0.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -31,6 +31,8 @@ platforms:
 - A task, todo, timeline, kanban card, or GitHub tasklist needs a home
   or a runner.
 - An agent must classify where work lives before creating it.
+- A change must fan out into parallel, isolated streams — one workspace
+  per unit, each landed as its own PR.
 
 Not for executing the routed unit — the runner owns that.
 
@@ -42,6 +44,13 @@ rule — a task notion routes to a surface by its lifetime and audience,
 never by the harness's word for it — is `sks-harness`
 `references/harness.md`. This skill names the runner; `references/surfaces.md`
 is the entry index over the per-harness implementation files beside it.
+
+Fan-out execution is `references/fan-out.md` — read it when a unit splits
+into parallel isolated children (workspace mechanics, leaf contract, board
+mirror, per-harness dispatch mapping). Org specifics:
+`references/shikanime.md` in a shikanime org (workspace naming, remote
+split); `references/cloud-pi-native.md` in the cloud-pi-native/console
+repository (French artifacts, co-author trailer, draft PRs with `Refs #N`).
 
 | Task notion | Surface | Runner |
 | --- | --- | --- |

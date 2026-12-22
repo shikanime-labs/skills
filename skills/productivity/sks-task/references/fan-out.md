@@ -112,7 +112,7 @@ Fan-out via delegation
 Each child: workspace path, unit gates, commit shape (plain English + the org
 co-author trailer). Parent re-verifies every gate via `terminal` in each
 workspace before reporting done. Dispatch the harness delegation primitive
-(mapping: `references/harness-delegation.md`): **one task per leaf**, the
+(mapping: the Harness Delegation Mapping above): **one task per leaf**, the
 goal carries the contract; never bundle two leaves (defeats isolation).
 Course-correct a RUNNING child with the delegation steer (the text lands
 on its next tool result) — use it for contract-bound corrections such as
@@ -120,8 +120,8 @@ an upstream defect found mid-pass; never re-dispatch a finished leaf to
 add scope. With a board, each child works its claimed card (the worker
 receives the harness task pointer) and the parent completes the card only
 after re-running the leaf gate — card primitives in `sks-task`, whose
-`references/hermes.md` carries them. Dispatch skeleton: see
-`references/harness-delegation.md`.
+`references/hermes.md` carries them. Dispatch skeleton: the Harness
+Delegation Mapping above.
 
 **Size each leaf by the work a child can finish inside its call budget.**
 A child caps at roughly 50 tool calls and a measured box costs at least
@@ -207,7 +207,7 @@ Board state*.
 Each child: workspace path, unit gates, commit shape (plain English + the org
 co-author trailer). Parent re-verifies every gate via `terminal` in each
 workspace before reporting done. Dispatch the harness delegation primitive
-(mapping: `references/harness-delegation.md`): **one task per leaf**, the
+(mapping: the Harness Delegation Mapping above): **one task per leaf**, the
 goal carries the contract; never bundle two leaves (defeats isolation).
 Course-correct a RUNNING child with the delegation steer (the text lands
 on its next tool result) — use it for contract-bound corrections such as
@@ -215,8 +215,8 @@ an upstream defect found mid-pass; never re-dispatch a finished leaf to
 add scope. With a board, each child works its claimed card (the worker
 receives the harness task pointer) and the parent completes the card only
 after re-running the leaf gate — card primitives in `sks-task`, whose
-`references/hermes.md` carries them. Dispatch skeleton: see
-`references/harness-delegation.md`.
+`references/hermes.md` carries them. Dispatch skeleton: the Harness
+Delegation Mapping above.
 
 **Size each leaf by the work a child can finish inside its call budget.**
 A child caps at roughly 50 tool calls and a measured box costs at least
@@ -276,6 +276,39 @@ complete/block, schedule, and list/show primitives.
 - Note retired workspaces in the card metadata when retiring streams.
 - No board in the harness: keep the issue/execution ledger as the tree
   record.
+
+### Pitfalls
+
+- **A validator with an unchecked assertion passes bad output.** Write the
+  leaf validator before the children return, then self-test it on three
+  known-bad inputs (short count, empty evidence, a secret-shaped string)
+  and one known-good file — a guard written from the guessed API shape
+  rejects correct rows or, worse, accepts anything. Assert against fields
+  the source actually returns (`closed`/`open` lowercase, a `merged`
+  boolean), never a remembered casing.
+- **A validator that fails on every input indicts the validator.** Re-run
+  the self-test after ANY edit to it and read the failing line: a path
+  built from the leaf name breaks the day the naming scheme changes, and a
+  timestamp pattern written from memory rejects the exact format the
+  contract told children to paste (`date -u` on macOS prints a 24-hour
+  clock followed by a bare `UTC`, no meridiem). When every child's file
+  fails the same check, print the real value and match the pattern to it
+  before sending a single child back.
+- **A child reports its own tool failure as a fact about the world.** One
+  child wrote that ssh to the fleet was "refused by policy" and marked
+  five boxes undecidable on it; a single manual ssh succeeded to every
+  host. Put verified access facts in the contract (which hosts accept
+  ssh, which context is namespace-scoped), require the exact error text
+  for any failure, and re-run one of a child's "impossible" reads yourself
+  before accepting an `undecidable`.
+- **Dispatch a leaf only once its inputs are past their gates.** A clock box
+  whose mark has not passed, or a deploy box before the deploy, is
+  undecidable in any child's hands; hold that leaf and dispatch it after
+  the mark rather than spending a child on boxes it cannot decide. Then
+  read the child's own caveat before its verdict: a summary that flags a
+  mismatch with the leaf input — a body the bot regenerated mid-leaf, a
+  count that differs from the plan — is the child naming the verdicts to
+  re-read.
 
 #### Cleanup
 
