@@ -1,9 +1,9 @@
 # Agent Workflow
 
-This catalog ships 46 skills. Every one carries the sks- prefix and
-shares one doctrine from sks-harness. This document maps those 48 by
-concern so an agent can reach the right skill without loading the
-whole catalog.
+Every skill in this catalog carries the sks- prefix and shares one
+doctrine from sks-harness. This document maps them by concern so an agent
+can reach the right skill without loading the whole catalog; the count
+lives in `skills.json`, never in prose.
 
 ## Loading levels
 
