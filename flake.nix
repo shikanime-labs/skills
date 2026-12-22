@@ -67,7 +67,21 @@
         git-hooks.flakeModule
         treefmt-nix.flakeModule
       ];
-      perSystem = _: {
+      perSystem = { pkgs, ... }: {
+        checks.ty =
+          pkgs.runCommand "ty-check"
+            {
+              nativeBuildInputs = [ pkgs.ty ];
+              src = ./.;
+            }
+            ''
+              cp -r "$src" src
+              chmod -R u+w src
+              cd src
+              ty check --python "${pkgs.python312.withPackages (ps: [ ps.pytest ])}/bin/python"
+              touch "$out"
+            '';
+
         devenv.shells.default.imports = [
           devlib.devenvModules.git
           devlib.devenvModules.nix
