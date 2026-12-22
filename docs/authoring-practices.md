@@ -111,8 +111,9 @@ Default to a single SKILL.md. Split into `references/` only when BOTH hold:
    API shapes, and store paths of GitHub, GitLab, Gitea, Forgejo, Hermes,
    dsh, and friends) live in `references/`, one file per surface —
    `references/github.md` for GitHub mechanics, split by subtopic as
-   `github-<subtopic>.md` once one outgrows ~100 lines — regardless of
-   size. The body stays at the instruction layer: the
+   `github-<subtopic>.md` once one outgrows ~100 lines; the GitHub
+   surface always carries the `github` prefix, never `gh-*` — regardless
+   of size. The body stays at the instruction layer: the
    procedure and its gates, routing one hop to the detail. This holds
    even when both conditions above say single-file.
 

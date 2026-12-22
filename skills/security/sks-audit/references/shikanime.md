@@ -18,7 +18,7 @@
   <committer-email>` trailer to commit envelopes.
 
 Per-surface targets live in the sibling reference named by the surface
-section (`github-security.md`, `redteam.md`, `ci-failures.md`,
+section (`github.md`, `redteam.md`, `ci-failures.md`,
 `alertmanager.md`, `flux.md`, `kubernetes-events.md`,
 `sdlc-efficiency.md`).
 

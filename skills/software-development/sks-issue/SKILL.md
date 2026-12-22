@@ -4,7 +4,7 @@ description:
   "Use when opening an issue in an org repo: body is the
   problem statement, acceptance criteria as a command-decidable tasklist;
   owns the create → triage order."
-version: 0.6.0
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -32,7 +32,7 @@ convergence is a separate loop, `sks-issue-refine`, run on demand; it is
 not part of this procedure.
 
 Prereqs: authenticated to the forge for the target repo; target it directly
-on every command — the status read is in `references/github-issue.md`.
+on every command — the status read is in `references/github.md`.
 
 ## When to Use
 
@@ -49,7 +49,7 @@ on every command — the status read is in `references/github-issue.md`.
 ### 0. Check for existing issues
 
 Search before creating to avoid duplicates — open and recently closed issues
-by keywords (the search lives in `references/github-issue.md`).
+by keywords (the search lives in `references/github.md`).
 
 If an open (or recently closed) issue matches, surface the `#N` and confirm with
 the user whether to reuse it instead of opening a new one. Only create when no
@@ -58,11 +58,11 @@ matching issue exists (or the user explicitly wants a fresh ticket).
 ### 1. Repo + type
 
 Create the issue in the target repo with a summary title and the type label
-(the create command lives in `references/github-issue.md`).
+(the create command lives in `references/github.md`).
 
 - Bug takes the `bug` label; feature takes the `enhancement` label.
 - Verify the repo carries the label first (the label list is in
-  `references/github-issue.md`).
+  `references/github.md`).
 
 ### 2. Body = problem statement only
 
@@ -76,7 +76,7 @@ comment writing — they are not restated here.
 
 Body = clean problem statement (Description, reproduction steps, affected
 version, impact). Post root-cause / investigation findings as a **comment**
-(from a file — the comment command is in `references/github-issue.md`), never in
+(from a file — the comment command is in `references/github.md`), never in
 the body — it must stay stable for triage. Comment mechanics — the
 directed-value bar, look-back loop, and update/rectification — are owned by
 `sks-comment`. The issue is a clean conversation, not a
@@ -102,7 +102,7 @@ findings into separate comments.
 query the repo before writing the body and use whatever template the repo
 presents: a repo-local template directory or file, then the org-level
 template repo when the repo ships none (the locations, the typed-form
-rendering and the form's config keys are in `references/github-issue.md`; probe
+rendering and the form's config keys are in `references/github.md`; probe
 and fetch owned by `sks-edit` SKILL.md). A template found at any location
 wins: fill its sections and keep its headings verbatim — a typed form
 renders each field label as a heading — with the acceptance-criteria
@@ -138,7 +138,7 @@ issue type. An empty applicable field is drift.
 Clone-free field writes: the create command returns the issue URL, not a
 JSON record — parse the number from the URL. The issue type is a separate
 GraphQL write whose inputs, the sibling-type caveat and the read-back live
-in `references/github-issue.md`. Outside a Git checkout, address the repo
+in `references/github.md`. Outside a Git checkout, address the repo
 explicitly on every command or it cannot resolve the repository.
 
 ### 4. Filed but not planned (optional close)
@@ -149,7 +149,7 @@ normal procedure above — problem-statement body, command-decidable
 acceptance tasklist, evidence comments — then close it in the same sweep
 with the not-planned reason and a comment saying why (the close command,
 its literal reason value and the read-back state are in
-`references/github-issue.md`):
+`references/github.md`):
 
 - Do NOT omit the acceptance tasklist because the issue is born closed —
   the ledger stays decidable for whoever revisits the decision, and a
@@ -163,14 +163,14 @@ its literal reason value and the read-back state are in
 - Wrong repo — always use the org repo.
 - Rewriting body with findings — findings go in a comment.
 - Inventing labels the repo lacks — verify against the repo's label list
-  first (`references/github-issue.md`).
+  first (`references/github.md`).
 - Language and template rules live in `references/shikanime.md`; follow
   them.
 
 ## Verification
 
 Read the issue back — number, title, labels, assignees, milestone, project
-items and type (the read is in `references/github-issue.md`). Confirm title +
+items and type (the read is in `references/github.md`). Confirm title +
 label set; issue in org repo. Set-up is complete when
 the body is a stable problem statement with a converged `- [ ]` ledger
 and triage metadata is set: issue type set, labels non-empty (labels
@@ -180,7 +180,7 @@ applicable to the issue type has a value, the default assignee
 board card with Status `Ready` (`Backlog` only with a parked rationale)
 — the authoritative check is the board's item list filtered to the issue
 number (shows Status + custom Fields; fix with the board's item edit — both
-in `references/github-issue.md`). `milestone` may be null when the
+in `references/github.md`). `milestone` may be null when the
 repo genuinely lacks a value — but null must be a seen decision, not an
 unread field.
 
@@ -196,7 +196,7 @@ gates).
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
-- `references/github-issue.md` — the GitHub issue commands (duplicate search,
+- `references/github.md` — the GitHub issue commands (duplicate search,
   create, labels, comments, template locations, issue-type write,
   not-planned close, verification read-back); the body names the load
   condition at each step.

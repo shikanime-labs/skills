@@ -4,7 +4,7 @@ description:
   "Use when working in a target org's repos or operating the agent harness
   (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment
   facts, and harness references."
-version: 0.5.0
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -171,7 +171,7 @@ Every family skill assumes, without restating:
   `BLOCKED: <requirement> — <evidence> — <recovery>`,
   never as a silent scope change.
 - The account's API budget is shared with the fleet's cron jobs, so API
-  writes can fail mid-flow: read `references/gh-api-budget.md` when any
+  writes can fail mid-flow: read `references/github.md` when any
   `gh` call reports a rate limit.
 
 ## Harness surfaces
@@ -261,7 +261,8 @@ test -d .jj && jj log -r 'main@origin' -n 1 --no-graph -T 'commit_id.short()'
 - `sks-selfupdate` — the whole-catalog curate, land, and resync pass.
 - `references/github.md` — the `gh` probes and commands the environment
   assumptions name: identity and permissions, org repo enumeration,
-  landing, the planning-status write.
+  landing, the planning-status write, and the API-budget
+  fallback.
 
 ## Execution ledger
 

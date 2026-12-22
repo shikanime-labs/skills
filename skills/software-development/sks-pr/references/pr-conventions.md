@@ -13,7 +13,7 @@ body carries the procedure.
    skill shorthands — per sks-commit.
 3. **Body** — no fixed shape in this skill: query the repo for a PR
    template and use whatever GitHub presents — the step-2b probe in
-   `references/github-mechanics.md` covers both locations, the repo
+   `references/github.md` covers both locations, the repo
    `.github/` and the org `.github` repo. When a template is found, fill
    every section it
    defines, keep its headings verbatim, and leave checklist boxes unchecked
@@ -52,7 +52,7 @@ body carries the procedure.
 ## Repo-class detection (adapt, don't assume)
 
 Probe the target repo before enforcing any single org's rules elsewhere
-(the PR-template probes are the step-2b probe in `references/github-mechanics.md`):
+(the PR-template probes are the step-2b probe in `references/github.md`):
 
 ```bash
 REPO=<org>/<repo>
