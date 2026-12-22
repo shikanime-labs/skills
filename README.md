@@ -142,10 +142,10 @@ Operates a running system: release, landing, maintenance, sweeps.
 | `sks-maintenance` | Use when maintaining the org's repos, fleet, and runtimes: renovate and language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR → land → post-merge validation loop. |
 | `sks-release` | Use when cutting a release of the skills catalog: verify green main, bump manifest versions, signed tag, published notes, RC pre-release when unproven. |
 | `sks-repo` | Use when creating a new org repo: apply the 5-ruleset protection template, bootstrap the devlib devenv scaffold, and tag v0.1.0. |
-| `sks-schedule` | Use when creating, editing, or auditing Hermes cron jobs: job naming, prompt shape, the producer contract, toolsets, continuity, idempotency keys, and one-shot cleanup. |
+| `sks-schedule` | Use when creating, editing, or auditing scheduled agent jobs — cron for the agent, Hermes cron: job naming, prompt shape, producer contract, toolsets, continuity, idempotency keys, one-shot cleanup. |
 | `sks-sweep` | Use when running or authoring a sweep — cron fleet audits, repo hygiene, notification scans: the silent-when-green contract, two-pass applies, and the traps that silently zero a sweep. |
 | `sks-task` | Use when a task, todo, timeline, kanban card, or GitHub tasklist needs a home or a runner: classify it by lifetime and audience, then route it to the surface and skill that owns it. |
-| `sks-watch` | Use when a pull request, check run, or issue must be watched to a terminal state before the next act: one bounded script per watch, one line per state change, distinct exits for success, failure, and timeout. |
+| `sks-watch` | Use when a PR, check run, or issue must be watched to a terminal state before the next act: one bounded script per watch, one line per state change, distinct exits for success, failure, and timeout. |
 
 ### Software development
 
@@ -157,7 +157,7 @@ Operates on code: authoring families, the local loop, the GitHub review loop.
 | `sks-commit` | Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks such as gitlint or DCO win. |
 | `sks-converge` | Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing. |
 | `sks-design` | Use when designing or redesigning an interface — landing page, app screen, dashboard, deck, or report — with a taste anchor, a real component system, and screenshot verification. |
-| `sks-dev` | Use when running the local dev loop in a target org's repos: branching in a fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via plain gh pr merge or direct push. |
+| `sks-dev` | Use when running the local dev loop in a target org's repos: branching in a fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via a plain PR merge or direct push. |
 | `sks-discussion` | Use when opening an RFC Discussion in the target org as the pre-issue stage: converge on the problem, then derive the issue. |
 | `sks-edit` | Use when a write-phase change needs authoring conventions: match edited files to a topic in the index and load its reference (TypeScript, Nix, secrets, manifests, prose, GitHub text, skills). |
 | `sks-fastlane` | Use when the user designates a change as trivial and asks for an expedited merge: run the eligibility gate — risk label first — then merge once CI is green. |
@@ -169,7 +169,7 @@ Operates on code: authoring families, the local loop, the GitHub review loop.
 | `sks-milestone` | Use when provisioning, assigning or auditing GitHub milestones: milestone shape and title convention, release planes per org, drift audit, rename backfill. |
 | `sks-moderate` | Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or discussions, or locking conversations: Hide-feature classifiers, GraphQL mutations, REST locks, verification. |
 | `sks-pr` | Use when opening a PR in a target-org repo: push to origin, bare --head, plain-English title, issue linkage, isolation gate, opens as a draft. |
-| `sks-pr-ready` | Use when switching an org PR from draft to ready for human review: verify CI green on the pushed head, first review done, triage complete, body reconciled with the diff, then gh pr ready. |
+| `sks-pr-ready` | Use when switching an org PR from draft to ready for human review: verify CI green on the pushed head, first review done, triage complete, body reconciled with the diff, then mark the PR ready. |
 | `sks-project` | Use when tracking issue/PR advancement on an org board: resolve the board from context or provision one, set Status to the real phase, audit drift. |
 | `sks-review` | Use when reviewing code, a diff, a PR, or an issue — including unattended org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or catalog-skill topic. |
 | `sks-split` | Use when one commit or in-flight stack (jj or plain git) has grown multiple responsibilities and must be split into parallel sibling units or a parent/child stack, per unit pair by dependency. |
