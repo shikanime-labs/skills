@@ -226,6 +226,13 @@ Read `sks-task` for the ledger toolset.
 - Closing the issue on merge leaves its running-state items unproven.
 - A fleet-wide pin bump puts every host on the same closure at once: a slow
   host is contention, not a broken config.
+- A persistence bind activated over a live node shadows the state it mounts
+  over: on a Longhorn host the switch journal prints `Directory
+  /etc/iscsi/nodes to mount over is not empty, mounting anyway`, `iscsiadm`
+  then reads the persisted subtree instead of the live records, and a
+  session mid-detach keeps reconnecting to the dead portal (machines
+  #2018). Drain the node before a switch that touches the persistence set,
+  or clean the shadowed records by hand afterwards.
 - An admin bypass covers approvals and rulesets that name bypass actors,
   never a missing required status check: a required check no workflow
   emits on PRs makes the PR unmergeable — escalate as an issue, do not
