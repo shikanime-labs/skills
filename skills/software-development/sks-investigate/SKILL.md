@@ -1,9 +1,9 @@
 ---
 name: sks-investigate
-description:
+description: >-
   Use when investigating a bug, test failure, build break, or unexpected
-  behavior — find root cause, form a hypothesis, and propose a solution,
-  never apply the fix itself.
+  behavior — find root cause, form a hypothesis, and propose a solution, never
+  apply the fix itself.
 version: 0.3.1
 author: Automata
 license: Apache-2.0

@@ -1,8 +1,8 @@
 ---
 name: sks-repo
-description:
-  "Use when creating a new org repo: apply the 5-ruleset protection template,
-  bootstrap the devlib devenv scaffold, and tag v0.1.0."
+description: >-
+  Use when creating a new org repo: apply the 5-ruleset protection template,
+  bootstrap the devlib devenv scaffold, and tag v0.1.0.
 version: 0.2.0
 author: Automata
 license: Apache-2.0

@@ -1,7 +1,9 @@
 ---
 name: sks-converge
-description:
-  "Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing."
+description: >-
+  Use when a jj stack needs restacking onto moved main, conflicts or divergent
+  changes block the repo, or a PR's review threads, DoD ledger, and red required
+  checks need reconciliation before landing.
 version: 0.9.0
 author: Automata
 license: Apache-2.0

@@ -1,9 +1,9 @@
 ---
 name: sks-edit
-description:
-  "Use when a write-phase change needs authoring conventions: match edited
-  files to a topic in the index and load its reference (TypeScript, Nix,
-  secrets, manifests, prose, GitHub text, skills)."
+description: >-
+  Use when a write-phase change needs authoring conventions: match edited files
+  to a topic in the index and load its reference (TypeScript, Nix, secrets,
+  manifests, prose, GitHub text, skills).
 version: 0.7.0
 author: Automata
 license: Apache-2.0

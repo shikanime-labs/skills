@@ -1,9 +1,9 @@
 ---
 name: sks-pr-ready
-description:
-  "Use when switching an org PR from draft to ready for human review: verify
-  CI green on the pushed head, first review done, triage complete, body
-  reconciled with the diff, then mark the PR ready."
+description: >-
+  Use when switching an org PR from draft to ready for human review: verify CI
+  green on the pushed head, first review done, triage complete, body reconciled
+  with the diff, then mark the PR ready.
 version: 0.2.0
 author: Automata
 license: Apache-2.0

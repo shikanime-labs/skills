@@ -1,9 +1,9 @@
 ---
 name: sks-split
-description:
-  "Use when one commit or in-flight stack (jj or plain git) has grown
-  multiple responsibilities and must be split into parallel sibling units
-  or a parent/child stack, per unit pair by dependency."
+description: >-
+  Use when one commit or in-flight stack (jj or plain git) has grown multiple
+  responsibilities and must be split into parallel sibling units or a
+  parent/child stack, per unit pair by dependency.
 version: 0.3.0
 author: Automata
 license: Apache-2.0

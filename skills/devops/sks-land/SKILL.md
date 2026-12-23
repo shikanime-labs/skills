@@ -1,6 +1,6 @@
 ---
 name: sks-land
-description:
+description: >-
   Use when landing a target-org PR after reconciliation by sks-converge and
   review approval gates pass; closes the linked issue deliberately.
 version: 0.11.0

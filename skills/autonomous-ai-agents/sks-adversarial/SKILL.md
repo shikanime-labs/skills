@@ -1,6 +1,6 @@
 ---
 name: sks-adversarial
-description:
+description: >-
   Use when probing uncertain results in a disposable sandbox — large
   investigation, development, debugging, testing, UAT, white-room, or data
   validation before promoting a change.

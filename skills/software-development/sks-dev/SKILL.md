@@ -1,9 +1,9 @@
 ---
 name: sks-dev
-description:
-  "Use when running the local dev loop in a target org's repos: branching in a
-  fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via
-  a plain PR merge or direct push."
+description: >-
+  Use when running the local dev loop in a target org's repos: branching in a
+  fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via a
+  plain PR merge or direct push.
 version: 0.15.0
 author: Automata
 license: Apache-2.0

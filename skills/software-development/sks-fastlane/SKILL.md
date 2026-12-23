@@ -1,9 +1,9 @@
 ---
 name: sks-fastlane
-description:
-  "Use when the user designates a change as trivial and asks for an
-  expedited merge: run the eligibility gate — risk label first — then
-  merge once CI is green."
+description: >-
+  Use when the user designates a change as trivial and asks for an expedited
+  merge: run the eligibility gate — risk label first — then merge once CI is
+  green.
 version: 0.4.0
 author: Automata
 license: Apache-2.0

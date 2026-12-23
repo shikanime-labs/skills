@@ -1,8 +1,8 @@
 ---
 name: sks-sudo
-description:
-  "Use when a gh operation must run under a different org identity: lock,
-  switch to the agent account, confirm the flip, restore the operator."
+description: >-
+  Use when a gh operation must run under a different org identity: lock, switch
+  to the agent account, confirm the flip, restore the operator.
 version: 0.5.0
 author: Automata
 license: Apache-2.0

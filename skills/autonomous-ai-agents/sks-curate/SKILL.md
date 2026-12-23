@@ -1,9 +1,9 @@
 ---
 name: sks-curate
-description:
-  "Use when updating, improving, compressing, or token-optimizing a skill or
-  profile in a skills catalog: rework the body, tighten it, refresh evals,
-  and keep it loadable."
+description: >-
+  Use when updating, improving, compressing, or token-optimizing a skill or
+  profile in a skills catalog: rework the body, tighten it, refresh evals, and
+  keep it loadable.
 version: 0.5.3
 author: Automata
 license: Apache-2.0

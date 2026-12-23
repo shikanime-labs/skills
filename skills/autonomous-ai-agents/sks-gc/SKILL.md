@@ -1,9 +1,9 @@
 ---
 name: sks-gc
-description:
-  "Use when reclaiming resources leaked by agent workflows: dangling jj
+description: >-
+  Use when reclaiming resources leaked by agent workflows: dangling jj
   bookmarks, skill-created workspaces, leftover working-copy dirs, stale merged
-  branches, and branch-cleanup cron on automata."
+  branches, and branch-cleanup cron on automata.
 version: 0.6.0
 author: Automata
 license: Apache-2.0

@@ -1,9 +1,9 @@
 ---
 name: sks-doc
-description:
-  "Use when documenting a project's technical knowledge in its in-repo docs/
-  and GitHub wiki: writing canonical docs/, enabling and indexing the wiki,
-  and syncing both after a behavior-changing PR."
+description: >-
+  Use when documenting a project's technical knowledge in its in-repo docs/ and
+  GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and
+  syncing both after a behavior-changing PR.
 version: 0.6.0
 author: Automata
 license: Apache-2.0

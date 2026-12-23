@@ -1,8 +1,7 @@
 ---
 name: sks-humanize
-description:
-  "Use when prose reads as AI output — strip the tells and restore a
-  human voice."
+description: >-
+  Use when prose reads as AI output — strip the tells and restore a human voice.
 version: 0.1.0
 author: Automata
 license: Apache-2.0

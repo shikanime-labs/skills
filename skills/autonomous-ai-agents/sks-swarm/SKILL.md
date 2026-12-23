@@ -1,6 +1,6 @@
 ---
 name: sks-swarm
-description:
+description: >-
   Use when distributing a task across a cluster of agents over A2A — route by
   capability need, machine resource, and runner pressure, optionally in a
   disposable sks-adversarial sandbox.

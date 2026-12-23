@@ -66,7 +66,9 @@ for skill_md in skill_md_files:
     m = re.search(r"^name:\s*(.+)$", fmraw, re.M)
     if m and m.group(1).strip() != name:
         issues.append(f"name '{m.group(1).strip()}' != dir '{name}'")
-    m = re.search(r"^description:\s*\n?\s*\"?(.*?)\"?\s*$", fmraw, re.M | re.S)
+    m = re.search(r"^description: *[>|][|+\-]*\n((?:[ \t]+.*\n?)+)", fmraw, re.M)
+    if m is None:
+        m = re.search(r"^description:\s*\n?\s*\"?(.*?)\"?\s*$", fmraw, re.M | re.S)
     if m:
         desc = re.sub(r"\s+", " ", m.group(1)).strip()
         if not USE_PAT.search(desc):

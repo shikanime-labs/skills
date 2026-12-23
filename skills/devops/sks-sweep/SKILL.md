@@ -1,9 +1,9 @@
 ---
 name: sks-sweep
-description:
-  "Use when running or authoring a sweep — cron fleet audits, repo
-  hygiene, notification scans: the silent-when-green contract, two-pass
-  applies, and the traps that silently zero a sweep."
+description: >-
+  Use when running or authoring a sweep — cron fleet audits, repo hygiene,
+  notification scans: the silent-when-green contract, two-pass applies, and the
+  traps that silently zero a sweep.
 version: 0.2.1
 author: Automata
 license: Apache-2.0

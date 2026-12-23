@@ -1,9 +1,9 @@
 ---
 name: sks-harness
-description:
-  "Use when working in a target org's repos or operating the agent harness
-  (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment
-  facts, and harness references."
+description: >-
+  Use when working in a target org's repos or operating the agent harness
+  (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment facts,
+  and harness references.
 version: 0.7.0
 author: Automata
 license: Apache-2.0
