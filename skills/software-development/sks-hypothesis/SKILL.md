@@ -1,9 +1,9 @@
 ---
 name: sks-hypothesis
-description:
-  "Use when a goal rests on an unproven belief before any planning: state
-  the hypothesis, run the experiment, record the verdict, and hand only
-  confirmed outcomes to sks-plan."
+description: >-
+  Use when a goal rests on an unproven belief before any planning: state the
+  hypothesis, run the experiment, record the verdict, and hand only confirmed
+  outcomes to sks-plan.
 version: 0.2.0
 author: Automata
 license: Apache-2.0

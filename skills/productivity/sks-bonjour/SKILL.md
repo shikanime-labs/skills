@@ -1,9 +1,9 @@
 ---
 name: sks-bonjour
-description:
-  "Use when the operator asks for the morning brief or the day's opening state:
+description: >-
+  Use when the operator asks for the morning brief or the day's opening state:
   collect overnight signals, classify, present the decision brief, route
-  actions."
+  actions.
 version: 0.4.0
 author: Automata
 license: Apache-2.0

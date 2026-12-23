@@ -1,10 +1,9 @@
 ---
 name: sks-watch
-description:
-  "Use when a PR, check run, or issue must be watched to a
-  terminal state before the next act: one bounded script per watch, one
-  line per state change, distinct exits for success, failure, and
-  timeout."
+description: >-
+  Use when a PR, check run, or issue must be watched to a terminal state before
+  the next act: one bounded script per watch, one line per state change,
+  distinct exits for success, failure, and timeout.
 version: 0.1.1
 author: Automata
 license: Apache-2.0

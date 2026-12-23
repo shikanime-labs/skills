@@ -1,9 +1,9 @@
 ---
 name: sks-triage
-description:
-  "Use when triaging org issues, PRs, discussions, or notification queues: sweep
+description: >-
+  Use when triaging org issues, PRs, discussions, or notification queues: sweep
   a repo or org, assign empty context-derivable fields, close unworkable items,
-  requalify when evidence moved."
+  requalify when evidence moved.
 version: 0.16.0
 author: Automata
 license: Apache-2.0

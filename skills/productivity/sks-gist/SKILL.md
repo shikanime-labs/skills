@@ -1,6 +1,6 @@
 ---
 name: sks-gist
-description:
+description: >-
   Use when a verified command, script, config, or output would be retyped or
   re-derived later — publish it as a gist for DRY reuse and link it from the
   artifact that motivated it.

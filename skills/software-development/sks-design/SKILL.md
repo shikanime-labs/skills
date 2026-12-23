@@ -1,9 +1,9 @@
 ---
 name: sks-design
-description:
-  "Use when designing or redesigning an interface — landing page, app screen,
-  dashboard, deck, or report — with a taste anchor, a real component system,
-  and screenshot verification."
+description: >-
+  Use when designing or redesigning an interface — landing page, app screen,
+  dashboard, deck, or report — with a taste anchor, a real component system, and
+  screenshot verification.
 version: 0.1.2
 author: Automata
 license: Apache-2.0

@@ -1,9 +1,9 @@
 ---
 name: sks-maintenance
-description:
-  "Use when maintaining the org's repos, fleet, and runtimes: renovate and
-  language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR →
-  land → post-merge validation loop."
+description: >-
+  Use when maintaining the org's repos, fleet, and runtimes: renovate and
+  language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR → land
+  → post-merge validation loop.
 version: 0.3.0
 author: Automata
 license: Apache-2.0

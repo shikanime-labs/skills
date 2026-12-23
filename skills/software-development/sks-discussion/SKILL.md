@@ -1,8 +1,8 @@
 ---
 name: sks-discussion
-description:
-  "Use when opening an RFC Discussion in the target org as the pre-issue
-  stage: converge on the problem, then derive the issue."
+description: >-
+  Use when opening an RFC Discussion in the target org as the pre-issue stage:
+  converge on the problem, then derive the issue.
 version: 0.3.0
 author: Automata
 license: Apache-2.0

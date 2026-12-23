@@ -1,8 +1,8 @@
 ---
 name: sks-commit
-description:
-  "Use when committing in a target-org repo: plain-English imperative titles
-  and repo-enforced hooks such as gitlint or DCO win."
+description: >-
+  Use when committing in a target-org repo: plain-English imperative titles and
+  repo-enforced hooks such as gitlint or DCO win.
 version: 0.7.0
 author: Automata
 license: Apache-2.0

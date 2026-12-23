@@ -1,9 +1,9 @@
 ---
 name: sks-evolve
-description:
-  "Use when evolving the agent substrate without a hand-named target: mine
-  experience for signals, evolve skills, profiles, memory, conventions, cron,
-  or config, and repeat the fitness loop."
+description: >-
+  Use when evolving the agent substrate without a hand-named target: mine
+  experience for signals, evolve skills, profiles, memory, conventions, cron, or
+  config, and repeat the fitness loop.
 version: 0.3.0
 author: Automata
 license: Apache-2.0

@@ -1,9 +1,9 @@
 ---
 name: sks-audit
-description:
-  "Use when auditing fleet or org health: security alerts, redteam, CI
-  failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
-  audits — dedup, file findings, fastlane fixes."
+description: >-
+  Use when auditing fleet or org health: security alerts, redteam, CI failures,
+  alerting, Flux readiness, k8s events, SDLC efficiency, source-code audits —
+  dedup, file findings, fastlane fixes.
 version: 1.16.0
 author: Automata
 license: Apache-2.0

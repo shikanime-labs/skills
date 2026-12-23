@@ -1,9 +1,9 @@
 ---
 name: sks-bulk
-description:
-  "Use when applying one instruction to many targets — repos, issues, PRs,
-  orgs, or any enumerable agentic batch: enumerate targets, drive the batch
-  from a plan file, and verify every result."
+description: >-
+  Use when applying one instruction to many targets — repos, issues, PRs, orgs,
+  or any enumerable agentic batch: enumerate targets, drive the batch from a
+  plan file, and verify every result.
 version: 0.3.0
 author: Automata
 license: Apache-2.0

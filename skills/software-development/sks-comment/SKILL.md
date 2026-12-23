@@ -1,9 +1,9 @@
 ---
 name: sks-comment
-description:
-  "Use when reading, writing, updating, or moderating comments on issues,
-  PRs, or discussions: cross-surface extraction, the directed-value bar,
-  the look-back loop, and update/rectification routing."
+description: >-
+  Use when reading, writing, updating, or moderating comments on issues, PRs, or
+  discussions: cross-surface extraction, the directed-value bar, the look-back
+  loop, and update/rectification routing.
 version: 0.3.0
 author: Automata
 license: Apache-2.0

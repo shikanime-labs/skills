@@ -1,8 +1,8 @@
 ---
 name: sks-pr
-description:
-  "Use when opening a PR in a target-org repo: push to origin, bare --head,
-  plain-English title, issue linkage, isolation gate, opens as a draft."
+description: >-
+  Use when opening a PR in a target-org repo: push to origin, bare --head,
+  plain-English title, issue linkage, isolation gate, opens as a draft.
 version: 0.5.0
 author: Automata
 license: Apache-2.0

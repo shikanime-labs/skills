@@ -1,9 +1,9 @@
 ---
 name: sks-learn
-description:
-  "Use when the user asks to learn, absorb, or turn a source — a doc URL, a
-  code directory, a book, a spec, pasted notes — into a reusable skill: one
-  tight body or a knowledge-base layout."
+description: >-
+  Use when the user asks to learn, absorb, or turn a source — a doc URL, a code
+  directory, a book, a spec, pasted notes — into a reusable skill: one tight
+  body or a knowledge-base layout.
 version: 0.1.0
 author: Automata
 license: Apache-2.0

@@ -1,9 +1,9 @@
 ---
 name: sks-delegate
-description:
+description: >-
   Use when isolating one unit of work in a fresh jj workspace — the mandatory
-  entry to implementation for every unit, so concurrent WIP never folds in
-  and bookmarks/pushes stay scoped.
+  entry to implementation for every unit, so concurrent WIP never folds in and
+  bookmarks/pushes stay scoped.
 version: 0.6.0
 author: Automata
 license: Apache-2.0

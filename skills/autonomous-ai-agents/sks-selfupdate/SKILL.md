@@ -1,9 +1,9 @@
 ---
 name: sks-selfupdate
-description:
-  "Use when the whole skills catalog needs the curate, land, and resync pass:
+description: >-
+  Use when the whole skills catalog needs the curate, land, and resync pass:
   audit every skill, curate the defects, ship one PR, resync local Hermes
-  agents."
+  agents.
 version: 0.6.0
 author: Automata
 license: Apache-2.0

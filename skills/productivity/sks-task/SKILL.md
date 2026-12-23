@@ -1,9 +1,9 @@
 ---
 name: sks-task
-description:
-  "Use when a task, todo, timeline, kanban card, or GitHub tasklist needs a
-  home or a runner: classify it by lifetime and audience, then route it to
-  the surface and skill that owns it."
+description: >-
+  Use when a task, todo, timeline, kanban card, or GitHub tasklist needs a home
+  or a runner: classify it by lifetime and audience, then route it to the
+  surface and skill that owns it.
 version: 0.3.0
 author: Automata
 license: Apache-2.0
