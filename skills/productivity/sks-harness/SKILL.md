@@ -102,6 +102,16 @@ primitives; `references/harness.md` names the file that implements the board
 surface for the harness in use. One card per unit of work: the card
 references the issue, it never restates it — no duplicate ledgers.
 
+The main session thread is a command center: it coordinates, decides,
+routes, and verifies, and it does not execute work units itself. Every
+non-trivial request splits into child-agent work through the delegation
+primitive, mapped per harness as surface (d) in `references/harness.md`;
+only trivially simple requests — a question, a single lookup — are
+answered inline in the main thread. The routing machinery is not
+restated here: "Delegation vs cards" below separates in-process
+children from durable cards, and the coordination ladder in "How the
+family fits" takes the minimum rung that fits.
+
 Delegation vs cards: delegated children are in-process — same session,
 results return to the parent directly, and the fan-out dies with the
 session. Cards are out-of-process — the dispatcher spawns the assignee in
