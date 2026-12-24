@@ -25,10 +25,10 @@ platforms:
 # Authoring Umbrella
 
 `sks-edit` is a knowledge-base skill: this body carries the routing
-index, and each authoring surface lives in one topic file under
-`references/`. Match the files being edited to the table below, load
-the matched topic file, and apply its rules. If several rows match,
-prefer the most specific.
+index and the cross-topic discipline, and each authoring surface lives
+in one topic file under `references/`. Match the files being edited to
+the table below, load the matched topic file, and apply its rules. If
+several rows match, prefer the most specific.
 
 Verify a topic per `sks-review` `references/toolchain.md` (rumdl +
 eval-schema/pointer checks); run it before shipping a topic change.
@@ -55,6 +55,46 @@ edit. If a secret file is consumed by a Nix `sopsFile`, the Nix side uses
 distinct files, two distinct topics. One markdown file takes two layers, not two
 topics: `references/markdown-prose.md` owns the mechanics (wrap, parentheses,
 cross-reference shorthand) and `references/text.md` owns the sentence content.
+
+## Authoring discipline
+
+Each topic file in the table carries surface detail; these rules apply
+to every topic, before and during an edit.
+
+- **Force the facts before the first edit.** Self-evaluation does not
+  work: asked "are you sure?", the answer is always yes. Before the
+  first edit to a file, state the facts: every file that imports or
+  calls it, searched in the tree rather than recalled; the public
+  declarations the change touches; when the file reads or writes data,
+  the field names, structure, and formats, with synthetic values, never
+  production data; and the user's instruction, quoted verbatim. A new
+  file names the call sites that will reach it and confirms no existing
+  file serves the same purpose. A change that touches no public
+  declaration and no data narrows to the call sites that rely on the
+  changed behavior.
+- **Inherit the codebase's conventions before editing it.** In a
+  codebase you have not yet matched, scan for its implicit rules —
+  declaration order, naming, error-handling style, where cross-cutting
+  utilities live — and follow the dominant exemplar. A minority pattern
+  does not propagate; a near-even split is resolved with the operator
+  one question at a time, never mixed silently. Record the resolution
+  as a checkable rule so the next edit inherits it.
+- **Docs before memory.** When authoring against a framework or library
+  API, fetch the current upstream documentation and match the pinned
+  version before writing the call; prefer the official source. Bound
+  the lookups, a few per question, then state the uncertainty instead
+  of guessing an API shape.
+- **The baseline floor, every topic.** Code is read more than it is
+  written: names state intent, and simple beats clever — no
+  speculative generality, no premature optimization. Default to
+  immutable updates; mutate in place only where the codebase's exemplar
+  does.
+- **Failures are loud, every topic.** Every catch handles, rethrows, or
+  logs — a swallowed failure is a defect. Expected failures belong in
+  the return type, not the exception flow; retry only transient
+  failures, and stop calling a dependency that keeps failing instead of
+  queueing work against it. User-facing text carries no internal
+  detail.
 
 ## Shared references
 

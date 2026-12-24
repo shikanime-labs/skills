@@ -98,3 +98,13 @@ notion, marked complete only when the runner accepted it and the
 read-back confirms it, and marked skipped with a reason when the item
 does not apply. Read this skill's `references/` for the ledger toolset of the
 harness in use.
+
+When the routed work is a repeated trial — rollouts, probes, candidate
+comparison — the ledger is decision-grade and append-only: one line per
+trial with its mark (accept, watch, reject), a coherence check against
+the prior accepted winner, and the promotion-gate result. Confidence
+earned by repetition is never approval; a destructive or live step
+promotes only on an explicit gate — the candidate beats the prior winner
+on the chosen metric, checks and replay pass, risk limits are explicit,
+the evidence is durable, and the operator approves the live step. Default
+to dry-run, preview, or staged mode until then.

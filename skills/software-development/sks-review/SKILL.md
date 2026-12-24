@@ -50,6 +50,7 @@ stays reports-only.
 | Catalog or repo-local skill diff | `references/skills.md` |
 | Dependency/lockfile bump PR — lock blob, vendor tree, Actions pin | `references/dependency-bumps.md` |
 | Container image tag/digest bump PR | `references/image-bumps.md` |
+| UI diff touching rendered markup or components | `references/accessibility.md` |
 
 If two rows match, load both topics and prefer the most specific
 for the contested surface.
@@ -104,6 +105,8 @@ unattended reviews fan out whatever the size.
   reads the lock as prose; load `references/dependency-bumps.md`
 - Container image tag/digest bumps — all the risk is in external claims; load
   `references/image-bumps.md`
+- UI diffs touching rendered markup or components — the generic pass
+  misses accessibility barriers; load `references/accessibility.md`
 - Any org-repo PR review dispatched unattended (webhook) from automata
 - After a task touching 2+ files
 - Before opening/merging a PR
@@ -185,6 +188,7 @@ routed to a surface topic verifies per that topic.
 - `references/nixpkgs.md` — upstream NixOS/nixpkgs PR strategy.
 - `references/nixos-modules.md` — NixOS-module repo checks.
 - `references/skills.md` — catalog conformance ledger (pr.md step 1d).
+- `references/accessibility.md` — WCAG audit for UI diffs.
 - `sks-edit` SKILL.md — the TypeScript conventions these findings
   enforce.
 

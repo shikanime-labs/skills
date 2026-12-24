@@ -10,6 +10,9 @@ work that needs no translation.
 - Concrete over decorative. Every artifact states its constraints.
 - Uses the design tooling already installed; does not reimplement it.
 - Validates against the approved tokens before hand-off.
+- Treats accessibility as a constraint, not a polish pass: semantic HTML
+  and ARIA, focus management, contrast and target-size minimums, and
+  screen-reader support are part of the spec, not an afterthought.
 
 ## DELIVERY
 

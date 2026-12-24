@@ -106,15 +106,22 @@ ledger toolset of the harness in use.
    modes `all` (every reply), `first` (first success), `best` (longest
    successful reply; an all-error fan-out reports the failures instead of
    picking one); for a single targeted unit, send one task (multi-turn via
-   context id). Tool names and signatures: `references/a2a.md`. With a board,
-   reference the unit's card id in the dispatched task so replies map to the
-   card. Parent
-   re-verifies every child's gate via `terminal` before trusting the
-   aggregate — child reports are not proof. If sandboxed, pass the unit its
-   promote/discard contract from `sks-adversarial`.
+   context id). Cap the wave: beyond about five concurrent units, returns
+   diminish and token burn grows — split into waves instead of one
+   oversized fan-out. Tool names and signatures: `references/a2a.md`.
+   With a board, reference the unit's card id in the dispatched task so
+   replies map to the card. Parent re-verifies every child's gate via
+   `terminal` before trusting the aggregate — child reports are not
+   proof. If sandboxed, pass the unit its promote/discard contract from
+   `sks-adversarial`.
 
 6. Reconcile. Collect results, surface a blocked child as a `BLOCKED:`
-   report with evidence, and merge only units that passed. On a board, close
+   report with evidence, and merge only units that passed. Every unit
+   returns a structured report — files changed, what was done, errors,
+   next steps — not prose; a failed unit's report is read before any
+   retry, and the retry carries the captured failure context. Synthesize
+   agreements and conflicts across the unit reports instead of listing
+   them. On a board, close
    each unit card with the evidence in metadata, or block it with a kind and
    reason for a structured stall (primitives in `sks-task`, whose reference for
    the harness in use carries them). Reclaim idle agents / worktrees with
@@ -128,7 +135,10 @@ process-local — a swarm that dies mid-wave resumes from the board, not from
 memory.
 
 - One card per unit under a parent swarm card; assignee = the
-  profile/host that will run the unit.
+  profile/host that will run the unit. Each card carries the teammate
+  contract: owner, file scope and forbidden areas, the merge gate as an
+  exact condition — not vibes — and the evidence artifact that
+  discharges it.
 - A card stays in `todo` until every parent reaches `done`, then auto-promotes
   to `ready`; the gateway dispatcher claims ready cards and spawns the
   assigned profile in an isolated worktree.
@@ -138,9 +148,48 @@ memory.
 - No board in the harness means fall back to the linked-issue ledger as
   before.
 
+Failure modes to watch: agent soup (many agents, no owner or merge
+gate), board theater (cards without acceptance criteria), overlapping
+writes (parallel units editing the same files without isolation), and
+invisible work (useful output that lives only in a chat transcript).
+
 Read `sks-task` for the board primitives (create/link, heartbeat, comment,
 complete/block,
 schedule, list/show).
+
+## Council for ambiguous dispatch decisions
+
+When the wave's shape is genuinely ambiguous — how the work splits, which
+host takes a unit under equal pressure, scope traded against speed — do
+not pick by anchoring. Convene a council:
+
+- Reduce the choice to one decision question: what is being decided,
+  which constraints matter, what counts as success.
+- Write your own position down first — position, strongest reasons, main
+  risk — so the synthesis is not a mirror of the voices.
+- Launch the independent voices in parallel as fresh sessions with only
+  the question and compact context, never the conversation thread: a
+  skeptic (challenge the premise, propose the simplest credible
+  alternative), a pragmatist (speed, operational reality), a critic
+  (downside risk, failure modes). That isolation is the anti-anchoring
+  mechanism.
+- Synthesize with guardrails: no voice dismissed without saying why, the
+  strongest dissent always visible, and two voices against your position
+  treated as a real signal. The verdict presents the raw positions
+  before it; disagreement is the value, unanimity is not.
+
+An external critique of the draft verdict is optional, never a second
+decision authority. Only with explicit consent for the transfer; only a
+minimal packet — the disagreement and the draft, secrets and private
+context redacted; the provider relationship labeled honestly
+(cross-provider, same-provider, or unverified). A reviewer that cannot
+run is reported as absent with the concrete reason, never silently
+substituted.
+
+For a proposal that needs perspectives rather than a decision, run the
+role lenses (product, architecture, implementation, QA) in parallel as
+analysis-only sessions — they read and answer, never mutate — and let
+the synthesis name the tensions instead of averaging them.
 
 ## Pitfalls
 
@@ -149,6 +198,9 @@ schedule, list/show).
 - Treating a child's "done" self-report as verified — re-run its gate in the
   parent before promoting.
 - Spinning a swarm for one unit — `sks-delegate` is the smaller, correct tool.
+- A dispatch decision made by anchoring — when the split or the route has
+  multiple credible paths, the council's visible disagreement beats a
+  quiet consensus.
 - A sandboxed swarm that merges un-reviewed skips the `sks-adversarial` promote
   gate; the sandbox is a trial, not an approved change.
 - Unauthenticated A2A binds `127.0.0.1` only; remote needs a bearer token.

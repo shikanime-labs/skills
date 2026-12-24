@@ -53,6 +53,9 @@ policy gates post-merge-or-close reclamation.
   `cloud-pi-native` — the full cron procedure and the current blocked
   backlog live in `references/cron-sweep.md`.
 - Periodic hygiene on a repo worked across many parallel streams.
+- The agent's accumulated config surface — skills, memory, hooks,
+  permission entries, MCP servers, scheduled jobs, caches — has grown
+  redundant, stale, or orphaned: see `## Config surface` below.
 - A Longhorn disk reports DiskPressure, or the runtime host needs a disk
   sweep — not this skill: see
   `sks-audit references/host-health.md` for the
@@ -160,6 +163,21 @@ On automata, parallel streams use `git worktree add`; local cleanup is
   auto-`rm` without asking).
 - Parallel-stream chains → branches on `origin`; cleared by deleting the
   branch plus `git fetch --prune` (step 3).
+
+## Config surface
+
+The agent's accumulated config — skills, memory files, hooks, permission
+entries, MCP servers, scheduled jobs, caches — is garbage too, scanned
+the same way with one absolute difference: deletion is never
+autonomous. Scan per channel, because each accumulation type has its
+own staleness signal; rank candidates by confidence (broken or orphaned
+high, merely old low) and cap a run at ~20. Soft-delete first — rename
+aside, then a dated trash dir, real deletion only on explicit ask — so
+every removal keeps an undo path, and confirm each candidate one at a
+time: a bulk "yes to all" defeats the design. Log the run — what was
+touched, why, how to undo — and keep the log; age is a signal, not a
+verdict. Run after big additions, not only on a calendar. The channel
+table and scan commands are in `references/config-surface.md`.
 
 ## Pitfalls
 

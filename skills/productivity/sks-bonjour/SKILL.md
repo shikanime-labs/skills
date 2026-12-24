@@ -125,6 +125,22 @@ Each source records its state — `full`, `partiel(cause)`, or
    free-text row preserved. The prompt is the Next Steps, not a second
    copy of it; a quiet morning ends without a prompt.
 
+## Notification lanes
+
+The brief is one read of the standing notification lane. When the lane
+is fragmented — the same event surfacing in several places, churn
+forwarded raw, important signals buried — fix the lane before adding
+channels. Classify every event family by who needs to know and how
+fast: interrupt now for broken default-branch CI, security, a blocked
+release, or a failed deploy; same-day for a review request or a
+failing PR; digest for issue-state changes and board movement;
+suppress or fold repeat successes and routine churn. Default to
+digest-first when the interruption cost is unclear, and never fan one
+event out to every channel. Collapse duplicates before adding a
+channel: one canonical summary, one owner, one primary channel, one
+fallback. If the real fix is better triage or alert policy rather
+than a new channel, say so.
+
 ## The brief
 
 One title, the coverage line under it, then the sections — a fixed format

@@ -76,8 +76,16 @@ outcomes. Read `sks-task` for the ledger toolset of the harness in use.
    - Many units: `sks-task` (one worktree per leaf, dot-qualified name
      `<repo>.<trial>`).
 
-3. Run the probe. Observe, measure, record. A trial that cannot be repeated
-   on demand is not evidence — keep the exact command that proves the result.
+3. Run the probe against a pre-defined eval: the pass/fail criteria
+   written before the sandbox opens, graded by a deterministic check
+   (test, build, exit code) first — a model, rule, or human grader only
+   for output no code check can judge. A trial that cannot be repeated
+   on demand is not evidence — keep the exact command that proves the
+   result. A trial repeated for reliability reports pass@k — successes
+   within k attempts — and a critical path demands all-k. When the probe
+   compares candidates head-to-head, both run on the same pinned
+   baseline for repeated trials, and the report carries pass rate, cost,
+   time, and consistency — never an impression.
 
 4. Decide: promote or discard.
 
@@ -104,6 +112,10 @@ reclaim via `sks-gc`.
   — that is silent WIP loss; commit or stash first.
 - Trials sharing a baseline are not independent — root them at one rev, then
   stop one trial's edits leaking into another.
+- **The sandbox is the write boundary.** A probe writes nothing outside
+  its workspace, and a destructive command — force push, hard reset,
+  drop or delete, publish — is never run unattended inside it: stop,
+  state what the command does, and get confirmation first.
 
 ## Verification
 

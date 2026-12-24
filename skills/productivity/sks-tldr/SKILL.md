@@ -175,6 +175,26 @@ evidence, command output, and references stay literal.
    free-text row lets the operator steer anywhere else. Nothing left ends the
    loop without a prompt.
 
+## Self-scorecard
+
+Before closing a non-trivial loop, rate the delivered output on five
+axes, each 1–5, and cite concrete evidence for every score below 5 —
+show the gap, don't just name it:
+
+| Axis | Catches |
+| --- | --- |
+| Accuracy | wrong facts, invented APIs, false claims |
+| Completeness | missed requirements, skipped subtasks, unhandled paths the request named |
+| Clarity | jargon without definition, rambling, missing context |
+| Actionability | vague next steps, no verification path, work left for the reader |
+| Conciseness | redundancy, filler, restating the request |
+
+Score each axis fresh — never average first and work backwards. Grade
+the delivered output, not the process, and only against what was asked,
+not what could have been built. A gap fixable in seconds is fixed now;
+one that needs rework is named in Next Steps with its fix. An all-5
+scorecard with no evidence is self-congratulation, not evaluation.
+
 ## The artifact
 
 Read `references/artifact.md` when the scale table routes there; it carries
@@ -247,18 +267,6 @@ grep -nE 'Status: (DONE|PARTIAL|BLOCKED|FAILED)' <report.md>
 One match per block. Three `##` headers on a session reply, four on a written
 destination. An artifact additionally proves its own self-containment — see
 `references/artifact.md`.
-
-Then read the block back from where it will be READ. A scratch file that
-passes every check proves nothing about the text that reaches the operator:
-hand-retyping a verified file into the chat answer re-introduces every
-defect the suite just excluded — garbled and duplicated bullets, truncated
-shas, invented URLs — and the typed copy diverges most in exactly the long
-sections (Result, References) where the eye skims. Deliver the block as the
-verified file (`MEDIA:` its path) or paste its bytes through, never from
-recall; when the chat answer must carry the block inline, re-run the
-header/status/credential greps over the ANSWER text after composing it.
-A re-issued block with mangled lines is a worse outcome than a late one:
-retract it in one line and re-deliver from the file.
 
 Then read the block back from where it will be READ. A scratch file that
 passes every check proves nothing about the text that reaches the operator:

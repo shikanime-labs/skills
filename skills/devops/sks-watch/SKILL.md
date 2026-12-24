@@ -32,6 +32,8 @@ platforms:
   before the next act — landing discharge, readiness flip, or
   reconciliation.
 - A wait would otherwise be an unbounded or unlogged inline loop.
+- A deployed surface must be verified after a release, a risky merge,
+  or a dependency upgrade — see `## Deploy watch` below.
 
 Not for the follow-up act itself — the runner skill owns that.
 
@@ -54,6 +56,16 @@ Not for the follow-up act itself — the runner skill owns that.
 | Checks watch | `--run ID` | success or failure | `sks-pr-ready`, `sks-converge` |
 | Queue watch | `--pr N` | merged | `sks-land` |
 | Issue watch | `--issue N` | closed | the delegating skill |
+
+## Deploy watch
+
+CI green in the forge does not prove the live surface works. After a
+release, a risky merge, or a dependency upgrade, verify the deployed
+URLs, not the forge state: HTTP status, console errors, network
+failures, performance against a pre-deploy baseline, key content,
+static assets, and stream health. Read `references/deploy-watch.md`
+for the check dimensions, the baseline/delta report shape, and the
+threshold classes.
 
 ## Pitfalls
 

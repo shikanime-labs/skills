@@ -4,6 +4,30 @@ Execution details for tracked work fanned out to isolated children: the
 worktree mechanics, the leaf contract, the board mirror, and the
 per-harness dispatch mapping.
 
+## Lane matrix
+
+Before a large fan-out, turn urgency into a dependency graph: define
+the objective and the done signal, split the work into lanes, and write
+a compact matrix —
+
+```text
+Lane | Parallel? | Write surface | Risk | Verification
+Repo scan | yes | none | low | status/read outputs
+Backend patch | maybe | src/api | medium | unit tests
+Frontend patch | maybe | app/ | medium | browser check
+Deploy readback | after build | remote | high | live URL + logs
+```
+
+Run lanes in parallel only while their write surfaces do not collide.
+Batch independent reads, searches, and status checks into single
+passes; start long builds and tests in separate sessions and poll them
+deliberately. Merge a lane only after evidence shows the lanes are
+compatible, and close with a verification table — lanes run, lanes
+completed, the blocked lane and its wait, verification per lane — never
+a vague speed claim. A lane that discovers a blocker updates the matrix
+and pauses its dependents. Never parallelize destructive commands,
+migrations, or writes to the same store without an explicit gate.
+
 ## Harness Delegation Mapping
 
 The fan-out contract is harness-neutral: one child per leaf, the goal carries

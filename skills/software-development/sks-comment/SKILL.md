@@ -134,6 +134,25 @@ the user (`sks-tldr`), not the thread.
   on it) → rectify with a new directed comment plus hide; deleting the
   root silently orphans the replies.
 
+## Shared channels with external parties
+
+A surface that faces external counterparties — a shared channel, a
+support inbox — is not a GitHub conversation, and the directed-value
+bar is not enough there. An agent sitting in such a channel speaks
+only when addressed: a current explicit mention, a recognized
+agent-directed command, or a direct reply to the agent requests
+participation; historical thread participation, active sessions, and
+attachments never confer it, and a message addressed to another human
+stays muted. What leaves is external-safe by default: reasoning, raw
+exceptions, stack traces, secrets, host paths, system details, and
+internal filing notices are never counterparty content. Risky content
+— prices, contractual language, legal matters, public posts,
+unverified claims — is draft-only: filed for operator approval, never
+sent on the agent's judgment. The approval contract that binds an
+outbound draft to exact approved text — hashed drafts, epoch
+rotation, one durable delivery claim, a pre-draft baseline gate — is
+in `references/counterparty-channels.md`.
+
 ## Pitfalls
 
 - **Posting without the look-back** duplicates a live comment or leaves

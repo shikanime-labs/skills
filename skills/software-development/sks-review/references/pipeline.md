@@ -17,6 +17,12 @@ Collect the evidence before any LLM judgement:
    files, plus `semgrep --config=auto` when installed,
    `ruff`/`eslint`/`tsc`/`go vet`/`pytest` class. Record exact tool
    errors; absent tools skip silently and the verdict still runs.
+   When the repo has a structural-health or maintainability analyzer,
+   run it on the changed files and record the baseline; re-run after
+   the change and treat a regressed score as a blocking finding —
+   "tests pass" is not done on a file whose structural health dropped.
+   An unavailable analyzer is reported as skipped, never a score
+   invented.
 3. Cross-file context: for every changed function, class, or signature, trace
    callers, definitions, and related tests across the whole repo — `ast-grep`,
    `sg`, when installed, ripgrep otherwise. The diff is not the blast radius; a
@@ -43,7 +49,12 @@ FAIL:
 - **Performance & efficiency:** hot paths, N+1 access, unbounded reads, blocking
   calls on async paths.
 - **Tests & testability:** changed behavior covered, tests owned by the right
-  unit, no verification-only filler.
+  unit, no verification-only filler. A bug-fix diff without a regression
+  test at the real failure shape is a finding
+  (`references/regression-patterns.md`); a "covered" claim needs
+  evidence — assertions verify behavior, not just a call or a 200, and
+  the command exits 0 in the standard runner. A diff that weakens or
+  deletes tests to go green is blocking.
 
 ## Pass 3 — Critic / noise filter
 

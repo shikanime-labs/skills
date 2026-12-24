@@ -6,7 +6,8 @@ coherence, and security checks below, and post one head-pinned
 review. Surface topics run alongside this pass when the diff
 matches their surface: `references/nixpkgs.md` (upstream
 nixpkgs), `references/nixos-modules.md` (module repos),
-`references/skills.md` (catalog skill diffs, step 1d). Reports
+`references/skills.md` (catalog skill diffs, step 1d),
+`references/accessibility.md` (UI diffs with rendered markup). Reports
 only — never auto-commit/merge/fix. Uses `git`, `gh`, and standard
 Hermes tools.
 
@@ -95,6 +96,11 @@ match = `blocking`. Covers hard-coded secrets, shell/SQL injection,
 trust-boundary checks for the repo's stack (org-stack specifics:
 `references/conventions.md`).
 
+When the diff touches authentication, user input, file uploads,
+secrets, payments, or adds an API endpoint, also run the semantic
+checklist in `references/security-checklist.md` — the scan catches the
+known shapes, the checklist catches the missing defenses.
+
 **3b — NixOS-module repos.** For knix/machines/manifests-class PRs
 load `references/nixos-modules.md` and run its checks alongside this
 pass.
@@ -108,6 +114,15 @@ finding.
 
 **5 — Line-by-line.** Correctness (edge/error paths), maintainability
 (naming/DRY/no premature abstraction), conventions.
+
+A diff that fixes a reported bug, or adds a field, branch, or path to
+a shape that exists on more than one path (sandbox vs production, stub
+vs real, feature-flag branches), must carry a regression test at the
+failure shape — the pattern checklist and the bug-fix evidence bar are
+in `references/regression-patterns.md`; load it on those diffs. On a
+file with a measured low structural-health score, the minimal diff is
+the bar: a drive-by refactor is a finding, not a virtue.
+
 When new code matches an id from one subsystem against a
 collection from another, verify the id's declared domain at
 its SOURCE before trusting the match: `references/producer-domain.md`

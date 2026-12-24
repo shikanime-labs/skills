@@ -74,7 +74,10 @@ ledger toolset of the harness in use.
 
 1. Harvest signals — sweep memory, recent sessions, and the results
    recent skill-governed work produced (the retrospective); list each signal
-   with its evidence (what recurred, how often, what it cost).
+   with its evidence (what recurred, how often, what it cost), extracted as
+   root cause + transferable rule + recognizable signal, never event
+   narration; weigh confidence and project scope per the Signal quality
+   rules in `references/loop.md` before ranking.
 2. Rank by expected fitness gain — frequency x cost of the friction vs.
    size of the change. Take the top of the backlog.
 3. Pick the action per the Decide mapping; open the issue

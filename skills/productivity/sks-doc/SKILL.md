@@ -44,6 +44,9 @@ Two zones:
 - "Add a page to <repo>'s wiki."
 - "Backfill <repo>'s technical documentation into its wiki."
 - "Document how to use / run / develop <repo> in the wiki."
+- "Record an architecture decision (ADR) in `docs/adr/`."
+- "Write an onboarding guide or a persona-targeted code walkthrough."
+- "Audit the docs for rot: roles, links, and ADR index integrity."
 
 Don't use for: user-facing documentation when the repo already has a docs
 site or `docs/` pipeline that is the canonical source — link to it instead
@@ -116,6 +119,66 @@ relative Markdown links. Head each page:
 The push landed on the wiki remote and `Home` renders in the UI listing
 every page — the read-back commands live in `references/github.md`.
 
+## Decision records (ADRs)
+
+Capture architecture decisions as they happen, not in chat threads or
+memory. Each decision is a numbered `docs/adr/NNNN-title.md` file with
+context, the decision, the alternatives considered (each with why it was
+rejected), and the consequences (positive, negative, risks). Status
+lifecycle: `proposed → accepted → deprecated | superseded by ADR-NNNN`;
+an index README lists them all. Capture on explicit signals ("record this
+decision") and on implicit ones (a framework, database, or pattern choice
+with stated rationale) — but never auto-create: confirm with the user
+first, and present the draft before writing. Read `references/adr.md` for
+the template, the index format, the capture workflow, and the do/don't
+list.
+
+## Walkthroughs and onboarding guides
+
+Two reader-targeted artifacts, both built from real reconnaissance:
+
+- **Code walkthrough** — a step-by-step path for one named reader (new
+  joiner, architecture reviewer, PR reviewer, RCA investigator). Every
+  step anchors to a real file and line, verified before writing; the
+  narrative arc is orientation → module map → core execution path → one
+  gotcha → what the reader can now do. Read
+  `references/codebase-guides.md` for the persona table, the description
+  rule, and the anchor-verification gate.
+- **Onboarding guide** — a page scannable in two minutes: overview, tech
+  stack, architecture, key entry points, directory map, one traced request
+  lifecycle, conventions, common tasks, and a "where to look" table. Build
+  it from reconnaissance (manifests, configs, entry points, test layout) —
+  read selectively, verify against code, flag what could not be detected.
+
+## Keep the docs from rotting
+
+Long-lived projects rot at the documentation layer first. Assign every
+existing doc surface one of four roles — roles matter, filenames do not:
+
+- **Constitution** — the rules agents and contributors must obey, plus
+  links to canonical detail. Must not become live status or duplicated
+  policy.
+- **Map** — what exists, where it lives, ownership, and where to look
+  next. Must not become a health dashboard or event ledger.
+- **Status** — current health, blockers, thresholds, and the
+  intentional-removal delete-zone. Must not become structural reference
+  or history.
+- **History** — durable decisions, removals, replacements, and material
+  incidents. Must not become a duplicate of every commit.
+
+One canonical owner per fact — the same discipline as the per-page owner
+comment, one level up: other files link to the owner, never copy it.
+Inventory the existing sources before creating anything; reuse in place,
+add a section only when a role is genuinely missing, ask before a new
+top-level file. Wire the harness honestly: keep the agent-instruction file
+short, signpost to the canonical map, status, and history instead of
+copying them, and never claim a doc is read automatically unless real
+wiring loads it. Docs are evidence, not executable truth: verify
+operational claims against code, tests, and config before acting, and
+record discrepancies instead of silently picking a source. Update only the
+role a change affects. Read `references/governance.md` for the role
+contract, the adoption template, and the integrity audit.
+
 ## Pitfalls
 
 - **Page-creation API does not exist.** No API covers wiki page creation
@@ -131,12 +194,18 @@ every page — the read-back commands live in `references/github.md`.
 - **Unowned pages** — add the owner/zone/purpose comment or the page rots.
 - **Fresh clone before first page** — the remote only materializes after
   step 2; script around it, do not hand-wave the 404.
+- **Backfilled ADRs without a date.** A past decision recorded later must
+  note the original date, or the history lies.
+- **Recreated deletions.** An intentional removal that is not recorded in
+  the status delete-zone gets rebuilt; record the reason and the
+  replacement when removing.
 
 ## Verification
 
 The wiki flag reads true, the wiki remote has a HEAD, and `Home` renders
 in the UI listing every page — the read-back commands live in
-`references/github.md`.
+`references/github.md`. A written ADR or guide links from its index — the
+ADR README or `Home`; an unlisted page is unreachable.
 
 ## Memory loop
 
@@ -157,6 +226,10 @@ section.
   flag flip, the first-page web UI step, the page-creation API gap and the
   wiki git remote; load it when enabling, creating, syncing or verifying
   a wiki.
+- `references/adr.md`, `references/codebase-guides.md`,
+  `references/governance.md` — the ADR template and workflow, the
+  walkthrough and onboarding mechanics, and the role contract and integrity
+  audit; the sections above name when each loads.
 - `docs/agent-workflow.md` — load when the documentation task needs the
   family map or the coordination ladder.
 - `sks-repo` — new-repo bootstrap; flips the wiki flag and records the

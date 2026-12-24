@@ -5,8 +5,9 @@ parsed into typed values once at the code's edge, types flow from schemas,
 functions are small and read top to bottom, and nothing is cast or smuggled
 through `unknown`.
 
-This file carries the scope detail, loaded on demand: NestJS modules and
-guards, vitest with `mockDeep`/faker, zod schemas and env config, and the
+This file carries the scope detail, loaded on demand: strictness and
+type-design rules, error-handling rules, NestJS modules and guards,
+vitest with `mockDeep`/faker, zod schemas and env config, and the
 cloud-pi-native/console repository sections below.
 
 ## When to Use
@@ -124,6 +125,90 @@ npx tsc --noEmit                                      # no new errors vs trunk
 
 - `sks-review` — applies these rules as findings during review.
 - `sks-dev` — the shipping loop this content plugs into.
+
+## Strictness and type design
+
+Load when designing types, generics, or module boundaries, or when
+touching `tsconfig.json`. The compiler is most useful when it can prove
+the program's shape: push the type system to do real work instead of
+fighting it, and when a type error resists a reasonable annotation,
+change the design, not the flag.
+
+- **Strict baseline.** `strict: true` plus `noUncheckedIndexedAccess`,
+  `exactOptionalPropertyTypes`, `noImplicitOverride`, `noUnusedLocals`,
+  and `noUnusedParameters`. Noise from `noUncheckedIndexedAccess` is a
+  signal to lift the element into a local and prove it exists, never a
+  reason to drop the flag.
+- **Discriminated unions are the default state machine.** A value in
+  several shapes gets a literal `kind` field and an exhaustive switch
+  whose default asserts `never`: a missing branch becomes a compile
+  error, never a runtime fallback. String-literal unions beat `enum` —
+  the same safety without the reverse-mapping footgun.
+- **Interfaces for extensible object shapes; `type` for unions,**
+  tuples, and mapped types. A god interface modeling several unrelated
+  shapes splits into a discriminated union.
+- **Readonly by default.** A parameter the function does not mutate is
+  `readonly` or `ReadonlyArray`; updates build a new value with
+  spread. In-place mutation stays the exception the exemplar proves.
+- **Brands at boundaries.** When two IDs or units must not be
+  confused, brand them with a phantom field, and keep the validating
+  cast inside the module that validates: a cast that bypasses a check
+  you did not perform is where shape bugs are born.
+- **Generics carry the caller's type.** When a value's type depends on
+  what the caller supplies, make it generic and constrained; never
+  flatten to `unknown` and cast at every call site. A function with
+  several knobs takes one options object, and a knob the function
+  genuinely depends on is required — an all-optional object silently
+  swallows a call-site typo.
+- **Keep type machinery inside boundary modules.** Type-level
+  gymnastics are free at runtime and costly in clarity; a mapped or
+  conditional type is not exported as the public surface.
+- **The public type contract is asserted.** `satisfies` validates a
+  value's shape without widening its literal types, and `expectTypeOf`
+  pins the exported signature: a type that silently loosens is a
+  regression.
+- **Modules expose a deliberate surface.** Named exports over default
+  exports; consumers import the module that owns the type, not deep
+  internals. A type both sides need lives in a contract module neither
+  implementation imports; a barrel that loads everything is banned,
+  and a circular import means the boundary folds upward.
+
+Check: new public types compile under the strict baseline, every union
+switch ends in an assert-never default, and the change grows no barrel
+re-export.
+
+## Error handling
+
+Load when authoring failure paths: error types, retries, or
+user-facing messages.
+
+- **Errors are part of the API contract.** A domain error hierarchy
+  carries a stable `code` field; callers branch on the code, never on
+  the message string.
+- **Expected failures belong in the return type.** Not-found,
+  validation, and conflict return a discriminated `Result` union;
+  exceptions stay for the unexpected. A silent `catch {}` hides a
+  failure the caller assumed was handled.
+- **Every failure is a rejection.** An `async` function surfaces throws
+  as rejections even before the first `await`; a non-`async` function
+  returning a promise can throw synchronously and forces callers to
+  handle two error shapes.
+- **Rewrapping preserves the cause.** `new Error(message, { cause })`
+  keeps the original chain; stringifying the error and losing it loses
+  the diagnosis.
+- **Retry only transient failures.** Bounded attempts, exponential
+  backoff with jitter, a capped delay. A 4xx client error is a
+  verdict, not a blip.
+- **Contain a failing unit at its boundary.** An independent fan-out
+  settles per item — `Promise.allSettled` when one failure must not
+  drop the others — and concurrency stays bounded by a pool, never
+  unbounded.
+- **User messages are not developer messages.** Friendly text to the
+  user, full context in server-side logs: no stack trace or internal
+  detail in user-visible text.
+
+Check: every catch block handles, rethrows, or logs, every rewrap keeps
+the cause, and user-facing text carries no internal detail.
 
 ## NestJS
 

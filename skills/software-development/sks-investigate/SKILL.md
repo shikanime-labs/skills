@@ -184,6 +184,16 @@ as the parallel-implementation skills, applied to a trace instead of parallel
 work. Stop fanning out the moment one component is implicated — then switch to
 single-threaded hypothesis testing inside it.
 
+## State-interaction audit
+
+A touchpoint whose every function works individually can still do nothing: a
+later call silently resets an earlier one's state, and every per-function
+check passes. When systematic checks find no bug but users report a broken
+control, or a refactor touched shared state, re-reading the code will not
+find it — trace the full state-change sequence instead. Read
+`references/state-interaction-audit.md` when auditing a user-facing
+touchpoint end to end.
+
 ## Known cycles (reuse before re-deriving)
 
 Recurring patterns from past investigations — recognize the signature, then
@@ -207,6 +217,15 @@ from documented knowledge, not a cold read.
 - **E2E race selectors.** A row click before data arrives hits a placeholder,
   then "element not found" on the detail heading. Wait for a stable data row and
   visibility before clicking; keep the fix scoped to the shared root cause.
+- **Agent-run failure — capture before retry.** When the failing thing is the
+  agent run itself — looping on the same tool, drifting off task, burning
+  tokens with no progress: record the goal, the last successful step, the
+  last failed command, the repeated pattern, and the environment
+  assumptions (cwd, branch, service state) before any retry; classify
+  deterministic vs transient and logic / state / environment / policy; take
+  the smallest reversible action that tests the diagnosis; close with the
+  pattern, the root cause, the recovery action, and the evidence — never
+  "I fixed it" alone.
 
 Route each phase decision through the compact tree in
 `references/investigation-decision.md` before improvising.

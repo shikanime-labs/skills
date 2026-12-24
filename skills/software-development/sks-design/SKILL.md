@@ -41,6 +41,13 @@ matching system, and `design-md` for the token spec. When they are absent,
 use `references/design-loop.md` and `references/anti-slop.md` as the
 fallback.
 
+Route the surface and the mode before building: a presentation deck reads
+`references/deck.md` first — viewport fit, density caps, and the preview
+workflow; a polish pass on a working interface reads `references/polish.md`
+— the spacing, type, border, shadow, motion, and hit-area mechanics; a
+visual-consistency audit runs the audit section of `references/design-loop.md`
+against the codebase instead of designing a new surface.
+
 The direction doctrine is part of this skill; no other skill is loaded for
 it. Work the direction first, before any token decision:
 
@@ -90,6 +97,9 @@ feedback stay unwired.
 - A new landing page, app screen, dashboard, deck, or report.
 - A redesign or restyle: "less corporate", "more playful", "like Ko-fi".
 - A design review where the output must be checked against a named direction.
+- A visual-consistency audit of an existing UI — before a redesign or on a
+  styling PR.
+- A polish pass on a working interface that reads flat, cramped, or jumpy.
 - Not for backend work, pure refactors, or copy-only edits. Route code work
   to `sks-dev`; route prose to `sks-edit` SKILL.md.
 
@@ -129,10 +139,11 @@ feedback stay unwired.
 
 6. Verify visually. Run the app and capture 1440 desktop and 390 mobile,
    light and dark. Read the screenshots as images, compare with the brief,
-   fix, and recapture. If the model cannot see images, say so and request a
-   screenshot review instead of claiming visual verification. Check: loading,
-   empty, error, and happy-path states exist for data surfaces; the final
-   pass has no overlap, clipping, or contrast failure.
+   fix, and recapture; keep each capture with a one-line note of what it
+   shows. If the model cannot see images, say so and request a
+   screenshot review instead of claiming visual verification. Check: every
+   content state in `references/design-loop.md` exists on data surfaces; the
+   final pass has no overlap, clipping, or contrast failure.
 
 7. Close the loop. Run build, lint, and test. Write `DESIGN.md` with the
    tokens, type, component layer, and rules. Report the evidence and any

@@ -293,6 +293,39 @@ Do not stop for anything a read of the board, the plan, or the issue ledger
 can settle: resolve it and continue. A check-in that needs no answer is not
 a stop condition.
 
+## Loop failure modes
+
+The board loop has characteristic ways to misfire; each is a stop-and-fix,
+not a reason to iterate harder. Read `references/loop-failure-modes.md`
+when an iteration shows any signature below.
+
+- **Spinning.** Iterations repeat without the board moving: the same root
+  cause retried, the same fix re-derived. Freeze the loop, reduce scope to
+  the failing unit, and replay with the acceptance criteria stated
+  explicitly. A retry that carries no new information — no captured error
+  context, no new probe — is churn, not progress.
+- **Verifier gaming.** The ledger's checks are satisfied by weakening them:
+  loosened asserts, swallowed errors, a deleted failing test. The boundary
+  conditions ("what this unit must NOT do") ride alongside the
+  done-criterion, and the judge of a unit's gate is never the unit's
+  author. A goal that cannot be judged yes/no by a machine never passes —
+  or passes at random; "make it good" is not a ledger box.
+- **Wrong answer run to completion.** A clarification that only exists
+  mid-run never gets asked: the unit guesses and carries the guess to the
+  end. Front-load every clarification before the card is pulled; a guess
+  where a decision was needed is a stop, not a continuation.
+
+## Quality-bar units
+
+When a unit's exit is a quality bar rather than a decidable check, run
+generator and evaluator as separate sessions: the evaluator scores the
+live artifact against a named rubric and never fixes what it scores; the
+generator reads the feedback as an artifact and rebuilds. Iterate until
+the bar clears or the iteration cap fires — a plateau, three rounds with
+no score movement, stops the unit and flags it instead of burning more
+rounds. An evaluator that passes everything on the first round is too
+lenient: tighten the rubric before spending another cycle.
+
 ## Durable pull: harness board
 
 The loop pulls its next item from the harness work board — the durable
@@ -348,6 +381,11 @@ retracted pulls, column moves that answer nothing, scratch checkouts,
 project-number collisions, dispatcher notifications, heartbeat
 freshness, claim-aware block, cancel briefings: read
 `references/board-pitfalls.md` before improvising around one.
+
+Loop-level failure modes — spinning, verifier gaming, wrong-answer-to-
+completion, quality-bar stalls, and the recovery protocol: read
+`references/loop-failure-modes.md` before iterating harder on a
+misfiring loop.
 
 ## Verification
 

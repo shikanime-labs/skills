@@ -52,6 +52,9 @@ make a sweep report success while finding nothing.
 5. Budget the pass. Check `/rate_limit` before bulk API sweeps,
    pace calls, and wrap flaky calls in retry-with-backoff — a
    single-pass result with SCANERR lines is not a result.
+6. Evidence before action. An inventory sweep reads the live surface
+   before theorizing and cites a proof path per claim — a config
+   entry that references a tool is not proof the tool works.
 
 Track the sweep in the execution ledger: one entry per host/service swept,
 marked complete only when that unit's pass has run and its counts (found,
@@ -65,6 +68,7 @@ harness in use.
 | Trigger | Topic file |
 | --- | --- |
 | Auditing the cron fleet (store drift, naming, toolsets) | `references/cron-fleet.md` |
+| Auditing what automation is live, broken, redundant, or missing before fixing anything | `references/automation-inventory.md` |
 | A destructive sweep that applies (delete branches, remove jobs) | `references/apply-pattern.md` |
 | A sweep silently reports nothing, or the cron runtime fights the script | `references/sweep-scripting.md` |
 | At-rest sops integrity: plaintext secret-shaped values in `.enc.` files | `references/sops-integrity.md` |
