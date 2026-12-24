@@ -1,7 +1,7 @@
 {
   "name": "@shikanime-labs/skills",
   "version": "2.1.0",
-  "description": "A curated catalog of self-improved agent skills for Hermes, Mistral Vibe, AutoClaw, and dsh agents: two parallel org workflows (shikanime sks-*, cloud-pi-native cpn-*) covering the full discussion, issue, and PR lifecycle.",
+  "description": "A curated catalog of self-improved agent skills for Hermes, Mistral Vibe, AutoClaw, dsh, and Claude Code agents: two parallel org workflows (shikanime sks-*, cloud-pi-native cpn-*) covering the full discussion, issue, and PR lifecycle.",
   "keywords": [
     "agent-skills",
     "ai-agents",
@@ -23,6 +23,11 @@
         "name": "sks-adversarial",
         "description": "Use when probing uncertain results in a disposable sandbox — large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change.",
         "path": "skills/autonomous-ai-agents/sks-adversarial"
+      },
+      {
+        "name": "sks-autopilot",
+        "description": "Use when enabling or running unattended repo automation — auto-opening PRs, auto-fixing PR checks and reviews, archiving sessions after PR merge or close — on any harness.",
+        "path": "skills/autonomous-ai-agents/sks-autopilot"
       },
       {
         "name": "sks-audit",
@@ -51,7 +56,7 @@
       },
       {
         "name": "sks-harness",
-        "description": "Use when working in a target org's repos or operating the agent harness (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment facts, and harness references.",
+        "description": "Use when working in a target org's repos or operating the agent harness (Hermes, Mistral Vibe, AutoClaw, dsh, or Claude Code): the ecosystem map, environment facts, and harness references.",
         "path": "skills/productivity/sks-harness"
       },
       {

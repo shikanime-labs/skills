@@ -13,7 +13,8 @@
         "Body contains at least one '##' heading",
         "Body requires a dry-run pass before forgetting",
         "Body mentions 'jj workspace forget'",
-        "Body mentions 'jj bookmark forget'"
+        "Body mentions 'jj bookmark forget'",
+        "Body routes automation runs to sks-autopilot — the auto-archive policy gates post-merge-or-close reclamation"
       ]
     },
     {

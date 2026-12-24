@@ -2,7 +2,7 @@
 
 A curated catalog of self-improved agent skills for
 [Hermes](https://hermes-agent.nousresearch.com/docs), Mistral Vibe,
-AutoClaw, and dsh (DeepSeek Harness) agents.
+AutoClaw, dsh (DeepSeek Harness), and Claude Code agents.
 
 This catalog encodes **one org-agnostic workflow** distilled from practice,
 covering the full lifecycle: **discussion → issue → issue comments → PR**,
@@ -191,7 +191,7 @@ Operates on information about work: planning, reporting, context.
 | Skill | Description |
 | --- | --- |
 | `sks-bonjour` | Use when the operator asks for the morning brief or the day's opening state: collect overnight signals, classify, present the decision brief, route actions. |
-| `sks-harness` | Use when working in a target org's repos or operating the agent harness (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment facts, and harness references. |
+| `sks-harness` | Use when working in a target org's repos or operating the agent harness (Hermes, Mistral Vibe, AutoClaw, dsh, or Claude Code): the ecosystem map, environment facts, and harness references. |
 | `sks-doc` | Use when documenting a project's technical knowledge in its in-repo docs/ and GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and syncing both after a behavior-changing PR. |
 | `sks-gist` | Use when a verified command, script, config, or output would be retyped or re-derived later — publish it as a gist for DRY reuse and link it from the artifact that motivated it. |
 | `sks-iterate` | Use when running a board-driven work loop: pull the next card, apply the coordination ladder, and stop only when done or blocked, or to raise a question or a finding that may derive work. |
@@ -205,6 +205,7 @@ Agent orchestration and substrate.
 | Skill | Description |
 | --- | --- |
 | `sks-adversarial` | Use when probing uncertain results in a disposable sandbox — large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change. |
+| `sks-autopilot` | Use when enabling or running unattended repo automation — auto-opening PRs, auto-fixing PR checks and reviews, archiving sessions after PR merge or close — on any harness. |
 | `sks-bulk` | Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result. |
 | `sks-curate` | Use when updating, improving, compressing, or token-optimizing a skill or profile in a skills catalog: rework the body, tighten it, refresh evals, and keep it loadable. |
 | `sks-delegate` | Use when isolating one unit of work in a fresh jj workspace — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and bookmarks/pushes stay scoped. |

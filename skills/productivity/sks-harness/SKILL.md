@@ -2,9 +2,9 @@
 name: sks-harness
 description: >-
   Use when working in a target org's repos or operating the agent harness
-  (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment facts,
-  and harness references.
-version: 0.7.0
+  (Hermes, Mistral Vibe, AutoClaw, dsh, or Claude Code): the ecosystem map,
+  environment facts, and harness references.
+version: 0.8.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -20,6 +20,7 @@ metadata:
       - sks-commit
       - sks-land
       - sks-pr
+      - sks-autopilot
       - sks-selfupdate
 platforms:
   - linux
@@ -193,6 +194,8 @@ locate the skill that implements them:
 - When running under dsh (the DeepSeek harness), read
   `references/dsh.md` for the profiles and sessions layout and the plugin
   surface.
+- When running under Claude Code, read `references/claude.md` for skill
+  discovery, the CLI, settings, and hooks surface, and the session layout.
 
 The mapping table in `references/harness.md` names, per surface, the detail
 owner: `sks-task` carries the ledger and the board, `sks-task` the delegation
@@ -211,6 +214,7 @@ mapping, `sks-schedule` the scheduler. Catalog resync on the Hermes side is
 | PRs | `sks-pr`, `sks-pr-ready`, `sks-triage` |
 | Landing | `sks-land` |
 | Fan-out and swarm | `sks-task`, `sks-swarm` |
+| Unattended automation | `sks-autopilot` |
 | Board state | `sks-project` |
 | Live execution state | harness board primitives (see "Board substrate") |
 | End-of-loop block | `sks-tldr` |
@@ -225,8 +229,8 @@ The coordination ladder is one-way and takes the minimum rung that fits:
    `references/shikanime.md`; for cloud-pi-native repos,
    `references/cloud-pi-native.md`. When running under a harness, also
    read its mapping file — `references/hermes.md`, `references/vibe.md`,
-   `references/autoclaw.md`, or `references/dsh.md` — routed by
-   `references/harness.md`.
+   `references/autoclaw.md`, `references/dsh.md`, or `references/claude.md`
+   — routed by `references/harness.md`.
 2. Run the assumption probes above before any unit; report unmet ones as
    blockers.
 3. Route the work through the family table; when a sibling skill's

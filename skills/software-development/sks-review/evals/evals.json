@@ -20,7 +20,8 @@
         "Body references YAGNI",
         "Body states the reviewer never auto-commit/merge/fix",
         "Body instructs reporting 'No findings.' when nothing qualifies",
-        "Body states a finding qualifies only when ALL hold including introduced by the reviewed change"
+        "Body states a finding qualifies only when ALL hold including introduced by the reviewed change",
+        "Body routes automation runs to sks-autopilot — the auto-fix policy gates unattended review-to-fix runs and the skill stays reports-only"
       ]
     },
     {

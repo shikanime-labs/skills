@@ -4,7 +4,7 @@ description: >-
   Use when reclaiming resources leaked by agent workflows: dangling jj
   bookmarks, skill-created workspaces, leftover working-copy dirs, stale merged
   branches, and branch-cleanup cron on automata.
-version: 0.6.0
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -34,7 +34,8 @@ Reclaim resources leaked by agent workflows: `jj` bookmarks with no open PR
 and not on `main`, `jj` workspaces the skills created (`<repo>.<unit>`,
 `<repo>.fix`), the sibling working-copy directories they leave on disk, and
 stale fully-merged branches on GitHub remotes. Destructive — always dry-run
-first.
+first. Automation runs obey `sks-autopilot` by default — the auto-archive
+policy gates post-merge-or-close reclamation.
 
 ## Available script
 
