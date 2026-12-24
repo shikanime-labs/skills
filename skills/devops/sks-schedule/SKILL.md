@@ -4,7 +4,7 @@ description: >-
   Use when creating, editing, or auditing scheduled agent jobs — cron for the
   agent, Hermes cron: job naming, prompt shape, producer contract, toolsets,
   continuity, idempotency keys, one-shot cleanup.
-version: 0.4.0
+version: 0.5.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -30,7 +30,9 @@ time, keyed by a stable idempotency key, delivering into chats or
 kanban. This skill owns the conventions for creating, renaming, and
 auditing jobs so the fleet stays legible and idempotent. The concrete
 store, mutation tool, and read paths are harness mechanics — see this
-skill's `references/hermes.md`.
+skill's `references/hermes.md`. Automation-policy jobs obey
+`sks-autopilot` by default — the roster entry is the policy record,
+created and audited under the conventions below.
 
 ## When to Use
 
@@ -62,8 +64,8 @@ cron fleet drift via `sks-sweep` `references/cron-fleet.md`.
   is the watchdog contract.
 - The concrete store path, read snippet, mutation tool, batching
   rule, toolset names, and the script-only field: see this skill's
-  `references/hermes.md`; under dsh, Mistral Vibe, or AutoClaw, read that
-  harness's file beside it.
+  `references/hermes.md`; under dsh, Mistral Vibe, AutoClaw, or Claude
+  Code, read that harness's file beside it.
 
 ## Procedure
 
@@ -210,8 +212,8 @@ The store path and the read snippet: see this skill's
 - This skill's harness references — `references/hermes.md`: the store shape, the
   mutation tool and its rules, the read-back gate, the kanban-first card shape,
   and the drift pitfalls behind the pointers above; `references/dsh.md`,
-  `references/vibe.md`, and `references/autoclaw.md`: those harnesses' scheduler
-  mechanics.
+  `references/vibe.md`, `references/autoclaw.md`, and `references/claude.md`:
+  those harnesses' scheduler mechanics.
 - `sks-task` — carries the kanban card lifecycle, per harness, that the producer
   enqueues into.
 - `sks-project` — owns the admission gate a producer answers to.

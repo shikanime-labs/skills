@@ -71,7 +71,7 @@ Carried in `sks-task` `references/dsh.md`.
 
 ## (d) Delegation and fan-out
 
-Carried in `sks-task` `references/harness-delegation.md`.
+Carried in `sks-task` `references/fan-out.md`.
 
 ## (e) Scheduling
 

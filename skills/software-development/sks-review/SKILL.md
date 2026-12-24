@@ -4,7 +4,7 @@ description: >-
   Use when reviewing code, a diff, a PR, or an issue — including unattended
   org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or
   catalog-skill topic.
-version: 0.17.0
+version: 0.18.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -36,7 +36,9 @@ Route a review request to the matching topic and run the shared
 core with it: the Flag test, severity labels, and finding format
 below govern every surface. Reports only — never
 auto-commit/merge/fix. Uses `jj`, `gh`, and standard Hermes
-tools.
+tools. Automation runs obey `sks-autopilot` by default — the
+auto-fix policy gates unattended review-to-fix runs; this skill
+stays reports-only.
 
 | Review surface | Topic |
 | --- | --- |

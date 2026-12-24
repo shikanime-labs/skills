@@ -3,7 +3,7 @@ name: sks-pr
 description: >-
   Use when opening a PR in a target-org repo: push to origin, bare --head,
   plain-English title, issue linkage, isolation gate, opens as a draft.
-version: 0.5.0
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -30,6 +30,9 @@ Open PRs against the org repos (scope per `references/shikanime.md`):
 push to `origin`, open with `--head <branch>` (bare — add `<org>:` only for
 a fork branch), base `main`, plain-English (or `doc:`) title, issue linkage.
 Repo enforcement (branch protection, CI, hooks) is detected per repo.
+
+Automation runs obey `sks-autopilot` by default — the auto-pr policy
+gates opening a PR when no operator prompted the work.
 
 ## Plan lookup
 

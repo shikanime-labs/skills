@@ -17,7 +17,8 @@
         "Body opens a PR against the target org's repos",
         "Body pushes to origin and opens with the bare --head \u003cbranch\u003e (\u003corg\u003e: prefix only for a fork branch)",
         "Body: the Development link recipe is `sks-triage` `references/pr-scope.md`",
-        "Before gh pr create the body must search open and recently-closed PRs by title similarity and halt on a duplicate title instead of opening a second PR"
+        "Before gh pr create the body must search open and recently-closed PRs by title similarity and halt on a duplicate title instead of opening a second PR",
+        "Body routes automation runs to sks-autopilot — the auto-pr policy gates opening a PR when no operator prompted the work"
       ]
     },
     {
