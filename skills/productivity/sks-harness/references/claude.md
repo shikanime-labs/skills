@@ -39,9 +39,6 @@ cd /clone && git pull --ff-only
 for d in skills/*/*/; do cp -R "$d" ~/.claude/skills/; done
 ```
 
-With jj: `jj git fetch` then `jj rebase -d main@origin` in the clone
-before the copy loop.
-
 #### Verify the load
 
 - The frontmatter `name` equals the directory.

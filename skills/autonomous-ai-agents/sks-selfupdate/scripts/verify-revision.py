@@ -22,7 +22,7 @@ def changed_paths(given):
     if given:
         return given
     proc = subprocess.run(
-        ["jj", "diff", "--name-only"], capture_output=True, text=True, check=True
+        ["git", "diff", "--name-only"], capture_output=True, text=True, check=True
     )
     return proc.stdout.split()
 
@@ -139,7 +139,7 @@ def main(argv=None):
     parser.add_argument(
         "paths",
         nargs="*",
-        help="paths to check. The default is what jj diff --name-only lists.",
+        help="paths to check. The default is what git diff --name-only lists.",
     )
     args = parser.parse_args(argv)
     ok = file_gates(changed_paths(args.paths))

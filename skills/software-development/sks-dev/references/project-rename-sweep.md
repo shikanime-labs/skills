@@ -1,12 +1,12 @@
 # Project Rename Sweep (Repo-Internal Rename, PR #96)
 
 Pattern for renaming a project across a whole repo (module path, CLI binary,
-package dir, flake outputs, docs) in an isolated jj workspace. Verified on
+package dir, flake outputs, docs) in an isolated git worktree. Verified on
 `nix-containers` → `wharf` (Go + flake.nix).
 
 ## Sweep recipe (order matters)
 
-1. Isolate per `sks-delegate` (`jj workspace add ../<repo>-<unit> -r 'main@origin'`).
+1. Isolate per `sks-delegate` (`git worktree add ../<repo>.<unit> -b <unit> origin/main`).
    A project rename touches many files — the clone's foreign WIP will exist.
 2. Survey the surface FIRST: `grep -rn "<old-name>" --include=... . | grep -v vendor`
    — class the hit list into module paths / URLs, bare binary references,
@@ -20,8 +20,8 @@ package dir, flake outputs, docs) in an isolated jj workspace. Verified on
      (they do not match the bare rule);
    - finally a second pass for the path-prefixed forms
      (`./old` → `./new`, `cmd/old` → `cmd/new`).
-4. `mv` the package directory (jj records clean `R` renames; do not
-   `jj file untrack` the old dir — it errors, and `rm` is unnecessary).
+4. `mv` the package directory and stage the move — git records a clean `R`
+   rename (no separate `rm` of the old dir is needed).
 5. Residual grep must return ZERO matches outside `vendor/` and caches.
    A stray compiled binary at repo root will match — `rm` it before grepping.
 6. Re-verify per repo class:
@@ -32,7 +32,7 @@ package dir, flake outputs, docs) in an isolated jj workspace. Verified on
      evaluate the full graph (the flake output key is `default`, not the
      pname — `nix build .#<pname>` fails even after a correct rename).
    - `nix fmt` scoped, per the SKILL.md formatting rules.
-7. Commit per `sks-commit`, bookmark `feat/rename-<new>`, push, PR
+7. Commit per `sks-commit`, branch `feat/rename-<new>`, push, PR
    (`--head <owner>:<branch>`). Scope note for the PR/report: this pattern
    renames repo INTERNALS; the GitHub repo name itself is a settings
    operation (`gh api -X PATCH repos/<org>/<old> -f name=<new>`) requiring

@@ -56,7 +56,7 @@ Approver present → change the last pusher before approving.
 The approval post runs under the approver account — locked identity switch
 via `sks-sudo` — then re-run this gate's verification against the head SHA.
 Re-run the FULL gate set after ANY prior write in the turn (a body edit,
-a re-describe, a triage pass) — a gate verified before an earlier write
+an amend, a triage pass) — a gate verified before an earlier write
 is not a gate verified at merge time, and the turn can end between the
 approve and the merge, so the retry re-reads every gate instead of
 resuming from memory.
@@ -74,11 +74,11 @@ gh api repos/<R>/commits/<head> \
 `verified=false` is `BLOCKED: signature` — not an approval problem. `unsigned`
 means sign-and-repush; `unknown_key` means the signing key is registered to
 an account other than the commit author (sign with the author's registered
-key — key-binding and `jj sign --ignore-immutable` mechanics in
+key — key-binding and `git commit -S` signing mechanics in
 `shikanime-fleet-landing`). Pick the key by the commit's AUTHOR EMAIL, never
 by the gh account you happen to be operating as: a PR authored under the
 operator email (`author.login` = `shikanime`) needs the workstation default
-key (`jj sign` with no `--config`); signing it with the agent's dedicated
+key (`git commit -S` with no key override); signing it with the agent's dedicated
 key — because the approval will come from the agent — reads `unknown_key`
 on every commit and the ruleset's `required_signatures` refuses the merge.
 Read `gh api commits/<sha> --jq '.author.login, .commit.verification'`
@@ -192,7 +192,7 @@ pass` is the only merge-ready signal. If the commit subject violates
 PR title diverges from it, fix before merging:
 
 ```bash
-jj describe -m "<plain-English subject>" \
+git commit --amend -m "<plain-English subject>" \
   -m "<required trailer lines — see references/shikanime.md>"
 ```
 
@@ -301,7 +301,7 @@ default squash body.
   title when `-t` is omitted, and neither carries the `(#N)` suffix GitHub
   appends to default squash subjects; without an explicit `-t` the landed
   commit loses its PR back-reference (#542, #544). Never auto-concatenate
-  branch commits (leaks jj's `*` / `---------` artifacts). One subject +
+  branch commits. One subject +
   required trailers (`references/shikanime.md`).
 - Lone, self-approval blocked (after verbal lgtm): use `--squash --admin` —
   but only once the refusal line names no pusher. Under
@@ -366,20 +366,19 @@ default squash body.
   so the cheapest path is a new pinned approval, never a dismissal.
 - Re-signing a pushed head: amend on the same commit (`git commit --amend
   --no-edit -S` with `user.signingkey` pointed at the author-registered key
-  via `GIT_CONFIG_*` env — works outside jj), then force-push with the
+  via `GIT_CONFIG_*` env), then force-push with the
   EXPLICIT expected value `--force-with-lease=refs/heads/<branch>:<current
   -remote-sha>` — plain `--force-with-lease` depends on a remote-tracking
   ref that a fresh clone or never-fetched branch does not have and fails
   `stale info` even when the push is safe. A re-sign is a head rewrite:
   re-run CI and post a FRESH approval pinned to the new sha (old approvals
   bind to the old head), and re-check the push-actor set before approving.
-- `jj sign -r <rev>` re-snapshots the working copy and rewrites EVERY
-  descendant: the bookmark's landed sha is NOT the one the sign just printed.
-  Sign each unit bottom-up (`jj log` for the ids after the last sign), push
-  with `jj git push -b <branch>` — a plain `jj git push` after `jj new
-  main@origin` finds nothing and prints `Nothing changed` — and resolve the
-  landed head from the remote ref before any verification read; a sha
-  hardcoded from the pre-push `jj log` 404s.
+- Re-signing rewrites the commit, so its sha changes: after
+  `git commit -S --amend --no-edit` the head is a NEW sha, not the one you
+  signed. Sign a stack bottom-up, rebasing the commits above each re-sign,
+  then push with `git push --force-with-lease`. Resolve the landed head
+  from the remote ref before any verification read; a sha hardcoded from
+  the pre-push `git log` 404s.
 - Stacked PRs (GitHub stack feature, Oct 2026+): legacy `gh pr merge`, the
   GraphQL mutation, and `--auto` all refuse with "part of a stack and must be
   merged using the asynchronous merge REST API". Prefer
@@ -397,11 +396,8 @@ default squash body.
 - Repos whose cleanup workflow deletes PR head branches on close: a stacked
   child's BASE is the PR below's head branch, so every merge deletes the next
   PR's base → DIRTY / "Base branch no longer exists". Preempt: re-push the
-  exact base SHA (raw git from the colocated checkout; jj no-ops on stale
-  tracking), re-check `mergeStateStatus`, then merge.
-- A `jj git fetch` after remote branch deletion abandons the local commits +
-  bookmark ("no longer reachable"); `jj undo` restores them. Never fetch
-  between a merge and the next push of the stack.
+  exact base SHA from the local checkout — a stale remote-tracking ref can
+  mislead — re-check `mergeStateStatus`, then merge.
 - Reopening a CLOSED PR whose branch was deleted: the head survives at
   `refs/pull/<N>/head`, but a raw `git push <sha>:refs/heads/<branch>` fails
   with `remote unpack failed: index-pack failed` when the local store only
@@ -537,8 +533,8 @@ gh api graphql -f query='query{ repository(owner:"<o>",name:"<r>"){ pullRequest(
 That path is real but narrower than the push-set one: it bites only when
 the committer is the approver AND the push set is clean. Committer ≠
 approver → an author re-key to the agent identity is the remedy
-(mechanics in `jj-workspace-workflows` rule 15; the org email→login
-mapping in `sks-commit` `references/shikanime.md`). Committer = approver
+(the org email→login mapping in `sks-commit` `references/shikanime.md`).
+Committer = approver
 (typically `shikanime`, which owns the workstation signing key) → the
 committer must MOVE, and only a signing key registered on another account
 moves it: generate a dedicated key for the agent identity, register it
@@ -560,10 +556,9 @@ cleared yesterday should clear today.
 
 ## When re-authoring cannot break the cycle
 
-The fresh-PR recovery, mechanically: `jj bookmark set --allow-backwards
-<new-branch> --revision <commit>` points a second bookmark at the SAME
-commit (a sibling of the old bookmark, so `--allow-backwards` is required or
-the set silently no-ops), `jj git push -b <new-branch>` under the agent token,
+The fresh-PR recovery, mechanically: `git branch <new-branch> <commit>`
+points a second branch at the SAME commit, `git push -u origin <new-branch>`
+under the agent token,
 `gh pr create --draft` reusing the old body with a `Related: supersedes
 #<old>` line, `gh pr close <old>` with a trail comment naming the poisoned
 push, then move the Development link off the closed PR (it would otherwise

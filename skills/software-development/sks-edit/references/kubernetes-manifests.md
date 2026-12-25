@@ -27,7 +27,7 @@ CRDs) when operating in a shikanime org, see the sections below.
 
 Don't use for: the Nix side of a render flake — that is
 `sks-edit`. sops-encrypted `.enc.*` files — that is
-`sks-edit`. Workspace, commit, and PR mechanics
+`sks-edit`. Worktree, commit, and PR mechanics
 — `sks-delegate` / `sks-commit` / `sks-pr`. Deep recipes for Gateway route
 audits live in `sks-dev`'s `references/route-audit.md` behind an explicit
 load condition.
@@ -119,7 +119,7 @@ load condition.
    label set with `includeTemplates: true`, and image `version` stays
    synced to the base image tag — bump it in the same PR as any `newTag`
    change. Then commit per `sks-commit`. Completion check: renders succeed
-   and `jj diff -r @ --stat` shows only the intended files.
+   and `git diff --stat origin/main..HEAD` shows only the intended files.
 
 ## Pitfalls
 
@@ -210,8 +210,8 @@ kustomize build apps/<app>/overlays/<cluster> > /dev/null && echo render-ok
 # no dangling files: each path/ files/ entry resolves
 kustomize cfg cat apps/<app>/overlays/<cluster> > /dev/null 2>&1 || true
 
-# diff is exactly the intended files (isolation workspace, per sks-delegate)
-jj diff -r @ --stat
+# diff is exactly the intended files (isolation worktree, per sks-delegate)
+git diff --stat origin/main..HEAD
 ```
 
 Done when renders succeed, the diff is scoped, and — for changes that

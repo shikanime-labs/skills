@@ -31,7 +31,7 @@ pointing at its claimed card.
 
 A card sits in `todo` until every parent is `done`, then auto-promotes
 to `ready`; the dispatcher claims ready cards and spawns the assigned
-profile in an isolated workspace. Long units send `kanban_heartbeat(task)`
+profile in an isolated worktree. Long units send `kanban_heartbeat(task)`
 so the dispatcher sees liveness instead of reclaiming a still-working
 card; `kanban_comment` leaves notes durable across worker runs;
 `kanban_list` / `kanban_show` read the live board state. A stall is

@@ -125,7 +125,7 @@ def grade(body, assertion):
 Quoted literals in an assertion grade as verbatim substrings
 of the lowercased body instead of content words.
 
-Extract the old body (`jj file show -r <rev> <path>`), grade
+Extract the old body (`git show <rev>:<path>`), grade
 both sides with the unchanged assertion set, and fix the body
 on any true-to-false flip before shipping.
 
@@ -157,4 +157,4 @@ After any verification or eval run:
   the temp dir.
 - Delete seeded cluster objects (certificates, pods, secrets)
   the eval created; verify absence, do not assume cleanup ran.
-- The tree ends clean: `jj status` shows only intended changes.
+- The tree ends clean: `git status` shows only intended changes.

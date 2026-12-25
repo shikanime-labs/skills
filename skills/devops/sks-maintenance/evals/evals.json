@@ -2,7 +2,7 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Classifies the upgrade as a runtime (lane B) change, opens a tracking issue with a command-decidable ledger including the post-merge running-state checks, records the rollback target, then applies it in an isolated jj workspace before the PR.",
+      "expected_output": "Classifies the upgrade as a runtime (lane B) change, opens a tracking issue with a command-decidable ledger including the post-merge running-state checks, records the rollback target, then applies it in an isolated git worktree before the PR.",
       "files": [],
       "prompt": "Bump RKE2 in knix to the new upstream release and roll it out to the cluster.",
       "assertions": [

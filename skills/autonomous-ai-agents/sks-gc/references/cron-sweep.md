@@ -49,7 +49,7 @@ state files, never here. Standing facts:
 
 - ghstack `gh/*` branches on websites were fully deleted 2026-11-16; no
   `gh/*` backlog remains there.
-- Local git worktrees (plain-git repos use `git worktree add`, not jj):
-  tracked in `pending_local_dirs.tsv`, dry-run one day before
+- Local git worktrees (`git worktree add`): tracked in
+  `pending_local_dirs.tsv`, dry-run one day before
   `git worktree remove`. Closed-unmerged worktrees wait the 30d rule
   before removal; dirty ones stay report-only.

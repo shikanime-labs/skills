@@ -7,7 +7,7 @@ review. Surface topics run alongside this pass when the diff
 matches their surface: `references/nixpkgs.md` (upstream
 nixpkgs), `references/nixos-modules.md` (module repos),
 `references/skills.md` (catalog skill diffs, step 1d). Reports
-only — never auto-commit/merge/fix. Uses `jj`, `gh`, and standard
+only — never auto-commit/merge/fix. Uses `git`, `gh`, and standard
 Hermes tools.
 
 Unattended org-repo PR review (webhook from automata): fetch per
@@ -27,7 +27,7 @@ give no verdict; an empty commit inside a real diff posts as a warning
 finding. Recipe: `references/commands.md`, empty-change gate.
 >15k chars → split by file.
 Command cheat-sheet: `references/commands.md`. Review the diff that would
-merge, not the branch tip: `main@origin..@` locally; a PR's merge-base diff
+merge, not the branch tip: `origin/main..HEAD` locally; a PR's merge-base diff
 against `main`. Unattended PR fetch, big-PR fallbacks, and the
 merge-base sanity check against `gh pr view --json additions,deletions`:
 `references/unattended-pr-fetch.md`. PRs that split, merge, or relocate

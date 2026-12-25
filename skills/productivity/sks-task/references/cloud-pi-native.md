@@ -24,11 +24,11 @@ Load when working in the cloud-pi-native/console repository.
 delegate_task(
     tasks=[
         {
-            "goal": "Implémenter <repo>.<unit>: <contrat>. Workspace: "
+            "goal": "Implémenter <repo>.<unit>: <contrat>. Worktree: "
             "../<repo>.<unit>. Gates: <N>. Commit conventionnel + "
             "trailer Automata.",
             "context": "dépôt cloud-pi-native/<repo> ; racine trunk ; "
-            "un workspace "
+            "un worktree "
             "par unité.",
             "toolsets": ["terminal", "file"],
         },
@@ -36,5 +36,5 @@ delegate_task(
 )
 ```
 
-- The parent re-verifies each leaf's gate via `terminal` in its workspace
-  before declaring done; retire with `jj workspace forget`.
+- The parent re-verifies each leaf's gate via `terminal` in its worktree
+  before declaring done; retire with `git worktree remove`.

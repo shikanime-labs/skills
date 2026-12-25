@@ -92,7 +92,7 @@ add-on. The three surfaces keep distinct roles:
   command-decidable acceptance criteria.
 - The **board card** is the live execution state: cards move
   `ready → running → done/blocked`; the dispatcher claims ready cards and
-  spawns the assigned profile in an isolated workspace.
+  spawns the assigned profile in an isolated worktree.
 - The **PR** is the artifact; the card's metadata carries the evidence
   (changed files, findings, verification output).
 
@@ -116,7 +116,7 @@ family fits" takes the minimum rung that fits.
 Delegation vs cards: delegated children are in-process — same session,
 results return to the parent directly, and the fan-out dies with the
 session. Cards are out-of-process — the dispatcher spawns the assignee in
-an isolated workspace, state survives restarts, and joins are scheduled
+an isolated worktree, state survives restarts, and joins are scheduled
 by auto-promotion instead of by a waiting parent. Delegate when the unit
 fits inside the current work and the parent will verify and fold in the
 result itself; card it when the unit must outlive the session, needs an
@@ -159,10 +159,10 @@ Every family skill assumes, without restating:
   issue-search counts with that filtered set — the search API has no
   archived filter and counts archived repos (the enumeration lives in
   `references/github.md`).
-- Trunk is `main@origin` and may be protected by rulesets — the classic
+- Trunk is `origin/main` and may be protected by rulesets — the classic
   branch-protection read reports ruleset-backed repos as unprotected.
-- Every implementation unit runs in a fresh jj workspace pinned to
-  `main@origin`; the cloned checkout is a read-only reference surface.
+- Every implementation unit runs in a fresh git worktree based on
+  `origin/main`; the cloned checkout is a read-only reference surface.
 - A push that must run as a given `gh` account goes through
   `scripts/push.py`: one commit as a branch, pushed without force, the
   remote head read back, and the starting account restored on every exit
@@ -259,10 +259,10 @@ The coordination ladder is one-way and takes the minimum rung that fits:
 ## Verification
 
 The identity and permission probes read back the account and its rights
-(`references/github.md`), and the workspace sits on the current trunk:
+(`references/github.md`), and the worktree sits on the current trunk:
 
 ```bash
-test -d .jj && jj log -r 'main@origin' -n 1 --no-graph -T 'commit_id.short()'
+test -d .git && git log -1 origin/main --format=%h
 ```
 
 ## See also

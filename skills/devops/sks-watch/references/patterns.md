@@ -8,7 +8,7 @@ acts on it. Procedures are never restated here.
 
 Pull request to merged, then the landing discharge: tick the issue
 ledger from live probes, close with evidence, flip the board card,
-retire the unit workspace. Flags: `--pr N --until MERGED`. Runner:
+retire the unit worktree. Flags: `--pr N --until MERGED`. Runner:
 `sks-land`.
 
 ## Checks watch

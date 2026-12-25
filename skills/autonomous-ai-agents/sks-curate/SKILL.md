@@ -116,8 +116,8 @@ reports outcomes. Read `sks-task` for the ledger toolset of the harness in use.
    of a string that legitimately appears (a skill's own name, its
    `related_skills`). Update `expected_output` for any prompt whose behavior
    you changed.
-   Contrastive probe: run the UNCHANGED assertion set over the old body (`jj
-   file show -r @- skills/<category>/<skill>/SKILL.md`) and the new body, then
+   Contrastive probe: run the UNCHANGED assertion set over the old body (`git
+   show <old-ref>:skills/<category>/<skill>/SKILL.md`) and the new body, then
    diff the pass/fail flips per the contrastive grading procedure in
    `sks-review` `references/toolchain.md` (inline grade snippet there; exit 1 on
    any regression). A true-to-false flip is a regression — fix the body before
@@ -154,11 +154,9 @@ reports outcomes. Read `sks-task` for the ledger toolset of the harness in use.
    locally-absent `rumdl` binary makes `treefmt` skip it silently and the
    failure only surfaces after push. Confirm the frontmatter `name` still
    matches the directory and the description is still an imperative
-   `Use when …` under 200 characters. `nix develop` fails inside a jj
-   workspace on a devenv cwd assertion; run the bare `nix fmt` there and
-   attribute its "N changed" count against `jj status` — treefmt re-touches
-   an already-formatted tree, so the committed diff, not that counter, is
-   the proof.
+   `Use when …` under 200 characters. Attribute a formatter's "N changed"
+   count against `git status` — treefmt re-touches an already-formatted
+   tree, so the committed diff, not that counter, is the proof.
 5. Report the delta. State lines and tokens before/after, what you cut or
    added, and whether the evals changed. "Compressed" is a claim — prove it
    with the numbers.
@@ -208,10 +206,9 @@ naming the ceiling and the upgrade path.
   and ordered: an earlier rename rewrites the very lines a later anchor
   quotes verbatim, so anchors either target post-rename text or the script
   stops mid-run with half the edits applied.
-- **Running python in the catalog writes `__pycache__` into the tree**, and
-  jj snapshot-tracks the `.pyc` as an added file. Run snippets with
-  `PYTHONDONTWRITEBYTECODE=1`, or delete the `__pycache__` and re-read
-  `jj status` before describing the commit.
+- **Running python in the catalog writes `__pycache__` into the tree.** Run
+  snippets with `PYTHONDONTWRITEBYTECODE=1`; the `.gitignore` keeps the
+  `.pyc` out of status but not off disk.
 - **Budget is per-load, not per-edit.** A skill can grow when improving; the
   budget is the final body. Improve-then-compress so the result lands lean.
 - **Don't break the trigger by over-tightening.** Cutting the description to
@@ -246,7 +243,7 @@ naming the ceiling and the upgrade path.
   frontmatter version), assert each lands (`'phrase' in body` per rule —
   line-level diffs stay nonzero after a reflow), and reconcile the version
 - **Lessons land as catalog edits, never as mirror edits.** A session
-  that learns a durable rule records it in a dedicated jj workspace on
+  that learns a durable rule records it in a dedicated worktree on
   a branch and ships it as its own small PR through this curation
   flow. The live mirror at `~/.hermes/skills` is a consumer checkout
   that only tracks catalog `main`; in-place edits there leave the
@@ -259,7 +256,7 @@ naming the ceiling and the upgrade path.
   in place leaves the tree dirty against the catalog tip, so diff the
   mirror tree against `main` too. Third, classify: a non-empty result
   can hold sibling-session work that is not a lesson — port only the
-  hunks that read as durable rules, through a workspace and a PR.
+  hunks that read as durable rules, through a worktree and a PR.
   bump (take the mirror's higher version, never downgrade). Classify
   before merging: `diff -rq` per skill dir narrows the dirty set; when
   every repo-side-only line is old wording the mirror already corrected
@@ -278,13 +275,13 @@ naming the ceiling and the upgrade path.
   bullet); a block-level insert can silently drop or duplicate siblings on a
   reflowed target. Sweep `` `\n{3,}` `` to a single blank line after block
   inserts — rumdl MD012 fires on the double blank lines they leave.
-- **Curate in a workspace, never `cp` over it.** When the user's tree is dirty,
-  check the PR commit out in a fresh `jj workspace add ../<name> -r <rev>` (git
-  checkouts: `git worktree`) and edit there. Never copy the user's on-disk
-  (possibly already-edited) file over the workspace's pristine PR file — that
-  clobbers the base and produces a bogus diff. If you must move state, abandon
-  the workspace's working-copy change and `jj edit <rev>` to re-anchor it on
-  the pristine base before porting fixes.
+- **Curate in a worktree, never `cp` over it.** When the user's tree is dirty,
+  check the PR commit out in a fresh `git worktree add ../<name> <rev>` and
+  edit there. Never copy the user's on-disk (possibly already-edited) file
+  over the worktree's pristine PR file — that clobbers the base and produces
+  a bogus diff. If you must move state, abandon the worktree's working-copy
+  change with `git restore .`, then `git switch --detach <rev>` to re-anchor
+  on the pristine base before porting fixes.
 
 ## Verification
 
@@ -325,16 +322,14 @@ Flip the curating PR's board card to `Done` (`sks-project`).
 
 Resources a curation pass creates, and their removal.
 
-### Workspaces
+### Worktrees
 
-Curation checks out revisions in fresh workspaces
-(`jj workspace add ../<name> -r <rev>`). `jj workspace forget
-<name>` removes the registration only — the directory stays.
-Remove both when the pass closes:
+Curation checks out revisions in fresh worktrees
+(`git worktree add ../<name> <rev>`). `git worktree remove` drops the
+registration and the directory together. Remove when the pass closes:
 
 ```bash
-jj workspace forget <name>
-rm -rf ../<name>
+git worktree remove ../<name>
 ```
 
 ### Probe scratch

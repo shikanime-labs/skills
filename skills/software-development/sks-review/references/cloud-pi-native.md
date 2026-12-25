@@ -7,8 +7,8 @@ output rules on top of the generic procedure in SKILL.md.
 ## Org rules (enforced)
 
 - **Origin-only PRs** — push to `origin` (`cloud-pi-native/*`), open
-  `--head cloud-pi-native:<branch>`. With `jj`, track the bookmark:
-  `jj bookmark track <branch> --remote=origin`.
+  `--head cloud-pi-native:<branch>`. Push the first time with
+  `git push -u origin <branch>` to set tracking.
 - **Author identity** —
   `<org-author-name> <org-author-email>`, SSH-signed.
 - **Artifact language** — review comments and verdict in **French**; use

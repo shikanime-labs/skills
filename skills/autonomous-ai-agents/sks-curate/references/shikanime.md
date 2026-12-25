@@ -16,7 +16,7 @@ Curation notes specific to the shikanime org:
   tracks only a subset of the operational catalog
   (~196 `SKILL.md` dirs on disk); whole categories (`apple/`, `media/`,
   `productivity/`, most `devops/` books) exist only as untracked mirror
-  files. An `export from jj` sync left the mirror HEAD on a stale tree and
+  files. An export sync once left the mirror HEAD on a stale tree and
   the untracked layer was gone from disk. Recover from the newest mirror
   commit that still carries the catalog: list additions via
   `git diff --name-only --diff-filter=A origin/main <sha> > <list>`, then

@@ -1,7 +1,7 @@
 # Fan-Out Execution
 
 Execution details for tracked work fanned out to isolated children: the
-workspace mechanics, the leaf contract, the board mirror, and the
+worktree mechanics, the leaf contract, the board mirror, and the
 per-harness dispatch mapping.
 
 ## Harness Delegation Mapping
@@ -14,7 +14,7 @@ the fan-out carrier in `sks-task`.
 ### Rules that hold everywhere
 
 - One child per leaf; never bundle two leaves (defeats isolation).
-- The child receives the contract (workspace path, unit gates, commit shape),
+- The child receives the contract (worktree path, unit gates, commit shape),
   not the parent's session context.
 - The parent re-verifies every gate against real output — child self-reports
   are claims, not evidence.
@@ -51,10 +51,10 @@ output is a file, not a commit, and the contract changes shape:
 - **Depth** — child of a child = dependent unit; each root-to-leaf chain is a
   DEPENDENT CHAIN, each link its own PR (land the top link; GitHub
   waterfalls every parent in one stack merge).
-- **Join** — `jj new <a> <b>` (multiple parents) = depends on several units;
-  lands after them.
-- **Isolation** — each stream in its OWN jj workspace (separate working copy +
-  working-copy commit, same repo/graph). No contention by construction.
+- **Join** — `git merge` of several branches (multiple parents) = depends on
+  several units; lands after them.
+- **Isolation** — each stream in its OWN git worktree (separate working copy +
+  branch, same repository). No contention by construction.
 - **Independence test**: a unit is independent iff its file set is disjoint
   from its siblings' and it imports none of their NEW code. Otherwise it is a
   dependent unit (depth) or a join (merge).
@@ -71,28 +71,28 @@ the ledger toolset of the harness in use.
    with leaf gates fixed BEFORE fan-out (contracts before delegation). With a
    harness work board, mirror the tree as cards — see *Board state*.
 
-2. Fan out — ALWAYS a NEW jj workspace; never an existing one (default is
-   for trunk observation). One workspace per unit, rooted at trunk; name
+2. Fan out — ALWAYS a NEW git worktree; never an existing one (default is
+   for trunk observation). One worktree per unit, rooted at trunk; name
    `<repo-name>.<unit>` (repo-global, dot-qualified):
 
    ```bash
-   jj workspace add ../<repo-name>.<unit> --name <repo-name>.<unit>
+   git worktree add ../<repo-name>.<unit> -b <unit> origin/main
    ```
 
-   New workspace's working copy is a child of `@`; for depth > 1 root with
-   `jj new <parent>`.
+   The new worktree's branch starts at `origin/main`; for depth > 1 start
+   it at the parent unit's branch instead.
 
 3. Work each stream in its dir; commit per `sks-commit` — every commit
    carries the Automata co-author trailer:
 
    ```bash
-   jj describe -m "<subject>" -m "<co-author trailer>"
+   git commit -m "<subject>" -m "<co-author trailer>"
    ```
 
 4. Land (push to `origin`, PRs with `--head <org>:<branch>`; see
    `sks-dev`):
-   - Independent unit: own bookmark + standalone PR (or single-member stack).
-   - Dependent chain: one bookmark per link; open each PR per `sks-pr`
+   - Independent unit: own branch + standalone PR (or single-member stack).
+   - Dependent chain: one branch per link; open each PR per `sks-pr`
      (body via `--body-file`, never inline `--body`), link the base-chained
      PRs into a native stack, then land the TOP link with
      `gh stack merge <top-pr> --yes --squash` — GitHub waterfalls every
@@ -101,17 +101,17 @@ the ledger toolset of the harness in use.
    - PR↔issue linkage and duplicate/stack checks belong to `sks-pr`;
      Development-link mechanics to `sks-triage/references/pr-scope.md`.
 
-5. Verify bottom-up — each leaf's checks run IN its workspace; dispatcher
+5. Verify bottom-up — each leaf's checks run IN its worktree; dispatcher
    re-runs them (subagent self-reports aren't evidence). Retire with
-   `jj workspace forget <name>`; refresh idle with `jj workspace update-stale`.
+   `git worktree remove <path>`.
 
 #### Fan-out via delegation
 
 Fan-out via delegation
 
-Each child: workspace path, unit gates, commit shape (plain English + the org
+Each child: worktree path, unit gates, commit shape (plain English + the org
 co-author trailer). Parent re-verifies every gate via `terminal` in each
-workspace before reporting done. Dispatch the harness delegation primitive
+worktree before reporting done. Dispatch the harness delegation primitive
 (mapping: the Harness Delegation Mapping above): **one task per leaf**, the
 goal carries the contract; never bundle two leaves (defeats isolation).
 Course-correct a RUNNING child with the delegation steer (the text lands
@@ -134,7 +134,7 @@ output file empty before its first read and rewrite it after every item,
 so a capped child leaves a valid partial file instead of a summary in
 its final message — for measurement leaves the output file is the
 deliverable and a child's final message never is; a code-change leaf's
-result is its workspace commit, verified by the parent's own gate run. A guard
+result is its worktree commit, verified by the parent's own gate run. A guard
 written against an invented shape (a path pattern, a
 date format, a key casing) rejects every good file and reads as failed
 children when the children succeeded — run its self-test on one
@@ -145,7 +145,7 @@ known-good and several known-bad inputs before trusting a red result.
 Read-only measurement fan-out
 
 Not every fan-out lands a PR. Measuring many issues' acceptance ledgers in
-parallel is the same tree shape with a different contract: no workspace, no
+parallel is the same tree shape with a different contract: no worktree, no
 commit, one output file per leaf. Use it when the loop has more issues than
 one pass can read and the owner needs a decision-ready table.
 
@@ -170,28 +170,28 @@ one pass can read and the owner needs a decision-ready table.
 
 Board state*.
 
-2. Fan out — ALWAYS a NEW jj workspace; never an existing one (default is
-   for trunk observation). One workspace per unit, rooted at trunk; name
+2. Fan out — ALWAYS a NEW git worktree; never an existing one (default is
+   for trunk observation). One worktree per unit, rooted at trunk; name
    `<repo-name>.<unit>` (repo-global, dot-qualified):
 
    ```bash
-   jj workspace add ../<repo-name>.<unit> --name <repo-name>.<unit>
+   git worktree add ../<repo-name>.<unit> -b <unit> origin/main
    ```
 
-   New workspace's working copy is a child of `@`; for depth > 1 root with
-   `jj new <parent>`.
+   The new worktree's branch starts at `origin/main`; for depth > 1 start
+   it at the parent unit's branch instead.
 
 3. Work each stream in its dir; commit per `sks-commit` — every commit
    carries the Automata co-author trailer:
 
    ```bash
-   jj describe -m "<subject>" -m "<co-author trailer>"
+   git commit -m "<subject>" -m "<co-author trailer>"
    ```
 
 4. Land (push to `origin`, PRs with `--head <org>:<branch>`; see
    `sks-dev`):
-   - Independent unit: own bookmark + standalone PR (or single-member stack).
-   - Dependent chain: one bookmark per link; open each PR per `sks-pr`
+   - Independent unit: own branch + standalone PR (or single-member stack).
+   - Dependent chain: one branch per link; open each PR per `sks-pr`
      (body via `--body-file`, never inline `--body`), link the base-chained
      PRs into a native stack, then land the TOP link with
      `gh stack merge <top-pr> --yes --squash` — GitHub waterfalls every
@@ -200,13 +200,13 @@ Board state*.
    - PR↔issue linkage and duplicate/stack checks belong to `sks-pr`;
      Development-link mechanics to `sks-triage/references/pr-scope.md`.
 
-5. Verify bottom-up — each leaf's checks run IN its workspace; dispatcher
+5. Verify bottom-up — each leaf's checks run IN its worktree; dispatcher
    re-runs them (subagent self-reports aren't evidence). Retire with
-   `jj workspace forget <name>`; refresh idle with `jj workspace update-stale`.
+   `git worktree remove <path>`.
 
-Each child: workspace path, unit gates, commit shape (plain English + the org
+Each child: worktree path, unit gates, commit shape (plain English + the org
 co-author trailer). Parent re-verifies every gate via `terminal` in each
-workspace before reporting done. Dispatch the harness delegation primitive
+worktree before reporting done. Dispatch the harness delegation primitive
 (mapping: the Harness Delegation Mapping above): **one task per leaf**, the
 goal carries the contract; never bundle two leaves (defeats isolation).
 Course-correct a RUNNING child with the delegation steer (the text lands
@@ -229,7 +229,7 @@ output file empty before its first read and rewrite it after every item,
 so a capped child leaves a valid partial file instead of a summary in
 its final message — for measurement leaves the output file is the
 deliverable and a child's final message never is; a code-change leaf's
-result is its workspace commit, verified by the parent's own gate run. A guard
+result is its worktree commit, verified by the parent's own gate run. A guard
 written against an invented shape (a path pattern, a
 date format, a key casing) rejects every good file and reads as failed
 children when the children succeeded — run its self-test on one
@@ -238,7 +238,7 @@ known-good and several known-bad inputs before trusting a red result.
 ### Read-only measurement fan-out
 
 Not every fan-out lands a PR. Measuring many issues' acceptance ledgers in
-parallel is the same tree shape with a different contract: no workspace, no
+parallel is the same tree shape with a different contract: no worktree, no
 commit, one output file per leaf. Use it when the loop has more issues than
 one pass can read and the owner needs a decision-ready table.
 
@@ -273,7 +273,7 @@ complete/block, schedule, and list/show primitives.
   `references/hermes.md`.
 - The parent re-verifies each leaf gate before closing its card; a child
   self-report is not proof.
-- Note retired workspaces in the card metadata when retiring streams.
+- Note retired worktrees in the card metadata when retiring streams.
 - No board in the harness: keep the issue/execution ledger as the tree
   record.
 
@@ -318,23 +318,22 @@ Resources one fan-out creates, and their removal. Run per
 stream when its unit lands or is abandoned, and once more when
 the whole wave closes.
 
-##### Stream workspaces
+##### Stream worktrees
 
-Each stream gets `jj workspace add ../<repo>.<unit>`.
-`jj workspace forget <name>` removes the registration only —
-the directory stays. Remove both:
+Each stream gets `git worktree add ../<repo>.<unit> -b <unit> origin/main`.
+`git worktree remove <path>` removes the worktree and its directory
+together:
 
 ```bash
-jj workspace forget <repo>.<unit>
-rm -rf ../<repo>.<unit>
+git worktree remove ../<repo>.<unit>
 ```
 
-Verify with `jj workspace list` before reporting the wave done; on a board,
-record the retirement in the unit card's metadata.
+Verify with `git worktree list` before reporting the wave done; on a
+board, record the retirement in the unit card's metadata.
 
-##### Stream bookmarks and sessions
+##### Stream branches and sessions
 
-Delete each unit bookmark (`jj bookmark delete <unit>`) once
-its commit merged or was abandoned, per the landing rules.
-Ended child sessions hold no on-disk state beyond the
-workspace; a session still running is stopped, not deleted.
+Delete each unit branch (`git branch -D <unit>`) once its commit
+merged or was abandoned, per the landing rules. Ended child sessions
+hold no on-disk state beyond the worktree; a session still running is
+stopped, not deleted.

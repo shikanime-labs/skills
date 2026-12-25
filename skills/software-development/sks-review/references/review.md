@@ -93,7 +93,7 @@ Message de commit suggéré :
     <corps optionnel : pourquoi, pas quoi>
 ```
 
-L'auteur amende sa branche (`jj describe` / rebase) ; le réviseur ne pousse
+L'auteur amende sa branche (`git commit --amend` / rebase) ; le réviseur ne pousse
 jamais.
 
 ```markdown

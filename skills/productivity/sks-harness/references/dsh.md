@@ -52,9 +52,6 @@ for d in skills/*/*/; do cp -R "$d" ~/.dsh/skills/; done
 for d in skills/*/*/; do cp -R "$d" ~/.agents/skills/; done
 ```
 
-With jj: `jj git fetch` then `jj rebase -d main@origin` in the clone
-before the copy loop.
-
 #### Verify the load
 
 - The skill resolves through the `skill` tool by exact name in a

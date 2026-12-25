@@ -31,7 +31,7 @@ platforms:
 - A task, todo, timeline, kanban card, or GitHub tasklist needs a home
   or a runner.
 - An agent must classify where work lives before creating it.
-- A change must fan out into parallel, isolated streams — one workspace
+- A change must fan out into parallel, isolated streams — one worktree
   per unit, each landed as its own PR.
 
 Not for executing the routed unit — the runner owns that.
@@ -46,9 +46,9 @@ never by the harness's word for it — is `sks-harness`
 is the entry index over the per-harness implementation files beside it.
 
 Fan-out execution is `references/fan-out.md` — read it when a unit splits
-into parallel isolated children (workspace mechanics, leaf contract, board
+into parallel isolated children (worktree mechanics, leaf contract, board
 mirror, per-harness dispatch mapping). Org specifics:
-`references/shikanime.md` in a shikanime org (workspace naming, remote
+`references/shikanime.md` in a shikanime org (worktree naming, remote
 split); `references/cloud-pi-native.md` in the cloud-pi-native/console
 repository (French artifacts, co-author trailer, draft PRs with `Refs #N`).
 

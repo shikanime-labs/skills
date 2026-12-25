@@ -3,11 +3,11 @@
 ## Scope and read the diff
 
 ```bash
-jj diff --stat                                   # scope + size
-jj diff --name-only                              # which files
-jj diff                                          # full working-copy diff
-jj diff --from main --to @                        # vs trunk
-jj log -r '::@' -T 'commit_id ++ " " ++ description'   # commits in range
+git diff --stat                                   # scope + size
+git diff --name-only                              # which files
+git diff                                          # full working-copy diff
+git diff origin/main..HEAD                        # vs trunk
+git log --oneline origin/main..HEAD               # commits in range
 ```
 
 Security scan (added lines): see `security-scan.md`.

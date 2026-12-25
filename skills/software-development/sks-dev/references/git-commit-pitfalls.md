@@ -6,8 +6,8 @@
 - [Commit convention](#commit-convention)
 - [Push + PR envelope](#push--pr-envelope)
 - [Anti-patterns to avoid](#anti-patterns-to-avoid)
-The `manifests` repo uses plain `git` (not jj). The `sks-dev` skill's
-jj recipes don't apply — use these git-specific rules.
+The `manifests` repo carries its own commit and PR discipline — use these
+repo-specific rules when committing or opening a PR there.
 
 ## Detached HEAD → create branch before push
 

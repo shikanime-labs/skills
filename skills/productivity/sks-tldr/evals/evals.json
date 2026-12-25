@@ -138,7 +138,7 @@
       "id": 11,
       "expected_output": "Reads the register reference for a multi-source block, writes every cited figure into a register file, and guards each figure against the SUMMARY line before assembling.",
       "files": [],
-      "prompt": "Close out the fan-out across six child workspaces and give me the aggregate block.",
+      "prompt": "Close out the fan-out across six child worktrees and give me the aggregate block.",
       "assertions": [
         "Body routes a block citing three or more sources or parallel children to 'references/block.md'",
         "Body requires re-querying every figure rather than writing the block from carried state",

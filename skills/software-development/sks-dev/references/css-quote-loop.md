@@ -76,7 +76,7 @@ pnpm -r --no-bail run lint       # must exit 0 NOW, post-fmt
 pnpm -r --no-bail run check && pnpm -r --no-bail run build
 ```
 
-Only then `jj describe` + push. A single green lint after an eslint --fix run
+Only then `git commit` + push. A single green lint after an eslint --fix run
 is NOT sufficient — that state still has eslint-last ordering baked in.
 
 ## Debugging pattern for the next contested rule
@@ -87,8 +87,8 @@ is NOT sufficient — that state still has eslint-last ordering baked in.
    <file>` — a local eslint-first repro proves nothing.
 3. Ask: is this rule enforcing STYLE a formatter also controls? If yes → rule
    off in eslint (scoped `files:` block), never fight the formatter.
-4. Whole-tree `nix fmt` churns unrelated files → restore non-task files from
-   `@-` (`jj restore --from @- --to @ <paths>`) before every push; never commit
+4. Whole-tree `nix fmt` churns unrelated files → restore non-task files
+   (`git restore --source=HEAD -- <paths>`) before every push; never commit
    formatter churn on files outside the change.
 
 ## Formatter DEGRADATION is a different failure class — exclude, never commit
@@ -121,7 +121,7 @@ settings.global.excludes = [
 
 Diagnose class 2 before excluding: diff the formatter's rewrite and ask what
 the changed lines DO. A stripped `%YAML 1.1` or reflowed `${{ }}` across a
-line break is structural damage, not style. Then restore the files from `@-`
+line break is structural damage, not style. Then restore the files from `HEAD`
 and add the exclusion — the exclusion IS the fix, the restore just undoes the
 damage the run already wrote to disk.
 

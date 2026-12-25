@@ -81,7 +81,7 @@ keeps a linear history and preserves parity between PR and commit
 the shikanime org — `references/shikanime.md`.
 
 ```bash
-jj rebase -d main                      # ALWAYS rebase onto trunk before landing
+git rebase origin/main                 # ALWAYS rebase onto trunk before landing
 gh pr merge <N> --repo <org>/<repo> --squash --match-head-commit <sha> \
   --body-file <file>                   # the merge body carries the required
                                        # trailer; never land with it empty
@@ -98,6 +98,6 @@ gh pr merge <N> --repo <org>/<repo> --squash --match-head-commit <sha> \
   review.
 - **Conflict check** before merge:
   `gh pr view <N> --json mergeable,mergeStateStatus` (existing PR) or
-  `jj rebase -d main` locally (conflict markers = author rebases; never push a
-  conflict).
+  `git rebase origin/main` locally (conflict markers = author rebases; never
+  push a conflict).
 - For a lone branch use step 2c (`gh pr create`); landing still applies.

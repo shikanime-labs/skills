@@ -60,7 +60,7 @@ cross-reference and belongs only on a branch that lives in a fork.
     `mergeStateStatus` = `BLOCKED` with green checks: `gh workflow run
     243523481 --repo cloud-pi-native/console -f PR_NUMBER=<N>`.
   - Husky `pre-push` runs `vitest` — unit tests must pass before
-    `jj git push`.
+    `git push`.
   - Quality Gate: SonarQube Code Analysis (0 new issues) via `gh pr checks`.
 
 - Commits are conventional **only if the repo enforces it**

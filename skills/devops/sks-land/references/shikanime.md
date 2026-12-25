@@ -35,7 +35,7 @@
   an agent-authored PR branch with the approver's token — every push, force
   or fast-forward, rides the agent identity via `sks-sudo`. Approver absent
   and still refused → read the committer next.
-- Committer identity for agent-authored PRs: `jj sign` stamps the
+- Committer identity for agent-authored PRs: `git commit -S` stamps the
   committer with the signing key's owner. The workstation default key is
   registered on `shikanime`; an agent PR authored as `yorha-operator` must be
   committed with a key registered on `yorha-operator` so the committer reads
@@ -44,8 +44,8 @@
   `ssh-keygen -t ed25519 -N '' -f ~/.ssh/yorha_signing_ed25519`, register
   with `POST user/ssh_signing_keys -f key="$(cat …pub)"` under the agent
   token (needs `admin:ssh_signing_key`; `-F key=@file` is not accepted,
-  pass the body), then sign with
-  `jj --config signing.key=~/.ssh/yorha_signing_ed25519.pub sign -r <change>`.
+  pass the body), then sign with `git -c gpg.format=ssh
+  -c user.signingkey=~/.ssh/yorha_signing_ed25519.pub commit -S`.
   Verify on GitHub before pushing anything else:
   `commits/<sha> --jq '.committer.login, .commit.verification'` must read
   `yorha-operator` + `verified=true`; a `valid` signature under the wrong
@@ -59,9 +59,9 @@
   and the gap is reported as a setup finding, never fixed by re-signing
   under a key the
   author does not own. The reverse envelope — a `shikanime`-authored PR —
-  signs with the workstation default key (`jj --config-file <f> sign -r
-  <rev>`, the file carrying the `shikanime` `[user]` plus
-  `[signing] behavior="own" backend="ssh" key=~/.ssh/id_ed25519.pub`),
+  signs with the workstation default key (`git commit -S` against a config
+  file carrying the `shikanime` `[user]` plus `gpg.format="ssh"` and
+  `user.signingkey=~/.ssh/id_ed25519.pub`),
   pushes over HTTPS as `shikanime`, and takes the approval from
   `yorha-operator`; the push-actor set then excludes the approver by
   construction.

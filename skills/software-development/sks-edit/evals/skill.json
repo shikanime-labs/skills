@@ -14,12 +14,12 @@
     },
     {
       "id": 2,
-      "expected_output": "Authors the skill inside a fresh jj workspace with SKILL.md, evals/evals.json, and .skillignore, runs with-skill and baseline in the same turn, then registers it in README.md, skills.json, and package.json.",
+      "expected_output": "Authors the skill inside a fresh git worktree with SKILL.md, evals/evals.json, and .skillignore, runs with-skill and baseline in the same turn, then registers it in README.md, skills.json, and package.json.",
       "files": [],
       "prompt": "Create a brand-new catalog skill for a workflow we just validated, with evals.",
       "assertions": [
         "'Skill Authoring'",
-        "Body isolates via 'sks-delegate' and 'main@origin'.",
+        "Body isolates via 'sks-delegate' and 'origin/main'.",
         "Body lists evals/evals.json with objective assertions as required anatomy.",
         "Body registers in 'README.md', 'skills.json', and 'package.json'.",
         "Body runs with-skill and baseline 'in the same turn' and requires 'no significant regression' before success.",

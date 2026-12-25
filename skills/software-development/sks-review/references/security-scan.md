@@ -7,9 +7,9 @@ vs contract types.
 
 ```bash
 # scope the added lines
-jj diff --stat
-jj diff --name-only
-DIFF=$(jj diff)   # or: jj diff --from main --to @
+git diff --stat
+git diff --name-only
+DIFF=$(git diff)   # or: git diff origin/main..HEAD
 
 # hard-coded secrets
 echo "$DIFF" | grep "^[+]" | grep -iE '(api_key|secret|password|token|passwd)\s*=\s*['"'"'"]<[^'"'"'"]{6,}>['"'"'"]'

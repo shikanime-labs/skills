@@ -9,7 +9,7 @@ license: Apache-2.0
 metadata:
   hermes:
     tags:
-      - jj
+      - git
       - commit
     related_skills:
       - sks-review
@@ -43,7 +43,8 @@ repo, never assume.
 - Branches push to `origin`, the cloned org repo. Where the local path and
   the gh remote disagree, trust the gh remote (the org remote split — see
   `references/shikanime.md`).
-- jj repos: `jj bookmark track <branch> --remote=origin` before any push.
+- git repos: push the first time with `git push -u origin <branch>` to set
+  tracking.
 
 ## Commit style when no hook enforces otherwise
 
@@ -79,8 +80,8 @@ stamp the approver into the author set): `references/shikanime.md`.
 
 ## Squash / multi-commit hygiene
 
-`jj squash` / a squash merge emit INTERNAL artifacts — strip before
-commit/merge:
+`git rebase -i` squashes and a GitHub squash merge emit INTERNAL artifacts —
+strip before commit/merge:
 
 - `*` bullet lines separating former descriptions.
 - `---------` separators where descriptions overlapped. Final message = exactly
@@ -121,54 +122,48 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
 ## Procedure
 
 1. Stage only the intended files.
-2. Commit; three `-m` blocks = subject + body + co-author trailer ONLY —
-   never a hand-written `Signed-off-by` when a later `jj sign` will run:
+2. Commit with `-s` so the DCO sign-off is stamped, never hand-typed: three
+   `-m` blocks = subject + body + co-author trailer ONLY:
 
 ```bash
-jj describe -m "<subject>" \
+git commit -s \
+  -m "<subject>" \
   -m "<body: what the atomic change does and why>" \
   -m "Co-authored-by: Automata <automata@shikanime.studio>"
 ```
 
-   `jj sign -r <rev>` stamps its own `Signed-off-by` only where the repo
-   config renders it (`templates.commit_trailers`); read the stored
-   trailers after the sign instead of assuming. Where it stamps, a sign-off
-   typed into the description lands a SECOND one under a different email —
-   two identities for one author, and a DCO check that rejects the
-   duplicate after the push; where it does not, the describe below must
-   carry the template or the push goes out with no sign-off at all. Write
-   only the co-author; let the sign step produce the
-   sign-off, then read the stored trailers and expect exactly one of each.
-   **The violation happens in the message FILE, not at the commit command** —
-   a hand-typed `Signed-off-by:` is the natural last line to append while
+   `-s` stamps exactly one `Signed-off-by` from the configured author; read
+   the stored trailers after the commit instead of assuming. A sign-off
+   typed into the message lands a SECOND one under a different email — two
+   identities for one author, and a DCO check that rejects the duplicate
+   after the push. Write only the co-author; let `-s` produce the sign-off,
+   then read the stored trailers and expect exactly one of each.
+   **The violation happens in the message, not at the commit command** — a
+   hand-typed `Signed-off-by:` is the natural last line to append while
    drafting, and a plausible-looking address (the co-author's) is still the
-   wrong identity. Draft the file with no sign-off line at all, grep it for
-   `^Signed-off-by` before the describe, and derive the trailer instead:
-   `jj describe --config
-   'templates.commit_trailers="format_signed_off_by_trailer(self)"' --stdin
-   < msg` renders it from the configured author. Confirm the result against
-   the previous head's own trailer, which is the address the repo accepts.
-   Sign LAST: it rewrites the commit id, so any later describe leaves a
-   new commit the signature no longer covers.
+   wrong identity. Draft the message with no sign-off line at all and grep
+   it for `^Signed-off-by` before the commit; `-s` derives the trailer from
+   the configured author. Confirm the result against the previous commit's
+   own trailer, which is the address the repo accepts. Sign at commit time:
+   a later `--amend` rewrites the commit the signature covered.
 
-3. Gate the message against the repo's own linter, not against `jj log`.
-   Husky/commitlint hooks fire on `git commit`; a jj describe bypasses them,
-   so `jj log -1` showing the message proves nothing about whether CI will
-   accept it. Run the linter on the STORED description:
+3. Gate the message against the repo's own linter, not against memory.
+   Husky/commitlint hooks fire on `git commit`, but a hook-skipping commit
+   (`--no-verify`) or an amend can slip a bad envelope through; read the
+   STORED message back and run the linter on it:
 
    ```bash
-   jj log -r @ --no-graph -T 'description' > /tmp/msg.txt
+   git log -1 --format=%B > /tmp/msg.txt
    npx --no-install commitlint --edit /tmp/msg.txt
    ```
 
-   Exit 0 is the proof. Also grep the stored description for trailers the
-   repo forbids, such as session footers or duplicated co-author — jj config and
+   Exit 0 is the proof. Also grep the stored message for trailers the repo
+   forbids, such as session footers or duplicated co-author — config and
    hooks may append trailers the hand-written file did not carry.
 
-   Run the gate before the FIRST push, not after CI fails: the repo's CI lint
-   job commitlint-checks every branch commit post-push, and husky on a jj
-   repo never sees a `jj describe` — a bad envelope surfaces only as a red
-   check on the already-opened PR.
+   Run the gate before the FIRST push, not after CI fails: the repo's CI
+   lint job commitlint-checks every branch commit post-push, and a hook
+   skipped locally surfaces only as a red check on the already-opened PR.
 
 ## Push / landing
 
@@ -189,103 +184,69 @@ commit only.
   (the error text names it) and let the repo's CI lint jobs be the gate —
   the hook chain is broken for every consumer, not just this worktree.
 
-- `jj describe` takes no `-F` — `jj describe -F <file>` is a usage
-  error. Feed the file on stdin: `jj describe --stdin < <file>`. Write the
-  message to a scratch file first anyway, same reason as the merge's body
-  file (`references/github.md`): inline `-m` strings lose backticks and `$`
-  to the shell.
+- Multi-line messages: `git commit -F <file>` reads the message from a file
+  — write it to a scratch file first, same reason as the merge's body file
+  (`references/github.md`): inline `-m` strings lose backticks and `$` to
+  the shell.
 
-- **Use `--stdin`, not a string of concatenated `-m`**, when the body is
+- **Use `-F <file>`, not a string of concatenated `-m`**, when the body is
   French or carries non-ASCII punctuation — guillemets inside a shell
-  command line break `eval` before gh/jj even run, and the whole compound
+  command line break parsing before gh/git even run, and the whole compound
   command silently does nothing.
 
 - Pushing a branch to the wrong remote — `origin` is the single push target.
 
-- Forgetting `jj bookmark track <branch> --remote=origin` → push fails.
+- Forgetting `-u` on the first push → the branch carries no upstream; set
+  it with `git branch --set-upstream-to=origin/<branch> <branch>`.
 
 - Trailing period / lowercase start in subject — imperative, capitalized.
 
-- Leaving jj `*` / `---------` artifacts or a self `Co-authored-by:` in a
-  squashed message.
+- Leaving `*` / `---------` squash artifacts or a self `Co-authored-by:` in
+  a squashed message.
 
-- A doubled `Signed-off-by` after `jj sign` — the hand-written one plus
-  the auto-stamped one carry different emails; the push succeeds and only a
-  trailer read on the landed commit exposes it. Never type the sign-off
-  yourself in a jj repo that signs on commit with `jj sign` or `sign-on-push`.
+- A doubled `Signed-off-by` — the hand-written one plus the `-s`-stamped
+  one carry different emails; the push succeeds and only a trailer read on
+  the landed commit exposes it. Never type the sign-off yourself; let
+  `git commit -s` stamp it.
 
-- **Signing under a non-default identity is an ordering problem, not a config
-  problem.** The sign-off name is rendered from `templates.commit_trailers` at
-  `jj describe` time, so the identity has to ride on the describe call:
-  `jj --config 'user.name="…"' --config 'user.email="…"' describe -r @ --stdin`.
-  A `--config-file` carrying the same `[user]` block does not win over it.
-  `jj sign` takes the committer from the same flags and rewrites the commit id,
-  so the order is fixed: describe with the identity →
-  `jj <identity> metaedit -r @ --update-author` → `sign` with
-  `--config 'signing.behavior="own"'` LAST. Push with
-  `--config signing.behavior=drop --config git.sign-on-push=false` so nothing
-  signs a second pass. Then read author, committer, the signature verdict
-  and the `Signed-off-by` count back from the API (query in
-  `references/github.md`): a stamp under a third identity is
-  invisible in `jj log` and surfaces only on the landed commit.
+- **Signing under a non-default identity is set at commit time.** The
+  author and the `Signed-off-by` are rendered from the git author config at
+  `git commit` time, so the identity has to ride on the commit call:
+  `git -c user.name="…" -c user.email="…" commit -s`. A bot-authored commit
+  keeps its author under a human signing committer by carrying the author
+  identity on the commit call (`--author` or the config flags) while the
+  signing key supplies the committer. Then read author, committer, the
+  signature verdict and the `Signed-off-by` count back from the API (query
+  in `references/github.md`): a stamp under a third identity is invisible
+  locally and surfaces only on the landed commit.
 
-- **Identity precedence in jj: command-line `--config` wins, then the
-  environment, then repo-local and user-level config.** A checked-out repo's
-  `~/.config/jj/repos/<repo>/config.toml` and the user-level settings are
-  outvoted by `--config` and `JJ_USER`/`JJ_EMAIL` — probed on jj 0.48.0 — so a
-  commit ends up authored by the machine default only when the call carries no
-  identity flags at all. The identity that must stick rides the describe call:
-  `jj --config 'user.name="…"' --config 'user.email="…"' describe --stdin`. Pin
-  `--config 'templates.commit_trailers="format_signed_off_by_trailer(self)"'`
-  when a user-level template would stamp a trailer the repo does not carry (a
-  Gerrit `Change-Id`, a duplicated sign-off) — the template renders at describe
-  time, so it lands in the stored message and only a read of the raw git object
-  exposes it. `jj metaedit --update-author` flips the author to the CONFIGURED
-  identity; scope it to identity corrections and pair it with
-  `--update-author-timestamp` so the metadata change is not a no-op. A
-  bot-authored commit keeps its author under a human signing committer by
-  carrying the author identity on the describe call while the signing key
-  supplies the committer.
+- **Identity precedence in git: command-line `-c` wins, then the
+  environment, then repo-local and user-level config.** `GIT_AUTHOR_NAME` /
+  `GIT_AUTHOR_EMAIL` and `GIT_COMMITTER_NAME` / `GIT_COMMITTER_EMAIL`
+  outvote repo and user config, so a commit ends up authored by the machine
+  default only when the call carries no identity flags at all. The identity
+  that must stick rides the commit call:
+  `git -c user.name="…" -c user.email="…" commit -s`. Pin the author
+  explicitly when a user-level config would stamp a trailer the repo does
+  not carry (a Gerrit `Change-Id`, a duplicated sign-off) — it lands in the
+  stored message and only a read of the raw commit object exposes it.
 
-- **A follow-up `jj describe` re-renders `templates.commit_trailers` under
-  the CALLING identity — a one-line trailer append through a bare describe
+- **A follow-up `git commit --amend` re-renders the trailers under the
+  CALLING identity — a one-line trailer append through a bare amend
   re-stamps a second sign-off under the default email.** Carry the identity
-  and the pinned template on EVERY describe call and assemble the co-author
-  trailer into the stdin message instead of appending with a follow-up
-  describe; push the signed commit with `jj git push -b <bookmark>` — a
-  plain `jj git push` prints "Nothing changed" because the bookmark ref
-  already points at the signed commit.
+  on EVERY commit/amend call and assemble the co-author trailer into the
+  message up front instead of appending with a follow-up amend; push the
+  signed commit with `git push -u origin <branch>` and read the remote ref
+  back.
 
-- **`jj commit` on a bookmarked branch leaves the bookmark on the PARENT.**
-  The new commit is a child of the old head, the bookmark still names the
-  old head, and `jj git push -b <bookmark>` reports "Nothing changed" while
-  the work sits unpushed above the ref. Repoint first
-  (`jj bookmark set <branch> -r @-` right after the commit), then push and
-  read the remote ref back.
-
-- **A sign or describe after the first push rewrites the commit the remote
-  bookmark already names, and `jj git push` refuses the non-forward move.**
-  `--allow-backwards` belongs to the bookmark, never the push (`jj git push`
-  rejects it). Read where the local bookmark points: when it already
-  sits on the rewrite, a plain `jj git push -b <bookmark>` moves the
-  remote sideways; only a bookmark still naming the old commit takes
-  `jj bookmark set <bookmark> --allow-backwards -r <rewrite>` first.
-  Re-run the message gate on a rewritten description before that push,
-  then read the remote ref
-  (`git ls-remote <repo>.git refs/heads/<bookmark>`): a filtered push
-  output that reads like a refusal can follow a push that landed, and a
-  refused push leaves the old sha there — the rewrite is the PR head only
-  when the remote ref equals it.
-
-- **`git cherry-pick` inside a jj workspace puts the picked commit under `@`.**
-  jj snapshots it as the parent of the working copy, so `jj describe -r @` /
-  `jj sign -r @` rewrite the EMPTY child while
-  `git push origin HEAD:refs/heads/<branch>` ships the picked parent — local
-  jj output then describes a commit nobody pushed. After any force-push from
-  a jj workspace, read the remote ref and its commit from the API (fields in
-  `references/github.md`) and treat that, not `jj log`, as what
-  landed; on a repo that requires signatures the pushed commit must come
-  back verified.
+- **An amend or sign after the first push rewrites the commit the remote
+  branch already names, and a plain push refuses the non-forward move.**
+  Push the rewrite with `git push --force-with-lease origin <branch>` —
+  the lease fails if the remote moved since your last fetch, so re-fetch
+  and re-decide instead of clobbering. Read the remote ref back
+  (`git ls-remote origin refs/heads/<branch>`): the rewrite is the PR head
+  only when the remote ref equals it; a refused push leaves the old sha
+  there.
 
 - **Push rejected for a private author email.** A push fails with the
   forge's private-email rejection (GitHub's error text is in
@@ -316,8 +277,8 @@ commit only.
 ## Verification
 
 ```bash
-jj log -1 --no-graph -T 'description' && jj status
-test "$(jj log -r @- --no-graph -T 'description.first_line().len()')" -le 72
+git log -1 --format=%B && git status
+test "$(git log -1 --format=%s | awk '{ print length }')" -le 72
 ```
 
 Catalog SKILL.md files are gated by `nix fmt` under MD013 at 80 columns — the

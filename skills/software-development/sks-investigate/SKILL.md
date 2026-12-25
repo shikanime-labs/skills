@@ -95,9 +95,9 @@ cannot declare a root cause before you have reproduced the failure on demand.
 
 Two distinct moves; pick by what you suspect:
 
-- **History bisection** when a previously-working thing broke: `jj bisect` /
-  `git bisect` to pin the introducing change; `jj log -p -S <symbol>` to watch a
-  symbol evolve. Most "regressions" are dependency or config, not code — bisect
+- **History bisection** when a previously-working thing broke: `git bisect` to
+  pin the introducing change; `git log -p -S <symbol>` to watch a symbol
+  evolve. Most "regressions" are dependency or config, not code — bisect
   the lockfile and the flag, not just the source.
 - **Boundary logging** in multi-component systems (API → service → DB): add one
   log line per boundary to learn _where_ it breaks, then investigate only that
@@ -244,7 +244,7 @@ echo "investigation complete: root cause + hypothesis + proposed fix" \
   incoming PRs.
 - `sks-task` — the isolation pattern, for parallel implementation rather than
   parallel debugging.
-- `sks-delegate` — canonical single-workspace isolation recipe before a fix.
+- `sks-delegate` — canonical single-worktree isolation recipe before a fix.
 - `sks-gist` — publish a verified probe script or recovery sequence for reuse
   instead of letting it die in the transcript.
 - `sks-tldr` — the end-of-loop block the finding and proposal fill.

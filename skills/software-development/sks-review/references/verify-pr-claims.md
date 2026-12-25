@@ -17,8 +17,8 @@ yourself:
 
 - `gh pr view <N> -R <org>/<repo> --json
   headRefOid,mergeStateStatus,reviewDecision,reviews,statusCheckRollup` plus
-  `gh pr checks <N> -R <org>/<repo>` (inside a jj workspace pass `-R` —
-  without git remotes or `GH_REPO`, gh cannot select the repository) —
+  `gh pr checks <N> -R <org>/<repo>` (always pass `-R` — gh cannot select
+  the repository without a matching git remote or `GH_REPO`) —
   `mergeable: MERGEABLE` only means no conflict;
   `mergeStateStatus: BLOCKED` with failing required checks means an approval
   cannot land it and the peer's state summary omitted the failures.

@@ -331,9 +331,9 @@ Prove `main` actually carries the merge clone-free with
 `identical` means main's head IS the squash commit; `ahead` means main moved
 past it and the audit target must be re-read from main's live tip.
 
-## Teardown on plain-git checkouts
+## Teardown
 
-On a checkout without jj, remove the landing branch with
+Remove the landing branch with
 `git branch -D <branch>` plus the guarded
 `gh api repos/<org>/<repo>/git/refs/heads/<branch>` DELETE — a merge does
 not always delete the remote branch, so probe before deleting. On
@@ -344,7 +344,7 @@ force-delete flag reads as dangerous); delete the local ref with
 squash commit makes it "not fully merged" — don't chase that hint, the
 squash on `main` IS the merge.
 
-The plain-git teardown shows the explicit guarded probe — it exits 0 only
+The teardown shows the explicit guarded probe — it exits 0 only
 while the branch survives the merge, and a "Nothing changed" push proves
 nothing:
 
@@ -425,14 +425,13 @@ While a follow-up branch is still OPEN, fold new direction into it in place
 of stacking a third branch; only a MERGED PR with dropped content forces
 the fresh-branch recovery above.
 
-## Workspace forget mechanics (jj)
+## Worktree remove mechanics
 
-`jj workspace forget` takes the workspace _name_ from `jj workspace list`,
-not the path — strip the trailing `:` the list prints, or the forget
-silently no-ops. After forgetting, a `jj git fetch` abandons the local-only
-commit and leaves the bookmark `(deleted)`; `jj bookmark forget <branch>`
-clears it. Then remove the workspace directory — the registration and the
-directory go together, or the directory litters the scratch surface.
+`git worktree remove <path>` takes the worktree path and removes the
+registration and the directory together — `rm -rf` the directory instead
+and a stale registration litters `git worktree list`. The branch survives
+worktree removal: delete it with `git branch -D <branch>`, or it feeds the
+stale-branch audit surface.
 
 ## Rebuilding a PR branch onto a moved main
 

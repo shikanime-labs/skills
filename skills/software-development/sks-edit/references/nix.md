@@ -320,7 +320,7 @@ flake input, prove the wiring before the upstream PR merges with the
 
 ## See also
 
-- `sks-delegate` — isolate this unit in a fresh workspace before editing.
+- `sks-delegate` — isolate this unit in a fresh worktree before editing.
 - `sks-commit` — commit shape with the Automata co-author trailer.
 - `sks-dev` — branch / push / landing; carries the
   `nix fmt` whole-tree caveat.

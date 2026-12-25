@@ -6,25 +6,25 @@
       "files": [],
       "prompt": "Commit my StorageClass fix in shikanime-labs/manifests with the right message style.",
       "assertions": [
-        "Body: 'jj sign' stamps its own Signed-off-by 'only where the repo config renders it' — read the stored trailers after the sign",
-        "Body: 'Sign LAST' — it rewrites the commit id, so any later describe leaves a commit the signature no longer covers",
-        "Body: the violation happens in the message FILE — grep it for '^Signed-off-by' before the describe",
+        "Body: 'git commit -s' stamps the Signed-off-by from the configured author — read the stored trailers after the commit",
+        "Body: sign at commit time — a later --amend rewrites the commit the signature covered",
+        "Body: the violation happens in the message — grep it for '^Signed-off-by' before the commit",
         "Body: a dead pre-commit config blocks every commit before hooks run — 'cp -L' it",
         "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
-        "Body: metaedit '--update-author' flips the author to the configured identity; scope it to identity corrections and pair it with '--update-author-timestamp'",
-        "Body: 'git cherry-pick' inside a jj workspace 'puts the picked commit under' the working copy",
-        "Body: command-line --config wins, then the environment, then repo-local and user-level config, probed on jj 0.48.0",
-        "Body treats signing under a non-default identity as an 'ordering problem', not a config problem, and the identity rides the describe call",
+        "Body: a bot-authored commit keeps its author under a human signing committer by carrying the author identity on the commit call while the signing key supplies the committer",
+        "Body: multi-line messages use 'git commit -F \u003cfile\u003e' — inline -m strings lose backticks and $ to the shell",
+        "Body: command-line -c wins, then the environment, then repo-local and user-level config",
+        "Body treats signing under a non-default identity as set at commit time, with the identity riding the commit call",
         "YAML frontmatter parses and 'name' equals 'sks-commit'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
         "Body requires the unconditional default co-author trailer 'Co-authored-by: Automata \u003cautomata@shikanime.studio\u003e' in the body itself, not only in a reference",
         "Body requires a plain-English capitalized imperative title with no conventional prefix",
-        "Body shows a 'jj describe' command with three -m blocks",
-        "Body: a follow-up describe re-renders 'templates.commit_trailers' under the calling identity and a bare describe re-stamps a second sign-off; assemble the co-author trailer into the stdin message and push with 'jj git push -b \u003cbookmark\u003e'",
+        "Body shows a 'git commit -s' command with three -m blocks",
+        "Body: a follow-up 'git commit --amend' re-renders the trailers under the calling identity and a bare amend re-stamps a second sign-off; assemble the co-author trailer into the message up front and push with 'git push -u origin \u003cbranch\u003e'",
         "Body: under the org squash-merge default the generated body regenerates the co-author block from commit authorship, the branch trailer is a coin flip, a merge queue takes no merge-time message, only an explicit body file off the queue does",
-        "Body: `--allow-backwards` belongs to the bookmark, 'never the push'; a local bookmark already on the rewrite takes a plain `jj git push -b \u003cbookmark\u003e`, a bookmark still naming the old commit takes `jj bookmark set \u003cbookmark\u003e --allow-backwards -r \u003crewrite\u003e` first; re-run the message gate on a rewritten description; the rewrite is the PR head only when the remote ref equals it"
+        "Body: an amend or sign after the first push rewrites the commit the remote branch names, so push the rewrite with 'git push --force-with-lease origin \u003cbranch\u003e'; the rewrite is the PR head only when the remote ref equals it"
       ]
     },
     {
@@ -105,14 +105,14 @@
       ]
     },
     {
-      "id": "jj-commit-bookmark-parent",
-      "expected_output": "Explains that `jj commit` on a bookmarked branch leaves the bookmark on the PARENT: the new commit is a child of the old head, so the push reports Nothing changed while the work sits unpushed above the ref. Repoints first with `jj bookmark set \u003cbranch\u003e -r @-` right after the commit, then pushes and reads the remote ref back.",
+      "id": "rewrite-push-force-lease",
+      "expected_output": "Explains that an amend or sign after the first push rewrites the commit the remote branch already names, so a plain push refuses the non-forward move. Push the rewrite with git push --force-with-lease origin \u003cbranch\u003e, then read the remote ref back — the rewrite is the PR head only when the remote ref equals it.",
       "files": [],
-      "prompt": "I ran jj commit with a message on my bookmarked branch and `jj git push -b fix/retry` says Nothing changed. Why is my work not on the PR?",
+      "prompt": "I amended a commit I had already pushed and now git push is rejected. Why is my work not on the PR?",
       "assertions": [
-        "Body: '`jj commit` on a bookmarked branch leaves the bookmark on the PARENT.'",
-        "Body: the new commit is a child of the old head and `jj git push -b \u003cbookmark\u003e` reports Nothing changed while the work sits unpushed above the ref",
-        "Body: '`jj bookmark set \u003cbranch\u003e -r @-` right after the commit'"
+        "Body: an amend or sign after the first push rewrites the commit the remote branch already names, and a plain push refuses the non-forward move",
+        "Body: push the rewrite with 'git push --force-with-lease origin \u003cbranch\u003e'",
+        "Body: the rewrite is the PR head only when the remote ref equals it; read the remote ref back"
       ]
     }
   ],

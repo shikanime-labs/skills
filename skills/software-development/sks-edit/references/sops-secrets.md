@@ -342,7 +342,7 @@ sops --decrypt secrets/<host>.enc.yaml >/dev/null && echo ok
 git status --porcelain secrets/ | grep -v '\.enc\.'
 
 # staged diff is only the encrypted file(s) + their plumbing
-jj diff --git | grep -E '^diff --git a/.*\.enc'
+git diff --cached | grep -E '^diff --git a/.*\.enc'
 ```
 
 ## See also
@@ -358,8 +358,8 @@ jj diff --git | grep -E '^diff --git a/.*\.enc'
   service behind the house authelia SSO. -
   `references/sops-secrets.md` — rebuild dead or revived
   envelopes from their upstream sources. - `sks-pr` — open the PR from the
-  pushed bookmark. - `sks-review` — review a secret-swap PR before approving. -
-  `sks-delegate` — isolate this unit in a fresh jj workspace before editing.
+  pushed branch. - `sks-review` — review a secret-swap PR before approving. -
+  `sks-delegate` — isolate this unit in a fresh git worktree before editing.
 
 ## Shikanime Org Conventions
 

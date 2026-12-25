@@ -1,7 +1,7 @@
 # Getting the Diff Unattended
 
 For org-repo PR review — especially a review dispatched unattended
-(webhook) from automata — the jj-repo prerequisite does not apply. Clone
+(webhook) from automata — no local checkout is required. Clone
 fresh into a uniquely-named scratch dir and fetch the head ref — gh's
 token carries the transport:
 

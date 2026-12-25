@@ -39,7 +39,7 @@
       "id": 3,
       "expected_output": "Skill stays scoped to shared context and does not claim conflict resolution (sks-converge's job).",
       "files": [],
-      "prompt": "Resolve the jj conflicts blocking this repo after the tree move.",
+      "prompt": "Resolve the git conflicts blocking this repo after the tree move.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-harness'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
@@ -292,7 +292,7 @@
         "Body read 'references/dsh.md' when running under dsh (the DeepSeek harness)",
         "references/dsh.md: copy each skill directory from a clone of this repo into '~/.dsh/skills/' and/or '~/.agents/skills/'",
         "references/dsh.md: the copy loop 'for d in skills/*/*/; do cp -R \"$d\" ~/.dsh/skills/; done'",
-        "references/dsh.md: pull-then-recopy refresh loop after pulling main, with jj git fetch then jj rebase -d main@origin in the clone",
+        "references/dsh.md: pull-then-recopy refresh loop after pulling main in the clone",
         "references/dsh.md: verify the skill resolves through the 'skill' tool by exact name in a fresh session and the frontmatter 'name' equals the directory"
       ]
     }

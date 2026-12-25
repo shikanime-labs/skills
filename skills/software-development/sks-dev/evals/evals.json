@@ -23,20 +23,20 @@
     },
     {
       "id": 2,
-      "expected_output": "Tracks the jj bookmark and pushes the branch to origin, the org repo.",
+      "expected_output": "Tracks the branch and pushes it to origin, the org repo.",
       "files": [],
-      "prompt": "My jj push to our org repo keeps getting rejected — how should I be pushing feature branches?",
+      "prompt": "My git push to our org repo keeps getting rejected — how should I be pushing feature branches?",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-dev'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body requires 'jj bookmark track \u003cbranch\u003e --remote=origin' before push",
+        "Body requires 'git push -u origin \u003cbranch\u003e' before push",
         "Body says to push working branches to 'origin' the org repo",
-        "Body contains 'jj does not auto-track bookmarks'",
-        "Body pitfall index routes splitting a snapshot edit out of an already-pushed '@' and headless squash of a conflicted commit to references/jj-recovery.md",
+        "Body contains 'Everything up-to-date'",
+        "Body pitfall index routes a fix that must stay a child commit of a pushed head and headless squash of a conflicted commit to references/git-recovery.md",
         "Body pitfall index routes reading the live Envoy route table from the gateway admin config dump to references/route-audit.md",
-        "Body: the Push flow runs `gh auth token --user \u003cagent account\u003e` before `jj git push` — the credential helper follows the keyring's active account and an approver-token push poisons the push-actor set under `require_last_push_approval`"
+        "Body: the Push flow runs `gh auth token --user \u003cagent account\u003e` before `git push -u origin \u003cbranch\u003e` — the credential helper follows the keyring's active account and an approver-token push poisons the push-actor set under `require_last_push_approval`"
       ]
     },
     {
@@ -156,7 +156,7 @@
     },
     {
       "id": 13,
-      "expected_output": "Runs the adversarial review loop on moved PR heads: disposable workspace, re-verify prior findings, mutation-test the regression guard, fix as child commits and verify the head moved, one head-pinned review per head, stop only when a full pass comes up empty.",
+      "expected_output": "Runs the adversarial review loop on moved PR heads: disposable git worktree, re-verify prior findings, mutation-test the regression guard, fix as child commits and verify the head moved, one head-pinned review per head, stop only when a full pass comes up empty.",
       "files": [],
       "prompt": "My review of PR #1234 produced findings and I pushed the fixes to the branch, so the head moved. What do I do now?",
       "assertions": [

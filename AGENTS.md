@@ -17,7 +17,7 @@ keeps its `sks-*`/`cpn-*` name and org specifics stay in per-skill
 - `skills/software-development/` — operates on code: the authoring family
   (`sks-edit` and `sks-edit-<subject>`, shared base references in
   `sks-edit-text/references/`), the local code loop (dev, review, commit,
-  jj stack surgery), and the GitHub code-review loop (issue, PR, comment,
+  branch surgery), and the GitHub code-review loop (issue, PR, comment,
   discussion, triage and its notification sweep) — Hermes files its own
   `github` skill here
 - `skills/security/` — the audit family: `sks-audit` umbrella plus the
@@ -40,7 +40,7 @@ skill splits that surface past ~100 lines — never `gh-*`. Then
 `references/<host>.md` for another forge or harness and
 `references/<org>.md` for organization conventions. A command that would
 change if the forge changed is implementation and moves; the skill's own
-substrate (`jj`, `nix`, `uv`) stays. The body routes one hop with an
+substrate (`nix`, `uv`) stays. The body routes one hop with an
 explicit load condition ("read `references/github.md` when a required
 check is red"), never a bare "see references/". Full rule:
 `docs/authoring-practices.md`, Single file versus references/.
@@ -57,12 +57,11 @@ per-skill references (`references/shikanime.md` for shikanime,
 
 ## Version Control
 
-Use jj (Jujutsu), not git, for all local work: clone with `git clone` then
-`jj git init --git-repo .`, develop on bookmarks (`jj new main@origin -m
-"…"`), push with `jj git push -b <branch>`. Fall back to plain git only
-where jj is refused by the server (signed annotated tags trip pre_receive
-rules — `git tag -s` + `git push origin vX.Y.Z`). Fetch before starting:
-`jj git fetch` (stale clones produce empty-diff PRs).
+Use git for all local work: clone with `git clone`, develop on a branch
+(`git checkout -b <branch> origin/main`), push with `git push -u origin
+<branch>`. Release tags are signed annotated tags: `git tag -s` +
+`git push origin vX.Y.Z`. Fetch before starting: `git fetch origin` —
+stale clones produce empty-diff PRs.
 
 ## Commit Style
 
@@ -86,7 +85,7 @@ rules — `git tag -s` + `git push origin vX.Y.Z`). Fetch before starting:
   sorted
 - Wrap Markdown lines at 80 columns and run `nix fmt` before shipping.
 
-Example: Wire release management, milestone metadata, trunk-based jj stacking
+Example: Wire release management, milestone metadata, trunk-based stacking
 
 ```text
 Encode four principles into the workflow substrate and skills.

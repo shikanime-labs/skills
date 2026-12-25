@@ -4,7 +4,7 @@
   gh remote's, even when the local clone path spells the other org (e.g.
   `nix-containers` checks out as `shikanime-labs` while the remote is
   `shikanime-studio`). Checkouts live at
-  `~/Source/Repos/github.com/<org>/<repo>`; jj workspaces for a repo sit as
+  `~/Source/Repos/github.com/<org>/<repo>`; git worktrees for a repo sit as
   siblings of its checkout.
 - Reviewers: none requested at PR opening — CODEOWNERS auto-requests the
   owners (`* @shikanime-labs/core` on `skills`); `sks-triage` requests

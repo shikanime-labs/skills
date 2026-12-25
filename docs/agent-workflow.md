@@ -36,8 +36,8 @@ pick-next-step decision.
   tasklist needs a home or a runner: classify it by lifetime and audience,
   then route it to the surface and skill that owns it.
 - `sks-dev` — Use when running the local dev loop in a target org's repos:
-  branching in a fresh jj workspace, push-to-origin, jj bookmark tracking, and
-  landing via plain gh pr merge or direct push.
+  branching in a fresh git worktree, push-to-origin, branch tracking, and
+  landing via a plain PR merge or direct push.
 - `sks-iterate` — Use when running a board-driven work loop across cards: pull
   the next card, apply the coordination ladder per card, stop on empty column,
   BLOCKED parking, or budget exhaustion.
@@ -87,25 +87,25 @@ set, and track the board.
 Open here when work needs a clean workspace. These skills own isolation, stacks,
 conflicts, and cleanup.
 
-- `sks-delegate` — Use when isolating one unit of work in a fresh jj workspace —
-  the mandatory entry to implementation for every unit, so concurrent WIP never
-  folds in and bookmarks/pushes stay scoped.
-- `sks-task` — tasks and their fan-out execution: classify, route, and split
-  ti-unit work into parallel, isolated jj
-  workspaces (depth-tree fan-out) and landing as independent plain `gh pr`
-  merges.
+- `sks-delegate` — Use when isolating one unit of work in a fresh git worktree
+  — the mandatory entry to implementation for every unit, so concurrent WIP
+  never folds in and branches/pushes stay scoped.
+- `sks-task` — Use when a task, todo, timeline, kanban card, or GitHub tasklist
+  needs a home or a runner: classify it by lifetime and audience, then route it
+  to the surface and skill that owns it.
 - `sks-swarm` — Use when distributing a task across a cluster of agents over A2A
   — route by capability need, machine resource, and runner pressure, optionally
   in a disposable sks-adversarial sandbox.
-- `sks-converge` — Use when a jj stack needs restacking onto moved main,
-  conflicts or divergent changes block the repo, or a PR's review threads, DoD
-  ledger, and red required checks need reconciliation before landing.
-- `sks-split` — Use when one jj commit or in-flight stack has grown multiple
+- `sks-converge` — Use when a branch needs restacking onto moved origin/main,
+  merge conflicts or a diverged branch block the repo, or a PR's review
+  threads, DoD ledger, and red required checks need reconciliation before
+  landing.
+- `sks-split` — Use when one commit or in-flight stack has grown multiple
   responsibilities and must be split into parallel sibling units or a
-  parent/child stack, decided per unit pair by dependency.
+  parent/child stack, per unit pair by dependency.
 - `sks-gc` — Use when reclaiming resources leaked by agent workflows: dangling
-  jj bookmarks, skill-created workspaces, leftover working-copy dirs, and
-  stale merged branches on GitHub remotes.
+  git branches, skill-created worktrees, leftover working-copy dirs, stale
+  merged branches, and branch-cleanup cron on automata.
 
 ### Investigate and author
 
