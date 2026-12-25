@@ -79,7 +79,8 @@ trunk move relocated a directory, resolved conflicts or not.
    ```bash
    git fetch -q origin main
    for c in $(git rev-list --reverse <branch-head>..origin/main); do
-     git merge-tree --write-tree --name-only <branch-head> "$c" >/dev/null 2>&1 \
+     git merge-tree --write-tree --name-only <branch-head> "$c" \
+       >/dev/null 2>&1 \
        || echo "CONFLICT: $(git log -1 --format='%h %s' "$c")"
    done
    ```

@@ -52,9 +52,9 @@ already know is single (`sks-delegate`).
 
 1. Enumerate responsibilities. Read the dirty change or chain
    (`git log origin/main..<branch> --oneline` and `git diff --stat`) and
-   list each responsibility as a unit: its files, and what it is for. A unit that exists only to serve another unit is not
-   a unit. Tests bundled with the code they test belong to the same unit,
-   never a separate sibling.
+   list each responsibility as a unit: its files, and what it is for. A unit
+   that exists only to serve another unit is not a unit. Tests bundled with
+   the code they test belong to the same unit, never a separate sibling.
 
 2. Dependency-test every pair. For each unit pair A/B ask: does B's diff
    compile or make sense without A's files? Map the answer to a shape:

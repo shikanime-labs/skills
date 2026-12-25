@@ -533,7 +533,8 @@ gh api graphql -f query='query{ repository(owner:"<o>",name:"<r>"){ pullRequest(
 That path is real but narrower than the push-set one: it bites only when
 the committer is the approver AND the push set is clean. Committer ≠
 approver → an author re-key to the agent identity is the remedy
-(the org email→login mapping in `sks-commit` `references/shikanime.md`). Committer = approver
+(the org email→login mapping in `sks-commit` `references/shikanime.md`).
+Committer = approver
 (typically `shikanime`, which owns the workstation signing key) → the
 committer must MOVE, and only a signing key registered on another account
 moves it: generate a dedicated key for the agent identity, register it

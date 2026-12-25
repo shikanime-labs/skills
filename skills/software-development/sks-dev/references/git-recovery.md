@@ -31,7 +31,7 @@ branch and reset `main` to `origin/main`:
 git fetch origin
 git branch <branch>                    # snapshot the stray commit
 git checkout main
-git reset --hard origin/main           # trunk matches origin; <branch> keeps the stray
+git reset --hard origin/main # trunk matches origin; <branch> keeps the stray
 git push -u origin <branch>
 # open PR --head <org>:<branch>; land via gh pr merge --squash --admin
 ```
