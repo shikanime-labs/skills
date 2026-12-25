@@ -1,16 +1,16 @@
 #!/usr/bin/env nix-shell
-#! nix-shell -i python3 -p python3 jj jujutsu gh
-"""Reusable helpers that "dry" the common jj/gh command usage from `sks-dev`
+#! nix-shell -i python3 -p python3 git gh
+"""Reusable helpers that "dry" the common git/gh command usage from `sks-dev`
 and `sks-delegate` into callable functions.
 
 The two skills repeat a small set of commands verbatim:
 
-  * open an isolation workspace off a clean rev (``main@origin``)
-  * create + track a bookmark and push it (``jj``)
+  * open an isolation worktree off a clean rev (``origin/main``)
+  * create a branch and push it with ``-u`` (``git``)
   * verify a push without trusting the tool's own success line
-  * rebuild a bookmark whose remote bookmark is immutable
+  * restack a branch onto moved trunk
   * probe ``gh`` identity / push rights before work begins
-  * verify the PR head oid equals the local ``@``
+  * verify the PR head oid equals the local ``HEAD``
 
 This module turns those into typed functions so both skills can import — and so
 a hand-rolled CLI can call — the same code and the same verification. It never
@@ -19,22 +19,21 @@ output, and the CLI prints the evidence.
 
 Example
 -------
-    from jj_dev_workflow import open_isolation_workspace, verify_push
+    from git_dev_workflow import open_isolation_worktree, verify_push
 
     repo = Path.home() / "Source/Repos/github.com/shikanime-labs" / "machines"
-    open_isolation_workspace(repo, "feat-hpci", wip_files=[...])
+    open_isolation_worktree(repo, "feat-hpci", wip_files=[...])
     verify_push("shikanime-labs", "machines", "feat-hpci")
 
 Run as a script
 ---------------
-    python3 skills/autonomous-ai-agents/sks-delegate/scripts/jj_dev_workflow.py probe
-    python3 skills/autonomous-ai-agents/sks-delegate/scripts/jj_dev_workflow.py workspace machines feat-hpci --wip a.txt b.txt
+    python3 skills/autonomous-ai-agents/sks-delegate/scripts/git_dev_workflow.py probe
+    python3 skills/autonomous-ai-agents/sks-delegate/scripts/git_dev_workflow.py worktree machines feat-hpci --wip a.txt b.txt
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 import subprocess
 import sys
@@ -91,39 +90,39 @@ def repo_roots() -> list[Path]:
 
 
 def find_repo(start: Path | None = None) -> Path | None:
-    """Find the checkout root containing a ``.jj`` dir, walking the repo roots.
+    """Find the checkout root containing a ``.git`` dir, walking the repo roots.
 
-    Returns ``None`` when no jj repository is found under any root.
+    Returns ``None`` when no git repository is found under any root.
     """
     for root in repo_roots():
         if start is not None and start.is_dir():
-            candidate = (start / ".jj").resolve()
+            candidate = (start / ".git").resolve()
         else:
             candidate = None
         if candidate is not None and candidate.exists():
             return candidate.parent
-        for probe in root.rglob(".jj"):
+        for probe in root.rglob(".git"):
             return probe.parent.parent
     return None
 
 
 def _find_repo(path: Path | None) -> Path:
-    """Resolve *path* to a jj checkout root, erroring with evidence."""
+    """Resolve *path* to a git checkout root, erroring with evidence."""
     if path is not None and path.exists():
-        if (path / ".jj").exists():
+        if (path / ".git").exists():
             return path.resolve()
         for parent in path.parents:
-            if (parent / ".jj").exists():
+            if (parent / ".git").exists():
                 return parent.resolve()
     if path is None:
         found = find_repo()
         if found is not None:
             return found
-    raise StepError(["jj"], 127, "", f"no jj checkout found near {path or 'cwd'}")
+    raise StepError(["git"], 127, "", f"no git checkout found near {path or 'cwd'}")
 
 
 def snapshot_wip(wip_files: list[Path], dest: Path = WIP_DEST) -> list[Path]:
-    """Copy *wip_files* into *dest* (sibling workspace dir of the checkout)."""
+    """Copy *wip_files* into *dest* (sibling worktree dir of the checkout)."""
     dest.mkdir(parents=True, exist_ok=True)
     copied = []
     for f in wip_files:
@@ -135,75 +134,68 @@ def snapshot_wip(wip_files: list[Path], dest: Path = WIP_DEST) -> list[Path]:
     return copied
 
 
-def open_isolation_workspace(
+def open_isolation_worktree(
     repo: Path,
     unit: str,
     wip_files: list[Path] | None = None,
-    source_rev: str = "main@origin",
+    source_rev: str = "origin/main",
 ) -> Path:
-    """Open a fresh jj isolation workspace for *unit* off a clean rev.
+    """Open a fresh git isolation worktree for *unit* off ``origin/main``.
 
     Mirrors ``sks-delegate`` Procedure step 1 (the mandatory entry to the dev
     loop).  Steps performed:
 
       1. snapshot any WIP you must preserve into ``<tmp>/wip-isolate``
-      2. ``jj workspace add <repo>.<unit> -r '<source_rev>'``
+      2. ``git worktree add <repo>.<unit> -b <unit> '<source_rev>'``
 
-    Returns the workspace directory.  The caller then copies in their change
+    Returns the worktree directory.  The caller then copies in their change
     files and commits per ``sks-commit``.
     """
     repo = _find_repo(repo)
-    workspace = repo.parent / f"{repo.name}.{unit}"
+    worktree = repo.parent / f"{repo.name}.{unit}"
     if wip_files:
         snapshot_wip(wip_files)
     run(
-        ["jj", "workspace", "add", workspace.as_posix(), "-r", source_rev],
+        ["git", "worktree", "add", "-b", unit, worktree.as_posix(), source_rev],
         cwd=repo,
     )
-    return workspace
+    return worktree
 
 
-def create_bookmark(branch: str) -> subprocess.CompletedProcess[str]:
-    """``jj bookmark create <branch> -r @`` — brand-new branch FIRST."""
-    return run(["jj", "bookmark", "create", branch, "-r", "@"])
-
-
-def track_bookmark(
-    branch: str, remote: str = "origin"
-) -> subprocess.CompletedProcess[str]:
-    """``jj bookmark track <branch> --remote=origin`` — mandatory; jj will
-    reject a push without it."""
-    return run(["jj", "bookmark", "track", branch, "--remote", remote])
+def create_branch(branch: str) -> subprocess.CompletedProcess[str]:
+    """``git checkout -b <branch>`` — brand-new branch at the current HEAD."""
+    return run(["git", "checkout", "-b", branch])
 
 
 def push_branch(
     branch: str, remote: str = "origin"
 ) -> subprocess.CompletedProcess[str]:
-    """``jj git push --remote origin -b <branch>`` — no force; pushes the
-    bookmark ref sideways."""
-    return run(["jj", "git", "push", "--remote", remote, "-b", branch])
+    """``git push -u <remote> <branch>`` — publish the branch and set its
+    upstream.  After a history rewrite, push with ``--force-with-lease``
+    instead."""
+    return run(["git", "push", "-u", remote, branch])
 
 
 @dataclass
 class PushVerification:
     ok: bool
-    bookmarks: list[str] = field(default_factory=list)
+    branches: list[str] = field(default_factory=list)
     diff_stat: str = ""
-    head_ref_oid: str | None = None
-    local_oid: str | None = None
+    remote_head: str | None = None
+    local_head: str | None = None
     evidence: list[str] = field(default_factory=list)
 
     def summarize(self) -> str:
         lines = [
             "push verification",
             "  ok          : " + str(self.ok),
-            "  bookmarks   : " + (", ".join(self.bookmarks) or "(none)"),
+            "  branches    : " + (", ".join(self.branches) or "(none)"),
             "  diff stat   : " + (self.diff_stat.strip() or "(empty)"),
         ]
-        if self.head_ref_oid is not None and self.local_oid is not None:
+        if self.remote_head is not None and self.local_head is not None:
             lines.append(
-                "  headRefOid == local @ : "
-                + ("TRUE" if self.head_ref_oid == self.local_oid else "FALSE")
+                "  remote head == local HEAD : "
+                + ("TRUE" if self.remote_head == self.local_head else "FALSE")
             )
         for ev in self.evidence:
             lines.append("  evidence: " + ev)
@@ -211,86 +203,66 @@ class PushVerification:
 
 
 def verify_push(org: str, repo: str, branch: str) -> PushVerification:
-    """Verify a pushed bookmark end to end, mirroring the post-push
+    """Verify a pushed branch end to end, mirroring the post-push
     verification block from ``sks-dev``.
 
-    The push command's own success line proves nothing (a rewrite can leave the
-    bookmark behind and git reports "Everything up-to-date" while pushing
-    nothing).  We re-measure instead:
+    The push command's own success line proves nothing.  We re-measure
+    instead:
 
-      * ``jj bookmark list``          — the bookmark exists
-      * ``jj diff -r 'main@origin..@' --git --stat`` — intended scope only
-      * ``gh pr view -R <org>/<repo> --json headRefOid`` — headRefOid MUST
-        equal the local ``jj log -r @ -T 'commit_id'``.
+      * ``git branch``                         — the branch exists locally
+      * ``git diff --stat origin/main..HEAD``  — intended scope only
+      * ``git ls-remote origin refs/heads/<b>`` — the remote head MUST equal
+        the local ``git rev-parse HEAD``.
     """
     acc: list[str] = []
     v = PushVerification(ok=True)
     repo_root = _find_repo(Path("."))
 
-    bj = run(["jj", "bookmark", "list"], cwd=repo_root)
-    acc.append("jj bookmark list: " + (bj.stdout.strip() or "(empty)"))
-    v.bookmarks = [l for l in bj.stdout.splitlines() if l.strip()]
-    if not v.bookmarks:
+    bl = run(["git", "branch", "--format=%(refname:short)"], cwd=repo_root)
+    acc.append("git branch: " + (bl.stdout.strip() or "(empty)"))
+    v.branches = [l for l in bl.stdout.splitlines() if l.strip()]
+    if branch not in v.branches:
         v.ok = False
 
-    dj = run(
-        ["jj", "diff", "-r", "main@origin..@", "--git", "--stat"],
-        cwd=repo_root,
-    )
-    acc.append("jj diff -r main@origin..@ --git --stat:\n" + dj.stdout)
+    dj = run(["git", "diff", "--stat", "origin/main..HEAD"], cwd=repo_root)
+    acc.append("git diff --stat origin/main..HEAD:\n" + dj.stdout)
     v.diff_stat = dj.stdout
     if dj.returncode != 0:
         v.ok = False
 
-    gh = run(
-        [
-            "gh",
-            "pr",
-            "view",
-            f"-R {org}/{repo}",
-            "--json",
-            "headRefOid",
-        ],
-    )
-    if gh.returncode != 0:
+    ls = run(["git", "ls-remote", "origin", f"refs/heads/{branch}"], cwd=repo_root)
+    if ls.returncode != 0:
         v.ok = False
-        acc.append("gh pr view failed: " + gh.stderr.strip())
+        acc.append("git ls-remote failed: " + ls.stderr.strip())
     else:
-        try:
-            payload = json.loads(gh.stdout)
-            v.head_ref_oid = payload.get("headRefOid")
-            acc.append("gh headRefOid: " + str(v.head_ref_oid))
-        except Exception as exc:  # noqa: BLE001
-            v.ok = False
-            acc.append(f"gh pr view parsed badly: {exc}")
+        parts = ls.stdout.split()
+        v.remote_head = parts[0] if parts else None
+        acc.append("remote head (ls-remote): " + str(v.remote_head))
 
-    lj = run(
-        ["jj", "log", "-r", "@", "-T", "commit_id"],
-        cwd=repo_root,
-    )
-    v.local_oid = lj.stdout.strip() or None
-    acc.append("local @ = " + str(v.local_oid))
+    lh = run(["git", "rev-parse", "HEAD"], cwd=repo_root)
+    v.local_head = lh.stdout.strip() or None
+    acc.append("local HEAD = " + str(v.local_head))
     if (
-        v.head_ref_oid is not None
-        and v.local_oid is not None
-        and v.head_ref_oid != v.local_oid
+        v.remote_head is not None
+        and v.local_head is not None
+        and v.remote_head != v.local_head
     ):
         v.ok = False
     v.evidence = acc
     return v
 
 
-def rebuild_immutable_bookmark(
-    branch: str, main_rev: str = "main@origin"
+def rebuild_branch(
+    branch: str, main_rev: str = "origin/main"
 ) -> subprocess.CompletedProcess[str]:
-    """Rebuild a branch whose remote bookmark is immutable.
+    """Restack *branch* onto the moved trunk.
 
-    ``jj rebase -d main -r <branch>`` fails with "Commit ... is immutable".
-    Instead, restore a fresh trunk commit onto the intended files, then
-    ``jj bookmark set --allow-backwards`` and push (lease semantics).
+    Git history is rewritable, so there is no immutable-commit workaround:
+    rebase the branch onto the new trunk.  After the rebase the branch has
+    diverged from its remote and must be pushed with ``--force-with-lease``.
     """
     return run(
-        ["jj", "restore", "--from", main_rev, "--to", "@", branch],
+        ["git", "rebase", main_rev, branch],
         cwd=_find_repo(Path(".")),
     )
 
@@ -331,34 +303,34 @@ def probe_push_rights(org: str, repo: str) -> bool:
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         description=(
-            "Dry the common jj/gh dev-loop command usage from sks-dev + sks-delegate "
+            "Dry the common git/gh dev-loop command usage from sks-dev + sks-delegate "
             "into callable functions."
         )
     )
     sub = p.add_subparsers(dest="command", required=True)
 
-    sp = sub.add_parser("workspace", help="open an isolation workspace")
+    sp = sub.add_parser("worktree", help="open an isolation worktree")
     sp.add_argument(
-        "repo", nargs="?", help="jj checkout root (auto-detected if omitted)"
+        "repo", nargs="?", help="git checkout root (auto-detected if omitted)"
     )
     sp.add_argument("unit", help="short slug, e.g. feat-hpci")
     sp.add_argument("--wip", nargs="*", help="WIP files to snapshot first")
-    sp.add_argument("--source-rev", default="main@origin")
+    sp.add_argument("--source-rev", default="origin/main")
 
-    sp = sub.add_parser("bookmark", help="create + track a bookmark")
+    sp = sub.add_parser("branch", help="create a branch at the current HEAD")
     sp.add_argument("branch")
 
     sp = sub.add_parser("push")
     sp.add_argument("branch")
 
-    sp = sub.add_parser("verify", help="verify a pushed bookmark end to end")
+    sp = sub.add_parser("verify", help="verify a pushed branch end to end")
     sp.add_argument("org")
     sp.add_argument("repo")
     sp.add_argument("branch")
 
-    sp = sub.add_parser("rebuild", help="rebuild a branch whose bookmark is immutable")
+    sp = sub.add_parser("rebuild", help="restack a branch onto moved trunk")
     sp.add_argument("branch")
-    sp.add_argument("--main-rev", default="main@origin")
+    sp.add_argument("--main-rev", default="origin/main")
 
     sp = sub.add_parser("probe")
     sp.add_argument("org", nargs="?", help="OWNER/REPO (required for probe)")
@@ -377,15 +349,15 @@ def _print_result(res: subprocess.CompletedProcess[str]) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
     try:
-        if args.command == "workspace":
+        if args.command == "worktree":
             repo = _find_repo(Path(args.repo) if args.repo else None)
-            ws = open_isolation_workspace(repo, args.unit, args.wip, args.source_rev)
-            print(f"isolation workspace opened: {ws}")
+            ws = open_isolation_worktree(repo, args.unit, args.wip, args.source_rev)
+            print(f"isolation worktree opened: {ws}")
             print(f"workdir (cd): {ws}")
             return 0
 
-        if args.command == "bookmark":
-            _print_result(create_bookmark(args.branch))
+        if args.command == "branch":
+            _print_result(create_branch(args.branch))
             return 0
 
         if args.command == "push":
@@ -397,7 +369,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         if args.command == "rebuild":
-            _print_result(rebuild_immutable_bookmark(args.branch, args.main_rev))
+            _print_result(rebuild_branch(args.branch, args.main_rev))
             return 0
 
         if args.command == "probe":

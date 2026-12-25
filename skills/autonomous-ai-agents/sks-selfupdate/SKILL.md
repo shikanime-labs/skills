@@ -80,7 +80,7 @@ ledger is the execution record; status prose only reports outcomes. Read
 
 4. Ship through the dev workflow — Follow `sks-dev` for the
    branch/commit/PR/land path:
-   - Isolate in a fresh workspace at `main@origin` (`sks-delegate`) so foreign
+   - Isolate in a fresh worktree at `origin/main` (`sks-delegate`) so foreign
      WIP is never folded in.
    - Ship the pass through `sks-dev`. A full pass is one atomic PR
      carrying the whole curated set (one objective, reviewed in one sitting);
@@ -150,7 +150,7 @@ silently skip. After a curation wave lands, run the board audit once
 
 `scripts/verify-revision.py` is the gate to run from the repository root
 before the push. With no arguments it takes the paths that
-`jj diff --name-only` lists. It compiles the Python files, checks them
+`git diff --name-only` lists. It compiles the Python files, checks them
 with ruff, checks the Markdown files with rumdl, parses the JSON files,
 and compares `skills.json`, `package.json` and the directory tree. The
 exit code is 1 when one gate fails.

@@ -71,7 +71,7 @@ profile's `distribution.yaml` `source:` to the durable clone, then
 re-running `hermes profile update <name>`. Re-pointing preserves user
 data; a `--force` re-install is a fallback only, and it cannot supply
 a `config.yaml`: distributions ship none — the host's Nix configuration
-owns it. A source that is alive but stale (an old per-PR workspace
+owns it. A source that is alive but stale (an old per-PR worktree
 checkout) replays that era's SOUL/cron without any error —
 `hermes profile show <name>` names it; re-point it the same way to the
 checkout that tracks `main`, then update.

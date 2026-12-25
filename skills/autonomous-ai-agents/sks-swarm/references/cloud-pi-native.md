@@ -13,7 +13,7 @@ Load when working in the cloud-pi-native/console repository.
 
 ## Routing deltas vs the generic procedure
 
-- A few sibling PRs in one console repo is `sks-task` territory (jj
-  workspaces), never a swarm; one unit alone is `sks-delegate`.
+- A few sibling PRs in one console repo is `sks-task` territory (git
+  worktrees), never a swarm; one unit alone is `sks-delegate`.
 - The one-way escalation `sks-delegate` → `sks-task` → `sks-swarm` applies;
   no swarm for one unit, no fan-out before the issue ledger is settled.

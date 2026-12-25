@@ -2,63 +2,63 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Locates conflicted revisions via the conflicts() revset and resolves them oldest-first via jj edit + hand-merge or :ours/:theirs.",
+      "expected_output": "Locates conflicted commits via git status unmerged paths and resolves them oldest-first via hand-merge or --ours/--theirs.",
       "files": [],
-      "prompt": "After rebasing my jj stack there are still conflicted revisions — resolve them without redoing the rebase.",
+      "prompt": "After rebasing my branch there are still conflicted commits — resolve them without redoing the rebase.",
       "assertions": [
         "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-converge'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body mentions 'conflicts()' as the locator revset",
-        "Body mentions 'jj edit' and 'jj resolve --tool :theirs' or ':ours'"
+        "Body mentions git status unmerged paths as the locator",
+        "Body mentions 'git checkout --ours' and '--theirs'"
       ]
     },
     {
       "id": 2,
-      "expected_output": "Explains the jj conflict-marker dialect (%%%% diff-from = destination side, ++++++ = rebased revision side) so files are merged, not mangled.",
+      "expected_output": "Explains the git conflict-marker dialect (<<<<<<< HEAD = destination side, >>>>>>> = rebased commit side) so files are merged, not mangled.",
       "files": [],
-      "prompt": "My conflicted jj file has %%%%%%% diff from blocks instead of git markers — which side is which?",
+      "prompt": "My conflicted file has <<<<<<< and >>>>>>> markers after a rebase — which side is which?",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-converge'",
-        "Body documents that the '%%%%%%% diff from:' block is the destination side",
-        "Body documents that the '+++++++ \u003crev\u003e' block is the rebased revision's change"
+        "Body documents that the '<<<<<<< HEAD' block is the destination side",
+        "Body documents that the '>>>>>>> <commit>' block is the rebased commit's change"
       ]
     },
     {
       "id": 3,
-      "expected_output": "Treats 'Won't push commit since it has conflicts' as the gate: converge until both revsets are empty, then push.",
+      "expected_output": "Treats a non-fast-forward push rejection as the gate: converge until the tree is clean and in sync, then push with --force-with-lease.",
       "files": [],
-      "prompt": "jj git push fails with \"Won't push commit 14626d7a since it has conflicts\" — how do I get it pushable?",
+      "prompt": "git push is rejected with '! [rejected] ... (non-fast-forward)' — how do I get it pushable?",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-converge'",
-        "Body states jj git push rejects conflicted commits",
-        "Body requires both conflicts() and divergent() empty before push",
-        "Body does not recommend force-push or --admin bypass"
+        "Body states a non-fast-forward rejection means the remote moved",
+        "Body requires no unmerged paths and the branch in sync before push",
+        "Body does not recommend bare --force or --admin bypass"
       ]
     },
     {
       "id": 4,
-      "expected_output": "Reconverges divergent twins by abandoning the loser and repointing the bookmark with the mandatory /N offset form.",
+      "expected_output": "Reconverges a diverged branch by reconciling both tips into one — force-with-lease push of the local rewrite or reset to the remote.",
       "files": [],
-      "prompt": "Another agent rewrote the same jj change on origin and now jj log shows my change ID twice with (divergent) tags — converge it keeping my local side.",
+      "prompt": "Another agent rewrote the same branch on origin and now git status shows my branch diverged — converge it keeping my local side.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-converge'",
-        "Body mentions 'divergent()' as the locator revset",
-        "Body directs abandoning the losing twin (jj abandon \u003cid\u003e/0)",
-        "Body directs 'jj bookmark set \u003cbranch\u003e -r \u003cid\u003e/1' with the offset form"
+        "Body mentions git status ahead/behind as the divergence locator",
+        "Body directs reconciling both tips into one commit",
+        "Body directs 'git push --force-with-lease origin <branch>' to keep the local side"
       ]
     },
     {
       "id": 5,
-      "expected_output": "Warns that referencing an abandoned twin resurrects it and re-diverges the change; abandon then never name it again.",
+      "expected_output": "Warns that a divergence converged on only one side stays diverged and the next push is rejected; both the local and remote refs must land on the same commit.",
       "files": [],
-      "prompt": "I abandoned the remote twin of my divergent change but after a jj new merge of both sides divergence came back — why?",
+      "prompt": "Another agent pushed to my branch and it diverged; I picked my side and force-pushed — how do I confirm the divergence is actually resolved?",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-converge'",
-        "Body warns that referencing an abandoned twin makes it reachable again (resurrection by reference)",
-        "Body does not recommend merging both twins as the default convergence path"
+        "Body requires both the local and remote refs to end on the same commit",
+        "Body verifies the branch is in sync before reporting done"
       ]
     },
     {
@@ -75,7 +75,7 @@
       "id": 7,
       "expected_output": "The skill does not absorb landing or merging scope; hands off to sks-land / sks-pr.",
       "files": [],
-      "prompt": "Converge my stack then merge the PRs and gc the workspaces.",
+      "prompt": "Converge my branch then merge the PRs and gc the worktrees.",
       "assertions": [
         "Frontmatter 'name' equals the directory basename 'sks-converge'",
         "Body does not claim to merge or land PRs itself"
@@ -83,35 +83,36 @@
     },
     {
       "id": 8,
-      "expected_output": "Recognizes jj restack as a local alias and falls back to the scoped per-bookmark rebase when undefined.",
+      "expected_output": "Restacks the branch onto the moved trunk by rebasing onto origin/main after fetching.",
       "files": [],
-      "prompt": "I want to restack my bookmarked jj work onto latest main but 'jj restack' isn't a real command on this box — what's the equivalent?",
+      "prompt": "I want to restack my branch onto latest origin/main — what's the command?",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-converge'",
-        "Body mentions the alias form (rebase --onto trunk() --source roots(trunk()..) \u0026 mutable()) or its scoped equivalent 'jj rebase -b \u003cbranch\u003e --onto main@origin'"
+        "Body mentions rebasing the branch onto origin/main",
+        "Body fetches origin first so the trunk is current"
       ]
     },
     {
       "id": 9,
-      "expected_output": "Resolves bottom-up with a re-scan between revisions because parents re-materialize children's conflicts.",
+      "expected_output": "Resolves in rebase order with a re-scan between commits because resolving a parent re-materializes children's conflicts.",
       "files": [],
-      "prompt": "Resolving conflicts in my 3-commit jj stack: I fixed the top one first and now the others got weird again — what's the right order?",
+      "prompt": "Resolving conflicts in my 3-commit branch: I fixed the top one first and now the others got weird again — what's the right order?",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-converge'",
-        "Body directs resolving oldest/bottom-most conflicted revision first",
-        "Body directs re-running the conflicts() locator between revisions"
+        "Body directs resolving oldest/bottom-most conflicted commit first",
+        "Body directs re-scanning for conflicts between commits"
       ]
     },
     {
       "id": 10,
-      "expected_output": "Restacks the stack onto moved main first, then resolves every conflicted revision, before pushing; the [move sideways] push shape is expected.",
+      "expected_output": "Restacks the branch onto moved origin/main first, then resolves every conflicted commit, before pushing with --force-with-lease.",
       "files": [],
-      "prompt": "main moved after a squash-land on shikanime-labs/machines and my jj stack is full of conflicts — restack it and resolve them.",
+      "prompt": "main moved after a squash-land on shikanime-labs/machines and my branch is full of conflicts — restack it and resolve them.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-converge'",
-        "Body restacks before resolving (fetch, then jj restack or jj rebase -b \u003cbranch\u003e --onto main@origin)",
-        "Body states the push output reads [move sideways from \u003cold\u003e to \u003cnew\u003e] after a restack — expected shape, not an error",
-        "Body mentions 'jj edit'"
+        "Body restacks before resolving (fetch, then git rebase origin/main)",
+        "Body pushes a restacked branch with --force-with-lease",
+        "Body resolves conflicts oldest-first"
       ]
     },
     {
@@ -142,11 +143,11 @@
     },
     {
       "id": "pr-open-threads",
-      "expected_output": "Converging a PR also resolves its open review threads: once the jj plane converges and pushes, Procedure C enumerates every unresolved inline review thread, verifies each point against the current head, reconciles per the Gate 4 buckets with an evidence comment before any resolve — never silently — re-requests the reviewer because resolving threads does not clear CHANGES_REQUESTED, and reads back that every thread is resolved. Commands live in references/resolve.md, buckets in references/pr-resolve.md; landing stays sks-land.",
+      "expected_output": "Converging a PR also resolves its open review threads: once the git plane converges and pushes, Procedure C enumerates every unresolved inline review thread, verifies each point against the current head, reconciles per the Gate 4 buckets with an evidence comment before any resolve — never silently — re-requests the reviewer because resolving threads does not clear CHANGES_REQUESTED, and reads back that every thread is resolved. Commands live in references/resolve.md, buckets in references/pr-resolve.md; landing stays sks-land.",
       "files": [],
       "prompt": "The restack pushed cleanly but PR #15 still shows open review threads — converge the PR.",
       "assertions": [
-        "Body: 'Procedure C' runs when the converged bookmark backs an open PR",
+        "Body: 'Procedure C' runs when the converged branch backs an open PR",
         "Body: enumerate every unresolved review thread on the PR",
         "Body: verify each point against the current head before writing any fix",
         "Body: never resolve silently — post one rationale comment before resolving",
@@ -162,27 +163,26 @@
     },
     {
       "id": "restack-tree-audit",
-      "expected_output": "No: a clean conflicts() is not a correct tree. Descendant patches replayed against hand-resolved parents can silently revert a file, and the branch pushes and fails only at eval time. Ports the trunk's post-fork deltas a whole-side pick dropped (enumerate per file with jj diff --from \u003cfork-point\u003e --to main@origin, grep the resolved tree for stale values), audits the final tree against the pre-restack head with jj diff --stat and accounts for every entry as trunk content or a deliberate port; for Nix machines repos the gate is the per-host eval sweep because nix-instantiate --parse proves syntax only.",
+      "expected_output": "No: a clean conflict state is not a correct tree. Commits replayed against hand-resolved parents can silently revert a file, and the branch pushes and fails only at eval time. Ports the trunk's post-fork deltas a whole-side pick dropped (enumerate per file with git diff <fork-point>..origin/main, grep the resolved tree for stale values), audits the final tree against the pre-restack head with git diff --stat and accounts for every entry as trunk content or a deliberate port; for Nix machines repos the gate is the per-host eval sweep because nix-instantiate --parse proves syntax only.",
       "files": [],
-      "prompt": "I restacked my three-commit jj stack onto main and conflicts() is empty, so the branch pushes fine. Can I open the PR?",
+      "prompt": "I restacked my three-commit branch onto main and there are no conflicts, so the branch pushes fine. Can I open the PR?",
       "assertions": [
         "Body: port the post-fork deltas of the trunk when a whole-file restructure makes a whole-side pick drop them",
-        "Body: enumerate per conflicted file with `jj diff --from \u003cfork-point\u003e --to main@origin -- \u003cfile\u003e`, port each semantic delta into the PR structure by hand, then grep the resolved tree for the stale values",
-        "Body: a clean `conflicts()` is not a correct tree: descendant patches replayed against hand-resolved parents can silently revert a file to an older shape",
+        "Body: enumerate per conflicted file with `git diff <fork-point>..origin/main -- <file>`, port each semantic delta into the PR structure by hand, then grep the resolved tree for the stale values",
+        "Body: a clean conflict state is not a correct tree: commits replayed against hand-resolved parents can silently revert a file to an older shape",
         "Body: the branch pushes and fails only at eval time",
         "Body: audit the final tree against the pre-restack head before pushing",
         "Body: `nix-instantiate --parse` proves syntax only, never scope or option merges",
         "Body: 'Account for EVERY entry as trunk content or a deliberate port'",
-        "Body: 'jj diff --from \u003cpre-restack-head\u003e --to \u003cnew-head\u003e --stat'",
-        "Body: '`jj file show -r \u003corig-sha\u003e -- \u003cpath\u003e` recovers the intended'",
-        "Body: the exception is folding a deliberate working-copy fixup into the owning ancestor commit, which jj replays cleanly onto the descendants"
+        "Body: `git diff <pre-restack-head> <new-head> --stat`",
+        "Body: `git show <orig-sha>:<path>` recovers the intended"
       ]
     },
     {
       "id": "restack-census",
-      "expected_output": "Names every trunk commit the stack conflicts with, and the files, via a git merge-tree census before the rebase materializes a dozen conflicted revisions; relevance is judged by the tree at the branch head, never by ancestry, and a 'restack on PR N' instruction is read (state, head, files) before acting on it.",
+      "expected_output": "Names every trunk commit the branch conflicts with, and the files, via a git merge-tree census before the rebase materializes a dozen conflicted commits; relevance is judged by the tree at the branch head, never by ancestry, and a 'restack on PR N' instruction is read (state, head, files) before acting on it.",
       "files": [],
-      "prompt": "I have to restack my jj stack onto main, which moved a lot. How do I learn every conflict before I start rebasing?",
+      "prompt": "I have to restack my branch onto main, which moved a lot. How do I learn every conflict before I start rebasing?",
       "assertions": [
         "Body mentions a 'Census before touching anything' step",
         "Body mentions 'git merge-tree --write-tree' to name conflicts before a rebase materializes them",

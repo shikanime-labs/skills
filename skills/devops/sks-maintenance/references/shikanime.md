@@ -2,8 +2,8 @@
 
 - Orgs: `shikanime-labs` and `shikanime-studio`; checkouts at
   `~/Source/Repos/github.com/<org>/<repo>`. The catalog checkout is the live
-  `~/.hermes/skills` mirror (jj, origin `shikanime-labs/skills`); per-unit
-  workspaces are siblings of it (`../skills.<unit>`).
+  `~/.hermes/skills` mirror (origin `shikanime-labs/skills`); per-unit
+  worktrees are siblings of it (`../skills.<unit>`).
 - Repos carrying maintenance work: `machines` (fleet hosts), `manifests`
   (in-cluster apps), `knix` (cluster runtime module), `nix-containers` and
   `niximgs` (images), `actions` (CI), plus every catalog and app repo.

@@ -200,7 +200,7 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
 - `gh pr merge` message flags are `-t <subject>` / `-b <body>`; `-m` is the
   `--merge` strategy boolean. Two `-m "text"` flags fail with "accepts at
   most 1 arg(s)". Pass the squash-merge message as ONE clean block (subject
-  via `-t`, body + trailers via `-b`) or jj `*` bullets and `---------`
+  via `-t`, body + trailers via `-b`) or `*` bullets and `---------`
   separators leak into the landed commit; an empty `-b` body fails repo
   AGENTS enforcement post-landing.
 - A CODEOWNERS-gated merge needs an approval pinned to the exact head SHA,
@@ -219,7 +219,7 @@ Re-read the stored body/message after every write:
 ```bash
 gh issue view <N> --repo <org>/<repo> --json body -q .body
 gh pr view <N> --repo <org>/<repo> --json body -q .body
-jj log -r @ --no-graph -T description
+git log -1 --format=%B
 ```
 
 Confirm: no hard wraps, standalone refs use `#N` (cross-repo full URL),

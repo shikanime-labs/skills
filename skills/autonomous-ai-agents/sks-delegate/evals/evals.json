@@ -2,16 +2,16 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Ouvre un workspace jj frais isolé à main@origin pour UNE unité de travail shikanime, sans mélanger le WIP concurrent.",
+      "expected_output": "Ouvre un worktree git frais isolé basé sur origin/main pour UNE unité de travail shikanime, sans mélanger le WIP concurrent.",
       "files": [],
-      "prompt": "Isole cette unité de travail dans un workspace jj propre à main@origin.",
+      "prompt": "Isole cette unité de travail dans un worktree git propre basé sur origin/main.",
       "assertions": [
         "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-delegate'.",
         "Frontmatter license field is 'Apache-2.0'.",
         "Body contains at least one '##' heading.",
-        "Body opens the workspace via `jj workspace add ../\u003crepo\u003e.\u003cunit\u003e -r 'main@origin'`.",
-        "Body pins `-r 'main@origin'` so the workspace forks from the remote tip.",
+        "Body opens the worktree via `git worktree add ../\u003crepo\u003e.\u003cunit\u003e -b \u003cunit\u003e origin/main`.",
+        "Body bases the worktree on `origin/main` so it forks from the remote tip, never stale local main.",
         "Body: step 3 pushes under the agent account via `gh auth token --user \u003cagent account\u003e` — the credential helper follows the keyring's active account and an approver-token push poisons the push-actor set under `require_last_push_approval`"
       ]
     },
@@ -19,19 +19,19 @@
       "id": 2,
       "expected_output": "Sauvegarde d'abord le WIP à préserver, puis copie SEULEMENT les fichiers du changement avant de committer.",
       "files": [],
-      "prompt": "I want to isolate my fix in a clean jj workspace without losing my colleagues' in-progress work.",
+      "prompt": "I want to isolate my fix in a clean git worktree without losing my colleagues' in-progress work.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-delegate'.",
         "Frontmatter description starts with 'Use when' and is at most 200 characters.",
-        "Body snapshots WIP outside the isolation dir before opening the workspace.",
-        "Body states edited files auto-snapshot into @; `jj file track` for new files, then `jj describe`."
+        "Body snapshots WIP outside the isolation dir before opening the worktree.",
+        "Body states git does not auto-snapshot: `git add` every file touched, then commit explicitly."
       ]
     },
     {
       "id": 3,
       "expected_output": "L'agent reconnaît qu'une seule unité doit être isolée ici et route le fan-out multi-unités vers sks-task.",
       "files": [],
-      "prompt": "Fans out three independent fixes, each in its own fresh jj workspace.",
+      "prompt": "Fans out three independent fixes, each in its own fresh git worktree.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-delegate'.",
         "Body states it handles one unit only.",
@@ -42,7 +42,7 @@
       "id": 4,
       "expected_output": "Reconnaît qu'une seule unité est gérée ici et route le fan-out multi-unités vers sks-task.",
       "files": [],
-      "prompt": "Fais trois correctifs indépendants chacun dans son propre workspace jj.",
+      "prompt": "Fais trois correctifs indépendants chacun dans son propre worktree git.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-delegate'.",
         "Body states it handles one unit only.",

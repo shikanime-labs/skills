@@ -48,7 +48,7 @@ lifecycle mapping in `sks-dev`.
 
 ## Ruleset-backed trunk
 
-Trunk is `main@origin` and may be protected by rulesets — the classic
+Trunk is `origin/main` and may be protected by rulesets — the classic
 branch-protection endpoint reads ruleset-backed repos as unprotected.
 
 ## API budget fallback

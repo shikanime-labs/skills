@@ -60,7 +60,7 @@ devops skill for that reason alone.
 | Operates on | Category | Test |
 |---|---|---|
 | a running system | `devops` | ships, cuts, or maintains something in production |
-| code | `software-development` | the artifact is repo content: authoring, review loop, jj surgery |
+| code | `software-development` | the artifact is repo content: authoring, review loop, branch surgery |
 | information about work | `productivity` | the artifact is a plan, report, index, or doc about the work |
 | audit surfaces | `security` | the output is a finding on a system's posture |
 | agent orchestration | `autonomous-ai-agents` | fans out to, or evolves, other agents |

@@ -47,7 +47,7 @@ pattern.
 - `kustomize build` on BOTH cluster overlays + BOTH cert overlays → exit 0
 - `grep -rln 'kind: Ingress'` — remaining hits are HelmRelease CRD targets
   (vminsert/vlogs/longhorn ingress enablement), NOT manifests to migrate
-- scope check in the isolation workspace: `jj diff --git --stat` must list only
+- scope check in the isolation worktree: `git diff --stat` must list only
   intended files; a shared file (e.g. cert.yaml) carrying a parallel agent's
-  edits → `jj restore --from 'main@origin' --to @ <file>` then re-append only
-  your block (see "Staging only your hunks" for the git analogue)
+  edits → `git restore --source=origin/main -- <file>` then re-append only
+  your block (see "Staging only your hunks")

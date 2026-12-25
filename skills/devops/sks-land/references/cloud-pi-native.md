@@ -6,7 +6,7 @@ console; base `main`).
 - **Gate 5 flips vs the shikanime default**: in cloud-pi-native repos the
   commit IS conventional (`fix:` / `feat:` / `chore:` … prefix required) and
   the PR title/body are **French**, with `Refs: <#N>` present. Correct a
-  deviation before merge (amend `jj describe` + push) or in a follow-up —
+  deviation before merge (amend `git commit --amend` + push) or in a follow-up —
   never merge with a missing prefix or a divergent title.
 - Quality Gate CI: SonarQube must show 0 new issues / Quality Gate passed,
   visible via `gh pr checks`.
@@ -57,9 +57,8 @@ console; base `main`).
   green (`mergedAt` lags the green run).
 - The queue merge auto-deletes the head branch and auto-retargets a
   stacked child's base to `main`, but the child still descends from the
-  pre-rebase SHA: rebase it onto the new `main` (`jj rebase -r <commit>
-  -d main`, `jj bookmark set <branch> -r <rebased>`, push) and expect
-  its CI to restart from zero.
+  pre-rebase SHA: rebase it onto the new `main` (`git rebase main` on the
+  branch, then push) and expect its CI to restart from zero.
 - The yorha-operator approval must be posted under the operator identity
   itself: switching through yorha-automata hits "Review can not approve
   your own pull request" (author-identity refusal). After any batch that

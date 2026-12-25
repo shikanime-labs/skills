@@ -230,7 +230,7 @@ named with its reason.
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
 - `sks-dev` — the one-repo loop this scales out.
-- `sks-delegate` — isolation workspace for the change itself.
+- `sks-delegate` — isolation worktree for the change itself.
 - `sks-commit` — commit envelope the batch commits must carry.
 - `sks-pr`, `sks-issue` — per-repo PR and issue sides.
 - `sks-gist` — host a shared helper script at a stable URL when the batch

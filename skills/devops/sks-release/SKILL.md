@@ -53,7 +53,7 @@ harness in use.
 ### 1. Gate: green main at the remote tip
 
 ```bash
-jj git fetch
+git fetch origin
 ```
 
 Then read the remote tip: zero open PRs (or every one accounted for) and
@@ -79,7 +79,7 @@ the last tag. Bump both to the new version, land via the normal loop
 manifests already read the new version — tagging first ships a release whose
 install metadata disagrees with its tag.
 
-### 4. Tag signed, push via plain git from the main checkout
+### 4. Tag signed, push via git from the main checkout
 
 ```bash
 cd <main checkout> && git pull --ff-only
@@ -87,10 +87,8 @@ git tag -s vX.Y.Z -m "Release vX.Y.Z"
 git push origin vX.Y.Z
 ```
 
-jj trips `pre_receive` on signed annotated tags (a repo-level convention —
-see `references/shikanime.md` when operating in the shikanime org) — plain
-git from the main checkout, never jj and never the isolation
-workspace, which has no git remote.
+Signed annotated tags are the org convention — see
+`references/shikanime.md` when operating in the shikanime org.
 
 ### 5. Publish the release with notes from the range
 
@@ -139,7 +137,7 @@ restates its provisioning plane.
 ## RC pre-release
 
 Main ahead of the last tag but validation unproven — cut `vX.Y.Z-rc.N`:
-sign and push the tag with the plain-git commands of step 4, then publish
+sign and push the tag with the git commands of step 4, then publish
 it as a pre-release (the create command: `references/github.md`).
 
 The pre-release flag is not optional: without it the RC hijacks Latest.
@@ -154,13 +152,11 @@ one.
   gate.
 - **Tag before the version bump lands.** The release then advertises the
   previous version in its own manifests. Order is bump → land → tag.
-- **jj refuses the signed tag push** with `pre_receive` — recover by pushing
-  the same tag object from the main checkout with plain git.
 - **An RC published without the pre-release flag becomes Latest** and
   every `skills.sh`/installer consumer pins it. Same failure editing a published
   RC's tag — delete the release object first, never move a pushed tag.
-- **Notes from a stale fetch** miss the last landed commits — `jj git fetch`
-  (or `git pull`) in step 1 is what makes the range honest.
+- **Notes from a stale fetch** miss the last landed commits — the
+  `git fetch origin` in step 1 is what makes the range honest.
 
 ## Verification
 

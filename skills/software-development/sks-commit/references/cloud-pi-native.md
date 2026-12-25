@@ -11,11 +11,10 @@ Load when committing in the cloud-pi-native/console repository.
   commits. Do NOT add other trailers (`Signed-off-by`, DCO) unless asked —
   console needs no DCO. Existing `Signed-off-by` + `Change-Id` footers from
   prior history are kept, not stripped.
-- The repo is jj-backed: never `git commit`; use `jj describe` / `jj new`.
-  `jj` signs new commits automatically (`signing.behavior = own`). To
-  re-author as another user: `jj new <base> && jj restore --from <old> &&
-  jj describe -m "..."` or `jj commit --config user.name=... --config
-  user.email=...` — never falsify `Signed-off-by` to a different person.
+- The repo is git-backed: commit with `git commit`. To re-author as
+  another user: `git commit --author="Name <email>"` or
+  `git -c user.name=... -c user.email=... commit` — never falsify
+  `Signed-off-by` to a different person.
 
 ## Enforced commitlint config (when the repo enforces it)
 
@@ -36,13 +35,13 @@ Load when committing in the cloud-pi-native/console repository.
 
 ```bash
 # short (no body) — keep the trailing blank line in the heredoc
-jj commit -m "$(cat <<'EOF'
+git commit -m "$(cat <<'EOF'
 fix: prevent null group lookup in Keycloak sync
 
 EOF
 )"
 # with body
-jj commit -m "$(cat <<'EOF'
+git commit -m "$(cat <<'EOF'
 feat(plugins): add vault secret rotation
 
 Supports monthly rotation via the hook post step.
@@ -64,6 +63,6 @@ EOF
 - Non-conventional type (`update`, `wip`) → commitlint rejects.
 - Trailing period / uppercase / non-imperative subject → `feat: Added X`
   wrong; use `feat: add X`.
-- Squash hygiene: never let jj `*` / `---------` artifacts or duplicate
+- Squash hygiene: never let `*` / `---------` artifacts or duplicate
   trailers leak — one subject + the trailers the repo wants.
 - `main` is protected: commit on a feature/`hotfix/*` branch, never `main`.

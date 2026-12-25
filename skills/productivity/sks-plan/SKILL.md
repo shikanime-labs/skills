@@ -42,7 +42,7 @@ what, why of the solution) > `sks-dev` (local mechanics) > `sks-commit`
 organized. Every artifact this plan emits is written by the skill that
 owns its plane; the loop that consumes the result is `sks-iterate`. The
 work board is the plan's live execution state — the dispatcher claims
-`ready` cards and spawns the assigned profile in an isolated workspace —
+`ready` cards and spawns the assigned profile in an isolated worktree —
 so the plan document stays the contract and the board is the state the
 dispatcher drives.
 

@@ -1,54 +1,42 @@
 # Toolchain pitfalls
 
-jj, `gh` and shell rules that bite mid-unit. `SKILL.md` keeps only the
-loop; read this file when a jj/gh command misbehaves mid-loop, and before
+git, `gh` and shell rules that bite mid-unit. `SKILL.md` keeps only the
+loop; read this file when a git/gh command misbehaves mid-loop, and before
 the first branch or push of a unit.
 
-- [jj](#jj)
+- [git](#git)
 - [gh](#gh)
 - [gh: project board API](#gh-project-board-api)
 - [Shell](#shell)
 
-## jj
+## git
 
-- **A jj workspace that reports `The working copy is stale` after a
-  sibling's rebase bumped the operation log is not yours to refresh.**
-  `jj workspace update-stale` there rewrites a checkout another session
+- **A worktree that fell behind after a sibling's rebase is not yours to
+  refresh.** `git reset --hard` there rewrites a checkout another session
   may be mid-push on.
 
-  - Create the unit's workspace from a checkout that reads fresh instead.
-  - Prove parentage from the revset: `jj log -r @-` prints the main tip;
-    compare on a fixed prefix, the same width both sides.
+  - Create the unit's worktree from a checkout that reads fresh instead.
+  - Prove parentage: `git log -1 origin/main` prints the main tip; compare
+    on a fixed prefix, the same width both sides.
   - Leave the stale one for its owner.
 
-- **`jj new --no-edit` leaves `@` on the parent.** After any `--no-edit`,
-  read `@` before reading a file, and `jj edit <child>` before patching.
-  Never wrap jj in `cmd || true`: it hides the exit code and turns a
-  refused push into a silent one.
+- **A new branch off main needs its proofs before the first edit.**
 
-- **After `jj commit` + a trailing `jj new`, the landed change is `@-`,
-  not `@`.** A bookmark set to `@` pins the empty child, so `jj git push
-  -b <name>` ships the main tip and `gh pr create` refuses with "No
-  commits between main and <branch>". Set the bookmark to the change's
-  commit id (or `-r @-` when a fresh empty `@` follows it) and re-read
-  `jj log -r <bookmark>` before pushing.
-
-- **A new branch off main needs three proofs before the first edit.**
-
-  - `git fetch` updates git refs, not jj's view: run `jj git fetch
-    --remote origin --branch main` and use `main`.
-  - `jj new <rev>` creates a CHILD of `<rev>`.
-  - `jj log -r '@-'` must print the main tip (compare on one fixed
+  - `git fetch origin` updates `origin/main`; branch from it, not from a
+    stale local `main`.
+  - `git checkout -b <branch> origin/main` starts the branch at
+    `origin/main`.
+  - `git log -1 origin/main` must print the main tip (compare on one fixed
     prefix width).
-  - `@ & ::<other-open-branch-tip>` must be empty.
-  - Create the bookmark only after the last two pass.
+  - `git log origin/main..HEAD` must be empty, so the branch carries no
+    stray commits.
 
 - **A `BEHIND` PR whose CI fails only on the merge takes a merge commit,
-  not a rebase.** Reproduce locally with `jj new <branch-tip> <main-tip>`
-  (both parents positional) and run the suite on that tree; then fix as a
-  child of the branch tip and push fast-forward.
+  not a rebase.** Reproduce locally with `git merge origin/main` on the
+  branch and run the suite on that tree; then fix on the branch and push
+  fast-forward.
 
-- **A branch head that moved with no local `jj op log` entry has another
+- **A branch head that moved with no local `git reflog` entry has another
   writer; find it before touching the branch.** Enumerate the candidates:
   cron jobs (`~/.hermes/cron/jobs.json`, plus the `mtime` of each
   `~/.hermes/cron/output/<job_id>/`), running cards on every kanban
@@ -138,9 +126,9 @@ Traps in hand-written `gh api graphql` board reads and writes. Prefer
   ways that each cost a round trip:
 
   - double quotes inside `python3 -c` f-strings;
-  - a `$(…)` whose inner command carries a quoted revset;
-  - a jj template with an unquoted `()` (a real bash syntax error, not
-    a wrapper quirk).
+  - a `$(…)` whose inner command carries a quoted revision range;
+  - a git format template with an unquoted `()` (a real bash syntax error,
+    not a wrapper quirk).
 
   A `.py` or `.sh` in scratch runs first time; `read_file`-verify the
   template strings are single-quoted.

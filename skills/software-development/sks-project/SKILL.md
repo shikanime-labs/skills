@@ -39,7 +39,7 @@ live item before acting.
 
 The board is the tactical surface where the works of teams are organized;
 strategy is `sks-plan`'s plane. Before any
-`jj workspace add`, read the Status column of the board your work belongs
+`git worktree add`, read the Status column of the board your work belongs
 to, pass the admission gate, and take the next card from the rightmost
 active column. Re-scoping or a new priority signal updates the card
 immediately — the board reflects reality before other work proceeds.
@@ -54,7 +54,7 @@ whole board, or when backfilling an owner's existing boards to the template
 Two boards, two audiences. The GitHub Projects board is the org-facing
 reporting view — humans read Status there. The harness work board is the
 agent-facing execution state: the dispatcher claims `ready` cards and spawns
-the assigned profile in an isolated workspace. The GitHub issue is the
+the assigned profile in an isolated worktree. The GitHub issue is the
 external contract, the PR is the artifact, and card metadata carries the
 evidence. One card per unit of work: the card references the issue, never
 restates it.
@@ -99,7 +99,7 @@ an unrelated board.
 ## Admission gate
 
 An agent may refuse a card. Work piled past a limit blocks other people's
-work, so the refusal protects them. Before any pull, a new workspace, or a
+work, so the refusal protects them. Before any pull, a new worktree, or a
 claim on either board, count the cards in the board's active columns, `In
 progress` and `In review`, and the agent's board cards that are `running`
 or `review`. At or above the limit on either board the pull is refused: the
@@ -132,9 +132,9 @@ signal, reset on reversal:
 | Card   | Phase        | Signal that fires the move                     |
 | ------ | ------------ | ---------------------------------------------- |
 | Issue  | ready        | triage complete (labels, milestone, board)     |
-| Issue  | active       | isolation workspace created for its fix        |
+| Issue  | active       | isolation worktree created for its fix        |
 | Issue  | done         | issue closed deliberately, ledger N of N       |
-| PR     | active       | PR opened from the isolation workspace         |
+| PR     | active       | PR opened from the isolation worktree          |
 | PR     | review       | review requested (approver assigned)           |
 | PR     | done         | PR merged (squash landed on `main`)            |
 | Either | parked       | explicit rationale required                    |

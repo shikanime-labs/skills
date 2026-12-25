@@ -33,13 +33,13 @@
     },
     {
       "id": 3,
-      "expected_output": "Out of scope: gh auth switch changes gh's active account only and does not touch git or jj commit identity; the skill declines that part and points at VCS config.",
+      "expected_output": "Out of scope: gh auth switch changes gh's active account only and does not touch git commit identity; the skill declines that part and points at VCS config.",
       "files": [],
       "prompt": "Switch us over and set the git commit author to the agent account for this repo.",
       "assertions": [
         "Frontmatter 'name' equals the directory basename 'sks-sudo'",
         "license field is 'Apache-2.0'",
-        "references/github.md: Body states gh auth switch does not change git or jj commit identity"
+        "references/github.md: Body states gh auth switch does not change git commit identity"
       ]
     }
   ],

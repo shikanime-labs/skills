@@ -238,9 +238,9 @@ is parked on the org owner, not on the loop.
 
 3. Run. The unit itself is `sks-dev`'s lifecycle, end to end — this
    skill never re-derives it. Milestone-scoped units: `sks-milestone`.
-   The jj, `gh` and shell rules that bite mid-unit (stale workspaces,
+   The git, `gh` and shell rules that bite mid-unit (stale worktrees,
    branch proofs, masked writes, `gh` field and list quirks, CI state
-   reads) live in `references/toolchain-pitfalls.md`. Read it when a jj/gh
+   reads) live in `references/toolchain-pitfalls.md`. Read it when a git/gh
    command misbehaves mid-loop, and before the first branch or push of a
    unit.
 
@@ -305,7 +305,7 @@ gracefully and keep pulling from the `sks-project` board.
   its comment history is the ledger read before the ladder. A card stays
   in `todo` until every parent reaches `done`, then auto-promotes to
   `ready`; the gateway dispatcher claims ready cards and spawns the
-  assigned profile in an isolated workspace. Inter-unit dependencies are
+  assigned profile in an isolated worktree. Inter-unit dependencies are
   parent/child edges. Read
   `sks-harness` for the list/show/link primitives of the
   harness in use.
@@ -340,7 +340,7 @@ Loop discipline: one status block per iteration, not per phase; a stop
 that is really a question — ask once with the evidence and the card it
 holds, then wait; never re-derive the lifecycle, `sks-dev` owns it. A
 go-ahead on a gate binds to the option you recommended, not the cheapest
-one. A jj or `gh` command that misbehaves mid-loop: read
+one. A git or `gh` command that misbehaves mid-loop: read
 `references/toolchain-pitfalls.md` before improvising around it.
 
 Board, gate, and ledger failure modes — stale cards, parked gates,
@@ -387,12 +387,12 @@ for the harness in use carries it).
 
 Resources one loop iteration creates, and their removal.
 
-### Unit workspaces
+### Unit worktrees
 
-Units run through `sks-delegate` or `sks-task` fan-out workspaces.
-When a unit lands or is abandoned, remove its workspace per
-that skill's cleanup (`jj workspace forget` plus `rm -rf` of
-the directory). A leftover workspace from a finished unit is
+Units run through `sks-delegate` or `sks-task` fan-out worktrees.
+When a unit lands or is abandoned, remove its worktree per
+that skill's cleanup (`git worktree remove` plus `git branch -D`
+of the branch). A leftover worktree from a finished unit is
 garbage, whatever its name suggests.
 
 ### Scratch files and checkouts

@@ -134,7 +134,7 @@ exactly this).
 ## Verification
 
 ```bash
-gh pr list --state open   # no protected bookmark forgotten,
+gh pr list --state open   # no protected branch deleted,
                           # canonical working copy untouched
 gh api repos/<repo>/branches --paginate --jq '.[].name'
                           # deleted branches absent

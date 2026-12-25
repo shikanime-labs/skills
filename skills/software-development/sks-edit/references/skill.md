@@ -160,8 +160,8 @@ Every `references/*.md` in the catalog obeys:
    correction ("this flag was wrong", "wait for X before Y"). Those
    corrections become the `## Pitfalls` section.
 
-2. **Isolate.** Open a fresh workspace per `sks-delegate`, pinned to
-   `main@origin`; never author in a dirty checkout.
+2. **Isolate.** Open a fresh git worktree per `sks-delegate`, based on
+   `origin/main`; never author in a dirty checkout.
 
 3. **Write `SKILL.md`.**
    - Section order: `## When to Use`, `## Procedure` (numbered, each step
@@ -179,7 +179,7 @@ Every `references/*.md` in the catalog obeys:
      sibling heading; a restated title adds noise and MD024 duplicates.
    - The body H1 is a Title Case noun phrase of at most three words, with no
      punctuation, no em dash and no repeat of the slug: `# Issue Creation`,
-     `# jj Restack`, `# Fused Authoring`. Qualifiers the body already carries
+     `# Branch Surgery`, `# Fused Authoring`. Qualifiers the body already carries
      stay out of the H1.
    - Reference files follow the same H1 rule: a Title Case phrase naming the
      content, never `slug — description`; a per-surface target file is named

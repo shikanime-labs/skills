@@ -39,7 +39,7 @@ Account inventory and the default identity live in
   identity while the operator identity is active — or the reverse.
 - A workflow skill instructs an identity switch, e.g. `sks-land` Gate 3.
 
-Not for git/jj commit identity — the account switch does not touch
+Not for git commit identity — the account switch does not touch
 `user.email` or signing config. Token-only reads take the identity's token
 without switching — the command lives in `references/github.md`.
 

@@ -61,7 +61,7 @@
       },
       {
         "name": "sks-converge",
-        "description": "Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing.",
+        "description": "Use when a branch needs restacking onto moved origin/main, merge conflicts or a diverged branch block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing.",
         "path": "skills/software-development/sks-converge"
       },
       {
@@ -71,7 +71,7 @@
       },
       {
         "name": "sks-delegate",
-        "description": "Use when isolating one unit of work in a fresh jj workspace — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and bookmarks/pushes stay scoped.",
+        "description": "Use when isolating one unit of work in a fresh git worktree — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and branches/pushes stay scoped.",
         "path": "skills/autonomous-ai-agents/sks-delegate"
       },
       {
@@ -81,7 +81,7 @@
       },
       {
         "name": "sks-dev",
-        "description": "Use when running the local dev loop in a target org's repos: branching in a fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via a plain PR merge or direct push.",
+        "description": "Use when running the local dev loop in a target org's repos: branching in a fresh git worktree, push-to-origin, branch tracking, and landing via a plain PR merge or direct push.",
         "path": "skills/software-development/sks-dev"
       },
       {
@@ -111,7 +111,7 @@
       },
       {
         "name": "sks-gc",
-        "description": "Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, stale merged branches, and branch-cleanup cron on automata.",
+        "description": "Use when reclaiming resources leaked by agent workflows: dangling git branches, skill-created worktrees, leftover working-copy dirs, stale merged branches, and branch-cleanup cron on automata.",
         "path": "skills/autonomous-ai-agents/sks-gc"
       },
       {
@@ -221,7 +221,7 @@
       },
       {
         "name": "sks-split",
-        "description": "Use when one commit or in-flight stack (jj or plain git) has grown multiple responsibilities and must be split into parallel sibling units or a parent/child stack, per unit pair by dependency.",
+        "description": "Use when one commit or in-flight stack has grown multiple responsibilities and must be split into parallel sibling units or a parent/child stack, per unit pair by dependency.",
         "path": "skills/software-development/sks-split"
       },
       {

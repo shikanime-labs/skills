@@ -79,7 +79,7 @@ ledger toolset of the harness in use.
    size of the change. Take the top of the backlog.
 3. Pick the action per the Decide mapping; open the issue
    (`sks-issue`) unless one exists.
-4. Execute through the delegated skill in a fresh jj workspace
+4. Execute through the delegated skill in a fresh git worktree
    (`sks-delegate`); fan out only when targets are provably independent.
 5. Record fitness — measure before/after (line/token counts of the
    changed skill, eval pass rate, failure recurrence) and post the numbers as

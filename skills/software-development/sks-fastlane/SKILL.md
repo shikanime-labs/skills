@@ -126,8 +126,8 @@ PR to `sks-land` and say which criterion failed.
    `references/github.md`.
 
 6. Close out. Verify the PR reads merged (the read-back lives in
-   `references/github.md`); delete the landing bookmark and drop the
-   workspace per `sks-land` post-merge steps 6–7. If an issue is linked,
+   `references/github.md`); delete the landing branch and remove the
+   worktree per `sks-land` post-merge steps 6–7. If an issue is linked,
    leave it open for the user's acceptance — fastlane never auto-closes
    a ledger.
 
@@ -164,7 +164,7 @@ in `references/github.md`.
 - `sks-triage` — assigns the `risk:*` label this gate consumes.
 - `sks-pr` — ship the PR fastlane then merges.
 - `sks-commit` — conventions kept under fastlane.
-- `sks-delegate` — isolation workspace for the change itself.
+- `sks-delegate` — isolation worktree for the change itself.
 
 ## Execution ledger
 

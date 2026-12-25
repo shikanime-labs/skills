@@ -30,8 +30,8 @@
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body mentions 'jj bisect' or 'git bisect'",
-        "Body references the introducing change via 'jj log -p -S' to watch a symbol evolve"
+        "Body mentions 'git bisect'",
+        "Body references the introducing change via 'git log -p -S' to watch a symbol evolve"
       ]
     },
     {

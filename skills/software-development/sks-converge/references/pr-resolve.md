@@ -6,10 +6,10 @@ the linked issue DoD ledger, converge red required checks, reconcile
 conflicts before merge. **Never lands the PR** — landing is `sks-land`.
 
 Division of labor: this reference owns the GitHub plane detail (threads,
-ledger, CI, approvals); the parent `SKILL.md` owns the jj plane (restack,
-conflicted revisions, divergent twins) and drives this plane from its
+ledger, CI, approvals); the parent `SKILL.md` owns the git plane (restack,
+merge conflicts, diverged branches) and drives this plane from its
 Procedure C. Gate 1 routes between them, and the merge-queue pre-check
-runs from the parent's isolated workspace.
+runs from the parent's isolated worktree.
 
 - Thread/CI GraphQL mechanics: `resolve.md`.
 - CodeRabbit evaluation rules: `coderabbit.md`.
@@ -99,8 +99,8 @@ from submitted reviews, not thread state. Org approver and command live in
     A second identical failure is a real fault, not a flake — trace it.
 
   - **Code-caused** (the failure names your diff) → fix at the root cause
-    in the PR workspace, `jj describe -m "<same subject>"` (re-signs,
-    re-points the bookmark), re-push, re-review the new head.
+    in the PR worktree, fold the fix in with `git commit --amend -S`
+    (re-signs), re-push with `--force-with-lease`, re-review the new head.
     **`gh pr checks` verdicts apply to the merge commit, not your branch
     head** — compare the run's `headSha` against the PR's
     `merge_commit_sha` before reading a failure as branch-caused: a
@@ -111,9 +111,9 @@ from submitted reviews, not thread state. Org approver and command live in
     local-only green. A lint check
     failing on commit metadata (e.g. commitlint `body-max-line-length`
     after enforcement recently landed on `main`) is code-caused history,
-    not flake or infra: rewrap the offending commit bodies (`jj describe`
-    re-signs and re-points the bookmark, or `git commit --amend`/rebase
-    per body), re-push, re-query checks. No re-run helps; find the
+    not flake or infra: rewrap the offending commit bodies (`git commit
+    --amend` or `git rebase -i` per body, re-signing with `-S`), re-push,
+    re-query checks. No re-run helps; find the
     offenders first with:
 
     ```bash
@@ -203,12 +203,12 @@ threads gate via `isResolved`.
 
 For PRs whose landing triggers heavyweight e2e validation (wide impact:
 schema, auth flows, syncs, critical product paths), run the org's merge-queue
-workflow manually in the current jj workspace as a pre-check — not a real
+workflow manually in the current git worktree as a pre-check — not a real
 merge, but e2e validation driven on the branch:
 
-1. Work in the PR's jj workspace (no shared workspace).
+1. Work in the PR's own worktree (not a shared checkout).
 2. Scope: consumers of the touched API (cross-imports) → run the queue from
-   the workspace carrying the root commit; isolated PR → its own workspace.
+   the worktree carrying the root commit; isolated PR → its own worktree.
 3. Run the queue manually (dry-run / branch validation, no fast-forward):
    - PASS → annotate "e2e validated (manual merge queue)" and continue.
    - FAIL → block the landing, report the failure + logs; do not check boxes
@@ -263,10 +263,9 @@ Then stop — merging is `sks-land`'s job.
   diff, then rewrite the body to match it and say so in the reply.
 - Amend then verify the COMMIT TREE, not the working copy — `git show
   <sha>:<file> | grep` the exact fix lines and re-read the remote head
-  sha after every push. A workspace snapshot layer (jj auto-snapshot on
-  each command, stale caches) can silently drop uncommitted file edits,
-  and force-pushes shipping a stale tree have shipped before: the tree
-  read-back is the only evidence.
+  sha after every push. Unstaged working-copy edits are not in the
+  commit, and force-pushes shipping a stale tree have shipped before:
+  the tree read-back is the only evidence.
 - Scope-of-work corrections pull PRs back to their stated scope — when a
   review thread says a feature belongs in another PR, revert the whole
   hunk chain (component changes AND the utils they import) to the base
@@ -275,7 +274,7 @@ Then stop — merging is `sks-land`'s job.
   working-copy edit is not in the commit, and the push ships the stale
   tree.
 - Reading `FETCH_HEAD:<path>` after fetching several branches in one
-  workspace — FETCH_HEAD is the LAST fetched ref, silently a different
+  worktree — FETCH_HEAD is the LAST fetched ref, silently a different
   tree. Verify `git rev-parse FETCH_HEAD` matches the expected PR head
   before any tree read, or pin each PR to a local branch and read through
   that ref.
@@ -299,6 +298,6 @@ gh pr checks "$N" --repo "$R"   # exit 0 — required checks green on the head
 
 ## See also
 
-- `sks-converge` — the parent skill: jj restack/conflict/divergence
+- `sks-converge` — the parent skill: git restack/conflict/divergence
   loop that Gate 1 routes through.
 - `sks-investigate` — root-cause research before any fix.

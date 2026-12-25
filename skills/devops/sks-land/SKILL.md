@@ -283,34 +283,33 @@ route.
    `sks-project`.
 
 5. Rebase downstream: rebase PRs on top of the merged branch onto the
-   new `main` (`jj rebase -d main`).
+   new `main` (`git rebase origin/main`).
 
 6. Sync the wiki when the org's docs doctrine says the change has a
    wiki surface (canonical-docs home, VERIFIED-skip rule, the lying
    REST API: `references/shikanime.md`; mechanical steps:
    `references/wiki-sync.md`).
 
-7. Teardown the landing bookmark: a merge deletes the remote branch only
+7. Teardown the landing branch: a merge deletes the remote branch only
    in some repo configurations, and a "Nothing changed" push proves
    nothing. Remove the local side, then delete the remote ref if it
    survives — the guarded probe exits 0 only while the branch exists
    (the probe and the delete: `references/runtime-notes.md`):
 
    ```bash
-   jj bookmark delete <branch>
-   jj git push --remote origin
+   git branch -D <branch>
+   git push origin --delete <branch>
    ```
 
-   `jj bookmark forget <branch>` clears the `(deleted)` tracking ref — a
-   stale merged branch feeds the stale-branch audit surface. Plain-git
-   teardown, the lying branch probe, and the workspace-forget mechanics
-   of step 8: `references/runtime-notes.md`.
+   A stale merged branch feeds the stale-branch audit surface. The
+   teardown mechanics, the lying branch probe, and the worktree-removal
+   mechanics of step 8: `references/runtime-notes.md`.
 
-8. Drop the isolated workspace if you used one — landing is a remote
+8. Drop the isolated worktree if you used one — landing is a remote
    merge; the local checkout that held the change is dead weight.
-   sks-land never auto-deletes a workspace — remove it
-   deliberately with `jj workspace forget <name>` (the workspace _name_,
-   never the path) and remove the directory.
+   sks-land never auto-deletes a worktree — remove it
+   deliberately with `git worktree remove <path>`, then delete the
+   branch with `git branch -D <branch>`.
 
 ### Close the board card
 
@@ -363,7 +362,7 @@ close/reopen kick, branch-delete lag:
       PR, child re-verified after.
 - [ ] On a merge-queue base: armed bound to the head after approval, the
       queue's group run green, the landed sha read after the merge.
-- [ ] Landing bookmark removed locally and reconciled on origin.
+- [ ] Landing branch removed locally and reconciled on origin.
 - [ ] Board card closed with verified state (PR url, commit, evidence) —
       read before write, the merge auto-moves it — or HELD at `In
       progress` while the issue stays open undischarged or landing is

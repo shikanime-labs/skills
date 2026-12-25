@@ -95,7 +95,7 @@ cloud-pi-native/console repository sections below.
    unrelated files. After every run, diff your scope and restore everything
    outside it; pre-existing errors in untouched files are trunk drift —
    report them, never fix them inside your PR.
-   Check: `jj diff -s` or `git status --short` lists only intended files.
+   Check: `git diff --stat` or `git status --short` lists only intended files.
 
 ## Pitfalls
 
@@ -116,7 +116,7 @@ cloud-pi-native/console repository sections below.
 grep -rnE '\bas\s+(any|never|[A-Z])' <changed dirs>  # no casts
 grep -rn ': unknown' <changed dirs>                   # edge parsers only
 grep -rnE 'import\s+\{[^}]*\bas\b' <changed dirs>     # no import aliases
-jj diff -r 'main@origin..@' --stat                    # only intended files
+git diff --stat origin/main..HEAD              # only intended files
 npx tsc --noEmit                                      # no new errors vs trunk
 ```
 
@@ -221,8 +221,8 @@ repository.
   packages as a drive-by.
 - `pnpm lint` is `eslint --fix`: it can auto-delete an unused import in an
   unrelated file, which then rides into the commit. After every lint run,
-  `jj restore --from main@origin --to @ <stray-file>` and re-check
-  `jj diff -r 'main@origin..@' --stat` before pushing.
+  `git restore --source=origin/main -- <stray-file>` and re-check
+  `git diff --stat origin/main..HEAD` before pushing.
 - The full unit suite needs the app's `.env` (gitignored; copy it from the
   main checkout) or `plugin.module.spec` dies on `DB_URL` undefined —
   environmental, not a diff defect. The vitest e2e specs under

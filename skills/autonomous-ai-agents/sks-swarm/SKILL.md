@@ -63,7 +63,7 @@ before proceeding.
 
 ## When NOT to Use
 
-- A few sibling PRs in one repo: use `sks-task` (jj workspaces, no
+- A few sibling PRs in one repo: use `sks-task` (git worktrees, no
   cluster).
 - One unit, one machine: use `sks-delegate`; do not spin up a swarm.
 - Root cause only: use `sks-investigate`; this skill executes, not
@@ -117,7 +117,7 @@ ledger toolset of the harness in use.
    report with evidence, and merge only units that passed. On a board, close
    each unit card with the evidence in metadata, or block it with a kind and
    reason for a structured stall (primitives in `sks-task`, whose reference for
-   the harness in use carries them). Reclaim idle agents / workspaces with
+   the harness in use carries them). Reclaim idle agents / worktrees with
    `sks-gc`.
 
 ## Board state
@@ -131,7 +131,7 @@ memory.
   profile/host that will run the unit.
 - A card stays in `todo` until every parent reaches `done`, then auto-promotes
   to `ready`; the gateway dispatcher claims ready cards and spawns the
-  assigned profile in an isolated workspace.
+  assigned profile in an isolated worktree.
 - Reconcile each unit by closing its card with evidence metadata or blocking
   it with a kind and reason. A child self-report is still not proof:
   re-verify the unit's gate in the parent before marking its card done.
@@ -162,7 +162,7 @@ schedule, list/show).
 # pressure: re-probe candidate hosts before each (re)dispatch
 # reconcile: units + gates listed on the linked issue — read in
 #   references/github.md
-# sks-gc reclaims idle agents/workspaces once reconciled
+# sks-gc reclaims idle agents/worktrees once reconciled
 # host reachable: a2a_discover(url) returns a parsed Agent Card
 curl --fail --silent --show-error https://<host>:9900/.well-known/agent-card.json
 ```
@@ -188,7 +188,7 @@ debugging A2A delivery.
 - `sks-adversarial` — wrap an uncertain swarm in a disposable sandbox.
 - `sks-task` — in-repo parallel streams when no agent cluster is needed.
 - `sks-investigate` — root-cause discipline before executing a swarm.
-- `sks-gc` — reclaim idle agents / workspaces after reconcile.
+- `sks-gc` — reclaim idle agents / worktrees after reconcile.
 - `sks-tldr` — one block per swarm unit at reconcile.
 - Harness board primitives — the durable board behind *Board state*; fall
   back to the linked-issue ledger when absent.

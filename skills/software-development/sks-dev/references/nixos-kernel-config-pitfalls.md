@@ -17,7 +17,7 @@ Companion to the `boot.kernelPatches` entry in the `nix-flake-authoring` skill.
   directly over Tailscale SSH, bypassing Forgejo/DNS entirely.
 
 When a pushed fix "isn't picking up" on a node, first identify which path
-that node actually uses (`systemctl cat comin` / `jj` log on the node) —
+that node actually uses (`systemctl cat comin` / `git` log on the node) —
 a GitHub push alone does not reach comin-managed hosts.
 
 ## Diagnosing "kernel option didn't apply" end to end

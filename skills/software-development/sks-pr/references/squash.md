@@ -18,32 +18,28 @@ user validates**.
 
 ### A. Squash into one commit
 
-If both commits are adjacent and the second sits directly on the first:
+If both commits are adjacent and the second sits directly on the first, fold
+the child into its parent:
 
 ```bash
 # folds the child (reconcile fix) into its parent (per-project email fix)
-jj squash -r <second> --message "<subject>"
+git reset --soft HEAD~1 && git commit --amend -m "<subject>"
 ```
 
-If non-adjacent or `jj squash` reports a conflict (both touch the same files),
-recreate the squashed commit:
+If non-adjacent or the fold would conflict (both touch the same files),
+recreate the squashed commit from the combined diff:
 
 ```bash
-jj log -r '<squashed>' --no-graph \
-  -T 'parents.first().commit_id'   # parent of the 2-commit chain
-jj new "$BASE"              # empty wc on the base
-jj restore --from <squashed>   # pull the full combined diff into the wc
-jj describe -m "<subject>"   # set message, no editor
-jj commit --config 'user.name=...' --config 'user.email=...' -m "<same subject>"
-# move the bookmark to the new commit
-jj bookmark set hotfix/<branch> -r @- --allow-backwards
+git checkout -B hotfix/<branch> <base>   # base = parent of the 2-commit chain
+git restore --source <squashed-tip> --staged --worktree -- .   # combined diff
+git commit --author="Name <email>" -m "<subject>"
 ```
 
 ### B. Fix author + sign
 
-- jj signs new commits automatically when `signing.behavior = own`. The recreate
-  form above reliably **sets the author** (pass `--config user.name/user.email`
-  to `jj commit`) **and** gets a fresh signature in one shot.
+- Git signs commits when `commit.gpgsign` is set or `-S` is passed. The
+  recreate form above reliably **sets the author** (`--author`) **and** gets
+  a fresh signature in one shot.
 - Author/committer must match the `Signed-off-by` / `Change-Id` trailers already
   on the commit. When they diverge, align before pushing — ask the user which
   identity owns the commit.
@@ -54,32 +50,28 @@ jj bookmark set hotfix/<branch> -r @- --allow-backwards
 
 ### C. Verify the squashed content
 
-**`jj cat` is unreliable in this repo** — it intermittently returns truncated or
-empty output. Verify via `jj file show` and cross-check counts:
+Verify via `git show` and cross-check counts:
 
 ```bash
-ROOT=$(jj root)
-jj file show -r <commit> <path> | grep -c "it('should"      # test count
+git show <commit>:<path> | grep -c "it('should"      # test count
 # AI-marker sweep (corner-cut markers via `ponytail:` comments)
-jj file show -r <commit> <path> | grep -l "ponytail"        # per-file
+git show <commit>:<path> | grep -l "ponytail"        # per-file
 # signature present
-jj log -r <commit> --no-graph -T 'if(signature, "signed", "UNSIGNED")'
+git log -1 <commit> --format='%G?'                   # signature verdict
 # author check
-jj log -r <commit> --no-graph -T 'author.name() ++ " <" ++ author.email() ++ ">\n"'
+git log -1 <commit> --format='%an <%ae>'
 ```
 
-If `jj file show` returns suspiciously short output, re-run it — truncation is
-intermittent. Trust `jj log`/`jj diff` for graph and wc state; re-verify any
+Trust `git log`/`git diff` for graph and branch state; re-verify any
 file-content assertion that looks truncated.
 
-### C2. Squash-message hygiene (avoid jj-artifact leakage)
+### C2. Squash-message hygiene (avoid artifact leakage)
 
-Squashing can auto-concatenate commit descriptions, leaking jj internals and
-duplicate/self trailers into the merged commit (same risk as `sks-commit`):
+Squashing can auto-concatenate commit descriptions, leaking join artifacts
+and duplicate/self trailers into the merged commit (same risk as `sks-commit`):
 
-- Strip jj internals before finalizing: no `*` bullet lines (jj's per-commit
-  description separator), no `---------` separators (jj description-join
-  markers), no stray `Change-Id:` lines from unrelated prior commits.
+- Strip join artifacts before finalizing: no `*` bullet lines, no `---------`
+  separators, no stray `Change-Id:` lines from unrelated prior commits.
 - One subject + one coherent body + exactly the trailers the repo wants:
   required co-author/Signed-off-by/Change-Id trailers per repo policy (see
   `references/shikanime.md`) — never duplicate, never self-co-author.
@@ -88,7 +80,7 @@ duplicate/self trailers into the merged commit (same risk as `sks-commit`):
   the `--merge` strategy flag on current `gh` (2.106), not a message flag.
   Never rely on GitHub auto-concatenation of branch commit messages.
 
-### D. Git-based squash / split / force-push (doc repos are plain git, not jj)
+### D. Recovery, force-push, and split patterns
 
 These git patterns bit us and were recovered:
 
@@ -158,9 +150,9 @@ Get `<known-remote-sha>` from `git ls-remote origin refs/heads/<branch>`.
 - Self-merge may be blocked; a separate review is mandatory where protected.
 - PR with no linked issue violates the issue-first norm.
 - **Verify the linked issue actually matches the PR's code change.** A PR's
-  linkage can point at an unrelated issue. Search the code (`jj file
-  annotate`, `jj show <commit>`) and the commit for the actual intent, and
-  link the *correct* issue (or create one).
+  linkage can point at an unrelated issue. Search the code (`git blame`,
+  `git show <commit>`) and the commit for the actual intent, and link the
+  *correct* issue (or create one).
 - **Doc repos may REQUIRE a `doc:` commit prefix** while the PR *title* is
   conventional — probe the repo, don't assume one shape covers both.
 - **Duplicate issues**: when a PR links a newer issue that duplicates an

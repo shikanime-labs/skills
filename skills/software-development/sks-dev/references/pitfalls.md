@@ -3,15 +3,14 @@
 ## Contents
 
 - [Dual-clone discipline (`.hermes/skills` vs `~/Source/Repos`)](#dual-clone-discipline-hermesskills-vs-sourcerepos)
-- [Reused branch names land on wrong `@`](#reused-branch-names-land-on-wrong-)
-- [`git checkout <path>` wipes untracked new files](#git-checkout-path-wipes-untracked-new-files)
+- [Reused branch names land on the wrong branch](#reused-branch-names-land-on-the-wrong-branch)
+- [`git checkout <path>` silently discards uncommitted edits](#git-checkout-path-silently-discards-uncommitted-edits)
 - [Uncommitted working-copy clutter from prior sessions](#uncommitted-working-copy-clutter-from-prior-sessions)
-- [`jj squash` into an immutable branch](#jj-squash-into-an-immutable-branch)
-- [jj working-copy → bookmark mismatch after squash-abandon](#jj-working-copy--bookmark-mismatch-after-squash-abandon)
-- [Recovering working-copy state after `jj abandon`](#recovering-working-copy-state-after-jj-abandon)
+- [Squashing into a protected branch](#squashing-into-a-protected-branch)
+- [Recovering a commit after a bad reset](#recovering-a-commit-after-a-bad-reset)
 - [Pre-existing defects found mid-unit](#pre-existing-defects-found-mid-unit)
 - [GitHub additions count is real — never call it "context"](#github-additions-count-is-real--never-call-it-context)
-- [Bash aliases in prose (`$K`, `jj`, etc.)](#bash-aliases-in-prose-k-jj-etc)
+- [Bash aliases in prose](#bash-aliases-in-prose)
 - [Recovering from missing CLI tools (brew on macOS)](#recovering-from-missing-cli-tools-brew-on-macos)
 - [`gh pr create` stdout is empty when PR is created](#gh-pr-create-stdout-is-empty-when-pr-is-created)
 - [GitHub issue/PR bodies are free text — never 80-column wrap](#github-issuepr-bodies-are-free-text--never-80-column-wrap)
@@ -39,76 +38,73 @@ the source-of-truth clone, copy modified files to the operational clone (or push
 
 - pull) so the agent sees the change immediately.
 
-## Reused branch names land on wrong `@`
+## Reused branch names land on the wrong branch
 
 Reusing branch names across isolation sessions can land commits on the wrong
-revset (`@`), especially when a previous session's working tree was not fully
-cleaned. Before staging/committing: verify the current bookmark
-(`jj log -r @ --no-graph -T 'bookmarks'`) and the recent log
-(`jj log --limit 5`) against `main@origin`. A stale git `checkout` can
-silently switch between branches when working trees overlap.
-Re-isolate (`jj new main@origin` after `jj git fetch`) if the target is wrong.
+branch, especially when a previous session's working tree was not fully
+cleaned. Before staging/committing: verify the current branch
+(`git branch --show-current`) and the recent log (`git log --oneline -5`)
+against `origin/main`. A stale checkout can silently switch between branches
+when working trees overlap. Re-isolate — `git fetch origin` then
+`git checkout -B <branch> origin/main` — if the target is wrong.
 
-## `git checkout <path>` wipes untracked new files
+## `git checkout <path>` silently discards uncommitted edits
 
-In a jj-repo, `git checkout origin/main -- .` reverts tracked files but also
-destroys any untracked files that were committed in a prior session. Use
-`jj new main@origin` (after `jj git fetch`) followed by targeted
-`jj restore --from <rev>` file recovery instead.
+`git checkout origin/main -- .` reverts every tracked file to `origin/main`
+and discards uncommitted edits across the whole tree without asking. Use
+targeted `git restore --source <rev> -- <file>` recovery instead, and read
+`git status` before and after to bound the damage.
 
 ## Uncommitted working-copy clutter from prior sessions
 
-In jj repos, working copies can accumulate changes from interrupted sessions,
-parallel agents, or formatters that ran on files outside scope. When starting
-a new task in an existing working copy, run `jj status` first. Uncommitted
-changes that are NOT part of the current task risk being accidentally included in
-a `jj squash` or `jj describe`, polluting the commit with unrelated files.
+Working copies can accumulate changes from interrupted sessions, parallel
+agents, or formatters that ran on files outside scope. When starting a new
+task in an existing working copy, run `git status` first. Uncommitted
+changes that are NOT part of the current task risk being accidentally
+included in a `git commit -a` or an amend, polluting the commit with
+unrelated files.
 
 The correct isolation pattern for a new task in a dirty working copy:
 
-1. `jj log --limit 3` — confirm current bookmark and parent.
-2. `jj diff --stat` — see what's dirty.
+1. `git log --oneline -3` — confirm the current branch and head.
+2. `git status --porcelain --untracked-files=all` — see what's dirty.
 3. If the dirty files are from prior sessions (e.g. `.github/workflows/*.yaml`
-   from a `ef8ebb2a` pinact formatter commit), apply ONLY your task's files via
-   targeted `jj restore` / file write; do NOT `jj squash` the working copy
-   into the parent — that merges everything.
-4. Verify: `jj diff --name-only` shows only task-scoped files before committing.
+   from a `ef8ebb2a` pinact formatter commit), apply ONLY your task's files
+   via targeted `git restore` / file write; do NOT blanket-`git add -A` —
+   that merges everything.
+4. Verify: `git diff --name-only` shows only task-scoped files before
+   committing.
 
-## `jj squash` into an immutable branch
+## Squashing into a protected branch
 
-`jj squash` fails with "commit is immutable" when the parent (e.g. `main`)
-is protected or immutable. The correct recovery:
+A protected branch (e.g. `main`) refuses direct pushes, so squashing work
+into it is refused. The correct recovery when work lands on a protected
+branch:
 
-1. Move the bookmark to the working copy commit: `jj bookmark set <branch> -r @`.
-2. Set the commit description: `jj desc -r <hash> -m "<message>"`.
-3. Push: `jj git push --remote origin --bookmark <branch>`.
+1. Point a working branch at the commit: `git checkout -B <branch> <commit>`.
+2. Set the commit message: `git commit --amend -m "<message>"`.
+3. Push the branch: `git push -u origin <branch>`; after a rewrite of a
+   pushed head, `git push --force-with-lease origin <branch>`.
 
-Do NOT abandon the old commit if it's already pushed — that creates divergence
-on the remote. The moved bookmark covers the intent.
+Do NOT delete the old pushed branch — that creates divergence on the remote.
+The new branch push covers the intent.
 
-## jj working-copy → bookmark mismatch after squash-abandon
+## Recovering a commit after a bad reset
 
-`jj squash` into a parent that was itself an ancestor of a previously-abandoned
-bookmark can orphan the bookmark. After `jj abandon` of a commit that had a
-bookmark, the next `jj squash` into the parent may silently move that bookmark
-to the working copy instead of the intended target. Verify bookmark location
-with `jj bookmark list` before and after every push.
+When a commit with important working-copy changes is accidentally discarded
+(e.g. `git reset --hard HEAD^` without recording the hash first), the commit
+is NOT lost immediately — it remains accessible via the reflog. Recovery:
 
-## Recovering working-copy state after `jj abandon`
+1. Find the lost commit hash: `git reflog --all | grep <description>`.
+2. Restore from it: `git restore --source <hash> -- <files>`
+   This re-applies the tree state from that commit into the current working
+   copy.
+3. Commit with an explicit file list — `git add <file1> <file2> ...` then
+   `git commit` — to avoid picking up foreign files from prior sessions or
+   parallel agents.
+4. Point a branch at it: `git checkout -b <branch>`.
 
-When a commit with important working-copy changes is accidentally abandoned
-(e.g. `jj abandon -r <commit>` without recording the hash first), the changes
-are NOT lost immediately — they remain accessible via the git reflog. Recovery:
-
-1. Find the abandoned commit hash: `git reflog --all | grep <description>`
-   or check `jj log --limit 5` (abandoned commits remain visible briefly).
-2. Restore from it: `jj restore --from <hash>`
-   This re-applies the tree state from that commit into the current working copy.
-3. Commit with explicit file list using `jj commit <file1> <file2> ...`
-   to avoid picking up foreign files from prior sessions or parallel agents.
-4. Set the bookmark: `jj bookmark create <branch> -r @`
-
-The explicit-file-list commit pattern is safer than `jj squash` when the
+The explicit-file-list commit pattern is safer than a blanket add when the
 working copy may contain files from parallel agents — it commits only the
 intended files regardless of what's dirty.
 
@@ -116,14 +112,14 @@ intended files regardless of what's dirty.
 
 A PR's `+N` additions figure is actual added lines, not GitHub diff padding.
 When a user reports `+380-27` on a PR you called "clean", recheck instead of
-defending: `jj diff -r @ --git --stat` (vs base, not vs the old branch) and
-`git diff base...head --stat`, then compare the changed-file list against the
+defending: `git diff --stat origin/main..HEAD` (vs base, not vs the old
+branch), then compare the changed-file list against the
 PR's stated intent. A large rewrite of one file (e.g. a 49-line config growing
 to 402) inside a PR titled for a small change is scope creep — split it out
 with a revert PR that keeps only the intended hunks. The `configuration.nix`
 machine-template migration rode along this way and needed a revert after merge.
 
-## Bash aliases in prose (`$K`, `jj`, etc.)
+## Bash aliases in prose
 
 Shell aliases defined in `AGENTS.md` or the user's shellrc (e.g. `$K` for
 `kubectl --context nishir-k8s-operator.taila659a.ts.net`) are expanded by
@@ -151,14 +147,14 @@ Prose is NOT — it is shown as literal text to the reader.
 ## Recovering from missing CLI tools (brew on macOS)
 
 A `command not found` error on macOS is almost always a missing Homebrew
-package. The recovery pattern (verified on `honcho`, `gh`, `jj`, etc.):
+package. The recovery pattern (verified on `honcho`, `gh`, etc.):
 
 1. **Identify the package:** `brew search <tool>` (e.g. `brew search honcho`)
 or `which <tool> 2>/dev/null` to confirm absence.
 2. **Install:** `brew install <package>` — the formula name is usually the tool
-name (e.g. `honcho`, `gh`, `jj` for `jj` on macOS). Some tools use formula
-names that differ from the binary (e.g. `git` → `git` package; check
-`brew info` for the exact formula name when ambiguous).
+   name (e.g. `honcho`, `gh` on macOS). Some tools use formula
+   names that differ from the binary (e.g. `git` → `git` package; check
+   `brew info` for the exact formula name when ambiguous).
 3. **Verify:** `<tool> --version` or `which <tool>`.
 
 On Linux, try `apt list --installed 2>/dev/null | grep <tool>` or
@@ -279,7 +275,7 @@ and never works around it:
 
 A correction to a pushed PR is a **child commit**, never a rewrite — the
 pushed head already carries green checks and a review request. Same PR,
-same bookmark, fast-forward push (`jj bookmark move <b> --to @` → `jj git
-push --bookmark <b>`). Restoring a wrongly-deleted hunk in that child is
-`jj restore --from <base> --to @ <file>`; name the file — a bare `.` resets
-the whole tree (`references/jj-recovery.md`).
+same branch, fast-forward push: commit on top, then `git push -u origin
+<branch>`. Restoring a wrongly-deleted hunk in that child is `git restore
+--source <base> -- <file>`; name the file — a bare `.` resets the whole
+tree (`references/git-recovery.md`).

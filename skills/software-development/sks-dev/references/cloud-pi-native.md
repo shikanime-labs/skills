@@ -22,7 +22,7 @@ Load when working in the cloud-pi-native/console repository.
   SSH-signed; attribution trailer
   `Co-authored-by: Automata <automata@shikanime.studio>` always (see
   `sks-commit` → `references/cloud-pi-native.md`).
-- Husky `pre-push` runs `vitest`: unit tests must pass before `jj git push`.
+- Husky `pre-push` runs `vitest`: unit tests must pass before `git push`.
 - PR↔issue linkage: `Refs #N` by default; never open a PR without an issue
   behind it. Linkage is many-to-many; after the final PR's merge, verify task
   N on N and close deliberately (`gh issue close <N> -c "<evidence>"`).
@@ -111,18 +111,13 @@ Load when working in the cloud-pi-native/console repository.
   sync at cutover → REQUEST CHANGES. Also: event-in-transaction ordering is
   parity-preserving; dead imports added to `main.module.ts` are scaffolding;
   a live-vs-at-cutover severity must be stated.
-- **jj/git snapshot desync** — raw git writes leave jj's snapshot stale:
-  `touch` changed files to force re-snapshot; never trust `jj squash`'s
-  "Nothing changed."; verify with `jj diff -r @`; recovery sequence +
-  two-fixes-one-tree splitting in the full recipe (`git apply` → `touch` →
-  `jj squash --into @ --config ui.editor=cat`).
 - **Push a patch on a branch** — split unrelated edits FIRST and prove the
-  split minimal before pushing: save WIP (`jj diff > /tmp/wip.patch`),
-  `jj restore --from main --to @`, rebuild the fix by hand on `jj new main`,
-  verify `jj diff -r <commit> --stat` is exactly the intended files, re-point
-  the bookmark (`--allow-backwards` if ancestor), push origin, restore WIP.
-  A 2-file fix once shipped as 7 files when the saved patch was applied
-  blindly.
+  split minimal before pushing: save WIP (`git diff > /tmp/wip.patch`),
+  reset the tree to main (`git restore --source=main -- .`), rebuild the
+  fix by hand, verify `git diff --stat main` is exactly the intended files,
+  commit and push origin (`--force-with-lease` if the branch was rewritten),
+  restore WIP (`git apply /tmp/wip.patch`). A 2-file fix once shipped as
+  7 files when the saved patch was applied blindly.
 
 ## Pitfalls (console-specific, load on demand)
 
@@ -138,46 +133,43 @@ Load when working in the cloud-pi-native/console repository.
   verified — close deliberately after N-sur-N.
 - ArgoCD redeploy needs an image tag change; manifest-only changes may not
   rollout.
-- `jj split` launches `hx` (hardcoded `ui.editor="hx"`); bypass:
-  `jj split --config ui.editor=cat <paths>`.
-- Move a PR bookmark: `jj bookmark move <name> -t <rev>`; push with
-  `jj git push --bookmark <name>` (repeat `--bookmark` per bookmark; no
-  `--allow-new` flag — it errors).
-- Clean PR line off a polluted WC: `jj new <bookmark>` isolates your change.
-- Content vs tracking conflict: a 2-sided `<<<<<<<` resolves in the WC; a
-  `<name> (conflicted)` bookmark is a remote-tracking conflict on another
-  branch — do NOT `jj bookmark set` it; confirm ancestry first
-  (`jj log -r "::@" | grep <bookmark>`).
-- `jj git push --deleted` sweeps ALL locally-deleted bookmarks; drop one via
-  `jj bookmark delete <name>` + targeted push.
+- Move a PR branch to a rewritten head: `git checkout -B <branch> <rev>`;
+  push with `git push --force-with-lease origin <branch>`.
+- Clean PR line off a polluted working copy: `git stash push -u` to park the
+  pollution, then `git checkout <branch>` for a clean surface.
+- Content vs tracking conflict: `<<<<<<<` markers are content conflicts,
+  resolve in the working copy; a branch both ahead of and behind its remote
+  is a diverged tracking conflict — do NOT force-push it; confirm ancestry
+  first (`git log --left-right --oneline origin/<branch>...<branch>`).
+- Drop a remote branch: `git branch -D <name>` locally, then
+  `git push origin --delete <name>` — targeted; a bulk prune
+  (`git push origin --prune`) sweeps every remote branch with no local
+  counterpart, so never run it blind.
 - GitLab 409 "Username has already been taken" is NORMAL (OIDC auto-provision
   collision) — don't build a handler; if the user says "X is normal, ignore
   it", drop the handling commit entirely rather than ship a no-op guard.
-- Force-push to an EXISTING PR branch: `jj git push` lies when `@origin`
-  tracking is stale; from the `console` workspace run
-  `git push --force https://github.com/cloud-pi-native/console <SHA>:refs/heads/<branch>`
-  (retry once on send-pack disconnect; other workspaces lack the loose
-  object).
-- `jj log -T 'commit_id'` returns graph glyphs — strip:
-  `SHA=$(jj log -r <rev> -T commit_id | tr -d '○│~ ' | head -1)`; never pass
-  `@` (empty WC) as the ref.
+- Force-push to an EXISTING PR branch: `git push --force-with-lease origin
+  <branch>` from a checkout that holds the commits — a lease mismatch means
+  fetch first; retry once on send-pack disconnect.
+- Resolve a commit sha with `git rev-parse <rev>`; graph output from
+  `git log --graph` carries glyphs — never parse it. When the head may have
+  moved, pass an explicit sha, not `HEAD`.
 - No `as` TypeScript cast in NEW nestjs code (hard constraint):
   `as never`/`as any`/`as X` prohibited; prefer typing or
   `mockResolvedValueOnce` sequencing. Parameter annotations are not casts.
 - Shared-file collision across a migration wave: defer, don't edit blindly —
   flag "shared with #X/#Y — coordinate at merge" in the PR body; only fix
   files unique to your PR.
-- Patching an in-flight PR: read files at the PR BRANCH state (workspace
+- Patching an in-flight PR: read files at the PR BRANCH state (worktree
   pinned to the PR head), never at main — the branch may already carry
   reshaping (e.g. the contract already imports a `CreatePersonalAccessTokenBodySchema`
   that main lacks) and main-based analysis will misplace the edit.
-- Trust jj/gh ground truth, not subagent self-reports — verify with
-  `jj bookmark list` / `gh pr view <N> --json headRefOid` / `jj diff -r <rev>`
-  before reporting done.
-- `jj diff --stat` on a described WC compares against the REMOTE-TRACKING
-  parent, not the old PR head — 5 "extra" files were byte-identical to the
-  old head. Prove the delta with
-  `jj diff --from <old-head-sha> --to <new-sha> --stat` before repairing.
+- Trust git/gh ground truth, not subagent self-reports — verify with
+  `git branch -vv` / `gh pr view <N> --json headRefOid` /
+  `git diff --stat <rev>` before reporting done.
+- `git diff --stat` against the wrong base misreports the delta — 5 "extra"
+  files were byte-identical to the old head. Prove the delta with
+  `git diff --stat <old-head-sha> <new-sha>` before repairing.
 - Make random generators deterministic via a `Crypto.prototype.getRandomValues`
   spy stub instead of extracting `mock.calls` for password-capture assertions
   (`array.fill(0)` → `'a'.repeat(n)`). Never `vi.mock` the module (blocks
@@ -186,10 +178,10 @@ Load when working in the cloud-pi-native/console repository.
 - Push 403 = wrong gh account: git's HTTPS helper uses the ACTIVE gh account
   (`gh auth switch --user <user>` first); `GH_ACCOUNT=` does not affect it.
   Locked switch: `sks-sudo`.
-- Fresh jj workspace gates without devenv: `pnpm install --frozen-lockfile
-  --ignore-scripts` inside the workspace works standalone (store hardlinks,
+- Fresh git worktree gates without devenv: `pnpm install --frozen-lockfile
+  --ignore-scripts` inside the worktree works standalone (store hardlinks,
   seconds). Do NOT symlink the parent checkout's `node_modules` into the
-  workspace — pnpm's `confirmModulesPurge` aborts non-TTY
+  worktree — pnpm's `confirmModulesPurge` aborts non-TTY
   (`ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`). Build the dep chain before
   gating: `pnpm -C packages/logger build` precedes `packages/shared`, plus
   `packages/hooks`; then `pnpm -C apps/server-nestjs run db:generate`
@@ -207,7 +199,7 @@ cloud-pi-native/console repo — different org, different rules).
 ### Identity and conventions
 
 - Checkout: `~/Source/Repos/github.com/shikanime-labs/cloud-pi-native-core`.
-  Always edit in jj workspaces (`.domain`, `.topology`, `.renovate`, ...),
+  Always edit in git worktrees (`.domain`, `.topology`, `.renovate`, ...),
   never the cloned checkout (repo AGENTS.md mandates this).
 - Artifact language: English. Commit envelope: plain capitalized title
   (no conventional-commit prefix), `Design:`/`Related:`/`Closes #` body
@@ -231,8 +223,8 @@ cloud-pi-native/console repo — different org, different rules).
   unrelated files (the css-quote-loop failure class). NEVER run it bare.
   Scope biome to touched files:
   `./node_modules/.bin/biome check src/composite/zone.ts docs/x.md`.
-  If a polluted tree was already committed/bookmarked: `jj restore --from
-  <clean-old-head> --to @` reverts EVERYTHING including your own fixes —
+  If a polluted tree was already committed: `git restore --source
+  <clean-old-head> -- .` reverts EVERYTHING including your own fixes —
   re-apply the fixes afterward and re-run gates before re-pushing.
 
 ### Renovate
@@ -250,5 +242,5 @@ cloud-pi-native/console repo — different org, different rules).
 - Landing: `gh pr merge --squash --admin` (Landing protections ruleset
   blocks self-approval); stacks land top-first via `gh stack merge`, which
   cannot bypass merge requirements — every selected PR must pass its gates.
-  Restack children with `jj rebase -r <child-change-id> -d <new-parent-head>`
-  and a sideways push.
+  Restack children with `git rebase --onto <new-parent-head> <old-parent-head>
+  <child-branch>`, then `git push --force-with-lease origin <child-branch>`.

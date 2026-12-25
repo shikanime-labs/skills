@@ -92,7 +92,7 @@ This skill is the recipe, not the palate.
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
 - `sks-schedule` — owns cron job creation, naming, and idempotency keys.
-- `sks-gc` — owns what makes a branch/workspace garbage.
+- `sks-gc` — owns what makes a branch/worktree garbage.
 - `sks-audit` — owns the fleet-health finding surfaces.
 - `sks-triage` `references/notification-sweep.md` — owns the GitHub
   notification sweep.

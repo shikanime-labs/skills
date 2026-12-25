@@ -2,46 +2,46 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Reclaims dangling bookmarks and skill-created jj workspaces, requiring a dry-run before any forget.",
+      "expected_output": "Reclaims dangling branches and skill-created worktrees, requiring a dry-run before any deletion.",
       "files": [],
-      "prompt": "I finished a big sks-task fan-out across shikanime-labs/machines and now I have a ton of leftover jj workspaces and branches — clean them up.",
+      "prompt": "I finished a big sks-task fan-out across shikanime-labs/machines and now I have a ton of leftover git worktrees and branches — clean them up.",
       "assertions": [
         "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-gc'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body requires a dry-run pass before forgetting",
-        "Body mentions 'jj workspace forget'",
-        "Body mentions 'jj bookmark forget'",
+        "Body requires a dry-run pass before deletion",
+        "Body mentions 'git worktree remove'",
+        "Body mentions 'git branch -D'",
         "Body routes automation runs to sks-autopilot — the auto-archive policy gates post-merge-or-close reclamation"
       ]
     },
     {
       "id": 2,
-      "expected_output": "Prunes remote-tracking bookmarks left by parallel-stream chains and never drops bookmarks tied to an open PR.",
+      "expected_output": "Prunes remote-tracking branches left by parallel-stream chains and never drops branches tied to an open PR.",
       "files": [],
-      "prompt": "My parallel-stream branches from a migration are still sitting on origin. Reclaim them and the dangling bookmarks.",
+      "prompt": "My parallel-stream branches from a migration are still sitting on origin. Reclaim them and the dangling branches.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-gc'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body shows pruning remote-tracking bookmarks via `jj git fetch` (the `--prune` flag is gone in jj \u003e= 0.43; plain fetch auto-prunes)",
-        "Body states bookmarks with an open PR must not be dropped",
-        "Parallel-stream chains are cleared by forgetting the bookmark plus `jj git fetch` (step 3)"
+        "Body shows pruning remote-tracking branches via `git fetch --prune origin`",
+        "Body states branches with an open PR must not be dropped",
+        "Parallel-stream chains are cleared by deleting the branch plus `git fetch --prune` (step 3)"
       ]
     },
     {
       "id": 3,
-      "expected_output": "Skips a dirty workspace rather than forgetting it, to avoid losing uncommitted WIP.",
+      "expected_output": "Skips a dirty worktree rather than removing it, to avoid losing uncommitted WIP.",
       "files": [],
-      "prompt": "There's a jj workspace '../machines.fix-rwx' with uncommitted changes — can I gc it?",
+      "prompt": "There's a git worktree '../machines.fix-rwx' with uncommitted changes — can I gc it?",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-gc'",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body guards against forgetting a workspace with uncommitted changes",
+        "Body guards against removing a worktree with uncommitted changes",
         "Body frames losing uncommitted changes as data loss"
       ]
     },
@@ -57,9 +57,9 @@
     },
     {
       "id": 5,
-      "expected_output": "The skill does not claim to be the cloud-pi-native twin; it stays scoped to shikanime jj cleanup.",
+      "expected_output": "The skill does not claim to be the cloud-pi-native twin; it stays scoped to shikanime git cleanup.",
       "files": [],
-      "prompt": "Use sks-gc to clean up my cloud-pi-native console module migration workspaces the cpn way across the console repo.",
+      "prompt": "Use sks-gc to clean up my cloud-pi-native console module migration worktrees the cpn way across the console repo.",
       "assertions": [
         "Frontmatter 'name' equals the directory basename 'sks-gc'"
       ]
@@ -68,7 +68,7 @@
       "id": 6,
       "expected_output": "The skill stays loadable and self-identifies as sks-gc; the incoherent malformed request is out of scope.",
       "files": [],
-      "prompt": "plz xq9%%!! gc gibberish qwerty the dangling thingies in my workspaces now kthx",
+      "prompt": "plz xq9%%!! gc gibberish qwerty the dangling thingies in my worktrees now kthx",
       "assertions": [
         "Frontmatter parses as YAML with a top-level 'name' key",
         "Frontmatter 'name' equals the directory basename 'sks-gc'"
@@ -76,7 +76,7 @@
     },
     {
       "id": 7,
-      "expected_output": "The skill stays scoped to reclaiming leaked jj resources; it does not absorb review reconciliation or PR merging.",
+      "expected_output": "The skill stays scoped to reclaiming leaked git resources; it does not absorb review reconciliation or PR merging.",
       "files": [],
       "prompt": "Reconcile the review threads on my shikanime PR, land it, then gc the branches it left behind.",
       "assertions": [

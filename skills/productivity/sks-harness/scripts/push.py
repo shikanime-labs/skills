@@ -12,26 +12,25 @@ def login():
     return capture("gh", "api", "user", "--jq", ".login").stdout.strip()
 
 
-def commit_ids(revset):
-    proc = capture("jj", "log", "-r", revset, "--no-graph", "-T", "commit_id")
+def commit_ids(rev):
+    proc = capture("git", "rev-list", rev)
     return proc.stdout.split()
 
 
-def push(repo, branch, change, base, push_as, pull=()):
+def push(repo, branch, base, push_as, pull=()):
     start = login()
-    above = commit_ids(f"::({change}) ~::({base}@origin)")
+    above = commit_ids(f"origin/{base}..HEAD")
     if len(above) != 1:
         print(f"STOP: {len(above)} commits sit above {base}, and a landing pushes one")
         return None
-    head = commit_ids(change)[0]
+    head = capture("git", "rev-parse", "HEAD").stdout.strip()
     created = ""
     try:
         capture("gh", "auth", "switch", "--hostname", "github.com", "--user", push_as)
         if login() != push_as:
             print(f"STOP: gh runs as {login()}, not as {push_as}")
             return None
-        capture("jj", "bookmark", "set", branch, "--allow-backwards", "-r", change)
-        capture("jj", "git", "push", "-b", branch)
+        capture("git", "push", "-u", "origin", branch)
         if pull:
             opened = capture(
                 "gh",
@@ -70,7 +69,6 @@ def main(argv=None):
     parser.add_argument("--repo", required=True, help="owner/name")
     parser.add_argument("--branch", required=True)
     parser.add_argument("--push-as", required=True, help="gh account that pushes")
-    parser.add_argument("--change", default="@")
     parser.add_argument("--base", default="main")
     parser.add_argument("--title", help="title of the pull request to open")
     parser.add_argument("--body-file", help="body of the pull request to open")
@@ -96,9 +94,7 @@ def main(argv=None):
         else []
     )
     try:
-        pushed = push(
-            args.repo, args.branch, args.change, args.base, args.push_as, pull
-        )
+        pushed = push(args.repo, args.branch, args.base, args.push_as, pull)
         return 0 if pushed else 1
     except subprocess.CalledProcessError as err:
         print((err.stdout + err.stderr)[-1200:])

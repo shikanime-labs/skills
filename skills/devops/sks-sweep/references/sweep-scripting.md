@@ -6,10 +6,10 @@ worse: a zeroed sweep looks like a green day.
 
 ## Cron runtime environment
 
-- **No `jj` binary; `jq` exists only in the store** (`ls
+- **`jq` exists only in the store** (`ls
   /nix/store/*jq*-bin/bin/jq` — hash varies per rebuild); prepend it
   to PATH when batch JSON needs `--arg`. `gh --jq` never supports
-  `--arg` — inline values there. Local checkouts are plain git.
+  `--arg` — inline values there. Local checkouts are git.
 - **`/tmp` is not reliable scratch across terminal calls** — write
   scripts and state under `~/.hermes/cache/scratch/` (TMPDIR).
 - **Heredoc python (`python3 - <<EOF`) and inline `python3 -c` are

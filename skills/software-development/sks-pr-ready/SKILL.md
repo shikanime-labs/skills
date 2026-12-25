@@ -51,7 +51,7 @@ earlier gate — restart at step 1.
 1. Pin the head.
 
    ```bash
-   jj log -r @ -T 'commit_id' --no-graph
+   git rev-parse HEAD
    ```
 
    The PR's head must equal the local commit the validation ran against —

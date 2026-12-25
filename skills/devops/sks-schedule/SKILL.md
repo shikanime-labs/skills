@@ -115,10 +115,9 @@ default, not the only lane. For each work unit the producer decides:
 
 - Async lane — the fix is mechanical, safe, reversible, and fully
   codified in the producer's context. Dispatch an isolated worker per
-  unit via `sks-task` — delegate fan-out, plain git worktrees on
-  jj-less hosts; the worker implements and lands through the owning
-  skill's PR contract, re-verifying the drift still exists before
-  writing anything.
+  unit via `sks-task` — delegate fan-out in fresh git worktrees; the worker
+  implements and lands through the owning skill's PR contract, re-verifying
+  the drift still exists before writing anything.
 
 The async lane replaces card dedupe with a dispatch ledger: an
 append-only JSONL in the job's state dir recording unit key plus

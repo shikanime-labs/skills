@@ -1,17 +1,17 @@
 ---
 name: sks-delegate
 description: >-
-  Use when isolating one unit of work in a fresh jj workspace — the mandatory
+  Use when isolating one unit of work in a fresh git worktree — the mandatory
   entry to implementation for every unit, so concurrent WIP never folds in and
-  bookmarks/pushes stay scoped.
+  branches/pushes stay scoped.
 version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
   hermes:
     tags:
-      - jj
-      - workspace
+      - git
+      - worktree
       - isolation
     related_skills:
       - sks-dev
@@ -28,7 +28,7 @@ platforms:
 
 # Stack Isolation
 
-Open a fresh `jj` workspace for ONE unit of work. This is **mandatory for every
+Open a fresh `git` worktree for ONE unit of work. This is **mandatory for every
 implementation unit** — not only when WIP is present — so an in-flight working
 folder (full of other editors' WIP you must not touch) never folds your change
 into the wrong commit, and so the working surface is always isolated and
@@ -42,8 +42,8 @@ repository (checkout path, French artifacts, `Refs #N`).
 
 ## Mandatory
 
-Every implementation unit runs in a fresh `jj` workspace created by this skill —
-never in the cloned checkout. `sks-dev` inherits this requirement; the
+Every implementation unit runs in a fresh `git` worktree created by this skill
+— never in the cloned checkout. `sks-dev` inherits this requirement; the
 checkout is a read-only reference surface. A unit that skips `sks-delegate`
 has not entered the dev loop.
 
@@ -66,7 +66,7 @@ before proceeding.
 ## Durable escalation: harness board
 
 The default path stays the lightweight in-process delegation: this session
-opens the workspace, works the unit, reports back. Escalate to the harness
+opens the worktree, works the unit, reports back. Escalate to the harness
 work board — a durable work queue that survives restarts while in-process
 delegation does not — when the unit must outlive the current session, needs
 an audit trail, or belongs to a different profile.
@@ -74,7 +74,7 @@ an audit trail, or belongs to a different profile.
 - Create the card with the full delegation contract in the body; read `sks-task`
   for the create/link/heartbeat/comment primitives. Board auto-promotion and
   dispatcher mechanics: `sks-task` `references/hermes.md`; the
-  dispatcher's isolated workspace is where this skill's jj recipe runs.
+  dispatcher's isolated worktree is where this skill's git recipe runs.
 - The worker receives the harness task pointer naming its claimed card and
   closes or stalls it with the board primitives in `sks-task`.
 - The delegator verifies the card's completion metadata against the real
@@ -93,10 +93,10 @@ harness in use.
 0. Durable escalation check. If the unit must survive the current session
    or needs an audit trail, create the board card with the contract in the
    body first (see Durable escalation) — the dispatcher then runs this
-   procedure in a fresh isolated workspace instead of this session.
+   procedure in a fresh isolated worktree instead of this session.
 
-1. Snapshot any WIP you must preserve (outside the isolation dir), then open
-   the workspace off a clean rev:
+1. Snapshot any WIP you must preserve outside the isolation dir, then open
+   the worktree off a clean rev:
 
    ```bash
    cd <repo checkout>   # org path layout per references/shikanime.md
@@ -104,39 +104,38 @@ harness in use.
    for f in <WIP files>; do
      cp "$f" "/tmp/wip-isolate/$(echo "$f" | tr '/' '__')"
    done
-   jj workspace add ../<repo>.<unit> -r 'main@origin' && cd ../<repo>.<unit>
+   git worktree add ../<repo>.<unit> -b <unit> origin/main
+   cd ../<repo>.<unit>
    ```
 
-   `<unit>` is a short slug for this work (`fix`, `feat-x`). Prefer this over
-   `jj restore`/`jj split` to peel subsets — those can drop the sibling WIP.
-   `scripts/jj_dev_workflow.py` wraps workspace open, bookmark
-   track/push, and push verification for these steps.
+   `<unit>` is a short slug for this work — `fix`, `feat-x`. Prefer this over
+   `git restore`/`git rebase -i` to peel subsets — those can drop the sibling
+   WIP. `scripts/git_dev_workflow.py` wraps worktree open, branch
+   creation/push, and push verification for these steps.
 
-2. Copy in ONLY your change files, then commit per `sks-commit` (org
-   co-author trailer — value per `references/shikanime.md`). Current jj has
-   no `add` subcommand: edited files already tracked in the parent
-   auto-snapshot into `@`; `jj file track <path>` for brand-new files
-   (`sks-dev` `references/jj-recovery.md`). Name the change:
+2. Copy in ONLY your change files, then commit per `sks-commit` — org
+   co-author trailer, value per `references/shikanime.md`. Git does not
+   auto-snapshot: `git add` every file you touched, brand-new files
+   included, then commit explicitly; recovery recipes live in `sks-dev`
+   `references/git-recovery.md`. Name the commit:
 
    ```bash
-   jj file track <new files>   # only if not already tracked
-   jj describe -m "<subject>" -m "<co-author trailer>"
+   git add <files>
+   git commit -s -m "<subject>" -m "<co-author trailer>"
    ```
 
    Isolation created = the unit is being worked: set the issue's board card
    to `In progress` (`sks-project`) right after this step.
 
-3. Bookmark + push (jj does not auto-track — `track` is mandatory). Push
+3. Push the branch: `-u` sets the upstream in the same call. Push
    under the agent account, never the approver's: the credential helper
    follows the keyring's active account, which sibling sessions flip, and
    an approver-token push poisons the push-actor set under
    `require_last_push_approval`.
 
    ```bash
-   jj bookmark create <branch> -r @
-   jj bookmark track <branch> --remote=origin
    GH_TOKEN=$(gh auth token --user <agent account>) \
-     jj git push --remote origin -b <branch>
+     git push -u origin <branch>
    ```
 
    When the PR opens in the same step, `sks-harness`
@@ -148,27 +147,23 @@ harness in use.
 
 ## Pitfalls
 
-- `jj workspace add` without `-r` parents the new workspace on the current `@`
-  (possibly dirty) — always pin `-r 'main@origin'` so the workspace forks from
-  the remote tip, never stale local main.
-- Forgetting `jj bookmark track` makes `jj git push` reject the bookmark.
+- `git worktree add` without a start point bases the new worktree on the
+  current HEAD, possibly dirty — always pass `origin/main` so the worktree
+  forks from the remote tip, never stale local main.
 - The new dir (`../<repo>.<unit>`) is a SIBLING of the repo root, not inside it;
   `sks-gc` reclaims it after landing.
 - Don't `rm -rf` the isolation dir while it holds uncommitted work — that is WIP
   loss. Retire via `sks-gc`.
 - The PR-open call failing with "a pull request already exists" on your head
-  bookmark is not an error to work around: your push already stacked onto that
-  PR. Verify the PR's head equals local `@` (the read lives in
-  `references/github.md`), then document the delta in a PR comment instead
+  branch is not an error to work around: your push already stacked onto that
+  PR. Verify the PR's head equals your local HEAD — the read lives in
+  `references/github.md` — then document the delta in a PR comment instead
   of opening a duplicate.
-- `git show`/`git ls-remote <remote>` fail in jj workspaces (git CLI does not
-  see jj remotes or the shared store). Use `jj file show -r <commit> <path>`
-  for file content and `git ls-remote <repo-url>` for push verification.
-- Unit targeting an in-flight PR (not a fresh branch): pin the workspace to
-  the PR's bookmark (`jj workspace add ../<repo>.<unit> -r <pr-branch>`),
-  commit on top, then `jj bookmark move <pr-branch> --to @-` + push — a
-  fast-forward ride on the existing PR; never open a duplicate PR. Read
-  target files at the PR head (they may diverge from main).
+- Unit targeting an in-flight PR, not a fresh branch: check the PR's branch
+  out in the worktree — `git worktree add ../<repo>.<unit> <pr-branch>` —
+  commit on top, then `git push origin <pr-branch>` — a fast-forward ride on
+  the existing PR; never open a duplicate PR. Read target files at the PR
+  head; they may diverge from main.
 - Validate GitHub issue-form YAML with the repo's own toolchain instead of
   hunting for a Python yaml module: `node -e` + `require.resolve('js-yaml',
   { paths: ['./node_modules/.pnpm/node_modules'] })` in a pnpm monorepo.
@@ -176,8 +171,8 @@ harness in use.
 ## Verification
 
 ```bash
-jj workspace list                       # new <repo>.<unit> present, clean
-jj status && jj log -r @ -T 'bookmarks'
+git worktree list                       # new <repo>.<unit> present, clean
+git status && git branch --show-current
 # after the PR step, the PR's state and head read back from
 # references/github.md
 ```
@@ -194,12 +189,12 @@ closing it — a child self-report is not proof. Board read primitive:
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
 - `sks-dev` — full loop; this skill is its stack isolation lane.
-- `sks-task` — fan-out; each stream uses this same workspace recipe.
+- `sks-task` — fan-out; each stream uses this same worktree recipe.
 - `sks-adversarial` — disposable sandbox; composes this skill + `sks-task`.
 - `sks-investigate` — root-cause discipline; use before isolating a fix.
-- `sks-pr` — open the PR from the pushed bookmark.
+- `sks-pr` — open the PR from the pushed branch.
 - `sks-pr-ready` — flip that PR from draft to ready once its gates pass.
-- `sks-gc` — reclaim the workspace/bookmark once landed.
+- `sks-gc` — reclaim the worktree/branch once landed.
 - Harness board primitives — the durable escalation path above; the board
   survives restarts, in-process delegation does not.
 
@@ -208,23 +203,23 @@ closing it — a child self-report is not proof. Board read primitive:
 Resources one delegated unit creates, and their removal. Run
 after the unit lands or is abandoned.
 
-### Workspace directory
+### Worktree directory
 
-`jj workspace add ../<repo>.<unit>` creates the directory and
-registers the workspace. Retire the unit through `sks-gc`. Escape
-hatch when `sks-gc` is unavailable: `jj workspace forget <name>`
-removes the registration only — the directory stays; remove both:
+`git worktree add ../<repo>.<unit>` creates the directory and
+registers the worktree. Retire the unit through `sks-gc`. Escape
+hatch when `sks-gc` is unavailable: `git worktree remove` drops the
+registration and the directory, but the branch survives — delete it too:
 
 ```bash
-jj workspace forget <repo>.<unit>
-rm -rf ../<repo>.<unit>
+git worktree remove ../<repo>.<unit>
+git branch -D <unit>
 ```
 
-Verify with `jj workspace list`: the unit name must be gone.
+Verify with `git worktree list`: the unit name must be gone.
 
-### Bookmark
+### Branch
 
-The unit bookmark is a local pointer until pushed. Delete it
-with `jj bookmark delete <unit>` once its commit is merged or
+The unit branch is a local pointer until pushed. Delete it
+with `git branch -D <unit>` once its commit is merged or
 abandoned. A pushed branch is deleted only per the landing
 rules in `sks-land` — never on cleanup instinct.

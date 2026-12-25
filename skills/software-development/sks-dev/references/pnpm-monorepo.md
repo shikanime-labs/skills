@@ -83,5 +83,5 @@ For a docs/markdown-only change, skip `nix fmt` entirely — no markdown
 formatter is wired into this flake (rumdl/prettier absent); the 80-col
 wrap rule is author-enforced. If a whole-tree run was started and
 dirties unrelated files, `pkill -9 -f sqlfluff`, then
-`jj restore --from @- <unrelated files>` — a whole-tree stage collapses
+`git restore --source=HEAD -- <unrelated files>` — a whole-tree stage collapses
 the PR (GitHub auto-closes the zero-diff head).

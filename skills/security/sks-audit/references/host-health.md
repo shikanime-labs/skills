@@ -155,5 +155,5 @@ df -m / | tail -1                                    # after — per-step delta
   ran.
 
 Never-user-data invariant: nix-store gc removes only unreferenced store
-paths; profiles, jj workspaces and skill state are never candidates —
+paths; profiles, worktrees and skill state are never candidates —
 the dry-run-first hard rule above governs every sweep in this skill.

@@ -100,7 +100,7 @@ The symptom says which layer is lying; read it before editing anything:
 ## Upgrade procedure
 
 Ordered; each phase's gate holds before the next. One component per train,
-applied in an isolated workspace per `sks-delegate`.
+applied in an isolated worktree per `sks-delegate`.
 
 Track the train in the execution ledger: one entry per upgrade-train phase and
 per host/service validated, marked complete only when the phase's gate has
@@ -128,7 +128,7 @@ Read `sks-task` for the ledger toolset.
    with no named rollback is not ready. Post it as an issue comment
    per `sks-issue-refine`, never in the body.
 
-5. Apply in isolation. A `sks-delegate` workspace off `main@origin`, the
+5. Apply in isolation. A `sks-delegate` worktree off `origin/main`, the
    bump, then the repo's own gate: `nix fmt` plus the eval/build of the
    affected outputs on NixOS, tests and lint on code, a render diff on
    manifests. Commit per `sks-commit`.
@@ -163,7 +163,7 @@ Read `sks-task` for the ledger toolset.
    - Soak one full reconcile or poll cycle before declaring it done.
 
 9. Track and close. Board card: ready, then in progress once the
-   workspace exists, in review once the PR is open, and done only after step
+   worktree exists, in review once the PR is open, and done only after step
    8 passed per `sks-project`. The issue closes N of N with the validation
    evidence quoted; merge alone closes nothing per `sks-land` post-merge.
 
@@ -286,4 +286,4 @@ section.
 - `sks-project` — the tracking surface the phases mirror.
 - `sks-audit` — the surface that finds maintenance work.
 - `sks-fastlane` — trivial fixes that skip the train.
-- `sks-gc` — retire the workspace and bookmark after landing.
+- `sks-gc` — retire the worktree and branch after landing.

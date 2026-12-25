@@ -102,9 +102,6 @@ cd /clone && git pull --ff-only
 for d in skills/*/*/; do cp -R "$d" ~/.vibe/skills/; done
 ```
 
-With jj: `jj git fetch` then `jj rebase -d main@origin` in the clone
-before the copy loop.
-
 These flat homes drift independently of the catalog and hold skills the
 catalog does not ship, so a whole-tree copy is a bulk rewrite: refresh
 only the skills that changed, and classify each drifted copy before

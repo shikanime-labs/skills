@@ -6,7 +6,7 @@ AutoClaw, dsh (DeepSeek Harness), and Claude Code agents.
 
 This catalog encodes **one org-agnostic workflow** distilled from practice,
 covering the full lifecycle: **discussion → issue → issue comments → PR**,
-with proven-done gates, assumption validation, jj-workspace parallel fan-out,
+with proven-done gates, assumption validation, worktree parallel fan-out,
 and stacked PR landing. Organization-specific conventions (shikanime,
 cloud-pi-native, upstream nixpkgs review) live behind per-skill references
 and load only when working in that org's repos.
@@ -109,9 +109,9 @@ Shared doctrine:
 4. **Validate assumptions before work** — probe identity, push rights,
    toolchain, and issue existence; report `BLOCKED:` with evidence and a
    recovery path rather than silently narrowing scope.
-5. **Parallelize in a graph** — `sks-task` fan-out splits multi-unit work into jj
-   workspaces (fan-out), joins with multi-parent commits, lands as independent
-   PRs or stacked chains.
+5. **Parallelize in a graph** — `sks-task` fan-out splits multi-unit work
+   into git worktrees (fan-out), joins with multi-parent commits, lands as
+   independent PRs or stacked chains.
 6. **Many-to-many linkage** — link PRs to issues via Development metadata
    (`addCloseIssueReferences`), never a closing keyword in the body; close
    deliberately after verifying the ledger.
@@ -155,9 +155,9 @@ Operates on code: authoring families, the local loop, the GitHub review loop.
 | --- | --- |
 | `sks-comment` | Use when reading, writing, updating, or moderating comments on issues, PRs, or discussions: cross-surface extraction, the directed-value bar, the look-back loop, and update/rectification routing. |
 | `sks-commit` | Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks such as gitlint or DCO win. |
-| `sks-converge` | Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing. |
+| `sks-converge` | Use when a branch needs restacking onto moved origin/main, merge conflicts or a diverged branch block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing. |
 | `sks-design` | Use when designing or redesigning an interface — landing page, app screen, dashboard, deck, or report — with a taste anchor, a real component system, and screenshot verification. |
-| `sks-dev` | Use when running the local dev loop in a target org's repos: branching in a fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via a plain PR merge or direct push. |
+| `sks-dev` | Use when running the local dev loop in a target org's repos: branching in a fresh git worktree, push-to-origin, branch tracking, and landing via a plain PR merge or direct push. |
 | `sks-discussion` | Use when opening an RFC Discussion in the target org as the pre-issue stage: converge on the problem, then derive the issue. |
 | `sks-edit` | Use when a write-phase change needs authoring conventions: match edited files to a topic in the index and load its reference (TypeScript, Nix, secrets, manifests, prose, GitHub text, skills). |
 | `sks-fastlane` | Use when the user designates a change as trivial and asks for an expedited merge: run the eligibility gate — risk label first — then merge once CI is green. |
@@ -173,7 +173,7 @@ Operates on code: authoring families, the local loop, the GitHub review loop.
 | `sks-pr-ready` | Use when switching an org PR from draft to ready for human review: verify CI green on the pushed head, first review done, triage complete, body reconciled with the diff, then mark the PR ready. |
 | `sks-project` | Use when tracking issue/PR advancement on an org board: resolve the board from context or provision one, set Status to the real phase, audit drift. |
 | `sks-review` | Use when reviewing code, a diff, a PR, or an issue — including unattended org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or catalog-skill topic. |
-| `sks-split` | Use when one commit or in-flight stack (jj or plain git) has grown multiple responsibilities and must be split into parallel sibling units or a parent/child stack, per unit pair by dependency. |
+| `sks-split` | Use when one commit or in-flight stack has grown multiple responsibilities and must be split into parallel sibling units or a parent/child stack, per unit pair by dependency. |
 | `sks-triage` | Use when triaging org issues, PRs, discussions, or notification queues: sweep a repo or org, assign empty context-derivable fields, close unworkable items, requalify when evidence moved. |
 
 ### Security
@@ -208,9 +208,9 @@ Agent orchestration and substrate.
 | `sks-autopilot` | Use when enabling or running unattended repo automation — auto-opening PRs, auto-fixing PR checks and reviews, archiving sessions after PR merge or close — on any harness. |
 | `sks-bulk` | Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result. |
 | `sks-curate` | Use when updating, improving, compressing, or token-optimizing a skill or profile in a skills catalog: rework the body, tighten it, refresh evals, and keep it loadable. |
-| `sks-delegate` | Use when isolating one unit of work in a fresh jj workspace — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and bookmarks/pushes stay scoped. |
+| `sks-delegate` | Use when isolating one unit of work in a fresh git worktree — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and branches/pushes stay scoped. |
 | `sks-evolve` | Use when evolving the agent substrate without a hand-named target: mine experience for signals, evolve skills, profiles, memory, conventions, cron, or config, and repeat the fitness loop. |
-| `sks-gc` | Use when reclaiming resources leaked by agent workflows: dangling jj bookmarks, skill-created workspaces, leftover working-copy dirs, stale merged branches, and branch-cleanup cron on automata. |
+| `sks-gc` | Use when reclaiming resources leaked by agent workflows: dangling git branches, skill-created worktrees, leftover working-copy dirs, stale merged branches, and branch-cleanup cron on automata. |
 | `sks-selfupdate` | Use when the whole skills catalog needs the curate, land, and resync pass: audit every skill, curate the defects, ship one PR, resync local Hermes agents. |
 | `sks-sudo` | Use when a gh operation must run under a different org identity: lock, switch to the agent account, confirm the flip, restore the operator. |
 | `sks-swarm` | Use when distributing a task across a cluster of agents over A2A — route by capability need, machine resource, and runner pressure, optionally in a disposable sks-adversarial sandbox. |

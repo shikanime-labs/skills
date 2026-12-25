@@ -21,15 +21,10 @@ and some failures are silent or misleading. Verified on this machine.
   takes a PR number, URL, or branch name as a positional arg. Recovery:
   `gh pr view <number> -R <org>/<repo> --json headRefOid` compared to
   the local commit id
-  (`jj log -r @ -T 'commit_id.short()'`).
+  (`git rev-parse --short HEAD`).
 - `gh pr create --label <name>` → `could not add label: '<name>' not found`.
   Repo labels may be restricted — omit `--label` unless the label is known
   to exist; triage adds labels after open.
-- `gh pr create` fails inside a jj isolation workspace ("not a git
-  repository") — gh resolves the remote from the local checkout, which a
-  `jj workspace add` sibling lacks. Do NOT cd back into the clone; pass the
-  repo explicitly: `gh pr create -R <org>/<repo> --head <owner>:<branch> ...`.
-  Same for any `gh` subcommand that infers the remote locally.
 - `gh pr create` stdout can be EMPTY on success (or print only a URL without
   the number). If `gh pr list` confirms creation, do not retry.
 - Landing read-back after create/merge: `gh pr view <n> -R <org>/<repo>
@@ -88,15 +83,14 @@ rejects `headRefName` (`argumentNotAccepted`). To move an existing PR onto
 refactored work, RE-POINT THE PR'S EXISTING BRANCH:
 
 ```bash
-# sideways/backwards needs the flag
-jj bookmark set <pr-branch> -r @ --allow-backwards
-jj git push --remote origin -b <pr-branch>           # "move sideways from ..."
-gh pr view <n> --json headRefName,headRefOid,state,mergeable  # headRefOid == @
+git checkout -B <pr-branch> HEAD          # re-point the PR branch to the new head
+git push --force-with-lease origin <pr-branch>
+gh pr view <n> --json headRefName,headRefOid,state,mergeable  # headRefOid == HEAD
 ```
 
 Plan for this BEFORE pushing a scratch branch: if the work restructures an
 existing open PR, build it directly on that PR's branch from the start — a
-second bookmark cannot be attached to the PR later.
+second branch cannot be attached to the PR later.
 
 ### Remote-ref verification (trust `ls-remote`)
 
@@ -108,7 +102,7 @@ git ls-remote origin refs/heads/<branch>     # bare remote SHA
 gh pr view <n> --json headRefOid             # must equal the local commit id
 ```
 
-Trust `ls-remote` over `jj log -T commit_id` substring matching (graph glyphs
+Trust `ls-remote` over `git log` substring matching (graph glyphs
 cause false mismatches). A force-push that lands `origin/main`'s SHA as the
 PR head collapses the diff and auto-closes the PR — reopen it; the reopened
 PR re-attaches the new head. Expect `mergeable: UNKNOWN` right after a
@@ -164,8 +158,8 @@ omits `line`/`side`.
 ## Web diff padding and the 422 commits lag
 
 GitHub's web diff pads file context — never size a PR from it. Re-measure
-with `gh pr view <n> --json files` / `jj diff -r <branch> --git --stat`.
-Narrow title + large stat = scope-creep check against `main@origin`.
+with `gh pr view <n> --json files` / `git diff --stat origin/main..<branch>`.
+Narrow title + large stat = scope-creep check against `origin/main`.
 
 A commits endpoint that 422s with `files: null` right after a push is
 read-after-write lag, not a bad push — the compare endpoint is consistent:

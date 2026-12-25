@@ -35,7 +35,7 @@ platforms:
 Route a review request to the matching topic and run the shared
 core with it: the Flag test, severity labels, and finding format
 below govern every surface. Reports only — never
-auto-commit/merge/fix. Uses `jj`, `gh`, and standard Hermes
+auto-commit/merge/fix. Uses `git`, `gh`, and standard Hermes
 tools. Automation runs obey `sks-autopilot` by default — the
 auto-fix policy gates unattended review-to-fix runs; this skill
 stays reports-only.
@@ -110,8 +110,8 @@ unattended reviews fan out whatever the size.
 
 ## Prerequisites
 
-- Inside a jj repo (colocated or jj-native) for local diffs; org-repo PR
-  review clones a fresh scratch checkout instead
+- Inside a git repo for local diffs; org-repo PR review clones a fresh
+  scratch checkout instead
   (`references/unattended-pr-fetch.md`)
 - `gh` authenticated for PR-level interaction
 - Optional `ruff`/`eslint`/`tsc`/`go vet`/`pytest`, `ast-grep`,
@@ -147,14 +147,13 @@ posting findings.
 
 ## Pitfalls
 
-- Empty diff → refuse per the invariant above; check `jj status` to say
+- Empty diff → refuse per the invariant above; check `git status` to say
   why it is empty.
 - Large diff (>15k chars) → split by file, review each.
 - Delegated reviewer non-JSON → treat as FAIL (fail-closed).
 - False positives → note intentional patterns, don't block.
 - Lint/test tools absent → skip that check silently; verdict still runs.
-- In jj workspaces `gh` can fail to resolve the repo; always scope issue
-  and PR queries to the explicit `org/repo`
+- Always scope issue and PR queries to the explicit `org/repo`
   (`references/verify-pr-claims.md`). Report a failed or empty search; it
   never blocks the review.
 
