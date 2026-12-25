@@ -108,6 +108,7 @@ deep-dive references:
 | GitHub security alerts | `references/github.md` |
 | Advisory cross-check (403 fallback) | `references/advisory-crosscheck.md` |
 | Perimeter redteam | `references/redteam.md` |
+| Web perimeter edge audit | `references/perimeter.md` |
 | CI failures | `references/ci-failures.md` |
 | Alertmanager alerts | `references/alertmanager.md` |
 | Flux readiness | `references/flux.md` |
@@ -115,6 +116,7 @@ deep-dive references:
 | Fleet host health | `references/host-health.md` |
 | SDLC efficiency | `references/sdlc-efficiency.md` |
 | Source-code security audit | `references/code-security.md` |
+| Agent runtime and harness | `references/agent-runtime.md` |
 | Resource efficiency | `references/resource-efficiency.md` |
 | CronJob health | `references/cronjob-health.md` |
 | Workload authentication failures | `references/workload-auth.md` |

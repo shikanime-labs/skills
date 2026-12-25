@@ -48,6 +48,29 @@ a filled example.
 "RFC for <design>" / "discuss X before an issue" — problem unsettled; no issue
 can be stated yet.
 
+## Validate the why
+
+Before converging a feature or product-direction question, run the
+diagnostics — an RFC that skips them converges on the wrong problem:
+
+1. Who is this for? A specific person, not "developers".
+2. What is the pain? Quantify: how often, how bad, what do they do today?
+3. Why now? What changed that makes this possible or necessary?
+4. What is the 10-star version? If money and time were unlimited.
+5. What is the MVP? The smallest thing that proves the thesis.
+6. What is the anti-goal? What is explicitly NOT built.
+7. How do you know it works? A metric, not vibes.
+
+Record the answers as the discussion's context, with a go/no-go
+recommendation — that is the product brief. A no-go is a valid convergence:
+record it and do NOT derive an issue from it. When choosing between
+candidates, score each on impact (1-5) × confidence (1-5) ÷ effort (1-5),
+then apply the runway, team-size, and dependency constraints. Before a
+launch or first-use claim, audit time-to-value: walk the product as a new
+user, time each step to the first win, and name the top three friction
+fixes. Every recommendation carries a specific next step — the output is an
+actionable brief, not an essay.
+
 ## Surface state
 
 Which repos have Discussions enabled is an org fact (for the shikanime

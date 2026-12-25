@@ -90,8 +90,24 @@ reinforcement, never a substitute for the prose.
 
 Acceptance criteria: a `- [ ]` tasklist, each item phrased so a command can
 decide it. An item is done only once its check ran, never from memory; an
-impossible criterion is struck with a comment, never dropped. Candidate
-solutions belong in comments, not tasklist/body.
+impossible criterion is struck with a comment, never dropped, and one a
+discovered constraint forces is marked revised with the constraint stated —
+never quietly worked around. Candidate solutions belong in comments, not
+tasklist/body.
+
+Scale the depth to the risk. A clear low-risk change ships with the tasklist
+alone; a high-impact change — security, persistent data, migration, external
+API, compliance, meaningful cost — first surfaces its blocking decisions:
+unresolved choices that could create material security exposure, data loss,
+or an irreversible change get explicit confirmation before implementation;
+everything else does not block.
+
+Each criterion names its trigger, the expected observable outcome, any
+prohibited side effect, and how it is verified; "correctly", "securely",
+"fast", "robust" without observable evidence are not criteria. Separate
+discovered facts (technical, read from the repo) from product or business
+constraints: the latter come from the user or a product artifact, never
+inferred from code, and ride as assumptions to confirm.
 
 Comments follow the prose rules in `sks-edit` SKILL.md
 and the comment policy in `sks-comment`: lead with the

@@ -145,6 +145,26 @@ harness in use.
 4. Hand off to `sks-pr` to open the PR and run its duplicate/stack check.
    Do NOT merge here.
 
+## Context retrieval across passes
+
+A delegated unit rarely knows up front which files it needs. Do not
+send everything (context limits) or nothing (missing critical
+context) — retrieve in bounded passes:
+
+1. Start broad: one intent-level search over the repo — the unit's
+   keywords and the likely paths.
+2. Evaluate: which files are directly relevant, which hold related
+   patterns, which are noise — and name the context still missing.
+3. Refine: re-search with the codebase's own terminology (the first
+   pass usually reveals it — a "rate limit" unit may live in code
+   that says "throttle"), the paths the first pass exposed, and
+   exclusions for confirmed-irrelevant paths.
+4. Repeat at most about three cycles, then proceed with the best
+   context found.
+
+Stop at "good enough": a few high-relevance files beat many mediocre
+ones, and a low-relevance file will not become relevant.
+
 ## Pitfalls
 
 - `git worktree add` without a start point bases the new worktree on the

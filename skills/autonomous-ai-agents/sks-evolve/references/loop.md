@@ -34,6 +34,39 @@ graph LR
    (`sks-task`) and compose from the shared pool; depth — chain k refine steps
    carrying accumulated evidence. Choose width to explore, depth to refine.
 
+## Signal quality
+
+A signal is a pattern, not a narration. Before a harvest entry enters the
+backlog it carries three parts: the root cause (the mechanism behind the
+event, not the symptom), a transferable rule ('next time I see [signal], I
+will [action]'), and a recognizable signal — the observable that tells you
+the pattern is active. An entry that only narrates the event carries no
+action and does not rank. When the harvest is large, rank failure and
+correction traces above success narration: a costly failure teaches more
+than a first-try success.
+
+Two filters apply before ranking:
+
+- **Dedup:** the same root cause under a new symptom merges into the
+  existing entry as another example; a new root cause earns a new entry.
+  Search existing records for the root cause's keywords before writing.
+- **Confidence and scope:** weight each learned behavior by how it was
+  earned — repeated observation and uncorrected application raise it,
+  explicit correction or contradicting evidence lowers it; tentative
+  signals are suggestions, high-confidence ones act. Scope a lesson to the
+  project it was learned in — language, framework, and file-layout
+  conventions are project-local — and promote a pattern to the shared
+  substrate only when the same rule appears in two or more projects.
+  Unscoped harvesting is how one project's conventions contaminate
+  another's.
+
+A separate promotion question: a principle recurring across two or more
+skills earns extraction out of the skills and into a shared rule file — but
+only when it is actionable as 'do X' / 'don't do Y' (not 'X matters'), names
+what breaks if it is ignored, and is not already covered by the existing rule
+text, even in different words. A principle seen in one skill stays in that
+skill.
+
 ## Act and measure
 
 3. **Act** — execute through the delegated skill; never hand-write the product

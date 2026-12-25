@@ -83,6 +83,27 @@ self-report is never proof — verify the live issue/PR state before completing
 the card or flipping the Status. No board in the harness: degrade gracefully —
 the Projects board and the existing ledger carry the work state alone.
 
+A second execution surface — an internal tracker beside the public forge —
+is warranted, never mirrored. Create or update the internal item only
+when the work is active, delegated, scheduled, or cross-functional;
+not every public issue earns one. The public surface says what is
+happening; the internal surface carries owner, priority, and lane. When
+work ships or is rejected, post the resolution publicly and mark the
+internal item in the same unit.
+
+A team with no external PM tool at all runs the loop in-repo: an epic
+decomposes into stories, stories are assigned to a sprint, and the loop
+is epic → story → sprint → implement → done. The story file is the
+single source of a story's planning status — the epic and sprint tables
+are derived and regenerate from the story files, never edited by hand.
+Status moves strictly forward one step at a time; a story is never
+`done` while its merge to trunk is unverified, and a failed review
+leaves it in place with a note. Never run the in-repo loop and an
+issue-backed board as parallel authorities for the same work: when the
+initiative outgrows the files — multiple contributors, external
+visibility — export it once (cut issues from the epic), note the
+export, and stop updating the files.
+
 ## Board resolution (from context)
 
 Pick the board from the unit's family, never by habit. The board-per-family

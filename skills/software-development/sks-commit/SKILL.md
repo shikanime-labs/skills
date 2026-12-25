@@ -72,6 +72,11 @@ shape:
   - Good: `Force NFS v4.0 on RWX StorageClasses` + trailer.
   - Bad: `fix: force nfs v4.0` — the conventional prefix is not used here.
 - **Doc repos**: `doc:` prefix, else same shape. No `(...)` in titles/labels.
+- **No hook, no template — measure the repo's own norm first**: read
+  the last ~30 non-merge subject lines before drafting. Do they carry
+  prefixes at all, what length do they cluster at, are scopes used
+  consistently? Draft to the measured norm — the convention lives in
+  the history, never in a guessed rule.
 
 ## Org commit envelope
 

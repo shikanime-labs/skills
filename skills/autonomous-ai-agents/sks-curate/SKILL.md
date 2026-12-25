@@ -97,6 +97,16 @@ entry per step of the curation procedure, marked complete only when the step's
 done condition holds and its output is verified, and marked skipped when the
 step does not apply — the ledger is the execution record; status prose only
 reports outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+
+A catalog-wide stocktake adds two operations to the per-skill ones: Retire
+(low quality, stale, or cost-asymmetric) and Merge (substantial overlap with
+another skill — name the target and what to integrate). Every verdict carries
+a self-contained reason citing its evidence: "Superseded" or "Too long"
+states nothing a reviewer can act on. Scope the pass by what changed — when
+prior results exist, re-evaluate only the skills whose files changed since;
+otherwise take the full inventory. Missing usage data is unmeasured, never
+evidence for retiring a skill.
+
 2. Apply the distillation pass. Classify each edit by axis: invariant
    edits fix cross-domain agentic deficiencies (planning, tool use, context
    management, delegation); domain edits carry the knowledge, procedures,
@@ -282,6 +292,13 @@ naming the ceiling and the upgrade path.
   a bogus diff. If you must move state, abandon the worktree's working-copy
   change with `git restore .`, then `git switch --detach <rev>` to re-anchor
   on the pristine base before porting fixes.
+- **Host-specific tokens ride along silently.** A skill ships to every
+  harness in the catalog. A host variable or host path inside a `bash` fence
+  is literal text on a harness that does not define it, and a frontmatter
+  key one harness tolerates may be rejected by another. Resolve executable
+  fences to portable forms (`$(pwd)`, an explicit path) and keep the
+  frontmatter key set valid on every target host before the skill PR — the
+  audit checks fields, not fence portability.
 
 ## Verification
 
@@ -296,6 +313,15 @@ uvx rumdl check . # markdown lint over SKILL.md + references/ (MD032/MD013)
 Done when the body is within budget, evals pass and match the body, the
 description still triggers, and the before/after delta is stated in numbers.
 Flip the curating PR's board card to `Done` (`sks-project`).
+
+## Compliance probe
+
+Curation grades the body; only a probe grades behavior — whether agents
+actually follow the skill once it is loaded. Evals assert the text is right;
+they cannot show the harness obeys it. When a rework changes a procedure the
+harness must execute, or evals pass while misbehavior persists, measure
+adherence instead of assuming it: read `references/compliance-probe.md` when
+probing whether a skill or rule is followed.
 
 ## Repo-specific curation notes
 

@@ -72,9 +72,15 @@ then a sequential loop over the units.
    `references/skill.md`, Before You Write: does a skill for this source or
    topic already exist, is the material a rule rather than a skill, does it
    belong in a catalog family. An existing covering skill is a fold: extend
-   it per `sks-curate`, never a near-duplicate. Done when the verdict is
-   recorded — new skill, fold, or refused — and a new skill has its
-   category from `docs/authoring-practices.md`.
+   it per `sks-curate`, never a near-duplicate. Search beyond the catalog
+   before ruling "new skill": the installed skill directories, any
+   marketplace catalog, GitHub, and a few targeted web queries. Vet every
+   external match before adopting it — read its full body and flag unexpected
+   shell commands, network calls, credential handling, or package installs;
+   prefer copying into a fresh local branch over editing an installed
+   original in place. Done when the verdict is recorded — new skill, fold,
+   or refused — and a new skill has its category from
+   `docs/authoring-practices.md`.
    Grounding for a source is the source text itself: that file's rung 3,
    a real execution, applies to execution-derived skills only, so never
    run a procedure to earn it.
@@ -125,6 +131,12 @@ reference files the reader can load on demand.
 - **Mirror edits.** A skill learned straight into the live mirror dies at
   the next resync; lessons land as catalog PRs, and the mirror check lives
   in `sks-curate`.
+- **Private state rides along.** A workflow distilled from local notes or an
+  operator prompt carries its state with it: absolute paths, credentials and
+  tokens, account or client names, raw logs from private systems. Rewrite
+  paths repo-relative or as placeholders, describe credential needs by
+  provider only, drop raw exports; a workflow that only makes sense with
+  private state stays local and never ships.
 
 ## Verification
 

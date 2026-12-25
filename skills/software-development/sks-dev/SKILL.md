@@ -307,6 +307,23 @@ topic file's rules (`sks-edit` `references/ts.md`, `nix.md`,
 policy, prose caps) live in
 `skills/software-development/sks-edit/references/text.md`.
 
+## Test-first and pre-PR verification
+
+A behavior change starts test-first: write or extend a test that
+fails for the intended reason — RED means the test actually ran and
+failed for the intended gap, not a broken setup — then the minimal
+change to GREEN, then refactor while green. A test that was only
+written does not count, and production code is not touched until RED
+is confirmed.
+
+Before the PR opens, run the repo's own pinned checks (build, types,
+lint, tests) over the affected scope and record each exit status. A
+blocked or failed required check is NOT READY; a check that could not
+run is reported NOT RUN — never PASS, never zero matches. Tests run
+only against local or dedicated test resources. Evidence shapes and
+the report contract: `references/verification-gate.md` — read it
+before opening the PR or declaring the unit done.
+
 ## Done is proven, not asserted
 
 "`pushed` / `landed` / `merged`" are claims until verified against real
@@ -329,6 +346,16 @@ output:
   the same or fewer dominant paradigms than it found; a genuinely new
   domain carries the ADR-style justification note in its description.
   Recoherence work is finished, never parked mid-transition.
+- **Completion is machine-verifiable, never self-reported:** the
+  checks ran and passed. Heuristic signals (e.g. "skip tests for
+  now", "pre-existing bug") warn but never block; a gate blocks only
+  on conditions the worker can still fix — an unfixable condition is
+  reported as blocked with its recovery, never retried in a loop.
+- Report execution state in exact words — inspected, changed
+  locally, verified locally, committed, pushed, blocked — and never
+  claim "fixed" until the proving command has been rerun. When the
+  same failure signature keeps recurring, stop broad retries and
+  narrow the scope.
 
 ## Repo class detection
 

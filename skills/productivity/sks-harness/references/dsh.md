@@ -97,3 +97,17 @@ Carried in `sks-schedule` `references/dsh.md`.
 - Desktop app: Electron state under
   `~/Library/Application Support/@deepseek-ai/dsh-desktop`
   (observed).
+- Skill-root priority (setup guide): the project `.dsh` and `.agents`
+  roots beat `~/.dsh`; skip linking or copying a skill whose name
+  already exists in a higher-priority root.
+- Config loader rules (setup guide): in `cordis.patch.yml`, a plain
+  `- id:` top-level entry is silently dropped, and `insert` under an
+  existing non-group id is rejected as "not a group"; first-party
+  plugin packages need no profile `package.json` entry. Compose exit
+  status stays 0 even when the loader drops or rejects an entry —
+  those problems surface only on stderr. Verify a config write with
+  `dsh --profile <name> --dump-config`, grep for the entry id, and
+  confirm stderr is empty.
+- The CLI/web profile route is the validated one; the desktop profile
+  has a separate installation-owned runtime, so verify skill
+  discovery there independently (setup guide).
