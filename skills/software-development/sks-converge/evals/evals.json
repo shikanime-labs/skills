@@ -17,13 +17,13 @@
     },
     {
       "id": 2,
-      "expected_output": "Explains the git conflict-marker dialect (<<<<<<< HEAD = destination side, >>>>>>> = rebased commit side) so files are merged, not mangled.",
+      "expected_output": "Explains the git conflict-marker dialect (\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD = destination side, \u003e\u003e\u003e\u003e\u003e\u003e\u003e = rebased commit side) so files are merged, not mangled.",
       "files": [],
-      "prompt": "My conflicted file has <<<<<<< and >>>>>>> markers after a rebase — which side is which?",
+      "prompt": "My conflicted file has \u003c\u003c\u003c\u003c\u003c\u003c\u003c and \u003e\u003e\u003e\u003e\u003e\u003e\u003e markers after a rebase — which side is which?",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-converge'",
-        "Body documents that the '<<<<<<< HEAD' block is the destination side",
-        "Body documents that the '>>>>>>> <commit>' block is the rebased commit's change"
+        "Body documents that the '\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD' block is the destination side",
+        "Body documents that the '\u003e\u003e\u003e\u003e\u003e\u003e\u003e \u003ccommit\u003e' block is the rebased commit's change"
       ]
     },
     {
@@ -47,7 +47,7 @@
         "YAML frontmatter parses and 'name' equals 'sks-converge'",
         "Body mentions git status ahead/behind as the divergence locator",
         "Body directs reconciling both tips into one commit",
-        "Body directs 'git push --force-with-lease origin <branch>' to keep the local side"
+        "Body directs 'git push --force-with-lease origin \u003cbranch\u003e' to keep the local side"
       ]
     },
     {
@@ -163,19 +163,19 @@
     },
     {
       "id": "restack-tree-audit",
-      "expected_output": "No: a clean conflict state is not a correct tree. Commits replayed against hand-resolved parents can silently revert a file, and the branch pushes and fails only at eval time. Ports the trunk's post-fork deltas a whole-side pick dropped (enumerate per file with git diff <fork-point>..origin/main, grep the resolved tree for stale values), audits the final tree against the pre-restack head with git diff --stat and accounts for every entry as trunk content or a deliberate port; for Nix machines repos the gate is the per-host eval sweep because nix-instantiate --parse proves syntax only.",
+      "expected_output": "No: a clean conflict state is not a correct tree. Commits replayed against hand-resolved parents can silently revert a file, and the branch pushes and fails only at eval time. Ports the trunk's post-fork deltas a whole-side pick dropped (enumerate per file with git diff \u003cfork-point\u003e..origin/main, grep the resolved tree for stale values), audits the final tree against the pre-restack head with git diff --stat and accounts for every entry as trunk content or a deliberate port; for Nix machines repos the gate is the per-host eval sweep because nix-instantiate --parse proves syntax only.",
       "files": [],
       "prompt": "I restacked my three-commit branch onto main and there are no conflicts, so the branch pushes fine. Can I open the PR?",
       "assertions": [
         "Body: port the post-fork deltas of the trunk when a whole-file restructure makes a whole-side pick drop them",
-        "Body: enumerate per conflicted file with `git diff <fork-point>..origin/main -- <file>`, port each semantic delta into the PR structure by hand, then grep the resolved tree for the stale values",
+        "Body: enumerate per conflicted file with `git diff \u003cfork-point\u003e..origin/main -- \u003cfile\u003e`, port each semantic delta into the PR structure by hand, then grep the resolved tree for the stale values",
         "Body: a clean conflict state is not a correct tree: commits replayed against hand-resolved parents can silently revert a file to an older shape",
         "Body: the branch pushes and fails only at eval time",
         "Body: audit the final tree against the pre-restack head before pushing",
         "Body: `nix-instantiate --parse` proves syntax only, never scope or option merges",
         "Body: 'Account for EVERY entry as trunk content or a deliberate port'",
-        "Body: `git diff <pre-restack-head> <new-head> --stat`",
-        "Body: `git show <orig-sha>:<path>` recovers the intended"
+        "Body: `git diff \u003cpre-restack-head\u003e \u003cnew-head\u003e --stat`",
+        "Body: `git show \u003corig-sha\u003e:\u003cpath\u003e` recovers the intended"
       ]
     },
     {

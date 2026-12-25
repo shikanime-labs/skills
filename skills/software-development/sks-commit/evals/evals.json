@@ -12,7 +12,7 @@
         "Body: a dead pre-commit config blocks every commit before hooks run — 'cp -L' it",
         "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "Body: a bot-authored commit keeps its author under a human signing committer by carrying the author identity on the commit call while the signing key supplies the committer",
-        "Body: multi-line messages use 'git commit -F <file>' — inline -m strings lose backticks and $ to the shell",
+        "Body: multi-line messages use 'git commit -F \u003cfile\u003e' — inline -m strings lose backticks and $ to the shell",
         "Body: command-line -c wins, then the environment, then repo-local and user-level config",
         "Body treats signing under a non-default identity as set at commit time, with the identity riding the commit call",
         "YAML frontmatter parses and 'name' equals 'sks-commit'",
@@ -22,9 +22,9 @@
         "Body requires the unconditional default co-author trailer 'Co-authored-by: Automata \u003cautomata@shikanime.studio\u003e' in the body itself, not only in a reference",
         "Body requires a plain-English capitalized imperative title with no conventional prefix",
         "Body shows a 'git commit -s' command with three -m blocks",
-        "Body: a follow-up 'git commit --amend' re-renders the trailers under the calling identity and a bare amend re-stamps a second sign-off; assemble the co-author trailer into the message up front and push with 'git push -u origin <branch>'",
+        "Body: a follow-up 'git commit --amend' re-renders the trailers under the calling identity and a bare amend re-stamps a second sign-off; assemble the co-author trailer into the message up front and push with 'git push -u origin \u003cbranch\u003e'",
         "Body: under the org squash-merge default the generated body regenerates the co-author block from commit authorship, the branch trailer is a coin flip, a merge queue takes no merge-time message, only an explicit body file off the queue does",
-        "Body: an amend or sign after the first push rewrites the commit the remote branch names, so push the rewrite with 'git push --force-with-lease origin <branch>'; the rewrite is the PR head only when the remote ref equals it"
+        "Body: an amend or sign after the first push rewrites the commit the remote branch names, so push the rewrite with 'git push --force-with-lease origin \u003cbranch\u003e'; the rewrite is the PR head only when the remote ref equals it"
       ]
     },
     {
@@ -106,12 +106,12 @@
     },
     {
       "id": "rewrite-push-force-lease",
-      "expected_output": "Explains that an amend or sign after the first push rewrites the commit the remote branch already names, so a plain push refuses the non-forward move. Push the rewrite with git push --force-with-lease origin <branch>, then read the remote ref back — the rewrite is the PR head only when the remote ref equals it.",
+      "expected_output": "Explains that an amend or sign after the first push rewrites the commit the remote branch already names, so a plain push refuses the non-forward move. Push the rewrite with git push --force-with-lease origin \u003cbranch\u003e, then read the remote ref back — the rewrite is the PR head only when the remote ref equals it.",
       "files": [],
       "prompt": "I amended a commit I had already pushed and now git push is rejected. Why is my work not on the PR?",
       "assertions": [
         "Body: an amend or sign after the first push rewrites the commit the remote branch already names, and a plain push refuses the non-forward move",
-        "Body: push the rewrite with 'git push --force-with-lease origin <branch>'",
+        "Body: push the rewrite with 'git push --force-with-lease origin \u003cbranch\u003e'",
         "Body: the rewrite is the PR head only when the remote ref equals it; read the remote ref back"
       ]
     }
