@@ -243,6 +243,9 @@ loaded in the system prompt. The catalog profiles carry:
 - `reviewer`: `sks-harness`, `sks-review`
 - `designer`: `sks-harness`, `sks-design`
 
+The Home Manager module sets `sks-commit` and `sks-pr` for every agent it
+configures.
+
 ## Development
 
 ```bash
