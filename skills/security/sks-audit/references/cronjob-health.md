@@ -104,7 +104,7 @@ CP-admin vantage (`ssh root@ashira`,
 ## State directory
 
 The filing sweeps keep dedup state under one state dir:
-`HERMES_TRIAGE_STATE_DIR` overrides; else `~/.hermes/triage-state`.
+`HERMES_TRIAGE_STATE_DIR` overrides; else `$HERMES_HOME/triage-state`.
 Files: `cronjob-sweep-state.json`, `tls-expiry-sweep-state.json`,
 `remote-write-attribution-sweep-state.json`, and the advisory
 cross-check state file.
