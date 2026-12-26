@@ -46,19 +46,18 @@ mean those fields stay empty.
 
 ### 3. Decide each field (apply only if empty + value exists in repo)
 
-**Audit body completeness first.** Before deriving any field from the
-content, compare the body with the template the repo actually ships: the
-query order and fallback shape live in `sks-issue` ("Templates: query,
-then conform"), never hardcoded here. A required section that is absent,
-empty, or still placeholder text is a completeness gap: post one comment
-naming the exact sections (`gh issue comment --body-file`, one subject per
-comment per `sks-comment`) and ask the author to fill them. Never rewrite
-the body during triage — authoring is `sks-issue`'s job — and never derive
-a field from a section that is missing; fields come from the content that
-is actually present plus other evidence. Report the gap in the triage
-result. In requalification (step 7), a body edited to close a
-completeness gap is moved evidence: re-derive only fields whose
-derivation changed.
+**Audit body completeness first.** Before deriving any field from the content,
+compare the body with the template the repo actually ships: the query order and
+fallback shape live in `sks-edit` `references/github-text.md` ("Templates:
+query, then conform"), never hardcoded here. A required section that is absent,
+empty, or still placeholder text is a completeness gap: post one comment naming
+the exact sections (`gh issue comment --body-file`, one subject per comment per
+`sks-comment`) and ask the author to fill them. Never rewrite the body during
+triage — authoring is `sks-issue`'s job — and never derive a field from a
+section that is missing; fields come from the content that is actually present
+plus other evidence. Report the gap in the triage result. In requalification
+(step 7), a body edited to close a completeness gap is moved evidence:
+re-derive only fields whose derivation changed.
 
 - **type** — if empty and the repo has issue types: map by meaning
   (defect/regression→`Bug`, new capability→`Feature`,

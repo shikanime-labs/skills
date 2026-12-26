@@ -93,7 +93,8 @@ missing one fails before review.
 - `depends_on`: the skills the steps load or hand work to, each named in the
   body at that step and listed in `related_skills`. Leave out the baseline
   (`sks-harness`, and `sks-task` for the ledger alone), skills the body only
-  routes away to, and the next stage after this one.
+  routes away to, and the next stage after this one. Loading another
+  skill's file makes it a dependency; dependencies never form a loop.
 - A tracker line in the body — the execution-ledger tracker: "Track the
   <work> in the harness todo toolset (`todo_list`): one entry per
   <procedure unit>, marked complete only when
@@ -119,7 +120,7 @@ missing one fails before review.
   exempt from the body-skeleton and tracker-line rules, and carries the
   vendor as `author`.
 - Every audit surface ships fixture evals staged per the
-  procedures in `sks-review` `references/toolchain.md`: inline
+  procedures in `references/toolchain.md`: inline
   python drives the deterministic logic in `scripts/*.py` in
   stages, printing `EVAL PASS` and cleaning up its own fixtures
   in a `finally` block (`shutil.rmtree`). Fixtures and assertions
@@ -140,8 +141,7 @@ Every `references/*.md` in the catalog obeys:
   fleet names (`automata-cron.md`). One topic owns one file:
   `references/<topic>.md` carries its detail as `##` sections, never
   `<topic>-<detail>.md` fragments; sweeps are `scripts/sweep-<topic>.py`;
-  evals are `evals/<topic>.json`, staged per `sks-review`
-  `references/toolchain.md`.
+  evals are `evals/<topic>.json`, staged per `references/toolchain.md`.
   Base-level shared references keep bare names (`fleet-runtime.md`).
 - **No dated operational state.** Per-run queues, sweep logs, and dated
   resolution lists live in operational state dirs, never in committed
@@ -231,7 +231,7 @@ Every `references/*.md` in the catalog obeys:
    sufficient: an iteration succeeds only when the candidate demonstrates
    its assertions AND the comparison shows no significant regression; a
    re-read alone never substitutes for the comparison. Every `sks-edit`
-   topic per `sks-review` `references/toolchain.md` (rumdl +
+   topic per `references/toolchain.md` (rumdl +
    eval-schema/pointer checks over `evals/<topic>.json`); run it before
    shipping a topic change.
 

@@ -82,12 +82,21 @@
               touch "$out"
             '';
 
-        devenv.shells.default.imports = [
-          devlib.devenvModules.git
-          devlib.devenvModules.nix
-          devlib.devenvModules.python
-          devlib.devenvModules.shell
-        ];
+        devenv.shells.default = {
+          imports = [
+            devlib.devenvModules.git
+            devlib.devenvModules.nix
+            devlib.devenvModules.python
+            devlib.devenvModules.shell
+          ];
+          # .python-version names a uv-managed interpreter that this shell,
+          # with uv downloads off, cannot fetch: use the one it synced.
+          enterTest = ''
+            export UV_PYTHON="$UV_PROJECT_ENVIRONMENT/bin/python"
+            uv run --locked pytest
+            uv run --locked ruff check .
+          '';
+        };
       };
       systems = [
         "x86_64-linux"

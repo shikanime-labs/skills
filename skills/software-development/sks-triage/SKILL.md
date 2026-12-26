@@ -4,15 +4,14 @@ description: >-
   Use when triaging org issues, PRs, discussions, or notification queues: sweep
   a repo or org, assign empty context-derivable fields, close unworkable items,
   requalify when evidence moved.
-version: 0.16.1
+version: 0.16.2
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
-      - sks-converge
-      - sks-issue
+      - sks-edit
   hermes:
     tags:
       - github
@@ -21,13 +20,14 @@ metadata:
       - pull-requests
       - metadata
     related_skills:
-      - sks-issue
-      - sks-pr
-      - sks-plan
-      - sks-milestone
       - sks-bulk
-      - sks-harness
       - sks-converge
+      - sks-edit
+      - sks-harness
+      - sks-issue
+      - sks-milestone
+      - sks-plan
+      - sks-pr
 platforms:
   - linux
   - macos
@@ -195,7 +195,8 @@ without exactly one tier (the audit shape lives in
 
 Read `references/issue-sweep.md` on an org-scope issue sweep, or on
 request: classes and age gates measured on last activity, one summary
-issue per systemic pattern (`sks-issue` body shape), and close
+issue per systemic pattern (body shape: `sks-edit`
+`references/github-text.md`), and close
 discipline — report `close <N>` and wait for the user's explicit
 go-ahead. The sweep closes nothing on its own.
 
@@ -214,8 +215,8 @@ already set — a dated verification comment is often the only signal filling
 an invisible date gap and doubles as the moved-evidence probe. A label, a
 stale memory, or an old comment cannot mark a criterion met or declare an
 item ready, completed, duplicate, blocked, or out of scope; a ledger tick
-needs verified diff/check evidence (Gate 2 in
-`sks-converge/references/pr-resolve.md`). A missing or
+needs verified diff/check evidence (`sks-task`
+`references/acceptance-ledger.md`). A missing or
 placeholder `body` is a completeness gap, not a stop signal — the fill
 rules for it are in `references/triage.md`.
 

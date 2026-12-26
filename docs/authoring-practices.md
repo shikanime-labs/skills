@@ -93,7 +93,9 @@ generated table: `docs/agent-workflow.md`, Roles and dependencies.
   `related_skills`.
 - `scripts/catalog-audit.py` in `sks-curate` fails a role that contradicts
   the catalog: a direct skill something depends on, or a transient one
-  nothing does.
+  nothing does. It also fails a dependency loop, and a step that loads another
+  skill's file without declaring that skill. How to break a loop is in
+  `docs/agent-workflow.md`.
 
 ## Tier costs and loading levels
 

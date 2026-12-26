@@ -206,8 +206,8 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
   AGENTS enforcement post-landing.
 - A CODEOWNERS-gated merge needs an approval pinned to the exact head SHA,
   and any force-push voids the old approval — say so and ask for a
-  re-approval instead of retrying the merge. Resolve the SHA and merge per
-  `sks-pr/references/landing-protections.md`.
+  re-approval instead of retrying the merge. The merge itself is
+  `sks-land`'s.
 - Mention pings fire on edit too — escaping `@` after posting is too late
   for the notification, only for the rendered text.
 - Auto-generated blocks (CodeRabbit release notes) appended to a body are
@@ -283,8 +283,8 @@ nothing runs (docs, comments).>
 Related: <commits/specs/changelogs proving the solution>
 ````
 
-The issue link is Development metadata (`addCloseIssueReferences`,
-`sks-triage/references/pr-scope.md`), never a body line.
+The issue link is Development metadata (`addCloseIssueReferences`, which
+`sks-pr` runs after opening), never a body line.
 
 ## Issue body
 

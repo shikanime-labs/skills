@@ -474,7 +474,7 @@ default squash body.
   `removed_from_merge_queue` fires while the intended files are clean.
   Never re-arm on the same head: read `git show --stat HEAD`, strip the
   foreign paths, and re-run every gate on the new head (the sweep rule
-  itself lives in sks-dev `references/git-commit-pitfalls.md`).
+  itself is `sks-dev`'s).
 - Resolving a review thread takes the thread's GraphQL node id
   (`PRRT_...`), not a REST id, and the mutations have exact types:
   `mutation{resolveReviewThread(input:{threadId:"PRRT_..."}){thread{isResolved}}}`

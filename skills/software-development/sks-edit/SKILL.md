@@ -4,14 +4,13 @@ description: >-
   Use when a write-phase change needs authoring conventions: match edited files
   to a topic in the index and load its reference (TypeScript, Nix, secrets,
   manifests, prose, GitHub text, skills).
-version: 0.7.1
+version: 0.7.2
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: transient
-    depends_on:
-      - sks-review
+    depends_on: []
   hermes:
     tags:
       - editing
@@ -39,7 +38,7 @@ in one topic file under `references/`. Match the files being edited to
 the table below, load the matched topic file, and apply its rules. If
 several rows match, prefer the most specific.
 
-Verify a topic per `sks-review` `references/toolchain.md` (rumdl +
+Verify a topic per `references/toolchain.md` (rumdl +
 eval-schema/pointer checks); run it before shipping a topic change.
 
 ## When to Use
@@ -66,6 +65,7 @@ commit and landing steps around the edit (`sks-dev`).
 | Kubernetes manifests, `kustomization.yaml`, overlays, `Deployment` / `STS` | `references/kubernetes-manifests.md` |
 | Docs, runbooks, commit / PR / issue body (STE prose), error messages | `references/text.md` |
 | GitHub issue / PR / comment body, review threads | `references/github-text.md` |
+| PR title, body, base, repo-class rules | `references/pr-conventions.md` |
 | Markdown files in `skills/`, `docs/`, READMEs (80-column wrap, no parentheses, `per`/`see` cross-references) | `references/markdown-prose.md` |
 
 Do not double-apply: if a `.nix` module emits YAML (`sopsFile`,
@@ -140,6 +140,8 @@ the prose topic: `references/text.md`. Topic files point at them from there.
 - `sks-dev` — the loop whose write phase loads this skill.
 - `sks-commit`, `sks-pr` — the surfaces the authored text ships on.
 - `sks-review` — enforces the same conventions on the diff.
+- `references/toolchain.md` — verifying a topic, grading a rewrite, and staging
+  fixture evals.
 
 ## Verification
 

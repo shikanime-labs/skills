@@ -328,6 +328,8 @@ test -d .git && git log -1 origin/main --format=%h
   assumptions name: identity and permissions, org repo enumeration,
   landing, the planning-status write, and the API-budget
   fallback.
+- `references/cdp-attach.md` — driving a GitHub page through the Chrome
+  debug port, for the settings no API covers.
 
 ## Execution ledger
 

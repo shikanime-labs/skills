@@ -4,7 +4,7 @@ description: >-
   Use when running the local dev loop in a target org's repos: branching in a
   fresh git worktree, push-to-origin, branch tracking, and landing via a
   plain PR merge or direct push.
-version: 0.15.1
+version: 0.15.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -242,7 +242,7 @@ Never trust a push success line: `Everything up-to-date` can print while
 nothing moved, and a rewritten head lands only with `--force-with-lease`.
 Verify the branch and PR head actually moved (`git branch -vv`; the PR
 head read against the local commit is in `references/github.md`).
-Recovery: `references/git-recovery.md`.
+Recovery: `sks-commit` `references/git-recovery.md`.
 
 An **unpushed** commit that went wrong is the cheapest undo:
 `git reset --hard HEAD^` leaves the parent and branch untouched. Prefer it
@@ -366,11 +366,12 @@ output:
 - Surface blocked steps (branch protection, a wrong-account refusal, a
   rejected push) with recovery — never silently skip.
 - **Compare shas at one fixed width.** The recipes are in
-  `references/git-recovery.md`.
+  `sks-commit` `references/git-recovery.md`.
 - **Size the PR from a stat, never from the push output** — `git diff
   --stat origin/main..HEAD` is the number that goes in the PR body.
 - **Prove cross-branch parity diff against diff** — recipe in
-  `references/git-recovery.md`; a failed parity check is not a passed one.
+  `sks-commit` `references/git-recovery.md`; a failed parity check is not a
+  passed one.
 - **Post-landing coherence check:** the unit leaves the codebase with
   the same or fewer dominant paradigms than it found; a genuinely new
   domain carries the ADR-style justification note in its description.
@@ -414,7 +415,7 @@ Deep recipes live in `references/`; read the file when its condition fires:
   or a push/merge is rejected: ruleset-based detection (the classic read
   404s), the code-owner-review rule forcing the admin squash merge, gitlint
   CC1 sign-off.
-- `references/git-recovery.md` — a git op errors, sha-width compare:
+- `sks-commit` `references/git-recovery.md` — a git op errors, sha-width compare:
   stray commit on protected `main`, foreign WIP commit, rebase onto moved
   `main`, silent push no-op, diverged branch, lost worktree, mine-a-revert
   backport, re-applying a stale PR diff (reverts newer main as a rider),
@@ -435,7 +436,7 @@ Deep recipes live in `references/`; read the file when its condition fires:
   (French artifacts, checkout layout, toolchain commands,
   unsalted-token/ArgoCD/GitLab-409 pitfalls, migration parity, preview
   deploys on `labeled` only, reading the reference checkout read-only).
-- `references/cdp-attach.md` — driving a GitHub page through the Chrome
+- `sks-harness` `references/cdp-attach.md` — driving a GitHub page through the Chrome
   debug port for UI-only recipes (Origin-suppressed WS attach).
 - `references/pitfalls.md` — dual-clone discipline (skill mirror vs the
   org repo root), dirty working copies, kustomize generator-not-found,

@@ -25,9 +25,9 @@ Two rules distinguish it from fill:
 
 - **State is a field too.** Study first; the verdict drives the acceptance
   ledger before any close. Ticks come only from verified evidence
-  (Gate 2 in `sks-converge/references/pr-resolve.md`); impossible criteria
+  (`sks-task` `references/acceptance-ledger.md`); impossible criteria
   are struck with a comment,
-  never dropped (`sks-issue`). During a sweep report the verdict and close
+  never dropped. During a sweep report the verdict and close
   nothing — deliberate closure is `issue-scope.md` + `issue-close.md`
   territory.
 

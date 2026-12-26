@@ -24,7 +24,7 @@ for one repo at bootstrap or a backfill sweep over many.
 
 ## Procedure
 
-1. **Attach** per `sks-dev` `references/cdp-attach.md`: find the
+1. **Attach** per `sks-harness` `references/cdp-attach.md`: find the
    logged-in GitHub tab on the debug port, connect with
    `suppress_origin=True`.
 
@@ -51,7 +51,7 @@ for one repo at bootstrap or a backfill sweep over many.
 4. **Scroll, then click Save.** The commit-summary field and the Save button
    sit below the fold. The button's label is `Save page` (verified in a
    live run) — match on it explicitly, not on `'Save'`; then the
-   shared scroll-then-click dispatch (`sks-dev`
+   shared scroll-then-click dispatch (`sks-harness`
    `references/cdp-attach.md`).
 
 5. **Verify by remote materialization, not DOM.** The wiki remote only
@@ -99,5 +99,5 @@ before/after per repo to a JSONL as you go. At the auto-close sweep's scale
 The connect-and-click machinery — finding the GitHub tab on the
 debug port, connecting with `suppress_origin=True`, the
 scroll-then-click dispatch, and the shared pitfalls — lives in
-`sks-dev` `references/cdp-attach.md`; this recipe covers only
+`sks-harness` `references/cdp-attach.md`; this recipe covers only
 its surface-specific steps.

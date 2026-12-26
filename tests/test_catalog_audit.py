@@ -79,6 +79,45 @@ def test_an_unknown_dependency_is_an_issue(audit, tmp_path):
     assert notes == ["unknown skill name in SKILL.md: sks-gone"]
 
 
+def test_a_dependency_loop_is_an_issue_on_every_skill_in_it(audit, tmp_path):
+    skill(tmp_path, "sks-start", "direct", ["sks-one"], "Run `sks-one`.")
+    skill(tmp_path, "sks-one", "both", ["sks-two"], "Run `sks-two`.")
+    skill(tmp_path, "sks-two", "both", ["sks-one"], "Run `sks-one`.")
+    output = audit(tmp_path)
+    assert findings(output, "sks-start")[0] == []
+    assert findings(output, "sks-one")[0] == [
+        "dependency loop: sks-one -> sks-two -> sks-one"
+    ]
+    assert findings(output, "sks-two")[0] == [
+        "dependency loop: sks-two -> sks-one -> sks-two"
+    ]
+
+
+@pytest.mark.parametrize(
+    "citation",
+    [
+        "`sks-step` `references/own.md`",
+        "`sks-step`'s\n`references/own.md`",
+        "`sks-step/references/own.md`",
+    ],
+)
+def test_loading_an_undeclared_skill_is_an_issue(audit, tmp_path, citation):
+    skill(tmp_path, "sks-loop", body=f"Follow {citation}.")
+    skill(tmp_path, "sks-step", references={"own.md": "# Own\n"})
+    issues, _ = findings(audit(tmp_path), "sks-loop")
+    assert issues == [
+        "SKILL.md loads sks-step references/own.md but depends_on omits sks-step"
+    ]
+
+
+def test_routing_to_another_skills_file_is_not_a_dependency(audit, tmp_path):
+    skill(tmp_path, "sks-loop")
+    skill(tmp_path, "sks-step", references={"own.md": "# Own\n"})
+    path = tmp_path / "skills" / "tools" / "sks-loop" / "SKILL.md"
+    path.write_text(path.read_text() + "\n- `sks-step` `references/own.md`\n")
+    assert findings(audit(tmp_path), "sks-loop")[0] == []
+
+
 @pytest.mark.parametrize(
     "line",
     [

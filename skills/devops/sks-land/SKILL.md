@@ -3,16 +3,16 @@ name: sks-land
 description: >-
   Use when landing a target-org PR after reconciliation by sks-converge and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.11.1
+version: 0.11.2
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
+      - sks-commit
       - sks-converge
       - sks-issue
-      - sks-plan
       - sks-project
       - sks-sudo
       - sks-task
@@ -22,15 +22,16 @@ metadata:
       - pull-requests
       - merge
     related_skills:
+      - sks-commit
       - sks-converge
+      - sks-harness
+      - sks-issue
+      - sks-plan
       - sks-pr
       - sks-pr-ready
-      - sks-sudo
-      - sks-issue
-      - sks-review
-      - sks-harness
       - sks-project
-      - sks-plan
+      - sks-review
+      - sks-sudo
       - sks-task
 platforms:
   - linux
@@ -47,10 +48,9 @@ or reconciling (`sks-converge`) — this skill only lands.
 
 ## Plan lookup
 
-Before working an item, read the `sks-plan` that produced it: the plan
-owns Start and Target dates — never replace them with a guess. No plan:
-say so; route board-driven units back to `sks-plan`, while a standalone
-bump with no linked issue and no card records "no plan" and proceeds.
+Before working an item, follow `sks-task` `references/plan-lookup.md`. A
+standalone bump with no linked issue and no card records "no plan" and
+proceeds.
 The board is the plan's state: landing flips the card (step 4) and
 records any slip against the planned Target date — never leave a landed
 unit reading `In progress` or `In review`.
@@ -284,8 +284,8 @@ route.
    Not `Done` → set it per the `sks-project` Procedure. Reconcile dates
    against the unit table: a merge time past the planned Target date is
    a slip — write the actual landing date and say so, never move Target
-   to match. Under the parent epic, read the sub-issue tree per
-   `sks-plan` step 6: a landed unit closes its node; when every child
+   to match. Under the parent epic, read the sub-issue
+   tree the plan created: a landed unit closes its node; when every child
    is closed, surface the epic for `sks-milestone`, do not close it from
    here.
 

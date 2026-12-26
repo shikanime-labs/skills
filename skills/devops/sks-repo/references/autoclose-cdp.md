@@ -15,7 +15,7 @@ one repo at bootstrap or a backfill sweep over many.
 
 ## Procedure
 
-1. **Attach** per `sks-dev` `references/cdp-attach.md`: find the
+1. **Attach** per `sks-harness` `references/cdp-attach.md`: find the
    logged-in GitHub tab on the debug port, connect with
    `suppress_origin=True`.
 
@@ -43,7 +43,7 @@ one repo at bootstrap or a backfill sweep over many.
 4. **Scroll, then click.** The checkbox sits far down the page; coordinates
    from `getBoundingClientRect()` are viewport-relative and wrong until the
    element is scrolled in. `input.scrollIntoView({block: 'center'})`, then
-   the shared scroll-then-click dispatch (`sks-dev`
+   the shared scroll-then-click dispatch (`sks-harness`
    `references/cdp-attach.md`) — the click is what saves the setting (no
    submit button).
 
@@ -69,5 +69,5 @@ At #301's scale (23 repos) the whole pass is minutes.
 The connect-and-click machinery — finding the GitHub tab on the
 debug port, connecting with `suppress_origin=True`, the
 scroll-then-click dispatch, and the shared pitfalls — lives in
-`sks-dev` `references/cdp-attach.md`; this recipe covers only
+`sks-harness` `references/cdp-attach.md`; this recipe covers only
 its surface-specific steps.

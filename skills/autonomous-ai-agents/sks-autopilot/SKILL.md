@@ -4,12 +4,12 @@ description: >-
   Use when enabling or running unattended repo automation — auto-opening
   PRs, auto-fixing PR checks and reviews, archiving sessions after PR
   merge or close — on any harness.
-version: 0.1.1
+version: 0.1.2
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
-    role: both
+    role: direct
     depends_on:
       - sks-converge
       - sks-delegate

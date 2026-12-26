@@ -16,6 +16,9 @@ Checks per skills/<category>/<name>/SKILL.md:
   - no list was flattened into a paragraph, in the body or a reference
   - no reference tells the reader to load the file they are already in
   - role and depends_on agree with the rest of the catalog
+  - a step that loads another skill's file declares that skill in depends_on
+    (routing sections and the baseline skills are exempt)
+  - no skill depends on itself through other skills
   - an evals manifest exists and parses
 Prints a JSON report to stdout, a one-line summary to stderr.
 With --roles, prints the roles and dependencies table instead.
@@ -35,11 +38,16 @@ REF_PAT = re.compile(
     r"(?:references|scripts|templates|assets|evals)/[\w\-./]+\.(?:md|py|ya?ml|json)"
 )
 NAME_PAT = re.compile(r"`((?:sks|cpn)-[a-z][a-z-]*)`")
+OWNED_FILE_PAT = re.compile(
+    r"\b((?:sks|cpn)-[a-z][a-z-]*)`?(?:'s)?[\s(/]*`?"
+    r"((?:references|scripts)/[\w\-./]*\w)"
+)
 FENCE_PAT = re.compile(r"\s*(?:```|~~~)")
 LIST_MARK_PAT = re.compile(r"^\s*(?:[-*]|\d+\.)\s+")
 FLAT_PAT = re.compile(r"[.:;)] (?:- |\d{1,2}\. )(?:\*\*|[A-Z`])|\. - \S|[.;)] -$")
 SECTIONS = ("When to Use", "Pitfalls", "Verification", "See also")
 ROLES = ("direct", "transient", "both")
+ROUTING_SECTIONS = ("When to Use", "See also")
 BASELINE = ("sks-harness", "sks-task")
 ROLES_DOC = "docs/agent-workflow.md"
 
@@ -135,6 +143,32 @@ def roles_table(catalog):
     return "\n".join(rows)
 
 
+def loaded_skills(catalog, name):
+    home = catalog[name]["dir"]
+    for path in [home / "SKILL.md", *sorted(home.glob("references/**/*.md"))]:
+        rel = path.relative_to(home).as_posix()
+        for section in re.split(r"^## ", path.read_text(), flags=re.M):
+            if section.startswith(ROUTING_SECTIONS):
+                continue
+            for owner, file in OWNED_FILE_PAT.findall(section):
+                if owner in catalog and (catalog[owner]["dir"] / file).exists():
+                    yield owner, file, rel
+
+
+def loop_through(catalog, name):
+    """Return the shortest dependency path from the skill back to itself."""
+    paths, seen = [[name]], set()
+    while paths:
+        path = paths.pop(0)
+        for dep in catalog[path[-1]]["depends_on"]:
+            if dep == name:
+                return [*path, name]
+            if dep in catalog and dep not in seen:
+                seen.add(dep)
+                paths.append([*path, dep])
+    return None
+
+
 def role_issues(catalog, name):
     skill = catalog[name]
     role, depends_on = skill["role"], skill["depends_on"]
@@ -154,6 +188,15 @@ def role_issues(catalog, name):
             issues.append(f"depends_on {dep} but the body never names it")
         if dep not in skill["related"]:
             issues.append(f"depends_on {dep} missing from related_skills")
+    if name not in BASELINE:
+        issues += [
+            f"{rel} loads {owner} {file} but depends_on omits {owner}"
+            for owner, file, rel in sorted(set(loaded_skills(catalog, name)))
+            if owner not in (name, *BASELINE, *depends_on)
+        ]
+    loop = loop_through(catalog, name)
+    if loop and len(loop) > 2:
+        issues.append(f"dependency loop: {' -> '.join(loop)}")
     users = users_of(catalog, name)
     if role == "direct" and users:
         issues.append(f"role is direct but {', '.join(users)} depend on it")

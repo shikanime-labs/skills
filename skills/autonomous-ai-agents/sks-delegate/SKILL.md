@@ -4,7 +4,7 @@ description: >-
   Use when isolating one unit of work in a fresh git worktree — the mandatory
   entry to implementation for every unit, so concurrent WIP never folds in and
   branches/pushes stay scoped.
-version: 0.6.1
+version: 0.6.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -13,8 +13,6 @@ metadata:
     depends_on:
       - sks-commit
       - sks-gc
-      - sks-plan
-      - sks-pr
       - sks-project
       - sks-task
   hermes:
@@ -60,10 +58,9 @@ has not entered the dev loop.
 
 ## Plan lookup
 
-Before working an item, read the `sks-plan` that produced it and use its unit
-table and dates. The plan owns Start date and Target date; never replace them
-with a guess. If no plan exists, say so and route the item back to `sks-plan`
-before proceeding.
+Before working an item, follow `sks-task` `references/plan-lookup.md`: read the
+plan record on the item, keep its dates, and route an unplanned item back to
+`sks-plan`.
 
 ## When to Use
 
@@ -130,7 +127,7 @@ harness in use.
 2. Copy in ONLY your change files, then commit per `sks-commit` — org
    co-author trailer, value per `references/shikanime.md`. Git does not
    auto-snapshot: `git add` every file you touched, brand-new files
-   included, then commit explicitly; recovery recipes live in `sks-dev`
+   included, then commit explicitly; recovery recipes live in `sks-commit`
    `references/git-recovery.md`. Name the commit:
 
    ```bash
@@ -156,8 +153,8 @@ harness in use.
    `scripts/push.py --push-as <agent account>` pushes the branch and opens
    the PR under that one identity instead.
 
-4. Hand off to `sks-pr` to open the PR and run its duplicate/stack check.
-   Do NOT merge here.
+4. Stop at the pushed branch. `sks-pr` is the next stage: it opens the PR and
+   runs its duplicate/stack check. Do NOT merge here.
 
 ## Context retrieval across passes
 

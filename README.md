@@ -211,7 +211,7 @@ Agent orchestration and substrate.
 | Skill | Role | Description |
 | --- | --- | --- |
 | `sks-adversarial` | both | Use when probing uncertain results in a disposable sandbox — large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change. |
-| `sks-autopilot` | both | Use when enabling or running unattended repo automation — auto-opening PRs, auto-fixing PR checks and reviews, archiving sessions after PR merge or close — on any harness. |
+| `sks-autopilot` | direct | Use when enabling or running unattended repo automation — auto-opening PRs, auto-fixing PR checks and reviews, archiving sessions after PR merge or close — on any harness. |
 | `sks-bulk` | both | Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result. |
 | `sks-curate` | both | Use when updating, improving, compressing, or token-optimizing a skill or profile in a skills catalog: rework the body, tighten it, refresh evals, and keep it loadable. |
 | `sks-delegate` | transient | Use when isolating one unit of work in a fresh git worktree — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and branches/pushes stay scoped. |
@@ -258,15 +258,17 @@ Format Nix files before committing:
 nix fmt
 ```
 
-Run the test suite before committing:
+Test before committing. This runs the git hooks, the test suite and the locked
+ruff, and CI runs the same command:
+
+```bash
+devenv test
+```
+
+Run one part alone while you work:
 
 ```bash
 uv run --locked pytest
-```
-
-Lint and type-check the skill scripts and tests:
-
-```bash
 uv run --locked ruff check .
 uv run --locked ty check
 ```

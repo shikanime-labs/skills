@@ -4,7 +4,7 @@ description: >-
   Use when a branch needs restacking onto moved origin/main, hits merge
   conflicts or has diverged, or a PR's review threads, DoD ledger, and red
   required checks need reconciling before landing.
-version: 0.9.1
+version: 0.9.2
 author: Automata
 license: Apache-2.0
 metadata:

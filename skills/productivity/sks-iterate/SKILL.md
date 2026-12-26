@@ -4,7 +4,7 @@ description: >-
   Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work.
-version: 0.5.1
+version: 0.5.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -64,10 +64,9 @@ improvised card.
 
 ## Plan lookup
 
-Before working an item, read the `sks-plan` that produced it and use its unit
-table and dates. The plan owns Start date and Target date; never replace them
-with a guess. If no plan exists, say so and route the item back to `sks-plan`
-before proceeding.
+Before working an item, follow `sks-task` `references/plan-lookup.md`: read the
+plan record on the item, keep its dates, and route an unplanned item back to
+`sks-plan`.
 
 ## Invoked with no target while a card is in flight
 

@@ -30,8 +30,7 @@ Don't use for: the Nix side of a render flake — that is
 `sks-edit`. sops-encrypted `.enc.*` files — that is
 `sks-edit`. Worktree, commit, and PR mechanics
 — `sks-delegate` / `sks-commit` / `sks-pr`. Deep recipes for Gateway route
-audits live in `sks-dev`'s `references/route-audit.md` behind an explicit
-load condition.
+audits belong to `sks-dev`.
 
 ## Procedure
 

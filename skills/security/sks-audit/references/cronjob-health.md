@@ -84,7 +84,7 @@ CP-admin vantage (`ssh root@ashira`,
 - `jobs -A` can return duplicate names across page boundaries on large
   clusters; the sweep dedups on namespace/name before grouping.
 - Synthetic-reproduction eval (vehicle A): follow the staged
-  fixture procedure in `sks-review` `references/toolchain.md`; it
+  fixture procedure in `sks-edit` `references/toolchain.md`; it
   creates a failing CronJob (every minute, `backoffLimit: 0`) and a
   suspended one in `kube-system` via the CP-admin vantage, waits for
   real backoff exhaustion, runs the sweep twice, asserts the failing

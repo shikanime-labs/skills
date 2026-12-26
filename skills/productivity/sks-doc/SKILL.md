@@ -4,7 +4,7 @@ description: >-
   Use when documenting a project's technical knowledge in its in-repo docs/ and
   GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and
   syncing both after a behavior-changing PR.
-version: 0.6.1
+version: 0.6.2
 author: Automata
 license: Apache-2.0
 metadata:

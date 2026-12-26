@@ -278,4 +278,4 @@ pushed head already carries green checks and a review request. Same PR,
 same branch, fast-forward push: commit on top, then `git push -u origin
 <branch>`. Restoring a wrongly-deleted hunk in that child is `git restore
 --source <base> -- <file>`; name the file — a bare `.` resets the whole
-tree (`references/git-recovery.md`).
+tree (`sks-commit` `references/git-recovery.md`).
