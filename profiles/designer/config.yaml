@@ -9,8 +9,6 @@ agent:
 browser:
   cloud_provider: nous
   use_gateway: false
-context:
-  engine: lcm
 curator:
   consolidate: true
 fallback_providers:
@@ -36,7 +34,6 @@ platforms:
 plugins:
   enabled:
     - disk-cleanup
-    - hermes-lcm
     - honcho
     - ponytail
 providers:

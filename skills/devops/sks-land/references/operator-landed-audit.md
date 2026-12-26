@@ -51,8 +51,8 @@ still at its gates or asleep on a rate-limit reset timer. Before merging after
 any long wait, and before re-running any post-merge step (board flip, wiki
 sync, issue close, evidence cron), settle the live state first:
 `gh api repos/<R>/pulls/<M> --jq '{merged, mergedAt}'` answers instantly even
-when `gh pr view` still serves OPEN, and `lcm_grep session_scope=all` on the
-PR number surfaces a sibling lane's landing report. Verify each artifact the
+when `gh pr view` still serves OPEN, and `session_search` on the PR number
+surfaces a sibling lane's landing report. Verify each artifact the
 sibling claims before doing the work yourself — issue state, `hermes cron list`
 for a scheduled evidence job, the board card — because a duplicated sweep
 double-posts comments, double-schedules crons, and re-closes closed issues. A

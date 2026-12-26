@@ -8,9 +8,9 @@ a fresh host or pod has no plugins yet.
 
 | Home | Plugins |
 | --- | --- |
-| main agent | `hermes-lcm`, `hermes-memory-wiki`, `hermes-mobile-app-connector`, `honcho`, ponytail |
+| main agent | `honcho`, ponytail |
 | `coder` | `honcho` |
-| `designer` | `hermes-lcm`, `honcho`, ponytail |
+| `designer` | `honcho`, ponytail |
 | `reviewer` | `honcho` |
 
 `plugins.enabled` in each home's `config.yaml` is the source of truth. When
