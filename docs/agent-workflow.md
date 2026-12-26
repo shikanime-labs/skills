@@ -41,7 +41,8 @@ worth knowing. The table is generated; after a change to a role or a
 dependency, replace it with the output of:
 
 ```bash
-python3 skills/autonomous-ai-agents/sks-curate/scripts/catalog-audit.py --roles .
+cd skills/autonomous-ai-agents/sks-curate
+python3 scripts/catalog-audit.py --roles ../../..
 ```
 
 | Skill | Role | Depends on | Used by |
