@@ -45,5 +45,5 @@ gh api graphql -f query='{ repository(owner:"<org>", name:"<repo>")
 ## Store quirks
 
 - Wrong-claim rectification on someone else's reply: post the proof as
-  a directed comment, then `sks-moderate` (`OUTDATED`) — hiding a
+  a directed comment, then `references/moderation.md` (`OUTDATED`) — hiding a
   `DC_` target is also GraphQL-only.

@@ -103,7 +103,7 @@
       "files": [],
       "prompt": "Commit my change with the subject 'Triage May Pin Issues; SKS-Moderate May Lock Conversations'.",
       "assertions": [
-        "Body requires sentence-case subjects: first word capitalized, the rest lowercase except proper nouns and catalog skill names (sks-moderate, never SKS-Moderate); no Title Case, no ALL-CAPS"
+        "Body requires sentence-case subjects: first word capitalized, the rest lowercase except proper nouns and catalog skill names (sks-comment, never SKS-Comment); no Title Case, no ALL-CAPS"
       ]
     },
     {

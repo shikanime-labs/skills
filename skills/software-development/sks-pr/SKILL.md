@@ -1,9 +1,8 @@
 ---
 name: sks-pr
 description: >-
-  Use when opening a PR in a target-org repo: push to origin, bare --head,
-  plain-English title, issue linkage, isolation gate, opens as a draft.
-version: 0.6.3
+  Use when opening a PR in a target-org repo or taking its draft to ready for human review: push to origin, bare --head, issue linkage, isolation gate, opens as a draft, ready gate.
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -22,11 +21,11 @@ metadata:
     tags:
       - github
       - pull-requests
+      - review
     related_skills:
       - sks-commit
       - sks-sudo
       - sks-converge
-      - sks-pr-ready
       - sks-land
       - sks-harness
       - sks-autopilot
@@ -228,12 +227,12 @@ PRs assign no reviewer at opening: the repo's CODEOWNERS auto-requests
 the owners. Only `sks-triage` requests a reviewer, and only when the
 PR carries none (`sks-harness` `references/shikanime.md`).
 
-Open every PR as a draft at creation. The promotion gate train belongs to
-`sks-pr-ready`; this skill does not flip the draft. A draft is a holding
+Open every PR as a draft at creation. The promotion gate train is in
+`references/ready-gate.md`; never flip the draft without it. A draft is a holding
 state, not a park: in repos whose CI workflow skips draft PRs (the skills
 repo's `Integration` workflow — its checks read prints nothing for a
-skipped draft) a parked draft can never satisfy the green gate; flip to
-ready via `sks-pr-ready` as soon as the change itself is complete, and hold
+skipped draft) a parked draft can never satisfy the green gate; take it to
+ready as soon as the change itself is complete, and hold
 the PR in draft only while the change is still incomplete.
 
 ### 2d. Verify mergeable after submit
@@ -286,6 +285,14 @@ The read-back is the PR's closing-issues references — it must print the
 intended issue and nothing else; remove a wrong edge with the matching
 unlink mutation, the same shape. The mutations and the read-back live in
 `references/github.md`; recipe: `sks-triage` `references/pr-scope.md`.
+
+### 4. Take the draft to ready
+
+When CI is green and the PR should go to human review, read
+`references/ready-gate.md` and run its gates in order: head pinned, body
+reconciled with the diff, checks green, first review done, triage complete,
+mergeable, then the flip. The first failure stops the flip, and any push
+restarts the gates. The gate never merges; landing is `sks-land`.
 
 ## Post-steps
 

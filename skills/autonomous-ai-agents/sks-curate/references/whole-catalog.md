@@ -1,54 +1,12 @@
----
-name: sks-selfupdate
-description: >-
-  Use when the whole skills catalog needs the curate, land, and resync pass:
-  audit every skill, curate the defects, ship one PR, resync local Hermes
-  agents.
-version: 0.7.2
-author: Automata
-license: Apache-2.0
-metadata:
-  catalog:
-    role: both
-    depends_on:
-      - sks-curate
-      - sks-delegate
-      - sks-dev
-      - sks-land
-      - sks-project
-      - sks-review
-  hermes:
-    tags:
-      - skill-update
-      - curation
-      - resync
-      - workflow
-    related_skills:
-      - sks-curate
-      - sks-dev
-      - sks-delegate
-      - sks-commit
-      - sks-pr
-      - sks-land
-      - sks-harness
-      - sks-project
-      - sks-review
-platforms:
-  - linux
-  - macos
-  - windows
----
+# Whole-Catalog Pass
 
-# Skill Update
+End-to-end update of the catalog: curate each skill and profile (the
+curation procedure in `SKILL.md`), ship the improvements through the dev
+loop, and resync the landed skills to local agents. This is the
+orchestration shell — shipping delegates to its owning skills.
 
-End-to-end update of the catalog: curate each skill and profile
-(`sks-curate`), ship the improvements through the dev loop, and resync the
-landed skills to local agents. This is the orchestration shell —
-curation and shipping delegate to their owning skills.
-
-Read `references/shikanime.md` when operating in a shikanime org
-(the org's skills catalog repo); family list, commit trailer, and resync
-tap live there.
+In a shikanime org the catalog repo and the default resync tap are
+`shikanime-labs/skills`.
 
 **Default scope: every skill and profile in the catalog.** Only narrow
 when the user explicitly lists skills ("update sks-commit only"). "Update the
@@ -59,8 +17,8 @@ when the user named one.
 ## When to Use
 
 - "Update / improve / resync the catalog" or "all skills" — the full pass.
-- A named single skill or small subset routes to `sks-curate`, not this
-  skill.
+- A named single skill or small subset runs the curation procedure in
+  `SKILL.md` alone, not this pass.
 - "Ship skill improvements and pull them into my local agents."
 - "Run the skill maintenance loop after a batch of corrections."
 - A fresh host or pod whose agent has no profiles or plugins yet: run step 5
@@ -77,16 +35,16 @@ ledger is the execution record; status prose only reports outcomes. Read
 1. Scope. Decide the target set:
    - Full pass (default): enumerate the catalog from `README.md` (or the
      `skills/` tree) — every catalog `SKILL.md` and `profiles/<name>/`
-     distribution (families per `references/shikanime.md`).
+     distribution, in every family.
    - Explicit subset: only when the user named several — a single skill is
-     `sks-curate`.
+     the curation procedure alone.
    Record the set. Do not skip skills silently; a skipped one is a reported
    reason, not an omission.
 
-2. Audit every skill in scope. Run `sks-curate`'s audit per skill and
-   record the defects it reports; curation acts on that evidence.
+2. Audit every skill in scope. Run `scripts/catalog-audit.py` and
+   record the defects it reports per skill; curation acts on that evidence.
 
-3. Curate per skill. Load `sks-curate`; apply improvement/compression/
+3. Curate per skill. Follow the curation procedure; apply improvement/compression/
    update to each audited defect, and refresh its `evals/evals.json`. Record
    the baseline and before/after delta for each. Do not ship un-curated edits;
    the curation pass is what keeps the catalog lean.
@@ -101,7 +59,7 @@ ledger is the execution record; status prose only reports outcomes. Read
      review size.
    - Run `sks-review` before requesting merge, then land per `sks-land`
      (or `sks-dev` landing rules). Verify the merge: read the PR's state
-     back (the read lives in `references/github.md`).
+     back (`gh pr view <N> --json state,url` reads `MERGED`).
 
 5. Resync to local agents — After the change lands on `main`, pull
    every updated skill into local agents so future sessions load the new body:
@@ -157,8 +115,7 @@ ledger is the execution record; status prose only reports outcomes. Read
 ## Verification
 
 Complete when every in-scope skill or profile is curated (delta reported
-per skill), merged to `main` (the PR state reads `MERGED` — the read lives
-in `references/github.md`), local agents
+per skill), merged to `main` (the PR state reads `MERGED`), local agents
 load the new bodies (installed-skill list + content check), **and the user has
 explicitly accepted the deployed change** (manual acceptance, step 6). Any
 unmet step is a blocker — say `BLOCKED:` with evidence and recovery, never
@@ -176,15 +133,3 @@ Run `nix fmt` first, every cycle: the script only parses the evals JSON,
 while CI's `treefmt` check enforces the formatter's shape — it escapes
 `<` and `>` as `\u003c` and `\u003e` and re-indents arrays, so a raw
 assertion insert passes the script and lands the PR red.
-
-## See also
-
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
-- `sks-curate` — the per-skill curation pass (step 3).
-- `sks-dev` — the shipping loop (step 4).
-- `sks-delegate`, `sks-commit`, `sks-pr`, `sks-land` — the pieces of
-  step 4.
-- `hermes-agent` — local agent configuration and skills management.

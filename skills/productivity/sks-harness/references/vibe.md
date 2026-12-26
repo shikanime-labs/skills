@@ -7,7 +7,7 @@ setting or file lives, or why the agent did or did not act. Catalog skill bodies
 stay harness-neutral and name Vibe specifics only through this file. Sections
 below are tagged with the primitive surfaces of `references/harness.md`.
 Hermes-side operation — taps and the `hermes skills` resync — is
-`sks-selfupdate`, not this file. The ledger, board, delegation, and scheduler
+`sks-curate`, not this file. The ledger, board, delegation, and scheduler
 sections each locate the skill that carries that detail.
 
 Mistral Vibe is a coding agent on three surfaces: the Vibe CLI, Vibe

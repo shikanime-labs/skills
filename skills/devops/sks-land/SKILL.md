@@ -28,7 +28,6 @@ metadata:
       - sks-issue
       - sks-plan
       - sks-pr
-      - sks-pr-ready
       - sks-project
       - sks-review
       - sks-sudo
@@ -42,9 +41,9 @@ platforms:
 # PR Landing
 
 Land an org PR only after `sks-converge` **reconciled** it and a human
-approving review is in place — protect `main`. Not for opening
-(`sks-pr`), review (`sks-review`), the draft→ready flip (`sks-pr-ready`),
-or reconciling (`sks-converge`) — this skill only lands.
+approving review is in place — protect `main`. Not for
+opening or the draft→ready flip (`sks-pr`), review (`sks-review`), or
+reconciling (`sks-converge`) — this skill only lands.
 
 ## Plan lookup
 
@@ -409,7 +408,7 @@ repo: the Gate 5 flip, the SonarQube gate, the French post-merge rationale.
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
 - `sks-investigate` — root-cause research before any fix.
-- `sks-commit`, `sks-pr` — the conventions Gate 5 enforces before merge.
-- `sks-pr-ready` — the draft→ready flip that precedes the human approval.
+- `sks-commit`, `sks-pr` — the conventions Gate 5 enforces before merge;
+  `sks-pr` also owns the draft→ready flip that precedes the human approval.
 - `sks-project` — card Status flips, including the multi-status-field flip.
 - `sks-tldr` — the landing report block, after user confirmation.

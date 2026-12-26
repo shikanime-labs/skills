@@ -224,7 +224,6 @@ closing it — a child self-report is not proof. Board read primitive:
 - `sks-adversarial` — disposable sandbox; composes this skill + `sks-task`.
 - `sks-investigate` — root-cause discipline; use before isolating a fix.
 - `sks-pr` — open the PR from the pushed branch.
-- `sks-pr-ready` — flip that PR from draft to ready once its gates pass.
 - `sks-gc` — reclaim the worktree/branch once landed.
 - Harness board primitives — the durable escalation path above; the board
   survives restarts, in-process delegation does not.

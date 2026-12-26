@@ -14,7 +14,7 @@
         "Body presents the loop as sense -\u003e decide -\u003e act -\u003e measure",
         "Body mines memory or session history as the signal source",
         "Body treats external sources (upstream releases, papers, sibling catalogs) as evolution signals too",
-        "Body delegates execution to sks-curate, sks-selfupdate, or `sks-edit` `references/skill.md`",
+        "Body delegates execution to sks-curate or `sks-edit` `references/skill.md`",
         "Body never merges or lands its own PR"
       ]
     },
@@ -43,7 +43,7 @@
         "YAML frontmatter parses and 'name' equals 'sks-evolve'",
         "Body contains at least one '##' heading",
         "Body states profiles evolve alongside skills",
-        "Body routes profile work through sks-curate or sks-selfupdate",
+        "Body routes profile work through sks-curate",
         "Body names agent conventions or AGENTS.md as an evolution target",
         "Body names cron or configuration as an evolution target",
         "Body names agent harness configs as an evolution target",

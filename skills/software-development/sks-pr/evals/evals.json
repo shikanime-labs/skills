@@ -162,6 +162,40 @@
       "assertions": [
         "Body defers PR title casing to sks-commit's subject-casing rule (sentence case, no Title Case, no ALL-CAPS skill shorthands)."
       ]
+    },
+    {
+      "id": 13,
+      "expected_output": "The skill validates the draft PR gates in order and flips with gh pr ready only when all pass.",
+      "files": [],
+      "prompt": "CI just went green on PR #42 in shikanime-labs/skills, take it out of draft for review.",
+      "assertions": [
+        "references/ready-gate-github.md: Body pins the PR head via headRefOid before any other gate",
+        "references/ready-gate-github.md: Body requires CI green via gh pr checks before the flip",
+        "references/ready-gate.md: Body requires the first review done with no unresolved blocking finding",
+        "references/ready-gate-github.md: Body flips the draft via gh pr ready",
+        "references/ready-gate.md: Body states the skill never merges"
+      ]
+    },
+    {
+      "id": 14,
+      "expected_output": "The skill reconciles the PR body with the current diff on every push or update before the flip.",
+      "files": [],
+      "prompt": "I pushed a new commit to my draft PR, update it and make it ready for human review.",
+      "assertions": [
+        "references/ready-gate.md: Body reconciles the body with the diff on every push or update",
+        "references/ready-gate.md: Body points to sks-triage/references/pr-scope.md for body↔diff reconciliation",
+        "references/ready-gate.md: Body restarts the gate train at step 1 after any push"
+      ]
+    },
+    {
+      "id": 15,
+      "expected_output": "The skill routes merging away; landing belongs to sks-land after human approval.",
+      "files": [],
+      "prompt": "Merge my ready PR now that the checks pass.",
+      "assertions": [
+        "references/ready-gate.md: Body delegates landing/merging to sks-land",
+        "references/ready-gate.md: Body never merges itself"
+      ]
     }
   ],
   "skill_name": "sks-pr"

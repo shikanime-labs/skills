@@ -15,7 +15,7 @@ retire the unit worktree. Flags: `--pr N --until MERGED`. Runner:
 
 A check run to a conclusion before arming auto-merge or flipping a PR
 ready. Flags: `--run ID`. Terminal failure routes to `sks-converge`
-for reconciliation; terminal success routes to `sks-pr-ready`.
+for reconciliation; terminal success routes to `sks-pr`.
 
 ## Queue watch
 

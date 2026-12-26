@@ -85,6 +85,65 @@
         "Response prescribes adding the tracker line in the catalog-standard wording",
         "Response does not require the tracker line at a fixed position in the body"
       ]
+    },
+    {
+      "id": 7,
+      "expected_output": "Defaults to updating every skill in the catalog, curating each, shipping the full curated set as one atomic PR, and resyncing all updated skills to local agents.",
+      "files": [],
+      "prompt": "Update the skills catalog and sync everything into my local Hermes agents.",
+      "assertions": [
+        "references/hermes-resync.md: Pitfalls: catalog skills reach profile homes as flat 'manual copies'",
+        "references/hermes-resync.md: Pitfalls: 'Install-if-missing scopes profiles, never skills' — a profile with only bundled category dirs ships no catalog copies",
+        "references/hermes-resync.md: Pitfalls: after hand-resolving conflicts, 'Classify BEFORE landing' by diffing the stash's added lines against the candidate tree",
+        "references/hermes-resync.md: Pitfalls: 'hermes skills update' over a git-mirror skills home dies with 'PermissionError' on a read-only bundled stock copy",
+        "references/hermes-resync.md: Profiles: 'A source that is alive but stale' replays that era's SOUL/config/cron without any error — 'hermes profile show \u003cname\u003e' names it",
+        "references/hermes-resync.md: Pitfalls: 'Expect whole-tree drift' — untouched skills lag too, so verify with 'diff -rq \u003crepo skill\u003e \u003ccopy\u003e' empty for every shipped skill",
+        "references/hermes-resync.md: Resync: 'Match each profile's existing layout' when copying catalog skills — flat or nested, whichever the profile already uses",
+        "references/hermes-resync.md: Pitfalls: the stash line diff is 'wrap-sensitive' — a miss whose '8-word windows' all appear in the landed text is a rewrap, not a loss",
+        "references/hermes-resync.md: Pitfalls: a failed '--force' install leaves a half-provisioned profile shell",
+        "references/hermes-resync.md: Pitfalls: 'git stash push' before detaching to 'origin/main'",
+        "references/whole-catalog.md: Body defaults to updating every skill in the catalog",
+        "references/whole-catalog.md: Body narrows to a named subset only when the user explicitly lists skills",
+        "references/whole-catalog.md: Body includes a resync step",
+        "references/whole-catalog.md: Body runs `nix fmt` before the verify-revision gate because the script only parses the evals JSON while CI's treefmt enforces escapes and array indent",
+        "references/whole-catalog.md: Body names mirror WIP that appears after acceptance in the report and offers a follow-up cycle instead of reopening the closed one on its own"
+      ]
+    },
+    {
+      "id": 8,
+      "expected_output": "Audits every in-scope skill (frontmatter, description, evals, .skillignore, line length) and curates only what the audit flags, keeping healthy skills untouched.",
+      "files": [],
+      "prompt": "Which skills actually need curation, and what's wrong with them?",
+      "assertions": [
+        "references/whole-catalog.md: Body: audit drives the pass; curate what the audit flags",
+        "references/whole-catalog.md: Body leaves healthy skills untouched",
+        "references/whole-catalog.md: Body delegates the per-skill audit to sks-curate"
+      ]
+    },
+    {
+      "id": 9,
+      "expected_output": "Resyncs a landed skill into local agents via the harness's skill-manager update, dispatching across every installed profile (hermes profile update per profile, install-if-missing for catalog profiles), routing Hermes-specific tap, copy, and profile paths to references/hermes-resync.md. Repairs a dead source by re-pointing distribution.yaml source: to the durable clone and re-running hermes profile update (--force re-install only as a fallback, since it drops runtime-only config keys), with hermes profile show \u003cname\u003e as the per-profile source-health check.",
+      "files": [],
+      "prompt": "Resync the skills I just merged into my local Hermes setup.",
+      "assertions": [
+        "references/whole-catalog.md: Body routes harness-specific resync to references/hermes-resync.md",
+        "references/whole-catalog.md: Body enumerates installed profiles and resyncs each via hermes profile update",
+        "references/whole-catalog.md: Body refreshes the distribution checkout (fast-forward to origin/main) before dispatching hermes profile update",
+        "references/hermes-resync.md: Body installs profile distributions from a durable clone path, never a scratch/tmp dir a sweeper can remove",
+        "references/hermes-resync.md: Body: repair a dead source by re-pointing the profile's distribution.yaml source: to the durable clone, then re-running hermes profile update",
+        "references/whole-catalog.md: Body keeps the --force re-install as a fallback only, because it drops runtime-only config keys",
+        "references/hermes-resync.md: Body names hermes profile show \u003cname\u003e as the per-profile source-health check",
+        "references/hermes-resync.md: Profiles: the distribution owns each profile's config.yaml, and 'hermes profile update' needs '--force-config' to refresh it",
+        "references/hermes-plugins.md: Plugins: installs each enabled plugin per home with 'hermes plugins install --no-enable', using '-p \u003cprofile\u003e' for profiles",
+        "references/hermes-plugins.md: Plugins: ponytail is cloned at a pinned revision because the curated catalog does not carry it",
+        "references/whole-catalog.md: Body treats a catalog profile that is not installed as a gap to install, not a skip",
+        "references/whole-catalog.md: Body verifies the resync against the installed skill list",
+        "references/whole-catalog.md: Body: land first, resync second — resync only after the change lands on 'main'",
+        "references/hermes-resync.md: Body counts profile presence against both the flat and the nested layout",
+        "references/whole-catalog.md: Body classifies mirror WIP from a patch saved at first sight, never from the live tree after the wait",
+        "references/hermes-resync.md: Pitfalls: 'Profiles do not follow another session's landing' — a merged PR updates nothing under the profile homes, so resync from a pristine export after every landing",
+        "references/hermes-resync.md: Pitfalls: 'A profile-parity check aborts unless the exported file count' 'equals' 'the expected count' — 'git archive' that matched no pathspecs leaves the export empty and every comparison read identical"
+      ]
     }
   ],
   "skill_name": "sks-curate"

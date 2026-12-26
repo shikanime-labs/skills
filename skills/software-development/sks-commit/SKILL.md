@@ -59,7 +59,7 @@ shape:
 
 - **Subject casing**: sentence case — first word capitalized, the rest lowercase
   except proper nouns and skill names spelled as in the catalog. Example:
-  use `sks-moderate`, never `SKS-Moderate`. No Title Case, no ALL-CAPS.
+  use `sks-comment`, never `SKS-Comment`. No Title Case, no ALL-CAPS.
 - **Code repos**: plain English, imperative, capitalized title, **no prefix**.
   The body explains the atomic change: what it does and why, in the commit
   message — never in code comments. Zero comments by default: extract a

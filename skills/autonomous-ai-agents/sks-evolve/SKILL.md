@@ -4,7 +4,7 @@ description: >-
   Use when evolving the agent substrate without a hand-named target: mine
   experience for signals, evolve skills, profiles, memory, conventions, cron, or
   config, and repeat the fitness loop.
-version: 0.3.1
+version: 0.3.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -16,7 +16,6 @@ metadata:
       - sks-edit
       - sks-issue
       - sks-pr
-      - sks-selfupdate
       - sks-task
   hermes:
     tags:
@@ -26,7 +25,6 @@ metadata:
       - profile-maintenance
       - token-efficiency
     related_skills:
-      - sks-selfupdate
       - sks-curate
       - sks-delegate
       - sks-task
@@ -66,7 +64,7 @@ sibling catalogs, OSS, papers), not mutation of internals alone.
 - Recurring friction was re-solved manually more than once.
 - A skill drifted from how work is actually done.
 - Profile-level pain has no owner (token waste, stale persona, dead cron).
-- NOT for a named, one-off fix — run `sks-curate` / `sks-selfupdate` directly.
+- NOT for a named, one-off fix — run `sks-curate` directly.
 
 ## The loop
 
@@ -142,7 +140,7 @@ and the issue ledger is discharged N of N.
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
-- `sks-selfupdate` / `sks-curate` — the batch shell and the rework pass; both
+- `sks-curate` — the whole-catalog pass and the per-skill rework; both
   cover profiles alongside skills.
 - `sks-edit` `references/skill.md` — skill authoring; profiles are authored
   and curated through `sks-curate`.

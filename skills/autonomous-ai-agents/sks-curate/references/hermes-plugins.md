@@ -1,7 +1,7 @@
-# Hermes Plugins (sks-selfupdate Companion)
+# Hermes Plugins (Whole-Catalog Pass Companion)
 
 Each Hermes home manages its own plugin code; Nix and the container image
-ship none. Read this when `SKILL.md` step 5 reaches a Hermes agent, or when
+ship none. Read this when `whole-catalog.md` step 5 reaches a Hermes agent, or when
 a fresh host or pod has no plugins yet.
 
 ## What to install

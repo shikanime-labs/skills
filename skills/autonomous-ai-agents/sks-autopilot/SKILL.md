@@ -4,7 +4,7 @@ description: >-
   Use when enabling or running unattended repo automation — auto-opening
   PRs, auto-fixing PR checks and reviews, archiving sessions after PR
   merge or close — on any harness.
-version: 0.1.2
+version: 0.1.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -172,7 +172,7 @@ harness in use.
 
 - `sks-harness` — the harness surfaces and the mapping table that
   routes the harness in use; read it first.
-- `sks-pr` — opens the PRs auto-pr fires; `sks-pr-ready` for the
+- `sks-pr` — opens the PRs auto-pr fires, and carries the ready gate for the
   draft-to-ready flip.
 - `sks-review`, `sks-converge` — the fix loop auto-fix fires.
 - `sks-gc` — the reclamation and its hard rules auto-archive rides.

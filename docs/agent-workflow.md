@@ -63,17 +63,17 @@ python3 scripts/catalog-audit.py --roles ../../..
 | `sks-autopilot` | direct | `sks-converge`, `sks-delegate`, `sks-gc`, `sks-pr`, `sks-review`, `sks-schedule` | none |
 | `sks-bonjour` | direct | `sks-humanize`, `sks-issue`, `sks-tldr`, `sks-triage` | none |
 | `sks-bulk` | both | `sks-commit`, `sks-land`, `sks-pr`, `sks-task` | `sks-milestone` |
-| `sks-comment` | both | `sks-edit`, `sks-moderate`, `sks-review` | `sks-dev`, `sks-discussion`, `sks-fastlane`, `sks-hypothesis`, `sks-issue`, `sks-iterate` |
+| `sks-comment` | both | `sks-edit`, `sks-review` | `sks-dev`, `sks-discussion`, `sks-fastlane`, `sks-hypothesis`, `sks-issue`, `sks-iterate` |
 | `sks-commit` | both | `sks-edit` | `sks-bulk`, `sks-delegate`, `sks-dev`, `sks-land`, `sks-maintenance`, `sks-pr`, `sks-release`, `sks-split` |
-| `sks-converge` | both | `sks-delegate`, `sks-gc`, `sks-investigate`, `sks-watch` | `sks-autopilot`, `sks-land`, `sks-pr`, `sks-pr-ready` |
-| `sks-curate` | both | `sks-edit`, `sks-project`, `sks-review` | `sks-evolve`, `sks-learn`, `sks-selfupdate` |
-| `sks-delegate` | transient | `sks-commit`, `sks-gc`, `sks-project`, `sks-task` | `sks-adversarial`, `sks-autopilot`, `sks-converge`, `sks-dev`, `sks-evolve`, `sks-iterate`, `sks-learn`, `sks-maintenance`, `sks-selfupdate`, `sks-split` |
+| `sks-converge` | both | `sks-delegate`, `sks-gc`, `sks-investigate`, `sks-watch` | `sks-autopilot`, `sks-land`, `sks-pr` |
+| `sks-curate` | both | `sks-delegate`, `sks-dev`, `sks-edit`, `sks-land`, `sks-project`, `sks-review` | `sks-evolve`, `sks-learn` |
+| `sks-delegate` | transient | `sks-commit`, `sks-gc`, `sks-project`, `sks-task` | `sks-adversarial`, `sks-autopilot`, `sks-converge`, `sks-curate`, `sks-dev`, `sks-evolve`, `sks-iterate`, `sks-learn`, `sks-maintenance`, `sks-split` |
 | `sks-design` | direct | none | none |
-| `sks-dev` | both | `sks-comment`, `sks-commit`, `sks-delegate`, `sks-discussion`, `sks-edit`, `sks-gc`, `sks-issue`, `sks-issue-refine`, `sks-land`, `sks-plan`, `sks-pr`, `sks-pr-ready`, `sks-project`, `sks-review`, `sks-swarm`, `sks-task`, `sks-triage` | `sks-iterate`, `sks-learn`, `sks-selfupdate` |
+| `sks-dev` | both | `sks-comment`, `sks-commit`, `sks-delegate`, `sks-discussion`, `sks-edit`, `sks-gc`, `sks-issue`, `sks-issue-refine`, `sks-land`, `sks-plan`, `sks-pr`, `sks-project`, `sks-review`, `sks-swarm`, `sks-task`, `sks-triage` | `sks-curate`, `sks-iterate`, `sks-learn` |
 | `sks-discussion` | both | `sks-comment`, `sks-edit`, `sks-triage` | `sks-dev`, `sks-plan` |
 | `sks-doc` | both | none | `sks-investigate` |
 | `sks-edit` | transient | none | `sks-audit`, `sks-comment`, `sks-commit`, `sks-curate`, `sks-dev`, `sks-discussion`, `sks-evolve`, `sks-humanize`, `sks-issue`, `sks-learn`, `sks-maintenance`, `sks-pr`, `sks-release`, `sks-review`, `sks-triage` |
-| `sks-evolve` | direct | `sks-curate`, `sks-delegate`, `sks-edit`, `sks-issue`, `sks-pr`, `sks-selfupdate`, `sks-task` | none |
+| `sks-evolve` | direct | `sks-curate`, `sks-delegate`, `sks-edit`, `sks-issue`, `sks-pr`, `sks-task` | none |
 | `sks-fastlane` | both | `sks-comment`, `sks-land`, `sks-triage` | `sks-audit` |
 | `sks-gc` | both | `sks-sweep` | `sks-adversarial`, `sks-autopilot`, `sks-converge`, `sks-delegate`, `sks-dev`, `sks-swarm` |
 | `sks-gist` | direct | none | none |
@@ -84,27 +84,24 @@ python3 scripts/catalog-audit.py --roles ../../..
 | `sks-issue` | both | `sks-comment`, `sks-edit`, `sks-triage` | `sks-audit`, `sks-bonjour`, `sks-dev`, `sks-evolve`, `sks-hypothesis`, `sks-land`, `sks-maintenance`, `sks-plan`, `sks-pr` |
 | `sks-issue-refine` | both | `sks-task` | `sks-dev`, `sks-iterate`, `sks-maintenance`, `sks-pr` |
 | `sks-iterate` | direct | `sks-comment`, `sks-delegate`, `sks-dev`, `sks-investigate`, `sks-issue-refine`, `sks-land`, `sks-milestone`, `sks-plan`, `sks-project`, `sks-task` | none |
-| `sks-land` | both | `sks-commit`, `sks-converge`, `sks-issue`, `sks-project`, `sks-sudo`, `sks-task` | `sks-bulk`, `sks-dev`, `sks-fastlane`, `sks-iterate`, `sks-maintenance`, `sks-release`, `sks-selfupdate`, `sks-split` |
+| `sks-land` | both | `sks-commit`, `sks-converge`, `sks-issue`, `sks-project`, `sks-sudo`, `sks-task` | `sks-bulk`, `sks-curate`, `sks-dev`, `sks-fastlane`, `sks-iterate`, `sks-maintenance`, `sks-release`, `sks-split` |
 | `sks-learn` | direct | `sks-curate`, `sks-delegate`, `sks-dev`, `sks-edit` | none |
 | `sks-maintenance` | direct | `sks-commit`, `sks-delegate`, `sks-edit`, `sks-issue`, `sks-issue-refine`, `sks-land`, `sks-plan`, `sks-pr`, `sks-project`, `sks-review`, `sks-triage` | none |
 | `sks-milestone` | both | `sks-bulk`, `sks-task`, `sks-triage` | `sks-iterate`, `sks-plan`, `sks-release` |
-| `sks-moderate` | both | none | `sks-comment` |
 | `sks-plan` | both | `sks-discussion`, `sks-hypothesis`, `sks-issue`, `sks-milestone`, `sks-project`, `sks-task`, `sks-tldr`, `sks-triage` | `sks-dev`, `sks-iterate`, `sks-maintenance` |
 | `sks-pr` | both | `sks-commit`, `sks-converge`, `sks-edit`, `sks-issue`, `sks-issue-refine`, `sks-review`, `sks-sudo`, `sks-triage` | `sks-autopilot`, `sks-bulk`, `sks-dev`, `sks-evolve`, `sks-maintenance`, `sks-split` |
-| `sks-pr-ready` | both | `sks-converge`, `sks-review`, `sks-triage` | `sks-dev` |
-| `sks-project` | both | `sks-task`, `sks-tldr` | `sks-curate`, `sks-delegate`, `sks-dev`, `sks-iterate`, `sks-land`, `sks-maintenance`, `sks-plan`, `sks-repo`, `sks-schedule`, `sks-selfupdate` |
+| `sks-project` | both | `sks-task`, `sks-tldr` | `sks-curate`, `sks-delegate`, `sks-dev`, `sks-iterate`, `sks-land`, `sks-maintenance`, `sks-plan`, `sks-repo`, `sks-schedule` |
 | `sks-release` | direct | `sks-commit`, `sks-edit`, `sks-land`, `sks-milestone` | none |
 | `sks-repo` | direct | `sks-project` | none |
-| `sks-review` | both | `sks-edit` | `sks-autopilot`, `sks-comment`, `sks-curate`, `sks-dev`, `sks-maintenance`, `sks-pr`, `sks-pr-ready`, `sks-selfupdate` |
+| `sks-review` | both | `sks-edit` | `sks-autopilot`, `sks-comment`, `sks-curate`, `sks-dev`, `sks-maintenance`, `sks-pr` |
 | `sks-schedule` | both | `sks-project`, `sks-sweep`, `sks-task` | `sks-autopilot` |
-| `sks-selfupdate` | both | `sks-curate`, `sks-delegate`, `sks-dev`, `sks-land`, `sks-project`, `sks-review` | `sks-evolve` |
 | `sks-split` | direct | `sks-commit`, `sks-delegate`, `sks-land`, `sks-pr`, `sks-task` | none |
 | `sks-sudo` | transient | none | `sks-land`, `sks-pr` |
 | `sks-swarm` | both | `sks-adversarial`, `sks-gc`, `sks-task` | `sks-dev` |
 | `sks-sweep` | both | none | `sks-audit`, `sks-gc`, `sks-schedule` |
 | `sks-task` | both | none | every skill |
 | `sks-tldr` | both | `sks-humanize` | `sks-bonjour`, `sks-plan`, `sks-project` |
-| `sks-triage` | both | `sks-edit` | `sks-audit`, `sks-bonjour`, `sks-dev`, `sks-discussion`, `sks-fastlane`, `sks-hypothesis`, `sks-issue`, `sks-maintenance`, `sks-milestone`, `sks-plan`, `sks-pr`, `sks-pr-ready` |
+| `sks-triage` | both | `sks-edit` | `sks-audit`, `sks-bonjour`, `sks-dev`, `sks-discussion`, `sks-fastlane`, `sks-hypothesis`, `sks-issue`, `sks-maintenance`, `sks-milestone`, `sks-plan`, `sks-pr` |
 | `sks-watch` | both | none | `sks-converge` |
 
 ## Family map
@@ -210,9 +207,9 @@ authoring rules, and bulk edits.
   body routes the edited file to one topic under its `references/` (`ts.md`,
   `nix.md`, `skill.md`, `sops-secrets.md`, `kubernetes-manifests.md`,
   `text.md`, `github-text.md`, `markdown-prose.md`).
-- `sks-curate` — Use when updating, improving, compressing, or token-optimizing
-  a skill or profile in a skills catalog: rework the body, tighten it, refresh
-  evals, and keep it loadable.
+- `sks-curate` — Use when updating, improving or compressing a skill or profile,
+  or running the whole-catalog pass: rework the body, refresh evals, ship one
+  PR, resync local Hermes agents.
 - `sks-bulk` — Use when applying one instruction to many targets — repos,
   issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive
   the batch from a plan file, and verify every result.
@@ -234,11 +231,9 @@ PR, review, and the merge gate.
 
 - `sks-commit` — Use when committing in a target-org repo: plain-English
   imperative titles and repo-enforced hooks (gitlint, DCO) win.
-- `sks-pr` — Use when opening a PR in a target-org repo: push to origin, --head
-  org:branch, plain-English title, issue linkage, parity with commit.
-- `sks-pr-ready` — Use when switching an org PR from draft to ready for human
-  review: verify CI green on the pushed head, first review done, triage
-  complete, body reconciled with the diff, then gh pr ready.
+- `sks-pr` — Use when opening a PR in a target-org repo or taking its draft to
+  ready for human review: push to origin, bare --head, issue linkage, isolation
+  gate, opens as a draft, ready gate.
 - `sks-triage` — Use when triaging an existing org PR: labels, assignee,
   milestone, and reviewers.
 - `sks-converge` — Use when resolving a PR's review conversations, including
@@ -257,9 +252,6 @@ PR, review, and the merge gate.
 - `sks-release` — Use when cutting a release of the skills catalog: verify green
   main, bump manifest versions, signed tag, published notes, RC pre-release when
   unproven.
-- `sks-selfupdate` — Use when the whole skills catalog needs the curate, land,
-  and resync pass: audit every skill, curate the defects, ship one PR, resync
-  local Hermes agents.
 - `sks-sudo` — Use when a gh operation must run under a different org identity:
   lock, switch to the agent account, confirm the flip, restore the operator.
 
@@ -271,13 +263,9 @@ skills own docs, wiki, and notices.
 - `sks-doc` — Use when documenting a project's technical knowledge in its
   in-repo docs/ and GitHub wiki: writing canonical docs/, enabling and indexing
   the wiki, and syncing both after a behavior-changing PR.
-- `sks-comment` — Use when reading, writing, updating, or moderating comments on
-  issues, PRs, or discussions: cross-surface extraction, the directed-value bar,
-  the look-back loop, and update/rectification routing.
-- `sks-moderate` — Use when hiding, unhiding, or moderating comments on GitHub
-  issues, PRs, or discussions, or locking and unlocking conversations:
-  Hide-feature classifiers and GraphQL mutations, REST conversation locks,
-  verification.
+- `sks-comment` — Use when reading, writing, updating, hiding or moderating
+  comments on issues, PRs, or discussions, or locking a conversation:
+  extraction, the directed-value bar, look-back, Hide classifiers.
 - `sks-triage` `references/notification-sweep.md` — sweeping unread
   GitHub notifications: filter
   noise, act on the answerable, mark processed threads read, never re-report a
