@@ -1,20 +1,12 @@
-# Shikanime Org Conventions
+# Shikanime Sweep Specifics
 
-Canonical checkouts live at `~/Source/Repos/github.com/<org>/<repo>` — run GC
-from that repo root. Skill-created worktrees are siblings of it
-such as `../<repo>.<unit>` or `../<repo>.fix`, never subdirectories.
+Common org rules: `sks-harness` → `references/shikanime.md`.
 
-Remote-branch sweep orgs: `shikanime-labs` and `shikanime-studio`. Never
-delete the default branch, protected branches, `release/*` tags, or ghstack
-role branches of open stacks; `git`-based org repos such as manifests
-and skills may
-enforce gitlint — irrelevant to deletion, but confirm the branch has no open
-PR first (`gh pr list --head <branch>`).
+## Branches to keep
 
-- Working doctrine: long-term solutions over short-term fixes — fix the root
-  cause, never land a tactical patch that accrues debt. No hard SLA
-  constraints: correctness and durability outrank turnaround time; take the
-  time to do it properly.
+Never delete the default branch, protected branches, `release/*` tags, or
+ghstack role branches of open stacks; confirm a branch has no open PR first
+(`gh pr list --head <branch>`).
 
 ## Sweep scope
 

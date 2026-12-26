@@ -1,4 +1,6 @@
-# Shikanime Org Conventions
+# Shikanime Board Specifics
+
+Common org rules: `sks-harness` → `references/shikanime.md`.
 
 ## Boards
 
@@ -64,8 +66,3 @@ documented override.
 
 New boards are created on the GitHub default Kanban template
 (`references/provisioning-audit.md`); no template board is cloned.
-
-- Working doctrine: long-term solutions over short-term fixes — fix the root
-  cause, never land a tactical patch that accrues debt. No hard SLA
-  constraints: correctness and durability outrank turnaround time; take the
-  time to do it properly.

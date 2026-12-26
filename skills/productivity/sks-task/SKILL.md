@@ -4,7 +4,7 @@ description: >-
   Use when a task, todo, timeline, kanban card, or GitHub tasklist needs a home
   or a runner: classify it by lifetime and audience, then route it to the
   surface and skill that owns it.
-version: 0.4.2
+version: 0.4.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -51,8 +51,8 @@ is the entry index over the per-harness implementation files beside it.
 Fan-out execution is `references/fan-out.md` — read it when a unit splits
 into parallel isolated children (worktree mechanics, leaf contract, board
 mirror, per-harness dispatch mapping). Org specifics:
-`references/shikanime.md` in a shikanime org (worktree naming, remote
-split); `references/cloud-pi-native.md` in the cloud-pi-native/console
+`sks-harness` `references/shikanime.md` in a shikanime org (worktree naming, remote
+split); `sks-harness` `references/cloud-pi-native.md` in the cloud-pi-native/console
 repository (French artifacts, co-author trailer, draft PRs with `Refs #N`).
 
 | Task notion | Surface | Runner |

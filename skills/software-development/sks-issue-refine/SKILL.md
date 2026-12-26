@@ -3,7 +3,7 @@ name: sks-issue-refine
 description: >-
   Use when iterating a problem to convergence inside its GitHub issue via
   research and comments before deriving the PR.
-version: 0.2.1
+version: 0.2.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -131,7 +131,7 @@ acceptance criteria converge (wayfinder's fog cycle on the thread).
 - ssh census — use hostnames, not node IPs (fleet keys are `root@<hostname>`);
   clean probe files with `mv <file> /tmp/<name>.removed` — unattended guards
   block `rm -f`.
-- When operating in an org repo, read `references/shikanime.md` for
+- When operating in an org repo, read `sks-harness` `references/shikanime.md` for
   the language and template rules; follow them.
 
 ## Verification

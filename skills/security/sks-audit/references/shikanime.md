@@ -1,6 +1,7 @@
-# Shikanime Targets
+# Shikanime Audit Targets
 
-- Orgs in scope: `shikanime-labs` and `shikanime-studio`.
+Common org rules: `sks-harness` → `references/shikanime.md`.
+
 - Fleet cluster: nishir (KubeVirt VMs behind Envoy Gateway); tailnet
   hostnames under `*.i.shikanime.studio`.
 - Kubectl context `automata` on the VM host, credentials from the projected
@@ -11,11 +12,7 @@
   automata SA, a per-identity verdict: a `BadRequest` is a suspect
   expression until `up` answers on that route. Working vantages are in
   `monitoring-reads.md`.
-- Assignee for filed issues: `yorha-operator` where eligible — always;
-  the assignee role is participation, not machine-routability.
-- Fastlane merge mechanics and receipt comment are `sks-fastlane`'s; the
-  manifests repo adds a `Signed-off-by: <committer-name>
-  <committer-email>` trailer to commit envelopes.
+- Fastlane merge mechanics and receipt comment are `sks-fastlane`'s.
 
 Per-surface targets live in the sibling reference named by the surface
 section (`github.md`, `redteam.md`, `ci-failures.md`,
@@ -27,8 +24,3 @@ SDLC efficiency surface targets: proposal issues file in
 `app/renovate` (the Renovate author login — NOT `renovate[bot]`),
 `dependabot[bot]`, and `yorha-automata`; `yorha-operator` stays in the
 human row.
-
-- Working doctrine: long-term solutions over short-term fixes — fix the root
-  cause, never land a tactical patch that accrues debt. No hard SLA
-  constraints: correctness and durability outrank turnaround time; take the
-  time to do it properly.

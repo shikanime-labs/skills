@@ -1,22 +1,9 @@
-# Shikanime Org Conventions
+# Shikanime Pull Request Specifics
 
-- Scope: `shikanime-labs/*` / `shikanime-studio/*`. The canonical owner is the
-  gh remote's, even when the local clone path spells the other org (e.g.
-  `nix-containers` checks out as `shikanime-labs` while the remote is
-  `shikanime-studio`). Checkouts live at
-  `~/Source/Repos/github.com/<org>/<repo>`; git worktrees for a repo sit as
-  siblings of its checkout.
-- Reviewers: none requested at PR opening — CODEOWNERS auto-requests the
-  owners (`* @shikanime-labs/core` on `skills`); `sks-triage` requests
-  one only when a PR carries none.
-- Branch protection blocks self-approval on e.g. `shikanime-labs/skills` —
-  the operator's verbal `lgtm` authorizes an APPROVED review posted from the
-  account that is NOT the commit author, then merge pinned with
-  `--squash --match-head-commit`; `--admin` never satisfies the
-  code-owner rule. `main` is protected on e.g.
-  `shikanime-labs/actions` — never commit directly.
-- Required merge trailer: `Co-authored-by: Automata
-  <automata@shikanime.studio>`.
+Common org rules: `sks-harness` → `references/shikanime.md`.
+
+- CODEOWNERS is `* @shikanime-labs/core` on `skills`, which is what requests
+  the reviewers.
 - Repo-enforced PR body shape: the org's `manifests` repo requires
   `Related:` + `Signed-off-by` via its `AGENTS` file — follow the repo.
 - Org PR template: `shikanime-labs/.github` at
@@ -25,6 +12,3 @@
   repo-level templates exist (manifests/tailscale-gateway/devlib checked);
   this template wins over the fallback shape for every labs
   repo.
-- The `gh stack` extension is removed in the org; plain `gh pr` for stacking
-  and landing alike.
-- Working doctrine: see `sks-harness` `references/org-scope.md`.

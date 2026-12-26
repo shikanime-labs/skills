@@ -4,7 +4,7 @@ description: >-
   Use when reviewing code, a diff, a PR, or an issue — including unattended
   org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or
   catalog-skill topic.
-version: 0.18.2
+version: 0.18.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -62,10 +62,9 @@ for the contested surface.
 
 Read `references/conventions.md` when the repo under review uses the org's
 standard stack (auth trust boundaries). Read `references/cloud-pi-native.md`
-when reviewing a cloud-pi-native console PR (console architecture
-checkpoints, French output templates, toolchain). When operating in a
-shikanime org, read `references/shikanime.md` for the org stack
-mapping.
+when reviewing a cloud-pi-native console PR (console architecture checkpoints,
+French output templates, toolchain). The shikanime org stack is Keycloak /
+NestJS / Prisma, which `references/conventions.md` covers.
 
 Cross-strategy invariants:
 

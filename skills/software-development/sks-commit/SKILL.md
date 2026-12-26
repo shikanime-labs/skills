@@ -3,7 +3,7 @@ name: sks-commit
 description: >-
   Use when committing in a target-org repo: plain-English imperative titles and
   repo-enforced hooks such as gitlint or DCO win.
-version: 0.7.2
+version: 0.7.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -35,19 +35,18 @@ repo, never assume.
 
 ## When to Use
 
-- Any commit in a target-org repo. For shikanime-org conventions (the remote
-  split between local path and gh remote, protected-main repos), read
-  `references/shikanime.md` when operating in a shikanime org. For
-  cloud-pi-native commitlint rules (French org, conventional English commits
-  with `body-leading-blank`), read `references/cloud-pi-native.md` when
-  committing in that org.
+- Any commit in a target-org repo. For shikanime-org conventions (author
+  identity, squash hazard), read `references/shikanime.md` when operating in a
+  shikanime org. For cloud-pi-native commitlint rules (French org, conventional
+  English commits with `body-leading-blank`), read
+  `references/cloud-pi-native.md` when committing in that org.
 
 ## Prerequisites
 
 - Working tree in target repo; `gh` authenticated.
 - Branches push to `origin`, the cloned org repo. Where the local path and
   the gh remote disagree, trust the gh remote (the org remote split — see
-  `references/shikanime.md`).
+  `sks-harness` `references/shikanime.md`).
 - git repos: push the first time with `git push -u origin <branch>` to set
   tracking.
 

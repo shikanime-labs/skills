@@ -7,7 +7,7 @@ only — a discussion has no labels, assignees, or milestone surface.
 
 - Category rules, mutations, Q&A marking, closure: the procedure below.
 - Fetch query: `discussion-fetch-query.md`.
-- Org facts: `discussion-scope-shikanime.md` (shikanime orgs),
+- Org facts: `sks-harness` `references/shikanime.md` (shikanime orgs),
   `discussion-scope-cloud-pi-native.md` (cloud-pi-native repos, Ideas /
   General / Q&A routing).
 

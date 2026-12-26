@@ -4,7 +4,7 @@ description: >-
   Use when working in a target org's repos or operating the agent harness
   (Hermes, Mistral Vibe, AutoClaw, dsh, or Claude Code): the ecosystem map,
   environment facts, and harness references.
-version: 0.8.2
+version: 0.8.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -83,10 +83,11 @@ that re-models what an owning skill already models is refused here and
 routed to its owner; an overlapping skill is folded into its owner or
 split to file-disjoint siblings, never shipped as a parallel dialect.
 
-Skill bodies are org-neutral; org-specific conventions load on demand from
-per-skill `references/<org>.md` files. Read `references/shikanime.md` for
-the shikanime org: identity, checkout layout, remote split, protected
-repos, commit trailers, toolchain.
+Skill bodies are org-neutral. The common rules of each org live here, in one
+file per org: read `references/shikanime.md` for the shikanime orgs (scope,
+language, checkouts, remotes, commits, pull requests, approvals) or
+`references/cloud-pi-native.md` for cloud-pi-native. A skill's own
+`references/<org>.md` holds only what is specific to that skill.
 
 ## Board substrate
 

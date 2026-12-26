@@ -4,7 +4,7 @@ description: >-
   Use when documenting a project's technical knowledge in its in-repo docs/ and
   GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and
   syncing both after a behavior-changing PR.
-version: 0.6.2
+version: 0.6.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -83,7 +83,7 @@ of duplicating.
 
 ### 1. Enable the wiki (API)
 
-Repo scoping rule: read `references/shikanime.md` when scoping the
+Repo scoping rule: read `sks-harness` `references/shikanime.md` when scoping the
 target repo — it names the orgs and the validation rule. Validate repo `R`
 (`OWNER/REPO`) there, then probe the wiki flag, flip it when false and
 verify it reads true — the commands live in `references/github.md`.

@@ -19,6 +19,7 @@ Checks per skills/<category>/<name>/SKILL.md:
   - a step that loads another skill's file declares that skill in depends_on
     (routing sections and the baseline skills are exempt)
   - no skill depends on itself through other skills
+  - no org rules file repeats a rule that the common file or another skill has
   - an evals manifest exists and parses
 Prints a JSON report to stdout, a one-line summary to stderr.
 With --roles, prints the roles and dependencies table instead.
@@ -49,6 +50,9 @@ SECTIONS = ("When to Use", "Pitfalls", "Verification", "See also")
 ROLES = ("direct", "transient", "both")
 ROUTING_SECTIONS = ("When to Use", "See also")
 BASELINE = ("sks-harness", "sks-task")
+ORG_FILES = ("references/shikanime.md", "references/cloud-pi-native.md")
+RULE_START_PAT = re.compile(r"\n\s*\n|\n(?=[-*] |\d+\. )")
+COPY_MIN_CHARS = 100
 ROLES_DOC = "docs/agent-workflow.md"
 
 
@@ -153,6 +157,27 @@ def loaded_skills(catalog, name):
             for owner, file in OWNED_FILE_PAT.findall(section):
                 if owner in catalog and (catalog[owner]["dir"] / file).exists():
                     yield owner, file, rel
+
+
+def org_rules(home, file):
+    path = home / file
+    if not path.exists():
+        return []
+    blocks = RULE_START_PAT.split(path.read_text())
+    rules = [re.sub(r"\s+", " ", block).strip() for block in blocks]
+    return [rule for rule in rules if len(rule) >= COPY_MIN_CHARS]
+
+
+def copied_rules(catalog, name):
+    for file in ORG_FILES:
+        for rule in org_rules(catalog[name]["dir"], file):
+            owners = [
+                other
+                for other, s in catalog.items()
+                if other != name and rule in org_rules(s["dir"], file)
+            ]
+            if owners:
+                yield f"{file} repeats a rule of {', '.join(owners)}: {rule[:60]}"
 
 
 def loop_through(catalog, name):
@@ -271,6 +296,7 @@ def audit_skill(root, name, catalog, manifests, index):
         except ValueError as exc:
             issues.append(f"eval manifest unparseable {e.name}: {exc}")
     issues += role_issues(catalog, name)
+    issues += copied_rules(catalog, name)
     return {
         "skill": name,
         "dir": str(d.relative_to(root)),

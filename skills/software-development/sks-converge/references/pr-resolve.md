@@ -14,7 +14,7 @@ runs from the parent's isolated worktree.
 - Thread/CI GraphQL mechanics: `resolve.md`.
 - CodeRabbit evaluation rules: `coderabbit.md`.
 - Worked thread-closure comment: `example-comment.md`.
-- Org facts: `pr-resolve-shikanime.md` (shikanime orgs, self-approval
+- Org facts: `sks-harness` `references/shikanime.md` (shikanime orgs, self-approval
   quirks, merge-queue workflow ids),
   `pr-resolve-cloud-pi-native.md` (cloud-pi-native repos).
 
@@ -78,11 +78,11 @@ breaks on team spreads, and the REST payload is `{users:[], teams:[]}`, not
 a bare list.
 Resolving threads alone does not clear `CHANGES_REQUESTED` — that state comes
 from submitted reviews, not thread state. Org approver and command live in
-`pr-resolve-shikanime.md` and `sks-land`.
+`sks-harness` `references/shikanime.md` and `sks-land`.
 
 - Where branch protection blocks self-approval, a verbal `lgtm` from the
-  user satisfies this gate (see `pr-resolve-shikanime.md`) — merge
-  stays in `sks-land` (`gh pr merge --squash --admin`).
+  user satisfies this gate (see `sks-harness` `references/shikanime.md`) — merge
+  stays in `sks-land` (squash, pinned to the verified head).
 - CI: `gh pr checks <M> --repo <org>/<repo>`. Exit codes: 0 = all pass,
   1 = failing (or no checks), 8 = pending. Non-required red checks do not
   block landing.
@@ -209,7 +209,7 @@ merge, but e2e validation driven on the branch:
    - FAIL → block the landing, report the failure + logs; do not check boxes
      or resolve threads silently.
 
-Workflow id and impact rules per org: `pr-resolve-shikanime.md` /
+Workflow id and impact rules per org: `sks-harness` `references/shikanime.md` /
 `pr-resolve-cloud-pi-native.md` as applicable.
 
 ## Output
@@ -218,7 +218,7 @@ Readiness verdict:
 
 - Ledger: N of N satisfied, listing open items.
 - Approval: `sks-review` approval on current head (or verbal `lgtm` per
-  `pr-resolve-shikanime.md`).
+  `sks-harness` `references/shikanime.md`).
 - Conversations: every thread resolved with one-line rationale, or list needing
   author decision.
 - CI: green / pending / failing.

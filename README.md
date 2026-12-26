@@ -88,13 +88,15 @@ root enable discovery by npm-based skill managers. Both list the skills below.
 One lifecycle everywhere — **discussion → issue → issue comments → PR**. The
 issue body is the problem statement, acceptance criteria are a
 command-decidable tasklist (the gate ledger), the PR proves it. Skill bodies
-are org-neutral; organization-specific conventions load on demand from
-per-skill references:
+are org-neutral; organization-specific conventions load on demand. Each org has
+one common rules file, in `sks-harness`:
 
 - `references/shikanime.md` — shikanime defaults (plain-English
   commits, Automata co-author trailer, plain `gh pr` landing).
 - `references/cloud-pi-native.md` — cloud-pi-native overrides (French
   artifacts, conventional commits, Release Please, console specifics).
+
+A skill ships a file of the same name only for what is specific to it.
 
 Shared doctrine:
 

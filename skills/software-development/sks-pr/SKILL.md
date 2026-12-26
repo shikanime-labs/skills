@@ -3,7 +3,7 @@ name: sks-pr
 description: >-
   Use when opening a PR in a target-org repo: push to origin, bare --head,
   plain-English title, issue linkage, isolation gate, opens as a draft.
-version: 0.6.2
+version: 0.6.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -44,7 +44,7 @@ platforms:
 
 # PR Creation
 
-Open PRs against the org repos (scope per `references/shikanime.md`):
+Open PRs against the org repos (scope per `sks-harness` `references/shikanime.md`):
 push to `origin`, open with `--head <branch>` (bare — add `<org>:` only for
 a fork branch), base `main`, plain-English (or `doc:`) title, issue linkage.
 Repo enforcement (branch protection, CI, hooks) is detected per repo.
@@ -88,11 +88,11 @@ issue instead of a merge.
 
 All PRs open from `origin` (the cloned org repo). Push the branch to `origin`
 and open with the bare `--head <branch>`: `<org>:<branch>` is a fork
-cross-reference that fails on a branch that already lives in the base repo
-(the failure text is in `references/github.md`). Use the `<org>:` prefix
-only when the branch lives in a fork. Where the local clone path and the gh
-remote disagree on owner spelling (see `references/shikanime.md`), trust the
-gh remote as canonical.
+cross-reference that fails on a branch that already lives in the base repo (the
+failure text is in `references/github.md`). Use the `<org>:` prefix only when
+the branch lives in a fork. Where the local clone path and the gh remote
+disagree on owner spelling (see `sks-harness` `references/shikanime.md`), trust
+the gh remote as canonical.
 
 ## Prerequisites
 
@@ -125,8 +125,8 @@ location: use the fallback shape from
 ### 1. Branch + commit
 
 - Feature branch off `main` (e.g. `fix/rwx-nfs-v4.0`). `main` is protected on
-  some repos (see `references/shikanime.md`) — never commit directly to
-  `main`.
+  some repos (see `sks-harness` `references/shikanime.md`) — never commit
+  directly to `main`.
 - Cut every branch from a freshly fetched `origin/main`: `git fetch origin
   && git checkout -b <branch> origin/main`. Never reset the current checkout
   to get there; that discards uncommitted work. A branch cut from stale
@@ -226,7 +226,7 @@ worktree under the `gh` account that `--push-as` names.
 
 PRs assign no reviewer at opening: the repo's CODEOWNERS auto-requests
 the owners. Only `sks-triage` requests a reviewer, and only when the
-PR carries none (`references/shikanime.md`).
+PR carries none (`sks-harness` `references/shikanime.md`).
 
 Open every PR as a draft at creation. The promotion gate train belongs to
 `sks-pr-ready`; this skill does not flip the draft. A draft is a holding
@@ -289,15 +289,14 @@ unlink mutation, the same shape. The mutations and the read-back live in
 
 ## Post-steps
 
-- **Protected `main`** (repos listed in `references/shikanime.md`): a
+- **Protected `main`** (`sks-harness` `references/shikanime.md`): a
   separate approving review may be mandatory; don't self-merge if blocked.
-- **Merging**: `sks-land` owns the merge recipes and gates — read it before
-  any merge. The self-approval-blocked default (operator `lgtm` authorizes
-  an APPROVED review from the non-author account; merge pinned to the head
-  commit, never with an empty body — the required trailer goes in the merge
-  body) lives in `references/pr-landing.md` and
-  `references/shikanime.md`. Other repos: merge per allowed strategy once
-  green + reviewed.
+- **Merging**: `sks-land` owns the merge recipes and gates — read it before any
+  merge. The self-approval-blocked default (operator `lgtm` authorizes an
+  APPROVED review from the non-author account; merge pinned to the head commit,
+  never with an empty body — the required trailer goes in the merge body) lives
+  in `references/pr-landing.md` and `sks-harness` `references/shikanime.md`.
+  Other repos: merge per allowed strategy once green + reviewed.
 - **CODEOWNERS-gated repos** (`machines`, `knix`): agent merges are
   blocked from every direction and the admin bypass does NOT lift it — read
   `references/landing-protections.md` before attempting any merge

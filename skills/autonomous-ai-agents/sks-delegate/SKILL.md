@@ -4,7 +4,7 @@ description: >-
   Use when isolating one unit of work in a fresh git worktree — the mandatory
   entry to implementation for every unit, so concurrent WIP never folds in and
   branches/pushes stay scoped.
-version: 0.6.2
+version: 0.6.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -44,10 +44,10 @@ into the wrong commit, and so the working surface is always isolated and
 reproducible. This is the single-stream primitive behind `sks-task`'s per-unit
 fan-out and the isolation lane of `sks-dev`.
 
-Org specifics live in `references/`: `references/shikanime.md` when operating
-in a shikanime org (repo layout, co-author trailer);
-`references/cloud-pi-native.md` when working in the cloud-pi-native/console
-repository (checkout path, French artifacts, `Refs #N`).
+Org specifics live in `references/`: `sks-harness` `references/shikanime.md`
+when operating in a shikanime org (repo layout, co-author trailer);
+`sks-harness` `references/cloud-pi-native.md` when working in the
+cloud-pi-native/console repository (checkout path, French artifacts, `Refs #N`).
 
 ## Mandatory
 
@@ -110,7 +110,7 @@ harness in use.
    the worktree off a clean rev:
 
    ```bash
-   cd <repo checkout>   # org path layout per references/shikanime.md
+   cd <repo checkout>   # org path layout per sks-harness
    mkdir -p /tmp/wip-isolate
    for f in <WIP files>; do
      cp "$f" "/tmp/wip-isolate/$(echo "$f" | tr '/' '__')"
@@ -124,10 +124,10 @@ harness in use.
    WIP. `scripts/git_dev_workflow.py` wraps worktree open, branch
    creation/push, and push verification for these steps.
 
-2. Copy in ONLY your change files, then commit per `sks-commit` — org
-   co-author trailer, value per `references/shikanime.md`. Git does not
-   auto-snapshot: `git add` every file you touched, brand-new files
-   included, then commit explicitly; recovery recipes live in `sks-commit`
+2. Copy in ONLY your change files, then commit per `sks-commit` — org co-author
+   trailer, value per `sks-harness` `references/shikanime.md`. Git does not
+   auto-snapshot: `git add` every file you touched, brand-new files included,
+   then commit explicitly; recovery recipes live in `sks-commit`
    `references/git-recovery.md`. Name the commit:
 
    ```bash

@@ -4,7 +4,7 @@ description: >-
   Use when applying one instruction to many targets — repos, issues, PRs, orgs,
   or any enumerable agentic batch: enumerate targets, drive the batch from a
   plan file, and verify every result.
-version: 0.3.1
+version: 0.3.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -44,9 +44,10 @@ touching a path, or any other enumerable agentic target. This is the
 N-target shape: one target is `sks-dev`, and one unit that must not
 fold in foreign WIP is `sks-delegate`.
 
-For org specifics — target orgs, canonical checkout paths, branch and PR
-policy, commit envelope, and the ruleset-approval resolution — read
-`references/shikanime.md` when operating in a shikanime org.
+For org specifics — target orgs, canonical checkout paths, branch and PR policy,
+commit envelope — read `sks-harness` `references/shikanime.md` when operating in
+a shikanime org; the ruleset-approval resolution is in this
+skill's own `references/shikanime.md`.
 
 ## When to Use
 
@@ -247,5 +248,6 @@ named with its reason.
 - `sks-gist` — host a shared helper script at a stable URL when the batch
   spans repos or sessions.
 - `sks-tldr` — the N/M batch report block that closes the run.
-- Org specifics (orgs, checkout paths, commit envelope, ruleset gate):
+- Org specifics (orgs, checkout paths, commit envelope):
+  `sks-harness` `references/shikanime.md`; ruleset gate: this skill's own
   `references/shikanime.md`.

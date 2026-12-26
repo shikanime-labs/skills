@@ -8,8 +8,8 @@ console; base `main`).
   the PR title/body are **French**, with `Refs: <#N>` present. Correct a
   deviation before merge (amend `git commit --amend` + push) or in a follow-up —
   never merge with a missing prefix or a divergent title.
-- Quality Gate CI: SonarQube must show 0 new issues / Quality Gate passed,
-  visible via `gh pr checks`.
+- Common org rules (quality gate, permissions, boards): `sks-harness` →
+  `references/cloud-pi-native.md`.
 - **Landing lane (console)**: the `main` ruleset enforces the merge queue
   and squash is disabled repo-wide — rebase is the only merge method, and
   `gh pr merge --squash` (including `--admin`) is rejected. Enter the queue

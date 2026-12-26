@@ -4,7 +4,7 @@ description: >-
   Use when updating, improving, compressing, or token-optimizing a skill or
   profile in a skills catalog: rework the body, tighten it, refresh evals, and
   keep it loadable.
-version: 0.5.5
+version: 0.5.6
 author: Automata
 license: Apache-2.0
 metadata:
@@ -355,8 +355,7 @@ probing whether a skill or rule is followed.
 
 ## Repo-specific curation notes
 
-- Shikanime-org specifics (commit trailers and envelope in the org's
-  `skills` repo, mirror-catalog recovery): read `references/shikanime.md`
+- Shikanime-org specifics (mirror-catalog recovery): read `references/shikanime.md`
   when operating in shikanime repos.
 
 ## See also

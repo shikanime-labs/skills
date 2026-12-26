@@ -4,7 +4,7 @@ description: >-
   Use when opening an issue in an org repo: body is the problem statement,
   acceptance criteria as a command-decidable tasklist; owns the create → triage
   order.
-version: 0.7.1
+version: 0.7.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -34,7 +34,7 @@ platforms:
 # Issue Creation
 
 Open issues in the org repos; language and repo scoping rules live in
-`references/shikanime.md` (load it when working in an org repo). Open
+`sks-harness` `references/shikanime.md` (load it when working in an org repo). Open
 the issue before the PR, link it via `sks-pr`. This skill owns the issue
 order — create (procedure below) → triage (step 3). Refinement to
 convergence is a separate loop, `sks-issue-refine`, run on demand; it is
@@ -187,7 +187,7 @@ its literal reason value and the read-back state are in
 - Rewriting body with findings — findings go in a comment.
 - Inventing labels the repo lacks — verify against the repo's label list
   first (`references/github.md`).
-- Language and template rules live in `references/shikanime.md`; follow
+- Language and template rules live in `sks-harness` `references/shikanime.md`; follow
   them.
 
 ## Verification
