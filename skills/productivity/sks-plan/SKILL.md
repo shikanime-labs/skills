@@ -4,10 +4,22 @@ description: >-
   Use when planning a milestone from a goal or a single unit: converge
   direction, decompose into dependency-ordered units, fill the milestone with
   triaged, boarded issues ready for sks-iterate.
-version: 0.6.0
+version: 0.6.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-bulk
+      - sks-discussion
+      - sks-hypothesis
+      - sks-issue
+      - sks-milestone
+      - sks-project
+      - sks-task
+      - sks-tldr
+      - sks-triage
   hermes:
     tags:
       - workflow
@@ -24,6 +36,8 @@ metadata:
       - sks-dev
       - sks-tldr
       - sks-harness
+      - sks-bulk
+      - sks-task
 platforms:
   - linux
   - macos
@@ -79,7 +93,7 @@ new milestone; triage → converge → issue → board still apply.
    "add support for X" goal on a deployed component, run these probes
    before cutting units — they often converge the goal on the spot and
    collapse the plan:
-   - **Upstream may already ship it.** Search the upstream repo's issues:
+   - **Upstream may already ship it.** Search the upstream repo's issues
      (the query lives in `references/github.md`) — a feature issue
      closed as completed means the work is config, not code.
    - **The deployment may already hold the artifact.** Read the live state

@@ -4,10 +4,15 @@ description: >-
   Use when reviewing code, a diff, a PR, or an issue — including unattended
   org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or
   catalog-skill topic.
-version: 0.18.0
+version: 0.18.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-autopilot
+      - sks-edit
   hermes:
     tags:
       - code-review
@@ -24,6 +29,7 @@ metadata:
       - sks-pr
       - sks-harness
       - sks-edit
+      - sks-autopilot
 platforms:
   - linux
   - macos
@@ -35,7 +41,7 @@ platforms:
 Route a review request to the matching topic and run the shared
 core with it: the Flag test, severity labels, and finding format
 below govern every surface. Reports only — never
-auto-commit/merge/fix. Uses `git`, `gh`, and standard Hermes
+auto-commit/merge/fix. Uses `git`, `gh`, and the harness
 tools. Automation runs obey `sks-autopilot` by default — the
 auto-fix policy gates unattended review-to-fix runs; this skill
 stays reports-only.
@@ -189,7 +195,7 @@ routed to a surface topic verifies per that topic.
 - `references/nixos-modules.md` — NixOS-module repo checks.
 - `references/skills.md` — catalog conformance ledger (pr.md step 1d).
 - `references/accessibility.md` — WCAG audit for UI diffs.
-- `sks-edit` SKILL.md — the TypeScript conventions these findings
+- `sks-edit` `references/ts.md` — the TypeScript conventions these findings
   enforce.
 
 ## Cleanup

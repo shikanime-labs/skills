@@ -3,10 +3,19 @@ name: sks-land
 description: >-
   Use when landing a target-org PR after reconciliation by sks-converge and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.11.0
+version: 0.11.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-converge
+      - sks-issue
+      - sks-plan
+      - sks-project
+      - sks-sudo
+      - sks-task
   hermes:
     tags:
       - github
@@ -21,6 +30,8 @@ metadata:
       - sks-review
       - sks-harness
       - sks-project
+      - sks-plan
+      - sks-task
 platforms:
   - linux
   - macos
@@ -99,7 +110,8 @@ before claiming "built" — eval and flake-check are not builds. Scope
 such a box to the queue group or post-merge Release build in the
 scoping comment instead of checking it.
 
-Gate 3: check the active account before any identity switch; a bot
+Gate 3: check the active account before any identity switch, which
+`sks-sudo` owns; a bot
 holding maintain-only permission has no admin path (the account check
 and the bypass probe: `references/merge-gates.md`). Pushing after the
 approval lands voids it — batch every pending follow-up into ONE push
@@ -314,7 +326,7 @@ route.
 ### Close the board card
 
 When the harness carries a work board (close/hold primitives:
-`sks-harness`), close the card with verified state after the merge and
+`sks-task`), close the card with verified state after the merge and
 the deliberate issue close above — a worker self-report is never proof —
 or hold it while landing is blocked (unresolved review threads, red CI,
 a ruleset wall), so the board reflects reality instead of a card stuck
@@ -368,7 +380,7 @@ close/reopen kick, branch-delete lag:
       progress` while the issue stays open undischarged or landing is
       blocked; Target-date slip recorded if the merge ran past plan;
       epic surfaced when its last child closed; primitives in
-      `sks-harness`, no-op recorded when the harness has no board.
+      `sks-task`, no-op recorded when the harness has no board.
 - [ ] User accepted the deployed change (post-merge step 2) — merge
       alone is not the end state; a comin-deployed change blocked on a
       host-side fault is recorded as BLOCKED on the issue, never

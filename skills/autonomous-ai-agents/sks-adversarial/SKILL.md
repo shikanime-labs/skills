@@ -4,10 +4,17 @@ description: >-
   Use when probing uncertain results in a disposable sandbox — large
   investigation, development, debugging, testing, UAT, white-room, or data
   validation before promoting a change.
-version: 0.2.0
+version: 0.2.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-delegate
+      - sks-gc
+      - sks-investigate
+      - sks-task
   hermes:
     tags:
       - adversarial

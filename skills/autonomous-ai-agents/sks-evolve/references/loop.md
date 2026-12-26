@@ -23,16 +23,17 @@ graph LR
    Signals are the mutation source. Read-only:
    never edit memories or sessions to make a signal go away.
 2. **Decide** — select the next evolution autonomously. One signal maps to one
-   action: author a new skill (`sks-edit` SKILL.md),
-   curate an existing skill or profile (`sks-curate`), run a batch catalog/profile
-   refresh (`sks-selfupdate`), author a profile distribution (`sks-curate`), update
-   memory, conventions (`AGENTS.md`), cron, harness, or config by their own update
-   rules, or fan out independent targets (`sks-delegate`, `sks-task`,
-   `sks-swarm`). Token efficiency is a first-class selection pressure: a change
-   is worth landing only when it measurably reduces load cost or failure rate.
-   Recursion has two shapes: width — fan out k candidates in parallel
-   (`sks-task`) and compose from the shared pool; depth — chain k refine steps
-   carrying accumulated evidence. Choose width to explore, depth to refine.
+   action: author a new skill (`sks-edit` `references/skill.md`), curate an
+   existing skill or profile (`sks-curate`), run a batch catalog/profile
+   refresh (`sks-selfupdate`), author a profile distribution (`sks-curate`),
+   update memory, conventions (`AGENTS.md`), cron, harness, or config by their
+   own update rules, or fan out independent targets (`sks-delegate`,
+   `sks-task`, `sks-swarm`). Token efficiency is a first-class selection
+   pressure: a change is worth landing only when it measurably reduces load
+   cost or failure rate. Recursion has two shapes: width — fan out k
+   candidates in parallel (`sks-task`) and compose from the shared pool; depth
+   — chain k refine steps carrying accumulated evidence. Choose width to
+   explore, depth to refine.
 
 ## Signal quality
 

@@ -4,10 +4,16 @@ description: >-
   Use when switching an org PR from draft to ready for human review: verify CI
   green on the pushed head, first review done, triage complete, body reconciled
   with the diff, then mark the PR ready.
-version: 0.2.0
+version: 0.2.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-converge
+      - sks-review
+      - sks-triage
   hermes:
     tags:
       - github

@@ -12,12 +12,10 @@ meaning and one part of speech. ASD copyrights it; the standard itself is a
 free download at asd-ste100.org. The mechanics below apply without the
 dictionary: one word, one meaning, one part of speech.
 
-`sks-edit` SKILL.md owns prose mechanics for GitHub text:
-line
-wrapping, `@` escaping, body transport. This skill owns sentence content.
-Both apply when drafting a commit, issue, or PR body; `sks-comment` owns
-the comment mechanism on those surfaces and routes comment sentence
-content here.
+`sks-edit` `references/github-text.md` owns prose mechanics for GitHub text:
+line wrapping, `@` escaping, body transport. This skill owns sentence content.
+Both apply when drafting a commit, issue, or PR body; `sks-comment` owns the
+comment mechanism on those surfaces and routes comment sentence content here.
 
 This skill is the base of the `skills/software-development/` authoring
 family: the shared write references live here — the comment bar, prose
@@ -179,7 +177,7 @@ the self-check findings fixed.
 
 ## See also
 
-- `sks-edit` SKILL.md — prose mechanics for GitHub text.
+- `sks-edit` `references/github-text.md` — prose mechanics for GitHub text.
 - `sks-commit`, `sks-pr`, `sks-issue` — the surfaces this style feeds.
 - `sks-doc` — repo-wiki workflow that carries the
 final text.

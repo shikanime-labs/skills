@@ -4,10 +4,13 @@ description: >-
   Use when a PR, check run, or issue must be watched to a terminal state before
   the next act: one bounded script per watch, one line per state change,
   distinct exits for success, failure, and timeout.
-version: 0.1.1
+version: 0.1.2
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on: []
   hermes:
     tags:
       - watch
@@ -18,6 +21,7 @@ metadata:
       - sks-pr-ready
       - sks-converge
       - sks-maintenance
+      - sks-harness
 platforms:
   - linux
   - macos
@@ -98,5 +102,4 @@ threshold classes.
 Track the watch in the execution ledger: one entry per watched target,
 marked complete only when the terminal state and the discharge are both
 confirmed, and marked skipped with a reason when the watch does not
-apply. Read `sks-harness` for the ledger toolset of the harness in
-use.
+apply. Read `sks-task` for the ledger toolset of the harness in use.

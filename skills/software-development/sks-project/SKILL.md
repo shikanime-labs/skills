@@ -3,10 +3,15 @@ name: sks-project
 description: >-
   Use when tracking issue/PR advancement on an org board: resolve the board from
   context or provision one, set Status to the real phase, audit drift.
-version: 0.7.0
+version: 0.7.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-task
+      - sks-tldr
   hermes:
     tags:
       - github
@@ -19,6 +24,8 @@ metadata:
       - sks-land
       - sks-plan
       - sks-harness
+      - sks-task
+      - sks-tldr
 platforms:
   - linux
   - macos
@@ -68,12 +75,11 @@ Status maps onto card state:
 | parked/blocked | `blocked` with a `kind`                    |
 | done           | `done`                                     |
 
-A card created on the harness board sits in `todo` until every parent is
-done, then auto-promotes to `ready`; the dependency edge links parent and
-child. Read `sks-harness`
-for the create/link primitives. The drift audit checks both boards: a
-`done` card whose Projects item still sits in `active` is drift exactly
-like a merged PR whose item never moved.
+A card created on the harness board sits in `todo` until every parent is done,
+then auto-promotes to `ready`; the dependency edge links parent and child.
+Read `sks-task` for the create/link primitives. The drift audit checks both
+boards: a `done` card whose Projects item still sits in `active` is drift
+exactly like a merged PR whose item never moved.
 
 The two boards must not diverge. When a card completes, the Projects
 Status follows in the same unit; when a human moves a Projects item, the
@@ -132,7 +138,7 @@ an org fact: read `references/shikanime.md`.
 # limit: the org's admission limit, from references/<org>.md
 LIMIT=<limit>
 python3 <skill-dir>/scripts/admission.py <board-owner> <number> "$LIMIT"
-# board card count per the harness mapping: read `sks-harness`
+# board card count: read `sks-harness` `references/hermes.md`
 # for the CLI read and the ADMIT/REFUSE jq verdict it feeds
 ```
 
@@ -308,9 +314,8 @@ Run step 4's read-back: the printed status must equal the intended column.
 - `references/github.md` — the GitHub board commands (board list, Status
   vocabulary, item read/add/edit/delete, the live merge-state read, GraphQL
   traps); the body names the load condition at each step.
-- `sks-triage` — boards a fresh issue; this skill sets its Status.
-- `sks-triage` — PR metadata; the PR joins the board before Status is set
-  here.
+- `sks-triage` — boards a fresh issue or PR and fills its metadata; this
+  skill then sets the Status.
 - `sks-issue` / `sks-pr` — the phases Status mirrors.
 - `sks-land` — the merge gate that fires `done`.
 - `sks-plan` — the strategy plane whose approved unit sets this board

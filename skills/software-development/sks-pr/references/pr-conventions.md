@@ -27,8 +27,8 @@ body carries the procedure.
    shape — that
    leak is a defect; reject and rewrite before opening. All prose rules —
    free text no-wrap, no formatter runs, `@` escaping, `#N` for standalone
-   refs, Mermaid — are owned by `sks-edit` SKILL.md;
-   load it when writing the body.
+   refs, Mermaid — are owned by `sks-edit`
+   `references/github-text.md`; load it when writing the body.
    - Two template rules hold even without loading the reference: (1) the
      step-2b probe covers both locations, the repo's `.github/` and the
      org `.github` repo — a repo-local-only `ls` is the known miss (PR

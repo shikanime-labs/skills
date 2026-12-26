@@ -4,10 +4,17 @@ description: >-
   Use when distributing a task across a cluster of agents over A2A — route by
   capability need, machine resource, and runner pressure, optionally in a
   disposable sks-adversarial sandbox.
-version: 0.3.0
+version: 0.3.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-adversarial
+      - sks-gc
+      - sks-plan
+      - sks-task
   hermes:
     tags:
       - swarm
@@ -22,6 +29,7 @@ metadata:
       - sks-investigate
       - sks-gc
       - sks-harness
+      - sks-plan
 platforms:
   - linux
   - macos

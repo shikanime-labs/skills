@@ -4,10 +4,17 @@ description: >-
   Use when a goal rests on an unproven belief before any planning: state the
   hypothesis, run the experiment, record the verdict, and hand only confirmed
   outcomes to sks-plan.
-version: 0.2.0
+version: 0.2.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-adversarial
+      - sks-comment
+      - sks-issue
+      - sks-triage
   hermes:
     tags:
       - workflow
@@ -22,6 +29,9 @@ metadata:
       - sks-investigate
       - sks-adversarial
       - sks-tldr
+      - sks-comment
+      - sks-triage
+      - sks-harness
 platforms:
   - linux
   - macos

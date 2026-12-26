@@ -4,10 +4,13 @@ description: >-
   Use when designing or redesigning an interface — landing page, app screen,
   dashboard, deck, or report — with a taste anchor, a real component system, and
   screenshot verification.
-version: 0.1.2
+version: 0.1.3
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on: []
   hermes:
     tags:
       - design
@@ -100,8 +103,8 @@ feedback stay unwired.
 - A visual-consistency audit of an existing UI — before a redesign or on a
   styling PR.
 - A polish pass on a working interface that reads flat, cramped, or jumpy.
-- Not for backend work, pure refactors, or copy-only edits. Route code work
-  to `sks-dev`; route prose to `sks-edit` SKILL.md.
+- Not for backend work, pure refactors, or copy-only edits. Route code work to
+  `sks-dev`; route prose to `sks-edit` `references/text.md`.
 
 ## Procedure
 
@@ -179,8 +182,7 @@ final screenshot pass shows no overlap, clipping, or contrast failure.
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
 - `sks-adversarial` — sandbox for a design comparison or a risky restyle.
-- `sks-edit` SKILL.md — the authoring anatomy this
-skill follows.
+- `sks-edit` `references/skill.md` — the authoring anatomy this skill follows.
 - `sks-curate` — rework pass for an existing skill.
 - `sks-dev` — the shipping loop.
 

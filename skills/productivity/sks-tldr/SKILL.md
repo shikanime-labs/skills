@@ -4,10 +4,14 @@ description: >-
   Use when closing a work loop with a status block, or when a body of work needs
   a durable analytical report — migration, incident, comparison, architecture
   decision — measured from real snapshots.
-version: 0.3.0
+version: 0.3.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-humanize
   hermes:
     tags:
       - reporting

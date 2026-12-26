@@ -37,7 +37,7 @@ Run from the skill directory — `scripts/` resolves against the skill dir,
 not the target repo:
 
 ```bash
-python3 <sks-triage-dir>/scripts/discover-metadata.py "$R"
+python3 <skill-dir>/scripts/discover-metadata.py "$R"
 ```
 
 Read the full output before deciding anything: labels, milestones, projects,

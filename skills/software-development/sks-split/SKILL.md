@@ -4,10 +4,18 @@ description: >-
   Use when one commit or in-flight stack has grown multiple responsibilities
   and must be split into parallel sibling units or a parent/child stack,
   per unit pair by dependency.
-version: 0.3.0
+version: 0.3.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on:
+      - sks-commit
+      - sks-delegate
+      - sks-land
+      - sks-pr
+      - sks-task
   hermes:
     tags:
       - git
@@ -21,6 +29,7 @@ metadata:
       - sks-pr
       - sks-converge
       - sks-harness
+      - sks-land
 platforms:
   - linux
   - macos

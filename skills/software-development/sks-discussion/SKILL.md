@@ -3,10 +3,16 @@ name: sks-discussion
 description: >-
   Use when opening an RFC Discussion in the target org as the pre-issue stage:
   converge on the problem, then derive the issue.
-version: 0.3.0
+version: 0.3.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-comment
+      - sks-edit
+      - sks-triage
   hermes:
     tags:
       - github
@@ -17,6 +23,8 @@ metadata:
       - sks-issue
       - sks-plan
       - sks-harness
+      - sks-comment
+      - sks-edit
 platforms:
   - linux
   - macos
@@ -26,9 +34,9 @@ platforms:
 # Discussion
 
 Pre-issue RFC (lifecycle **discussion → issue → issue comments → PR**, see
-`sks-dev`): converge on the problem, then derive the issue
-(`sks-issue`) and link back — do NOT keep solving here. Prose rules (English
-only, `@` escaping, no-wrap) are owned by `sks-edit` SKILL.md.
+`sks-dev`): converge on the problem, then derive the issue (`sks-issue`) and
+link back — do NOT keep solving here. Prose rules (English only, `@` escaping,
+no-wrap) are owned by `sks-edit` `references/github-text.md`.
 
 For shikanime-org specifics (discussion surfaces), read
 `references/shikanime.md` when operating in a shikanime org. For
@@ -97,6 +105,17 @@ the body shape, and the edit path live there. Replies on the discussion
 comment mechanics — owned by `sks-comment`; the body above is this
 skill's only surface.
 
+## Pitfalls
+
+- **Creating before probing.** Creation on a repo with Discussions disabled
+  answers 404; probe the surface first.
+- **Passing variables with `-F variables=@file`.** It fails with
+  `invalid value`; send the whole request through the `--input` envelope.
+- **Solving in the thread.** A solution written here is lost to the ledger;
+  it belongs in the issue's comments once the issue exists.
+- **Looking for an edit subcommand.** The CLI has none for discussions; body
+  edits go through the update mutation in `references/create.md`.
+
 ## Verification
 
 Read the discussion back — the query lives in `references/github.md`.
@@ -111,7 +130,7 @@ milestone, or project surface — labels + category are the whole metadata set.
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
-- `sks-edit` SKILL.md — prose rules this skill delegates.
+- `sks-edit` `references/github-text.md` — prose rules this skill delegates.
 - `sks-issue` — derive the issue once converged.
 - `sks-triage` — triage, lifecycle routing, closure.
 - `sks-plan` — decomposes the converged direction into a milestone.

@@ -4,10 +4,13 @@ description: >-
   Use when documenting a project's technical knowledge in its in-repo docs/ and
   GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and
   syncing both after a behavior-changing PR.
-version: 0.6.0
+version: 0.6.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on: []
   hermes:
     tags:
       - github
@@ -18,6 +21,7 @@ metadata:
       - sks-land
       - sks-repo
       - sks-task
+      - sks-harness
 platforms:
   - linux
   - macos

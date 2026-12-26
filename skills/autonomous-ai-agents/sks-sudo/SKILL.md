@@ -3,10 +3,13 @@ name: sks-sudo
 description: >-
   Use when a gh operation must run under a different org identity: lock, switch
   to the agent account, confirm the flip, restore the operator.
-version: 0.5.0
+version: 0.5.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: transient
+    depends_on: []
   hermes:
     tags:
       - github
@@ -34,6 +37,9 @@ Account inventory and the default identity live in
 `references/shikanime.md`.
 
 ## When to Use
+
+Transient: the skill whose step needs another identity loads it. A user asks
+for that step, not for this skill.
 
 - A push, PR post, comment, review, or API read must land under the agent
   identity while the operator identity is active — or the reverse.

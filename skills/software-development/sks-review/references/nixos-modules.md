@@ -16,7 +16,7 @@ owns those.
 
 ## Procedure
 
-1. Load `references/nixos-modules.md` and run every section.
+1. Run every section of the deep dive below.
    Done when each section records a pass or a posted finding.
 2. Path literals resolve relative to the file's own directory.
    Prove each by realizing with `builtins.path`, never by eyeballing.

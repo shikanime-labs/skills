@@ -4,10 +4,13 @@ description: >-
   Use when running or authoring a sweep — cron fleet audits, repo hygiene,
   notification scans: the silent-when-green contract, two-pass applies, and the
   traps that silently zero a sweep.
-version: 0.2.1
+version: 0.2.2
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on: []
   hermes:
     tags:
       - sweep
@@ -19,6 +22,7 @@ metadata:
       - sks-schedule
       - sks-gc
       - sks-audit
+      - sks-harness
 platforms:
   - linux
 ---
@@ -32,6 +36,17 @@ for the humans who decide. Domain skills own what counts as a finding
 reference); this skill owns
 how a sweep runs, reports, and applies — and the runtime traps that
 make a sweep report success while finding nothing.
+
+## When to Use
+
+- Writing or changing a recurring scan: cron fleet, repo hygiene,
+  notifications, sops integrity.
+- A sweep reports nothing and nobody can say whether that is good news.
+- A sweep is about to delete or change what it found.
+
+Don't use for: the domain judgment inside a sweep (what a finding
+means, whether a branch is stale) — the audit and GC skills own that.
+This skill is the recipe, not the palate.
 
 ## Mental models
 
@@ -76,9 +91,20 @@ harness in use.
 Load the matched topic file and apply its rules; several rows may
 match a destructive cron sweep — read both.
 
-Don't use for: the domain judgment inside a sweep (what a finding
-means, whether a branch is stale) — the audit and GC skills own that.
-This skill is the recipe, not the palate.
+## Pitfalls
+
+- **A zeroed sweep looks like a green day.** A sweep that reports nothing can
+  have read nothing. Assert a non-zero input count before trusting silence.
+- **A CLI error swallowed into an empty list.** An invalid `--json` field or a
+  `--paginate` that conflicts with `--jq` exits non-zero and empties every
+  guard built on it. Check the exit code of each read.
+- **A hardcoded interpreter.** A `/nix/store/<hash>-env/bin/python3` path dies
+  once the store path is collected; resolve the interpreter at run time.
+- **Acting on yesterday's list.** Re-measure on the apply run; the issue
+  body's roster is already stale.
+
+Read `references/sweep-scripting.md` for the full trap list when a sweep
+script misbehaves.
 
 ## Verification
 

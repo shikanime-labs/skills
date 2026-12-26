@@ -4,10 +4,20 @@ description: >-
   Use when evolving the agent substrate without a hand-named target: mine
   experience for signals, evolve skills, profiles, memory, conventions, cron, or
   config, and repeat the fitness loop.
-version: 0.3.0
+version: 0.3.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on:
+      - sks-curate
+      - sks-delegate
+      - sks-edit
+      - sks-issue
+      - sks-pr
+      - sks-selfupdate
+      - sks-task
   hermes:
     tags:
       - self-evolution
@@ -23,6 +33,9 @@ metadata:
       - sks-swarm
       - sks-adversarial
       - sks-harness
+      - sks-edit
+      - sks-issue
+      - sks-pr
 platforms:
   - linux
   - macos
@@ -131,7 +144,7 @@ and the issue ledger is discharged N of N.
   scheduler, operator surface).
 - `sks-selfupdate` / `sks-curate` — the batch shell and the rework pass; both
   cover profiles alongside skills.
-- `sks-edit` SKILL.md — skill authoring; profiles are authored and curated
-  through `sks-curate`.
+- `sks-edit` `references/skill.md` — skill authoring; profiles are authored
+  and curated through `sks-curate`.
 - `sks-delegate` / `sks-task` / `sks-swarm` — divide-and-conquer fan-out.
 - `sks-adversarial` — the sandbox primitive the Measure panel fans out.

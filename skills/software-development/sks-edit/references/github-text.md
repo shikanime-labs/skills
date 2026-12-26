@@ -132,14 +132,14 @@ add headings it lacks. Typed issue forms (`.yml` files under `ISSUE_TEMPLATE/`)
 render each field's label as a heading — fill them; cross-check the form's
 `labels:` against `gh label list` before passing a label; `blank_issues_enabled:
 false` forbids bypassing the form. No template at any location →
-`references/github-text.md` in this directory.
+"Fallback Body Shapes" below.
 
 Machines-class repos ship no PR/issue template at repo, org, or docs level.
-Probe once per repo to confirm, then build bodies from `references/github-
-text/fallback-pr-body.md`: copy it, fill every field, and keep its baked rules —
-real pasted gate output, one `Related:` line, one co-author trailer. Do not re-
-derive an ad-hoc body shape each time; that template is the fleet's answer to
-the empty probe.
+Probe once per repo to confirm, then build bodies from "Fallback PR Body
+(Machines-Class Repos)": copy it, fill every field, and keep its baked rules —
+real pasted gate output, one `Related:` line, one co-author trailer. Do not
+re-derive an ad-hoc body shape each time; that template is the fleet's answer
+to the empty probe.
 
 ## Comment etiquette (issues and PRs)
 
@@ -172,14 +172,15 @@ wins over the earlier claim.
 ## Org envelope
 
 - Language per the org's convention; org-specific language rules live in
-  `references/github-text.md`. - Agent-assisted commits and squash
-  merges carry exactly ONE Automata co-author trailer,
-  `Co-authored-by: Automata <automata@shikanime.studio>` — the agent's
-  cross-org identity; never a self `Co-authored-by:`, never a duplicate
-  `Signed-off-by:`. - `Signed-off-by: <user>`
-  only where a hook/ruleset requires DCO — detect per repo; hooks always win. -
-  Repo-enforced overrides (gitlint, commitlint, PR templates) beat every default
-  above. Detect first:
+  "Language".
+- Agent-assisted commits and squash merges carry exactly ONE Automata
+  co-author trailer, `Co-authored-by: Automata <automata@shikanime.studio>` —
+  the agent's cross-org identity; never a self `Co-authored-by:`, never a
+  duplicate `Signed-off-by:`.
+- `Signed-off-by: <user>` only where a hook/ruleset requires DCO — detect per
+  repo; hooks always win.
+- Repo-enforced overrides (gitlint, commitlint, PR templates) beat every
+  default above. Detect first:
 
 ```bash
 ls .gitlint .commitlintrc* commitlint.config.* 2>/dev/null

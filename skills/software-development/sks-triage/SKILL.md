@@ -4,10 +4,15 @@ description: >-
   Use when triaging org issues, PRs, discussions, or notification queues: sweep
   a repo or org, assign empty context-derivable fields, close unworkable items,
   requalify when evidence moved.
-version: 0.16.0
+version: 0.16.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-converge
+      - sks-issue
   hermes:
     tags:
       - github
@@ -22,6 +27,7 @@ metadata:
       - sks-milestone
       - sks-bulk
       - sks-harness
+      - sks-converge
 platforms:
   - linux
   - macos
@@ -78,7 +84,7 @@ fallback, are in `references/github.md`).
   `references/github.md`.
 - `scripts/ghretry.py OUTFILE gh-args...` — retry a `gh` call up to 6
   times with incremental sleeps; stdout lands in OUTFILE, the last error
-  prints on exhaustion. Invoke via `bash`; gh-args start at gh's
+  prints on exhaustion. Its gh-args start at gh's
   SUBCOMMAND (the bare-subcommand trap is in
   `references/github.md`). Use it for every read and write
   during a transport-flake burst.
@@ -155,7 +161,6 @@ envelope shape is in `references/github.md`).
 
 **Read state before anything else on a single-item dispatch, and re-check
 immediately before applying** — an item can close between enumeration and
-write. A closed item is not a skip — split by closure reason: `completed`
 write. A closed item is not a skip — split by closure reason: a
 completed closure still takes fill-empty writes from the closure
 evidence; a not-planned closure is the true zero-write case (report the

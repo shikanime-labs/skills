@@ -3,10 +3,14 @@ name: sks-issue-refine
 description: >-
   Use when iterating a problem to convergence inside its GitHub issue via
   research and comments before deriving the PR.
-version: 0.2.0
+version: 0.2.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-task
   hermes:
     tags:
       - github
@@ -19,6 +23,7 @@ metadata:
       - sks-triage
       - sks-investigate
       - sks-harness
+      - sks-task
 platforms:
   - linux
   - macos
