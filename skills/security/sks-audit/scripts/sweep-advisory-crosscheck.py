@@ -12,7 +12,10 @@ import tempfile
 
 DEFAULT_STATE_PATH = os.path.join(
     os.environ.get("HERMES_TRIAGE_STATE_DIR")
-    or os.path.expanduser("~/.hermes/triage-state"),
+    or os.path.join(
+        os.environ.get("HERMES_HOME") or os.path.expanduser("~/.hermes"),
+        "triage-state",
+    ),
     "advisory-crosscheck-state.json",
 )
 MANIFEST_ECOSYSTEMS = {

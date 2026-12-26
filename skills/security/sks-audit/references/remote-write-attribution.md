@@ -27,7 +27,7 @@ attribution labels — so every series is judged against its own leg. Dedup on l
 or ghost job identity; findings print to stdout (cron delivers) and a manual run
 files one comment per new identity on shikanime-labs/manifests#3678. State
 snapshot at `remote-write-attribution-sweep-state.json` under the state dir
-(`HERMES_TRIAGE_STATE_DIR` or `~/.hermes/triage-state`) carries the filed
+(`HERMES_TRIAGE_STATE_DIR` or `$HERMES_HOME/triage-state`) carries the filed
 identities and the last per-leg verdicts.
 
 Completion check: every enumerated leg carries a recorded verdict — `sweep: N

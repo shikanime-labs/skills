@@ -4,7 +4,7 @@ description: >-
   Use when the whole skills catalog needs the curate, land, and resync pass:
   audit every skill, curate the defects, ship one PR, resync local Hermes
   agents.
-version: 0.6.0
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -52,6 +52,8 @@ when the user named one.
   skill.
 - "Ship skill improvements and pull them into my local agents."
 - "Run the skill maintenance loop after a batch of corrections."
+- A fresh host or pod whose agent has no profiles or plugins yet: run step 5
+  alone, against the landed `main`.
 
 ## Procedure
 
@@ -107,10 +109,15 @@ ledger is the execution record; status prose only reports outcomes. Read
      never a silent skip. Mechanics: `references/hermes-resync.md`
      (Profiles).
 
+   - Sync the plugins of the main agent and of every profile. Read
+     `references/hermes-plugins.md` when the agent runs Hermes: it lists
+     what each home needs and how to install it.
+
    - Verify the resync per surface: list the installed skills and diff one
      against the repo (or read the stored file) to confirm the new body
      landed, and read back every profile's manifest
-     (`hermes profile info <name>`) to confirm it refreshed.
+     (`hermes profile info <name>`) to confirm it refreshed. List the
+     plugins of each home and confirm every enabled one is installed.
 
 6. Manual user acceptance (deployment gate). A green merge plus a
    successful resync is a claim, not a verified outcome. After the resync
