@@ -27,7 +27,7 @@ Source: agentskills.io best practices (`skill-creation/best-practices`,
   specifics are still fine.
 - **Progressive disclosure.** Keep `SKILL.md` under 500 lines / ~5,000 tokens.
   Push detailed reference into `references/` with an explicit load condition
-  ("read `references/api-errors.md` when the API returns a non-200"), never a
+  ("read `references/<topic>.md` when the API returns a non-200"), never a
   generic "see references/".
 - **Calibrate control.** Prescribe exact sequences for fragile or
   consistency-critical operations; explain _why_ and leave freedom where
@@ -73,13 +73,27 @@ Tie-breakers:
 
 - Two candidates fit → name the artifact the skill leaves behind and file
   under that row. Still tied → file where Hermes files its nearest builtin.
-- A skill that is one of a family (`sks-edit-<subject>`, `sks-triage-<scope>`)
-  lives where its umbrella lives; the prefix never decides the category.
+- A family is one skill with a topic file per subject (`sks-edit`
+  `references/<subject>.md`), never one skill per subject.
 - Never add a category to dodge a tie: five rows cover every catalog skill.
 
 Register the path in both `skills.json` and `package.json` in the same
 commit. A move is a directory rename plus both registry rows; no body,
 eval, or reference changes ride along.
+
+## Roles and dependencies
+
+Declare both in the frontmatter, under `metadata.catalog`. Definitions and the
+generated table: `docs/agent-workflow.md`, Roles and dependencies.
+
+- Pick `role` by who starts the skill: `direct` (a user or a schedule),
+  `transient` (another skill's step), or `both`.
+- List in `depends_on` only what the skill's own steps load or hand work to.
+  Name each one in the body at the step that needs it, and in
+  `related_skills`.
+- `scripts/catalog-audit.py` in `sks-curate` fails a role that contradicts
+  the catalog: a direct skill something depends on, or a transient one
+  nothing does.
 
 ## Tier costs and loading levels
 

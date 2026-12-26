@@ -3,10 +3,23 @@ name: sks-pr
 description: >-
   Use when opening a PR in a target-org repo: push to origin, bare --head,
   plain-English title, issue linkage, isolation gate, opens as a draft.
-version: 0.6.0
+version: 0.6.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-autopilot
+      - sks-commit
+      - sks-converge
+      - sks-edit
+      - sks-issue
+      - sks-issue-refine
+      - sks-plan
+      - sks-review
+      - sks-sudo
+      - sks-triage
   hermes:
     tags:
       - github
@@ -18,6 +31,13 @@ metadata:
       - sks-pr-ready
       - sks-land
       - sks-harness
+      - sks-autopilot
+      - sks-edit
+      - sks-issue
+      - sks-issue-refine
+      - sks-plan
+      - sks-review
+      - sks-triage
 platforms:
   - linux
   - macos
@@ -88,6 +108,7 @@ gh remote as canonical.
   proceeds); verify it matches the change
   (`git blame` / `git show <commit>` if unsure).
 - Branch pushed to `origin` before opening.
+
 Deep detail (squash/author/sign a finalized commit, content verification, and
 the full pitfalls list) lives in `references/squash.md` — load it before
 squashing or when diagnosing a squash/force-push/rebase failure.
@@ -110,8 +131,9 @@ location: use the fallback shape from
   some repos (see `references/shikanime.md`) — never commit directly to
   `main`.
 - Cut every branch from a freshly fetched `origin/main`: `git fetch origin
-  && git reset --hard origin/main` BEFORE `git checkout -b`; a branch cut
-  from stale local main ships an already-merged older commit into the PR
+  && git checkout -b <branch> origin/main`. Never reset the current checkout
+  to get there; that discards uncommitted work. A branch cut from stale
+  local main ships an already-merged older commit into the PR
   as dangling baggage.
 - Commits per `sks-commit` (plain English / `doc:`; repo hook policy wins).
 
@@ -385,7 +407,7 @@ required-checks-vs-runner-queue diagnosis.
 - `references/github.md` — the GitHub plane (template probes, duplicate
   search, create, merge-state and signature reads, Development link,
   verification read-back); the body names the load condition at each step.
-- `sks-edit` SKILL.md (prose rules) · `sks-commit`
+- `sks-edit` `references/github-text.md` (prose rules) · `sks-commit`
   (parity rule) · `sks-issue-refine` (converged issue) ·
   `sks-task` (stacked PRs) · `sks-triage` (metadata).
 

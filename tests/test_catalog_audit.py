@@ -1,0 +1,150 @@
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = "autonomous-ai-agents/sks-curate/scripts/catalog-audit.py"
+SECTIONS = "\n".join(
+    f"## {s}\n\nText.\n" for s in ("When to Use", "Pitfalls", "Verification")
+)
+
+
+@pytest.fixture
+def audit(load_script, capsys):
+    script = load_script(SCRIPT)
+
+    def run(root, *flags):
+        assert script.main([*flags, str(root)]) == 0
+        return capsys.readouterr()
+
+    return run
+
+
+def skill(root, name, role="direct", depends_on=(), body="", references=None):
+    home = root / "skills" / "tools" / name
+    (home / "evals").mkdir(parents=True)
+    (home / "evals" / "evals.json").write_text("{}")
+    deps = "".join(f"      - {d}\n" for d in depends_on)
+    (home / "SKILL.md").write_text(
+        f"---\nname: {name}\ndescription: >-\n  Use when testing {name}.\n"
+        f"version: 0.1.0\nmetadata:\n  catalog:\n    role: {role}\n"
+        f"    depends_on:{chr(10) + deps if deps else ' []' + chr(10)}"
+        f"  hermes:\n    related_skills:\n{deps}---\n\n# Title\n\n{SECTIONS}\n"
+        f"{body}\n\n## See also\n\nTrack it in the execution ledger.\n"
+    )
+    for file, text in (references or {}).items():
+        (home / "references").mkdir(exist_ok=True)
+        (home / "references" / file).write_text(text)
+
+
+def findings(output, name):
+    entry = next(r for r in json.loads(output.out) if r["skill"] == name)
+    return entry["issues"], entry["notes"]
+
+
+def test_a_clean_catalog_has_no_findings(audit, tmp_path):
+    skill(tmp_path, "sks-loop", "direct", ["sks-step"], "Run `sks-step`.")
+    skill(tmp_path, "sks-step", "transient")
+    output = audit(tmp_path)
+    assert findings(output, "sks-loop") == ([], [])
+    assert findings(output, "sks-step") == ([], [])
+
+
+def test_a_direct_skill_with_a_dependent_contradicts_its_role(audit, tmp_path):
+    skill(tmp_path, "sks-loop", "direct", ["sks-step"], "Run `sks-step`.")
+    skill(tmp_path, "sks-step", "direct")
+    issues, _ = findings(audit(tmp_path), "sks-step")
+    assert issues == ["role is direct but sks-loop depend on it"]
+
+
+@pytest.mark.parametrize("role", ["transient", "both"])
+def test_a_loaded_role_needs_a_dependent(audit, tmp_path, role):
+    skill(tmp_path, "sks-step", role)
+    issues, _ = findings(audit(tmp_path), "sks-step")
+    assert issues == [f"role is {role} but no skill depends on it"]
+
+
+def test_a_dependency_the_body_never_names_is_an_issue(audit, tmp_path):
+    skill(tmp_path, "sks-pr-loop", "direct", ["sks-pr"], "Run `sks-pr-ready`.")
+    skill(tmp_path, "sks-pr", "transient")
+    issues, _ = findings(audit(tmp_path), "sks-pr-loop")
+    assert issues == ["depends_on sks-pr but the body never names it"]
+
+
+def test_an_unknown_dependency_is_an_issue(audit, tmp_path):
+    skill(tmp_path, "sks-loop", "direct", ["sks-gone"], "Run `sks-gone`.")
+    issues, notes = findings(audit(tmp_path), "sks-loop")
+    assert issues == ["depends_on names an unknown skill: sks-gone"]
+    assert notes == ["unknown skill name in SKILL.md: sks-gone"]
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Read the file. - **Never** skip it.",
+        "Judge it. 2. Decide the operation.",
+        "Prefer path edits. -",
+        "It proves nothing. - sops keys start with a prefix.",
+    ],
+)
+def test_a_flattened_list_is_an_issue(audit, tmp_path, line):
+    skill(tmp_path, "sks-loop", references={"topic.md": f"# Topic\n\n{line}\n"})
+    issues, _ = findings(audit(tmp_path), "sks-loop")
+    assert issues == ["list flattened into prose: references/topic.md:3"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "- Read the file.\n- **Never** skip it.",
+        "```text\nDone. - Next\n```",
+        "| a. - B | c |",
+        "Pass `x. - Y` as it is.",
+        "It landed in version 2. Nothing else moved - at all.",
+    ],
+)
+def test_a_real_list_or_a_code_sample_is_not_flattened(audit, tmp_path, text):
+    skill(tmp_path, "sks-loop", body=text)
+    assert findings(audit(tmp_path), "sks-loop")[0] == []
+
+
+def test_a_reference_pointing_at_itself_is_a_note(audit, tmp_path):
+    skill(
+        tmp_path,
+        "sks-loop",
+        references={
+            "own.md": "Detail: `references/own.md`.\n",
+            "sibling.md": "See `sks-step` `references/sibling.md`.\n",
+        },
+    )
+    skill(tmp_path, "sks-step")
+    _, notes = findings(audit(tmp_path), "sks-loop")
+    assert notes == ["reference points at itself: references/own.md"]
+
+
+def test_a_description_that_differs_from_a_manifest_is_an_issue(audit, tmp_path):
+    skill(tmp_path, "sks-loop")
+    (tmp_path / "skills.json").write_text(
+        json.dumps({"skills": [{"name": "sks-loop", "description": "Old."}]})
+    )
+    (tmp_path / "README.md").write_text(
+        "| `sks-loop` | direct | Use when testing sks-loop. |\n"
+    )
+    issues, _ = findings(audit(tmp_path), "sks-loop")
+    assert issues == ["description differs from skills.json"]
+
+
+def test_the_shipped_catalog_is_clean_and_its_roles_table_current(audit):
+    output = audit(ROOT)
+    assert {
+        r["skill"]: r["issues"] for r in json.loads(output.out) if r["issues"]
+    } == {}
+    assert "stale" not in output.err
+
+
+def test_the_readme_shows_the_declared_roles(load_script):
+    script = load_script(SCRIPT)
+    readme = (ROOT / "README.md").read_text()
+    for name, entry in script.load_catalog(ROOT).items():
+        assert f"| `{name}` | {entry['role']} |" in readme

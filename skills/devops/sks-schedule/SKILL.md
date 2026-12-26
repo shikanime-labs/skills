@@ -4,10 +4,17 @@ description: >-
   Use when creating, editing, or auditing scheduled agent jobs — cron for the
   agent, Hermes cron: job naming, prompt shape, producer contract, toolsets,
   continuity, idempotency keys, one-shot cleanup.
-version: 0.5.0
+version: 0.5.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-autopilot
+      - sks-project
+      - sks-sweep
+      - sks-task
   hermes:
     tags:
       - cron
@@ -19,6 +26,10 @@ metadata:
       - sks-audit
       - sks-triage
       - sks-project
+      - sks-autopilot
+      - sks-harness
+      - sks-sweep
+      - sks-task
 platforms:
   - linux
 ---
@@ -106,27 +117,27 @@ the harness in use.
    it again. Completes when a fresh run enumerates units and enqueues
    one card per unit without a twin.
 
-3b. **Choose the dispatch lane per unit type.** Kanban-first is the
-default, not the only lane. For each work unit the producer decides:
+   Choose the dispatch lane per unit type. Kanban-first is the
+   default, not the only lane. For each work unit the producer decides:
 
-- Card lane, the default — the fix needs judgment, touches anything
-  destructive, or depends on a decision the producer cannot make.
-  Wrong action needs a human to undo — card.
+   - Card lane, the default — the fix needs judgment, touches anything
+     destructive, or depends on a decision the producer cannot make.
+     Wrong action needs a human to undo — card.
 
-- Async lane — the fix is mechanical, safe, reversible, and fully
-  codified in the producer's context. Dispatch an isolated worker per
-  unit via `sks-task` — delegate fan-out in fresh git worktrees; the worker
-  implements and lands through the owning skill's PR contract, re-verifying
-  the drift still exists before writing anything.
+   - Async lane — the fix is mechanical, safe, reversible, and fully
+     codified in the producer's context. Dispatch an isolated worker per
+     unit via `sks-task` — delegate fan-out in fresh git worktrees; the worker
+     implements and lands through the owning skill's PR contract, re-verifying
+     the drift still exists before writing anything.
 
-The async lane replaces card dedupe with a dispatch ledger: an
-append-only JSONL in the job's state dir recording unit key plus
-dispatch date; the producer skips keys already present. Report
-dispatch counts the same way — units found, dispatched,
-skipped-by-ledger. When a unit is borderline, card it — a stale card
-is cheap, a wrong async write is not. Completes when the prompt names
-its lane rule and the ledger path, if async, and its deferral rule
-for a producer at the admission limit.
+   The async lane replaces card dedupe with a dispatch ledger: an
+   append-only JSONL in the job's state dir recording unit key plus
+   dispatch date; the producer skips keys already present. Report
+   dispatch counts the same way — units found, dispatched,
+   skipped-by-ledger. When a unit is borderline, card it — a stale card
+   is cheap, a wrong async write is not. Completes when the prompt names
+   its lane rule and the ledger path, if async, and its deferral rule
+   for a producer at the admission limit.
 
 4. Defer in-session work through a job, never through prose. A
    tracked todo step that cannot complete now — a gate still running,

@@ -61,7 +61,7 @@
       },
       {
         "name": "sks-converge",
-        "description": "Use when a branch needs restacking onto moved origin/main, merge conflicts or a diverged branch block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing.",
+        "description": "Use when a branch needs restacking onto moved origin/main, hits merge conflicts or has diverged, or a PR's review threads, DoD ledger, and red required checks need reconciling before landing.",
         "path": "skills/software-development/sks-converge"
       },
       {

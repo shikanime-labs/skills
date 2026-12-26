@@ -14,16 +14,17 @@ CRDs) when operating in a shikanime org, see the sections below.
 ## When to Use
 
 - Adding or editing workloads, Services, Ingresses, PVCs, netpols, probes, VPA
-  objects, or Flux `Kustomization`/`HelmRelease` resources in a manifests-class
-  repo. - Deciding where a change belongs: base vs overlay, which patch type,
-  which layer owns a generator. - Verifying a manifests change against the live
-  cluster before opening the PR (read
-  `references/kubernetes-manifests.md` for the sizing and
-  drift recipes). - Wiring or proving a
-  schema-validation check (kubeconform) over rendered manifests, gating an
-  admin-state HTTPRoute with an Envoy SecurityPolicy, reasoning about Flux
-  GC/prune behavior, or reviving an orphaned PR branch — read
-  `references/kubernetes-manifests.md`.
+  objects, or Flux `Kustomization`/`HelmRelease` resources in a
+  manifests-class repo.
+- Deciding where a change belongs: base vs overlay, which patch type, which
+  layer owns a generator.
+- Verifying a manifests change against the live cluster before opening the PR
+  (read "Live-Cluster Cross-Check" for the sizing and drift
+  recipes).
+- Wiring or proving a schema-validation check (kubeconform) over rendered
+  manifests, gating an admin-state HTTPRoute with an Envoy SecurityPolicy,
+  reasoning about Flux GC/prune behavior, or reviving an orphaned PR branch —
+  read "Fleet Manifest Patterns".
 
 Don't use for: the Nix side of a render flake — that is
 `sks-edit`. sops-encrypted `.enc.*` files — that is
@@ -127,7 +128,7 @@ load condition.
   `volumeClaimTemplates` must restate every field of the entry; a
   partial patch silently drops the rest. Changing `storageClassName` in an
   existing STS also does nothing to live PVCs — the flip recipe is in
-  `references/kubernetes-manifests.md`.
+  "Changing a storage class is not a patch".
 - **Generator not in the active overlay → `MountVolume.SetUp failed ...
   configmap not found`.** Diagnose which path Flux reconciles
   (`ks.yaml` → `path:`), find the reference in the render, and generate in
@@ -178,11 +179,11 @@ load condition.
   a port-forward proves nothing about the policy path.
 - **A configMapGenerator hash covers DATA only** — annotations/labels
   leave the suffix unchanged; flip a hash with a `literals:` entry and
-  verify by rendering (`references/kubernetes-manifests.md`).
+  verify by rendering (see "Flux GC and generator mechanics").
 - **Flux GC prunes only inventory-listed objects** — a kubectl-created
   object with flux labels is never garbage-collected; check `spec.prune`
   - inventory before writing new prune plumbing
-  (`references/kubernetes-manifests.md`).
+  (see "Flux GC and generator mechanics").
 - **One secretGenerator per sops envelope** — several `.enc.env` files in
   one generator collide on the `sops_*` metadata keys and the render
   fails; split per envelope and assemble at runtime.
@@ -216,7 +217,7 @@ git diff --stat origin/main..HEAD
 
 Done when renders succeed, the diff is scoped, and — for changes that
 interact with live state — the live cross-check passed
-(`references/kubernetes-manifests.md`).
+(see "Live-Cluster Cross-Check").
 
 ## See also
 

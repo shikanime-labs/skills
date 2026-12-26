@@ -4,10 +4,16 @@ description: >-
   Use when reading, writing, updating, or moderating comments on issues, PRs, or
   discussions: cross-surface extraction, the directed-value bar, the look-back
   loop, and update/rectification routing.
-version: 0.3.0
+version: 0.3.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-edit
+      - sks-moderate
+      - sks-review
   hermes:
     tags:
       - comments
@@ -19,6 +25,8 @@ metadata:
       - sks-converge
       - sks-discussion
       - sks-harness
+      - sks-edit
+      - sks-review
 platforms:
   - linux
   - macos
@@ -35,9 +43,9 @@ conversation surface.
 
 Boundary map:
 
-- Prose mechanics (no-wrap, `@` escaping, body-file transport):
-  `sks-edit` SKILL.md; sentence content (STE):
-  `sks-edit` SKILL.md.
+- Prose mechanics (no-wrap, `@` escaping, body-file transport): `sks-edit`
+  `references/github-text.md`; sentence content (STE): `sks-edit`
+  `references/text.md`.
 - Bodies are owned by their surface skills: `sks-issue`, `sks-pr`,
   `sks-discussion` — this skill covers comments, never a body.
 - Review output (severity labels, inline anchors, one review per head):
@@ -158,9 +166,9 @@ in `references/counterparty-channels.md`.
 - **Posting without the look-back** duplicates a live comment or leaves
   your own stale one contradicting the new one — both defects this
   skill exists to prevent.
-- **NEVER pass a body inline on the command line** — shell expansion
-  mangles backticks and `$`; write a file, pass it as the body file,
-  re-read the stored body (`sks-edit` SKILL.md).
+- **NEVER pass a body inline on the command line** — shell expansion mangles
+  backticks and `$`; write a file, pass it as the body file, re-read the
+  stored body (`sks-edit` `references/github-text.md`).
 - **Negations are load-bearing**: "never edit theirs", "bots never
   moderated", "findings are hidden, not deleted" — dropping a `never`
   flips a guard.
@@ -180,8 +188,8 @@ references.
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
 - `sks-moderate` — hiding/unhiding; the maintenance pass lands here.
-- `sks-edit` SKILL.md — prose mechanics;
-  `sks-edit` SKILL.md — sentence content under STE.
+- `sks-edit` `references/github-text.md` — prose mechanics; `sks-edit`
+  `references/text.md` — sentence content under STE.
 - `sks-review` — review verdicts and inline anchors on the diff.
 - `sks-converge` — resolving review threads after comments land.
 - `sks-issue`, `sks-discussion`, `sks-pr` — the surface bodies.

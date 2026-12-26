@@ -4,10 +4,16 @@ description: >-
   Use when opening an issue in an org repo: body is the problem statement,
   acceptance criteria as a command-decidable tasklist; owns the create → triage
   order.
-version: 0.7.0
+version: 0.7.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-comment
+      - sks-edit
+      - sks-triage
   hermes:
     tags:
       - github
@@ -16,6 +22,9 @@ metadata:
       - sks-issue-refine
       - sks-pr
       - sks-harness
+      - sks-comment
+      - sks-edit
+      - sks-triage
 platforms:
   - linux
   - macos
@@ -66,13 +75,12 @@ Create the issue in the target repo with a summary title and the type label
 
 ### 2. Body = problem statement only
 
-Prose rules (free text, no wrapping, no formatter runs, `@` escaping,
-evidence style, comment etiquette) come from
-`sks-edit` SKILL.md; load it for any body or
-comment writing — they are not restated here.
+Prose rules (free text, no wrapping, no formatter runs, `@` escaping, evidence
+style, comment etiquette) come from `sks-edit` `references/github-text.md`;
+load it for any body or comment writing — they are not restated here.
 
 - A bare `@name` in prose pings that user/team — wrap any literal `@` in a
-  code span (rule owned by `sks-edit` SKILL.md).
+  code span (rule owned by `sks-edit` `references/github-text.md`).
 
 Body = clean problem statement (Description, reproduction steps, affected
 version, impact). Post root-cause / investigation findings as a **comment**
@@ -84,9 +92,9 @@ notebook: concluded findings + open questions only, never raw reasoning/status
 chatter; interim comments deletable after convergence.
 
 Encourage a Mermaid diagram (e.g. `flowchart TD`) in the body when a visual
-aids the reader — rendered inline by GitHub (rule owned by
-`sks-edit` SKILL.md); the diagram is optional
-reinforcement, never a substitute for the prose.
+aids the reader — rendered inline by GitHub (rule owned by `sks-edit`
+`references/github-text.md`); the diagram is optional reinforcement, never a
+substitute for the prose.
 
 Acceptance criteria: a `- [ ]` tasklist, each item phrased so a command can
 decide it. An item is done only once its check ran, never from memory; an
@@ -109,25 +117,24 @@ discovered facts (technical, read from the repo) from product or business
 constraints: the latter come from the user or a product artifact, never
 inferred from code, and ride as assumptions to confirm.
 
-Comments follow the prose rules in `sks-edit` SKILL.md
-and the comment policy in `sks-comment`: lead with the
-conclusion, cite evidence, stop. One subject per comment — split unrelated
-findings into separate comments.
+Comments follow the prose rules in `sks-edit` `references/github-text.md` and
+the comment policy in `sks-comment`: lead with the conclusion, cite evidence,
+stop. One subject per comment — split unrelated findings into separate
+comments.
 
-**Templates: query, then conform.** No body shape lives in this skill —
-query the repo before writing the body and use whatever template the repo
-presents: a repo-local template directory or file, then the org-level
-template repo when the repo ships none (the locations, the typed-form
-rendering and the form's config keys are in `references/github.md`; probe
-and fetch owned by `sks-edit` SKILL.md). A template found at any location
-wins: fill its sections and keep its headings verbatim — a typed form
-renders each field label as a heading — with the acceptance-criteria
-tasklist riding in whichever section fits. Cross-check the form's labels
-against the repo's label list before flagging or passing a label. A repo
-that disables blank issues: never bypass a form with a blank body;
-questions route to Discussions, not issues. No template at any location:
-the fallback shape in `sks-edit` `references/github-text.md` (Fallback
-Body Shapes).
+**Templates: query, then conform.** No body shape lives in this skill — query
+the repo before writing the body and use whatever template the repo presents:
+a repo-local template directory or file, then the org-level template repo when
+the repo ships none (the locations, the typed-form rendering and the form's
+config keys are in `references/github.md`; probe and fetch owned by `sks-edit`
+`references/github-text.md`). A template found at any location wins: fill its
+sections and keep its headings verbatim — a typed form renders each field
+label as a heading — with the acceptance-criteria tasklist riding in whichever
+section fits. Cross-check the form's labels against the repo's label list
+before flagging or passing a label. A repo that disables blank issues: never
+bypass a form with a blank body; questions route to Discussions, not issues.
+No template at any location: the fallback shape in `sks-edit`
+`references/github-text.md` (Fallback Body Shapes).
 
 Keep the body stable; post findings/root-cause as an issue comment and
 cite concrete evidence (the exact `- old` → `+ new` diff lines, or command
@@ -216,7 +223,8 @@ gates).
   create, labels, comments, template locations, issue-type write,
   not-planned close, verification read-back); the body names the load
   condition at each step.
-- `sks-edit` SKILL.md — prose rules. `sks-comment` — comment mechanics.
+- `sks-edit` `references/github-text.md` — prose rules. `sks-comment` —
+  comment mechanics.
 - `sks-discussion` — the pre-issue stage. `sks-pr` — links back via
   Development metadata.
 - `sks-issue-refine` — refinement to convergence, a separate loop.

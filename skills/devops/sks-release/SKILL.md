@@ -3,10 +3,17 @@ name: sks-release
 description: >-
   Use when cutting a release of the skills catalog: verify green main, bump
   manifest versions, signed tag, published notes, RC pre-release when unproven.
-version: 0.2.0
+version: 0.2.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on:
+      - sks-commit
+      - sks-edit
+      - sks-land
+      - sks-milestone
   hermes:
     tags:
       - github
@@ -18,6 +25,7 @@ metadata:
       - sks-land
       - sks-milestone
       - sks-harness
+      - sks-edit
 platforms:
   - linux
   - macos
@@ -123,10 +131,10 @@ release notes: highlights up front, themed groups, linked refs):
 <only when something was removed or renamed — else drop the section>
 ```
 
-Publish the release from the notes file with the release-create command
-in `references/github.md`, then read the published body's length back
-(the read is in the same file) — greater than 0 is the gate. Release body
-prose rules: see `sks-edit` SKILL.md — write the body to a file, never
+Publish the release from the notes file with the release-create command in
+`references/github.md`, then read the published body's length back (the read
+is in the same file) — greater than 0 is the gate. Release body prose rules:
+see `sks-edit` `references/github-text.md` — write the body to a file, never
 free inline text, and never wrap the text.
 
 ### 6. Milestone close-off
@@ -179,5 +187,5 @@ and both manifests read the released version on main.
   scheduler, operator surface).
 - `sks-milestone` — the release plane this cut closes out.
 - `sks-land` — landing the version-bump commit.
-- `sks-edit` SKILL.md — notes prose and tooling discipline.
+- `sks-edit` `references/github-text.md` — notes prose and tooling discipline.
 - `sks-commit` — the bump commit's envelope.

@@ -4,10 +4,19 @@ description: >-
   Use when isolating one unit of work in a fresh git worktree — the mandatory
   entry to implementation for every unit, so concurrent WIP never folds in and
   branches/pushes stay scoped.
-version: 0.6.0
+version: 0.6.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: transient
+    depends_on:
+      - sks-commit
+      - sks-gc
+      - sks-plan
+      - sks-pr
+      - sks-project
+      - sks-task
   hermes:
     tags:
       - git
@@ -20,6 +29,8 @@ metadata:
       - sks-pr
       - sks-gc
       - sks-harness
+      - sks-plan
+      - sks-project
 platforms:
   - linux
   - macos
@@ -55,6 +66,9 @@ with a guess. If no plan exists, say so and route the item back to `sks-plan`
 before proceeding.
 
 ## When to Use
+
+Transient: `sks-dev` and the other unit skills load it as a step. A user asks
+for the change, not for this skill.
 
 - Every implementation unit of the target org — even on a clean checkout. This
   is not an

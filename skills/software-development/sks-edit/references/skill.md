@@ -80,13 +80,20 @@ missing one fails before review.
   matches the subject; frontmatter `name` equals the directory.
 - Frontmatter fields (all required): `name`, `description`, `version`
   (`0.1.0` for new skills), `author`, `license: Apache-2.0`, `platforms`,
-  `metadata.hermes.tags`, `metadata.hermes.related_skills`.
+  `metadata.hermes.tags`, `metadata.hermes.related_skills`,
+  `metadata.catalog.role`, `metadata.catalog.depends_on`.
 - `description`: imperative `Use when …`, at most 200 characters, names the
   real triggers. Make it pushy on trigger phrases, not on length: agents
   undertrigger skills, so spell out the contexts ("even if the user never
   names the skill") inside the budget instead of adding words. Quote it
   when it contains a colon.
 - `related_skills`: every entry resolves to a skill that exists in this repo.
+- `role`: `direct` when a user or a schedule starts the skill, `transient`
+  when other skills load it as a step, `both` when either happens.
+- `depends_on`: the skills the steps load or hand work to, each named in the
+  body at that step and listed in `related_skills`. Leave out the baseline
+  (`sks-harness`, and `sks-task` for the ledger alone), skills the body only
+  routes away to, and the next stage after this one.
 - A tracker line in the body — the execution-ledger tracker: "Track the
   <work> in the harness todo toolset (`todo_list`): one entry per
   <procedure unit>, marked complete only when

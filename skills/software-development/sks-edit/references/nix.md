@@ -84,7 +84,7 @@ surfaces that may already solve it, top down:
    module sources for the resource about to be hand-rolled. Before adding a
    raw `services.knix.manifests.<name>.content` entry, grep the pinned
    input's module tree for an existing typed knob — procedure in
-   `references/nix.md`.
+   "Check the pinned input for an existing knob first".
 3. **Hand-written units, scripts, and copy logic** — last resort, only
    when no option composes what is needed.
 
@@ -116,7 +116,7 @@ not copy/sync machinery.
    ```
 
    Prove the run byte-identical for EVERY host the flake builds
-   (`cmp` the rendered files). Detail: `references/nix.md`.
+   (`cmp` the rendered files). Detail: "1. nix fmt scope and proof".
 
 2. **Every attrset in a `.nix` file is key-sorted, and dotted assignments
    fuse at their common ancestor.** Sort every record in a file you
@@ -128,19 +128,19 @@ not copy/sync machinery.
    corrections into the same amend (deleting a comment that restated
    the value is part of the fold), re-sign rewritten commits, and
    re-verify through `.commit.verification.verified`. Detail:
-   `references/nix.md`.
+   "2. Sorting, fusion, and the fold".
 
 3. **`let ... in` over parenthesized access.** Never write an
    `(expr).attr` access chain, and never extend a record with a
    `(record) // { override }` chain — use the two-binding form
    instead. Put distinguishing fields on the master record itself,
    not per-consumer overrides; a `url ? "http://…"` default silently
-   wins. Detail: `references/nix.md`.
+   wins. Detail: "3. let bindings and overrides".
 
 4. **No explanatory comments. Name the intermediate instead.** A
    comment that only labels a chunk is a symptom the chunk should be
    named (`svcAccountResources`, not a comment above the list).
-   Detail: `references/nix.md`.
+   Detail: "4. Naming over comments".
 
 5. **Single-responsibility functions and values.** When a derivation, function,
    or let-binding does two things that could be described with two names, split
@@ -182,16 +182,16 @@ yourself doing one, stop and ask whether the default already covers it.
 ## Repo shape differences (machines vs manifests Nix)
 
 The style is the same; the surface differs. Concrete org repos behind the
-"machines"/"manifests" class names live in `references/nix.md`; the
+"machines"/"manifests" class names live in "Shikanime Org Conventions"; the
 per-class details (sops-nix wiring on machines flakes, generated-YAML
-discipline on manifests flakes) live in
-`references/nix.md` — read it when the repo could be either class
-and the edit touches sops wiring or rendered YAML.
+discipline on manifests flakes) live in "Machines-Class and Manifests-Class
+Flakes" — read it when the repo could be either class and the edit touches
+sops wiring or rendered YAML.
 
 ## Running nix on this host
 
 Host execution routes and the fetcher-cache purge:
-`references/nix.md` — load when `nix` is missing from a
+"Running Nix on This Host" — load when `nix` is missing from a
 tool PATH or `nix eval` reports disk-full on a cache.
 
 ## Flake inputs and pins
@@ -218,7 +218,7 @@ tool PATH or `nix eval` reports disk-full on a cache.
   for the actual change.
 
 To pin the lock to a chosen (possibly older) rev and normalize the lock
-afterwards, see `references/nix.md`.
+afterwards, see "Pinning the lock to a chosen rev".
 
 ## Pitfalls
 
@@ -273,7 +273,7 @@ afterwards, see `references/nix.md`.
   guarantees: loopback for hostNetwork DaemonSet metrics, or a
   chart-documented link-local constant exposed as an overridable option
   default. The systemd-resolved route-domain deep-dive is in
-  `references/nix.md`.
+  "Runtime-Assigned Addresses and systemd-Resolved Coupling".
 - **Scripted multi-indent rewrites collide across indent levels.** A
   `str.replace('    token;\n', '')` aimed at 4-space lines also matches the
   tail of a 6-space line, leaving an indent artifact fused onto the next
@@ -316,7 +316,7 @@ git diff --cached --name-only | grep -E '\.nix$'
 
 When a machines-class consumer needs an option that lives in a pinned
 flake input, prove the wiring before the upstream PR merges with the
-`--override-input` eval recipe in `references/nix.md`.
+`--override-input` eval recipe in "Prove a new option before its PR merges".
 
 ## See also
 
@@ -657,3 +657,57 @@ sets) should load via `pkgs.callPackage` instead of `import`:
 - Verify with a full eval of EVERY buildable target (per-host toplevel
   `.drvPath` plus package images) — `nix-instantiate --parse` cannot catch
   callPackage scope errors.
+
+## Machines-Class and Manifests-Class Flakes
+
+Use when the repo could be either class and the edit touches sops wiring or
+rendered YAML. The style rules are identical; only the surface differs.
+
+- **Machines class** (NixOS / nix-darwin / Home Manager, flake-parts plus the
+  shared lib): the flake carries sops-nix, per-host
+  `secrets/<host>.enc.yaml`, and the shared modules under `modules/`. When you
+  touch sops-nix wiring, the sops side (recipients, templates, `sopsFile`) is
+  a secret edit: use `references/sops-secrets.md` for the `.enc.*` part.
+- **Manifests class** (kustomize / Flux render, kustomization YAML as Nix
+  output): the Nix generates YAML. Sorting and formatting still apply to the
+  Nix; the structure of the generated YAML is the
+  `references/kubernetes-manifests.md` side. Do not hand-edit the generated
+  YAML to "fix" sorting: fix the Nix that produces it, then re-render.
+
+## Running Nix on This Host
+
+Use when `nix` is missing from a tool PATH or `nix eval` reports disk-full on
+a cache.
+
+- A code-execution kernel may not carry `nix` on its PATH. Route `nix fmt`,
+  `nix flake lock`, and `nix eval` probes through the terminal tool with the
+  checkout as workdir; keep the file edits themselves in the edit tool.
+- When `nix eval` dies with `database or disk is full` on a sqlite or packfile
+  under `~/.cache/nix/`, purge the fetch cache
+  (`rm -rf ~/.cache/nix/tarball-cache-v2`) and retry before investigating the
+  filesystem. The fetcher's git-pack writes hit ENOSPC transiently, so `df`
+  shows free space again by the time you look, and nix refetches everything
+  the cache held.
+
+## Runtime-Assigned Addresses and systemd-Resolved Coupling
+
+Deep dive behind the pitfall "never hardcode a runtime-assigned address". Two
+kinds of address are guaranteed by the framework itself:
+
+- loopback for hostNetwork DaemonSet metrics: node-local-dns serves its
+  coredns-compatible metrics on `127.0.0.1:9253`;
+- a chart-documented link-local constant, exposed as an overridable option
+  default.
+
+When the alternative is a systemd-resolved route-domain binding
+(`~svc.cluster.local` to the node-local address), flag the coupling in the PR:
+
+- a global `DNS=` also serves non-route queries when links carry no DNS, so
+  host DNS then rides the cluster forwarding chain, which is bad for roaming
+  hosts;
+- adding a public secondary to the global list breaks route-domain affinity:
+  the public NXDOMAIN wins over node-cache's answer.
+
+Prove reachability live on a real host before proposing either shape: an ssh
+probe, or a `/run/systemd/resolved.conf.d` drop-in test that you remove
+afterwards.

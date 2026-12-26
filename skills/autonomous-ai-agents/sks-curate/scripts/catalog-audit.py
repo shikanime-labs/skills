@@ -1,16 +1,24 @@
 """Audit every tracked skill in a skills catalog repo.
 
 Usage: python catalog-audit.py <repo-root>   (default: current directory)
+       python catalog-audit.py --roles <repo-root>
 
 Checks per skills/<category>/<name>/SKILL.md:
   - frontmatter carries name, description, version
   - name matches the directory
   - description carries a Use when/Use for trigger and stays under 200 chars
+  - description matches skills.json, package.json and the README row
   - body carries the execution-ledger line
+  - body carries When to Use, Pitfalls, Verification and See also (notes)
   - referenced files (references/..., scripts/...) exist in the skill dir
     or resolve in a sibling skill dir (reported as notes, not issues)
+  - named sibling skills exist in the catalog (reported as notes)
+  - no list was flattened into a paragraph, in the body or a reference
+  - no reference tells the reader to load the file they are already in
+  - role and depends_on agree with the rest of the catalog
   - an evals manifest exists and parses
 Prints a JSON report to stdout, a one-line summary to stderr.
+With --roles, prints the roles and dependencies table instead.
 """
 
 import argparse
@@ -19,11 +27,6 @@ import re
 import sys
 from pathlib import Path
 
-parser = argparse.ArgumentParser(
-    description="Audit every tracked skill in a skills catalog repo."
-)
-parser.add_argument("root", nargs="?", default=".", help="repo root (default: .)")
-ROOT = Path(parser.parse_args().root)
 LEADER_PAT = re.compile(
     r"execution[- ]ledger|execution ledger|todo toolset|todo_list", re.I
 )
@@ -31,82 +34,248 @@ USE_PAT = re.compile(r"Use when|Use for", re.I)
 REF_PAT = re.compile(
     r"(?:references|scripts|templates|assets|evals)/[\w\-./]+\.(?:md|py|ya?ml|json)"
 )
+NAME_PAT = re.compile(r"`((?:sks|cpn)-[a-z][a-z-]*)`")
+FENCE_PAT = re.compile(r"\s*(?:```|~~~)")
+LIST_MARK_PAT = re.compile(r"^\s*(?:[-*]|\d+\.)\s+")
+FLAT_PAT = re.compile(r"[.:;)] (?:- |\d{1,2}\. )(?:\*\*|[A-Z`])|\. - \S|[.;)] -$")
+SECTIONS = ("When to Use", "Pitfalls", "Verification", "See also")
+ROLES = ("direct", "transient", "both")
+BASELINE = ("sks-harness", "sks-task")
+ROLES_DOC = "docs/agent-workflow.md"
 
 
-def frontmatter(text):
+def split_frontmatter(text):
     if not text.startswith("---"):
-        return {}
+        return "", text
     end = text.find("\n---", 3)
     if end < 0:
-        return {}
-    return {"raw": text[4:end], "len": end}
+        return "", text
+    return text[4:end], text[end:]
 
 
-skill_md_files = sorted(ROOT.glob("skills/*/*/SKILL.md"))
+def description_of(fmraw):
+    m = re.search(r"^description: *[>|][|+\-]*\n((?:[ \t]+.*\n?)+)", fmraw, re.M)
+    if m is None:
+        m = re.search(r"^description:\s*\n?\s*\"?(.*?)\"?\s*$", fmraw, re.M | re.S)
+    return re.sub(r"\s+", " ", m.group(1)).strip() if m else None
 
-index = {}
-for skill_md in skill_md_files:
-    d = skill_md.parent
-    for f in d.rglob("*"):
-        if f.is_file():
-            index.setdefault(str(f.relative_to(d)), []).append(str(d.relative_to(ROOT)))
 
-report = []
-for skill_md in skill_md_files:
-    d = skill_md.parent
-    name = d.name
-    text = skill_md.read_text()
-    fm = frontmatter(text)
-    body = text[fm["len"] :] if fm else text
+def yaml_list(fmraw, key):
+    m = re.search(rf"^ +{key}:\n((?: +- .+\n?)+)", fmraw, re.M)
+    return re.findall(r"- (\S+)", m.group(1)) if m else []
+
+
+def role_of(fmraw):
+    m = re.search(r"^  catalog:\n    role: *(\S+)", fmraw, re.M)
+    return m.group(1) if m else None
+
+
+def flattened_lines(text):
+    fenced = False
+    for number, line in enumerate(text.splitlines(), 1):
+        if FENCE_PAT.match(line):
+            fenced = not fenced
+            continue
+        if fenced or line.lstrip().startswith("|"):
+            continue
+        prose = re.sub(r"`[^`]*`", "`x`", LIST_MARK_PAT.sub("", line))
+        if FLAT_PAT.search(prose.rstrip()):
+            yield number
+
+
+def load_manifests(root):
+    manifests = {}
+    for file, pick in (
+        ("skills.json", lambda data: data["skills"]),
+        ("package.json", lambda data: data["agents"]["skills"]),
+    ):
+        path = root / file
+        if path.exists():
+            entries = pick(json.loads(path.read_text()))
+            manifests[file] = {e["name"]: e.get("description") for e in entries}
+    readme = root / "README.md"
+    if readme.exists():
+        rows = re.findall(r"^\| `([\w-]+)` \|.*\| (.+?) \|$", readme.read_text(), re.M)
+        if rows:
+            manifests["README.md"] = dict(rows)
+    return manifests
+
+
+def load_catalog(root):
+    catalog = {}
+    for skill_md in sorted(root.glob("skills/*/*/SKILL.md")):
+        text = skill_md.read_text()
+        fmraw, body = split_frontmatter(text)
+        catalog[skill_md.parent.name] = {
+            "dir": skill_md.parent,
+            "text": text,
+            "fm": fmraw,
+            "body": body,
+            "role": role_of(fmraw),
+            "depends_on": yaml_list(fmraw, "depends_on"),
+            "related": yaml_list(fmraw, "related_skills"),
+        }
+    return catalog
+
+
+def users_of(catalog, name):
+    return sorted(other for other, s in catalog.items() if name in s["depends_on"])
+
+
+def roles_table(catalog):
+    def cell(names):
+        return ", ".join(f"`{n}`" for n in names) or "none"
+
+    rows = ["| Skill | Role | Depends on | Used by |", "| --- | --- | --- | --- |"]
+    for name, s in sorted(catalog.items()):
+        users = "every skill" if name in BASELINE else cell(users_of(catalog, name))
+        rows.append(
+            f"| `{name}` | {s['role']} | {cell(sorted(s['depends_on']))} | {users} |"
+        )
+    return "\n".join(rows)
+
+
+def role_issues(catalog, name):
+    skill = catalog[name]
+    role, depends_on = skill["role"], skill["depends_on"]
+    if role is None:
+        if any(s["role"] for s in catalog.values()):
+            return ["missing metadata.catalog.role"]
+        return []
+    issues = []
+    if role not in ROLES:
+        issues.append(f"role '{role}' is not one of {', '.join(ROLES)}")
+    for dep in depends_on:
+        if dep == name:
+            issues.append("depends_on names the skill itself")
+        elif dep not in catalog:
+            issues.append(f"depends_on names an unknown skill: {dep}")
+        elif not re.search(rf"\b{dep}\b(?!-)", skill["body"]):
+            issues.append(f"depends_on {dep} but the body never names it")
+        if dep not in skill["related"]:
+            issues.append(f"depends_on {dep} missing from related_skills")
+    users = users_of(catalog, name)
+    if role == "direct" and users:
+        issues.append(f"role is direct but {', '.join(users)} depend on it")
+    if role in ("transient", "both") and not users and name not in BASELINE:
+        issues.append(f"role is {role} but no skill depends on it")
+    return issues
+
+
+def audit_skill(root, name, catalog, manifests, index):
+    skill = catalog[name]
+    d, body, fmraw = skill["dir"], skill["body"], skill["fm"]
     issues, notes = [], []
-    fmraw = fm.get("raw", "")
     for field in ("name", "description", "version"):
         if not re.search(rf"^{field}:", fmraw, re.M):
             issues.append(f"missing frontmatter field: {field}")
     m = re.search(r"^name:\s*(.+)$", fmraw, re.M)
     if m and m.group(1).strip() != name:
         issues.append(f"name '{m.group(1).strip()}' != dir '{name}'")
-    m = re.search(r"^description: *[>|][|+\-]*\n((?:[ \t]+.*\n?)+)", fmraw, re.M)
-    if m is None:
-        m = re.search(r"^description:\s*\n?\s*\"?(.*?)\"?\s*$", fmraw, re.M | re.S)
-    if m:
-        desc = re.sub(r"\s+", " ", m.group(1)).strip()
+    desc = description_of(fmraw)
+    if desc is not None:
         if not USE_PAT.search(desc):
             issues.append("description lacks Use when/Use for trigger")
         if len(desc) > 200:
             issues.append(f"description {len(desc)} chars > 200")
+        for file, entries in manifests.items():
+            if name not in entries:
+                issues.append(f"not registered in {file}")
+            elif entries[name] is not None and entries[name] != desc:
+                issues.append(f"description differs from {file}")
     if not LEADER_PAT.search(body):
         issues.append("no execution-ledger line in body")
+    headings = re.findall(r"^## (.+)$", body, re.M)
+    notes += [
+        f"no '## {s}' section"
+        for s in SECTIONS
+        if not any(h.startswith(s) for h in headings)
+    ]
+    issues += [
+        f"duplicate section: {h}"
+        for h in sorted(set(headings))
+        if headings.count(h) > 1
+    ]
     for rf in sorted(set(REF_PAT.findall(body))):
-        if (d / rf).exists() or (ROOT / "skills" / rf).exists():
+        if (d / rf).exists() or (root / "skills" / rf).exists():
             continue
         owners = index.get(rf, [])
         if owners:
             notes.append(f"cross-skill reference {rf} -> {'; '.join(owners)}")
         else:
             issues.append(f"referenced file missing: {rf}")
+    for path in [d / "SKILL.md", *sorted(d.glob("references/**/*.md"))]:
+        text = path.read_text()
+        rel = path.relative_to(d).as_posix()
+        issues += [
+            f"list flattened into prose: {rel}:{n}" for n in flattened_lines(text)
+        ]
+        notes += [
+            f"unknown skill name in {rel}: {n}"
+            for n in sorted(set(NAME_PAT.findall(text)) - catalog.keys())
+        ]
+        own = re.compile(rf"(?:([\w-]+)`?[\s/`→]*)?`?{re.escape(rel)}`")
+        if path.name != "SKILL.md" and any(
+            m.group(1) not in catalog for m in own.finditer(text)
+        ):
+            notes.append(f"reference points at itself: {rel}")
     evals = [p for p in sorted(d.rglob("*.json")) if "evals" in str(p.relative_to(d))]
     if not evals:
         issues.append("no evals manifest")
     for e in evals:
         try:
             json.loads(e.read_text())
-        except Exception as exc:
+        except ValueError as exc:
             issues.append(f"eval manifest unparseable {e.name}: {exc}")
-    report.append(
-        {
-            "skill": name,
-            "dir": str(d.relative_to(ROOT)),
-            "lines": text.count("\n") + 1,
-            "issues": issues,
-            "notes": notes,
-        }
-    )
+    issues += role_issues(catalog, name)
+    return {
+        "skill": name,
+        "dir": str(d.relative_to(root)),
+        "lines": skill["text"].count("\n") + 1,
+        "issues": issues,
+        "notes": notes,
+    }
 
-print(json.dumps(report, indent=1))
-bad = [r for r in report if r["issues"]]
-print(
-    f"\n{len(report)} skills audited, {len(bad)} with issues, "
-    f"{sum(len(r['notes']) for r in report)} cross-skill notes",
-    file=sys.stderr,
-)
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Audit every tracked skill in a skills catalog repo."
+    )
+    parser.add_argument("root", nargs="?", default=".", help="repo root (default: .)")
+    parser.add_argument(
+        "--roles", action="store_true", help="print the roles and dependencies table"
+    )
+    args = parser.parse_args(argv)
+    root = Path(args.root)
+    catalog = load_catalog(root)
+    if args.roles:
+        print(roles_table(catalog))
+        return 0
+    index = {}
+    for skill in catalog.values():
+        for f in skill["dir"].rglob("*"):
+            if f.is_file():
+                index.setdefault(str(f.relative_to(skill["dir"])), []).append(
+                    str(skill["dir"].relative_to(root))
+                )
+    manifests = load_manifests(root)
+    report = [audit_skill(root, n, catalog, manifests, index) for n in catalog]
+    print(json.dumps(report, indent=1))
+    bad = [r for r in report if r["issues"]]
+    print(
+        f"\n{len(report)} skills audited, {len(bad)} with issues, "
+        f"{sum(len(r['notes']) for r in report)} notes",
+        file=sys.stderr,
+    )
+    doc = root / ROLES_DOC
+    if (
+        any(s["role"] for s in catalog.values())
+        and doc.exists()
+        and roles_table(catalog) not in doc.read_text()
+    ):
+        print(f"{ROLES_DOC}: roles table is stale, rerun --roles", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

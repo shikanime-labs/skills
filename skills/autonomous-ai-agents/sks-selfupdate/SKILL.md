@@ -4,10 +4,19 @@ description: >-
   Use when the whole skills catalog needs the curate, land, and resync pass:
   audit every skill, curate the defects, ship one PR, resync local Hermes
   agents.
-version: 0.7.0
+version: 0.7.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-curate
+      - sks-delegate
+      - sks-dev
+      - sks-land
+      - sks-project
+      - sks-review
   hermes:
     tags:
       - skill-update
@@ -22,6 +31,8 @@ metadata:
       - sks-pr
       - sks-land
       - sks-harness
+      - sks-project
+      - sks-review
 platforms:
   - linux
   - macos
@@ -88,10 +99,9 @@ ledger is the execution record; status prose only reports outcomes. Read
      carrying the whole curated set (one objective, reviewed in one sitting);
      split into stacked PRs only when the change set grows past a comfortable
      review size.
-    - Run `sks-review` before requesting merge, then land per `sks-land`
-      (or `sks-dev` landing rules). Verify the merge:
-      read the PR's state back (the read lives in
-      `references/github.md`).
+   - Run `sks-review` before requesting merge, then land per `sks-land`
+     (or `sks-dev` landing rules). Verify the merge: read the PR's state
+     back (the read lives in `references/github.md`).
 
 5. Resync to local agents — After the change lands on `main`, pull
    every updated skill into local agents so future sessions load the new body:
@@ -133,7 +143,7 @@ ledger is the execution record; status prose only reports outcomes. Read
    in the report with an offer to ship it as a follow-up cycle — the user
    decides; never reopen a closed cycle on your own.
 
-## Resync pitfalls
+## Pitfalls
 
 - **Harness-specific traps** (bundled vs hub-installed skills, profile-aware
   paths): `references/hermes-resync.md`.

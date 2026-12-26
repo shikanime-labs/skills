@@ -4,10 +4,13 @@ description: >-
   Use when a task, todo, timeline, kanban card, or GitHub tasklist needs a home
   or a runner: classify it by lifetime and audience, then route it to the
   surface and skill that owns it.
-version: 0.4.0
+version: 0.4.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on: []
   hermes:
     tags:
       - tasks

@@ -4,10 +4,16 @@ description: >-
   Use when investigating a bug, test failure, build break, or unexpected
   behavior — find root cause, form a hypothesis, and propose a solution, never
   apply the fix itself.
-version: 0.3.1
+version: 0.3.2
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-doc
+      - sks-plan
+      - sks-task
   hermes:
     tags:
       - debugging

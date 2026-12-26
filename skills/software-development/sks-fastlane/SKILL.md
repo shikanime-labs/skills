@@ -4,10 +4,16 @@ description: >-
   Use when the user designates a change as trivial and asks for an expedited
   merge: run the eligibility gate — risk label first — then merge once CI is
   green.
-version: 0.4.0
+version: 0.4.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-comment
+      - sks-land
+      - sks-triage
   hermes:
     tags:
       - fastlane
@@ -19,6 +25,8 @@ metadata:
       - sks-commit
       - sks-delegate
       - sks-harness
+      - sks-comment
+      - sks-triage
 platforms:
   - linux
   - macos

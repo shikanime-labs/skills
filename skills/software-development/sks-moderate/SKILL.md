@@ -4,10 +4,13 @@ description: >-
   Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or
   discussions, or locking conversations: Hide-feature classifiers, GraphQL
   mutations, REST locks, verification.
-version: 0.3.0
+version: 0.3.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on: []
   hermes:
     tags:
       - moderation
@@ -62,6 +65,26 @@ Locking conversations (freeze participation, reason recorded) is also
 in the reference.
 
 Done when the targeted comment flipped and only that comment changed state.
+
+## Pitfalls
+
+- **REST cannot hide.** `minimizeComment` and `unminimizeComment` are GraphQL
+  mutations; REST only reads the result.
+- **The wrong id fails.** Mutations take the GraphQL node ID, never the REST
+  `databaseId`.
+- **A mismatched inline fragment returns null, not an error.** A PR review
+  comment is a `PullRequestReviewComment` with a `PRRC_` id, not an
+  `IssueComment`.
+- **Hide is not resolve.** Hiding a review comment leaves its thread open.
+- **Bots are exempt.** Output from recognized automation is signal; never
+  fold it.
+
+## Verification
+
+Read the state back, never trust the mutation return: `.minimized.reason` for
+issue comments, `isMinimized` through GraphQL for review and discussion
+comments, `.active_lock_reason` for a lock. The commands are in
+`references/minimize-procedure.md`.
 
 ## See also
 
