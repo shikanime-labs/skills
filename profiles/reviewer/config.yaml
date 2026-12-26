@@ -19,7 +19,7 @@ browser:
 fallback_providers:
   - model: z-ai/glm-flash-latest
     provider: custom:shikanime
-  - model: qwen/qwen-35b-a3b-latest
+  - model: mistralai/mistral-nano-latest
     provider: custom:shikanime
 group_sessions_per_user: true
 memory:
@@ -45,6 +45,7 @@ providers:
     transport: chat_completions
 skills:
   external_dirs:
+    - ~/home/skills/skills
     - ~/skills/skills
   auto_load:
     - sks-harness

@@ -67,9 +67,13 @@ the working tree moves to the landed tip and every branch stays.
 
 Install profile distributions from the durable clone at `~/skills`, never a
 scratch or `/tmp` dir a sweeper can remove. The profiles also read the
-catalog from it (`skills.external_dirs` is `~/skills/skills`), so clone it
-there first when it is missing. A dead source path leaves every profile
-installed from it unrefreshable.
+catalog from it, so clone it there first when it is missing. A dead source
+path leaves every profile installed from it unrefreshable.
+
+`skills.external_dirs` lists the clone twice. In a container, commands run
+with `~` at `$HERMES_HOME/home`, while Hermes itself reads its settings with
+`~` at `$HERMES_HOME`, so it finds the clone at `~/home/skills`. Hermes skips
+the path that doesn't exist.
 
 When the recorded source is dead — `hermes profile update` fails with
 `Cannot resolve distribution source` — repair by re-pointing the
