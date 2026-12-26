@@ -1,7 +1,7 @@
-# Hermes Resync (sks-selfupdate Companion)
+# Hermes Resync (Whole-Catalog Pass Companion)
 
 Harness-specific resync paths for Hermes agents. The neutral flow lives in
-`SKILL.md` step 5; read this when the target agents run Hermes.
+`whole-catalog.md` step 5; read this when the target agents run Hermes.
 
 ## Tap (default)
 

@@ -25,7 +25,7 @@ graph LR
 2. **Decide** — select the next evolution autonomously. One signal maps to one
    action: author a new skill (`sks-edit` `references/skill.md`), curate an
    existing skill or profile (`sks-curate`), run a batch catalog/profile
-   refresh (`sks-selfupdate`), author a profile distribution (`sks-curate`),
+   refresh (`sks-curate` whole-catalog pass), author a profile distribution (`sks-curate`),
    update memory, conventions (`AGENTS.md`), cron, harness, or config by their
    own update rules, or fan out independent targets (`sks-delegate`,
    `sks-task`, `sks-swarm`). Token efficiency is a first-class selection

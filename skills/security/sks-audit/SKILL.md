@@ -4,7 +4,7 @@ description: >-
   Use when auditing fleet or org health: security alerts, redteam, CI failures,
   alerting, Flux readiness, k8s events, SDLC efficiency, source-code audits —
   dedup, file findings, fastlane fixes.
-version: 1.16.2
+version: 1.16.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -137,7 +137,7 @@ deep-dive references:
 | Kubernetes warning events | `references/kubernetes-events.md` |
 | Fleet host health | `references/host-health.md` |
 | SDLC efficiency | `references/sdlc-efficiency.md` |
-| Source-code security audit | `references/code-security.md` |
+| Source-code security audit | `references/code-security.md` (routes to one `code-security-<domain>.md` guide per boundary) |
 | Agent runtime and harness | `references/agent-runtime.md` |
 | Resource efficiency | `references/resource-efficiency.md` |
 | CronJob health | `references/cronjob-health.md` |

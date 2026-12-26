@@ -8,7 +8,7 @@ wiki.
 
 ## Enable the wiki
 
-Validate repo `R` (`OWNER/REPO`) per `references/shikanime.md`, then:
+Validate repo `R` (`OWNER/REPO`) per `sks-harness` `references/shikanime.md`, then:
 
 ```bash
 gh api repos/OWNER/REPO --jq .has_wiki          # probe

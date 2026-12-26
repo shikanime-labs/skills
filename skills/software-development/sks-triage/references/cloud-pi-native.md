@@ -4,9 +4,8 @@ Load when triaging a PR, issue, repo, or org item in a cloud-pi-native org
 repo — overrides the shikanime defaults while the generic steps in SKILL.md
 still apply.
 
-- Default repo: `cloud-pi-native/console`.
-- Artifact language: **French** for user-facing text (sweep reports,
-  comments); repo values (labels, milestones, field options) stay as stored.
+- Common org rules (repo, French artifacts, permissions): `sks-harness` →
+  `references/cloud-pi-native.md`.
 - Reviewer: fill-empty only — request `yorha-operator` when a PR carries
   no review request; skip when it authored the PR (GitHub 422), or when
   it is not a collaborator of the target repo — on `console` it is NOT

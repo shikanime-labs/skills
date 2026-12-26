@@ -13,17 +13,13 @@ Load when working in the cloud-pi-native/console repository.
 
 ## Org identity
 
-- Default repo: `cloud-pi-native/console`. Artifact language (issues,
-  discussions, PRs) is **French**; commits in English.
-- Push to `origin` only; PRs with `--head cloud-pi-native:<branch>`
-  (origin-only; the legacy fork-head guidance is retired).
+- Common org rules: `sks-harness` → `references/cloud-pi-native.md`.
 - Commit author identity:
   `William Phetsinorath <william.phetsinorath-open@interieur.gouv.fr>`,
   SSH-signed; attribution trailer
   `Co-authored-by: Automata <automata@shikanime.studio>` always (see
   `sks-commit` → `references/cloud-pi-native.md`).
-- Husky `pre-push` runs `vitest`: unit tests must pass before `git push`.
-- PR↔issue linkage: `Refs #N` by default; never open a PR without an issue
+- Never open a PR without an issue
   behind it. Linkage is many-to-many; after the final PR's merge, verify task
   N on N and close deliberately (`gh issue close <N> -c "<evidence>"`).
 - Lifecycle: discussion → issue (French problem statement + `Définition du
@@ -230,7 +226,7 @@ cloud-pi-native/console repo — different org, different rules).
 
 - Issues carry `- [ ]` ledgers; verify each item with `gh api` evidence
   before closing (issue #3 closed with rulesets/tag/lockfiles evidence).
-- Landing: `gh pr merge --squash --admin` (Landing protections ruleset
+- Landing: `sks-land` (Landing protections ruleset
   blocks self-approval); stacks land top-first via `gh stack merge`, which
   cannot bypass merge requirements — every selected PR must pass its gates.
   Restack children with `git rebase --onto <new-parent-head> <old-parent-head>

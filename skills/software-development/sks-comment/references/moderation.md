@@ -1,33 +1,3 @@
----
-name: sks-moderate
-description: >-
-  Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or
-  discussions, or locking conversations: Hide-feature classifiers, GraphQL
-  mutations, REST locks, verification.
-version: 0.3.1
-author: Automata
-license: Apache-2.0
-metadata:
-  catalog:
-    role: both
-    depends_on: []
-  hermes:
-    tags:
-      - moderation
-      - github
-      - graphql
-    related_skills:
-      - sks-comment
-      - sks-converge
-      - sks-triage
-      - sks-commit
-      - sks-harness
-platforms:
-  - linux
-  - macos
-  - windows
----
-
 # Comment Moderation
 
 Moderate issues, PRs, and discussions with the Hide feature — a hide is a
@@ -45,12 +15,10 @@ one mutation away from undone.
   context changed.
 - A triage pass in `sks-triage` flagged comments to fold.
 
-Not this skill: deleting comments or editing content — that is
-enforcement, not moderation. Locking a conversation IS this skill when
-the operator asks for it (below); blocking users is not.
-Extraction of comments, the directed-value bar a comment must pass, and
-the update/rectification paths live in `sks-comment`; triage passes that
-surface moderation targets route their fold decisions here.
+Not moderation: deleting comments or editing content — that is
+enforcement. Locking a conversation IS moderation when the operator asks
+for it; blocking users is not. Triage passes that surface moderation
+targets route their fold decisions here.
 
 ## Procedure
 
@@ -85,23 +53,3 @@ Read the state back, never trust the mutation return: `.minimized.reason` for
 issue comments, `isMinimized` through GraphQL for review and discussion
 comments, `.active_lock_reason` for a lock. The commands are in
 `references/minimize-procedure.md`.
-
-## See also
-
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
-- `sks-converge` — resolving PR review threads, the resolve side of
-  step 6.
-- `sks-triage` — the triage passes that surface moderation targets.
-- `sks-commit` — commit conventions for this repo.
-
-## Execution ledger
-
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.

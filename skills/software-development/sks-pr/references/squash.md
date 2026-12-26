@@ -9,7 +9,7 @@ Load from `SKILL.md` before squashing a finalized PR branch, or when
 diagnosing a squash / rebase / force-push failure. Covers finalizing a PR's
 commit and the gotchas that recur when squashing / rebase / force-pushing.
 Applies to any repo; trailer conventions live in
-`references/shikanime.md`.
+`sks-harness` `references/shikanime.md`.
 
 ## Squash + author/sign a finalized PR commit
 
@@ -74,7 +74,7 @@ and duplicate/self trailers into the merged commit (same risk as `sks-commit`):
   separators, no stray `Change-Id:` lines from unrelated prior commits.
 - One subject + one coherent body + exactly the trailers the repo wants:
   required co-author/Signed-off-by/Change-Id trailers per repo policy (see
-  `references/shikanime.md`) — never duplicate, never self-co-author.
+  `sks-harness` `references/shikanime.md`) — never duplicate, never self-co-author.
 - When landing via `gh pr merge --squash`, pass the final message
   explicitly: `-t` (subject) and `-F <file>` (body + trailers). `-m` is
   the `--merge` strategy flag on current `gh` (2.106), not a message flag.

@@ -88,13 +88,15 @@ root enable discovery by npm-based skill managers. Both list the skills below.
 One lifecycle everywhere — **discussion → issue → issue comments → PR**. The
 issue body is the problem statement, acceptance criteria are a
 command-decidable tasklist (the gate ledger), the PR proves it. Skill bodies
-are org-neutral; organization-specific conventions load on demand from
-per-skill references:
+are org-neutral; organization-specific conventions load on demand. Each org has
+one common rules file, in `sks-harness`:
 
 - `references/shikanime.md` — shikanime defaults (plain-English
   commits, Automata co-author trailer, plain `gh pr` landing).
 - `references/cloud-pi-native.md` — cloud-pi-native overrides (French
   artifacts, conventional commits, Release Please, console specifics).
+
+A skill ships a file of the same name only for what is specific to it.
 
 Shared doctrine:
 
@@ -159,7 +161,7 @@ Operates on code: authoring families, the local loop, the GitHub review loop.
 
 | Skill | Role | Description |
 | --- | --- | --- |
-| `sks-comment` | both | Use when reading, writing, updating, or moderating comments on issues, PRs, or discussions: cross-surface extraction, the directed-value bar, the look-back loop, and update/rectification routing. |
+| `sks-comment` | both | Use when reading, writing, updating, hiding or moderating comments on issues, PRs, or discussions, or locking a conversation: extraction, the directed-value bar, look-back, Hide classifiers. |
 | `sks-commit` | both | Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks such as gitlint or DCO win. |
 | `sks-converge` | both | Use when a branch needs restacking onto moved origin/main, hits merge conflicts or has diverged, or a PR's review threads, DoD ledger, and red required checks need reconciling before landing. |
 | `sks-design` | direct | Use when designing or redesigning an interface — landing page, app screen, dashboard, deck, or report — with a taste anchor, a real component system, and screenshot verification. |
@@ -174,9 +176,7 @@ Operates on code: authoring families, the local loop, the GitHub review loop.
 | `sks-issue-refine` | both | Use when iterating a problem to convergence inside its GitHub issue via research and comments before deriving the PR. |
 | `sks-learn` | direct | Use when the user asks to learn, absorb, or turn a source — a doc URL, a code directory, a book, a spec, pasted notes — into a reusable skill: one tight body or a knowledge-base layout. |
 | `sks-milestone` | both | Use when provisioning, assigning or auditing GitHub milestones: milestone shape and title convention, release planes per org, drift audit, rename backfill. |
-| `sks-moderate` | both | Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or discussions, or locking conversations: Hide-feature classifiers, GraphQL mutations, REST locks, verification. |
-| `sks-pr` | both | Use when opening a PR in a target-org repo: push to origin, bare --head, plain-English title, issue linkage, isolation gate, opens as a draft. |
-| `sks-pr-ready` | both | Use when switching an org PR from draft to ready for human review: verify CI green on the pushed head, first review done, triage complete, body reconciled with the diff, then mark the PR ready. |
+| `sks-pr` | both | Use when opening a PR in a target-org repo or taking its draft to ready for human review: push to origin, bare --head, issue linkage, isolation gate, opens as a draft, ready gate. |
 | `sks-project` | both | Use when tracking issue/PR advancement on an org board: resolve the board from context or provision one, set Status to the real phase, audit drift. |
 | `sks-review` | both | Use when reviewing code, a diff, a PR, or an issue — including unattended org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or catalog-skill topic. |
 | `sks-split` | direct | Use when one commit or in-flight stack has grown multiple responsibilities and must be split into parallel sibling units or a parent/child stack, per unit pair by dependency. |
@@ -213,11 +213,10 @@ Agent orchestration and substrate.
 | `sks-adversarial` | both | Use when probing uncertain results in a disposable sandbox — large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change. |
 | `sks-autopilot` | direct | Use when enabling or running unattended repo automation — auto-opening PRs, auto-fixing PR checks and reviews, archiving sessions after PR merge or close — on any harness. |
 | `sks-bulk` | both | Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result. |
-| `sks-curate` | both | Use when updating, improving, compressing, or token-optimizing a skill or profile in a skills catalog: rework the body, tighten it, refresh evals, and keep it loadable. |
+| `sks-curate` | both | Use when updating, improving or compressing a skill or profile, or running the whole-catalog pass: rework the body, refresh evals, ship one PR, resync local Hermes agents. |
 | `sks-delegate` | transient | Use when isolating one unit of work in a fresh git worktree — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and branches/pushes stay scoped. |
 | `sks-evolve` | direct | Use when evolving the agent substrate without a hand-named target: mine experience for signals, evolve skills, profiles, memory, conventions, cron, or config, and repeat the fitness loop. |
 | `sks-gc` | both | Use when reclaiming resources leaked by agent workflows: dangling git branches, skill-created worktrees, leftover working-copy dirs, stale merged branches, and branch-cleanup cron on automata. |
-| `sks-selfupdate` | both | Use when the whole skills catalog needs the curate, land, and resync pass: audit every skill, curate the defects, ship one PR, resync local Hermes agents. |
 | `sks-sudo` | transient | Use when a gh operation must run under a different org identity: lock, switch to the agent account, confirm the flip, restore the operator. |
 | `sks-swarm` | both | Use when distributing a task across a cluster of agents over A2A — route by capability need, machine resource, and runner pressure, optionally in a disposable sks-adversarial sandbox. |
 
@@ -234,7 +233,7 @@ hermes profile install --name <name> --force ~/skills/profiles/<name>
 Each install registers the profile with `hermes profile update` semantics:
 persona and settings are distribution-owned; memories, sessions, and
 credentials are never touched. An update replaces `config.yaml` only with
-`--force-config`. `sks-selfupdate` installs and refreshes the profiles and the
+`--force-config`. `sks-curate` installs and refreshes the profiles and the
 plugins they enable. Profiles ship no cron jobs; cron ownership lives in
 `sks-schedule` and operator-level Hermes cron. Credential values are blanked
 in this repo — fill them in after install.

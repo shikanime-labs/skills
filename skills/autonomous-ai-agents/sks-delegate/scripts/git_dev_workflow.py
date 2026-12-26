@@ -41,8 +41,7 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-# Repos live at these roots (per sks-delegate/references/shikanime.md and the
-# sks-dev/references/shikanime.md facts). Order matters: check them in turn.
+# Repos live at these roots (per sks-harness/references/shikanime.md). Order matters: check them in turn.
 REPO_ROOTS = (
     Path.home() / "Source/Repos/github.com/shikanime-labs",
     Path.home() / "Source/Repos/github.com/shikanime-studio",

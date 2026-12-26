@@ -4,7 +4,7 @@ description: >-
   Use when running the local dev loop in a target org's repos: branching in a
   fresh git worktree, push-to-origin, branch tracking, and landing via a
   plain PR merge or direct push.
-version: 0.15.2
+version: 0.15.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -22,7 +22,6 @@ metadata:
       - sks-land
       - sks-plan
       - sks-pr
-      - sks-pr-ready
       - sks-project
       - sks-review
       - sks-swarm
@@ -50,7 +49,6 @@ metadata:
       - sks-gc
       - sks-issue
       - sks-issue-refine
-      - sks-pr-ready
       - sks-project
       - sks-triage
 platforms:
@@ -128,7 +126,7 @@ picks the coordination tool for the unit you already have.
 | 8   | Close issue deliberately (N of N)            | `sks-issue`          | **ledger discharged** |
 
 Never skip triage (ledger unsettled), review, or the draft→ready flip
-(`sks-pr-ready`).
+(`sks-pr`).
 
 Every phase transition also moves the linked issue's planning status —
 the status write with the per-repo status ids, read back after the write
@@ -495,7 +493,7 @@ worker's own say-so.
   commit envelope.
 - `sks-delegate` — isolation. `sks-task` — stacked PRs. `sks-swarm` —
   agent cluster.
-- `sks-review` — phase 5. `sks-pr-ready` — draft to ready before landing.
+- `sks-review` — phase 5.
 - `sks-tldr` — the end-of-loop block closes the loop.
 
 ## Cleanup

@@ -46,7 +46,7 @@
       },
       {
         "name": "sks-comment",
-        "description": "Use when reading, writing, updating, or moderating comments on issues, PRs, or discussions: cross-surface extraction, the directed-value bar, the look-back loop, and update/rectification routing.",
+        "description": "Use when reading, writing, updating, hiding or moderating comments on issues, PRs, or discussions, or locking a conversation: extraction, the directed-value bar, look-back, Hide classifiers.",
         "path": "skills/software-development/sks-comment"
       },
       {
@@ -66,7 +66,7 @@
       },
       {
         "name": "sks-curate",
-        "description": "Use when updating, improving, compressing, or token-optimizing a skill or profile in a skills catalog: rework the body, tighten it, refresh evals, and keep it loadable.",
+        "description": "Use when updating, improving or compressing a skill or profile, or running the whole-catalog pass: rework the body, refresh evals, ship one PR, resync local Hermes agents.",
         "path": "skills/autonomous-ai-agents/sks-curate"
       },
       {
@@ -165,24 +165,14 @@
         "path": "skills/software-development/sks-milestone"
       },
       {
-        "name": "sks-moderate",
-        "description": "Use when hiding, unhiding, or moderating comments on GitHub issues, PRs, or discussions, or locking conversations: Hide-feature classifiers, GraphQL mutations, REST locks, verification.",
-        "path": "skills/software-development/sks-moderate"
-      },
-      {
         "name": "sks-plan",
         "description": "Use when planning a milestone from a goal or a single unit: converge direction, decompose into dependency-ordered units, fill the milestone with triaged, boarded issues ready for sks-iterate.",
         "path": "skills/productivity/sks-plan"
       },
       {
         "name": "sks-pr",
-        "description": "Use when opening a PR in a target-org repo: push to origin, bare --head, plain-English title, issue linkage, isolation gate, opens as a draft.",
+        "description": "Use when opening a PR in a target-org repo or taking its draft to ready for human review: push to origin, bare --head, issue linkage, isolation gate, opens as a draft, ready gate.",
         "path": "skills/software-development/sks-pr"
-      },
-      {
-        "name": "sks-pr-ready",
-        "description": "Use when switching an org PR from draft to ready for human review: verify CI green on the pushed head, first review done, triage complete, body reconciled with the diff, then mark the PR ready.",
-        "path": "skills/software-development/sks-pr-ready"
       },
       {
         "name": "sks-project",
@@ -213,11 +203,6 @@
         "name": "sks-review",
         "description": "Use when reviewing code, a diff, a PR, or an issue — including unattended org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or catalog-skill topic.",
         "path": "skills/software-development/sks-review"
-      },
-      {
-        "name": "sks-selfupdate",
-        "description": "Use when the whole skills catalog needs the curate, land, and resync pass: audit every skill, curate the defects, ship one PR, resync local Hermes agents.",
-        "path": "skills/autonomous-ai-agents/sks-selfupdate"
       },
       {
         "name": "sks-split",

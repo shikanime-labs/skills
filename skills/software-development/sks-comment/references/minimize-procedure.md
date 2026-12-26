@@ -1,9 +1,9 @@
 # Minimize Procedure
 
-The moderation mechanics for `sks-moderate`: conversation locks,
+The moderation mechanics behind `moderation.md`: conversation locks,
 the minimizable GraphQL surfaces and classifiers, the hide/verify/
 unhide procedure, and its pitfalls. Read when executing a
-moderation; the body carries the routing and the done-state.
+moderation; `moderation.md` carries the routing and the done-state.
 
 ## Locking conversations
 

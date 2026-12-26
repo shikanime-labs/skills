@@ -1,7 +1,7 @@
 import json
 import subprocess
 
-SCRIPT = "autonomous-ai-agents/sks-selfupdate/scripts/verify-revision.py"
+SCRIPT = "autonomous-ai-agents/sks-curate/scripts/verify-revision.py"
 OK = subprocess.CompletedProcess([], 0, stdout="")
 FAIL = subprocess.CompletedProcess([], 1, stdout="", stderr="E501 a.py")
 

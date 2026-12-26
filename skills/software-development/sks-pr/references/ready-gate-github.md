@@ -1,8 +1,8 @@
 # GitHub PR Ready Gate Commands
 
-The GitHub mechanics behind the gate train in `SKILL.md`: read this when a
-step routes you here — the body's load condition names
-`references/github.md`; the commands and field names live only in this file.
+The GitHub mechanics behind the gate train in `ready-gate.md`: read this
+when a step there routes you here; the commands and field names live only in
+this file.
 
 ## Pin the head (step 1)
 

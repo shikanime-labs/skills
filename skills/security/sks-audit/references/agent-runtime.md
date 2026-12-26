@@ -4,7 +4,7 @@ Audits the agent harness and the boundaries an agent crosses: the
 configuration, tool servers, hooks, memory, and containment that turn
 model output into filesystem, network, memory, and tool actions. This
 surface reads the harness itself; application source where a model joins
-a trust decision is `references/code-security.md`'s AI and LLM Hunting.
+a trust decision is `references/code-security-ai.md`.
 Read-only: configuration is read as data and never executed, and a
 discovered tool server or command is never started to confirm a finding.
 The fleet's harness facts and tool choice are `sks-harness`'s. Findings
@@ -131,4 +131,4 @@ answer. Audit the layers that are trust boundaries:
 Fix code-first: gate the requirement in code, make any fallback explicit
 with a contract, and tighten memory admission before tuning prompts.
 Application-level injection, confused-deputy, and MCP identity classes
-stay in `references/code-security.md`'s AI and LLM Hunting.
+stay in `references/code-security-ai.md`.

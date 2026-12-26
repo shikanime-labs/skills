@@ -3,7 +3,7 @@ name: sks-release
 description: >-
   Use when cutting a release of the skills catalog: verify green main, bump
   manifest versions, signed tag, published notes, RC pre-release when unproven.
-version: 0.2.1
+version: 0.2.2
 author: Automata
 license: Apache-2.0
 metadata:

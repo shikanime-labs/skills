@@ -3,7 +3,7 @@ name: sks-discussion
 description: >-
   Use when opening an RFC Discussion in the target org as the pre-issue stage:
   converge on the problem, then derive the issue.
-version: 0.3.1
+version: 0.3.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -39,7 +39,7 @@ link back — do NOT keep solving here. Prose rules (English only, `@` escaping,
 no-wrap) are owned by `sks-edit` `references/github-text.md`.
 
 For shikanime-org specifics (discussion surfaces), read
-`references/shikanime.md` when operating in a shikanime org. For
+`sks-harness` `references/shikanime.md` when operating in a shikanime org. For
 cloud-pi-native specifics (console repo: Issues disabled/Discussions active,
 French house structure, General/Ideas categories), read
 `references/cloud-pi-native.md` when working in the cloud-pi-native/console
@@ -82,13 +82,13 @@ actionable brief, not an essay.
 ## Surface state
 
 Which repos have Discussions enabled is an org fact (for the shikanime
-surface, read `references/shikanime.md` when operating in a shikanime
+surface, read `sks-harness` `references/shikanime.md` when operating in a shikanime
 org). Probe before assuming — read `references/github.md` when a repo's
 discussion surface is in doubt; it carries the probe and the enable
 command.
 
 - Cross-repo / org-level RFC → the org-level `.github` repo (the only
-  enabled surface in the shikanime org — per `references/shikanime.md`).
+  enabled surface in the shikanime org — per `sks-harness` `references/shikanime.md`).
 - Repo-specific RFC → ask user, or if administering: verify admin rights
   on the repo first, then enable Discussions there (both commands in
   `references/github.md`).

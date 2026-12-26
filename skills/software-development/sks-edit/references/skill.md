@@ -21,9 +21,9 @@ skill families ship lives below.
 - Deciding whether source material is a new skill or an amendment to an
   existing one.
 
-Don't use for: improving an existing skill (`sks-curate`), the whole-catalog
-pass (`sks-selfupdate`), or skills outside the catalog families (those stay
-user-local in the harness skill mirror and never ship in this repo).
+Don't use for: improving an existing skill or the whole catalog (`sks-curate`),
+or skills outside the catalog families (those stay user-local in the harness
+skill mirror and never ship in this repo).
 
 A skill must not contain malware, exploit code, or any content that could
 compromise system security. A skill's contents should not surprise the user
@@ -73,7 +73,7 @@ Climb in order; stop at the first rung that holds:
 
 ## Anatomy of a Catalog Skill
 
-The audit gate in `sks-selfupdate` enforces every item below; a skill
+The audit gate in `sks-curate` enforces every item below; a skill
 missing one fails before review.
 
 - `skills/<category>/<name>/SKILL.md` under the Hermes category that
@@ -320,8 +320,8 @@ skill appears in all three registration surfaces, and fmt/rumdl are clean.
 
 ## See also
 
-- `sks-curate` — rework pass for an existing skill.
-- `sks-selfupdate` — whole-catalog loop this skill plugs into.
+- `sks-curate` — rework pass for an existing skill, and the whole-catalog
+  loop this skill plugs into.
 - `sks-dev` — the shipping loop; authoring is its Phase 3 content.
 - `sks-adversarial` — sandbox to ground the procedure in before writing.
 - `sks-gist` — the snippet-level sibling: gist a verified one-off, promote to

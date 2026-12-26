@@ -1,4 +1,6 @@
-# Shikanime Org Conventions
+# Shikanime Milestone Specifics
+
+Common org rules: `sks-harness` → `references/shikanime.md`.
 
 ## Nixpkgs-release plane
 
@@ -41,7 +43,3 @@ disagrees, the scan wins and this snapshot is updated in the same unit.
 - Milestones live on each repo (per-repo GitHub milestones), never on a
   board; the board plane (`sks-project`) tracks cards, this plane tracks
   releases.
-- Working doctrine: long-term solutions over short-term fixes — fix the root
-  cause, never land a tactical patch that accrues debt. No hard SLA
-  constraints: correctness and durability outrank turnaround time; take the
-  time to do it properly.

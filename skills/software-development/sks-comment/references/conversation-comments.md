@@ -40,9 +40,9 @@ Mutations: `addComment`, `updateIssueComment`, `deleteIssueComment`.
 ## Store quirks
 
 - Moderation read-back lives only here: `.minimized.reason` nested
-  under `minimized` on the REST read. `sks-moderate` does the hiding.
+  under `minimized` on the REST read. `references/moderation.md` does the hiding.
 - Editing another user's comment is impossible — rectify with a new
-  comment plus `sks-moderate`.
+  comment plus `references/moderation.md`.
 - Review-thread comments are a different store
   (`references/pr-review-comments.md`); "all comments on this PR"
   needs both.

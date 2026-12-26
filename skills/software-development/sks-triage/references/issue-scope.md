@@ -14,7 +14,7 @@ truth — set only values it lists; milestones are not a triage class).
   apply → verify → close/requalify).
 - Closures: `issue-close.md` — per-reason close commands, planning
   statuses, duplicate pointers.
-- Org facts: `issue-scope-shikanime.md` (shikanime orgs),
+- Org facts: `shikanime.md` (shikanime orgs),
   `issue-scope-cloud-pi-native.md` (cloud-pi-native repos).
 - Requalification invariants (never silent, state is a field, links move
   too) are owned by the umbrella's step 4 and bind this flow.
@@ -69,12 +69,12 @@ re-derive only fields whose derivation changed.
   it exists. Drop any not in the step-2 list — never invent.
 
 - **assignee** — if none: the org's default assignee (rule in
-  `issue-scope-shikanime.md`) when it appears in the step-2 assignee
+  `shikanime.md`) when it appears in the step-2 assignee
   list; else `ASSIGNEE=$(gh api user --jq .login)`. Always assign —
   the role is participation, not machine-routability.
 
 - **milestone** — if none and milestones exist: which convention applies is an
-  org fact (`issue-scope-shikanime.md`); apply it, never a hardcoded scheme.
+  org fact (`shikanime.md`); apply it, never a hardcoded scheme.
 
 - **project** — if a Projects V2 board exists and this is unboarded:
   `--add-project "<title>"` (title, not number). Skip if ambiguous.

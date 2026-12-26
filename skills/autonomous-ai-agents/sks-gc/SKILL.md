@@ -4,7 +4,7 @@ description: >-
   Use when reclaiming resources leaked by agent workflows: dangling git
   branches, skill-created worktrees, leftover working-copy dirs, stale merged
   branches, and branch-cleanup cron on automata.
-version: 0.7.2
+version: 0.7.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -79,7 +79,7 @@ gates post-merge-or-close reclamation and loads this skill.
   or protected status.** Blocked candidates are listed and re-checked next
   run, never forced.
 - Operate in the repo root — when operating in an org repo, read
-  `references/shikanime.md` for the canonical checkout location. The
+  `sks-harness` `references/shikanime.md` for the canonical checkout location. The
   canonical checkout (named after the repo, no unit suffix) is NEVER a
   candidate.
 
@@ -98,8 +98,8 @@ On automata, parallel streams use `git worktree add`; local cleanup is
 
    ```bash
    cd "$(git rev-parse --show-toplevel)"   # or the repo root; see
-                                           # references/shikanime.md for the
-                                           # canonical checkout location
+                                           # sks-harness for the canonical
+                                           # checkout location
    <skill-dir>/scripts/discover.py   # scripts/ resolves against the
                                            # skill dir, not the target repo
    ```
@@ -215,7 +215,7 @@ table and scan commands are in `references/config-surface.md`.
   `git fetch --prune origin` (step 3), not by branch deletion.
 - The canonical checkout (bare repo name, no dot/`-fix`) is never a candidate;
   don't fold the trunk working copy into GC (paths per
-  `references/shikanime.md`).
+  `sks-harness` `references/shikanime.md`).
 - **Remote reads lie by omission.** Before classifying a remote branch, read
   `references/github.md`. It covers the per-repo default branch (an empty
   default compares everything against ""), the head date the branch list does

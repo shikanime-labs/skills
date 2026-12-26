@@ -148,6 +148,18 @@ def test_a_real_list_or_a_code_sample_is_not_flattened(audit, tmp_path, text):
     assert findings(audit(tmp_path), "sks-loop")[0] == []
 
 
+def test_an_org_rule_copied_between_skills_is_an_issue(audit, tmp_path):
+    rule = "- Working doctrine: " + "fix the root cause, never the symptom. " * 3
+    wrapped = rule.replace("cause, never", "cause,\n  never")
+    skill(tmp_path, "sks-loop", references={"shikanime.md": f"# Org\n\n{rule}\n"})
+    skill(tmp_path, "sks-step", references={"shikanime.md": f"# Org\n\n{wrapped}\n"})
+    issues, _ = findings(audit(tmp_path), "sks-loop")
+    assert len(issues) == 1
+    assert issues[0].startswith(
+        "references/shikanime.md repeats a rule of sks-step: - Working doctrine"
+    )
+
+
 def test_a_reference_pointing_at_itself_is_a_note(audit, tmp_path):
     skill(
         tmp_path,

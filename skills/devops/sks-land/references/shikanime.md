@@ -1,6 +1,7 @@
-# Shikanime Org Conventions
+# Shikanime Landing Specifics
 
-- Scope: `shikanime-labs/*` / `shikanime-studio/*`.
+Common org rules: `sks-harness` → `references/shikanime.md`.
+
 - Mandatory approver `$APPROVER` of Gate 3:
   `yorha-operator`. Locally it is
   a second `gh` account — post as `yorha-operator` without touching the
@@ -152,10 +153,6 @@
   the substitute in the report, approver==merger, rather than silently
   merging under the wrong hat. Restore the keyring default
   with `gh auth switch -u shikanime` at turn end.
-- Working doctrine: long-term solutions over short-term fixes — fix the root
-  cause, never land a tactical patch that accrues debt. No hard SLA
-  constraints: correctness and durability outrank turnaround time; take the
-  time to do it properly.
 
 ## Merge-queue landing
 

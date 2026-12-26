@@ -4,7 +4,7 @@ description: >-
   Use when a branch needs restacking onto moved origin/main, hits merge
   conflicts or has diverged, or a PR's review threads, DoD ledger, and red
   required checks need reconciling before landing.
-version: 0.9.2
+version: 0.9.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -48,7 +48,7 @@ restack. Exit condition: no unmerged paths in `git status`, the branch in
 sync with its remote, every open review thread on the PR resolved, and every
 required check green on the current head.
 
-For org specifics, read `references/shikanime.md` when operating in
+For org specifics, read `sks-harness` `references/shikanime.md` when operating in
 shikanime repos.
 
 ## When to Use
@@ -329,17 +329,15 @@ git push --force-with-lease origin <branch>
 ```
 
 A restacked branch already on origin is rewritten non-FF: push it with
-`--force-with-lease` so a concurrent remote move is not clobbered. Where the
-org's host setup requires it, push with the org's push-signing overrides —
-read `references/shikanime.md` when operating in shikanime repos for the
-exact flags; the host re-signs server-side on squash-merge. After a
-successful push, run `sks-gc`: restacking rewrites commits, so the old
+`--force-with-lease` so a concurrent remote move is not clobbered. Unsigned
+branch commits do not block landing: the host re-signs the squash server-side.
+After a successful push, run `sks-gc`: restacking rewrites commits, so the old
 commits turn up unreachable (`git log` no longer lists them) and any isolation
 worktree whose unit is finished is now stale. Dry-run first, then remove the
-finished artifacts. When the pushed branch backs an open PR, convergence is
-not done until Procedure C has reconciled its review threads and Procedure D
-has read every required check green on the current head — report only after
-both planes pass the read-back.
+finished artifacts. When the pushed branch backs an open PR, convergence is not
+done until Procedure C has reconciled its review threads and Procedure D has
+read every required check green on the current head — report only after both
+planes pass the read-back.
 
 ## Pitfalls
 

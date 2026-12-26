@@ -1,17 +1,18 @@
 ---
 name: sks-curate
 description: >-
-  Use when updating, improving, compressing, or token-optimizing a skill or
-  profile in a skills catalog: rework the body, tighten it, refresh evals, and
-  keep it loadable.
-version: 0.5.5
+  Use when updating, improving or compressing a skill or profile, or running the whole-catalog pass: rework the body, refresh evals, ship one PR, resync local Hermes agents.
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
+      - sks-delegate
+      - sks-dev
       - sks-edit
+      - sks-land
       - sks-project
       - sks-review
   hermes:
@@ -20,13 +21,17 @@ metadata:
       - compression
       - token-efficiency
       - distillation
+      - resync
     related_skills:
       - sks-dev
       - sks-edit
       - sks-harness
       - sks-project
       - sks-review
-      - sks-selfupdate
+      - sks-commit
+      - sks-delegate
+      - sks-land
+      - sks-pr
 platforms:
   - linux
   - macos
@@ -45,6 +50,11 @@ job is to make that procedure sharper and cheaper to load.
 
 ## When to Use
 
+- "Update / improve / resync the catalog", "all skills", or a fresh host
+  whose agent has no profiles yet: read `references/whole-catalog.md` and run
+  that pass. It audits and curates every skill, ships one PR (`sks-dev`,
+  isolated by `sks-delegate`, landed by `sks-land`), then resyncs the local
+  agents.
 - "Improve / tighten / compress <skill>."
 - "Make <skill> more token-efficient."
 - "Update <skill> after the workflow it describes changed."
@@ -277,7 +287,7 @@ naming the ceiling and the upgrade path.
   CLONES first and consolidate
   the mirror's learnings into the repo (body or `references/`); otherwise the
   next harness sync silently deletes them (the resync itself
-  is `sks-selfupdate`'s step). Consolidate by CONTENT, not
+  is `references/whole-catalog.md` step 5). Consolidate by CONTENT, not
   by line: parse the mirror-only hunks into rules (bullets, paragraphs,
   frontmatter version), assert each lands (`'phrase' in body` per rule —
   line-level diffs stay nonzero after a reflow), and reconcile the version bump
@@ -355,8 +365,7 @@ probing whether a skill or rule is followed.
 
 ## Repo-specific curation notes
 
-- Shikanime-org specifics (commit trailers and envelope in the org's
-  `skills` repo, mirror-catalog recovery): read `references/shikanime.md`
+- Shikanime-org specifics (mirror-catalog recovery): read `references/shikanime.md`
   when operating in shikanime repos.
 
 ## See also
@@ -367,8 +376,8 @@ probing whether a skill or rule is followed.
   scheduler, operator surface).
 - `docs/agent-workflow.md` — load when deciding which skill owns a change or
   when curating a skill that other skills point at.
-- `sks-selfupdate` — orchestrates curation, then the dev workflow, then
-  local resync.
+- `sks-dev`, `sks-commit`, `sks-pr`, `sks-land` — the shipping loop of the
+  whole-catalog pass.
 - `sks-edit` `references/skill.md` — authoring a new skill (curation starts
   from an existing one).
 - `sks-dev` — the loop curation changes ship through.

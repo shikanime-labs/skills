@@ -20,11 +20,10 @@ merge is rejected by protection.
 
 - A `pull_request` rule with `require_code_owner_review` (an org
   "Landing protections" ruleset — org examples: `sks-harness`) blocks
-  self-approval — that is what forces
-  `gh pr merge --squash --admin` once approval is given (org approval
-  practice: `references/shikanime.md` when operating in a shikanime org).
+  self-approval; `--admin` does not satisfy it (org approval practice:
+  `sks-harness` `references/shikanime.md` when operating in a shikanime org).
 
-- Gitlint-enforced repos (org classes: `references/shikanime.md` when
+- Gitlint-enforced repos (org classes: `sks-harness` `references/shikanime.md` when
   operating in a shikanime org): CC1 rejects any commit without
   `Signed-off-by` (full envelope:
   `references/git-commit-pitfalls.md`).

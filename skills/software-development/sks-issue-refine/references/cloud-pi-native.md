@@ -3,9 +3,8 @@
 Load when refining an issue in the cloud-pi-native/console repository — the
 generic loop in SKILL.md is unchanged; these are the org overrides.
 
-- Artifact language is **French only** — comments and convergence summaries;
-  never import the shikanime (sks-) templates or headings into a console
-  thread.
+- Artifact language is **French only** — comments and convergence summaries.
+  Common org rules: `sks-harness` → `references/cloud-pi-native.md`.
 - Run every `gh` command against `--repo cloud-pi-native/console`.
 - `research` fan-out: one `delegate_task` child per independent fact — never
   bundle several questions into a single `goal`. Isolate each child on a

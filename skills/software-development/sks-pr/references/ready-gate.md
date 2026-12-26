@@ -1,51 +1,16 @@
----
-name: sks-pr-ready
-description: >-
-  Use when switching an org PR from draft to ready for human review: verify CI
-  green on the pushed head, first review done, triage complete, body reconciled
-  with the diff, then mark the PR ready.
-version: 0.2.1
-author: Automata
-license: Apache-2.0
-metadata:
-  catalog:
-    role: both
-    depends_on:
-      - sks-converge
-      - sks-review
-      - sks-triage
-  hermes:
-    tags:
-      - github
-      - pull-requests
-      - review
-    related_skills:
-      - sks-pr
-      - sks-review
-      - sks-converge
-      - sks-triage
-      - sks-land
-      - sks-harness
-platforms:
-  - linux
-  - macos
-  - windows
----
-
 # PR Ready Gate
 
 Flip a PR from draft to ready — the handoff from agent work to human review.
-Every PR opens as a draft (`sks-pr`); this skill is the validation gate that
-must pass before the PR leaves draft. It never merges: approval and landing
-stay with the human (`sks-land`). Every GitHub read and the flip command
-itself live in `references/github.md`; read it when a step below names a
-query.
+Every PR opens as a draft; this is the validation gate that must pass before the
+PR leaves draft. It never merges: approval and landing stay with the human
+(`sks-land`). Every GitHub read and the flip command itself live in
+`references/ready-gate-github.md`; read it when a step below names a query.
 
 ## When to Use
 
 - "CI is green, mark my PR ready for review."
 - "Take this draft PR out of draft."
-- Before requesting the human review on any `sks-pr`-opened draft.
+- Before requesting the human review on any draft this skill opened.
 - Not for merging: a ready PR awaiting approval is `sks-land` scope.
 
 ## Procedure
@@ -61,7 +26,7 @@ earlier gate — restart at step 1.
    ```
 
    The PR's head must equal the local commit the validation ran against —
-   read `references/github.md` for the head query. A PR already out of
+   read `references/ready-gate-github.md` for the head query. A PR already out of
    draft means nothing to do: report and stop.
 
 2. Reconcile the body with the diff. On every push or update to the PR,
@@ -74,10 +39,10 @@ earlier gate — restart at step 1.
 
 3. CI green on that head.
 
-   Read the checks on that head — every check green or explicitly skipped;
-   the checks command and its status vocabulary live in
-   `references/github.md`. A red or pending check means wait or fix; a red
-   check is a gate doing its job, never flipped past. Code-quality gates
+   Read the checks on that head — every check green or explicitly skipped; the
+   checks command and its status vocabulary live in
+   `references/ready-gate-github.md`. A red or pending check means wait or fix;
+   a red check is a gate doing its job, never flipped past. Code-quality gates
    like SonarQube count as CI here.
 
 4. First review done. `sks-review` has run on this head and posted
@@ -87,7 +52,7 @@ earlier gate — restart at step 1.
 
 5. Triage complete. `sks-triage` has filled the empty derivable
    fields — labels, assignee, milestone — and the Development link exists
-   (the metadata query lives in `references/github.md`). The linked issue
+   (the metadata query lives in `references/ready-gate-github.md`). The linked issue
    must be present; an empty link means the issue link was never created —
    run the Development-link procedure in
    `sks-triage/references/pr-scope.md` before the flip.
@@ -98,16 +63,16 @@ earlier gate — restart at step 1.
    conflict against `main` — a conflicting state means rebase onto `main`
    and restart at step 1. Mergeability is computed lazily — a fresh
    recompute is cheaper than a stale conflict verdict. The query and its
-   status vocabulary live in `references/github.md`.
+   status vocabulary live in `references/ready-gate-github.md`.
 
 7. Flip.
 
    Re-read the head immediately before the flip — it must still equal the
    validated commit, full ID against full ID. After the flip, re-check: a
    changed head means back to draft (the flip and its undo live in
-   `references/github.md`) and restart at step 1, never a success report.
+   `references/ready-gate-github.md`) and restart at step 1, never a success report.
    Report the gate results with the flip. From here the human reviews;
-   their approval (`sks-land`) merges — never this skill.
+   their approval (`sks-land`) merges — never this gate.
 
 ## Pitfalls
 
@@ -121,30 +86,11 @@ earlier gate — restart at step 1.
   the linked issue is empty — check it explicitly.
 - The approving review comes from the operator, not the agent; the forge
   rejects a review request aimed at the PR author (the error code lives in
-  `references/github.md`).
+  `references/ready-gate-github.md`).
 - Mergeability read once and cached — re-query after any rebase or push.
 
 ## Verification
 
 Out of draft, the head still the validated commit, mergeability unchanged —
-the read-back query lives in `references/github.md`. A later push re-opens
+the read-back query lives in `references/ready-gate-github.md`. A later push re-opens
 the gate train — the flip is only valid for the head it validated.
-
-## See also
-
-- `sks-watch` — bounded watch for landing waits; the script polls, the
-  runner discharges.
-- `sks-pr` — opens the draft this gate promotes.
-- `sks-review` — the first-review gate (step 4).
-- `sks-converge` — resolves review threads before re-validation.
-- `sks-triage` — metadata completeness and body reconciliation.
-- `sks-land` — merges after the human approves what this skill handed over.
-
-## Execution ledger
-
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.

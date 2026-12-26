@@ -4,7 +4,7 @@ description: >-
   Use when the user designates a change as trivial and asks for an expedited
   merge: run the eligibility gate — risk label first — then merge once CI is
   green.
-version: 0.4.1
+version: 0.4.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -45,8 +45,8 @@ The gate starts from the triage-time `risk:*` label rather than
 re-deriving risk at merge time: `sks-triage` assigns the label, and
 fastlane consumes it as an eligibility input.
 
-For org-specific conventions (branch protection on `main`, the approval
-fastlane replaces), read `references/shikanime.md` when operating in a
+For org-specific conventions (branch protection on `main`, the approval fastlane
+replaces), read `sks-harness` `references/shikanime.md` when operating in a
 shikanime org.
 
 ## When to Use

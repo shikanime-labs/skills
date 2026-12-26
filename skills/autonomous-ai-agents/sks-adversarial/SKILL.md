@@ -4,7 +4,7 @@ description: >-
   Use when probing uncertain results in a disposable sandbox — large
   investigation, development, debugging, testing, UAT, white-room, or data
   validation before promoting a change.
-version: 0.2.1
+version: 0.2.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -43,7 +43,7 @@ sandbox around an uncertain result and promotes only what survives. It composes
 shape and the promote-or-discard decision. It does NOT replace those skills.
 
 For org specifics, read
-`references/shikanime.md` when operating in shikanime repos.
+`sks-harness` `references/shikanime.md` when operating in shikanime repos.
 
 ## When to Use
 

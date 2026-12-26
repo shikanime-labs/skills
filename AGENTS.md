@@ -52,8 +52,9 @@ The issue body is the problem statement with acceptance criteria as a
 command-decidable tasklist; the PR proves it. Skill bodies
 are host-neutral and org-neutral (Instruction versus implementation,
 under Structure); organization-specific conventions load on demand from
-per-skill references (`references/shikanime.md` for shikanime,
-`references/cloud-pi-native.md` for cloud-pi-native console work).
+one common file per org in `sks-harness` (`references/shikanime.md`,
+`references/cloud-pi-native.md`). A skill ships a file of the same name
+only for what is specific to it, and never copies a common rule.
 
 ## Version Control
 
@@ -111,8 +112,7 @@ Signed-off-by: Shikanime Deva <22115108+shikanime@users.noreply.github.com>
    `docs/authoring-practices.md`
 2. Write a `SKILL.md` following the
    [skill authoring](https://hermes-agent.nousresearch.com/docs) format and the
-   authoring practices below; a skill shipping a `references/shikanime.md`
-   carries the working doctrine bullet
+   authoring practices below
 3. Add the skill to the catalog table in `README.md` and both manifests
    (`skills.json`, `package.json` `agents.skills`)
 4. Commit with a descriptive message

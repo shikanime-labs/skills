@@ -4,7 +4,7 @@ description: >-
   Use when triaging org issues, PRs, discussions, or notification queues: sweep
   a repo or org, assign empty context-derivable fields, close unworkable items,
   requalify when evidence moved.
-version: 0.16.2
+version: 0.16.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -45,8 +45,9 @@ notification queue in `references/notification-sweep.md`; this skill owns
 the repo and org sweeps over all surfaces, the org issue fields, and the
 project card fields. Issue sweeps are an org-scope pass, step 2b.
 
-Org specifics — target orgs, default assignee, default reviewer, org
-conventions and per-repo calibration — live in `references/shikanime.md`;
+Org specifics — target orgs, default assignee, reviewer practice — live in
+`sks-harness` `references/shikanime.md`, triage-specific conventions
+and per-repo calibration in `references/shikanime.md`;
 the issue-field mechanics in `references/issue.md` (write rules in
 `references/triage-field-rules.md`). Load `references/issue-scope.md` when
 the dispatch names one issue, `references/pr-scope.md` when it names one
@@ -131,7 +132,7 @@ defect (`sks-investigate`).
   per-repo and never inferable from the org
   (`references/write-permissions.md`).
 - Outside the org's own repos, confirm the target with the user first
-  (`references/shikanime.md` names them).
+  (`sks-harness` `references/shikanime.md` names them).
 
 ## Inputs
 

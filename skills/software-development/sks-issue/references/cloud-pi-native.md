@@ -6,8 +6,8 @@ generic procedure in SKILL.md still applies.
 
 - Default repo / tracker: `cloud-pi-native/console` — run and link all issue
   queries against it directly.
-- Artifact language is **French**; never import the shikanime templates (or
-  their headings) into console issues.
+- Artifact language is **French**. Common org rules: `sks-harness` →
+  `references/cloud-pi-native.md`.
 - Titles are template-shaped and the label is seeded by the template:
   bug → `🐛 [BUG] - <résumé>` with `--label bug`; feature →
   `💡 [REQUEST] - <résumé>` with `--label enhancement`. Keep the label the

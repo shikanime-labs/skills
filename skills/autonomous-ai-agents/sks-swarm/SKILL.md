@@ -4,7 +4,7 @@ description: >-
   Use when distributing a task across a cluster of agents over A2A — route by
   capability need, machine resource, and runner pressure, optionally in a
   disposable sks-adversarial sandbox.
-version: 0.3.2
+version: 0.3.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -43,10 +43,12 @@ each unit by the capability it needs, the machine it should run on, and the live
 resource pressure on the runner — then optionally run the whole swarm inside a
 disposable `sks-adversarial` sandbox so a misroute costs nothing.
 
-Read `references/shikanime.md` when working in a shikanime org repo;
-linked-issue conventions live there. Read `references/cloud-pi-native.md`
-when working in the cloud-pi-native/console repository (reconciliation repo,
-French issue language, no-swarm-for-siblings rule).
+Record the enumerated units (capability tag, target machine, resource
+weight) in the linked issue before dispatching, and read them back. Org
+rules: `sks-harness` `references/shikanime.md`, or
+`sks-harness` `references/cloud-pi-native.md` for `cloud-pi-native/console`
+(French issues). A few sibling PRs in one repo are `sks-task` territory,
+never a swarm.
 
 This skill is a router, not a transport. It decides *what goes where*; A2A and
 the harness delegation primitive (mapping:

@@ -1,11 +1,10 @@
 # cloud-pi-native Commit Rules (Conventional + Commitlint)
 
-Load when committing in the cloud-pi-native/console repository.
+Common org rules: `sks-harness` → `references/cloud-pi-native.md`.
 
-## Org identity
+## Attribution
 
-- Commits in **English** (even doc-only changes); scope and review rules
-  unchanged. Issues/discussions/PR bodies are French.
+- Commits stay in **English**, even doc-only changes.
 - Attribution trailer ALWAYS as a second `-m` block — the default Automata
   co-author trailer from SKILL.md's Commit style — even on bodyless
   commits. Do NOT add other trailers (`Signed-off-by`, DCO) unless asked —

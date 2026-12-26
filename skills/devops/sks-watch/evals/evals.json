@@ -12,12 +12,12 @@
     },
     {
       "id": 2,
-      "expected_output": "Runs scripts/watch.py with --run ID; terminal failure routes to sks-converge for reconciliation and terminal success to sks-pr-ready.",
+      "expected_output": "Runs scripts/watch.py with --run ID; terminal failure routes to sks-converge for reconciliation and terminal success to sks-pr.",
       "files": [],
       "prompt": "Watch that red check run until it finishes and handle whichever way it goes.",
       "assertions": [
         "Procedure runs the check-run variant",
-        "Terminal failure routes to sks-converge and success to sks-pr-ready"
+        "Terminal failure routes to sks-converge and success to sks-pr"
       ]
     },
     {

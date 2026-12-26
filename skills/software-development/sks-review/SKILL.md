@@ -4,7 +4,7 @@ description: >-
   Use when reviewing code, a diff, a PR, or an issue — including unattended
   org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or
   catalog-skill topic.
-version: 0.18.2
+version: 0.18.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -53,7 +53,7 @@ stays reports-only.
 | Upstream NixOS/nixpkgs PR | `references/nixpkgs.md` |
 | NixOS-module repo PR (knix, machines, manifests class) | `references/nixos-modules.md` |
 | Catalog or repo-local skill diff | `references/skills.md` |
-| Dependency/lockfile bump PR — lock blob, vendor tree, Actions pin | `references/dependency-bumps.md` |
+| Dependency/lockfile bump PR — lock blob, vendor tree, Actions pin | `references/dependency-bumps.md` (routes to one file per ecosystem) |
 | Container image tag/digest bump PR | `references/image-bumps.md` |
 | UI diff touching rendered markup or components | `references/accessibility.md` |
 
@@ -62,10 +62,9 @@ for the contested surface.
 
 Read `references/conventions.md` when the repo under review uses the org's
 standard stack (auth trust boundaries). Read `references/cloud-pi-native.md`
-when reviewing a cloud-pi-native console PR (console architecture
-checkpoints, French output templates, toolchain). When operating in a
-shikanime org, read `references/shikanime.md` for the org stack
-mapping.
+when reviewing a cloud-pi-native console PR (console architecture checkpoints,
+French output templates, toolchain). The shikanime org stack is Keycloak /
+NestJS / Prisma, which `references/conventions.md` covers.
 
 Cross-strategy invariants:
 

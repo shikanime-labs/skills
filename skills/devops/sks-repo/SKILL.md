@@ -3,7 +3,7 @@ name: sks-repo
 description: >-
   Use when creating a new org repo: apply the 5-ruleset protection template,
   bootstrap the devlib devenv scaffold, and tag v0.1.0.
-version: 0.2.2
+version: 0.2.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -27,9 +27,8 @@ platforms:
 
 # Repo Bootstrap
 
-For org-specific conventions (template repo, scaffold donors, commit
-trailer values), read `references/shikanime.md` when operating in a
-shikanime org.
+For org-specific conventions (template repo, scaffold donors), read
+`references/shikanime.md` when operating in a shikanime org.
 
 Create a new org repo end to end: GitHub repo with the standard 5-ruleset
 protection template, devlib-based devenv scaffold, generated CI, and an
@@ -165,7 +164,7 @@ harness in use.
 
 5. Land via PR (never direct to main). Branch `feat/<slug>` (branch-naming
    ruleset), commit with the Automata co-author trailer + `Signed-off-by`
-   (value per `references/shikanime.md`), push, open the PR from the
+   (value per `sks-harness` `references/shikanime.md`), push, open the PR from the
    pushed branch (the create command: `references/github.md`). Track
    files only AFTER `.gitignore` exists — the
    devenv run drops `.direnv/` and `.devenv/` caches plus a

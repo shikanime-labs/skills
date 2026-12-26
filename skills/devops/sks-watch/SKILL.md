@@ -4,7 +4,7 @@ description: >-
   Use when a PR, check run, or issue must be watched to a terminal state before
   the next act: one bounded script per watch, one line per state change,
   distinct exits for success, failure, and timeout.
-version: 0.1.2
+version: 0.1.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -18,7 +18,7 @@ metadata:
       - ci
     related_skills:
       - sks-land
-      - sks-pr-ready
+      - sks-pr
       - sks-converge
       - sks-maintenance
       - sks-harness
@@ -57,7 +57,7 @@ Not for the follow-up act itself — the runner skill owns that.
 | Pattern | Flags | Terminal | Runner |
 | --- | --- | --- | --- |
 | Merge watch | `--pr N --until MERGED` | merged | `sks-land` |
-| Checks watch | `--run ID` | success or failure | `sks-pr-ready`, `sks-converge` |
+| Checks watch | `--run ID` | success or failure | `sks-pr`, `sks-converge` |
 | Queue watch | `--pr N` | merged | `sks-land` |
 | Issue watch | `--issue N` | closed | the delegating skill |
 
@@ -93,7 +93,7 @@ threshold classes.
 ## See also
 
 - `sks-land` — the landing discharge after a merge watch.
-- `sks-pr-ready` / `sks-converge` — readiness and reconciliation after
+- `sks-pr` / `sks-converge` — readiness and reconciliation after
   a checks watch.
 - `sks-maintenance` — post-merge validation loops.
 

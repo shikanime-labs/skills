@@ -5,7 +5,8 @@ authentication check, the duplicate search, the create command with its
 type label, the label list, comments, the issue-template locations, the
 issue-type write, a not-planned close, and the verification read-back; not
 needed at default skill load. Org conventions stay in
-`references/shikanime.md` and `references/cloud-pi-native.md`.
+`sks-harness` `references/shikanime.md` and this skill's
+`references/cloud-pi-native.md`.
 
 ## Contents
 

@@ -1,10 +1,8 @@
 ---
 name: sks-comment
 description: >-
-  Use when reading, writing, updating, or moderating comments on issues, PRs, or
-  discussions: cross-surface extraction, the directed-value bar, the look-back
-  loop, and update/rectification routing.
-version: 0.3.1
+  Use when reading, writing, updating, hiding or moderating comments on issues, PRs, or discussions, or locking a conversation: extraction, the directed-value bar, look-back, Hide classifiers.
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -12,21 +10,21 @@ metadata:
     role: both
     depends_on:
       - sks-edit
-      - sks-moderate
       - sks-review
   hermes:
     tags:
       - comments
       - github
       - graphql
+      - moderation
     related_skills:
-      - sks-moderate
       - sks-issue
       - sks-converge
       - sks-discussion
       - sks-harness
       - sks-edit
       - sks-review
+      - sks-triage
 platforms:
   - linux
   - macos
@@ -38,8 +36,8 @@ platforms:
 A comment is a message directed toward an objective: it gives one
 reader an information or a value that reader acts on. This skill owns
 comment policy — the bar a comment passes before it exists, the
-look-back around posting, and update/rectification — on every GitHub
-conversation surface.
+look-back around posting, update/rectification, and moderation (hide,
+unhide, lock) — on every GitHub conversation surface.
 
 Boundary map:
 
@@ -49,8 +47,7 @@ Boundary map:
 - Bodies are owned by their surface skills: `sks-issue`, `sks-pr`,
   `sks-discussion` — this skill covers comments, never a body.
 - Review output (severity labels, inline anchors, one review per head):
-  `sks-review`. Thread resolution: `sks-converge`. Hiding:
-  `sks-moderate`, the maintenance pass landing here.
+  `sks-review`. Thread resolution: `sks-converge`.
 
 ## When to Use
 
@@ -58,8 +55,9 @@ Boundary map:
   first.
 - "Extract every comment on this issue, PR, or discussion" — the store
   routing below, then the merged list.
-- An old comment is wrong or superseded: update, rectify, or route to
-  `sks-moderate`.
+- An old comment is wrong or superseded: update, rectify, or hide it.
+- "Hide that comment", "unhide it", "lock this conversation":
+  Moderation below.
 - "Clean up the conversation": maintenance pass.
 
 Not this skill: bodies, review verdicts, thread resolution, creating
@@ -117,7 +115,7 @@ the user (`sks-tldr`), not the thread.
    review-thread comment per `sks-review`'s posting doctrine.
 4. Verify by re-reading what landed, from the store's
    authoritative surface — the command's success line proves nothing.
-5. Maintenance pass: re-extract, then run `sks-moderate` to fold
+5. Maintenance pass: re-extract, then hide (Moderation below)
    what the thread no longer needs — including your own comment now
    superseded (resolved, outdated, duplicate, off-topic, and low-quality
    are all fair Hide reasons). Bots exempt.
@@ -133,7 +131,7 @@ the user (`sks-tldr`), not the thread.
   hides the correction from earlier readers.
 - **Someone else's comment wrong** → never edit theirs: post the
   rectification as a directed-value comment citing the wrong text and
-  the proof, then hide the stale one with `sks-moderate` (as outdated)
+  the proof, then hide the stale one (as outdated)
   when you hold moderation rights.
 - **Deletion** only on your own comments with zero record value —
   double-posts, empty noise. Findings with a resolution trail stay
@@ -141,6 +139,16 @@ the user (`sks-tldr`), not the thread.
 - **A wrong claim already propagated** (others replied, decisions built
   on it) → rectify with a new directed comment plus hide; deleting the
   root silently orphans the replies.
+
+## Moderation
+
+Moderation improves readability with the Hide feature: fold what a reader
+should skip, keep everything reversible. Hide never deletes and never edits.
+Read `references/moderation.md` before hiding, unhiding, or locking — it
+carries the scope, the steps, and the read-back; the mutations are in
+`references/minimize-procedure.md`. REST cannot hide, bots are exempt, and
+hiding a review comment does not resolve its thread. Lock a conversation only
+when the operator asks for it.
 
 ## Shared channels with external parties
 
@@ -176,8 +184,8 @@ in `references/counterparty-channels.md`.
 ## Verification
 
 Done when: extraction covered every enabled store, every posted or
-updated comment passes the directed-value bar, the maintenance pass ran
-with moderation routed to `sks-moderate`, and re-reads show only the
+updated comment passes the directed-value bar, the maintenance pass ran,
+and re-reads show only the
 intended comments changed. Re-read commands are per store, in the
 references.
 
@@ -187,7 +195,7 @@ references.
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
-- `sks-moderate` — hiding/unhiding; the maintenance pass lands here.
+- `sks-triage` — the triage passes that surface moderation targets.
 - `sks-edit` `references/github-text.md` — prose mechanics; `sks-edit`
   `references/text.md` — sentence content under STE.
 - `sks-review` — review verdicts and inline anchors on the diff.

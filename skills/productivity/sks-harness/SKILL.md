@@ -4,7 +4,7 @@ description: >-
   Use when working in a target org's repos or operating the agent harness
   (Hermes, Mistral Vibe, AutoClaw, dsh, or Claude Code): the ecosystem map,
   environment facts, and harness references.
-version: 0.8.2
+version: 0.8.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -24,7 +24,7 @@ metadata:
       - sks-land
       - sks-pr
       - sks-autopilot
-      - sks-selfupdate
+      - sks-curate
 platforms:
   - linux
   - macos
@@ -83,10 +83,11 @@ that re-models what an owning skill already models is refused here and
 routed to its owner; an overlapping skill is folded into its owner or
 split to file-disjoint siblings, never shipped as a parallel dialect.
 
-Skill bodies are org-neutral; org-specific conventions load on demand from
-per-skill `references/<org>.md` files. Read `references/shikanime.md` for
-the shikanime org: identity, checkout layout, remote split, protected
-repos, commit trailers, toolchain.
+Skill bodies are org-neutral. The common rules of each org live here, in one
+file per org: read `references/shikanime.md` for the shikanime orgs (scope,
+language, checkouts, remotes, commits, pull requests, approvals) or
+`references/cloud-pi-native.md` for cloud-pi-native. A skill's own
+`references/<org>.md` holds only what is specific to that skill.
 
 ## Board substrate
 
@@ -252,7 +253,7 @@ locate the skill that implements them:
 The mapping table in `references/harness.md` names, per surface, the detail
 owner: `sks-task` carries the ledger, the board and the delegation mapping,
 `sks-schedule` the scheduler. Catalog resync on the Hermes side is
-`sks-selfupdate`; the Vibe-side routes live in `references/vibe.md`.
+`sks-curate` (whole-catalog pass); the Vibe-side routes live in `references/vibe.md`.
 The install-and-repair discipline every route follows — inventory the
 state, dry-run preview, one confirmation, explicit apply, independent
 verify — lives in `references/harness-setup.md`; read it when
@@ -268,7 +269,7 @@ installing or repairing a harness catalog.
 | Interface design | `sks-design` |
 | Commits | `sks-commit` |
 | Review | `sks-review` |
-| PRs | `sks-pr`, `sks-pr-ready`, `sks-triage` |
+| PRs | `sks-pr`, `sks-triage` |
 | Landing | `sks-land` |
 | Fan-out and swarm | `sks-task`, `sks-swarm` |
 | Unattended automation | `sks-autopilot` |
@@ -323,7 +324,7 @@ test -d .git && git log -1 origin/main --format=%h
 - `sks-dev` — the full dev loop this context underpins.
 - `sks-delegate` — the isolation entry every unit passes through.
 - `sks-commit` / `sks-land` — the commit and landing shapes.
-- `sks-selfupdate` — the whole-catalog curate, land, and resync pass.
+- `sks-curate` — the whole-catalog curate, land, and resync pass.
 - `references/github.md` — the `gh` probes and commands the environment
   assumptions name: identity and permissions, org repo enumeration,
   landing, the planning-status write, and the API-budget

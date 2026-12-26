@@ -39,7 +39,7 @@ context**; nothing else:
   `labels[] | startswith("risk:")`, and flag items without exactly one
   tier.
 - **assignee** — if none: the org default assignee
-  (`shikanime.md`) when present in the eligible list; else
+  (`sks-harness` `references/shikanime.md`) when present in the eligible list; else
   `$(gh api user --jq .login)`. Always assign — the role is
   participation, not machine-routability.
 - **milestone** — never set here; milestone assignment is planning's
@@ -202,7 +202,7 @@ schedule.
 
 Org conventions shared by the triage surfaces. Scope, artifact
 language, and working doctrine live in `sks-harness`
-`shikanime.md`; this file adds the triage-specific rules
+`references/shikanime.md`; this file adds the triage-specific rules
 the triage skills route to.
 
 ### Defaults
