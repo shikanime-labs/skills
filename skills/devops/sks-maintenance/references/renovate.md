@@ -182,7 +182,7 @@ Fleet-specific detail for the daily renovate landing pass across
   and land on the fresh head, don't close the original no-op verdict.
 - `gh project item-add` on board 6 fails for yorha-operator
   (AddProjectV2ItemById permission) — report stranded items, do not retry.
-- infra/ Alchemy bumps in machines are NOT host consumables — comin/compliance
+- Alchemy bumps in machines are NOT host consumables — comin/compliance
   proof is the Release workflow green on the merge sha; the actual deploy is
   out-of-band, run by hand with `alchemy deploy`. Check the provider's
   breaking-changes list against repo usage (code search) before approving.
