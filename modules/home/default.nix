@@ -1,9 +1,6 @@
 {
   services.hermes-agent.settings.skills = {
-    auto_load = [
-      "sks-commit"
-      "sks-pr"
-    ];
+    auto_load = [ "sks-harness" ];
     external_dirs = [ ../../skills ];
   };
 }

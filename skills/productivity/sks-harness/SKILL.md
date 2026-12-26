@@ -286,7 +286,9 @@ The coordination ladder is one-way and takes the minimum rung that fits:
    — routed by `references/harness.md`.
 2. Run the assumption probes above before any unit; report unmet ones as
    blockers.
-3. Route the work through the family table; when a sibling skill's
+3. Route the work through the family table, and load the owning skill before
+   acting: `sks-commit` before any commit, `sks-pr` before opening or editing
+   a pull request, whatever the size of the change. When a sibling skill's
    instructions contradict this doctrine, the doctrine wins and the
    conflict is filed as an upstream issue.
 
