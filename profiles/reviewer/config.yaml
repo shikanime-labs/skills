@@ -49,7 +49,6 @@ skills:
     - ~/skills/skills
   auto_load:
     - sks-harness
-    - sks-review
   creation_nudge_interval: 15
   disabled:
     - manim-video

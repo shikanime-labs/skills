@@ -4,7 +4,7 @@ description: >-
   Use when working in a target org's repos or operating the agent harness
   (Hermes, Mistral Vibe, AutoClaw, dsh, or Claude Code): the ecosystem map,
   environment facts, and harness references.
-version: 0.8.1
+version: 0.8.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -265,6 +265,7 @@ installing or repairing a harness catalog.
 | Pre-issue convergence | `sks-discussion` |
 | Issues and the gate ledger | `sks-issue`, `sks-issue-refine`, `sks-triage` |
 | Isolation for every unit | `sks-delegate` |
+| Interface design | `sks-design` |
 | Commits | `sks-commit` |
 | Review | `sks-review` |
 | PRs | `sks-pr`, `sks-pr-ready`, `sks-triage` |
@@ -290,9 +291,9 @@ The coordination ladder is one-way and takes the minimum rung that fits:
 2. Run the assumption probes above before any unit; report unmet ones as
    blockers.
 3. Route the work through the family table, and load the owning skill before
-   acting: `sks-commit` before any commit, `sks-pr` before opening or editing
-   a pull request, whatever the size of the change. When a sibling skill's
-   instructions contradict this doctrine, the doctrine wins and the
+   acting: `sks-commit` before any commit, `sks-pr` before drafting, opening
+   or editing a pull request, whatever the size of the change. When a sibling
+   skill's instructions contradict this doctrine, the doctrine wins and the
    conflict is filed as an upstream issue.
 
 ## Pitfalls
