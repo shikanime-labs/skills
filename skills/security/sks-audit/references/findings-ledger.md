@@ -11,7 +11,6 @@ it goes stale the next day.
 - descheduler cronjob liveness-refused pods (tracked #3457/#3220).
 - cdi-operator readyz refused churn (#3326).
 - grafana 503 readiness (#3447).
-- halogen-flash-0/1 probe timeouts (#3463/#3396).
 - envoy-shikanime-* proxy churn on nemishi (#3220).
 - cert-manager-webhook recreate loop (#3446).
 - nemishi disk alerts (#3417/#3028).

@@ -9,7 +9,7 @@
 
 Verified reference for the shikanime inference topology on nishir. The
 router plane this document used to describe is gone: flash inference
-moved to the halogen-flash StatefulSet, the llama.cpp RPC pair was
+moved to the gufo StatefulSet, the llama.cpp RPC pair was
 removed (manifests#2702), and `apps/llama-cpp/` is embedding-only.
 Everything the local boxes do not serve rides remote providers.
 
@@ -18,8 +18,9 @@ Everything the local boxes do not serve rides remote providers.
 ```text
 User → Envoy AI Gateway (apps/inference/) → AIGatewayRoute rules
        matched on the x-ai-eg-model header
-         qwen/qwen4-35b-a3b      → Backend halogen-flash
-                                  → StatefulSet apps/halogen-flash
+         mistralai/mistral-nano-latest
+                                  → Backend gufo
+                                  → StatefulSet apps/gufo
          qwen/qwen3-embedding-4b → Backend llama-cpp
                                   → StatefulSet apps/llama-cpp
          everything else         → remote providers (nous, openrouter,
@@ -33,34 +34,34 @@ and each tier may rewrite the id with `modelNameOverride`.
 
 ## Serving workloads
 
-Both StatefulSets land on the Strix Halo boxes: required nodeAffinity
-on `feature.node.kubernetes.io/pci-0380_1002.present`, required
-podAntiAffinity on `kubernetes.io/hostname`, and the
-`shikanime.studio/inference` toleration.
+gufo runs on the Strix Halo nodes (`sashina`, `kushira`): required
+nodeAffinity on `feature.node.kubernetes.io/pci-0380_1002.present` and the
+`shikanime.studio/inference` toleration. llama-cpp runs on the UM880 nodes
+(`pci-0300_1002.present`). Both have a required podAntiAffinity on
+`kubernetes.io/hostname`.
 
-- **halogen-flash** (`apps/halogen-flash/`) — two replicas, one per
-  Halo node, serves Qwen4-35B-A3B: checkpoint
-  `peonist-ai/halogen-qwen4-35b-a3b-ht4` (`.hgn` format, not GGUF),
-  served model id `halogen-qwen4-35b-a3b`, route key
-  `qwen/qwen4-35b-a3b`. The `shikanime/auto` alias falls back to it
-  behind its two z-ai tiers. 88Gi locked-RAM budget, 16 KV slots over
-  a 4,194,304-position pool, 1M context. The former local flash GGUF
-  (Qwen3.8-Flash-Next) moved to halogen-flash, which now serves
-  Qwen4-35B-A3B.
-- **llama-cpp** (`apps/llama-cpp/`) — one replica, embedding-only,
+- **gufo** (`apps/gufo/`) — two replicas, one per Halo node, run the
+  [Gufo](https://github.com/gufo-org/gufo) engine with Mistral 5 Nano:
+  Gufo model id `nemochonk-nano-95b-a7b-q4`, served model id
+  `nemochonk-nano-95b-a7b`, route key `mistralai/mistral-nano-latest`.
+  The `shikanime/auto` alias falls back to it after z-ai, Mistral and
+  Albert. 8 sessions of 262,144 tokens, 112Gi memory request. Gufo
+  downloads the weights on the first start. Metrics are `gufo_*` and
+  `llamacpp:*` on port 8731; `/ready` answers 200 once the model can serve.
+- **llama-cpp** (`apps/llama-cpp/`) — two replicas, embedding-only,
   serves `qwen/qwen3-embedding-4b` (Qwen3-Embedding-4B-Q6_K GGUF,
   2560 dims). The `model-prefetch` init container pulls the checkpoint
   into the `cache-huggingface` claim; `llama-server` reads the preset
   ConfigMap below.
 - **Everything else is remote** — z-ai, mistral, hetzner, deepseek,
   openai, google, meta, nous, openrouter. No local LLM serving remains
-  beyond halogen-flash; do not size local GGUF capacity anymore.
+  beyond gufo; do not size local GGUF capacity anymore.
 
 ## Gateway plane
 
 `apps/inference/base/` carries the plane objects: `aigatewayroute.yaml`
 (the route table), `backend.yaml` and `aiservicebackend.yaml` (the
-halogen-flash and llama-cpp backends plus the remote providers),
+remote providers; gufo's and llama-cpp's backends live in their own apps),
 `backendsecuritypolicy.yaml` (provider keys), `httproute.yaml`, and
 `httproutefilter.yaml`. Do NOT merge the serving StatefulSets into
 `apps/inference/` — that was an explicit user correction.

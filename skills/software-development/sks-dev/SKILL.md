@@ -417,7 +417,7 @@ Deep recipes live in `references/`; read the file when its condition fires:
   nishir/nishir-tailnet split, forbidden annotations, reading the live
   Envoy route table from the gateway admin config dump.
 - `references/inference-router.md` — the nishir inference topology:
-  halogen-flash, the llama-cpp embedding StatefulSet, route keys, and
+  gufo, the llama-cpp embedding StatefulSet, route keys, and
   the preset ConfigMap.
 - `references/inference-gateway-probe.md` — probing the mTLS inference
   gateway (a bare probe returns 000 by design).
