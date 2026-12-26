@@ -3,7 +3,7 @@ name: sks-commit
 description: >-
   Use when committing in a target-org repo: plain-English imperative titles and
   repo-enforced hooks such as gitlint or DCO win.
-version: 0.7.1
+version: 0.7.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -307,6 +307,9 @@ check live there.
   `body-leading-blank`, no DCO): `references/cloud-pi-native.md`.
 - `references/github.md` — the GitHub plane: squash-merge message passing,
   landed-commit read-back, and the push/review refusals.
+- `references/git-recovery.md` — a git operation went wrong: stray commit on
+  `main`, foreign WIP, rebase onto a moved trunk, folding edits into a pushed
+  head.
 
 ## Execution ledger
 

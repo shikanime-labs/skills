@@ -3,20 +3,18 @@ name: sks-pr
 description: >-
   Use when opening a PR in a target-org repo: push to origin, bare --head,
   plain-English title, issue linkage, isolation gate, opens as a draft.
-version: 0.6.1
+version: 0.6.2
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
-      - sks-autopilot
       - sks-commit
       - sks-converge
       - sks-edit
       - sks-issue
       - sks-issue-refine
-      - sks-plan
       - sks-review
       - sks-sudo
       - sks-triage
@@ -51,22 +49,21 @@ push to `origin`, open with `--head <branch>` (bare — add `<org>:` only for
 a fork branch), base `main`, plain-English (or `doc:`) title, issue linkage.
 Repo enforcement (branch protection, CI, hooks) is detected per repo.
 
-Automation runs obey `sks-autopilot` by default — the auto-pr policy
-gates opening a PR when no operator prompted the work.
+Automation runs start in `sks-autopilot`, whose auto-pr policy gates
+opening a PR when no operator prompted the work and loads this skill.
 
 ## Plan lookup
 
-Before working an item, read the `sks-plan` that produced it and use its unit
-table and dates. The plan owns Start date and Target date; never replace them
-with a guess. If no plan exists, say so and route the item back to `sks-plan`
-before proceeding.
+Before working an item, follow `sks-task` `references/plan-lookup.md`: read the
+plan record on the item, keep its dates, and route an unplanned item back to
+`sks-plan`.
 
 ## When to Use
 
 - "Open a PR in a target-org repo."
 - "Ensure issue linkage before creating a PR."
 - "Push to origin and land through the plain pull-request path" (stacking
-  and landing recipes in `references/pr-conventions.md`).
+  and landing recipes in `references/pr-landing.md`).
 - The trigger is the act of opening a PR in an org repo, not being asked
   to "open a PR": when a fix session ends with a push, run this whole
   procedure unprompted — template-probed body, draft state, isolation
@@ -118,7 +115,7 @@ squashing or when diagnosing a squash/force-push/rebase failure.
 Title parity with the commit subject, body headings, reviewer
 fill-empty, draft policy, and repo-class adaptation (semantic-release,
 templates, queue-enforced repos) are tabulated in
-`references/pr-conventions.md` - read before authoring the PR body;
+`sks-edit` `references/pr-conventions.md` - read before authoring the PR body;
 the repo's own conventions win where they diverge. No template at either
 location: use the fallback shape from
 `sks-edit` (`references/github-text.md`, Fallback Body Shapes).
@@ -298,7 +295,7 @@ unlink mutation, the same shape. The mutations and the read-back live in
   any merge. The self-approval-blocked default (operator `lgtm` authorizes
   an APPROVED review from the non-author account; merge pinned to the head
   commit, never with an empty body — the required trailer goes in the merge
-  body) lives in `references/pr-conventions.md` (Landing) and
+  body) lives in `references/pr-landing.md` and
   `references/shikanime.md`. Other repos: merge per allowed strategy once
   green + reviewed.
 - **CODEOWNERS-gated repos** (`machines`, `knix`): agent merges are

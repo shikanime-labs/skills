@@ -4,14 +4,13 @@ description: >-
   Use when creating, editing, or auditing scheduled agent jobs — cron for the
   agent, Hermes cron: job naming, prompt shape, producer contract, toolsets,
   continuity, idempotency keys, one-shot cleanup.
-version: 0.5.1
+version: 0.5.2
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
-      - sks-autopilot
       - sks-project
       - sks-sweep
       - sks-task
@@ -41,9 +40,9 @@ time, keyed by a stable idempotency key, delivering into chats or
 kanban. This skill owns the conventions for creating, renaming, and
 auditing jobs so the fleet stays legible and idempotent. The concrete
 store, mutation tool, and read paths are harness mechanics — see this
-skill's `references/hermes.md`. Automation-policy jobs obey
-`sks-autopilot` by default — the roster entry is the policy record,
-created and audited under the conventions below.
+skill's `references/hermes.md`. Automation-policy jobs come
+from `sks-autopilot`, which loads this skill to create them — the roster
+entry is the policy record, created and audited under the conventions below.
 
 ## When to Use
 

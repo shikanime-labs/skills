@@ -4,7 +4,7 @@ description: >-
   Use when a verified command, script, config, or output would be retyped or
   re-derived later — publish it as a gist for DRY reuse and link it from the
   artifact that motivated it.
-version: 0.2.1
+version: 0.2.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -35,8 +35,7 @@ Turn a verified artifact (command sequence, script, config, probe output) into
 a secret GitHub gist when it would otherwise be retyped or re-derived, and
 link the gist from the issue, discussion, PR, or transcript that produced it.
 One-way capture: reusable **content** ships as a gist; a reusable
-**procedure** ships as a catalog skill via `sks-edit` `references/skill.md`
-instead.
+**procedure** ships as a catalog skill via `sks-edit` instead.
 
 ## When to Use
 
@@ -68,7 +67,7 @@ instead.
 ## Promotion path
 
 - A snippet reused across three or more sessions: author it as a catalog skill
-  (`sks-edit` `references/skill.md`), grounded in the gist's edit history.
+  (`sks-edit` owns that), grounded in the gist's edit history.
 - A one-shot probe: discard instead; a gist nobody links is clutter.
 
 ## Pitfalls

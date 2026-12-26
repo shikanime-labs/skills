@@ -4,7 +4,7 @@ description: >-
   Use when a task, todo, timeline, kanban card, or GitHub tasklist needs a home
   or a runner: classify it by lifetime and audience, then route it to the
   surface and skill that owns it.
-version: 0.4.1
+version: 0.4.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -93,6 +93,10 @@ repository (French artifacts, co-author trailer, draft PRs with `Refs #N`).
   applies.
 - `sks-plan`, `sks-project`, `sks-iterate`, `sks-triage`,
   `sks-schedule` — the runners.
+- `references/plan-lookup.md` — entry rule for every skill that works a
+  planned item.
+- `references/acceptance-ledger.md` — when an acceptance box may be ticked,
+  struck, or reported.
 
 ## Execution ledger
 

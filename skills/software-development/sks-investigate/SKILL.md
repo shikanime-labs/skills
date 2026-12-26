@@ -4,7 +4,7 @@ description: >-
   Use when investigating a bug, test failure, build break, or unexpected
   behavior — find root cause, form a hypothesis, and propose a solution, never
   apply the fix itself.
-version: 0.3.2
+version: 0.3.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -12,7 +12,6 @@ metadata:
     role: both
     depends_on:
       - sks-doc
-      - sks-plan
       - sks-task
   hermes:
     tags:
@@ -49,10 +48,9 @@ critical method, and flags where each step is commonly misapplied.
 
 ## Plan lookup
 
-Before investigating an item, read the `sks-plan` that produced it and
-use its unit table and dates. The plan owns Start date and Target date;
-never replace them with a guess. If no plan exists, say so and route the
-item back to `sks-plan` before proceeding.
+Before investigating an item, follow `sks-task` `references/plan-lookup.md`:
+read the plan record on the item, keep its dates, and route an unplanned item
+back to `sks-plan`.
 
 ## When to Use
 

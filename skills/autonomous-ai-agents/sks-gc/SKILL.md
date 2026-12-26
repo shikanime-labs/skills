@@ -4,14 +4,13 @@ description: >-
   Use when reclaiming resources leaked by agent workflows: dangling git
   branches, skill-created worktrees, leftover working-copy dirs, stale merged
   branches, and branch-cleanup cron on automata.
-version: 0.7.1
+version: 0.7.2
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
-      - sks-autopilot
       - sks-sweep
   hermes:
     tags:
@@ -40,8 +39,8 @@ Reclaim resources leaked by agent workflows: git branches with no open PR and
 not on `main`, git worktrees the skills created (`<repo>.<unit>`,
 `<repo>.fix`), the sibling working-copy directories they leave on disk, and
 stale fully-merged branches on GitHub remotes. Destructive — always dry-run
-first. Automation runs obey `sks-autopilot` by default — the auto-archive
-policy gates post-merge-or-close reclamation.
+first. Automation runs start in `sks-autopilot`, whose auto-archive policy
+gates post-merge-or-close reclamation and loads this skill.
 
 ## Available script
 

@@ -4,7 +4,7 @@ description: >-
   Use when one commit or in-flight stack has grown multiple responsibilities
   and must be split into parallel sibling units or a parent/child stack,
   per unit pair by dependency.
-version: 0.3.1
+version: 0.3.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -138,7 +138,7 @@ already know is single (`sks-delegate`).
 - Search patterns like `git log --grep 'x'` silently match nothing when the
   subject differs; resolve commit shas from `git log` first.
 - Split BEFORE pushing — a rewritten pushed head needs `--force-with-lease`;
-  the rebuild recipe lives in `sks-dev`'s `references/git-recovery.md`.
+  the rebuild recipe lives in `sks-commit`'s `references/git-recovery.md`.
 - Splitting one dirty change twice: the second split operates on the
   remainder, not the original — re-run `git diff --stat` before each split.
 - Create the successor PRs BEFORE closing the mixed PR — the closing

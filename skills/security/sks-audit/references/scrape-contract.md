@@ -56,7 +56,7 @@ python3 scripts/sweep-scrape-contract.py \
   --aiservices-json aiservices.json --backends-json backends.json \
   --services-json services.json
 # expect: completion check line, exit 0 clean / 1 findings
-# fixture eval per `sks-review` `references/toolchain.md` (offline fixtures)
+# fixture eval per `sks-edit` `references/toolchain.md` (offline fixtures)
 ```
 
 ## See also
@@ -127,7 +127,7 @@ python3 scripts/sweep-scrape-contract.py \
   live (Flux `Applied revision` proves git is live); (3) the fix is the
   manifest whose model id no longer matches the serving model, filed as a
   manifests issue referencing #3686, never a live patch.
-- Eval: the staged fixture procedure in `sks-review`
+- Eval: the staged fixture procedure in `sks-edit`
   `references/toolchain.md` builds offline fixtures (clean,
   mismatch, unrouted) in a temp dir, runs the sweep against
   each, and asserts exit

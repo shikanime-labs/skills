@@ -53,13 +53,8 @@ gh issue view <N> --repo <org>/<repo> --json body --jq .body  # read tasklist
 gh pr view <M> --repo <org>/<repo> --json body,state --jq .body
 ```
 
-- Unchecked box ≠ done — report it, never silently mark done.
-- If met, check the box (`gh issue edit` or API) with evidence in a comment
-  first.
-- A criterion citing a literal `git grep` command goes stale when the PR
-  refactors the symbol into another file — verify the criterion's
-  **intent** against the tests/diff and report the literal as superseded,
-  never failed on the stale grep alone.
+- Tick rules: `sks-task` `references/acceptance-ledger.md`. Write a met box with
+  `gh issue edit` or the API.
 - No linked issue → stop: link one (`sks-issue`) or get explicit ledger-free
   confirmation.
 - **No merge here** — this gate only reports; `sks-land` acts.

@@ -20,7 +20,8 @@ Completion check: repo enumeration pages every non-archived repo with
 every actionable class is recorded with its age.
 
 A pattern spanning issues or repos becomes ONE summary issue in the repo
-where it belongs, linking its members — body shape per `sks-issue`. Field
+where it belongs, linking its members — body shape per `sks-edit`
+`references/github-text.md`. Field
 assignment is step 3, not a summary issue. The sweep closes nothing;
 answerable question comments route to `references/notification-sweep.md`
 rules.

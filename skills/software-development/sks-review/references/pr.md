@@ -210,14 +210,14 @@ request routed to a surface slice verifies per that slice.
 ## PR Conformance Ledger
 
 The step 1e ledger of `SKILL.md`. Load before the verdict on every
-PR review. `sks-pr` owns the conventions
-(`references/pr-conventions.md` there); this file is the review
+PR review. The conventions are in
+`sks-edit` `references/pr-conventions.md`; this file is the review
 checklist over them.
 
 A code-clean
 diff on a non-conforming PR is not an approvable review — check the PR
-itself against the conventions, not only the diff. Run the ledger owned
-by `sks-pr` (`references/pr-conventions.md` there) live at the current
+itself against the conventions, not only the diff. Run them as a
+ledger live at the current
 head: title parity with the head commit subject under the repo's own
 class rules; body headings verbatim from the probed repo-then-org
 template; base `main` or the declared stack parent; draft state; triage

@@ -54,17 +54,8 @@ Load when working in the cloud-pi-native/console repository.
   separate system from board fields; the REST org-fields endpoint 404s for
   non-admin org members, and nothing populates them on `gh issue create`.
   An empty sidebar Fields section is normal, not a sync failure.
-- Board state is identity-scoped: under `yorha-operator`, project graphs,
-  `issue.projectItems`, and project item nodes return NOT_FOUND or empty —
-  silently, indistinguishable from real deletion. Read card existence and
-  Status under `shikanime` only; write proofs live there too. Cheap
-  single-node read-back: keep the item id from `gh project item-add`, query
-  that node's `fieldValueByName(name:"Status")`, probe its `__typename`
-  first (this gateway's type is `ProjectV2ItemFieldSingleSelectValue`; both
-  standard inline-fragment names fail), then select on that.
-- `gh project item-list` over the 2000+-item board burns enough of the
-  hourly GraphQL budget that a same-hour verification listing trips the
-  limiter; use the single-node path above instead of any bulk listing.
+- Board reads and writes are identity-scoped, and bulk listings burn the
+  GraphQL budget: `sks-project` `references/cloud-pi-native.md`.
 
 ## Checkout et layout
 

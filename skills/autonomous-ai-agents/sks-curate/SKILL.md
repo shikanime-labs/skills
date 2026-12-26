@@ -4,13 +4,14 @@ description: >-
   Use when updating, improving, compressing, or token-optimizing a skill or
   profile in a skills catalog: rework the body, tighten it, refresh evals, and
   keep it loadable.
-version: 0.5.4
+version: 0.5.5
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
+      - sks-edit
       - sks-project
       - sks-review
   hermes:
@@ -20,11 +21,12 @@ metadata:
       - token-efficiency
       - distillation
     related_skills:
-      - sks-selfupdate
       - sks-dev
-      - sks-review
+      - sks-edit
       - sks-harness
       - sks-project
+      - sks-review
+      - sks-selfupdate
 platforms:
   - linux
   - macos
@@ -146,7 +148,7 @@ place. Four properties decide whether a body is worth its weight:
    Contrastive probe: run the UNCHANGED assertion set over the old body (`git
    show <old-ref>:skills/<category>/<skill>/SKILL.md`) and the new body, then
    diff the pass/fail flips per the contrastive grading procedure in
-   `sks-review` `references/toolchain.md` (inline grade snippet there; exit 1 on
+   `sks-edit` `references/toolchain.md` (inline grade snippet there; exit 1 on
    any regression). A true-to-false flip is a regression — fix the body before
    shipping; false-to-true flips are the measured gain. On a rename, the only
    acceptable regressions are assertions that name the old slug; any other flip
@@ -154,7 +156,7 @@ place. Four properties decide whether a body is worth its weight:
    **The probe grades by literal containment:** every word of ≥4 letters minus
    stopwords, or every `'quoted'` literal, must appear in the body lowercased.
    Derive each new assertion FROM the body's own sentence — copy its words — and
-   pre-check with the grade snippet in `sks-review` `references/toolchain.md`
+   pre-check with the grade snippet in `sks-edit` `references/toolchain.md`
    before writing it; a hand-worded assertion fails on a synonym (`verdict` vs
    `verdicts`, `sends` vs `go`) and costs a round trip each. Run the pre-check
    in a script that exits before the write when any assertion misses, never
@@ -274,8 +276,8 @@ naming the ceiling and the upgrade path.
   learnings accumulated only in the operational clone. When curating, DIFF BOTH
   CLONES first and consolidate
   the mirror's learnings into the repo (body or `references/`); otherwise the
-  next harness sync silently deletes them (Hermes mirror specifics:
-  `sks-selfupdate/references/hermes-resync.md`). Consolidate by CONTENT, not
+  next harness sync silently deletes them (the resync itself
+  is `sks-selfupdate`'s step). Consolidate by CONTENT, not
   by line: parse the mirror-only hunks into rules (bullets, paragraphs,
   frontmatter version), assert each lands (`'phrase' in body` per rule —
   line-level diffs stay nonzero after a reflow), and reconcile the version bump
@@ -388,7 +390,7 @@ git worktree remove ../<name>
 
 ### Probe scratch
 
-Contrastive runs use the grade snippet from `sks-review`
+Contrastive runs use the grade snippet from `sks-edit`
 `references/toolchain.md`, saved as a scratch script in the catalog
 tree, where it writes `__pycache__` beside itself; old/new bodies
 usually mean two more scratch files. Remove the scratch bodies and

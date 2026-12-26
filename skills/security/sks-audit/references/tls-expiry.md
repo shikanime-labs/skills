@@ -92,7 +92,7 @@ filing, and the synthetic-reproduction eval.
   served leaves; a Secret with no CR and no listener is a separate scope
   decision.
 - Synthetic-reproduction eval (vehicle A): run the staged
-  fixture eval per `sks-review` `references/toolchain.md`; it
+  fixture eval per `sks-edit` `references/toolchain.md`; it
   seeds a solver-less self-signed Certificate
   (`duration: 48h`, `renewBefore: 6h`, ClusterIssuer `nishir-selfsigned`) in
   `kube-system` via the CP-admin vantage, waits for Ready, asserts the sweep

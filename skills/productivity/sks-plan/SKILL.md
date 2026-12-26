@@ -4,14 +4,13 @@ description: >-
   Use when planning a milestone from a goal or a single unit: converge
   direction, decompose into dependency-ordered units, fill the milestone with
   triaged, boarded issues ready for sks-iterate.
-version: 0.6.1
+version: 0.6.2
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
-      - sks-bulk
       - sks-discussion
       - sks-hypothesis
       - sks-issue
@@ -187,7 +186,7 @@ new milestone; triage → converge → issue → board still apply.
    out; the review and its fixes ride as a plan comment on the issue,
    not in the message. Present the
    table — unit, depends on, fan-out group — and wait for approval before
-   writing anything: opening issues is a gated batch (`sks-bulk` shape).
+   writing anything: opening issues is a gated batch.
    The director reads plans as a decision menu, not an analysis essay.
    Emit, in this order and nothing before it: one line naming what the work
    is after; if the direction is not yet converged, a two-option fork with

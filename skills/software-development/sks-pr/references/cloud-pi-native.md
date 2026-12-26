@@ -55,8 +55,8 @@ cross-reference and belongs only on a branch that lives in a fork.
 
 - console only:
   - Landing: the `main` merge-queue ruleset is the only lane
-    (`gh pr merge --auto --rebase`; squash rejected — mechanics in
-    `sks-land/references/cloud-pi-native.md`). Fallback when
+    (`gh pr merge --auto --rebase`; squash rejected — mechanics are
+    `sks-land`'s). Fallback when
     `mergeStateStatus` = `BLOCKED` with green checks: `gh workflow run
     243523481 --repo cloud-pi-native/console -f PR_NUMBER=<N>`.
   - Husky `pre-push` runs `vitest` — unit tests must pass before

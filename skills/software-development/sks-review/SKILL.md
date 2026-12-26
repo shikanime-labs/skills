@@ -4,14 +4,13 @@ description: >-
   Use when reviewing code, a diff, a PR, or an issue — including unattended
   org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or
   catalog-skill topic.
-version: 0.18.1
+version: 0.18.2
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
-      - sks-autopilot
       - sks-edit
   hermes:
     tags:
@@ -42,8 +41,8 @@ Route a review request to the matching topic and run the shared
 core with it: the Flag test, severity labels, and finding format
 below govern every surface. Reports only — never
 auto-commit/merge/fix. Uses `git`, `gh`, and the harness
-tools. Automation runs obey `sks-autopilot` by default — the
-auto-fix policy gates unattended review-to-fix runs; this skill
+tools. Automation runs start in `sks-autopilot`, whose
+auto-fix policy gates unattended review-to-fix runs and loads this skill; it
 stays reports-only.
 
 | Review surface | Topic |
@@ -172,7 +171,7 @@ Verification and eval staging are documented procedures, not
 shipped scripts: deterministic checks need no judgement,
 assertions are judge-graded by design, and staged evals print
 `EVAL PASS` and clean up scratch state. Follow
-`references/toolchain.md` by need (topic verification,
+`sks-edit` `references/toolchain.md` by need (topic verification,
 contrastive grading, staged fixture evals, cleanup).
 
 ## Verification

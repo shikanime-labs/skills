@@ -4,7 +4,7 @@ description: >-
   Use when auditing fleet or org health: security alerts, redteam, CI failures,
   alerting, Flux readiness, k8s events, SDLC efficiency, source-code audits —
   dedup, file findings, fastlane fixes.
-version: 1.16.1
+version: 1.16.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -12,6 +12,7 @@ metadata:
     role: direct
     depends_on:
       - sks-adversarial
+      - sks-edit
       - sks-fastlane
       - sks-issue
       - sks-sweep
@@ -27,14 +28,15 @@ metadata:
       - flux
       - monitoring
     related_skills:
-      - sks-issue
-      - sks-fastlane
       - sks-adversarial
-      - sks-task
+      - sks-edit
+      - sks-fastlane
+      - sks-harness
+      - sks-issue
       - sks-maintenance
       - sks-schedule
       - sks-sweep
-      - sks-harness
+      - sks-task
       - sks-triage
 platforms:
   - linux
@@ -195,6 +197,8 @@ findings, confirmed resolutions, and carry-over.
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
 - `sks-issue` — issue body shape for filed findings.
+- `sks-edit` `references/toolchain.md` — the staged fixture procedure the topic
+  files' evals follow.
 - `sks-fastlane` — the full eligibility gate referenced by step 6.
 - `sks-adversarial` — disposable sandbox for uncertain reads (step 1).
 - `sks-maintenance` (`references/renovate.md`) — owns renovate PR checks;

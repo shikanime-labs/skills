@@ -4,7 +4,7 @@ description: >-
   Use when distributing a task across a cluster of agents over A2A — route by
   capability need, machine resource, and runner pressure, optionally in a
   disposable sks-adversarial sandbox.
-version: 0.3.1
+version: 0.3.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -13,7 +13,6 @@ metadata:
     depends_on:
       - sks-adversarial
       - sks-gc
-      - sks-plan
       - sks-task
   hermes:
     tags:
@@ -56,10 +55,9 @@ replace them.
 
 ## Plan lookup
 
-Before working an item, read the `sks-plan` that produced it and use its unit
-table and dates. The plan owns Start date and Target date; never replace them
-with a guess. If no plan exists, say so and route the item back to `sks-plan`
-before proceeding.
+Before working an item, follow `sks-task` `references/plan-lookup.md`: read the
+plan record on the item, keep its dates, and route an unplanned item back to
+`sks-plan`.
 
 ## When to Use
 
