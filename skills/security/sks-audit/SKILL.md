@@ -137,7 +137,7 @@ deep-dive references:
 | Kubernetes warning events | `references/kubernetes-events.md` |
 | Fleet host health | `references/host-health.md` |
 | SDLC efficiency | `references/sdlc-efficiency.md` |
-| Source-code security audit | `references/code-security.md` |
+| Source-code security audit | `references/code-security.md` (routes to one `code-security-<domain>.md` guide per boundary) |
 | Agent runtime and harness | `references/agent-runtime.md` |
 | Resource efficiency | `references/resource-efficiency.md` |
 | CronJob health | `references/cronjob-health.md` |

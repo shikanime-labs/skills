@@ -53,7 +53,7 @@ stays reports-only.
 | Upstream NixOS/nixpkgs PR | `references/nixpkgs.md` |
 | NixOS-module repo PR (knix, machines, manifests class) | `references/nixos-modules.md` |
 | Catalog or repo-local skill diff | `references/skills.md` |
-| Dependency/lockfile bump PR — lock blob, vendor tree, Actions pin | `references/dependency-bumps.md` |
+| Dependency/lockfile bump PR — lock blob, vendor tree, Actions pin | `references/dependency-bumps.md` (routes to one file per ecosystem) |
 | Container image tag/digest bump PR | `references/image-bumps.md` |
 | UI diff touching rendered markup or components | `references/accessibility.md` |
 
