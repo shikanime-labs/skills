@@ -55,7 +55,7 @@ nodeAffinity on `feature.node.kubernetes.io/pci-0380_1002.present` and the
   ConfigMap below.
 - **Everything else is remote** — z-ai, mistral, hetzner, deepseek,
   openai, google, meta, nous, openrouter. No local LLM serving remains
-  beyond gufo; do not size local GGUF capacity anymore.
+  beyond gufo, so only gufo and llama-cpp need local GGUF capacity.
 
 ## Gateway plane
 
