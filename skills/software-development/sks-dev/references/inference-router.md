@@ -44,10 +44,11 @@ nodeAffinity on `feature.node.kubernetes.io/pci-0380_1002.present` and the
   [Gufo](https://github.com/gufo-org/gufo) engine with Mistral 5 Nano: Gufo
   model id `nemochonk-nano-95b-a7b-q4`, served model id
   `nemochonk-nano-95b-a7b`, route key `mistralai/mistral-nano-latest`. The
-  `shikanime/flash-auto` alias falls back to it after Muse Ember. 8
-  sessions of 262,144 tokens, 112Gi memory request. Gufo downloads the
-  weights on the first start. Metrics are `gufo_*` and `llamacpp:*` on port
-  8731; `/ready` answers 200 once the model can serve.
+  `shikanime/flash-auto` and `shikanime/pro-auto` aliases fall back to it
+  after Z.ai and Mistral. 8 sessions of 262,144 tokens, 112Gi memory
+  request. Gufo downloads the weights on the first start. Metrics are
+  `gufo_*` and `llamacpp:*` on port 8731; `/ready` answers 200 once the
+  model can serve.
 - **llama-cpp** (`apps/llama-cpp/`) — two replicas, embedding-only,
   serves `qwen/qwen3-embedding-4b` (Qwen3-Embedding-4B-Q6_K GGUF,
   2560 dims). The `model-prefetch` init container pulls the checkpoint
