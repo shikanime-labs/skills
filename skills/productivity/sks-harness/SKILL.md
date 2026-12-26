@@ -262,6 +262,7 @@ installing or repairing a harness catalog.
 | Pre-issue convergence | `sks-discussion` |
 | Issues and the gate ledger | `sks-issue`, `sks-issue-refine`, `sks-triage` |
 | Isolation for every unit | `sks-delegate` |
+| Interface design | `sks-design` |
 | Commits | `sks-commit` |
 | Review | `sks-review` |
 | PRs | `sks-pr`, `sks-pr-ready`, `sks-triage` |

@@ -235,16 +235,10 @@ in this repo — fill them in after install.
 
 ### Skill auto-load
 
-Each profile's `config.yaml` lists the skills it cannot work without
-under `skills.auto_load`, so every new session starts with them fully
-loaded in the system prompt. The catalog profiles carry:
-
-- `coder`: `sks-harness`, `sks-pr`, `sks-commit`
-- `reviewer`: `sks-harness`, `sks-review`
-- `designer`: `sks-harness`, `sks-design`
-
-The Home Manager module sets `sks-harness`, the catalog's entry point, for
-every agent it configures.
+Each profile's `config.yaml` and the Home Manager module list
+`sks-harness`, the catalog's entry point, under `skills.auto_load`, so every
+new session starts with it fully loaded in the system prompt. It routes to
+the other skills, which load when the work needs them.
 
 ## Development
 
