@@ -63,8 +63,5 @@ telemetry:
   shared_metrics:
     enabled: false
     send: false
-terminal:
-  backend: local
-  home_mode: real
 web:
   backend: nous

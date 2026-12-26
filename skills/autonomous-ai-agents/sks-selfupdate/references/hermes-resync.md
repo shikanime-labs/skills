@@ -93,6 +93,15 @@ nowhere is a gap, not a skip. Install it, then confirm with
 hermes profile install --yes --name <name> --force ~/skills/profiles/<name>
 ```
 
+In a container, the commands of a profile run with `~` at the profile's own
+`home`, which has no `gh` login and no clone. Link it to the main one after
+an install, once it is empty; `$HERMES_HOME` is the main home here:
+
+```bash
+rmdir "$HERMES_HOME/profiles/<name>/home"
+ln -s ../../home "$HERMES_HOME/profiles/<name>/home"
+```
+
 Verify per profile: `hermes profile show <name>` is the source-health
 check — it prints the recorded `Installed from:` path, so a dead source
 shows there first; `hermes profile info <name>` prints the refreshed
