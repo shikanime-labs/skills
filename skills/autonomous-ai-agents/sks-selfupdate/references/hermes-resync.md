@@ -21,26 +21,30 @@ Re-adding the tap (it may already exist) points it at the current repo.
 cp -r skills/<category>/<skill> ~/.hermes/skills/   # edit/ or workflow/
 ```
 
-Repeat per updated skill. Resolve the real home from `$HERMES_HOME` when a
-profile is active (`~/.hermes/profiles/<name>/skills/...`), never hardcode
-`~/.hermes`.
+Repeat per updated skill. Hermes's security scan blocks some catalog skills
+from the tap; `sks-review` and `sks-harness` stay blocked with `--force`.
+Copy those. Resolve the real home from `$HERMES_HOME` when a profile is
+active (`~/.hermes/profiles/<name>/skills/...`), never hardcode `~/.hermes`.
 
 ## Profiles
 
 The resync dispatches across every installed profile, not just the default
 agent. Refresh the distribution checkout first — fast-forward it to
 `origin/main` — then enumerate the profiles and update each one in place;
-do not reinstall an existing profile:
+do not reinstall an existing profile. The forced update replaces each
+installed `~/.hermes/profiles/<name>/config.yaml`, so first copy it to
+`config.yaml.bak` beside it, diff it against the catalog's
+`profiles/<name>/config.yaml` and report any key only the installed copy has:
 
 ```bash
 git -C <checkout> fetch origin main && git -C <checkout> merge --ff-only origin/main
 hermes profile list
-hermes profile update <name>   # once per installed profile
+hermes profile update <name> --yes --force-config   # once per profile
 ```
 
 `hermes profile update <name>` re-fetches the distribution from its
 recorded source (the local checkout), so a stale checkout replays stale
-content. The fast-forward is what makes the dispatch current. It
+content. The fast-forward is what makes the dispatch current.
 It overwrites the distribution-owned files (`SOUL.md`, `mcp.json`) and the
 skills and cron jobs the distribution ships. A skills directory the
 distribution ships is replaced as one unit on update: a skill you added in
@@ -48,10 +52,11 @@ its own directory stays, a file added inside a shipped skill's directory
 does not survive — keep hand-added skills in their own directories. User
 data (memories, sessions, auth, `.env`) is never touched.
 
-A profile's `config.yaml` is not distributed: the host's Nix
-configuration owns it (`hermesHomeFiles` in `machines`), so an install
-or update never creates or rewrites one and `--force-config` has no
-distribution copy to install.
+The distribution owns a profile's `config.yaml` too; Nix writes no profile
+files. A plain update keeps the installed copy, so pass `--force-config`,
+which replaces it with the one from the catalog. Settings that must last go
+through a reviewed change to `profiles/<name>/config.yaml`, never into the
+installed copy. The main agent's `config.yaml` stays with the host or the pod.
 
 When `--ff-only` refuses, read the checkout before touching a ref. A
 profile-distribution checkout can sit on a feature branch whose tip is
@@ -60,26 +65,29 @@ is empty) while its local `main` is a stale pre-squash mirror. A reset is
 not the resync's call. Repair with `git checkout --detach origin/main`:
 the working tree moves to the landed tip and every branch stays.
 
-Install profile distributions from a durable clone path (e.g.
-`~/work/skills-profiles`), never a scratch or `/tmp` dir a sweeper can
-remove — a dead source path leaves every profile installed from it
-unrefreshable.
+Install profile distributions from the durable clone at `~/skills`, never a
+scratch or `/tmp` dir a sweeper can remove. The profiles also read the
+catalog from it (`skills.external_dirs` is `~/skills/skills`), so clone it
+there first when it is missing. A dead source path leaves every profile
+installed from it unrefreshable.
 
 When the recorded source is dead — `hermes profile update` fails with
 `Cannot resolve distribution source` — repair by re-pointing the
 profile's `distribution.yaml` `source:` to the durable clone, then
 re-running `hermes profile update <name>`. Re-pointing preserves user
-data; a `--force` re-install is a fallback only, and it cannot supply
-a `config.yaml`: distributions ship none — the host's Nix configuration
-owns it. A source that is alive but stale (an old per-PR worktree
-checkout) replays that era's SOUL/cron without any error —
-`hermes profile show <name>` names it; re-point it the same way to the
-checkout that tracks `main`, then update.
+data; a `--force` re-install is a fallback only, because it drops keys that
+exist only in the installed `config.yaml`. A source that is alive but stale
+(an old per-PR worktree checkout) replays that era's SOUL/config/cron without
+any error — `hermes profile show <name>` names it; re-point it the same way
+to the checkout that tracks `main`, then update.
 
 A profile that exists in the catalog (`profiles/<name>/`) but is installed
-nowhere is a gap, not a skip: install it —
-`hermes profile install --name <name> --force profiles/<name>` — then
-confirm with `hermes profile info <name>`.
+nowhere is a gap, not a skip. Install it, then confirm with
+`hermes profile info <name>`:
+
+```bash
+hermes profile install --yes --name <name> --force ~/skills/profiles/<name>
+```
 
 Verify per profile: `hermes profile show <name>` is the source-health
 check — it prints the recorded `Installed from:` path, so a dead source
@@ -127,7 +135,7 @@ and confirming the new content landed.
   no-change run manufactures a false-positive deliverable — the resync
   report then cites a sync that changed nothing.
 - **Catalog-skill distribution profiles ship no skills.** A distribution
-  installed from `profiles/<name>/` refreshes only SOUL/cron on
+  installed from `profiles/<name>/` refreshes only SOUL/config/cron on
   update; catalog skills reach profile homes as flat manual copies under
   `skills/<name>/` (or `skills/<category>/<name>/`), which
   `hermes profile update` never touches — diff-first rsync them from the

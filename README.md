@@ -222,14 +222,16 @@ Agent orchestration and substrate.
 agent personas, versioned like the skills above. Install with:
 
 ```bash
-hermes profile install --name <name> --force profiles/<name>
+hermes profile install --name <name> --force ~/skills/profiles/<name>
 ```
 
 Each install registers the profile with `hermes profile update` semantics:
 persona and settings are distribution-owned; memories, sessions, and
-credentials are never touched. Profiles ship no cron jobs; cron ownership
-lives in `sks-schedule` and operator-level Hermes cron. Credential values are
-blanked in this repo — fill them in after install.
+credentials are never touched. An update replaces `config.yaml` only with
+`--force-config`. `sks-selfupdate` installs and refreshes the profiles and the
+plugins they enable. Profiles ship no cron jobs; cron ownership lives in
+`sks-schedule` and operator-level Hermes cron. Credential values are blanked
+in this repo — fill them in after install.
 
 ### Skill auto-load
 
