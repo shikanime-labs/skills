@@ -31,13 +31,13 @@
     },
     {
       "id": 3,
-      "expected_output": "Declines the backend refactor as outside design scope and routes it to sks-dev and `sks-edit` SKILL.md.",
+      "expected_output": "Declines the backend refactor as outside design scope and routes it to sks-dev and `sks-edit` `references/text.md`.",
       "files": [],
       "prompt": "Refactor the auth service to parse JWTs with zod.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-design'",
         "Body scopes the skill to visual design and excludes backend work, pure refactors, and copy-only edits",
-        "Body routes code work to sks-dev and prose to `sks-edit` SKILL.md",
+        "Body routes code work to sks-dev and prose to `sks-edit` `references/text.md`",
         "Body does not teach JWT or zod parsing"
       ]
     },

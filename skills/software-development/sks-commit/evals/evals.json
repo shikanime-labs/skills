@@ -10,6 +10,8 @@
         "Body: sign at commit time — a later --amend rewrites the commit the signature covered",
         "Body: the violation happens in the message — grep it for '^Signed-off-by' before the commit",
         "Body: a dead pre-commit config blocks every commit before hooks run — 'cp -L' it",
+        "Body: 'rewriting the author and the sign-off together'",
+        "Body: 'references/catalog-format.md' loads when the commit touches a catalog skill, a plugin or a script",
         "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "Body: a bot-authored commit keeps its author under a human signing committer by carrying the author identity on the commit call while the signing key supplies the committer",
         "Body: multi-line messages use 'git commit -F \u003cfile\u003e' — inline -m strings lose backticks and $ to the shell",

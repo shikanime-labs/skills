@@ -4,10 +4,13 @@ description: >-
   Use when working in a target org's repos or operating the agent harness
   (Hermes, Mistral Vibe, AutoClaw, dsh, or Claude Code): the ecosystem map,
   environment facts, and harness references.
-version: 0.8.0
+version: 0.8.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on: []
   hermes:
     tags:
       - environment
@@ -247,8 +250,8 @@ locate the skill that implements them:
   discovery, the CLI, settings, and hooks surface, and the session layout.
 
 The mapping table in `references/harness.md` names, per surface, the detail
-owner: `sks-task` carries the ledger and the board, `sks-task` the delegation
-mapping, `sks-schedule` the scheduler. Catalog resync on the Hermes side is
+owner: `sks-task` carries the ledger, the board and the delegation mapping,
+`sks-schedule` the scheduler. Catalog resync on the Hermes side is
 `sks-selfupdate`; the Vibe-side routes live in `references/vibe.md`.
 The install-and-repair discipline every route follows — inventory the
 state, dry-run preview, one confirmation, explicit apply, independent

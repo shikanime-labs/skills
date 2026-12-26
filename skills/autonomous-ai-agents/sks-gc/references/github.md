@@ -62,23 +62,23 @@ gh repo view --json defaultBranchRef
 ```
 
 In REST responses the field is `.default_branch` (snake_case);
-`.defaultBranch` is the GraphQL name and renders empty in `gh api` jq
-filters — an empty default makes every branch compare against "".
-`gh api repos/<r> --jq "{}"` renders `{}` — an EMPTY object, not the repo
-JSON — so a default_branch read through it is always None and every repo
-SCANERRs identically (2026-11-20 classify pass 1: 22/22 "no
-default_branch"). Drop `--jq` and parse the raw response in Python.
+`.defaultBranch` is the GraphQL name and renders empty in `gh api` jq filters
+— an empty default makes every branch compare against "".
+`gh api repos/<r> --jq "{}"` renders `{}` — an EMPTY object, not the repo JSON
+— so a default_branch read through it is always None and every repo SCANERRs
+identically with "no default_branch". Drop `--jq` and parse the raw response
+in Python.
 
 ## Read the head date per branch
 
 The branches LIST endpoint does NOT expose `commit.commit.committer.date` —
 `.[] | .commit.commit.committer.date` renders empty for every row, so a
-`pushed<7d` guard built on it silently never fires (2026-11-07 classify had
-0 pushed<7d hits; the 2026-11-08 apply re-check found 34/84 pending lines
-were actually <7d). Read the head date per-branch via the SINGLE-branch
-endpoint `repos/<org>/<repo>/branches/<name>` (the field exists there).
-Same trap as `.defaultBranch`: a field present on one endpoint may be
-absent on the sibling — never assume list and single responses match.
+`pushed<7d` guard built on it silently never fires: one classify pass had no
+hits, and the apply re-check found 34 of 84 pending lines under 7 days. Read
+the head date per-branch via the SINGLE-branch endpoint
+`repos/<org>/<repo>/branches/<name>` (the field exists there). Same trap as
+`.defaultBranch`: a field present on one endpoint may be absent on the sibling
+— never assume list and single responses match.
 
 Pre-parse `gh api` JSON defensively: a proxied/rate-limited response can be
 a bare JSON string, so `json.loads` succeeds and `[p["state"] for p in pl]`
@@ -128,8 +128,8 @@ git push <url> <sha>:refs/heads/<name>
 Renovate re-opens PRs on the same branch head — its branches carry the
 `renovate/*` prefix — and a pending `pr-merged#N` line often re-validates
 as BLOCKED open-pr#M: renovate pushed new commits and opened a fresh PR on
-the same branch after the old one merged (2026-11-07: 12/78 survivors were
-exactly this).
+the same branch after the old one merged. Keep the survivor line; it
+resolves when the new PR merges.
 
 ## Verification
 

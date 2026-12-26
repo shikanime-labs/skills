@@ -28,7 +28,8 @@ Per touched skill:
 1. **Frontmatter.** It parses with every required field (`name`,
    `description`, `version`, `author`, `license: Apache-2.0`,
    `platforms`, `metadata.hermes.tags`,
-   `metadata.hermes.related_skills`); `name` equals the directory;
+   `metadata.hermes.related_skills`, `metadata.catalog.role`,
+   `metadata.catalog.depends_on`); `name` equals the directory;
    `description` is imperative `Use when …`, at most
    200 characters, quoted when it contains a colon; every
    `related_skills` entry resolves to a skill in this repo. Done
@@ -109,6 +110,6 @@ touched file. The reviewer reports, never pushes the fix.
 - `sks-review` — the core pass that invokes this ledger at its
   step 1d.
 - `sks-edit` — anatomy and references-coherence owner.
-- `sks-edit` SKILL.md (prose topic) and `sks-edit`
-  `references/github-text.md` — instruction-text owners for prose and
-  GitHub surfaces.
+- `sks-edit` `references/text.md` (prose topic) and `sks-edit`
+  `references/github-text.md` — instruction-text owners for prose and GitHub
+  surfaces.

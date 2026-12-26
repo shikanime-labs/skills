@@ -15,13 +15,12 @@ keeps its `sks-*`/`cpn-*` name and org specifics stay in per-skill
 - `skills/devops/` — operates a running system: release cut, patch
   backport, milestone train, repo bootstrap, landing, maintenance
 - `skills/software-development/` — operates on code: the authoring family
-  (`sks-edit` and `sks-edit-<subject>`, shared base references in
-  `sks-edit-text/references/`), the local code loop (dev, review, commit,
-  branch surgery), and the GitHub code-review loop (issue, PR, comment,
-  discussion, triage and its notification sweep) — Hermes files its own
-  `github` skill here
-- `skills/security/` — the audit family: `sks-audit` umbrella plus the
-  `sks-audit-<surface>` skills
+  (`sks-edit`, one topic file per subject in its `references/`), the local
+  code loop (dev, review, commit, branch surgery), and the GitHub code-review
+  loop (issue, PR, comment, discussion, triage and its notification sweep) —
+  Hermes files its own `github` skill here
+- `skills/security/` — the audit family: `sks-audit`, one topic file per
+  surface in its `references/`
 - `skills/productivity/` — operates on information about work: planning,
   board loops, reporting, context, docs, gists
 - `skills/autonomous-ai-agents/` — agent orchestration and substrate
@@ -76,7 +75,7 @@ stale clones produce empty-diff PRs.
     (subfunction, named intermediate) instead; a comment only for facts
     unreachable from the repository (workaround trick, algorithm source,
     external service error quirk, non-obvious invariant), per
-    `skills/software-development/sks-edit-text/references/comment-policy.md`.
+    `skills/software-development/sks-edit/references/text.md`, Comment Policy.
 - Footers mandated by policy:
   - `Signed-off-by:` — required; commits must be signed (see Protect `main`).
   - `Change-Id:` — keep the originating change's id when amending.

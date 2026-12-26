@@ -4,10 +4,16 @@ description: >-
   Use when the operator asks for the morning brief or the day's opening state:
   collect overnight signals, classify, present the decision brief, route
   actions.
-version: 0.4.0
+version: 0.4.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on:
+      - sks-humanize
+      - sks-issue
+      - sks-tldr
   hermes:
     tags:
       - reporting
@@ -21,6 +27,7 @@ metadata:
       - sks-issue
       - sks-harness
       - sks-schedule
+      - sks-humanize
 platforms:
   - linux
   - macos
@@ -78,11 +85,12 @@ a status block with padding.
 ## Procedure
 
 1. Collect, read-only. Track the pass in the execution ledger: one entry per
-source, marked complete only when the source's count is read back, skipped when
-it does not apply — the ledger is the execution record. Read `sks-task` for the
-ledger toolset of the harness in use.
-Each source records its state — `full`, `partiel(cause)`, or
-`indisponible(cause)`. A failed source is a reported gap, never a silent drop.
+   source, marked complete only when the source's count is read back, skipped
+   when it does not apply — the ledger is the execution record. Read
+   `sks-task` for the ledger toolset of the harness in use.
+   Each source records its state — `full`, `partiel(cause)`, or
+   `indisponible(cause)`. A failed source is a reported gap, never a silent
+   drop.
 
    - Unread notifications: the paginated notification read (the query
      lives in `references/github.md`). Count per reason.

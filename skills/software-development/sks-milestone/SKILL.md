@@ -4,10 +4,16 @@ description: >-
   Use when provisioning, assigning or auditing GitHub milestones: milestone
   shape and title convention, release planes per org, drift audit, rename
   backfill.
-version: 0.5.0
+version: 0.5.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-bulk
+      - sks-task
+      - sks-triage
   hermes:
     tags:
       - github
@@ -19,6 +25,7 @@ metadata:
       - sks-plan
       - sks-bulk
       - sks-harness
+      - sks-task
 platforms:
   - linux
   - macos
@@ -143,8 +150,7 @@ scan).
 Units of a milestone that are in execution mirror onto board cards via
 `sks-plan` — the card references the issue, never restates it. Run the
 audit with the board read primitives alongside the GitHub
-state (read `sks-harness` for the board-read primitives): a
-card
+state (read `sks-task` for the board-read primitives): a card
 stuck `running` or `blocked` whose issue has moved — closed, retitled, or
 off the milestone — is drift between the board and GitHub; surface it in
 the audit report, do not silently re-file the card. No board in the

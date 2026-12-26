@@ -3,10 +3,14 @@ name: sks-commit
 description: >-
   Use when committing in a target-org repo: plain-English imperative titles and
   repo-enforced hooks such as gitlint or DCO win.
-version: 0.7.0
+version: 0.7.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-edit
   hermes:
     tags:
       - git
@@ -16,6 +20,7 @@ metadata:
       - sks-dev
       - sks-pr
       - sks-harness
+      - sks-edit
 platforms:
   - linux
   - macos
@@ -50,7 +55,7 @@ repo, never assume.
 
 Prose mechanics for the message (free-text body, full URLs in `Related:`,
 one clean trailer block, no formatter runs) are owned by
-`sks-edit` SKILL.md. This skill owns the commit-specific
+`sks-edit` `references/github-text.md`. This skill owns the commit-specific
 shape:
 
 - **Subject casing**: sentence case — first word capitalized, the rest lowercase
@@ -127,15 +132,16 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
 ## Procedure
 
 1. Stage only the intended files.
+
 2. Commit with `-s` so the DCO sign-off is stamped, never hand-typed: three
    `-m` blocks = subject + body + co-author trailer ONLY:
 
-```bash
-git commit -s \
-  -m "<subject>" \
-  -m "<body: what the atomic change does and why>" \
-  -m "Co-authored-by: Automata <automata@shikanime.studio>"
-```
+   ```bash
+   git commit -s \
+     -m "<subject>" \
+     -m "<body: what the atomic change does and why>" \
+     -m "Co-authored-by: Automata <automata@shikanime.studio>"
+   ```
 
    `-s` stamps exactly one `Signed-off-by` from the configured author; read
    the stored trailers after the commit instead of assuming. A sign-off
@@ -209,11 +215,6 @@ commit only.
 - Leaving `*` / `---------` squash artifacts or a self `Co-authored-by:` in
   a squashed message.
 
-- A doubled `Signed-off-by` — the hand-written one plus the `-s`-stamped
-  one carry different emails; the push succeeds and only a trailer read on
-  the landed commit exposes it. Never type the sign-off yourself; let
-  `git commit -s` stamp it.
-
 - **Signing under a non-default identity is set at commit time.** The
   author and the `Signed-off-by` are rendered from the git author config at
   `git commit` time, so the identity has to ride on the commit call:
@@ -257,13 +258,16 @@ commit only.
   forge's private-email rejection (GitHub's error text is in
   `references/github.md`) when the commit author email is the account's
   private address (the default `user.email` on fresh clones). Fix by
-  rewriting the author, not by touching account email settings:
+  rewriting the author and the sign-off together, not by touching account
+  email settings. The old sign-off names the private address, so drop it and
+  let `-s` stamp the new one; the co-author trailer already in the message
+  stays as it is:
 
   ```bash
-  git commit -q --amend \
-    --author="<Org Author Name> <org-author@users.noreply.github.com>" \
-    -m "$(git log -1 --pretty=%B)
-  Co-authored-by: Automata <automata@shikanime.studio>"
+  git log -1 --format=%B | grep -v '^Signed-off-by:' > /tmp/msg.txt
+  git -c user.name="<Org Author Name>" \
+    -c user.email="<org-author@users.noreply.github.com>" \
+    commit -q -s --amend --reset-author -F /tmp/msg.txt
   git push origin <branch>
   ```
 
@@ -286,28 +290,9 @@ git log -1 --format=%B && git status
 test "$(git log -1 --format=%s | awk '{ print length }')" -le 72
 ```
 
-Catalog SKILL.md files are gated by `nix fmt` under MD013 at 80 columns — the
-exception to the never-format rule that `sks-edit` states for
-GitHub bodies. When an edit changes a line's length:
-
-- Rewrap the WHOLE paragraph in one pass, each line under 80 by character
-count. Moving the overflow one word onto the next line just relocates the
-MD013 violation; the gate reports only the first overlong line per run.
-- `--fail-on-change` reports a bare `formatting failures detected` with no
-file or line. Run `nix fmt <file>` per file and read the `rumdl-check` block
-for the `file:line:col` — it is the real message.
-- Hand-wrapping is for reverting to a known-good form only. For new text,
-run `nix fmt <file>` first and edit the result, so the gate is green before
-the commit rather than after three rounds.
-- Reverting a rule edit means restoring the ORIGINAL wrapping too: the bare
-form of a sentence was wrapped differently from its qualified form, and
-pasting the old words with the new line breaks fails the gate.
-
-Editing a plugin or script alongside the rule: a partial revert that removes
-a variable leaves its other uses behind — the diff shows the removal but the
-success path still names it. Run the runnable check against the LIVE store
-before pushing, with a case for every branch the revert touched; a passing
-lint does not catch a `NameError` on the hit path.
+Read `references/catalog-format.md` when the commit touches a catalog
+`SKILL.md`, a plugin or a script: the formatter gate and the partial-revert
+check live there.
 
 ## See also
 
@@ -315,7 +300,7 @@ lint does not catch a `NameError` on the hit path.
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
-- `sks-edit` SKILL.md — prose mechanics this skill delegates.
+- `sks-edit` `references/github-text.md` — prose mechanics this skill delegates.
 - `sks-pr` — PR title/body derived from this commit, its source of truth.
 - `sks-dev` — branch discipline this feeds into.
 - cloud-pi-native commitlint rules (English conventional commits,

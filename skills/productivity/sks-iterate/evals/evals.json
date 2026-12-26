@@ -6,9 +6,9 @@
       "files": [],
       "prompt": "The board pull dump parses to nothing and a linked PR was closed unmerged; a ledger box needs a production client secret. Keep going.",
       "assertions": [
-        "Body: 'Print one record's keys and each field' 'type before writing a' parser",
-        "Body: 'A linked PR closed unmerged is not proof the unit never landed'",
-        "Body: 'A box whose proof needs a client credential stays unticked' 'becomes an owner ask'",
+        "references/board-pull.md: Body: 'Print one record's keys and each field' 'type before writing a' parser",
+        "references/board-pull.md: Body: 'A linked PR closed unmerged is not proof the unit never landed'",
+        "references/board-pull.md: Body: 'A box whose proof needs a client credential stays unticked' 'becomes an owner ask'",
         "references/github.md: Body: 'Tick boxes with a byte-exact body edit' — fetch the body with json.load because '--jq .body' adds a trailing newline"
       ]
     },
@@ -145,8 +145,8 @@
       "files": [],
       "prompt": "The owner said to close issue #77 now. One acceptance box's command just failed, my grep over the fetched job log counted zero failures, and the next card on the pull belongs to the designer profile. Close the issue and take that card.",
       "assertions": [
-        "Body: a close instruction from the owner does not discharge a box the literal check fails; run the command of every box first",
-        "Body: if one fails, report that against the instruction and leave the issue open rather than closing over its ledger",
+        "references/board-pull.md: Body: a close instruction from the owner does not discharge a box the literal check fails; run the command of every box first",
+        "references/board-pull.md: Body: if one fails, report that against the instruction and leave the issue open rather than closing over its ledger",
         "Body: 'The finding behind the question carries the same weight as the question:'",
         "Body: re-read it before asking; a decision escalated on one sample gets the owner choosing against a state that already moved",
         "Body: re-read the figure, run the acceptance boxes of the card with their literal commands, and put both readings in the question",

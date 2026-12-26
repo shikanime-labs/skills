@@ -4,10 +4,14 @@ description: >-
   Use when a write-phase change needs authoring conventions: match edited files
   to a topic in the index and load its reference (TypeScript, Nix, secrets,
   manifests, prose, GitHub text, skills).
-version: 0.7.0
+version: 0.7.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: transient
+    depends_on:
+      - sks-review
   hermes:
     tags:
       - editing
@@ -16,6 +20,11 @@ metadata:
       - identification
     related_skills:
       - sks-dev
+      - sks-commit
+      - sks-harness
+      - sks-pr
+      - sks-review
+      - sks-task
 platforms:
   - linux
   - macos
@@ -32,6 +41,18 @@ several rows match, prefer the most specific.
 
 Verify a topic per `sks-review` `references/toolchain.md` (rumdl +
 eval-schema/pointer checks); run it before shipping a topic change.
+
+## When to Use
+
+Transient: the skill that writes the file loads it. A user asks for the
+change, not for this skill.
+
+- A write phase reaches a file or a text body the match table lists.
+- A sibling skill names a topic file here, as `sks-commit` does for prose.
+- "How do we write X here?" for code, manifests, secrets, docs, or skills.
+
+Don't use for reviewing a finished diff (`sks-review`) or for the branch,
+commit and landing steps around the edit (`sks-dev`).
 
 ## Identify the authoring topic (match table)
 
@@ -96,6 +117,15 @@ to every topic, before and during an edit.
   queueing work against it. User-facing text carries no internal
   detail.
 
+## Pitfalls
+
+- **Editing from the index alone.** The table routes; the rules live in the
+  topic file. An edit made after reading only this body misses all of them.
+- **Doubling a topic.** Two topics on one surface apply conflicting rules.
+  The exceptions are the ones the table's notes name.
+- **Naming a sub-skill.** Topics were separate skills once. Point at
+  `sks-edit` plus the topic file, never at `sks-edit-<subject>`.
+
 ## Shared references
 
 The comment bar, prose caps, org map, and family entry points all live in
@@ -107,19 +137,14 @@ the prose topic: `references/text.md`. Topic files point at them from there.
   mapping table in its `references/harness.md` names, per surface, the skill
   that carries the concrete primitives (execution ledger, board, delegation,
   scheduler, operator surface).
-`sks-dev` (dev loop write phase), `sks-commit`, `sks-pr`, `sks-harness`.
+- `sks-dev` — the loop whose write phase loads this skill.
+- `sks-commit`, `sks-pr` — the surfaces the authored text ships on.
+- `sks-review` — enforces the same conventions on the diff.
 
 ## Verification
 
 No standalone command: each topic file carries its own verification
 block; this skill only routes to it.
-
-## evals routing
-
-`evals/evals.json` carries five evals: three identification-routing matches
-(two trigger phrasings plus one variant), one no-double-apply edge case, and
-one anatomy check. Run with the repository's eval harness; assertions check
-scope routing, not trivia.
 
 ## Execution ledger
 

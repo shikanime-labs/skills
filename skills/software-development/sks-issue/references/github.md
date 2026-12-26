@@ -64,10 +64,10 @@ gh issue comment <N> --repo <org>/<repo> --body-file <file>
 
 Query the repo before writing the body and use whatever template GitHub
 presents: `.github/ISSUE_TEMPLATE/`, `.github/ISSUE_TEMPLATE.md`, or a bare
-`ISSUE_TEMPLATE*` at the repo root, then the org `.github` repo when the
-repo ships none (probe and fetch owned by `sks-edit` SKILL.md). Typed forms
-(`.yml`) render each field label as a heading. Cross-check the form's
-`labels:` against `gh label list` before flagging or passing a label.
+`ISSUE_TEMPLATE*` at the repo root, then the org `.github` repo when the repo
+ships none (probe and fetch owned by `sks-edit` `references/github-text.md`).
+Typed forms (`.yml`) render each field label as a heading. Cross-check the
+form's `labels:` against `gh label list` before flagging or passing a label.
 `blank_issues_enabled: false`: never bypass a form with a blank body;
 questions route to Discussions, not issues.
 

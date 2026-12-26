@@ -4,10 +4,17 @@ description: >-
   Use when the user asks to learn, absorb, or turn a source — a doc URL, a code
   directory, a book, a spec, pasted notes — into a reusable skill: one tight
   body or a knowledge-base layout.
-version: 0.1.0
+version: 0.1.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on:
+      - sks-curate
+      - sks-delegate
+      - sks-dev
+      - sks-edit
   hermes:
     tags:
       - skill-authoring
@@ -19,6 +26,8 @@ metadata:
       - sks-evolve
       - sks-gist
       - sks-harness
+      - sks-delegate
+      - sks-dev
 platforms:
   - linux
   - macos

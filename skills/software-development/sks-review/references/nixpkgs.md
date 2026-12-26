@@ -18,9 +18,9 @@ Don't use for org-repo PRs — `sks-review` owns the core pass there.
 
 ## Procedure
 
-1. Load `references/nixpkgs.md` and follow its Procedure and
-   Pitfalls sections. Done when every changed package is built and
-   an added test hook has actually run.
+1. Follow the Procedure and Pitfalls sections of the deep dive below. Done
+   when every changed package is built and an added test hook has actually
+   run.
 2. Apply the `sks-review` invariants: severity labels, the flag
    discipline, and reports only. Done when the verdict names the
    build evidence (`built`/`failed` counts, exact PR number).
@@ -28,7 +28,7 @@ Don't use for org-repo PRs — `sks-review` owns the core pass there.
 ## Pitfalls
 
 - A test that did not run is often a missing hook, not a missing
-  test. The full pitfall list lives in `references/nixpkgs.md`.
+  test. The full pitfall list is in the deep dive below.
 
 ## Verification
 

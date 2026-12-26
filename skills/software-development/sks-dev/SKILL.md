@@ -4,10 +4,30 @@ description: >-
   Use when running the local dev loop in a target org's repos: branching in a
   fresh git worktree, push-to-origin, branch tracking, and landing via a
   plain PR merge or direct push.
-version: 0.15.0
+version: 0.15.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-comment
+      - sks-commit
+      - sks-delegate
+      - sks-discussion
+      - sks-edit
+      - sks-gc
+      - sks-issue
+      - sks-issue-refine
+      - sks-land
+      - sks-plan
+      - sks-pr
+      - sks-pr-ready
+      - sks-project
+      - sks-review
+      - sks-swarm
+      - sks-task
+      - sks-triage
   hermes:
     tags:
       - git
@@ -24,6 +44,15 @@ metadata:
       - sks-land
       - sks-converge
       - sks-harness
+      - sks-comment
+      - sks-discussion
+      - sks-edit
+      - sks-gc
+      - sks-issue
+      - sks-issue-refine
+      - sks-pr-ready
+      - sks-project
+      - sks-triage
 platforms:
   - linux
   - macos
@@ -39,7 +68,7 @@ probes) live in `sks-harness` and its org references — read it when
 operating in any target-org repo. Cloud-pi-native console repo facts live in
 `references/cloud-pi-native.md` — read it when working in the
 cloud-pi-native/console repository. Deep recovery recipes live in
-`references/` behind the load conditions in "Pitfall index".
+`references/` behind the load conditions in "Pitfalls".
 
 ## Plan lookup
 
@@ -373,7 +402,9 @@ Append a SHORT note (1–2 lines) when a change/convention/quirk would alter
 future agent behavior: enforced hooks, branch protection, push policy,
 mid-task quirks. Skip per-task detail.
 
-## Pitfall index (load on demand)
+## Pitfalls
+
+Pitfall index, loaded on demand:
 
 Deep recipes live in `references/`; read the file when its condition fires:
 

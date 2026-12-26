@@ -4,10 +4,15 @@ description: >-
   Use when updating, improving, compressing, or token-optimizing a skill or
   profile in a skills catalog: rework the body, tighten it, refresh evals, and
   keep it loadable.
-version: 0.5.3
+version: 0.5.4
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-project
+      - sks-review
   hermes:
     tags:
       - skill-maintenance
@@ -19,6 +24,7 @@ metadata:
       - sks-dev
       - sks-review
       - sks-harness
+      - sks-project
 platforms:
   - linux
   - macos
@@ -43,8 +49,8 @@ job is to make that procedure sharper and cheaper to load.
 - "Curate the catalog before shipping the next batch of skills."
 - A review found the skill wordy, redundant, or drifting from the procedure.
 
-Don't use for authoring a brand-new skill (`sks-edit` SKILL.md);
-curation starts from an existing `SKILL.md`.
+Don't use for authoring a brand-new skill (`sks-edit`
+`references/skill.md`); curation starts from an existing `SKILL.md`.
 
 ## How a skill earns its keep
 
@@ -66,48 +72,56 @@ place. Four properties decide whether a body is worth its weight:
 ## Curation procedure
 
 1. Scope. Confirm the target skill exists and read its current `SKILL.md`,
-`evals/evals.json`, `.skillignore`, and any `references/`. Record a baseline:
-`wc -l SKILL.md`, a token estimate, and the evals assertion list. You cannot
-judge compression without a number to beat. Whole-catalog shortcut:
-`scripts/catalog-audit.py <repo-root>` prints the per-skill JSON audit
-(frontmatter fields, name↔directory match, Use-when trigger, tracker line,
-dangling references, eval-manifest parse); cross-skill pointers surface as notes
-and quoted progressive-disclosure examples can still flag as missing — classify
-against sibling skill directories before acting on a flag. Audit for the tracker
-line — the body must carry the execution-ledger line with the catalog semantics:
-one entry per procedure unit, complete only when the unit's done condition has
-passed and been read back, skipped with a reason when it does not apply.
-Position is free — placement follows the body's own flow. A procedural skill
-without the line fails the audit; the fix is to add it in the catalog-standard
-wording (the harness toolset behind the line is carried by `sks-task`, whose
-reference for the harness in use loads). 2. Decide the operation. From the
-baseline and the trigger, pick one: - Improve — the procedure is right but
-guidance is thin: add pitfalls, exact commands, a template, a checklist. Expect
-the body to grow, then re-compress the rest to hold the budget. - Compress — the
-body is over budget, wordy, or padded with what the agent already knows: cut
-prose, merge duplicate phases, prefer tables and lists over sentences, delete
-content that repeats `related_skills`. - Update — the workflow it describes
-changed: revise commands, gates, and pitfalls; reconcile the `## When to Use`
-triggers. Curation measures the catalog, not vibes: a skill whose body
-duplicates a sibling's rule is folded into its owner (translation surface
-shrink). The audit reports the count of dominant paradigms per family as a
-number, and the pass targets bringing that number down or holding it flat —
-never up without justification. Track the pass in the execution ledger: one
-entry per step of the curation procedure, marked complete only when the step's
-done condition holds and its output is verified, and marked skipped when the
-step does not apply — the ledger is the execution record; status prose only
-reports outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+   `evals/evals.json`, `.skillignore`, and any `references/`. Record a
+   baseline: `wc -l SKILL.md`, a token estimate, and the evals assertion
+   list. You cannot judge compression without a number to beat.
+   - Whole-catalog shortcut: `scripts/catalog-audit.py <repo-root>` prints the
+     per-skill JSON audit: frontmatter fields, name and directory match,
+     Use-when trigger, tracker line, dangling references, eval-manifest parse,
+     description drift against the published manifests, lists a formatter
+     flattened into prose, references that tell the reader to load the file
+     they are already in, and roles that contradict the dependency graph.
+     Cross-skill pointers and skill names the catalog does not hold surface as
+     notes; quoted progressive-disclosure examples can still flag as missing.
+     Classify against sibling skill directories before acting on a flag.
+   - Tracker line: the body must carry the execution-ledger line with the
+     catalog semantics: one entry per procedure unit, complete only when the
+     unit's done condition has passed and been read back, skipped with a
+     reason when it does not apply. Position is free. A procedural skill
+     without the line fails the audit; add it in the catalog-standard
+     wording (`sks-task` carries the harness toolset behind the line).
 
-A catalog-wide stocktake adds two operations to the per-skill ones: Retire
-(low quality, stale, or cost-asymmetric) and Merge (substantial overlap with
-another skill — name the target and what to integrate). Every verdict carries
-a self-contained reason citing its evidence: "Superseded" or "Too long"
-states nothing a reviewer can act on. Scope the pass by what changed — when
-prior results exist, re-evaluate only the skills whose files changed since;
-otherwise take the full inventory. Missing usage data is unmeasured, never
-evidence for retiring a skill.
+2. Decide the operation. From the baseline and the trigger, pick one:
+   - Improve — the procedure is right but guidance is thin: add pitfalls,
+     exact commands, a template, a checklist. Expect the body to grow, then
+     re-compress the rest to hold the budget.
+   - Compress — the body is over budget, wordy, or padded with what the
+     agent already knows: cut prose, merge duplicate phases, prefer tables
+     and lists over sentences, delete content that repeats `related_skills`.
+   - Update — the workflow it describes changed: revise commands, gates, and
+     pitfalls; reconcile the `## When to Use` triggers.
 
-2. Apply the distillation pass. Classify each edit by axis: invariant
+   Curation measures the catalog, not vibes: a skill whose body duplicates a
+   sibling's rule is folded into its owner (translation surface shrink). The
+   audit reports the count of dominant paradigms per family as a number, and
+   the pass targets bringing that number down or holding it flat — never up
+   without justification.
+
+   Reconcile `role` and `depends_on` with the reworked body: a step that now
+   loads another skill adds a dependency, and a removed step drops one. When
+   either changes, regenerate the table in `docs/agent-workflow.md` with
+   `scripts/catalog-audit.py --roles <repo-root>` and the README role column.
+
+   A catalog-wide stocktake adds two operations to the per-skill ones: Retire
+   (low quality, stale, or cost-asymmetric) and Merge (substantial overlap with
+   another skill — name the target and what to integrate). Every verdict carries
+   a self-contained reason citing its evidence: "Superseded" or "Too long"
+   states nothing a reviewer can act on. Scope the pass by what changed — when
+   prior results exist, re-evaluate only the skills whose files changed since;
+   otherwise take the full inventory. Missing usage data is unmeasured, never
+   evidence for retiring a skill.
+
+3. Apply the distillation pass. Classify each edit by axis: invariant
    edits fix cross-domain agentic deficiencies (planning, tool use, context
    management, delegation); domain edits carry the knowledge, procedures,
    and constraints of the skill's own domain. Rework the body against the four
@@ -115,9 +129,12 @@ evidence for retiring a skill.
    progressive disclosure: keep `SKILL.md` under ~500 lines / ~5,000
    tokens and push
    reference detail into `references/` with an explicit load condition ("read
-   `references/api-errors.md` when the API returns a non-200"), never a generic
-   "see references/".
-3. Refresh `evals/evals.json`. Write the new assertions FIRST, derived
+   `references/<topic>.md` when the API returns a non-200"), never a generic
+   "see references/". A block moved between files takes its pointers with it:
+   a reference folded into another file must not keep telling the reader to
+   load that same file.
+
+4. Refresh `evals/evals.json`. Write the new assertions FIRST, derived
    from the old body plus the intended delta — never after reading the
    reworked body (self-authored exams grade themselves as passing); then
    make them self-consistent with the final body. Re-run the assertions
@@ -155,7 +172,8 @@ evidence for retiring a skill.
    A discriminative assertion proves the text is new, not true: a command
    the curator distilled is a probeable claim — check each one against the
    binary (`<cmd> --help`, a dry-run) before it ships.
-4. Validate. JSON-parse both manifests touched, run the evals assertions,
+
+5. Validate. JSON-parse both manifests touched, run the evals assertions,
    and wrap markdown at 80 columns (MD013). Prefer `nix develop -c nix fmt`
    (full formatter set); a bare `nix fmt` outside the devenv skips
    rumdl-check. **Also run `rumdl` directly** over every file you touched,
@@ -167,9 +185,16 @@ evidence for retiring a skill.
    `Use when …` under 200 characters. Attribute a formatter's "N changed"
    count against `git status` — treefmt re-touches an already-formatted
    tree, so the committed diff, not that counter, is the proof.
-5. Report the delta. State lines and tokens before/after, what you cut or
+
+6. Report the delta. State lines and tokens before/after, what you cut or
    added, and whether the evals changed. "Compressed" is a claim — prove it
    with the numbers.
+
+Track the pass in the execution ledger: one entry per step of the curation
+procedure, marked complete only when the step's done condition holds and its
+output is verified, and marked skipped when the step does not apply — the
+ledger is the execution record; status prose only reports outcomes. Read
+`sks-task` for the ledger toolset of the harness in use.
 
 ## Compression checklist
 
@@ -211,8 +236,10 @@ naming the ceiling and the upgrade path.
 - **Eval JSON round-trips widen the diff.** Loading and dumping
   `evals/evals.json` unescapes `\u003c` and rewrites assertions you never
   touched. Insert new assertions by raw string replacement after an anchor
-  line, then JSON-parse the result to verify. A multi-edit anchor script
-  must be idempotent (skip an edit whose `old` is gone and `new` present)
+  line, then JSON-parse the result to verify. Start a multi-edit shell script
+  with `set -e` and anchor each insert on one physical line the formatter
+  cannot rewrap, asserting exactly one match. The script
+  must also be idempotent (skip an edit whose `old` is gone and `new` present)
   and ordered: an earlier rename rewrites the very lines a later anchor
   quotes verbatim, so anchors either target post-rename text or the script
   stops mid-run with half the edits applied.
@@ -251,23 +278,8 @@ naming the ceiling and the upgrade path.
   `sks-selfupdate/references/hermes-resync.md`). Consolidate by CONTENT, not
   by line: parse the mirror-only hunks into rules (bullets, paragraphs,
   frontmatter version), assert each lands (`'phrase' in body` per rule —
-  line-level diffs stay nonzero after a reflow), and reconcile the version
-- **Lessons land as catalog edits, never as mirror edits.** A session
-  that learns a durable rule records it in a dedicated worktree on
-  a branch and ships it as its own small PR through this curation
-  flow. The live mirror at `~/.hermes/skills` is a consumer checkout
-  that only tracks catalog `main`; in-place edits there leave the
-  mirror dirty, are dropped by the next resync, and strand the lesson
-  outside review. The mirror check has three steps. First, scope:
-  `git status --porcelain` needs a Git checkout — the manual install
-  route copies directories into `~/.hermes/skills` without one, and
-  there the check is skipped rather than run. Second, committed
-  lessons: an empty status does not prove clean — a lesson committed
-  in place leaves the tree dirty against the catalog tip, so diff the
-  mirror tree against `main` too. Third, classify: a non-empty result
-  can hold sibling-session work that is not a lesson — port only the
-  hunks that read as durable rules, through a worktree and a PR.
-  bump (take the mirror's higher version, never downgrade). Classify
+  line-level diffs stay nonzero after a reflow), and reconcile the version bump
+  (take the mirror's higher version, never downgrade). Classify
   before merging: `diff -rq` per skill dir narrows the dirty set; when
   every repo-side-only line is old wording the mirror already corrected
   (the mirror file is a strict superset), copy the mirror file wholesale
@@ -279,6 +291,22 @@ naming the ceiling and the upgrade path.
   code spans and MD064 space runs the mirror tolerated; an inline code
   span carrying leading spaces cannot be escaped reliably — move it into
   a fenced code block.
+- **Lessons land as catalog edits, never as mirror edits.** A session
+  that learns a durable rule records it in a dedicated worktree on
+  a branch and ships it as its own small PR through this curation
+  flow. The live mirror at `~/.hermes/skills` is a consumer checkout
+  that only tracks catalog `main`; in-place edits there leave the
+  mirror dirty, are dropped by the next resync, and strand the lesson
+  outside review. The mirror check has three steps. First, scope:
+  `git status --porcelain` in the mirror must stay empty between resyncs,
+  but it needs a Git checkout — the manual install
+  route copies directories into `~/.hermes/skills` without one, and
+  there the check is skipped rather than run. Second, committed
+  lessons: an empty status does not prove clean — a lesson committed
+  in place leaves the tree dirty against the catalog tip, so diff the
+  mirror tree against `main` too. Third, classify: a non-empty result
+  can hold sibling-session work that is not a lesson — port only the
+  hunks that read as durable rules, through a worktree and a PR.
 - **Bulk-append passes must assert per rule, not per run.** When consolidating
   mirror-only bullets into a section, extract each bullet from the mirror,
   verify it is absent before inserting and present after (`count >= 1` per
@@ -339,8 +367,8 @@ probing whether a skill or rule is followed.
   when curating a skill that other skills point at.
 - `sks-selfupdate` — orchestrates curation, then the dev workflow, then
   local resync.
-- `sks-edit` SKILL.md — authoring a new skill
-(curation starts from an existing one).
+- `sks-edit` `references/skill.md` — authoring a new skill (curation starts
+  from an existing one).
 - `sks-dev` — the loop curation changes ship through.
 - `sks-review` — review lens that often flags skills worth curating.
 

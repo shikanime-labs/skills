@@ -4,10 +4,15 @@ description: >-
   Use when reclaiming resources leaked by agent workflows: dangling git
   branches, skill-created worktrees, leftover working-copy dirs, stale merged
   branches, and branch-cleanup cron on automata.
-version: 0.7.0
+version: 0.7.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-autopilot
+      - sks-sweep
   hermes:
     tags:
       - git
@@ -21,6 +26,8 @@ metadata:
       - sks-dev
       - sks-land
       - sks-harness
+      - sks-autopilot
+      - sks-sweep
 platforms:
   - linux
   - macos
@@ -58,7 +65,7 @@ policy gates post-merge-or-close reclamation.
   redundant, stale, or orphaned: see `## Config surface` below.
 - A Longhorn disk reports DiskPressure, or the runtime host needs a disk
   sweep — not this skill: see
-  `sks-audit references/host-health.md` for the
+  `sks-audit` `references/host-health.md` for the
   disk-cleanup remediation (it never touches git or worktree state).
 
 ## Hard rules
@@ -210,58 +217,25 @@ table and scan commands are in `references/config-surface.md`.
 - The canonical checkout (bare repo name, no dot/`-fix`) is never a candidate;
   don't fold the trunk working copy into GC (paths per
   `references/shikanime.md`).
-- **Remote-branch staleness is per-repo.** The default branch name varies
-  (`main`, `master`, `trunk`); read it per repo
-  instead of assuming — comparing against a hardcoded name marks everything
-  stale on the wrong base. The read, its field names and the empty-object
-  filter trap are in `references/github.md`; an empty default makes every
-  branch compare against "".
-- **Pre-parse API JSON defensively**: a proxied/rate-limited response can
-  be a bare JSON string, so `json.loads` succeeds and a list comprehension
-  over it dies with `string indices must be integers`. Guard with
-  `isinstance(v, list)` after loads, not just JSONDecodeError.
-- **The branch list does not expose the head commit date** — a `pushed<7d`
-  guard built on the list silently never fires (2026-11-07 classify had 0
-  pushed<7d hits; the 2026-11-08 apply re-check found 34/84 pending lines
-  were actually <7d). Read the head date per-branch via the single-branch
-  read (both endpoints in `references/github.md`). Same trap as the
-  default-branch field: a field present on one endpoint may be absent on
-  the sibling — never assume list and single responses match.
-- **An empty-object jq filter renders `{}` — an EMPTY object, not the repo
-  JSON** — a default-branch read through it is always None and every repo
-  SCANERRs identically (2026-11-20 classify pass 1: 22/22 "no
-  default_branch"). Drop the filter and parse the raw response in Python
-  (the exact form is in `references/github.md`).
-- The GitHub compare API caps at 250 commits per side; a very long-lived
-  branch reports `ahead` even when fully merged — cross-check with the
-  branch's merged-PR state before deleting (query in
-  `references/github.md`). The PR listing defaults to 30 results: a repo
-  with >30 closed PRs silently returns nothing for older heads, making
-  merged branches look like no-PR KEEP. Always raise it to 1000.
-- **Resolve a head's full PR history, not only its own PR.** The head's
-  own PRs and the PRs stacked on it **as base** are two different reads
-  (both in `references/github.md`). Deleting a base branch auto-closes
-  every open PR targeting it — a closed head PR does not make the branch
-  dead.
-- REST branch deletes return 404 for a `maintain`-level actor on a
-  non-admined repo — the 404 is a permission mask, not absence; the repo
-  reports `push: true`, and the raw protocol accepts the same delete after
-  a clone. Recipe, read-back and restore: `references/github.md`.
+- **Remote reads lie by omission.** Before classifying a remote branch, read
+  `references/github.md`. It covers the per-repo default branch (an empty
+  default compares everything against ""), the head date the branch list does
+  not carry (so a recent-push guard never fires), the 250-commit compare cap,
+  the 30-result PR listing, error bodies that parse as JSON, and the 404 that
+  masks a missing permission.
+- **Resolve a head's full PR history, not only its own PR.** Deleting a base
+  branch auto-closes every open PR stacked on it; a closed head PR does not
+  make the branch dead (both reads: `references/github.md`).
 - **`cloud-pi-native` is pull-only** for the agent identity — the
   remote-branch sweep is stranded there: report, never retry per-repo;
   archived repos are out of scope. Access and scope facts:
   `references/shikanime.md`.
-- **Auto-delete-on-merge is NOT universal.** It varies per repo: one run
-  found 18/18 merged heads already gone, the next found 66/78 still present
-  (`machines`, `manifests`, `hakurei`, `websites` all retain merged-PR
-  branches). Expect a mix; `ALREADY-GONE` is success, not failure — still
-  re-validate each line's PR state before trusting it.
+- **Auto-delete-on-merge is NOT universal.** It varies per repo, so expect a
+  mix: `ALREADY-GONE` is success, not failure. Still re-validate each line's
+  PR state before trusting it.
 - **A dependency bot re-opens PRs on the same branch head.** A pending
-  `pr-merged#N` line on a bot-managed branch often re-validates as
-  BLOCKED open-pr#M — the bot pushed new commits and opened a fresh PR on
-  the same branch after the old one merged (2026-11-07: 12/78 survivors
-  were exactly this). Keep the survivor line; it resolves when the new PR
-  merges (the bot and its branch prefix: `references/github.md`).
+  `pr-merged#N` line that re-validates as BLOCKED open-pr#M is kept, not
+  forced; it resolves when the new PR merges (`references/github.md`).
 - **Classification precedents (org sweep).** No-PR + diverged branches ⇒
   KEEP (unmerged work), NOT the noPR>7d delete rule — `push-*`,
   `sapling-pr-archive-*`, `refactor/*` with no PR and no ancestry

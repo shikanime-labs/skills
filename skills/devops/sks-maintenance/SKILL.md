@@ -4,10 +4,24 @@ description: >-
   Use when maintaining the org's repos, fleet, and runtimes: renovate and
   language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR → land
   → post-merge validation loop.
-version: 0.3.0
+version: 0.3.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on:
+      - sks-commit
+      - sks-delegate
+      - sks-edit
+      - sks-issue
+      - sks-issue-refine
+      - sks-land
+      - sks-plan
+      - sks-pr
+      - sks-project
+      - sks-review
+      - sks-triage
   hermes:
     tags:
       - maintenance
@@ -24,6 +38,12 @@ metadata:
       - sks-project
       - sks-audit
       - sks-harness
+      - sks-commit
+      - sks-delegate
+      - sks-edit
+      - sks-issue-refine
+      - sks-review
+      - sks-triage
 platforms:
   - linux
   - macos

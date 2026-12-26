@@ -4,10 +4,13 @@ description: >-
   Use when a verified command, script, config, or output would be retyped or
   re-derived later — publish it as a gist for DRY reuse and link it from the
   artifact that motivated it.
-version: 0.2.0
+version: 0.2.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on: []
   hermes:
     tags:
       - gist
@@ -31,8 +34,8 @@ platforms:
 Turn a verified artifact (command sequence, script, config, probe output) into
 a secret GitHub gist when it would otherwise be retyped or re-derived, and
 link the gist from the issue, discussion, PR, or transcript that produced it.
-One-way capture: reusable **content** ships as a gist; a reusable **procedure**
-ships as a catalog skill via `sks-edit` SKILL.md
+One-way capture: reusable **content** ships as a gist; a reusable
+**procedure** ships as a catalog skill via `sks-edit` `references/skill.md`
 instead.
 
 ## When to Use
@@ -64,8 +67,8 @@ instead.
 
 ## Promotion path
 
-- A snippet reused across three or more sessions: author it as a catalog
-  skill (`sks-edit` SKILL.md), grounded in the gist's edit history.
+- A snippet reused across three or more sessions: author it as a catalog skill
+  (`sks-edit` `references/skill.md`), grounded in the gist's edit history.
 - A one-shot probe: discard instead; a gist nobody links is clutter.
 
 ## Pitfalls
@@ -94,8 +97,8 @@ lives in `references/github.md`.
 - `references/github.md` — the `gh gist` commands and flag semantics this
   body defers; load it when creating, refreshing, deleting or verifying
   a gist.
-- `sks-edit` SKILL.md — promotion path when a snippet
-becomes a procedure.
+- `sks-edit` `references/skill.md` — promotion path when a snippet becomes a
+  procedure.
 - `sks-investigate` — common producer of reusable artifacts.
 - `sks-issue` / `sks-discussion` — where gists get linked.
 - `sks-bulk` — batch runs consuming a gist-hosted helper.

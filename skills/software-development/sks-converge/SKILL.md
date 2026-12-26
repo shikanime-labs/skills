@@ -1,13 +1,20 @@
 ---
 name: sks-converge
 description: >-
-  Use when a branch needs restacking onto moved origin/main, merge conflicts or
-  a diverged branch block the repo, or a PR's review threads, DoD ledger, and
-  red required checks need reconciliation before landing.
-version: 0.9.0
+  Use when a branch needs restacking onto moved origin/main, hits merge
+  conflicts or has diverged, or a PR's review threads, DoD ledger, and red
+  required checks need reconciling before landing.
+version: 0.9.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-delegate
+      - sks-gc
+      - sks-investigate
+      - sks-watch
   hermes:
     tags:
       - git
@@ -23,6 +30,8 @@ metadata:
       - sks-review
       - sks-gc
       - sks-harness
+      - sks-investigate
+      - sks-watch
 platforms:
   - linux
   - macos

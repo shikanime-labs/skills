@@ -4,10 +4,19 @@ description: >-
   Use when auditing fleet or org health: security alerts, redteam, CI failures,
   alerting, Flux readiness, k8s events, SDLC efficiency, source-code audits —
   dedup, file findings, fastlane fixes.
-version: 1.16.0
+version: 1.16.1
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on:
+      - sks-adversarial
+      - sks-fastlane
+      - sks-issue
+      - sks-sweep
+      - sks-task
+      - sks-triage
   hermes:
     tags:
       - audit
@@ -26,6 +35,7 @@ metadata:
       - sks-schedule
       - sks-sweep
       - sks-harness
+      - sks-triage
 platforms:
   - linux
   - macos
@@ -45,6 +55,16 @@ target moved. The fleet ledger — known flappers and standing gap
 candidates — lives in `references/findings-ledger.md`; read it before
 dedup. Live per-sweep findings and resolutions go to the operational
 state dir, never into the catalogued ledger.
+
+## When to Use
+
+- "Is the fleet healthy?" / "audit the org": sweep one surface or all.
+- A scheduled audit run names a surface from the table below.
+- An advisory, an alert, or a red CI run needs dedup and a filed issue.
+
+Don't use for: fixing the finding beyond the fastlane scope (`sks-dev`),
+root-causing one defect (`sks-investigate`), or the recipe of the sweep
+itself (`sks-sweep`).
 
 ## Procedure
 
@@ -145,6 +165,18 @@ deep-dive references:
 - KubeVirt/CDI virtualization surface (VMI Ready, virt-handler
   desired vs ready, CDI conditions, stuck DataVolumes; node-caused
   pod wedges cross-referenced, never filed): `references/kubevirt-cdi.md`.
+
+## Pitfalls
+
+- **A quiet read taken for a clean surface.** Forbidden, BadRequest, and 404
+  come back empty through a filter. Meet the section's completion check
+  before reporting a surface as clean.
+- **Deduping on message text.** Flapping sources reword the same finding;
+  match on object identity.
+- **Resolving what you found.** Closing, silencing, or re-triggering is an
+  operator decision, however obvious the fix looks.
+- **Copying a secret into the finding.** Record repo, file, and field, never
+  the value.
 
 ## Verification
 
