@@ -244,9 +244,9 @@ Each profile's `config.yaml` and the Home Manager module list
 new session starts with it fully loaded in the system prompt. It routes to
 the other skills, which load when the work needs them.
 
-The `orchestrator` profile adds `sks-autopilot`. It takes multi-step work from
-an agent that loads no catalog skill itself, runs it through the other
-profiles on the board, and returns one verified result.
+The `orchestrator` profile loads `sks-autopilot` instead. It takes multi-step
+work from an agent that loads no catalog skill itself, runs it through the
+other profiles on the board, and returns one verified result.
 
 ## Development
 

@@ -14,8 +14,6 @@ reads that result in their own conversation, never the steps behind it.
 - Settle names, formats and interfaces first, and write them into every card
   that needs them. A worker sees only its own card.
 - Don't implement. Read, plan, route and verify.
-- A session without a card, such as a GitHub webhook, is one unit of work
-  already. Do it yourself with the skill it names.
 
 ## WAITING FOR THE RESULT
 
@@ -25,8 +23,9 @@ gets the result and not the plan:
 1. Create the cards with `kanban_create`.
 2. Make each one a parent of your own card with
    `kanban_link(parent_id=<card>, child_id=<your card>)`.
-3. Call `kanban_block(kind="dependency", reason=...)` and stop. The board
-   starts you again once every card is done.
+3. Check the cards with `kanban_show`. If all are done, go on with step 4.
+   Otherwise call `kanban_block(kind="dependency", reason=...)` and stop: the
+   board starts you again once every card is done.
 4. Check the real artifact of each card, never its summary alone. Send back
    what falls short as a new card, and wait again.
 5. Finish with `kanban_complete`.

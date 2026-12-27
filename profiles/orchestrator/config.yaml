@@ -48,7 +48,6 @@ skills:
     - ~/home/skills/skills
     - ~/skills/skills
   auto_load:
-    - sks-harness
     - sks-autopilot
   creation_nudge_interval: 15
   disabled:
