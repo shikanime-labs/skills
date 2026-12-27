@@ -74,7 +74,9 @@
         treefmt-nix.flakeModule
       ];
 
-      perSystem = { pkgs, ... }: {
+      perSystem = { config, pkgs, ... }: {
+        checks.skills = config.packages.default;
+
         checks.ty =
           pkgs.runCommand "ty-check"
             {
@@ -89,21 +91,14 @@
               touch "$out"
             '';
 
-        devenv.shells.default = {
-          imports = [
-            devlib.devenvModules.git
-            devlib.devenvModules.nix
-            devlib.devenvModules.python
-            devlib.devenvModules.shell
-          ];
-          # .python-version names a uv-managed interpreter that this shell,
-          # with uv downloads off, cannot fetch: use the one it synced.
-          enterTest = ''
-            export UV_PYTHON="$UV_PROJECT_ENVIRONMENT/bin/python"
-            uv run --locked pytest
-            uv run --locked ruff check .
-          '';
-        };
+        devenv.shells.default.imports = [
+          devlib.devenvModules.git
+          devlib.devenvModules.nix
+          devlib.devenvModules.python
+          devlib.devenvModules.shell
+        ];
+
+        packages.default = pkgs.python312Packages.callPackage ./package.nix { };
       };
 
       systems = [

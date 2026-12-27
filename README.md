@@ -260,11 +260,12 @@ Format Nix files before committing:
 nix fmt
 ```
 
-Test before committing. This runs the git hooks, the test suite and the locked
-ruff, and CI runs the same command:
+Test before committing. This runs the formatters, ruff, ty and the test suite,
+and CI runs the same command. The tests run while the Nix package builds
+(`package.nix`), with dependencies from nixpkgs rather than `uv.lock`:
 
 ```bash
-devenv test
+nix flake check --accept-flake-config --no-pure-eval
 ```
 
 Run one part alone while you work:
