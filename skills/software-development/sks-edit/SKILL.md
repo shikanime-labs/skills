@@ -4,7 +4,7 @@ description: >-
   Use when a write-phase change needs authoring conventions: match edited files
   to a topic in the index and load its reference (TypeScript, Nix, secrets,
   manifests, prose, GitHub text, skills).
-version: 0.7.3
+version: 0.8.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -133,10 +133,7 @@ the prose topic: `references/text.md`. Topic files point at them from there.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-dev` — the loop whose write phase loads this skill.
 - `sks-commit`, `sks-pr` — the surfaces the authored text ships on.
 - `sks-review` — enforces the same conventions on the diff.
@@ -150,9 +147,4 @@ block; this skill only routes to it.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).
