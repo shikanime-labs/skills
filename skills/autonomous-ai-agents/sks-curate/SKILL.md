@@ -2,7 +2,7 @@
 name: sks-curate
 description: >-
   Use when updating, improving or compressing a skill or profile, evolving the agent from experience, or running the whole-catalog pass: refresh evals, ship one PR, resync Hermes agents.
-version: 0.8.1
+version: 0.8.2
 author: Automata
 license: Apache-2.0
 metadata:
