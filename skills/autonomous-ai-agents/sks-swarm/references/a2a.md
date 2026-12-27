@@ -21,7 +21,11 @@ Swarm delivery rides the Hermes `a2a` toolset / inbound JSON-RPC server.
 - `a2a_orchestrate(capability, message, mode?)` — fan one task to every peer
   advertising a capability. Modes: `all` (every reply), `first` (first success),
   `best` (longest successful reply; all-error fan-out reports the failures
-  instead of picking one).
+  instead of picking one). `*` as the capability reaches every peer.
+
+A call waits 120 seconds (`timeout` per peer in `a2a_agents`), and the peer
+stops waiting for its own reply after 300 (`A2A_REPLY_TIMEOUT`). For longer
+work, have the peer start it and ask again with the same `context_id`.
 
 **Inbound (be callable):** serves the v1.0 Agent Card at
 `GET /.well-known/agent-card.json` and JSON-RPC 2.0 at `POST /` — canonical

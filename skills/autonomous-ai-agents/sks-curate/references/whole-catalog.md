@@ -2,8 +2,9 @@
 
 End-to-end update of the catalog: curate each skill and profile (the
 curation procedure in `SKILL.md`), ship the improvements through the dev
-loop, and resync the landed skills to local agents. This is the
-orchestration shell — shipping delegates to its owning skills.
+loop, and resync the landed skills to the local agents and to every A2A peer
+of the cluster. This is the orchestration shell — shipping delegates to its
+owning skills.
 
 In a shikanime org the catalog repo and the default resync tap are
 `shikanime-labs/skills`.
@@ -81,6 +82,12 @@ ledger is the execution record; status prose only reports outcomes. Read
      `references/hermes-plugins.md` when the agent runs Hermes: it lists
      what each home needs and how to install it.
 
+   - Update every other instance: when the agent has A2A peers and the user
+     asked for this pass, dispatch the resync to each peer with `sks-swarm`.
+     Read `references/hermes-cluster.md` for the task to send and how to check
+     the replies. An agent that got the resync from a peer never dispatches it
+     further.
+
    - Verify the resync per surface: list the installed skills and diff one
      against the repo (or read the stored file) to confirm the new body
      landed, and read back every profile's manifest
@@ -116,7 +123,8 @@ ledger is the execution record; status prose only reports outcomes. Read
 
 Complete when every in-scope skill or profile is curated (delta reported
 per skill), merged to `main` (the PR state reads `MERGED`), local agents
-load the new bodies (installed-skill list + content check), **and the user has
+load the new bodies (installed-skill list + content check), every A2A peer has
+a row in the cluster report, **and the user has
 explicitly accepted the deployed change** (manual acceptance, step 6). Any
 unmet step is a blocker — say `BLOCKED:` with evidence and recovery, never
 silently skip. After a curation wave lands, run the board audit once

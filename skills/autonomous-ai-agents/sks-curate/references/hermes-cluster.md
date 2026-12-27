@@ -1,0 +1,58 @@
+# Hermes Cluster Resync (Whole-Catalog Pass Companion)
+
+Read this when `whole-catalog.md` step 5 has resynced the local agent and
+that agent has A2A peers. The local pass updates one home; this one brings
+every other instance of the cluster to the same revision. `sks-swarm` owns the
+routing, the waves and the reconcile; this file holds what is specific to a
+resync.
+
+A peer that receives the task below resyncs its own home and stops there.
+Only the agent the user asked dispatches, or the peers would resync each
+other in a loop.
+
+## Dispatch
+
+1. Resync and verify the local agent first. A resync that fails here would
+   fail on every peer.
+2. List the peers with `a2a_list()`, or `a2a_agents` in `config.yaml`. One
+   unit per peer, none left out: capability tags don't filter a resync. An
+   instance of the cluster the list doesn't hold is reported, never assumed
+   current.
+3. Check each peer with `a2a_discover(<url>)`. One that doesn't answer is
+   `unreachable` in the report, and the wave goes on without it.
+4. Send the task with `a2a_call`, one call per peer, and keep the context id
+   each reply carries. Don't use `a2a_orchestrate`: it reaches every peer at
+   once, and a slow one leaves no context id to ask again. Peers often share a
+   model server, so start with waves of two.
+
+```text
+Resync your own Hermes home to shikanime-labs/skills at <sha>.
+Follow sks-curate references/whole-catalog.md, step 5 only, for the main
+agent, every installed profile and the plugins. Don't ship anything, don't
+contact other agents, don't restart your gateway and don't edit the main
+config.yaml. Start the work in the background, reply "started" now, and answer
+later questions in this conversation with its state.
+Report when done: revision, skills changed, profiles updated, plugins missing,
+local edits you kept, restart needed (yes or no), errors.
+```
+
+A call gives up after 120 seconds and the peer's reply window is 300 seconds,
+so a resync can't answer in one turn. Ask again with
+`a2a_call(<peer>, "state?", <context_id>)`, at most four times: the peer stops
+a conversation after five turns. A timeout is not a failure; ask in the same
+context before sending the task again.
+
+## Reconcile
+
+- A peer's "done" is a claim. Ask it for the revision of the clone or export it
+  resynced from and for the checksum of one updated `SKILL.md`, and compare
+  both with the landed revision.
+- A peer whose copy of this skill predates this file still knows step 5. A
+  peer without `sks-curate` needs one manual resync
+  (`hermes-resync.md`, Manual copy) before it can take the task.
+- Plugins and gateway settings load at the next start. A peer can't restart
+  its own gateway while it answers, so collect the peers that need it and ask
+  the user, who decides when.
+- Report one row per peer: revision before and after, state (`current`,
+  `updated`, `restart needed`, `unreachable`, `failed`) and the evidence. The
+  pass is complete only when every peer has a row.
