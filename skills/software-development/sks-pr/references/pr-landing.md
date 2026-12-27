@@ -1,18 +1,14 @@
 # PR Landing
 
-Plain-`gh pr` landing notes for `sks-pr`. Read before merging or stacking a PR
+Landing notes for `sks-pr`. Read before merging or stacking a PR
 this skill opened.
 
-## Landing via plain `gh pr`
+## Landing
 
-Stacks: where the `gh stack` extension is installed, use it to create, rebase,
-and submit stacks of branches; land the TOP PR with
-`gh stack merge <top-pr> --yes --squash` so GitHub waterfalls every parent
-below in one action — on a merge-queue base the command enqueues the PRs
-instead and the queue picks the merge method (see `sks-land`). Squash-merge
-keeps a linear history and preserves parity between PR and commit
-(title = commit subject, body = commit message). The extension is removed in
-the shikanime org — `sks-harness` `references/shikanime.md`.
+Create, rebase and submit a stack with the `gh stack` extension, and land it
+through `sks-land`, which owns the stack rules. Squash-merge keeps a
+linear history and preserves parity between PR and commit (title = commit
+subject, body = commit message).
 
 ```bash
 git rebase origin/main                 # ALWAYS rebase onto trunk before landing

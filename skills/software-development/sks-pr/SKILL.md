@@ -2,7 +2,7 @@
 name: sks-pr
 description: >-
   Use when opening a PR in a target-org repo or taking its draft to ready for human review: push to origin, bare --head, issue linkage, isolation gate, opens as a draft, ready gate.
-version: 0.7.0
+version: 0.8.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -310,6 +310,8 @@ restarts the gates. The gate never merges; landing is `sks-land`.
   variant, and surface the approve link instead of retrying variants.
 - **Direct landing**: user authorizing "push to main" / "land it" overrides the
   PR path — push directly, don't open a PR.
+- **After a yes, freeze the content.** Any push voids the approval, and a
+  changed design voids the yes. Finish follow-ups before asking.
 - **Docs follow-up**: if this PR changes user-facing behavior or adds a feature,
   plan a `sks-doc` update after merge: write the canonical detail in the repo's
   `docs/`, then update the wiki index to link it.
@@ -403,10 +405,7 @@ required-checks-vs-runner-queue diagnosis.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `references/github.md` — the GitHub plane (template probes, duplicate
   search, create, merge-state and signature reads, Development link,
   verification read-back); the body names the load condition at each step.
@@ -416,9 +415,4 @@ required-checks-vs-runner-queue diagnosis.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

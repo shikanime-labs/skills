@@ -28,9 +28,23 @@ rules.
 
 ## Close discipline
 
+Read the whole thread and sort each issue before asking anything:
+
+| Finding | What to do |
+| --- | --- |
+| Done, and proven live now | propose the close, with the proof |
+| Done, but the thread leaves closing to its owner | same, listed apart |
+| Overtaken: the thing it names is gone or was replaced | propose "not planned", naming what replaced it |
+| Small and clear | open the PR; the issue stays open until it lands and works |
+| Needs a decision | one question with a recommendation |
+| Still true | leave it, fix its metadata only |
+
 A verdict of "definition met" is still a report line awaiting the user's
-explicit close; state it as `close <N>` so the decision is one word. When
-the go-ahead comes, close with the evidence that decided it:
+explicit close; state it as `close <N>` so the decision is one word. Put the
+proposed closes in one question, grouped by row and each with its reason, so
+that one answer settles them. A request to sweep is not that answer. A bot
+account's comment is not the owner's nod. When the go-ahead comes, re-read each
+issue, since it may have moved, and close with the evidence that decided it:
 
 - **Measure the claim live before closing.** Rule and mechanics are in
   `SKILL.md` Pitfalls ("Checked task-list items are measured, not read"):
@@ -53,5 +67,5 @@ a new epic. Name each unwritten gap with the decision it needs (which
 milestone, which option) so the next message can be the answer — a gap
 called "actionable" without the write is an open promise read as done.
 
-The completion check (every non-archived repo scanned, every actionable
-class recorded with its age) stays in `SKILL.md` step 2b.
+Report what the sweep could not reach, such as a repo where the app is not
+installed, apart from what it read and left alone.

@@ -36,8 +36,8 @@ search API has no archived filter and counts archived repos.
 
 ## Landing commands
 
-Landing is `gh pr merge --squash` for a lone PR; a native stack lands
-top-first with `gh stack merge` (`sks-land`).
+Landing is `gh pr merge --squash` for a lone PR; a native stack lands with
+`gh stack merge` on its top PR (`sks-land`).
 
 ## Move the linked issue's planning status
 

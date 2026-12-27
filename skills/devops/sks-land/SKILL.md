@@ -3,7 +3,7 @@ name: sks-land
 description: >-
   Use when landing a target-org PR after reconciliation by sks-converge and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.11.3
+version: 0.12.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -120,9 +120,8 @@ evidence — grep the FULL tree at the head SHA and bounce. Shapes:
 
 Track the landing in the execution ledger: one entry per landing gate, marked
 complete only when the gate's check has passed on the current head and been read
-back, and marked skipped with a reason when the gate does not apply — the ledger
-is the execution record; status prose only reports outcomes. Read `sks-task` for
-the ledger toolset of the harness in use.
+back, and marked skipped with a reason when the gate does not apply
+(`sks-task`).
 
 ## Merge
 
@@ -156,18 +155,10 @@ never one chain. A refusal reading that the base branch policy prohibits
 the merge (or a bare not-found from the REST merge call) on a PR whose
 gates all read satisfied is the client pre-check, not GitHub: retry once
 with the auto+squash form — it lands immediately when nothing is
-actually pending. For a stacked PR, run the gates for every PR being
-landed, then merge the TOP-most unmerged PR with the stack-merge
-command; it waterfalls that PR and every parent below in one action.
-Where the stack extension is absent — the org rule — land the parent
-first as a lone PR, then re-verify the child; hidden native stacks:
-`references/merge-gates.md`. Before that merge, and again after any link
-lands, recheck every remaining link's live state (the read and its
-verdicts: `references/landing-gates.md`). A conflicting or dirty link
-is `BLOCKED`: rebase onto the new base (`sks-converge` Procedure 0;
-retarget to `main` first if the base was deleted), re-push, re-approve,
-re-run CI, recheck until the link is mergeable and clean. Never merge
-links base first — procedure in `references/landing-gates.md`.
+actually pending. For a stack, run the gates for every
+PR being landed and merge only the top one: "Stacks" in
+`references/landing-gates.md`; stacks hidden behind base `main` are in
+`references/merge-gates.md`.
 
 A draft PR refuses even an admin merge: flip it to ready first, then
 re-read the head and fire the head-bound merge (the flip and the read:
@@ -403,10 +394,7 @@ repo: the Gate 5 flip, the SonarQube gate, the French post-merge rationale.
 
 - `sks-watch` — bounded watch for landing waits; the script polls, the
   runner discharges.
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-investigate` — root-cause research before any fix.
 - `sks-commit`, `sks-pr` — the conventions Gate 5 enforces before merge;
   `sks-pr` also owns the draft→ready flip that precedes the human approval.

@@ -54,7 +54,9 @@ Carried in `sks-task` `references/claude.md`.
 
 ## (d) Delegation and fan-out
 
-Carried in `sks-task` `references/fan-out.md`.
+Carried in `sks-task` `references/fan-out.md`; its "Long-lived threads" is the
+model for Claude Code projects, where a coordinator session starts one thread
+per goal.
 
 ## (e) Scheduling
 
@@ -79,3 +81,26 @@ Carried in `sks-schedule` `references/claude.md`.
   transcripts under `projects/<escaped-cwd>/<session-id>.jsonl` — plus
   `plugins/`, `backups/`, `cache/`, and `file-history/`. The desktop
   app is `/Applications/Claude.app`.
+
+### Cloud sessions and projects
+
+Observed 2026-12-27, in project threads that run in cloud containers:
+
+- The container is temporary and holds no credential of the person's
+  machine. Push work that must last; put files for the person in the
+  project's shared folder.
+- Two routes reach the person's machine: folder access, for files, and a
+  Remote Control session, for commands, builds and signed-in tools such as
+  `kubectl`. Only the second sees their local accounts.
+- Auto mode judges a risky step by the person's own typed words in that
+  session. A tap on a card, a bare "yes", or a relay from another session may
+  not reach it. Ask for one sentence that names the PR or host, the account
+  and the step, then try once more.
+- Combine nothing with a write that may be blocked: run the read-only checks
+  in their own call, so a refusal does not cost their result.
+- Check the finished state from the source, not from the last command's exit
+  code: the merged sha on `main`, the live object, the running generation.
+- Work ends with the turn. A wait belongs to a PR subscription or a
+  scheduled check, never to a sleep.
+- Decrypted secrets must not reach the transcript, which is stored. Send the
+  output of a decrypt check to `/dev/null`.

@@ -4,7 +4,7 @@ description: >-
   Use when one commit or in-flight stack has grown multiple responsibilities
   and must be split into parallel sibling units or a parent/child stack,
   per unit pair by dependency.
-version: 0.3.2
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -64,6 +64,13 @@ already know is single (`sks-delegate`).
    list each responsibility as a unit: its files, and what it is for. A unit
    that exists only to serve another unit is not a unit. Tests bundled with
    the code they test belong to the same unit, never a separate sibling.
+   Size a unit by the reader: its point fits in one sentence without "and",
+   and it can be reverted alone. These always separate:
+   - a move, rename or reformat, whose rendered output is identical, from the
+     change of behavior it prepares;
+   - the shared base from the first consumer that needs it;
+   - a fix found on the way from the work that found it;
+   - a step that restarts or deletes something from the steps that do not.
 
 2. Dependency-test every pair. For each unit pair A/B ask: does B's diff
    compile or make sense without A's files? Map the answer to a shape:
@@ -85,7 +92,7 @@ already know is single (`sks-delegate`).
    keep the translation matrix at zero; a stacked child that
    translates between two paradigms is a defect, not a shape —
    prefer finishing one transition across a stack before opening
-   the next.
+   the next. A migration is one stack: review it link by link, land it whole.
 
 3. Split each mixed commit, non-interactively. Two forms, by file shape:
 
@@ -125,7 +132,7 @@ already know is single (`sks-delegate`).
    no stack, so landing order is free. Commit per unit with the repo's
    required inline signing/author `-c` flags, push all sibling branches in
    one push, open one draft PR per unit, then close the mixed PR. Siblings
-   land in any order; a native stack lands top-first through `sks-land`.
+   land in any order, queued together; a stack lands through `sks-land`.
    Commit descriptions follow `sks-commit`.
 
 ## Pitfalls
@@ -185,10 +192,7 @@ dependency shape matches the table, and each unit has its own branch.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-delegate` — isolate one already-single unit.
 - `sks-task` — fan-out once units and contracts are settled.
 - `sks-converge` — move an existing stack onto a moved base, then resolve.
@@ -196,9 +200,4 @@ dependency shape matches the table, and each unit has its own branch.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

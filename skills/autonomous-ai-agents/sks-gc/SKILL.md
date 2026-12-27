@@ -4,7 +4,7 @@ description: >-
   Use when reclaiming resources leaked by agent workflows: dangling git
   branches, skill-created worktrees, leftover working-copy dirs, stale merged
   branches, and branch-cleanup cron on automata.
-version: 0.7.3
+version: 0.7.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -85,11 +85,10 @@ gates post-merge-or-close reclamation and loads this skill.
 
 ## Procedure
 
-Track the sweep in the execution ledger: one entry per reclaim class
-(worktrees, dangling branches, remote branches, scratch), marked complete only
-when verification shows the class reclaimed, and marked skipped when the host
-makes a class a no-op — the ledger is the execution record; status prose only
-reports outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track the sweep in the execution ledger: one entry per reclaim class (worktrees,
+dangling branches, remote branches, scratch), marked complete only when
+verification shows the class reclaimed, and marked skipped when the host makes a
+class a no-op (`sks-task`).
 
 On automata, parallel streams use `git worktree add`; local cleanup is
 `git worktree remove` for merged worktrees, dry-run one day before removal.
@@ -137,9 +136,7 @@ On automata, parallel streams use `git worktree add`; local cleanup is
    A branch is stale when its head is an ancestor of the default branch (the
    compare and its status values are in `references/github.md`) or its PR is
    closed/merged. Never touch the default branch, protected branches,
-   `release/*` tags, or ghstack role branches (`<prefix>/base|head|orig`) —
-   gate ghstack branches on the stack PR: OPEN means blocked, MERGED means
-   the head/base pair is deletable, CLOSED-unmerged follows the 30-day rule.
+   `release/*` tags, or a branch that an open PR uses as head or base.
    Delete stale branches older than 7 days — the REST delete is in
    `references/github.md`, or after a depth-1 clone:
 
@@ -266,10 +263,7 @@ Memory-less environments skip this section.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-task` — the fan-out that creates the worktrees/branches this skill
   reclaims.
 - `sks-dev` — isolation worktree pattern (`../<repo>.fix`).

@@ -126,14 +126,6 @@ EOF
 
 Update the config file the helper reads (keep both hosts.yml files in sync).
 
-### ghstack-shaped stacks (accounts IdP work, PRs #306–#327)
-
-The stack refs `gh/shikanime/N/{base,head,orig}` exist except `orig` →
-`ghstack submit`/`checkout` are broken for it ("poisoned commit"). Stack NEW
-work as a plain PR with `--base gh/shikanime/<tip#>/base`; GitHub retargets
-it to main automatically as lower PRs land. Landing a stacked PR into its
-stack base with `gh pr merge --squash --admin` works fine.
-
 ## Inline review comments (PR #2807)
 
 `comments` MUST arrive as a JSON array. `gh api -F 'comments=@file.ndjson'`

@@ -59,12 +59,17 @@ here when a second skill needs it, never as a copy.
   classic endpoint — detect via rulesets.
 - One PR per repo and unit, base `main`. The issue link is Development
   metadata (`addCloseIssueReferences`), never a body keyword.
+- Keep a PR small enough that its point fits in one sentence. A reader who
+  asks for the point needs a smaller PR, not a longer body. How to cut one:
+  `sks-split`.
+- Stack dependent PRs with the `gh stack` extension (`gh-stack`), installed
+  through Home Manager. The older `ghstack` tool is dropped: never add it back.
 - Request no reviewer at opening: CODEOWNERS does; `sks-triage` requests one
   only when a PR carries none.
 - Default assignee on issues and PRs: `yorha-operator` where eligible. The
   role is participation, not ownership of the work.
-- The `gh stack` extension is removed in the org; plain `gh pr` for stacking
-  and landing alike.
+- A relief that is meant to disappear, such as a temporary patch on a cluster,
+  is applied by hand and reported. Anything that must last is a PR.
 
 ## Approval and landing
 
@@ -72,9 +77,32 @@ here when a second skill needs it, never as a copy.
   nobody approves their own PR. A verbal `lgtm` from the operator authorizes
   an APPROVED review from the account that is NOT the PR author; it does not
   replace that review.
+- Ask once, for everything the landing needs: name the PRs, the account that
+  posts the approval, and what restarts or changes when they land. The yes
+  covers those PRs and that content. A PR they did not name, or one whose
+  design changed since, needs its own.
+- "Merge" means onto `main`, never into the PR below.
+- Independent PRs that are approved go to the queue together. Do not wait for
+  one to land before queueing the next.
+- A migration is approved as a whole stack and lands in one go, so that the
+  repo never sits half migrated.
 - Then land in dependency order with `gh pr merge --squash
-  --match-head-commit <sha>`. `--admin` never satisfies a code-owner
+  --match-head-commit <sha>`, or per "Stacks" in `sks-land`
+  `references/landing-gates.md`. `--admin` never satisfies a code-owner
   review. Queue, gates and identities: `sks-land`.
+
+## Changing a tool or a service
+
+- Keep a tool's default unless something justifies the difference, and say
+  what in the commit. Delete a setting that repeats a default.
+- Prefer the official operator, image, chart or dashboard, even when another
+  one does more.
+- A migration changes how a thing runs, not what it is: hostnames, exposed
+  names and accounts stay.
+- Prove a refactor by comparing the evaluated or rendered output before and
+  after. "No difference" is the result to report.
+- Agent rules belong in this catalog, not in a repo's `AGENTS.md`, which
+  describes the repo.
 
 ## Discussions
 
