@@ -4,7 +4,7 @@ description: >-
   Use when enabling or running unattended repo automation — auto-opening
   PRs, auto-fixing PR checks and reviews, archiving sessions after PR
   merge or close — on any harness.
-version: 0.1.3
+version: 0.1.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -111,12 +111,9 @@ rules is a bug, not a feature.
 
 ## Procedure
 
-Track the work in the execution ledger: one entry per policy and
-scope, marked complete only when the read-back confirms the state,
-and marked skipped with a reason when the harness degrades a
-mechanism — the ledger is the execution record; status prose only
-reports outcomes. Read `sks-task` for the ledger toolset of the
-harness in use.
+Track the work in the execution ledger: one entry per policy and scope, marked
+complete only when the read-back confirms the state, and marked skipped with a
+reason when the harness degrades a mechanism (`sks-task`).
 
 1. Resolve the harness and read this skill's `references/<harness>.md`
    for the mechanism: the native toggle where one exists, the trigger

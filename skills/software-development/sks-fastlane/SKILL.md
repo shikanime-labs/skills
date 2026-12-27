@@ -4,7 +4,7 @@ description: >-
   Use when the user designates a change as trivial and asks for an expedited
   merge: run the eligibility gate — risk label first — then merge once CI is
   green.
-version: 0.4.2
+version: 0.4.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -164,10 +164,7 @@ in `references/github.md`.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-land` — the full-gate landing this skill mutates.
 - `sks-triage` — assigns the `risk:*` label this gate consumes.
 - `sks-pr` — ship the PR fastlane then merges.
@@ -176,9 +173,4 @@ in `references/github.md`.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

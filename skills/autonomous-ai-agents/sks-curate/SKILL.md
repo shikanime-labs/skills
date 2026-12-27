@@ -2,7 +2,7 @@
 name: sks-curate
 description: >-
   Use when updating, improving or compressing a skill or profile, evolving the agent from experience, or running the whole-catalog pass: refresh evals, ship one PR, resync Hermes agents.
-version: 0.8.0
+version: 0.8.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -112,12 +112,11 @@ place. Four properties decide whether a body is worth its weight:
      Cross-skill pointers and skill names the catalog does not hold surface as
      notes; quoted progressive-disclosure examples can still flag as missing.
      Classify against sibling skill directories before acting on a flag.
-   - Tracker line: the body must carry the execution-ledger line with the
-     catalog semantics: one entry per procedure unit, complete only when the
-     unit's done condition has passed and been read back, skipped with a
-     reason when it does not apply. Position is free. A procedural skill
-     without the line fails the audit; add it in the catalog-standard
-     wording (`sks-task` carries the harness toolset behind the line).
+   - Tracker line: the body must name the execution ledger and what one entry
+     is ("Track one entry per <unit> in the execution ledger (`sks-task`)").
+     The common rule for completing and skipping an entry lives in
+     `sks-harness`; a copy of it is entropy. A procedural skill without the
+     line fails the audit.
 
 2. Decide the operation. From the baseline and the trigger, pick one:
    - Improve — the procedure is right but guidance is thin: add pitfalls,
@@ -220,9 +219,8 @@ place. Four properties decide whether a body is worth its weight:
 
 Track the pass in the execution ledger: one entry per step of the curation
 procedure, marked complete only when the step's done condition holds and its
-output is verified, and marked skipped when the step does not apply — the
-ledger is the execution record; status prose only reports outcomes. Read
-`sks-task` for the ledger toolset of the harness in use.
+output is verified, and marked skipped when the step does not apply
+(`sks-task`).
 
 ## Compression checklist
 
@@ -386,10 +384,7 @@ probing whether a skill or rule is followed.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `docs/agent-workflow.md` — load when deciding which skill owns a change or
   when curating a skill that other skills point at.
 - `sks-dev`, `sks-commit`, `sks-pr`, `sks-land` — the shipping loop of the

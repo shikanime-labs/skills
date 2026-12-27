@@ -4,7 +4,7 @@ description: >-
   Use when investigating a bug, test failure, build break, or unexpected
   behavior — find root cause, form a hypothesis, and propose a solution, never
   apply the fix itself.
-version: 0.3.3
+version: 0.3.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -257,10 +257,7 @@ echo "investigation complete: root cause + hypothesis + proposed fix" \
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-doc` — the per-repo canonical docs read first in phase 1 and updated
   with new known cycles, with the wiki index linking to them.
 - `sks-review` — the review gate enforces the same root-cause discipline on
@@ -278,9 +275,4 @@ echo "investigation complete: root cause + hypothesis + proposed fix" \
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

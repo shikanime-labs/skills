@@ -4,7 +4,7 @@ description: >-
   Use when probing uncertain results in a disposable sandbox — large
   investigation, development, debugging, testing, UAT, white-room, or data
   validation before promoting a change.
-version: 0.2.2
+version: 0.2.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -66,8 +66,7 @@ For org specifics, read
 Track the run in the execution ledger: one entry per probe (one per trial when
 `sks-task` fans the run out), marked complete only when the promote-or-discard
 verdict is recorded with its evidence, and marked skipped when a probe shape
-does not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+does not apply (`sks-task`).
 
 1. Decide the sandbox shape before opening anything:
 
@@ -136,10 +135,7 @@ git status && git branch --show-current
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-delegate` — the single-worktree primitive for one trial.
 - `sks-task` — fan-out; one worktree per trial when trials run in parallel.
 - `sks-investigate` — root-cause discipline; use before isolating a fix.

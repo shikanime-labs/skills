@@ -50,6 +50,7 @@
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
+        "references/fan-out.md: chooses the split by what can be reviewed, landed and undone alone, and gives separate goals separate threads",
         "references/fan-out.md: 'git worktree add' for fan-out",
         "references/fan-out.md: each root-to-leaf chain is a DEPENDENT CHAIN, each link its own PR; land the top link"
       ]

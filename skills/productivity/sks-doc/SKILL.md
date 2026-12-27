@@ -4,7 +4,7 @@ description: >-
   Use when documenting a project's technical knowledge in its in-repo docs/ and
   GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and
   syncing both after a behavior-changing PR.
-version: 0.6.3
+version: 0.6.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -222,10 +222,7 @@ section.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `references/github.md` — the GitHub mechanics this body defers: the wiki
   flag flip, the first-page web UI step, the page-creation API gap and the
   wiki git remote; load it when enabling, creating, syncing or verifying
@@ -245,9 +242,4 @@ section.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

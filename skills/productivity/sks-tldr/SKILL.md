@@ -4,7 +4,7 @@ description: >-
   Use when closing a work loop with a status block, or when a body of work needs
   a durable analytical report — migration, incident, comparison, architecture
   decision — measured from real snapshots.
-version: 0.3.1
+version: 0.3.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -287,9 +287,7 @@ retract it in one line and re-deliver from the file.
 ## See also
 
 - `sks-harness` — environment and harness facts, tool choice; read it
-  first. The mapping table in its `references/harness.md` names, per surface,
-  the skill that carries the harness primitives (execution ledger, board/kanban,
-  delegation, scheduler, CLI); its environment facts are what a block's
+  first. Its environment facts are what a block's
   figures are re-queried against.
 - `sks-task` — fan-out; the child contract returns this block.
 - `sks-bulk` — N/M batch reporting; the aggregation rule.
@@ -303,9 +301,4 @@ retract it in one line and re-deliver from the file.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

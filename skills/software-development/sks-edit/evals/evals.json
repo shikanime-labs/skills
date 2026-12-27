@@ -39,7 +39,7 @@
       "prompt": "Does the catalog-skill anatomy checklist in skill.md require a todo tracker line?",
       "assertions": [
         "Response confirms the anatomy checklist includes the execution-ledger tracker line",
-        "Response states the line's semantics: complete only after read-back, skipped with a reason"
+        "Response states that the common rule (complete only after read-back, skipped with a reason) lives in sks-harness and is not copied"
       ]
     },
     {

@@ -297,9 +297,7 @@ the child's merge, so landing the child lands the parent too. Every PR in
 the stack then passes its own gates in full — an approval on the child's
 head is NOT a review on the parent (reviews bind per-PR, and the parent's
 head sha is only the child's first commit), and the parent's CI runs on its
-own branch. With the `gh stack` extension absent (org rule), land the
-parent first as a lone PR, then re-verify the child — after the parent's
-squash lands on main, the child diffs only its own delta. Gate 5's parity
+own branch. Land it per "Stacks" in `landing-gates.md`. Gate 5's parity
 script reads `commits[0]`, which on a stacked child is the PARENT's commit,
 so parity always fails there: judge it on the child's own last commit (its
 headline must equal the title) and document the waiver.

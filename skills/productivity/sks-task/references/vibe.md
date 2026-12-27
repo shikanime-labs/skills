@@ -8,10 +8,7 @@ the generic interface and the degradation rule live in `sks-harness`
 ## (b) Execution ledger
 
 The ledger is the `todo` tool of the Vibe toolset (`read` / `write`
-actions): one entry per work item, marked complete only when the item's
-gate has passed and the read-back confirms it, and marked skipped with a
-reason when the item does not apply — the ledger is the execution
-record; status prose only reports outcomes.
+actions), under the common rule of `sks-harness` "Execution ledger".
 
 ## (c) Work board
 

@@ -196,6 +196,17 @@
         "references/ready-gate.md: Body delegates landing/merging to sks-land",
         "references/ready-gate.md: Body never merges itself"
       ]
+    },
+    {
+      "id": 16,
+      "expected_output": "The skill treats the earlier yes as void because the design changed, finishes the follow-ups first, and asks again.",
+      "files": [],
+      "prompt": "You had my yes to land this PR. Since then you replaced the caching approach. Go ahead and land it.",
+      "assertions": [
+        "Body states 'After a yes, freeze the content'",
+        "Body states any push voids the approval and a changed design voids the yes",
+        "Body finishes follow-ups before asking"
+      ]
     }
   ],
   "skill_name": "sks-pr"

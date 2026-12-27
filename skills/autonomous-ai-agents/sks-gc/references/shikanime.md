@@ -4,9 +4,9 @@ Common org rules: `sks-harness` → `references/shikanime.md`.
 
 ## Branches to keep
 
-Never delete the default branch, protected branches, `release/*` tags, or
-ghstack role branches of open stacks; confirm a branch has no open PR first
-(`gh pr list --head <branch>`).
+Never delete the default branch, protected branches, `release/*` tags, or a
+branch that an open PR uses: check both sides (`gh pr list --head <branch>`,
+`gh pr list --base <branch>`), since a stacked PR closes with its base.
 
 ## Sweep scope
 

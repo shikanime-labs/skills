@@ -4,7 +4,7 @@ description: >-
   Use when designing or redesigning an interface — landing page, app screen,
   dashboard, deck, or report — with a taste anchor, a real component system, and
   screenshot verification.
-version: 0.1.3
+version: 0.1.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -177,10 +177,7 @@ final screenshot pass shows no overlap, clipping, or contrast failure.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-adversarial` — sandbox for a design comparison or a risky restyle.
 - `sks-edit` `references/skill.md` — the authoring anatomy this skill follows.
 - `sks-curate` — rework pass for an existing skill.
@@ -188,9 +185,4 @@ final screenshot pass shows no overlap, clipping, or contrast failure.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

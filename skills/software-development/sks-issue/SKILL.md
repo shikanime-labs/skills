@@ -4,7 +4,7 @@ description: >-
   Use when opening an issue in an org repo: body is the problem statement,
   acceptance criteria as a command-decidable tasklist; owns the create → triage
   order.
-version: 0.7.2
+version: 0.7.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -215,10 +215,7 @@ gates).
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `references/github.md` — the GitHub issue commands (duplicate search,
   create, labels, comments, template locations, issue-type write,
   not-planned close, verification read-back); the body names the load
@@ -234,9 +231,4 @@ gates).
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

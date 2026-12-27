@@ -2,7 +2,7 @@
 name: sks-humanize
 description: >-
   Use when prose reads as AI output — strip the tells and restore a human voice.
-version: 0.1.1
+version: 0.1.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -106,10 +106,7 @@ self-audit pass has run on the final version.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-edit` `references/text.md` — STE rules and the AI-tells step this
   skill routes through.
 - `sks-edit` `references/github-text.md` — prose mechanics for GitHub
@@ -118,9 +115,4 @@ self-audit pass has run on the final version.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

@@ -95,17 +95,14 @@ missing one fails before review.
   (`sks-harness`, and `sks-task` for the ledger alone), skills the body only
   routes away to, and the next stage after this one. Loading another
   skill's file makes it a dependency; dependencies never form a loop.
-- A tracker line in the body — the execution-ledger tracker: "Track the
-  <work> in the harness todo toolset (`todo_list`): one entry per
-  <procedure unit>, marked complete only when
-  the unit's done condition has passed and been read back, and marked
-  skipped with a reason when the unit does not apply — the todo list is the
-  execution record; status prose only reports outcomes." Every procedural
-  skill carries it, placed where the body's flow puts it; the harness
-  enforces step discipline through the todo toolset, not through prose
-  compliance. Two harness handoffs ride the same doctrine: a step that
-  cannot complete in-session defers through a Hermes cron job
-  (`cronjob_manage`, mechanics in `sks-schedule`), never prose-parked; and
+- A tracker line in the body — "Track one entry per <procedure
+  unit> in the execution ledger (`sks-task`)". Every procedural skill carries
+  it where the flow puts it, and adds when an entry is complete only if that
+  differs from the common rule in `sks-harness`: complete after the read-back,
+  skipped with a reason. Never restate the common rule.
+  Two harness handoffs ride the same doctrine: a step that cannot
+  complete in-session defers through a Hermes cron job (`cronjob_manage`,
+  mechanics in `sks-schedule`), never prose-parked; and
   a step that needs a decision asks through the `clarify` tool with
   choices, never as open prose.
 - `evals/evals.json`: `{"evals": [...], "skill_name": "<name>"}`; each entry

@@ -7,6 +7,7 @@
       "prompt": "Add an overlay for the copyparty app: a new internal hostname and alert rules. Write the manifests.",
       "assertions": [
         "'Kubernetes Manifests Authoring'",
+        "Body separates base, components and overlays: what the app can run without is a component, what differs per environment is the overlay",
         "Body states hostnames never duplicate across flavors and each flavor's overlay owns its hostname set",
         "Body states every app exposing a signal ships scrape config and alert rules in the same change, keyed on a signal the app actually reports, with severity labels and summary annotations",
         "Body states kustomize build (render) must succeed before shipping"
@@ -35,7 +36,7 @@
         "Body states a kustomize overlay patch to volumeClaimTemplates must restate every field because kustomize replaces list entries",
         "Body states storage classes stay in base and overlays never patch the storage class",
         "Body states sizes grow to the next power of two above measured live usage, verified with df or du in-cluster",
-        "Body points to references/live-cross-check.md for the live storage-class flip and sizing recipes"
+        "Body carries the live storage-class flip and sizing recipes"
       ]
     },
     {

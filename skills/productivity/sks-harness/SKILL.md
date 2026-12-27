@@ -4,7 +4,7 @@ description: >-
   Use when working in a target org's repos or operating the agent harness
   (Hermes, Mistral Vibe, AutoClaw, dsh, or Claude Code): the ecosystem map,
   environment facts, and harness references.
-version: 0.8.3
+version: 0.9.0
 author: Automata
 license: Apache-2.0
 metadata:

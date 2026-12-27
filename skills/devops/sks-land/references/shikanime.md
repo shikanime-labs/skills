@@ -142,8 +142,6 @@ Common org rules: `sks-harness` → `references/shikanime.md`.
   that the merged doctrine is present by grepping its distinctive phrase
   — a draft shadowing a lower-versioned `main` makes the SHA alone
   meaningless. Drop the stash only after the tree matches the draft.
-- The `gh stack` extension is removed in the org; plain `gh pr` for stacking
-  and landing alike.
 - API-heavy sessions burn the REST rate limit on whichever token ran the
   queries — one full board pull is enough. Before an identity-scoped write,
   `gh api user` under that token, and on a 403 rate-limit fall through to
@@ -370,8 +368,8 @@ merge step becomes arm, wait, read:
 
 ## Wiki-sync doctrine
 
-- The repo wiki is the canonical home of technical docs — in-repo `docs/`
-  was migrated away from machines, manifests, and tailnet; never recreate it.
+- Where the repo has a `docs/` directory, it is canonical and the wiki links
+  to it (`sks-doc`); otherwise the wiki is the home of technical docs.
 - Mandatory when the merged PR changed anything a wiki page documents,
   such as architecture, ops runbooks, process, or reference pages; skip
   only when the change is purely internal to what the wiki does not cover.

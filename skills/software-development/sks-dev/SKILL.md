@@ -4,7 +4,7 @@ description: >-
   Use when running the local dev loop in a target org's repos: branching in a
   fresh git worktree, push-to-origin, branch tracking, and landing via a
   plain PR merge or direct push.
-version: 0.15.3
+version: 0.15.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -145,8 +145,7 @@ ledger below.
 Track the unit in the execution ledger: one entry per lifecycle phase, marked
 complete only when the phase's gate has passed and the phase's work is done, and
 marked skipped when the phase does not apply (e.g. phase 0 on an already-
-converged discussion) — the ledger is the execution record; status prose only
-reports outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+converged discussion) (`sks-task`).
 
 ## Goal anchoring
 
@@ -439,10 +438,9 @@ Deep recipes live in `references/`; read the file when its condition fires:
 - `references/pitfalls.md` — dual-clone discipline (skill mirror vs the
   org repo root), dirty working copies, kustomize generator-not-found,
   two `patches:` blocks, alias-in-prose, body wrapping.
-- `sks-edit` `references/sops-secrets.md` — decrypt-editing
-  sops files for Flux: recipient set,
-  unwrapped binary, INI store traps, extension-driven format, live-config
-  seeding.
+- `sks-edit` `references/sops-secrets.md` — editing
+  sops files: creation rules and recipients, file naming, `sops set`,
+  Flux output formats.
 - `references/route-audit.md` — auditing Gateway routes: hostname dupes,
   nishir/nishir-tailnet split, forbidden annotations, reading the live
   Envoy route table from the gateway admin config dump.
@@ -466,7 +464,7 @@ Deep recipes live in `references/`; read the file when its condition fires:
 - `references/css-quote-loop.md` — treefmt vs eslint style wars in
   dual-formatter repos (quotes, key order, hex case, degradations).
 - `references/pnpm-monorepo.md` — pnpm/TS monorepos (websites, fade):
-  worktree devenv, per-package tsc, import rewrites, ghstack poisoning.
+  worktree devenv, per-package tsc, import rewrites.
 - `references/orphaned-record-drift.md` — live records drifting from
   manifests (orphaned CRs, stale state).
 
@@ -481,10 +479,7 @@ worker's own say-so.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `docs/agent-workflow.md` — the standard workflow map and coordination
   ladder this loop plugs into.
 - `sks-plan` / `sks-iterate` — the plan plane and the loop that hands this

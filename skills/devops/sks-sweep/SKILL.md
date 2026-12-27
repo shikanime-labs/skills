@@ -4,7 +4,7 @@ description: >-
   Use when running or authoring a sweep — cron fleet audits, repo hygiene,
   notification scans: the silent-when-green contract, two-pass applies, and the
   traps that silently zero a sweep.
-version: 0.2.2
+version: 0.2.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -74,9 +74,7 @@ This skill is the recipe, not the palate.
 Track the sweep in the execution ledger: one entry per host/service swept,
 marked complete only when that unit's pass has run and its counts (found,
 enqueued, deduped) have been delivered, and marked skipped with a reason when a
-unit is out of scope for this run — the ledger is the execution record; status
-prose only reports outcomes. Read `sks-task` for the ledger toolset of the
-harness in use.
+unit is out of scope for this run (`sks-task`).
 
 ## Match table
 
@@ -117,10 +115,7 @@ script misbehaves.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-schedule` — owns cron job creation, naming, and idempotency keys.
 - `sks-gc` — owns what makes a branch/worktree garbage.
 - `sks-audit` — owns the fleet-health finding surfaces.

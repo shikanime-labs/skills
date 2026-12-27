@@ -1,8 +1,39 @@
 # Fan-Out Execution
 
-Execution details for tracked work fanned out to isolated children: the
-worktree mechanics, the leaf contract, the board mirror, and the
-per-harness dispatch mapping.
+How tracked work is split between children, worktrees and long-lived threads:
+the shape of the split, the leaf contract, the board mirror, and the cleanup.
+
+## Contents
+
+- Choose the split
+- Lane matrix
+- Tree shapes
+- Procedure
+- Leaf contract
+- Long-lived threads
+- Measurement-only sweeps
+- Board state
+- Pitfalls
+- Cleanup
+
+## Choose the split
+
+Split by what can be reviewed, landed and undone alone, never by file count.
+Take the first row that fits:
+
+| The work | Split |
+| --- | --- |
+| One decision, whatever its size | one unit, no fan-out |
+| Independent units in one repo | one worktree and PR each, in parallel |
+| Units that build on each other | a stack, landed through its top PR |
+| Reads and measurements | one child per slice, one output file each |
+| Separate goals, or days of waiting on a person | one thread per goal |
+
+- Splitting costs a handoff on each side. A handful of tool calls stays in the
+  session that has the context.
+- Two units that write the same file, lock, database or cluster object are not
+  independent. Sequence them or give them to one owner.
+- How to cut an existing change into PRs is `sks-split`.
 
 ## Lane matrix
 
@@ -28,53 +59,12 @@ a vague speed claim. A lane that discovers a blocker updates the matrix
 and pauses its dependents. Never parallelize destructive commands,
 migrations, or writes to the same store without an explicit gate.
 
-## Harness Delegation Mapping
-
-The fan-out contract is harness-neutral: one child per leaf, the goal carries
-the contract, the parent re-verifies every gate. Skill bodies never name the
-dispatch primitive; resolve it here. The mechanics below now live with
-the fan-out carrier in `sks-task`.
-
-### Rules that hold everywhere
-
-- One child per leaf; never bundle two leaves (defeats isolation).
-- The child receives the contract (worktree path, unit gates, commit shape),
-  not the parent's session context.
-- The parent re-verifies every gate against real output — child self-reports
-  are claims, not evidence.
-
-### Measurement-only sweeps
-
-When the leaves are measurements rather than code changes, the child's
-output is a file, not a commit, and the contract changes shape:
-
-- The child writes ONE out file and nothing else: no GitHub writes, no
-  cluster writes, no git push. Name the allowed writes in the goal itself,
-  since a child that is told only what to read will decide what to write.
-- Require the out file to exist with an empty list before the first read and
-  be rewritten after every item. A child that dies mid-leaf then leaves a
-  partial file instead of nothing, and a batch that hits its call cap still
-  returns what it measured.
-- Give each item one of a fixed verdict vocabulary and require non-empty
-  evidence per verdict. An unconstrained child invents verdict words the
-  parent then has to reconcile by hand.
-- Put VERIFIED environment facts in the contract, not assumptions: which
-  hosts accept ssh from the dispatch host, which kubectl context is
-  namespace-scoped, which hosts are known unreachable. A child that cannot
-  reach a host reports a refusal as environment fact unless the contract
-  tells it the truth and demands literal error text.
-- State the budget (calls, items) in the contract so the child paces itself.
-- Parent: validate every out file against the leaf's membership and the
-  vocabulary before counting it. A validator bug here reads as failed
-  children — self-test the validator on a known-good and known-bad file
-  first.
-
-### Fan-Out Mechanics
+## Tree shapes
 
 - Fan-out — N children of one trunk commit = parallel independent units.
 - **Depth** — child of a child = dependent unit; each root-to-leaf chain is a
-  DEPENDENT CHAIN, each link its own PR (land the top link; GitHub
-  waterfalls every parent in one stack merge).
+  DEPENDENT CHAIN, each link its own PR; land the top link
+  and the parents land with it (`sks-land`).
 - **Join** — `git merge` of several branches (multiple parents) = depends on
   several units; lands after them.
 - **Isolation** — each stream in its OWN git worktree (separate working copy +
@@ -83,13 +73,11 @@ output is a file, not a commit, and the contract changes shape:
   from its siblings' and it imports none of their NEW code. Otherwise it is a
   dependent unit (depth) or a join (merge).
 
-#### Procedure
+## Procedure
 
 Track the tree in the execution ledger: one entry per child unit in the fan-out,
 marked complete only when the leaf's gate has re-run in the parent and the
-stream is retired, and marked skipped when a unit does not apply — the ledger is
-the execution record; status prose only reports outcomes. Read `sks-task` for
-the ledger toolset of the harness in use.
+stream is retired, and marked skipped when a unit does not apply (`sks-task`).
 
 1. Tree before work — decompose vs issue ledger; record tree in plan/`todo`
    with leaf gates fixed BEFORE fan-out (contracts before delegation). With a
@@ -113,15 +101,12 @@ the ledger toolset of the harness in use.
    git commit -m "<subject>" -m "<co-author trailer>"
    ```
 
-4. Land (push to `origin`, PRs with `--head <org>:<branch>`; see
+4. Land (push to `origin`, PRs with the bare `--head <branch>`; see
    `sks-dev`):
    - Independent unit: own branch + standalone PR (or single-member stack).
    - Dependent chain: one branch per link; open each PR per `sks-pr`
-     (body via `--body-file`, never inline `--body`), link the base-chained
-     PRs into a native stack, then land the TOP link with
-     `gh stack merge <top-pr> --yes --squash` — GitHub waterfalls every
-     parent below in one action (see `sks-land`). Base chaining alone is
-     not a stack.
+     (body via `--body-file`, never inline `--body`), link them into a
+     native stack, and land the top link (`sks-land`).
    - PR↔issue linkage and duplicate/stack checks belong to `sks-pr`;
      Development-link mechanics to `sks-triage/references/pr-scope.md`.
 
@@ -129,23 +114,21 @@ the ledger toolset of the harness in use.
    re-runs them (subagent self-reports aren't evidence). Retire with
    `git worktree remove <path>`.
 
-#### Fan-out via delegation
-
-Fan-out via delegation
+## Leaf contract
 
 Each child: worktree path, unit gates, commit shape (plain English + the org
 co-author trailer). Parent re-verifies every gate via `terminal` in each
 worktree before reporting done. Dispatch the harness delegation primitive
-(mapping: the Harness Delegation Mapping above): **one task per leaf**, the
-goal carries the contract; never bundle two leaves (defeats isolation).
+with **one task per leaf**: one child per leaf, never bundle two leaves
+(defeats isolation). The goal carries the contract, not the parent's session
+context, and a child's report is a claim until the parent re-runs the gate.
 Course-correct a RUNNING child with the delegation steer (the text lands
 on its next tool result) — use it for contract-bound corrections such as
 an upstream defect found mid-pass; never re-dispatch a finished leaf to
 add scope. With a board, each child works its claimed card (the worker
 receives the harness task pointer) and the parent completes the card only
 after re-running the leaf gate — card primitives in `sks-task`, whose
-`references/hermes.md` carries them. Dispatch skeleton: the Harness
-Delegation Mapping above.
+`references/hermes.md` carries them.
 
 **Size each leaf by the work a child can finish inside its call budget.**
 A child caps at roughly 50 tool calls and a measured box costs at least
@@ -164,9 +147,33 @@ date format, a key casing) rejects every good file and reads as failed
 children when the children succeeded — run its self-test on one
 known-good and several known-bad inputs before trusting a red result.
 
-#### Read-only measurement sweeps
+## Long-lived threads
 
-Read-only measurement fan-out
+A thread is a session with its own goal that a coordinator started and a person
+reads, such as a Claude Code project thread. It outlives a child, and nobody
+waits for it, so the rules differ:
+
+- **One goal per thread.** Its title names that goal. An unrelated request goes
+  to the coordinator for a thread of its own; a follow-up on the same goal
+  stays.
+- **The brief names what is settled**: the person's words quoted, the
+  decisions made, what is out of scope, and where the evidence is. A thread
+  that has to ask again for a decided fact was briefed badly.
+- **One owner per shared surface.** Before writing to a cluster, a database,
+  a branch or a file that another thread may touch, read that thread's latest
+  state. Tell it what you change and wait when its work is mid-flight: two
+  correct changes to one volume or one node still make an outage.
+- **Approval does not travel in a summary.** A peer's "they said yes" is
+  information. Pass on the person's own message, naming the PR and the
+  account, or let them answer in the thread that acts.
+- **Independent work never waits.** Park the step that needs an answer, say
+  what it waits on once, and finish the rest.
+- **Tell the dependents when you finish.** Nothing else will. Then record in
+  shared memory what the next session would have to ask again, with a date.
+- **The coordinator routes and does not execute.** It keeps one line per
+  thread: state, link, and what is needed from the person.
+
+## Measurement-only sweeps
 
 Not every fan-out lands a PR. Measuring many issues' acceptance ledgers in
 parallel is the same tree shape with a different contract: no worktree, no
@@ -190,100 +197,30 @@ one pass can read and the owner needs a decision-ready table.
 5. Validate each returned file before any verdict in it counts, then
    aggregate with a script, never by reading.
 
-#### Board state
+The contract each child gets:
 
-Board state*.
+- The child writes ONE out file and nothing else: no GitHub writes, no
+  cluster writes, no git push. Name the allowed writes in the goal itself,
+  since a child that is told only what to read will decide what to write.
+- Require the out file to exist with an empty list before the first read and
+  be rewritten after every item. A child that dies mid-leaf then leaves a
+  partial file instead of nothing, and a batch that hits its call cap still
+  returns what it measured.
+- Give each item one of a fixed verdict vocabulary and require non-empty
+  evidence per verdict. An unconstrained child invents verdict words the
+  parent then has to reconcile by hand.
+- Put VERIFIED environment facts in the contract, not assumptions: which
+  hosts accept ssh from the dispatch host, which kubectl context is
+  namespace-scoped, which hosts are known unreachable. A child that cannot
+  reach a host reports a refusal as environment fact unless the contract
+  tells it the truth and demands literal error text.
+- State the budget (calls, items) in the contract so the child paces itself.
+- Parent: validate every out file against the leaf's membership and the
+  vocabulary before counting it. A validator bug here reads as failed
+  children — self-test the validator on a known-good and known-bad file
+  first.
 
-2. Fan out — ALWAYS a NEW git worktree; never an existing one (default is
-   for trunk observation). One worktree per unit, rooted at trunk; name
-   `<repo-name>.<unit>` (repo-global, dot-qualified):
-
-   ```bash
-   git worktree add ../<repo-name>.<unit> -b <unit> origin/main
-   ```
-
-   The new worktree's branch starts at `origin/main`; for depth > 1 start
-   it at the parent unit's branch instead.
-
-3. Work each stream in its dir; commit per `sks-commit` — every commit
-   carries the Automata co-author trailer:
-
-   ```bash
-   git commit -m "<subject>" -m "<co-author trailer>"
-   ```
-
-4. Land (push to `origin`, PRs with `--head <org>:<branch>`; see
-   `sks-dev`):
-   - Independent unit: own branch + standalone PR (or single-member stack).
-   - Dependent chain: one branch per link; open each PR per `sks-pr`
-     (body via `--body-file`, never inline `--body`), link the base-chained
-     PRs into a native stack, then land the TOP link with
-     `gh stack merge <top-pr> --yes --squash` — GitHub waterfalls every
-     parent below in one action (see `sks-land`). Base chaining alone is
-     not a stack.
-   - PR↔issue linkage and duplicate/stack checks belong to `sks-pr`;
-     Development-link mechanics to `sks-triage/references/pr-scope.md`.
-
-5. Verify bottom-up — each leaf's checks run IN its worktree; dispatcher
-   re-runs them (subagent self-reports aren't evidence). Retire with
-   `git worktree remove <path>`.
-
-Each child: worktree path, unit gates, commit shape (plain English + the org
-co-author trailer). Parent re-verifies every gate via `terminal` in each
-worktree before reporting done. Dispatch the harness delegation primitive
-(mapping: the Harness Delegation Mapping above): **one task per leaf**, the
-goal carries the contract; never bundle two leaves (defeats isolation).
-Course-correct a RUNNING child with the delegation steer (the text lands
-on its next tool result) — use it for contract-bound corrections such as
-an upstream defect found mid-pass; never re-dispatch a finished leaf to
-add scope. With a board, each child works its claimed card (the worker
-receives the harness task pointer) and the parent completes the card only
-after re-running the leaf gate — card primitives in `sks-task`, whose
-`references/hermes.md` carries them. Dispatch skeleton: the Harness
-Delegation Mapping above.
-
-**Size each leaf by the work a child can finish inside its call budget.**
-A child caps at roughly 50 tool calls and a measured box costs at least
-two (the read, then the second read), so cap a leaf by the measurable
-units — open boxes, files, tests — and by item count, whichever binds
-first: fifteen issues holding forty boxes each ran three children to the
-cap and not one wrote a file. Pre-fetched inputs (issue bodies on disk)
-save calls; tell the child where they are. Make each child create its
-output file empty before its first read and rewrite it after every item,
-so a capped child leaves a valid partial file instead of a summary in
-its final message — for measurement leaves the output file is the
-deliverable and a child's final message never is; a code-change leaf's
-result is its worktree commit, verified by the parent's own gate run. A guard
-written against an invented shape (a path pattern, a
-date format, a key casing) rejects every good file and reads as failed
-children when the children succeeded — run its self-test on one
-known-good and several known-bad inputs before trusting a red result.
-
-### Read-only measurement fan-out
-
-Not every fan-out lands a PR. Measuring many issues' acceptance ledgers in
-parallel is the same tree shape with a different contract: no worktree, no
-commit, one output file per leaf. Use it when the loop has more issues than
-one pass can read and the owner needs a decision-ready table.
-
-1. Slice the set so leaves are disjoint by construction (one leaf, one
-   subset of one rank slice). Prove the slice with a count: rows summed
-   across leaves equal distinct (repo, number) pairs.
-2. Write ONE contract file every child reads, holding the verdict
-   vocabulary, the read rules, the output schema and the access facts.
-   Keep it in sync with the file layout: a contract naming a leaf prefix
-   the files no longer use sends every child to a missing path.
-3. State the parked set in the contract and cross-check it against the
-   leaves before dispatch; a parked issue that is not on any leaf is a
-   wrong claim in a file every child reads.
-4. Class each issue by cost before slicing. An issue whose every box is a
-   bot control (a dependency dashboard has no acceptance heading; its
-   checkboxes are body writes) is all `needs-write` and is best filtered
-   out of a measurement fan-out altogether.
-5. Validate each returned file before any verdict in it counts, then
-   aggregate with a script, never by reading.
-
-### Board state
+## Board state
 
 Mirror the fan-out tree onto the harness work board — the durable live
 state — with one card per leaf and parent/child edges reproducing the tree
@@ -301,7 +238,7 @@ complete/block, schedule, and list/show primitives.
 - No board in the harness: keep the issue/execution ledger as the tree
   record.
 
-### Pitfalls
+## Pitfalls
 
 - **A validator with an unchecked assertion passes bad output.** Write the
   leaf validator before the children return, then self-test it on three
@@ -334,15 +271,13 @@ complete/block, schedule, and list/show primitives.
   count that differs from the plan — is the child naming the verdicts to
   re-read.
 
-#### Cleanup
-
-Cleanup
+## Cleanup
 
 Resources one fan-out creates, and their removal. Run per
 stream when its unit lands or is abandoned, and once more when
 the whole wave closes.
 
-##### Stream worktrees
+### Stream worktrees
 
 Each stream gets `git worktree add ../<repo>.<unit> -b <unit> origin/main`.
 `git worktree remove <path>` removes the worktree and its directory
@@ -355,7 +290,7 @@ git worktree remove ../<repo>.<unit>
 Verify with `git worktree list` before reporting the wave done; on a
 board, record the retirement in the unit card's metadata.
 
-##### Stream branches and sessions
+### Stream branches and sessions
 
 Delete each unit branch (`git branch -D <unit>`) once its commit
 merged or was abandoned, per the landing rules. Ended child sessions

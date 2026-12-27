@@ -50,14 +50,6 @@ Full reconciliation doctrine (stylistic:false config shape, formatter
 degradation, fixed-point ship gate, astro check SQLITE_BUSY):
 `references/css-quote-loop.md`.
 
-## accounts IdP stack is ghstack-shaped but broken
-
-PRs #306–#327 use `gh/shikanime/N/{base,head,orig}` refs, but `orig` does
-not exist on the remote → `ghstack submit`/`checkout` fail ("poisoned
-commit"). Stack new work as a plain PR with
-`--base gh/shikanime/<tip#>/base`; GitHub retargets to main as lower PRs
-land. Landing into a stack base with `gh pr merge --squash --admin` works.
-
 ## Old eslint-config bases fail lint on dprint-formatted code (verified #338)
 
 Older stack bases branched before `stylistic: false` existed → `eslint .`

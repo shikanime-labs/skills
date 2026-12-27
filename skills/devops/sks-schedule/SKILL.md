@@ -4,7 +4,7 @@ description: >-
   Use when creating, editing, or auditing scheduled agent jobs — cron for the
   agent, Hermes cron: job naming, prompt shape, producer contract, toolsets,
   continuity, idempotency keys, one-shot cleanup.
-version: 0.5.2
+version: 0.5.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -82,9 +82,7 @@ cron fleet drift via `sks-sweep` `references/cron-fleet.md`.
 Track the job in the execution ledger: one entry per procedure step, marked
 complete only when the step's "Completes when" readback has passed, and marked
 skipped with a reason when a step does not apply, such as the watchdog wrapper
-on a producer that is not a watchdog — the ledger is the execution record;
-status prose only reports outcomes. Read `sks-task` for the ledger toolset of
-the harness in use.
+on a producer that is not a watchdog (`sks-task`).
 
 1. Name it `<frequency>-<verb>-<subject>`: verb first naming the
    action the run takes, subject second: `daily-sweep-github`,
@@ -214,10 +212,7 @@ The store path and the read snippet: see this skill's
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - This skill's harness references — `references/hermes.md`: the store shape, the
   mutation tool and its rules, the read-back gate, the kanban-first card shape,
   and the drift pitfalls behind the pointers above; `references/dsh.md`,

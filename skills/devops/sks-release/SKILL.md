@@ -3,7 +3,7 @@ name: sks-release
 description: >-
   Use when cutting a release of the skills catalog: verify green main, bump
   manifest versions, signed tag, published notes, RC pre-release when unproven.
-version: 0.2.2
+version: 0.2.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -54,9 +54,7 @@ shikanime org.
 Track the cut in the execution ledger: one entry per procedure step, marked
 complete only when the step's verification has run and read back (the green
 gate, the tag signature, the body-length readback), and marked skipped with a
-reason when a step does not apply — the ledger is the execution record; status
-prose only reports outcomes. Read `sks-task` for the ledger toolset of the
-harness in use.
+reason when a step does not apply (`sks-task`).
 
 ### 1. Gate: green main at the remote tip
 
@@ -181,10 +179,7 @@ and both manifests read the released version on main.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-milestone` — the release plane this cut closes out.
 - `sks-land` — landing the version-bump commit.
 - `sks-edit` `references/github-text.md` — notes prose and tooling discipline.
