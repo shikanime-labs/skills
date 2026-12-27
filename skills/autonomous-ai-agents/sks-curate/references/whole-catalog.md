@@ -78,6 +78,12 @@ ledger is the execution record; status prose only reports outcomes. Read
      never a silent skip. Mechanics: `references/hermes-resync.md`
      (Profiles).
 
+   - Clear what the catalog dropped: an update never removes a skill, so a
+     merged or renamed one stays installed and still triggers. Archive the
+     installed skills that came from the catalog and are gone from `main`,
+     leave hand-added ones, and replace the old name in cron jobs' skill
+     lists.
+
    - Sync the plugins of the main agent and of every profile. Read
      `references/hermes-plugins.md` when the agent runs Hermes: it lists
      what each home needs and how to install it.
