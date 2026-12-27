@@ -35,7 +35,6 @@ plugins:
   enabled:
     - disk-cleanup
     - honcho
-    - ponytail
 providers:
   shikanime:
     api: https://inference.i.shikanime.studio/v1
