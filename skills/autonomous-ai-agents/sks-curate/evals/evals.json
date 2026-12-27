@@ -135,7 +135,6 @@
         "references/hermes-resync.md: Body names hermes profile show \u003cname\u003e as the per-profile source-health check",
         "references/hermes-resync.md: Profiles: the distribution owns each profile's config.yaml, and 'hermes profile update' needs '--force-config' to refresh it",
         "references/hermes-plugins.md: Plugins: installs each enabled plugin per home with 'hermes plugins install --no-enable', using '-p \u003cprofile\u003e' for profiles",
-        "references/hermes-plugins.md: Plugins: ponytail is cloned at a pinned revision because the curated catalog does not carry it",
         "references/whole-catalog.md: Body treats a catalog profile that is not installed as a gap to install, not a skip",
         "references/whole-catalog.md: Body verifies the resync against the installed skill list",
         "references/whole-catalog.md: Body: land first, resync second — resync only after the change lands on 'main'",
