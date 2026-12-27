@@ -44,8 +44,8 @@ Follow sks-curate references/whole-catalog.md, step 5 only, for the main
 agent, every installed profile and the plugins. If the main agent's skills
 come from a read-only folder, leave them and don't copy them. Don't ship
 anything, don't contact other agents, don't restart your gateway and don't
-edit the main config.yaml. Start the work in the background, reply "started" now, and answer
-later questions in this conversation with its state.
+edit the main config.yaml. Start the work in the background, reply "started"
+now, and answer later questions in this conversation with its state.
 Report when done: revision, skills changed, profiles updated, plugins missing,
 skills folder read-only (yes or no, and its version), local edits you kept,
 restart needed (yes or no), errors.
