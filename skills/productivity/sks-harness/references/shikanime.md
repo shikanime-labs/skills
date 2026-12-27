@@ -84,8 +84,9 @@ here when a second skill needs it, never as a copy.
 - "Merge" means onto `main`, never into the PR below.
 - Independent PRs that are approved go to the queue together. Do not wait for
   one to land before queueing the next.
-- A migration is approved as a whole stack and lands in one go, so that the
-  repo never sits half migrated.
+- A migration is approved as a whole stack and landed together. A merge queue
+  may still land it in parts, so each layer leaves the repo working; when one
+  cannot, that migration is a single PR.
 - Then land in dependency order with `gh pr merge --squash
   --match-head-commit <sha>`, or per "Stacks" in `sks-land`
   `references/landing-gates.md`. `--admin` never satisfies a code-owner

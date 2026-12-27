@@ -92,7 +92,9 @@ already know is single (`sks-delegate`).
    keep the translation matrix at zero; a stacked child that
    translates between two paradigms is a defect, not a shape —
    prefer finishing one transition across a stack before opening
-   the next. A migration is one stack: review it link by link, land it whole.
+   the next. A migration is one stack: review it link by link, land it together.
+   Each link leaves the repo working, since a merge queue may land them in
+   parts; links that cannot are one PR.
 
 3. Split each mixed commit, non-interactively. Two forms, by file shape:
 
@@ -132,7 +134,8 @@ already know is single (`sks-delegate`).
    no stack, so landing order is free. Commit per unit with the repo's
    required inline signing/author `-c` flags, push all sibling branches in
    one push, open one draft PR per unit, then close the mixed PR. Siblings
-   land in any order, queued together; a stack lands through `sks-land`.
+   land in any order through `sks-land`, all queued at once where the base
+   has a merge queue; a stack lands there through its top PR.
    Commit descriptions follow `sks-commit`.
 
 ## Pitfalls

@@ -329,20 +329,30 @@ Base chaining alone is not a stack: link the PRs into a native one first.
    on another PR's branch while every PR reads merged.
 4. Merge the TOP PR: `gh stack merge <top-pr> --yes --squash`. It lands that PR
    and every unmerged parent in one all-or-nothing action, never base first.
-   On a merge-queue base it enqueues them and the queue picks the method. It
-   cannot bypass a merge requirement, so `--admin` has no place here.
-5. Prove that `main` advanced (`git ls-remote` plus the log). When it did not,
-   open one PR on `main` with the remaining delta instead of merging again.
+   On a merge-queue base only the queueing is atomic: the queue picks the
+   method and may land the PRs in separate groups. The merge cannot bypass a
+   requirement, so `--admin` has no place here.
+5. Wait for the end of that operation: `merged` or `failed`, and in a queue
+   every link merged or ejected. While GitHub still owns the merge, open
+   nothing and submit nothing.
+6. Prove each link by its own PR state and its commit on `main` (`git ls-remote`
+   plus the log); `main` moving is not proof. Only for links that ended
+   without landing, open one PR on `main` with the remaining delta.
 
 Without the extension, use the asynchronous API, the only call GitHub accepts
 on a stacked PR; `gh pr merge` and `--auto` refuse with "part of a stack".
-It goes through the merge queue where the base has one:
+It goes through the merge queue where the base has one. `enqueued` ends the
+request, not the landing, so follow the queue from there:
 
 ```bash
 gh api -X PUT repos/<o>/<r>/pulls/<top-pr>/merge-async \
   -H 'X-GitHub-Api-Version: 2026-03-10' -f sha=<head>
 gh api repos/<o>/<r>/pulls/<top-pr>/merge-async/<uuid>   # until not pending
 ```
+
+Without a queue, add `-f merge_method=squash`, since the default is a merge
+commit, and `commit_title` and `commit_message` per the squash hygiene above.
+A queue supports none of the three. Read the landed trailers back either way.
 
 - **The branch below already merged.** A push or a base change moves the merge
   base, and the approval disappears within seconds. In this order: unstack

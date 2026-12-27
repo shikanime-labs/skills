@@ -24,10 +24,10 @@ Take the first row that fits:
 | The work | Split |
 | --- | --- |
 | One decision, whatever its size | one unit, no fan-out |
-| Independent units in one repo | one worktree and one PR each, landed in parallel |
-| Units that build on each other | a stack, landed in one go |
+| Independent units in one repo | one worktree and PR each, in parallel |
+| Units that build on each other | a stack, landed through its top PR |
 | Reads and measurements | one child per slice, one output file each |
-| Separate goals, or work that waits days on a person or a rollout | one thread per goal |
+| Separate goals, or days of waiting on a person | one thread per goal |
 
 - Splitting costs a handoff on each side. A handful of tool calls stays in the
   session that has the context.

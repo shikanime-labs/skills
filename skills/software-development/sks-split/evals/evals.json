@@ -24,7 +24,7 @@
         "Body uses git cherry-pick with explicit shas resolved from git log",
         "Body directs siblings to each parent directly on origin/main",
         "Body verifies the resulting chain with git log before landing",
-        "Body states siblings land in any order while a native stack lands top-first through sks-land"
+        "Body states siblings land in any order while a stack lands through its top PR, both through sks-land"
       ]
     },
     {

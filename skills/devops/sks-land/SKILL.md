@@ -360,8 +360,8 @@ close/reopen kick, branch-delete lag:
 - [ ] Lone PR merged via `scripts/land.py land` (fallback: the squash
       merge command in `references/landing-gates.md`); stacked PRs
       top-first with the stack-merge command, all parents in one action
-      — or, extension absent per the org rule, parent first as a lone
-      PR, child re-verified after.
+      — or, extension absent, through the asynchronous API; never parent
+      first. Every link proven landed.
 - [ ] On a merge-queue base: armed bound to the head after approval, the
       queue's group run green, the landed sha read after the merge.
 - [ ] Landing branch removed locally and reconciled on origin.
