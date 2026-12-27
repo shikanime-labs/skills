@@ -9,8 +9,8 @@ load. The body references each one by step.
 - [Probe each target from ground truth](#probe-each-target-from-ground-truth-step-2)
 - [Source canonical content](#source-canonical-content-step-3)
 - [Plan lines for mutations](#plan-lines-for-mutations-step-4)
-- [Mutate issues and PRs, open the PRs](#mutate-issues-and-prs-open-the-prs-step-5)
-- [Prove the landed batch from main](#prove-the-landed-batch-from-main-step-7)
+- [Mutate issues and PRs, open the PRs](#mutate-issues-and-prs-open-the-prs-step-6)
+- [Prove the landed batch from main](#prove-the-landed-batch-from-main-step-8)
 - [Verify merges](#verify-merges)
 - [Probe output format](#probe-output-format)
 - [Read errors, stale blobs, bot noise](#read-errors-stale-blobs-bot-noise)
@@ -55,14 +55,14 @@ numeric column fails "'37' not found" minutes into a batch. Full-command
 plan lines beat argument-list columns: `$args` word-splitting shatters
 `--add-label "technical debt"` into two garbage args.
 
-## Mutate issues and PRs, open the PRs (step 5)
+## Mutate issues and PRs, open the PRs (step 6)
 
 Issue and PR targets bypass the clone: they are applied via `gh api` inside
 the same plan-file loop, then each is read back to confirm the write. One
 PR per repo (`sks-pr`) opens from `--head <org>:<branch>` only on explicit
 go-ahead.
 
-## Prove the landed batch from main (step 7)
+## Prove the landed batch from main (step 8)
 
 The artifact changed on every target (`contents?ref=main`); every merge
 commit is contained in `main` (the `compare/<merge>...main` call reports

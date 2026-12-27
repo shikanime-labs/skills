@@ -1,22 +1,17 @@
-# Shikanime Org Conventions
+# Shikanime Curation Specifics
 
-Curation notes specific to the shikanime org:
-
-## Commit envelope
-
-- `skills` repo commits: plain capitalized title + labeled body
-  (`Design:`/`Related:`) + `Signed-off-by` — landed commits carry the
-  trailer; the Automata co-author rides by default per `sks-commit`.
+Common org rules: `sks-harness` → `references/shikanime.md`.
 
 ## Mirror catalog
 
 - Repo doctrine ships only the `sks` and `cpn` skill families; local
-  mirror-only categories stay untracked (see body gotchas).
+  mirror-only categories stay untracked (see the mirror bullets in the body's
+  Pitfalls).
 - Mirror catalog lives untracked; syncs can cull it silently. `origin/main`
   tracks only a subset of the operational catalog
   (~196 `SKILL.md` dirs on disk); whole categories (`apple/`, `media/`,
   `productivity/`, most `devops/` books) exist only as untracked mirror
-  files. An `export from jj` sync left the mirror HEAD on a stale tree and
+  files. An export sync once left the mirror HEAD on a stale tree and
   the untracked layer was gone from disk. Recover from the newest mirror
   commit that still carries the catalog: list additions via
   `git diff --name-only --diff-filter=A origin/main <sha> > <list>`, then
@@ -27,7 +22,3 @@ Curation notes specific to the shikanime org:
   trusting the catalog.
 - Local-only skill spot-check example after a mirror reset:
   `devops/envoy-byod-gateway`.
-- Working doctrine: long-term solutions over short-term fixes — fix the root
-  cause, never land a tactical patch that accrues debt. No hard SLA
-  constraints: correctness and durability outrank turnaround time; take the
-  time to do it properly.

@@ -11,6 +11,12 @@ applies a fix. The full method and known cycles live in `SKILL.md`.
     before proposing.
   - No → continue.
 
+- **Is the failing thing an agent run itself (looping, drift, no
+  progress)?**
+  - Yes → capture the failure state before any retry, classify the pattern,
+    take the smallest reversible action (SKILL.md, Known cycles).
+  - No → continue.
+
 - **Can you reproduce on demand?**
   - No → capture the live trace / add observability. Do not propose blind.
   - Yes → continue.

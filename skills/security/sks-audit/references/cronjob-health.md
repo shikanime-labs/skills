@@ -84,7 +84,7 @@ CP-admin vantage (`ssh root@ashira`,
 - `jobs -A` can return duplicate names across page boundaries on large
   clusters; the sweep dedups on namespace/name before grouping.
 - Synthetic-reproduction eval (vehicle A): follow the staged
-  fixture procedure in `sks-review` `references/toolchain.md`; it
+  fixture procedure in `sks-edit` `references/toolchain.md`; it
   creates a failing CronJob (every minute, `backoffLimit: 0`) and a
   suspended one in `kube-system` via the CP-admin vantage, waits for
   real backoff exhaustion, runs the sweep twice, asserts the failing
@@ -104,7 +104,7 @@ CP-admin vantage (`ssh root@ashira`,
 ## State directory
 
 The filing sweeps keep dedup state under one state dir:
-`HERMES_TRIAGE_STATE_DIR` overrides; else `~/.hermes/triage-state`.
+`HERMES_TRIAGE_STATE_DIR` overrides; else `$HERMES_HOME/triage-state`.
 Files: `cronjob-sweep-state.json`, `tls-expiry-sweep-state.json`,
 `remote-write-attribution-sweep-state.json`, and the advisory
 cross-check state file.

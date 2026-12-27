@@ -1,23 +1,40 @@
 ---
 name: sks-pr
-description:
-  "Use when opening a PR in a target-org repo: push to origin, bare --head,
-  plain-English title, issue linkage, isolation gate, opens as a draft."
-version: 0.5.0
+description: >-
+  Use when opening a PR in a target-org repo or taking its draft to ready for human review: push to origin, bare --head, issue linkage, isolation gate, opens as a draft, ready gate.
+version: 0.8.0
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-commit
+      - sks-converge
+      - sks-edit
+      - sks-issue
+      - sks-issue-refine
+      - sks-review
+      - sks-sudo
+      - sks-triage
   hermes:
     tags:
       - github
       - pull-requests
+      - review
     related_skills:
       - sks-commit
       - sks-sudo
       - sks-converge
-      - sks-pr-ready
       - sks-land
       - sks-harness
+      - sks-autopilot
+      - sks-edit
+      - sks-issue
+      - sks-issue-refine
+      - sks-plan
+      - sks-review
+      - sks-triage
 platforms:
   - linux
   - macos
@@ -26,24 +43,26 @@ platforms:
 
 # PR Creation
 
-Open PRs against the org repos (scope per `references/shikanime.md`):
+Open PRs against the org repos (scope per `sks-harness` `references/shikanime.md`):
 push to `origin`, open with `--head <branch>` (bare — add `<org>:` only for
 a fork branch), base `main`, plain-English (or `doc:`) title, issue linkage.
 Repo enforcement (branch protection, CI, hooks) is detected per repo.
 
+Automation runs start in `sks-autopilot`, whose auto-pr policy gates
+opening a PR when no operator prompted the work and loads this skill.
+
 ## Plan lookup
 
-Before working an item, read the `sks-plan` that produced it and use its unit
-table and dates. The plan owns Start date and Target date; never replace them
-with a guess. If no plan exists, say so and route the item back to `sks-plan`
-before proceeding.
+Before working an item, follow `sks-task` `references/plan-lookup.md`: read the
+plan record on the item, keep its dates, and route an unplanned item back to
+`sks-plan`.
 
 ## When to Use
 
 - "Open a PR in a target-org repo."
 - "Ensure issue linkage before creating a PR."
 - "Push to origin and land through the plain pull-request path" (stacking
-  and landing recipes in `references/pr-conventions.md`).
+  and landing recipes in `references/pr-landing.md`).
 - The trigger is the act of opening a PR in an org repo, not being asked
   to "open a PR": when a fix session ends with a push, run this whole
   procedure unprompted — template-probed body, draft state, isolation
@@ -68,11 +87,11 @@ issue instead of a merge.
 
 All PRs open from `origin` (the cloned org repo). Push the branch to `origin`
 and open with the bare `--head <branch>`: `<org>:<branch>` is a fork
-cross-reference that fails on a branch that already lives in the base repo
-(the failure text is in `references/github.md`). Use the `<org>:` prefix
-only when the branch lives in a fork. Where the local clone path and the gh
-remote disagree on owner spelling (see `references/shikanime.md`), trust the
-gh remote as canonical.
+cross-reference that fails on a branch that already lives in the base repo (the
+failure text is in `references/github.md`). Use the `<org>:` prefix only when
+the branch lives in a fork. Where the local clone path and the gh remote
+disagree on owner spelling (see `sks-harness` `references/shikanime.md`), trust
+the gh remote as canonical.
 
 ## Prerequisites
 
@@ -83,8 +102,9 @@ gh remote as canonical.
 - Linked issue exists and is triaged (entry gates owned by `sks-issue`, then
   `sks-triage`; an untriaged issue routes there before this skill
   proceeds); verify it matches the change
-  (`jj file annotate` / `jj show <commit>` if unsure).
+  (`git blame` / `git show <commit>` if unsure).
 - Branch pushed to `origin` before opening.
+
 Deep detail (squash/author/sign a finalized commit, content verification, and
 the full pitfalls list) lives in `references/squash.md` — load it before
 squashing or when diagnosing a squash/force-push/rebase failure.
@@ -94,7 +114,7 @@ squashing or when diagnosing a squash/force-push/rebase failure.
 Title parity with the commit subject, body headings, reviewer
 fill-empty, draft policy, and repo-class adaptation (semantic-release,
 templates, queue-enforced repos) are tabulated in
-`references/pr-conventions.md` - read before authoring the PR body;
+`sks-edit` `references/pr-conventions.md` - read before authoring the PR body;
 the repo's own conventions win where they diverge. No template at either
 location: use the fallback shape from
 `sks-edit` (`references/github-text.md`, Fallback Body Shapes).
@@ -104,11 +124,12 @@ location: use the fallback shape from
 ### 1. Branch + commit
 
 - Feature branch off `main` (e.g. `fix/rwx-nfs-v4.0`). `main` is protected on
-  some repos (see `references/shikanime.md`) — never commit directly to
-  `main`.
+  some repos (see `sks-harness` `references/shikanime.md`) — never commit
+  directly to `main`.
 - Cut every branch from a freshly fetched `origin/main`: `git fetch origin
-  && git reset --hard origin/main` BEFORE `git checkout -b`; a branch cut
-  from stale local main ships an already-merged older commit into the PR
+  && git checkout -b <branch> origin/main`. Never reset the current checkout
+  to get there; that discards uncommitted work. A branch cut from stale
+  local main ships an already-merged older commit into the PR
   as dangling baggage.
 - Commits per `sks-commit` (plain English / `doc:`; repo hook policy wins).
 
@@ -118,36 +139,36 @@ Every PR carries ONLY its own change set. Before pushing, verify both:
 
 1. Isolation — the change set is exactly the intended files, no
    foreign/dangling files from parallel agents or interrupted sessions.
-   - jj: `jj diff -r @ --stat` is the gate; `jj file list -r @` prints the
-     WHOLE tree, not the change set, so filtering it yields every file and a
-     false positive. Scope = the diff stat, nothing else.
-   - jj dirty check: `jj log -r @ --no-graph -T 'if(empty, "", "dirty\n")'`
-     plus `jj diff -r 'main@origin..@' --stat` (git checkouts:
-     `git status --porcelain --untracked-files=all` and
-     `git diff --stat origin/main..HEAD`). Orphan commits from other sessions
-     that sit on no remote branch must not ride the PR: `jj new main@origin`
-     and build there, never on top of an unpushed sibling.
+   - Scope gate: `git diff --stat origin/main..HEAD` is the gate;
+     `git ls-files` prints the WHOLE tree, not the change set, so filtering
+     it yields every file and a false positive. Scope = the diff stat,
+     nothing else.
+   - Dirty check: `git status --porcelain --untracked-files=all` plus
+     `git diff --stat origin/main..HEAD`. Orphan commits from other
+     sessions that sit on no remote branch must not ride the PR: branch
+     from `origin/main` and build there, never on top of an unpushed
+     sibling.
 2. Conflict-free base — the branch descends from the PR base with no
    conflict markers.
 
 ```bash
-jj rebase -d main
+git rebase origin/main
 ```
 
 - Conflict or `<<<<<<<` markers: STOP. Resolve (keep `main`'s additions AND the
-  fix), then `jj squash` / `jj resolve`. Never push conflict markers.
+  fix), then `git add` and `git rebase --continue`. Never push conflict markers.
   Remote cross-check: a conflicting or dirty merge state is a real conflict;
   a blocked state is pending CI, not conflict (the merge-state read and its
   values live in `references/github.md`).
-- `jj rebase` rewrites commits and drops signatures (jj auto-sign does not fire)
-  — re-sign with `jj sign -r @` and re-point the bookmark
-  (`jj bookmark set <branch> -r @`) before pushing (see `sks-dev`).
-- Any rewrite of an already-pushed commit (rebase, `jj describe`, squash)
-  leaves the bookmark on the OLD commit and a bare push then reports
-  `Nothing changed` while the PR head stays stale. Read
-  `references/jj-push.md` before force-pushing a rewritten branch: the
-  bookmark reset, the stale-head read-back, the same-sha guard, and the
-  stop for a head another session has moved.
+- `git rebase` rewrites commits and drops signatures — re-sign with
+  `git commit -S --amend --no-edit` or `git config commit.gpgsign` before
+  pushing (see `sks-dev`).
+- Any rewrite of an already-pushed commit (rebase, `git commit --amend`,
+  squash) is not a fast-forward: a plain push is rejected and the PR head
+  stays stale until the lease push lands. Read `references/git-push.md`
+  before force-pushing a rewritten branch: the lease push, the stale-head
+  read-back, the same-sha guard, and the stop for a head another session
+  has moved.
 - A correction that reverses a design rests on a premise: test the premise
   before undoing the work, and report the evidence with the revert either
   way. `sks-investigate` owns hypothesis testing; probe recipes are in
@@ -187,9 +208,8 @@ branches live in `references/github.md`.
 
 ```bash
 ORG=<org>
-jj git remote add origin "git@github.com:$ORG/<repo>.git" 2>/dev/null || true
-jj bookmark track <branch> --remote=origin
-jj git push --remote origin
+git remote add origin "git@github.com:$ORG/<repo>.git" 2>/dev/null || true
+git push -u origin <branch>
 ```
 
 Then open the PR with the create command in `references/github.md` — repo,
@@ -200,19 +220,19 @@ a successful push — name the head instead of re-pushing (the failure text
 is in the same file). The issue link is Development metadata added at
 triage, not a body line.
 
-`sks-harness` ships `scripts/push.py`, which runs this sequence for a jj
-workspace under the `gh` account that `--push-as` names.
+`sks-harness` ships `scripts/push.py`, which runs this sequence for a git
+worktree under the `gh` account that `--push-as` names.
 
 PRs assign no reviewer at opening: the repo's CODEOWNERS auto-requests
 the owners. Only `sks-triage` requests a reviewer, and only when the
-PR carries none (`references/shikanime.md`).
+PR carries none (`sks-harness` `references/shikanime.md`).
 
-Open every PR as a draft at creation. The promotion gate train belongs to
-`sks-pr-ready`; this skill does not flip the draft. A draft is a holding
+Open every PR as a draft at creation. The promotion gate train is in
+`references/ready-gate.md`; never flip the draft without it. A draft is a holding
 state, not a park: in repos whose CI workflow skips draft PRs (the skills
 repo's `Integration` workflow — its checks read prints nothing for a
-skipped draft) a parked draft can never satisfy the green gate; flip to
-ready via `sks-pr-ready` as soon as the change itself is complete, and hold
+skipped draft) a parked draft can never satisfy the green gate; take it to
+ready as soon as the change itself is complete, and hold
 the PR in draft only while the change is still incomplete.
 
 ### 2d. Verify mergeable after submit
@@ -221,16 +241,16 @@ The merge must read mergeable on the remote: a conflicting state means the
 rebase didn't take, a behind state means `main` advanced (rebase again) —
 the read and its values are in `references/github.md`.
 
-The mergeable verdict is computed lazily — a fresh `jj rebase -d main` +
-re-push forces the recompute. Don't declare done on a stale conflicting
-verdict.
+The mergeable verdict is computed lazily — a fresh `git rebase
+origin/main` + re-push forces the recompute. Don't declare done on a stale
+conflicting verdict.
 
 After the push, the PR's commit list (same file) must list EXACTLY the
 intended commit(s) before the PR is flipped to ready — a foreign commit in
 the list means rebase the branch, not merge-and-apologize.
 
 Read the pushed commit's signature through the API, not locally — it must
-read verified (`true`). Verify the remote head equals the local bookmark head
+read verified (`true`). Verify the remote head equals the local branch head
 the same way (both reads live in `references/github.md`), and grep
 the CI log for warnings the green check still carries — a passing `test`
 step can emit a
@@ -266,23 +286,32 @@ intended issue and nothing else; remove a wrong edge with the matching
 unlink mutation, the same shape. The mutations and the read-back live in
 `references/github.md`; recipe: `sks-triage` `references/pr-scope.md`.
 
+### 4. Take the draft to ready
+
+When CI is green and the PR should go to human review, read
+`references/ready-gate.md` and run its gates in order: head pinned, body
+reconciled with the diff, checks green, first review done, triage complete,
+mergeable, then the flip. The first failure stops the flip, and any push
+restarts the gates. The gate never merges; landing is `sks-land`.
+
 ## Post-steps
 
-- **Protected `main`** (repos listed in `references/shikanime.md`): a
+- **Protected `main`** (`sks-harness` `references/shikanime.md`): a
   separate approving review may be mandatory; don't self-merge if blocked.
-- **Merging**: `sks-land` owns the merge recipes and gates — read it before
-  any merge. The self-approval-blocked default (operator `lgtm` authorizes
-  an APPROVED review from the non-author account; merge pinned to the head
-  commit, never with an empty body — the required trailer goes in the merge
-  body) lives in `references/pr-conventions.md` (Landing) and
-  `references/shikanime.md`. Other repos: merge per allowed strategy once
-  green + reviewed.
+- **Merging**: `sks-land` owns the merge recipes and gates — read it before any
+  merge. The self-approval-blocked default (operator `lgtm` authorizes an
+  APPROVED review from the non-author account; merge pinned to the head commit,
+  never with an empty body — the required trailer goes in the merge body) lives
+  in `references/pr-landing.md` and `sks-harness` `references/shikanime.md`.
+  Other repos: merge per allowed strategy once green + reviewed.
 - **CODEOWNERS-gated repos** (`machines`, `knix`): agent merges are
   blocked from every direction and the admin bypass does NOT lift it — read
   `references/landing-protections.md` before attempting any merge
   variant, and surface the approve link instead of retrying variants.
 - **Direct landing**: user authorizing "push to main" / "land it" overrides the
   PR path — push directly, don't open a PR.
+- **After a yes, freeze the content.** Any push voids the approval, and a
+  changed design voids the yes. Finish follow-ups before asking.
 - **Docs follow-up**: if this PR changes user-facing behavior or adds a feature,
   plan a `sks-doc` update after merge: write the canonical detail in the repo's
   `docs/`, then update the wiki index to link it.
@@ -307,16 +336,16 @@ failing any class is untriaged — run `sks-triage` before reporting done.
   an open PR, or an identical title+body against a recently-closed one, is a
   halt, not a second PR.
 
-- **`nix build` in the repo root drops a `result` symlink that jj
-  auto-tracks into the change.** The new file enters the working-copy
-  commit immediately — a later push ships it even though the isolation
-  gate ran earlier, and one diagnostic build turns a scoped 4-file PR
-  into a 5-file merge. Rule: run `nix build`/`nix flake check` with
-  output out of the working tree, or re-run the isolation gate
-  (`jj diff -r @ --stat`, step 2) after any build command and before
-  the final push — `rm result` when it appears. Never absorb it with a
-  `.gitignore` line inside the same PR: an unrelated ignore rule breaks
-  isolation the same way the symlink did.
+- **`nix build` in the repo root drops a `result` symlink into the
+  working tree.** It is untracked, so a broad `git add -A` ships it even
+  though the isolation gate ran earlier, and one diagnostic build turns a
+  scoped 4-file PR into a 5-file merge. Rule: run `nix build`/`nix flake
+  check` with output out of the working tree, or re-run the isolation gate
+  (`git diff --stat origin/main..HEAD` plus
+  `git status --porcelain --untracked-files=all`, step 2) after any build
+  command and before the final push — `rm result` when it appears. Never
+  absorb it with a `.gitignore` line inside the same PR: an unrelated
+  ignore rule breaks isolation the same way the symlink did.
 
 - **Fetch the issue node id for THIS unit — never reuse one from the last.**
   The link mutation takes an opaque node id, and a node id carried over
@@ -376,22 +405,14 @@ required-checks-vs-runner-queue diagnosis.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `references/github.md` — the GitHub plane (template probes, duplicate
   search, create, merge-state and signature reads, Development link,
   verification read-back); the body names the load condition at each step.
-- `sks-edit` SKILL.md (prose rules) · `sks-commit`
+- `sks-edit` `references/github-text.md` (prose rules) · `sks-commit`
   (parity rule) · `sks-issue-refine` (converged issue) ·
   `sks-task` (stacked PRs) · `sks-triage` (metadata).
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

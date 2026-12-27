@@ -48,5 +48,5 @@ a fresh thread needs the diff anchor (path/line payload owned by
   review is submitted; posting outside a review needs the anchor
   payload.
 - A wrong-claim rectification on someone else's review comment: reply
-  with the proof, then `sks-moderate` (`OUTDATED`) when you hold
+  with the proof, then `references/moderation.md` (`OUTDATED`) when you hold
   moderation rights.

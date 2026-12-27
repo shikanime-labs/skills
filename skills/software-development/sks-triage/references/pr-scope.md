@@ -13,7 +13,7 @@ issues endpoint and needs a read-back.
 - Single-PR flow: the procedure below (fetch → discover → decide →
   apply → Development link → verify → reword → requalify).
 - Body reconciliation worked trap: `pr-body-reconciliation.md`.
-- Org facts: `pr-scope-shikanime.md` (shikanime orgs),
+- Org facts: `shikanime.md` (shikanime orgs),
   `pr-scope-cloud-pi-native.md` (cloud-pi-native repos).
 - Requalification invariants (never silent, links move too) are owned by
   the umbrella's step 4 and bind this flow.
@@ -41,12 +41,12 @@ gh api repos/"$R"/assignees --jq '.[].login'
   paths only if it exists. Never invent; drop anything absent from the list.
 
 - **assignee**: if none, the org default assignee
-  (`pr-scope-shikanime.md`) when in the repo's eligible list, else
+  (`shikanime.md`) when in the repo's eligible list, else
   `ASSIGNEE=$(gh api user --jq .login)` — always assign; the role is
   participation, not machine-routability.
 
 - **milestone**: which convention applies is an org fact
-  (`pr-scope-shikanime.md`); apply it, never a hardcoded scheme.
+  (`shikanime.md`); apply it, never a hardcoded scheme.
 
 - **project**: if repo boards and the PR unboarded, add it with:
 
@@ -66,7 +66,7 @@ gh api repos/"$R"/assignees --jq '.[].login'
   dropped.
 
 - **reviewers**: if no review requests, request the org default reviewer
-  (`pr-scope-shikanime.md`) unless they authored the PR — GitHub
+  (`shikanime.md`) unless they authored the PR — GitHub
   rejects author review requests (422); then another collaborator/team
   member; skip if none works.
 
@@ -187,9 +187,4 @@ gh project item-list <number> --owner <board-owner> --limit 200 --format json \
 
 ## Execution ledger
 
-Track the work in the harness todo toolset (`todo_list`): one entry per
-work item (gate, review round, investigation phase, issue, or hypothesis
-check; one plain entry for a single short action), marked complete only
-when the item's gate has passed and the read-back confirms it, and marked
-skipped with a reason when the item does not apply — the todo list is the
-execution record; status prose only reports outcomes.
+Track one entry per work item in the execution ledger (`sks-task`).

@@ -1,13 +1,23 @@
 ---
 name: sks-audit
-description:
-  "Use when auditing fleet or org health: security alerts, redteam, CI
-  failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
-  audits — dedup, file findings, fastlane fixes."
-version: 1.16.0
+description: >-
+  Use when auditing fleet or org health: security alerts, redteam, CI failures,
+  alerting, Flux readiness, k8s events, SDLC efficiency, source-code audits —
+  dedup, file findings, fastlane fixes.
+version: 1.16.4
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on:
+      - sks-adversarial
+      - sks-edit
+      - sks-fastlane
+      - sks-issue
+      - sks-sweep
+      - sks-task
+      - sks-triage
   hermes:
     tags:
       - audit
@@ -18,14 +28,16 @@ metadata:
       - flux
       - monitoring
     related_skills:
-      - sks-issue
-      - sks-fastlane
       - sks-adversarial
-      - sks-task
+      - sks-edit
+      - sks-fastlane
+      - sks-harness
+      - sks-issue
       - sks-maintenance
       - sks-schedule
       - sks-sweep
-      - sks-harness
+      - sks-task
+      - sks-triage
 platforms:
   - linux
   - macos
@@ -45,6 +57,16 @@ target moved. The fleet ledger — known flappers and standing gap
 candidates — lives in `references/findings-ledger.md`; read it before
 dedup. Live per-sweep findings and resolutions go to the operational
 state dir, never into the catalogued ledger.
+
+## When to Use
+
+- "Is the fleet healthy?" / "audit the org": sweep one surface or all.
+- A scheduled audit run names a surface from the table below.
+- An advisory, an alert, or a red CI run needs dedup and a filed issue.
+
+Don't use for: fixing the finding beyond the fastlane scope (`sks-dev`),
+root-causing one defect (`sks-investigate`), or the recipe of the sweep
+itself (`sks-sweep`).
 
 ## Procedure
 
@@ -108,13 +130,15 @@ deep-dive references:
 | GitHub security alerts | `references/github.md` |
 | Advisory cross-check (403 fallback) | `references/advisory-crosscheck.md` |
 | Perimeter redteam | `references/redteam.md` |
+| Web perimeter edge audit | `references/perimeter.md` |
 | CI failures | `references/ci-failures.md` |
 | Alertmanager alerts | `references/alertmanager.md` |
 | Flux readiness | `references/flux.md` |
 | Kubernetes warning events | `references/kubernetes-events.md` |
 | Fleet host health | `references/host-health.md` |
 | SDLC efficiency | `references/sdlc-efficiency.md` |
-| Source-code security audit | `references/code-security.md` |
+| Source-code security audit | `references/code-security.md` (routes to one `code-security-<domain>.md` guide per boundary) |
+| Agent runtime and harness | `references/agent-runtime.md` |
 | Resource efficiency | `references/resource-efficiency.md` |
 | CronJob health | `references/cronjob-health.md` |
 | Workload authentication failures | `references/workload-auth.md` |
@@ -144,6 +168,18 @@ deep-dive references:
   desired vs ready, CDI conditions, stuck DataVolumes; node-caused
   pod wedges cross-referenced, never filed): `references/kubevirt-cdi.md`.
 
+## Pitfalls
+
+- **A quiet read taken for a clean surface.** Forbidden, BadRequest, and 404
+  come back empty through a filter. Meet the section's completion check
+  before reporting a surface as clean.
+- **Deduping on message text.** Flapping sources reword the same finding;
+  match on object identity.
+- **Resolving what you found.** Closing, silencing, or re-triggering is an
+  operator decision, however obvious the fix looks.
+- **Copying a secret into the finding.** Record repo, file, and field, never
+  the value.
+
 ## Verification
 
 Read each filed finding back by its object identity against the filing
@@ -156,11 +192,10 @@ findings, confirmed resolutions, and carry-over.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-issue` — issue body shape for filed findings.
+- `sks-edit` `references/toolchain.md` — the staged fixture procedure the topic
+  files' evals follow.
 - `sks-fastlane` — the full eligibility gate referenced by step 6.
 - `sks-adversarial` — disposable sandbox for uncertain reads (step 1).
 - `sks-maintenance` (`references/renovate.md`) — owns renovate PR checks;
@@ -211,9 +246,4 @@ them with the dir; they are point-in-time reads, never state.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

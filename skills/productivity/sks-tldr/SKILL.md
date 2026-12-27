@@ -1,13 +1,17 @@
 ---
 name: sks-tldr
-description:
-  "Use when closing a work loop with a status block, or when a body of work
-  needs a durable analytical report — migration, incident, comparison,
-  architecture decision — measured from real snapshots."
-version: 0.3.0
+description: >-
+  Use when closing a work loop with a status block, or when a body of work needs
+  a durable analytical report — migration, incident, comparison, architecture
+  decision — measured from real snapshots.
+version: 0.3.2
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-humanize
   hermes:
     tags:
       - reporting
@@ -175,6 +179,26 @@ evidence, command output, and references stay literal.
    free-text row lets the operator steer anywhere else. Nothing left ends the
    loop without a prompt.
 
+## Self-scorecard
+
+Before closing a non-trivial loop, rate the delivered output on five
+axes, each 1–5, and cite concrete evidence for every score below 5 —
+show the gap, don't just name it:
+
+| Axis | Catches |
+| --- | --- |
+| Accuracy | wrong facts, invented APIs, false claims |
+| Completeness | missed requirements, skipped subtasks, unhandled paths the request named |
+| Clarity | jargon without definition, rambling, missing context |
+| Actionability | vague next steps, no verification path, work left for the reader |
+| Conciseness | redundancy, filler, restating the request |
+
+Score each axis fresh — never average first and work backwards. Grade
+the delivered output, not the process, and only against what was asked,
+not what could have been built. A gap fixable in seconds is fixed now;
+one that needs rework is named in Next Steps with its fix. An all-5
+scorecard with no evidence is self-congratulation, not evaluation.
+
 ## The artifact
 
 Read `references/artifact.md` when the scale table routes there; it carries
@@ -260,24 +284,10 @@ header/status/credential greps over the ANSWER text after composing it.
 A re-issued block with mangled lines is a worse outcome than a late one:
 retract it in one line and re-deliver from the file.
 
-Then read the block back from where it will be READ. A scratch file that
-passes every check proves nothing about the text that reaches the operator:
-hand-retyping a verified file into the chat answer re-introduces every
-defect the suite just excluded — garbled and duplicated bullets, truncated
-shas, invented URLs — and the typed copy diverges most in exactly the long
-sections (Result, References) where the eye skims. Deliver the block as the
-verified file (`MEDIA:` its path) or paste its bytes through, never from
-recall; when the chat answer must carry the block inline, re-run the
-header/status/credential greps over the ANSWER text after composing it.
-A re-issued block with mangled lines is a worse outcome than a late one:
-retract it in one line and re-deliver from the file.
-
 ## See also
 
 - `sks-harness` — environment and harness facts, tool choice; read it
-  first. The mapping table in its `references/harness.md` names, per surface,
-  the skill that carries the harness primitives (execution ledger, board/kanban,
-  delegation, scheduler, CLI); its environment facts are what a block's
+  first. Its environment facts are what a block's
   figures are re-queried against.
 - `sks-task` — fan-out; the child contract returns this block.
 - `sks-bulk` — N/M batch reporting; the aggregation rule.
@@ -291,9 +301,4 @@ retract it in one line and re-deliver from the file.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

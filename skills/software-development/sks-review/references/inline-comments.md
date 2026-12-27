@@ -85,7 +85,7 @@ praise (why it's good).>
 ```
 
 If commits violate conventions, suggest a corrected plain-English message in the
-body. The author amends (`jj describe`/rebase); the reviewer never pushes.
+body. The author amends (`git commit --amend`/rebase); the reviewer never pushes.
 
 ## Pitfalls
 

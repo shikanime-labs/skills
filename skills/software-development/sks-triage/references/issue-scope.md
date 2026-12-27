@@ -14,7 +14,7 @@ truth — set only values it lists; milestones are not a triage class).
   apply → verify → close/requalify).
 - Closures: `issue-close.md` — per-reason close commands, planning
   statuses, duplicate pointers.
-- Org facts: `issue-scope-shikanime.md` (shikanime orgs),
+- Org facts: `shikanime.md` (shikanime orgs),
   `issue-scope-cloud-pi-native.md` (cloud-pi-native repos).
 - Requalification invariants (never silent, state is a field, links move
   too) are owned by the umbrella's step 4 and bind this flow.
@@ -37,7 +37,7 @@ Run from the skill directory — `scripts/` resolves against the skill dir,
 not the target repo:
 
 ```bash
-python3 <sks-triage-dir>/scripts/discover-metadata.py "$R"
+python3 <skill-dir>/scripts/discover-metadata.py "$R"
 ```
 
 Read the full output before deciding anything: labels, milestones, projects,
@@ -46,19 +46,18 @@ mean those fields stay empty.
 
 ### 3. Decide each field (apply only if empty + value exists in repo)
 
-**Audit body completeness first.** Before deriving any field from the
-content, compare the body with the template the repo actually ships: the
-query order and fallback shape live in `sks-issue` ("Templates: query,
-then conform"), never hardcoded here. A required section that is absent,
-empty, or still placeholder text is a completeness gap: post one comment
-naming the exact sections (`gh issue comment --body-file`, one subject per
-comment per `sks-comment`) and ask the author to fill them. Never rewrite
-the body during triage — authoring is `sks-issue`'s job — and never derive
-a field from a section that is missing; fields come from the content that
-is actually present plus other evidence. Report the gap in the triage
-result. In requalification (step 7), a body edited to close a
-completeness gap is moved evidence: re-derive only fields whose
-derivation changed.
+**Audit body completeness first.** Before deriving any field from the content,
+compare the body with the template the repo actually ships: the query order and
+fallback shape live in `sks-edit` `references/github-text.md` ("Templates:
+query, then conform"), never hardcoded here. A required section that is absent,
+empty, or still placeholder text is a completeness gap: post one comment naming
+the exact sections (`gh issue comment --body-file`, one subject per comment per
+`sks-comment`) and ask the author to fill them. Never rewrite the body during
+triage — authoring is `sks-issue`'s job — and never derive a field from a
+section that is missing; fields come from the content that is actually present
+plus other evidence. Report the gap in the triage result. In requalification
+(step 7), a body edited to close a completeness gap is moved evidence:
+re-derive only fields whose derivation changed.
 
 - **type** — if empty and the repo has issue types: map by meaning
   (defect/regression→`Bug`, new capability→`Feature`,
@@ -70,12 +69,12 @@ derivation changed.
   it exists. Drop any not in the step-2 list — never invent.
 
 - **assignee** — if none: the org's default assignee (rule in
-  `issue-scope-shikanime.md`) when it appears in the step-2 assignee
+  `shikanime.md`) when it appears in the step-2 assignee
   list; else `ASSIGNEE=$(gh api user --jq .login)`. Always assign —
   the role is participation, not machine-routability.
 
 - **milestone** — if none and milestones exist: which convention applies is an
-  org fact (`issue-scope-shikanime.md`); apply it, never a hardcoded scheme.
+  org fact (`shikanime.md`); apply it, never a hardcoded scheme.
 
 - **project** — if a Projects V2 board exists and this is unboarded:
   `--add-project "<title>"` (title, not number). Skip if ambiguous.
@@ -226,9 +225,4 @@ then close as `completed`, `not planned`, or `duplicate`
 
 ## Execution ledger
 
-Track the work in the harness todo toolset (`todo_list`): one entry per
-work item (gate, review round, investigation phase, issue, or hypothesis
-check; one plain entry for a single short action), marked complete only
-when the item's gate has passed and the read-back confirms it, and marked
-skipped with a reason when the item does not apply — the todo list is the
-execution record; status prose only reports outcomes.
+Track one entry per work item in the execution ledger (`sks-task`).

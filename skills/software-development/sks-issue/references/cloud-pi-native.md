@@ -6,8 +6,8 @@ generic procedure in SKILL.md still applies.
 
 - Default repo / tracker: `cloud-pi-native/console` — run and link all issue
   queries against it directly.
-- Artifact language is **French**; never import the shikanime templates (or
-  their headings) into console issues.
+- Artifact language is **French**. Common org rules: `sks-harness` →
+  `references/cloud-pi-native.md`.
 - Titles are template-shaped and the label is seeded by the template:
   bug → `🐛 [BUG] - <résumé>` with `--label bug`; feature →
   `💡 [REQUEST] - <résumé>` with `--label enhancement`. Keep the label the
@@ -99,10 +99,9 @@ Console commits frequently ship behavior changes with only a
 `Signed-off-by` + `Change-Id` and no prose "why". To explain _why_ the code
 behaves a certain way, trace the change instead of guessing:
 
-1. Pickaxe: `jj log -r 'files(<path>) & present' --no-graph -T
-   'commit_id.short() ++ " " ++ description.first_line() ++ "\n"'`.
-2. Annotate the exact line: `jj file annotate <file>` (or `-L <line>,<line>`).
-3. Show the commit: `jj show <commit>` — the message often omits the
+1. Pickaxe: `git log --oneline -- <path>` — the commits touching the path.
+2. Annotate the exact line: `git blame <file>` (or `-L <line>,<line>`).
+3. Show the commit: `git show <commit>` — the message often omits the
    rationale.
 4. Find the PR:
    `gh pr list --repo cloud-pi-native/console --search "<hash>" --state all`

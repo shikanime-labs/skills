@@ -1,13 +1,19 @@
 ---
 name: sks-fastlane
-description:
-  "Use when the user designates a change as trivial and asks for an
-  expedited merge: run the eligibility gate — risk label first — then
-  merge once CI is green."
-version: 0.4.0
+description: >-
+  Use when the user designates a change as trivial and asks for an expedited
+  merge: run the eligibility gate — risk label first — then merge once CI is
+  green.
+version: 0.4.3
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-comment
+      - sks-land
+      - sks-triage
   hermes:
     tags:
       - fastlane
@@ -19,6 +25,8 @@ metadata:
       - sks-commit
       - sks-delegate
       - sks-harness
+      - sks-comment
+      - sks-triage
 platforms:
   - linux
   - macos
@@ -37,8 +45,8 @@ The gate starts from the triage-time `risk:*` label rather than
 re-deriving risk at merge time: `sks-triage` assigns the label, and
 fastlane consumes it as an eligibility input.
 
-For org-specific conventions (branch protection on `main`, the approval
-fastlane replaces), read `references/shikanime.md` when operating in a
+For org-specific conventions (branch protection on `main`, the approval fastlane
+replaces), read `sks-harness` `references/shikanime.md` when operating in a
 shikanime org.
 
 ## When to Use
@@ -126,8 +134,8 @@ PR to `sks-land` and say which criterion failed.
    `references/github.md`.
 
 6. Close out. Verify the PR reads merged (the read-back lives in
-   `references/github.md`); delete the landing bookmark and drop the
-   workspace per `sks-land` post-merge steps 6–7. If an issue is linked,
+   `references/github.md`); delete the landing branch and remove the
+   worktree per `sks-land` post-merge steps 6–7. If an issue is linked,
    leave it open for the user's acceptance — fastlane never auto-closes
    a ledger.
 
@@ -156,21 +164,13 @@ in `references/github.md`.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-land` — the full-gate landing this skill mutates.
 - `sks-triage` — assigns the `risk:*` label this gate consumes.
 - `sks-pr` — ship the PR fastlane then merges.
 - `sks-commit` — conventions kept under fastlane.
-- `sks-delegate` — isolation workspace for the change itself.
+- `sks-delegate` — isolation worktree for the change itself.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

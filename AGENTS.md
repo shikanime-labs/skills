@@ -1,8 +1,8 @@
 # Skills
 
 A curated catalog of self-improved agent skills for Hermes, Mistral Vibe,
-AutoClaw, and dsh agents. Each skill lives in its own directory with a
-`SKILL.md`.
+AutoClaw, dsh, and Claude Code agents. Each skill lives in its own
+directory with a `SKILL.md`.
 
 **Languages:** Markdown (`SKILL.md`), Python (skill scripts, `tests/`)
 
@@ -15,18 +15,18 @@ keeps its `sks-*`/`cpn-*` name and org specifics stay in per-skill
 - `skills/devops/` — operates a running system: release cut, patch
   backport, milestone train, repo bootstrap, landing, maintenance
 - `skills/software-development/` — operates on code: the authoring family
-  (`sks-edit` and `sks-edit-<subject>`, shared base references in
-  `sks-edit-text/references/`), the local code loop (dev, review, commit,
-  jj stack surgery), and the GitHub code-review loop (issue, PR, comment,
-  discussion, triage and its notification sweep) — Hermes files its own
-  `github` skill here
-- `skills/security/` — the audit family: `sks-audit` umbrella plus the
-  `sks-audit-<surface>` skills
+  (`sks-edit`, one topic file per subject in its `references/`), the local
+  code loop (dev, review, commit, branch surgery), and the GitHub code-review
+  loop (issue, PR, comment, discussion, triage and its notification sweep) —
+  Hermes files its own `github` skill here
+- `skills/security/` — the audit family: `sks-audit`, one topic file per
+  surface in its `references/`
 - `skills/productivity/` — operates on information about work: planning,
   board loops, reporting, context, docs, gists
 - `skills/autonomous-ai-agents/` — agent orchestration and substrate
   (fan-out, swarm, curation, identity switching, sandbox)
-- `tests/` — pytest suite for the skills' `scripts/`; run `uv run --locked pytest`
+- `tests/` — pytest suite for the skills' `scripts/`; `devenv test` runs it,
+  here and in CI
 - `README.md` — Installation and usage documentation
 
 **Instruction versus implementation.** `SKILL.md` is the instruction
@@ -40,7 +40,7 @@ skill splits that surface past ~100 lines — never `gh-*`. Then
 `references/<host>.md` for another forge or harness and
 `references/<org>.md` for organization conventions. A command that would
 change if the forge changed is implementation and moves; the skill's own
-substrate (`jj`, `nix`, `uv`) stays. The body routes one hop with an
+substrate (`nix`, `uv`) stays. The body routes one hop with an
 explicit load condition ("read `references/github.md` when a required
 check is red"), never a bare "see references/". Full rule:
 `docs/authoring-practices.md`, Single file versus references/.
@@ -52,17 +52,17 @@ The issue body is the problem statement with acceptance criteria as a
 command-decidable tasklist; the PR proves it. Skill bodies
 are host-neutral and org-neutral (Instruction versus implementation,
 under Structure); organization-specific conventions load on demand from
-per-skill references (`references/shikanime.md` for shikanime,
-`references/cloud-pi-native.md` for cloud-pi-native console work).
+one common file per org in `sks-harness` (`references/shikanime.md`,
+`references/cloud-pi-native.md`). A skill ships a file of the same name
+only for what is specific to it, and never copies a common rule.
 
 ## Version Control
 
-Use jj (Jujutsu), not git, for all local work: clone with `git clone` then
-`jj git init --git-repo .`, develop on bookmarks (`jj new main@origin -m
-"…"`), push with `jj git push -b <branch>`. Fall back to plain git only
-where jj is refused by the server (signed annotated tags trip pre_receive
-rules — `git tag -s` + `git push origin vX.Y.Z`). Fetch before starting:
-`jj git fetch` (stale clones produce empty-diff PRs).
+Use git for all local work: clone with `git clone`, develop on a branch
+(`git checkout -b <branch> origin/main`), push with `git push -u origin
+<branch>`. Release tags are signed annotated tags: `git tag -s` +
+`git push origin vX.Y.Z`. Fetch before starting: `git fetch origin` —
+stale clones produce empty-diff PRs.
 
 ## Commit Style
 
@@ -77,7 +77,7 @@ rules — `git tag -s` + `git push origin vX.Y.Z`). Fetch before starting:
     (subfunction, named intermediate) instead; a comment only for facts
     unreachable from the repository (workaround trick, algorithm source,
     external service error quirk, non-obvious invariant), per
-    `skills/software-development/sks-edit-text/references/comment-policy.md`.
+    `skills/software-development/sks-edit/references/text.md`, Comment Policy.
 - Footers mandated by policy:
   - `Signed-off-by:` — required; commits must be signed (see Protect `main`).
   - `Change-Id:` — keep the originating change's id when amending.
@@ -86,7 +86,7 @@ rules — `git tag -s` + `git push origin vX.Y.Z`). Fetch before starting:
   sorted
 - Wrap Markdown lines at 80 columns and run `nix fmt` before shipping.
 
-Example: Wire release management, milestone metadata, trunk-based jj stacking
+Example: Wire release management, milestone metadata, trunk-based stacking
 
 ```text
 Encode four principles into the workflow substrate and skills.
@@ -112,8 +112,7 @@ Signed-off-by: Shikanime Deva <22115108+shikanime@users.noreply.github.com>
    `docs/authoring-practices.md`
 2. Write a `SKILL.md` following the
    [skill authoring](https://hermes-agent.nousresearch.com/docs) format and the
-   authoring practices below; a skill shipping a `references/shikanime.md`
-   carries the working doctrine bullet
+   authoring practices below
 3. Add the skill to the catalog table in `README.md` and both manifests
    (`skills.json`, `package.json` `agents.skills`)
 4. Commit with a descriptive message

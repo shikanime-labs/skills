@@ -29,10 +29,9 @@ breaking title-parity checks downstream — hence the subject limit in
 
 ## Read a landed commit back
 
-A stamp under a third identity is invisible in `jj log` and surfaces only
-on the landed commit; after any force-push from a jj workspace, read the
-remote ref's commit from the API and treat that, not `jj log`, as what
-landed:
+A stamp under a third identity is invisible locally and surfaces only on
+the landed commit; after any force-push, read the remote ref's commit
+from the API and treat that, not local output, as what landed:
 
 ```bash
 gh api repos/<org>/<repo>/commits/<sha> --jq \
@@ -70,7 +69,7 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
 ## commitlint gate on the stored description
 
 ```bash
-jj log -r @ --no-graph -T 'description' > /tmp/msg.txt
+git log -1 --format=%B > /tmp/msg.txt
 npx --no-install commitlint --edit /tmp/msg.txt
 ```
 

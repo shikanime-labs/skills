@@ -6,18 +6,14 @@ output rules on top of the generic procedure in SKILL.md.
 
 ## Org rules (enforced)
 
-- **Origin-only PRs** — push to `origin` (`cloud-pi-native/*`), open
-  `--head cloud-pi-native:<branch>`. With `jj`, track the bookmark:
-  `jj bookmark track <branch> --remote=origin`.
+- Common org rules (origin-only PRs, conventional commits, quality gate):
+  `sks-harness` → `references/cloud-pi-native.md`.
 - **Author identity** —
   `<org-author-name> <org-author-email>`, SSH-signed.
 - **Artifact language** — review comments and verdict in **French**; use
   `references/review.md` templates; no `(...)` in headings.
-- **Conventional commits** — enforced by commitlint + husky; 7 prefixes.
 - **Release notes** — consumer-only (Features/Bug Fixes/Docs); drop
   CI/infra/refactor/internal.
-- **Quality Gate** — SonarQube Code Analysis, 0 new issues, via
-  `gh pr checks <N>`; Husky pre-push runs `vitest`.
 
 ## Toolchain & layout
 

@@ -1,13 +1,16 @@
 ---
 name: sks-task
-description:
-  "Use when a task, todo, timeline, kanban card, or GitHub tasklist needs a
-  home or a runner: classify it by lifetime and audience, then route it to
-  the surface and skill that owns it."
-version: 0.3.0
+description: >-
+  Use when a task, todo, timeline, kanban card, or GitHub tasklist needs a home
+  or a runner: classify it by lifetime and audience, then route it to the
+  surface and skill that owns it.
+version: 0.5.0
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on: []
   hermes:
     tags:
       - tasks
@@ -31,7 +34,7 @@ platforms:
 - A task, todo, timeline, kanban card, or GitHub tasklist needs a home
   or a runner.
 - An agent must classify where work lives before creating it.
-- A change must fan out into parallel, isolated streams — one workspace
+- A change must fan out into parallel, isolated streams — one worktree
   per unit, each landed as its own PR.
 
 Not for executing the routed unit — the runner owns that.
@@ -46,10 +49,10 @@ never by the harness's word for it — is `sks-harness`
 is the entry index over the per-harness implementation files beside it.
 
 Fan-out execution is `references/fan-out.md` — read it when a unit splits
-into parallel isolated children (workspace mechanics, leaf contract, board
+into parallel isolated children (worktree mechanics, leaf contract, board
 mirror, per-harness dispatch mapping). Org specifics:
-`references/shikanime.md` in a shikanime org (workspace naming, remote
-split); `references/cloud-pi-native.md` in the cloud-pi-native/console
+`sks-harness` `references/shikanime.md` in a shikanime org (worktree naming, remote
+split); `sks-harness` `references/cloud-pi-native.md` in the cloud-pi-native/console
 repository (French artifacts, co-author trailer, draft PRs with `Refs #N`).
 
 | Task notion | Surface | Runner |
@@ -90,6 +93,10 @@ repository (French artifacts, co-author trailer, draft PRs with `Refs #N`).
   applies.
 - `sks-plan`, `sks-project`, `sks-iterate`, `sks-triage`,
   `sks-schedule` — the runners.
+- `references/plan-lookup.md` — entry rule for every skill that works a
+  planned item.
+- `references/acceptance-ledger.md` — when an acceptance box may be ticked,
+  struck, or reported.
 
 ## Execution ledger
 
@@ -98,3 +105,13 @@ notion, marked complete only when the runner accepted it and the
 read-back confirms it, and marked skipped with a reason when the item
 does not apply. Read this skill's `references/` for the ledger toolset of the
 harness in use.
+
+When the routed work is a repeated trial — rollouts, probes, candidate
+comparison — the ledger is decision-grade and append-only: one line per
+trial with its mark (accept, watch, reject), a coherence check against
+the prior accepted winner, and the promotion-gate result. Confidence
+earned by repetition is never approval; a destructive or live step
+promotes only on an explicit gate — the candidate beats the prior winner
+on the chosen metric, checks and replay pass, risk limits are explicit,
+the evidence is durable, and the operator approves the live step. Default
+to dry-run, preview, or staged mode until then.

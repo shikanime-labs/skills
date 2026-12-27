@@ -15,8 +15,9 @@ file too, under "Read-back and producers".
   with python for full fields:
 
 ```python
-import json
-jobs = json.load(open('/var/lib/hermes/.hermes/cron/jobs.json'))
+import json, os
+home = os.environ.get('HERMES_HOME') or os.path.expanduser('~/.hermes')
+jobs = json.load(open(f'{home}/cron/jobs.json'))
 if isinstance(jobs, dict): jobs = jobs.get('jobs', jobs)
 for j in sorted(jobs, key=lambda x: x.get('name') or ''):
     print(j['id'], j.get('name'), j.get('enabled_toolsets'),
@@ -80,5 +81,5 @@ hermes kanban create '<title>' \
 
 ## (f) Operator surface
 
-- Read paths: `~/.hermes/cron/jobs.json` in the home layout;
-  `/var/lib/hermes/.hermes/cron/jobs.json` from a session shell.
+- Read path: `$HERMES_HOME/cron/jobs.json`. In a container, `~` is
+  `$HERMES_HOME/home`, so `~/.hermes` is not Hermes's home there.

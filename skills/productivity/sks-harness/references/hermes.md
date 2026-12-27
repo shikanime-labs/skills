@@ -11,7 +11,7 @@ locate the skill that carries that detail.
 
 The catalog installs into `~/.hermes/skills/`. Read enabled skill state
 with `hermes skills list --enabled-only`; the `hermes skills` resync of
-this catalog runs through `sks-selfupdate`.
+this catalog runs through `sks-curate`.
 
 ## (b) Execution ledger
 
@@ -23,7 +23,7 @@ Carried in `sks-task` `references/hermes.md`.
 
 ## (d) Delegation and fan-out
 
-Carried in `sks-task` `references/harness-delegation.md`.
+Carried in `sks-task` `references/fan-out.md`.
 
 ## (e) Scheduling
 
@@ -33,7 +33,7 @@ Carried in `sks-schedule` `references/hermes.md`.
 
 The `hermes` CLI is the harness's own operation surface outside a
 session — taps and the `hermes skills` resync of this catalog run
-through it (`sks-selfupdate`). Skill bodies never invoke it directly;
+through it (`sks-curate`). Skill bodies never invoke it directly;
 Hermes-specific operation loads through this file.
 
 - Read card state from a shell with

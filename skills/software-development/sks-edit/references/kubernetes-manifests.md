@@ -1,97 +1,57 @@
 # Kubernetes Manifests Authoring
 
-Author YAML manifests and kustomize overlays in a manifests-class repo
-(Flux + Kustomize GitOps) the way the fleet already reads them: one kube
-resource per file named after it, sorted lists, each concern owned by the
-layer that needs it, and every change proven by rendering before it ships.
-The repo's own `AGENTS.md` is the per-repo source of truth for the directory
-layout — read it first. This skill carries the authoring discipline and the
-corrections that came from real incidents.
+Author manifests and kustomize overlays in a manifests-class repo (Flux and
+Kustomize) the way the fleet already reads them. The repo's own `AGENTS.md` is
+the source of truth for its directory layout: read it first. The Nix side of a
+render flake is `references/nix.md`; `.enc.*` files are
+`references/sops-secrets.md`; worktree, commit and PR mechanics are
+`sks-delegate`, `sks-commit` and `sks-pr`.
 
-For shikanime-org specifics (hostname zones, tailnet label set, monitoring
-CRDs) when operating in a shikanime org, see the sections below.
+## Contents
 
-## When to Use
-
-- Adding or editing workloads, Services, Ingresses, PVCs, netpols, probes, VPA
-  objects, or Flux `Kustomization`/`HelmRelease` resources in a manifests-class
-  repo. - Deciding where a change belongs: base vs overlay, which patch type,
-  which layer owns a generator. - Verifying a manifests change against the live
-  cluster before opening the PR (read
-  `references/kubernetes-manifests.md` for the sizing and
-  drift recipes). - Wiring or proving a
-  schema-validation check (kubeconform) over rendered manifests, gating an
-  admin-state HTTPRoute with an Envoy SecurityPolicy, reasoning about Flux
-  GC/prune behavior, or reviving an orphaned PR branch — read
-  `references/kubernetes-manifests.md`.
-
-Don't use for: the Nix side of a render flake — that is
-`sks-edit`. sops-encrypted `.enc.*` files — that is
-`sks-edit`. Workspace, commit, and PR mechanics
-— `sks-delegate` / `sks-commit` / `sks-pr`. Deep recipes for Gateway route
-audits live in `sks-dev`'s `references/route-audit.md` behind an explicit
-load condition.
+- Procedure
+- Base, components, overlays
+- App conventions
+- Changes that touch running state
+- Size from live, then write the manifest
+- Changing a storage class is not a patch
+- Pitfalls
+- kubeconform over CRD-heavy renders
+- Envoy SecurityPolicy gates
+- Org instantiations
+- Reviving an orphaned PR branch
+- Verification
 
 ## Procedure
 
-1. **Read the repo's `AGENTS.md`.** It defines the domain split
-   (workloads, platform controllers, shared config, cluster entrypoints),
-   the file-naming convention, and per-cluster composition. If it is absent,
-   derive the layout from the existing tree instead of inventing one.
-   Completion check: you can name the directory your change belongs in and
-   the files it touches.
+1. **Read the repo's `AGENTS.md`.** Done when you can name the directory your
+   change belongs in and the files it touches.
 
-2. **Name and shape files by the repo convention.** One kube kind per file,
-   named `<short-kube-resource-name>.yaml` (`sts.yaml`, `svc.yaml`,
-   `hr.yaml`, `netpol.yaml`, `pvc.yaml`), every list in a
-   `kustomization.yaml` sorted, and no dangling files — every file on disk
-   is referenced by a `path:`, `files:`, `envs:`, or inline entry.
-   Completion check: `kustomize build` of the target overlay resolves every
-   file it lists.
+2. **Name and shape files by the repo convention.** One file per kind, named
+   `<short-kube-resource-name>.yaml` (`sts.yaml`, `svc.yaml`, `netpol.yaml`);
+   several resources of a kind are YAML documents in that file. Sort every
+   list in a `kustomization.yaml` and every Flux `dependsOn`. Every file on
+   disk is referenced by an entry.
 
-3. **Place the change in the layer that owns the concern.** Base carries
-   what every cluster/flavor shares; overlays carry cluster- or
-   flavor-specific deltas. Storage classes stay in base — overlays never
-   patch the class. Hostnames never duplicate across flavors: each
-   flavor's overlay owns its hostname set (one wildcard per ingress class
-   or DNS zone). A transform needed by every flavor of a cluster goes in
-   the cluster overlay (flavors build on it via `resources:`); a transform
-   for one flavor goes in that flavor's overlay. Completion check:
-   reverting the base change leaves every other cluster rendering
-   unchanged.
+3. **Place the change in the layer that owns the concern** (next section).
+   Done when reverting it leaves every other cluster rendering unchanged.
 
-4. **Patch with the default type for the target.** Core kube resources
-   (StatefulSet, Deployment, Service, Ingress) get a strategic-merge file
-   `patch-<resource>.yaml` listed under `patches:`. JSON6902 is for CRDs
-   and for what strategic merge cannot express — list appends like
-   `env/-`, or keyed lists without merge keys (ingress hostnames append
-   with `op: add` on the list path and a scalar `value:`). Kustomize
-   rewrites core-resource references to generated Secrets/ConfigMaps
-   itself; `namereference.yaml` entries are only for CRDs. Completion
-   check: each patch file appears exactly once under `patches:` and the
-   render shows the intended result.
-   **Never use `$patch: delete`.** If a resource should not exist in some
-   scope, do not delete-patch it in that overlay — move the resource
-   itself to the correct scope (base only if universal; otherwise into the
-   components or overlays that actually need it) so no scope ever has to
-   remove it. Delete-patches are also fragile: kustomize hard-fails the
-   whole render when the target is absent (a stale VPA delete entry broke
-   a victoria-metrics overlay exactly this way).
+4. **Patch with the default type for the target.** Core resources get a
+   strategic-merge file `patch-<resource>.yaml` under the one `patches:` list.
+   JSON6902 is for CRDs and for what strategic merge cannot express: list
+   appends such as `env/-`, or lists without merge keys.
+   **Never use `$patch: delete`.** Move the resource to the scope that needs
+   it. A delete patch also fails the whole render once its target is gone.
 
-5. **Generate config and secrets in the overlay that consumes them.**
-   Generators in a parent overlay are invisible to a child overlay — the
-   rendered names carry a hash suffix a child cannot guess. Secret sources
-   are sops-encrypted files (field-level encryption, decrypted by the
-   GitOps controller at reconcile time) feeding `secretGenerator`, with
-   the source file in a subfolder named after the secret. Never commit
-   decrypted output. Completion check: the reference in the workload and
-   the generator entry sit in the same overlay the Flux `Kustomization`
-   reconciles.
+5. **Generate config and secrets in the overlay that consumes them.** A
+   generator in a parent overlay is invisible to a child overlay, because the
+   rendered name carries a hash suffix. Keep that suffix: it is what rolls the
+   pods on a change. Kustomize rewrites the reference in core resources; teach
+   a custom resource with a `nameReference` entry in `namereference.yaml`,
+   never with `disableNameSuffixHash`. Never commit decrypted output.
 
-6. **Size from live usage, never from estimates.** PVC/PV sizes grow to the
-   next power of two above measured live usage — verify with `df`/`du`
-   in-cluster before writing the number. No speculative multiples.
-   Completion check: the PR names the measurement the new size came from.
+6. **Size from live usage and past incidents, never from estimates.** The PR
+   names the measurement.
 
 7. **Ship monitoring and probes with the workload.** Probes target the
    pod's own port (`tcpSocket.port` on a named container port), never a
@@ -113,154 +73,78 @@ load condition.
    node role cannot replace an in-cluster scrape of a DaemonSet running
    on every node, and vice versa.
 
-8. **Render, then ship.** `kustomize build` every directory you touched;
-   for a wide change, sweep every directory holding a
-   `kustomization.yaml`. Specialized overlays apply the repo's standard
-   label set with `includeTemplates: true`, and image `version` stays
-   synced to the base image tag — bump it in the same PR as any `newTag`
-   change. Then commit per `sks-commit`. Completion check: renders succeed
-   and `jj diff -r @ --stat` shows only the intended files.
+8. **Render, compare, ship.** `kustomize build` every directory you touched,
+   and every directory with a `kustomization.yaml` for a wide change. For a
+   refactor, diff the render before and after with list order kept: an env or
+   volume entry that moved restarts the pod. Specialized overlays apply the
+   standard label set with `includeTemplates: true`, and the image `version`
+   label moves with `newTag`.
 
-## Pitfalls
+## Base, components, overlays
 
-- **Kustomize replaces, not merges, VCT list entries.** An overlay patch to
-  `volumeClaimTemplates` must restate every field of the entry; a
-  partial patch silently drops the rest. Changing `storageClassName` in an
-  existing STS also does nothing to live PVCs — the flip recipe is in
-  `references/kubernetes-manifests.md`.
-- **Generator not in the active overlay → `MountVolume.SetUp failed ...
-  configmap not found`.** Diagnose which path Flux reconciles
-  (`ks.yaml` → `path:`), find the reference in the render, and generate in
-  that overlay — or rewrite the reference via patch.
-- **Two `patches:` map keys in one kustomization is a YAML duplicate-key
-  error.** One `patches:` list; routing and netpol patches are separate
-  entries in it.
-- **Kustomize v5 JSON6902 traps.** A patch file is a single ops-list doc
-  (a multidoc `{patch,target}` file fails to parse); `add` on an existing
-  member acts as replace (RFC 6902); a component referencing a named probe
-  port must declare that `containerPort` in the same patch tree. A scalar
-  `value:` appends one hostname — a list value appends a nested list.
-- **Probes against a secondary-CNI address restart-loop healthy pods.**
-  Kubelet dials probes from the node network namespace, so a macvlan/br1
-  address times out forever and liveness kills a working pod.
-- **A suspended `Kustomization` freezes its last-applied revision** —
-  dependents block until it unsuspends. Suspend only as deliberate interim
-  relief, never as a landing state.
-- **The fix is the commit.** Flux reverts a live `kubectl patch` at the
-  next reconcile. A running object with no manifest in the repo is drift —
-  delete it, never build on it.
-- **Do not hand-edit generated YAML** (e.g. sorting a rendered
-  kustomization): fix the generator (Nix, Helm, or script) and re-render
-  (`sks-edit` for the Nix case).
-- **Never run a bare whole-tree `nix fmt` in a mixed repo.** It rewrites
-  every treefmt-owned file and can corrupt `.enc.*`; scope it to the Nix
-  trees you touched. Where a cold `nix fmt` builds the whole formatter
-  closure (minutes), run it as a tracked background job and judge
-  `git status` ONLY after its completion notification — the formatter can
-  rewrite hundreds of files AFTER an early status check reported the tree
-  clean. Before packaging fmt drift, revert any `.enc.*` file the
-  formatter touched (a reformat around the sops envelope still decrypts,
-  so envelope damage is silent) and verify their absence from the diff;
-  drift clearance ships as its own formatting-only PR, never folded into
-  a content PR.
-- **Before moving a port, enumerate every consumer in BOTH repos and probe the
-  live front before promising to change it.** Grep the manifests tree for the
-  port number AND the named `targetPort`: the number hides in the Service
-  port, every HTTPRoute `backendRefs`, the KubeVirt `interfaces[].ports`
-  masquerade list, and any JSON6902 `backendRef` patch in a flavor overlay —
-  plus the firewall opening in the machines profile and the app README. A
-  tailnet front is usually a Gateway with `loadBalancerClass: tailscale`, not a
-  `tailscale serve` on the box: run `tailscale serve status` on the host before
-  telling anyone what has to be updated. Route and workload must move in the
-  same apply, or the origin points at a dead port between them — so the port
-  change belongs in the same PR as the image bump.
-- **`kubectl port-forward` bypasses netpols.** Proving connectivity through
-  a port-forward proves nothing about the policy path.
-- **A configMapGenerator hash covers DATA only** — annotations/labels
-  leave the suffix unchanged; flip a hash with a `literals:` entry and
-  verify by rendering (`references/kubernetes-manifests.md`).
-- **Flux GC prunes only inventory-listed objects** — a kubectl-created
-  object with flux labels is never garbage-collected; check `spec.prune`
-  - inventory before writing new prune plumbing
-  (`references/kubernetes-manifests.md`).
-- **One secretGenerator per sops envelope** — several `.enc.env` files in
-  one generator collide on the `sops_*` metadata keys and the render
-  fails; split per envelope and assemble at runtime.
-- **Never hardcode a runtime cluster IP (ClusterIP / service IP) into
-  host or repo config to make a target reachable.** Fix the root cause —
-  wrong service name, missing host resolver route — in the framework
-  module that owns the dependency. A loopback scrape of a hostNetwork
-  endpoint beats both DNS surgery and an IP literal; when the fix rests
-  on a design decision the operator wants to weigh, split it into its own
-  draft PR carrying the open questions instead of bundling it with the
-  settled correction.
-- **A failed `git checkout -b` leaves you on the current branch** — verify
-  `git branch --show-current` before the next commit or the mutation
-  lands on local main; reset with `git reset --hard origin/main`.
-  Identity/signing failures on fleet repos surface at PUSH time as
-  GH007/email-privacy rejections — recover with
-  `git commit --amend --reset-author`.
+| Layer | Holds | Test |
+| --- | --- | --- |
+| `base/` | what every deployment of the app shares | names no database, sign-on or other app |
+| `components/<feature>/` | anything the app can run without, or that depends on something else (`postgres`, `oidc`, `tls`, `gpu`, `monitoring`) | removing it removes all of the feature: env, ports, mounts, routes, policies |
+| `overlays/<cluster>/` | the environment: secrets, hostnames, issuers, affinity | another cluster would write another value |
 
-## Verification
+- Storage classes stay in base; overlays never patch the class.
+- Hostnames never duplicate across flavors: each flavor's overlay owns its
+  hostname set. A transform every flavor needs goes in the cluster overlay,
+  which flavors build on through `resources:`.
+- Components apply in listed order, before the overlay's own patches. A
+  strategic merge puts new list items first. `envFrom` and projected `sources`
+  are replaced whole.
+- Before you move or rename a resource, check what Flux will prune. A database,
+  a claim or a namespace that leaves the inventory is deleted with its data.
 
-```bash
-# every touched overlay renders
-kustomize build apps/<app>/overlays/<cluster> > /dev/null && echo render-ok
+## App conventions
 
-# no dangling files: each path/ files/ entry resolves
-kustomize cfg cat apps/<app>/overlays/<cluster> > /dev/null 2>&1 || true
+- **Depend on what you use.** An app's Flux `dependsOn` names the apps it calls,
+  not their databases, plus its own database.
+- **In-cluster callers use `<service>.<namespace>.svc.cluster.local`**, not the
+  public hostname. Check the client first: some treat a `.local` host as a
+  local server and change their behavior.
+- **Refer to ports by name** wherever the resource allows it.
+- **Encrypt in-cluster traffic when the app supports TLS itself**: issue a
+  certificate and mount it. Do not add a proxy only for that.
+- **Pod hardening lives in the Gatekeeper mutations**, on by default with an
+  escape hatch: an app states a security value only to differ, and is then
+  listed in the matching check. Replica counts stay explicit, because the
+  database CRDs fill theirs in before a mutation runs.
+- **A Deployment unless it needs a StatefulSet**, meaning a claim per replica or
+  a stable identity. With one writer, use strategy `Recreate`.
+- **Caches**: one that refills quickly is an `emptyDir` with a `sizeLimit` and
+  some margin, since going over evicts the pod. Only a cache that takes long to
+  refill gets a `local-path` volume.
+- **Resource claims carry the kind as a suffix**: `<app>-gpu`.
+- **Leave out what does nothing**: a VPA in mode `Off`, a topology spread or
+  affinity nobody needs, a prune or force annotation where one manual delete
+  does it, a value that repeats a chart's default.
+- **Dashboards** share one layout, and overlapping ones merge. Start from the
+  project's official dashboard if it has one.
 
-# diff is exactly the intended files (isolation workspace, per sks-delegate)
-jj diff -r @ --stat
-```
+## Changes that touch running state
 
-Done when renders succeed, the diff is scoped, and — for changes that
-interact with live state — the live cross-check passed
-(`references/kubernetes-manifests.md`).
+The repo is the source of truth. A running object with no manifest is drift:
+adopt it or delete it, never build on it. **The fix is the commit**, because
+Flux reverts a live change at its next reconcile.
 
-## See also
-
-- `sks-edit` — the Nix side of a render flake; the generated-YAML
-  surface is this skill.
-- `sks-edit` — decrypt-editing the `.enc.*` sources.
-- `sks-dev` — branch/push/land loop; carries the route-audit,
-  image-pinning, and migration references.
-- `sks-commit` / `sks-pr` — commit shape and PR envelope.
-- `sks-review` — reviewer lens before merge.
-
-## Shikanime Org Conventions
-
-Read this when authoring manifests in a shikanime-org repo. The skill body
-is generic; these are the org instantiations.
-
-## Hostname zones
-
-- `overlays/<cluster>/` owns `*.i.shikanime.studio`.
-- `overlays/<cluster>-tailnet/` owns `*.<tailnet-domain>`.
-- Hostnames never duplicate across flavors; the tailnet overlay is the
-  flavor overlay for tailnet-only exposure.
-
-## Label set
-
-Tailnet overlays carry the five-key `app.kubernetes.io` label set with
-`includeTemplates: true`.
-
-## Monitoring CRDs
-
-The fleet uses VictoriaMetrics CRDs: `vmservicescrape.yaml` for scrape
-config and `vmrule.yaml` for alert rules, under `components/monitoring/`.
-
-## Sizing
-
-PVC sizes are taken from measured live-cluster usage before the PR
-(`live-cross-check.md`); the user sizes from the live cluster.
-
-## Live-Cluster Cross-Check
-
-Read this when a manifests change interacts with live cluster state: sizing
-a volume from measured usage, changing a storage class, or reconciling a
-running object against the repo before opening the PR. The user sizes from
-the live cluster before PRs; these are the recipes that made that safe.
+- **Temporary relief** goes in with `kubectl apply` after
+  `flux suspend kustomization <name>`, and is reported. Suspending by
+  `kubectl patch` does not hold: the parent Kustomization writes the field
+  back. A suspended Kustomization freezes its revision and blocks its
+  dependents, so it is never a landing state.
+- **Changing a workload's kind** starts the new object before Flux prunes the
+  old one, and both run on one database or volume. Suspend, merge, scale the
+  old one to 0, wait for its pod to go, resume.
+- **Before a restart or a move**, check that a node can take the pod (memory
+  requests, volume placement, cordons), that the data has a second healthy
+  copy, and take a snapshot when it cannot be rebuilt.
+- **Read which path Flux reconciles** before trusting a render:
+  `kubectl -n flux-system get kustomization <name> -o jsonpath='{.spec.path}'`.
+- **Another thread or person may be working on the cluster.** One owner per
+  volume, node and database at a time (`sks-task` `references/fan-out.md`).
 
 ## Size from live, then write the manifest
 
@@ -294,34 +178,53 @@ directories created root:root 0755 deny writes to non-root containers
 (EPERM at uid 65532) — chown via a one-shot alpine container running
 `runAsUser: 0`.
 
-## Drift policy
+## Pitfalls
 
-A running object with no manifest in the repo is drift. The repo is the
-source of truth: delete the live object or adopt it as a manifest — never
-build changes on top of an un-manifested object. A live `kubectl patch` is
-temporary by construction: Flux reverts it at the next reconcile. Suspending
-the Flux `Kustomization` (`spec.suspend: true`) is interim relief only —
-it also freezes the last-applied revision, so dependent Kustomizations
-block until it unsuspends.
-
-## Verify what Flux actually reconciles
-
-The active overlay is what the cluster's `Kustomization` names, not the
-directory you happen to be editing:
-
-```bash
-kubectl --context <cluster> -n flux-system get kustomization <name> \
-  -o jsonpath='{.spec.path}'
-```
-
-A reference that renders in `apps/<app>/base` but not in the reconciled
-overlay path does not exist as far as the cluster is concerned — this is
-the generator-not-found failure mode in the SKILL.md pitfalls.
-
-## Fleet Manifest Patterns
-
-Proven mechanics for fleet manifests-class repos: schema validation, Flux
-GC behavior, admin-auth gates, and reviving orphaned PR branches.
+- **Kustomize replaces, not merges, VCT list entries.** An overlay patch to
+  `volumeClaimTemplates` must restate every field of the entry; a
+  partial patch silently drops the rest.
+- **`MountVolume.SetUp failed ... configmap not found`.** The generator is not
+  in the overlay that Flux reconciles (`ks.yaml` → `path:`). Generate it there,
+  or rewrite the reference with a patch.
+- **Kustomize v5 JSON6902 traps.** A patch file is a single ops-list doc
+  (a multidoc `{patch,target}` file fails to parse); `add` on an existing
+  member acts as replace (RFC 6902); a component referencing a named probe
+  port must declare that `containerPort` in the same patch tree. A scalar
+  `value:` appends one hostname — a list value appends a nested list.
+- **Probes against a secondary-CNI address restart-loop healthy pods.**
+  Kubelet dials probes from the node network namespace, so a macvlan/br1
+  address times out forever and liveness kills a working pod.
+- **Do not hand-edit generated YAML**, not even to sort it: fix the generator
+  (Nix, Helm, or script) and re-render (`references/nix.md`).
+- **A whole-tree `nix fmt` rewrites every file treefmt owns**, sometimes after
+  an early `git status` read clean. Scope it, or wait for its end. It may
+  reformat the metadata of `.enc.*` envelopes: decrypt-check those. Format
+  drift ships as its own PR.
+- **Before moving a port, enumerate every consumer in BOTH repos and probe the
+  live front before promising to change it.** Grep the manifests tree for the
+  port number AND the named `targetPort`: the number hides in the Service
+  port, every HTTPRoute `backendRefs`, the KubeVirt `interfaces[].ports`
+  masquerade list, and any JSON6902 `backendRef` patch in a flavor overlay —
+  plus the firewall opening in the machines profile and the app README. A
+  tailnet front is usually a Gateway with `loadBalancerClass: tailscale`, not a
+  `tailscale serve` on the box: run `tailscale serve status` on the host before
+  telling anyone what has to be updated. Route and workload must move in the
+  same apply, or the origin points at a dead port between them — so the port
+  change belongs in the same PR as the image bump.
+- **`kubectl port-forward` bypasses netpols.** Proving connectivity through
+  a port-forward proves nothing about the policy path.
+- **A configMapGenerator hash covers DATA only.** Annotations and labels leave
+  the suffix unchanged; add a `literals:` entry to flip it, and verify by
+  rendering.
+- **Flux GC prunes only inventory-listed objects.** An object made by `kubectl`
+  is never collected, even with Flux labels. Read `spec.prune` and the
+  inventory before you write any prune plumbing.
+- **One secretGenerator per sops envelope.** Several `.enc.env` files in one
+  generator collide on the `sops_*` keys and the render fails; split per
+  envelope and assemble at runtime.
+- **Never hardcode a runtime cluster IP** to make a target reachable. Fix the
+  wrong service name or the missing resolver route in the module that owns it.
+  When that rests on a design decision, give it its own draft PR.
 
 ## kubeconform over CRD-heavy renders
 
@@ -341,27 +244,7 @@ to prove the check can actually fail. Smoke-set renders (app base, app
 overlay, infra base, cluster entrypoint) complete in seconds locally —
 run them before any CI wiring.
 
-## Flux GC and generator mechanics (proven on fleet manifests)
-
-- **A configMapGenerator hash covers DATA only.** `options.annotations`
-  and `options.labels` leave the suffix unchanged — to flip the hash for
-  a prune/live-proof, add a `literals:` entry (an inert key nothing reads
-  is fine). Verify by rendering: same suffix = the change did nothing.
-- **Flux GC prunes only objects listed in the Kustomization's
-  inventory.** A kubectl-created object carrying the flux labels is not
-  in inventory and is never garbage-collected — that is the whole
-  orphan-generation class. Before writing a "prune step" for recurring
-  stale generations, verify the mechanism already exists: `spec.prune:
-  true` on the KS plus `grep <name>` over the KS object. If the live
-  generation is inventory-listed, a source change alone produces
-  new-hash → GC drops the old one on the same reconcile; no new plumbing
-  and no PR for it.
-- **One secretGenerator per sops envelope.** Several `.enc.env` files in
-  a single generator collide on the `sops_*` metadata keys and the render
-  fails — split them per envelope and assemble at runtime (projected
-  volume, entrypoint concatenation).
-
-## Envoy SecurityPolicy gates (fleet pattern)
+## Envoy SecurityPolicy gates
 
 Gate every admin-state `*.i.shikanime.studio` HTTPRoute with an Envoy
 `SecurityPolicy` (OIDC, issuer `https://accounts.i.shikanime.studio`).
@@ -373,7 +256,17 @@ deploys a SecurityPolicy whose Secret never exists.
 
 Full recipe — SecurityPolicy shape, authelia client entry, envelope
 registration, render verification:
-`sks-edit` references/sops-secrets.md`.
+`references/sops-secrets.md`.
+
+## Org instantiations
+
+- `overlays/<cluster>/` owns `*.i.shikanime.studio`;
+  `overlays/<cluster>-tailnet/` owns `*.<tailnet-domain>` and carries the
+  five-key `app.kubernetes.io` label set.
+- Monitoring uses the VictoriaMetrics CRDs under `components/monitoring/`:
+  `vmservicescrape.yaml` and `vmrule.yaml`.
+- Cloud resources outside the clusters, such as buckets and DNS, live in one
+  `alchemy.run.ts` at the repo root, not in Terraform.
 
 ## Reviving an orphaned PR branch
 
@@ -388,3 +281,13 @@ branch name so the PR updates in place.
 A rebuilt branch carries none of the original commit's guarantees:
 re-audit embedded secrets, config freshness, RBAC wiring and image
 references from the live system before pushing.
+
+## Verification
+
+```bash
+kustomize build apps/<app>/overlays/<cluster> > /dev/null && echo render-ok
+git diff --stat origin/main..HEAD
+```
+
+Done when renders succeed, the diff is scoped, and a change to live state was
+read back from the cluster after Flux applied it.

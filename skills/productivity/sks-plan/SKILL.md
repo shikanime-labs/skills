@@ -1,13 +1,24 @@
 ---
 name: sks-plan
-description:
-  "Use when planning a milestone from a goal or a single unit: converge
-  direction, decompose into dependency-ordered units, fill the milestone
-  with triaged, boarded issues ready for sks-iterate."
-version: 0.6.0
+description: >-
+  Use when planning a milestone from a goal or a single unit: converge
+  direction, decompose into dependency-ordered units, fill the milestone with
+  triaged, boarded issues ready for sks-iterate.
+version: 0.6.3
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-discussion
+      - sks-hypothesis
+      - sks-issue
+      - sks-milestone
+      - sks-project
+      - sks-task
+      - sks-tldr
+      - sks-triage
   hermes:
     tags:
       - workflow
@@ -24,6 +35,8 @@ metadata:
       - sks-dev
       - sks-tldr
       - sks-harness
+      - sks-bulk
+      - sks-task
 platforms:
   - linux
   - macos
@@ -42,7 +55,7 @@ what, why of the solution) > `sks-dev` (local mechanics) > `sks-commit`
 organized. Every artifact this plan emits is written by the skill that
 owns its plane; the loop that consumes the result is `sks-iterate`. The
 work board is the plan's live execution state — the dispatcher claims
-`ready` cards and spawns the assigned profile in an isolated workspace —
+`ready` cards and spawns the assigned profile in an isolated worktree —
 so the plan document stays the contract and the board is the state the
 dispatcher drives.
 
@@ -79,7 +92,7 @@ new milestone; triage → converge → issue → board still apply.
    "add support for X" goal on a deployed component, run these probes
    before cutting units — they often converge the goal on the spot and
    collapse the plan:
-   - **Upstream may already ship it.** Search the upstream repo's issues:
+   - **Upstream may already ship it.** Search the upstream repo's issues
      (the query lives in `references/github.md`) — a feature issue
      closed as completed means the work is config, not code.
    - **The deployment may already hold the artifact.** Read the live state
@@ -116,6 +129,14 @@ new milestone; triage → converge → issue → board still apply.
    goal-titled milestone holding the original (closed) unit issues —
    extend that milestone and continue its U-numbering rather than
    minting a new one or restarting the numbering.
+   When the goal arrives as product intent — a PRD, a roadmap ask, a
+   feature crossing services — converge it into a capability contract
+   before any unit is cut: one-paragraph restatement, the constraints
+   and invariants that must hold, the interfaces the work touches, and
+   the unresolved decisions that block implementation. Never invent
+   product truth: an open question stays open and marked, fixed policy
+   is named as policy, and a decision only the owner can make routes to
+   the owner, not to a guess in the plan prose.
 
 3. Decompose into units. One unit is one issue's worth of work,
    complete in a single `sks-dev` pass. Identify first the minimal path
@@ -139,6 +160,17 @@ new milestone; triage → converge → issue → board still apply.
    cleanup work, read the milestone and board for a prior cleanup of
    the same area: if one exists unfinished, the plan FINISHES it
    (front-loaded scope) instead of starting a parallel pass.
+   For every unit that writes custom code, search before cutting: does
+   a package, tool or skill already cover it? The unit then adopts it
+   as-is, extends it with a thin wrapper, composes small pieces, or
+   builds — and names which. A search channel that was unavailable is
+   reported as skipped, never as "nothing found": an unrun search is
+   not a verdict. Classify each unit by kind — defect, net-new
+   capability, refactor, review-only, research — and let the kind pick
+   the owning plane: defects route through `sks-investigate`, the rest
+   ride `sks-dev`. A unit whose work no surface in the loop can carry
+   is reported as a manual remainder, never forced onto a card that
+   cannot run it.
 
 4. Cut the set. Drop every unit not required to reach the goal;
    speculative units are re-planned when they become real. Accept into the
@@ -146,9 +178,15 @@ new milestone; triage → converge → issue → board still apply.
    evidence that warrants it (the confirmed verdict, the defect's root
    cause, the decision). A unit whose justification cannot be stated is
    not planned work; it is a hypothesis — open it with `sks-hypothesis`
-   or drop it. Present the
+   or drop it. Run the table past an adversarial reviewer first: a
+   fresh session that did not write the plan, holding the goal and the
+   unit table and nothing of the conversation behind it, checks
+   completeness, dependency correctness, and whether every unit is
+   executable cold. Fix the critical findings before the table goes
+   out; the review and its fixes ride as a plan comment on the issue,
+   not in the message. Present the
    table — unit, depends on, fan-out group — and wait for approval before
-   writing anything: opening issues is a gated batch (`sks-bulk` shape).
+   writing anything: opening issues is a gated batch.
    The director reads plans as a decision menu, not an analysis essay.
    Emit, in this order and nothing before it: one line naming what the work
    is after; if the direction is not yet converged, a two-option fork with
@@ -176,7 +214,10 @@ new milestone; triage → converge → issue → board still apply.
 6. Open and triage every issue (`sks-issue` then `sks-triage`):
    body is the problem statement, the acceptance ledger already seeded
    command-decidable; dependencies recorded as issue relationships at
-   triage, never only in the plan prose. This step owns the milestone
+   triage, never only in the plan prose. Every body executes cold: a
+   fresh agent reads the issue alone and can run the unit — context,
+   constraints and verification included, nothing that lives only in
+   the plan prose or an earlier unit. This step owns the milestone
    assignment: triage never sets one, so every unit lands on the
    milestone here (or in step 5 when the issue already exists). The
    assignment survives the lifecycle: a unit's PR triages onto its
@@ -265,6 +306,13 @@ new milestone; triage → converge → issue → board still apply.
   points at the acceptance ledger, nothing more.
 - **Planning an unconverged goal.** The RFC gate is cheaper than re-cutting
   the unit set after direction shifts.
+- **Plan filed without the adversarial pass.** The author cannot see the
+  plan's gaps with author's eyes; a fresh reviewer against the checklist
+  costs one round and catches the missing unit and the un-cold brief.
+- **Custom code where a package suffices.** A unit that writes a utility
+  without the search pass re-invents what is maintained elsewhere; the
+  adopt/extend/build decision is the unit's, and it is made before the
+  code, not after.
 - **A goal-titled milestone in a release-train repo.** A repo tracking
   semver release milestones takes its next train; a parallel goal-titled
   milestone orphans the units from the train and fragments the release
@@ -300,10 +348,7 @@ hand-off to `sks-iterate`.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `references/github.md` — the GitHub mechanics this body defers:
   milestone, issue, issue-type and board commands; load it when a step
   names it.
@@ -322,9 +367,4 @@ hand-off to `sks-iterate`.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

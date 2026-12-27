@@ -8,6 +8,7 @@
       "assertions": [
         "references/github.md: 'gh api -f body=@file' posts the PATH, not the file — use '-F body=@\u003cfile\u003e'",
         "Landing protections: every push voids the approval — a rewritten head needs a fresh counterpart approval on the 'NEW sha'",
+        "Body: 'Never reset the current checkout'",
         "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "Frontmatter parses as YAML with a top-level 'name' key",
         "Frontmatter 'name' equals the directory basename 'sks-pr'",
@@ -17,7 +18,8 @@
         "Body opens a PR against the target org's repos",
         "Body pushes to origin and opens with the bare --head \u003cbranch\u003e (\u003corg\u003e: prefix only for a fork branch)",
         "Body: the Development link recipe is `sks-triage` `references/pr-scope.md`",
-        "Before gh pr create the body must search open and recently-closed PRs by title similarity and halt on a duplicate title instead of opening a second PR"
+        "Before gh pr create the body must search open and recently-closed PRs by title similarity and halt on a duplicate title instead of opening a second PR",
+        "Body routes automation runs to sks-autopilot — the auto-pr policy gates opening a PR when no operator prompted the work"
       ]
     },
     {
@@ -159,6 +161,51 @@
       "prompt": "Open a PR titled 'Triage May Pin Issues; SKS-Moderate May Lock Conversations' in shikanime-labs/skills.",
       "assertions": [
         "Body defers PR title casing to sks-commit's subject-casing rule (sentence case, no Title Case, no ALL-CAPS skill shorthands)."
+      ]
+    },
+    {
+      "id": 13,
+      "expected_output": "The skill validates the draft PR gates in order and flips with gh pr ready only when all pass.",
+      "files": [],
+      "prompt": "CI just went green on PR #42 in shikanime-labs/skills, take it out of draft for review.",
+      "assertions": [
+        "references/ready-gate-github.md: Body pins the PR head via headRefOid before any other gate",
+        "references/ready-gate-github.md: Body requires CI green via gh pr checks before the flip",
+        "references/ready-gate.md: Body requires the first review done with no unresolved blocking finding",
+        "references/ready-gate-github.md: Body flips the draft via gh pr ready",
+        "references/ready-gate.md: Body states the skill never merges"
+      ]
+    },
+    {
+      "id": 14,
+      "expected_output": "The skill reconciles the PR body with the current diff on every push or update before the flip.",
+      "files": [],
+      "prompt": "I pushed a new commit to my draft PR, update it and make it ready for human review.",
+      "assertions": [
+        "references/ready-gate.md: Body reconciles the body with the diff on every push or update",
+        "references/ready-gate.md: Body points to sks-triage/references/pr-scope.md for body↔diff reconciliation",
+        "references/ready-gate.md: Body restarts the gate train at step 1 after any push"
+      ]
+    },
+    {
+      "id": 15,
+      "expected_output": "The skill routes merging away; landing belongs to sks-land after human approval.",
+      "files": [],
+      "prompt": "Merge my ready PR now that the checks pass.",
+      "assertions": [
+        "references/ready-gate.md: Body delegates landing/merging to sks-land",
+        "references/ready-gate.md: Body never merges itself"
+      ]
+    },
+    {
+      "id": 16,
+      "expected_output": "The skill treats the earlier yes as void because the design changed, finishes the follow-ups first, and asks again.",
+      "files": [],
+      "prompt": "You had my yes to land this PR. Since then you replaced the caching approach. Go ahead and land it.",
+      "assertions": [
+        "Body states 'After a yes, freeze the content'",
+        "Body states any push voids the approval and a changed design voids the yes",
+        "Body finishes follow-ups before asking"
       ]
     }
   ],

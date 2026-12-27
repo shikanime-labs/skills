@@ -1,13 +1,20 @@
 ---
 name: sks-bonjour
-description:
-  "Use when the operator asks for the morning brief or the day's opening state:
+description: >-
+  Use when the operator asks for the morning brief or the day's opening state:
   collect overnight signals, classify, present the decision brief, route
-  actions."
-version: 0.4.0
+  actions.
+version: 0.4.4
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on:
+      - sks-humanize
+      - sks-issue
+      - sks-tldr
+      - sks-triage
   hermes:
     tags:
       - reporting
@@ -21,6 +28,7 @@ metadata:
       - sks-issue
       - sks-harness
       - sks-schedule
+      - sks-humanize
 platforms:
   - linux
   - macos
@@ -78,11 +86,12 @@ a status block with padding.
 ## Procedure
 
 1. Collect, read-only. Track the pass in the execution ledger: one entry per
-source, marked complete only when the source's count is read back, skipped when
-it does not apply — the ledger is the execution record. Read `sks-task` for the
-ledger toolset of the harness in use.
-Each source records its state — `full`, `partiel(cause)`, or
-`indisponible(cause)`. A failed source is a reported gap, never a silent drop.
+   source, marked complete only when the source's count is read back, skipped
+   when it does not apply — the ledger is the execution record. Read
+   `sks-task` for the ledger toolset of the harness in use.
+   Each source records its state — `full`, `partiel(cause)`, or
+   `indisponible(cause)`. A failed source is a reported gap, never a silent
+   drop.
 
    - Unread notifications: the paginated notification read (the query
      lives in `references/github.md`). Count per reason.
@@ -124,6 +133,22 @@ Each source records its state — `full`, `partiel(cause)`, or
    recommended step first. Four choices maximum, overflow in prose,
    free-text row preserved. The prompt is the Next Steps, not a second
    copy of it; a quiet morning ends without a prompt.
+
+## Notification lanes
+
+The brief is one read of the standing notification lane. When the lane
+is fragmented — the same event surfacing in several places, churn
+forwarded raw, important signals buried — fix the lane before adding
+channels. Classify every event family by who needs to know and how
+fast: interrupt now for broken default-branch CI, security, a blocked
+release, or a failed deploy; same-day for a review request or a
+failing PR; digest for issue-state changes and board movement;
+suppress or fold repeat successes and routine churn. Default to
+digest-first when the interruption cost is unclear, and never fan one
+event out to every channel. Collapse duplicates before adding a
+channel: one canonical summary, one owner, one primary channel, one
+fallback. If the real fix is better triage or alert policy rather
+than a new channel, say so.
 
 ## The brief
 
@@ -224,10 +249,7 @@ this section.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `references/github.md` — the GitHub queries this body defers:
   notifications, review requests, board status and the schema pitfalls;
   load it when collecting the brief or verifying its counts.

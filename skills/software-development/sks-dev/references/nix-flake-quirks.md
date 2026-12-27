@@ -8,7 +8,7 @@
 - [Verifying a shared-module change against real host configs (no full build)](#verifying-a-shared-module-change-against-real-host-configs-no-full-build)
 - [`nix fmt` check mode](#nix-fmt-check-mode)
 - [Flattening module directory structure — relative path adjustment](#flattening-module-directory-structure--relative-path-adjustment)
-- [devenv tasks: cache invalidation + workspace compatibility](#devenv-tasks-cache-invalidation--workspace-compatibility)
+- [devenv tasks: cache invalidation + worktree compatibility](#devenv-tasks-cache-invalidation--worktree-compatibility)
 - [Containerdisk module notes (machines)](#containerdisk-module-notes-machines)
 Verified against `shikanime-labs/machines` (flake-parts + devenv + sops-nix)
 and `shikanime-labs/manifests` (devenv flake module, no NixOS system build).
@@ -200,7 +200,7 @@ mismatch, NOT caused by flattening. Confirmed by stashing and testing on clean
 main. The assertion index may shift (e.g. 101 → 117) as more modules load
 successfully, but the error itself is unrelated to module restructuring.
 
-## devenv tasks: cache invalidation + workspace compatibility
+## devenv tasks: cache invalidation + worktree compatibility
 
 - **Stale task graph after lockfile bumps.** devenv persists the resolved task
   graph in `.devenv/state/tasks.db`. After a `nix flake lock` bump removes or
@@ -215,21 +215,16 @@ successfully, but the error itself is unrelated to module restructuring.
   Verified (websites #335): `devlib:ghstack:hooks:install` kept
   failing post-bump until the cache was cleared; then 6/6 tasks green.
 
-- **Run devenv/nix from the MAIN checkout, never a jj workspace.** A
-  `jj workspace add` sibling has no `.git`, and devenv's nix evaluation
-  requires one: `nix flake lock`/`nix flake check` fail with `opening Git
-  repository ... could not find repository (libgit2 error code = 6)`, and
-  treefmt inside the workspace degrades to minutes-long runs (verified: 574s
-  vs 2s from the main checkout). The isolation workspace is for jj
-  bookkeeping; all devenv-native verification (`devenv test`, `nix build`,
-  `nix fmt`) runs from the original checkout. Transfer the change first:
-  push the branch from the workspace (`jj git push -b <branch>`), then in
-  the main checkout `jj git fetch && jj new <branch>@origin` so verification
-  runs against the change; return with `jj new main@origin` afterwards.
+- **Run devenv/nix from the MAIN checkout, never the isolation worktree.**
+  All devenv-native verification (`devenv test`, `nix build`, `nix fmt`)
+  runs from the original checkout. Transfer the change first: push the
+  branch from the worktree (`git push -u origin <branch>`), then in the
+  main checkout `git fetch origin && git checkout <branch>` so verification
+  runs against the change; return to `main` afterwards.
 
-- **flake.lock rebase conflicts:** after `jj rebase -d main@origin -r @` marks
+- **flake.lock rebase conflicts:** after `git rebase origin/main` marks
   flake.lock conflicted, do NOT hand-resolve conflict markers. Instead:
-  `jj restore --from main@origin --to @ flake.lock` (take main's version),
+  `git restore --source=origin/main -- flake.lock` (take main's version),
   then re-run `nix flake lock --update-input <input>` — nix recomputes the
   correct lock content cleanly. Hand-editing the 3-way markers is slower and
   error-prone.

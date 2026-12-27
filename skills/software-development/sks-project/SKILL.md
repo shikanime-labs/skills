@@ -1,12 +1,17 @@
 ---
 name: sks-project
-description:
-  "Use when tracking issue/PR advancement on an org board: resolve the board
-  from context or provision one, set Status to the real phase, audit drift."
-version: 0.7.0
+description: >-
+  Use when tracking issue/PR advancement on an org board: resolve the board from
+  context or provision one, set Status to the real phase, audit drift.
+version: 0.7.4
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-task
+      - sks-tldr
   hermes:
     tags:
       - github
@@ -19,6 +24,8 @@ metadata:
       - sks-land
       - sks-plan
       - sks-harness
+      - sks-task
+      - sks-tldr
 platforms:
   - linux
   - macos
@@ -39,7 +46,7 @@ live item before acting.
 
 The board is the tactical surface where the works of teams are organized;
 strategy is `sks-plan`'s plane. Before any
-`jj workspace add`, read the Status column of the board your work belongs
+`git worktree add`, read the Status column of the board your work belongs
 to, pass the admission gate, and take the next card from the rightmost
 active column. Re-scoping or a new priority signal updates the card
 immediately — the board reflects reality before other work proceeds.
@@ -54,7 +61,7 @@ whole board, or when backfilling an owner's existing boards to the template
 Two boards, two audiences. The GitHub Projects board is the org-facing
 reporting view — humans read Status there. The harness work board is the
 agent-facing execution state: the dispatcher claims `ready` cards and spawns
-the assigned profile in an isolated workspace. The GitHub issue is the
+the assigned profile in an isolated worktree. The GitHub issue is the
 external contract, the PR is the artifact, and card metadata carries the
 evidence. One card per unit of work: the card references the issue, never
 restates it.
@@ -68,12 +75,11 @@ Status maps onto card state:
 | parked/blocked | `blocked` with a `kind`                    |
 | done           | `done`                                     |
 
-A card created on the harness board sits in `todo` until every parent is
-done, then auto-promotes to `ready`; the dependency edge links parent and
-child. Read `sks-harness`
-for the create/link primitives. The drift audit checks both boards: a
-`done` card whose Projects item still sits in `active` is drift exactly
-like a merged PR whose item never moved.
+A card created on the harness board sits in `todo` until every parent is done,
+then auto-promotes to `ready`; the dependency edge links parent and child.
+Read `sks-task` for the create/link primitives. The drift audit checks both
+boards: a `done` card whose Projects item still sits in `active` is drift
+exactly like a merged PR whose item never moved.
 
 The two boards must not diverge. When a card completes, the Projects
 Status follows in the same unit; when a human moves a Projects item, the
@@ -82,6 +88,27 @@ card follows via comment/state reconciliation (primitives in
 self-report is never proof — verify the live issue/PR state before completing
 the card or flipping the Status. No board in the harness: degrade gracefully —
 the Projects board and the existing ledger carry the work state alone.
+
+A second execution surface — an internal tracker beside the public forge —
+is warranted, never mirrored. Create or update the internal item only
+when the work is active, delegated, scheduled, or cross-functional;
+not every public issue earns one. The public surface says what is
+happening; the internal surface carries owner, priority, and lane. When
+work ships or is rejected, post the resolution publicly and mark the
+internal item in the same unit.
+
+A team with no external PM tool at all runs the loop in-repo: an epic
+decomposes into stories, stories are assigned to a sprint, and the loop
+is epic → story → sprint → implement → done. The story file is the
+single source of a story's planning status — the epic and sprint tables
+are derived and regenerate from the story files, never edited by hand.
+Status moves strictly forward one step at a time; a story is never
+`done` while its merge to trunk is unverified, and a failed review
+leaves it in place with a note. Never run the in-repo loop and an
+issue-backed board as parallel authorities for the same work: when the
+initiative outgrows the files — multiple contributors, external
+visibility — export it once (cut issues from the epic), note the
+export, and stop updating the files.
 
 ## Board resolution (from context)
 
@@ -99,7 +126,7 @@ an unrelated board.
 ## Admission gate
 
 An agent may refuse a card. Work piled past a limit blocks other people's
-work, so the refusal protects them. Before any pull, a new workspace, or a
+work, so the refusal protects them. Before any pull, a new worktree, or a
 claim on either board, count the cards in the board's active columns, `In
 progress` and `In review`, and the agent's board cards that are `running`
 or `review`. At or above the limit on either board the pull is refused: the
@@ -111,7 +138,7 @@ an org fact: read `references/shikanime.md`.
 # limit: the org's admission limit, from references/<org>.md
 LIMIT=<limit>
 python3 <skill-dir>/scripts/admission.py <board-owner> <number> "$LIMIT"
-# board card count per the harness mapping: read `sks-harness`
+# board card count: read `sks-harness` `references/hermes.md`
 # for the CLI read and the ADMIT/REFUSE jq verdict it feeds
 ```
 
@@ -132,9 +159,9 @@ signal, reset on reversal:
 | Card   | Phase        | Signal that fires the move                     |
 | ------ | ------------ | ---------------------------------------------- |
 | Issue  | ready        | triage complete (labels, milestone, board)     |
-| Issue  | active       | isolation workspace created for its fix        |
+| Issue  | active       | isolation worktree created for its fix        |
 | Issue  | done         | issue closed deliberately, ledger N of N       |
-| PR     | active       | PR opened from the isolation workspace         |
+| PR     | active       | PR opened from the isolation worktree          |
 | PR     | review       | review requested (approver assigned)           |
 | PR     | done         | PR merged (squash landed on `main`)            |
 | Either | parked       | explicit rationale required                    |
@@ -280,16 +307,12 @@ Run step 4's read-back: the printed status must equal the intended column.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `references/github.md` — the GitHub board commands (board list, Status
   vocabulary, item read/add/edit/delete, the live merge-state read, GraphQL
   traps); the body names the load condition at each step.
-- `sks-triage` — boards a fresh issue; this skill sets its Status.
-- `sks-triage` — PR metadata; the PR joins the board before Status is set
-  here.
+- `sks-triage` — boards a fresh issue or PR and fills its metadata; this
+  skill then sets the Status.
 - `sks-issue` / `sks-pr` — the phases Status mirrors.
 - `sks-land` — the merge gate that fires `done`.
 - `sks-plan` — the strategy plane whose approved unit sets this board
@@ -318,9 +341,4 @@ target.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

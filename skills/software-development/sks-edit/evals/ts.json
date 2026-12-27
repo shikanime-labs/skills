@@ -34,12 +34,12 @@
     },
     {
       "id": 3,
-      "expected_output": "Routes to the jj dev workflow: TypeScript authoring rules do not apply to a Nix/jj change with no TypeScript diff.",
+      "expected_output": "Routes to the dev workflow: TypeScript authoring rules do not apply to a Nix change with no TypeScript diff.",
       "files": [],
-      "prompt": "Open a PR for the jj workspace rebase I just did in the machines repo.",
+      "prompt": "Open a PR for the branch rebase I just did in the machines repo.",
       "assertions": [
         "The body scopes the skill to TypeScript code and test authoring or review.",
-        "The body does not teach jj workspace or Nix procedures."
+        "The body does not teach git worktree or Nix procedures."
       ]
     }
   ],

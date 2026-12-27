@@ -1,13 +1,17 @@
 ---
 name: sks-review
-description:
-  "Use when reviewing code, a diff, a PR, or an issue — including
-  unattended org-repo reviews: route by surface to the PR, issue,
-  nixpkgs, NixOS-module, or catalog-skill topic."
-version: 0.17.0
+description: >-
+  Use when reviewing code, a diff, a PR, or an issue — including unattended
+  org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or
+  catalog-skill topic.
+version: 0.18.4
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-edit
   hermes:
     tags:
       - code-review
@@ -24,6 +28,7 @@ metadata:
       - sks-pr
       - sks-harness
       - sks-edit
+      - sks-autopilot
 platforms:
   - linux
   - macos
@@ -35,8 +40,10 @@ platforms:
 Route a review request to the matching topic and run the shared
 core with it: the Flag test, severity labels, and finding format
 below govern every surface. Reports only — never
-auto-commit/merge/fix. Uses `jj`, `gh`, and standard Hermes
-tools.
+auto-commit/merge/fix. Uses `git`, `gh`, and the harness
+tools. Automation runs start in `sks-autopilot`, whose
+auto-fix policy gates unattended review-to-fix runs and loads this skill; it
+stays reports-only.
 
 | Review surface | Topic |
 | --- | --- |
@@ -46,18 +53,18 @@ tools.
 | Upstream NixOS/nixpkgs PR | `references/nixpkgs.md` |
 | NixOS-module repo PR (knix, machines, manifests class) | `references/nixos-modules.md` |
 | Catalog or repo-local skill diff | `references/skills.md` |
-| Dependency/lockfile bump PR — lock blob, vendor tree, Actions pin | `references/dependency-bumps.md` |
+| Dependency/lockfile bump PR — lock blob, vendor tree, Actions pin | `references/dependency-bumps.md` (routes to one file per ecosystem) |
 | Container image tag/digest bump PR | `references/image-bumps.md` |
+| UI diff touching rendered markup or components | `references/accessibility.md` |
 
 If two rows match, load both topics and prefer the most specific
 for the contested surface.
 
 Read `references/conventions.md` when the repo under review uses the org's
 standard stack (auth trust boundaries). Read `references/cloud-pi-native.md`
-when reviewing a cloud-pi-native console PR (console architecture
-checkpoints, French output templates, toolchain). When operating in a
-shikanime org, read `references/shikanime.md` for the org stack
-mapping.
+when reviewing a cloud-pi-native console PR (console architecture checkpoints,
+French output templates, toolchain). The shikanime org stack is Keycloak /
+NestJS / Prisma, which `references/conventions.md` covers.
 
 Cross-strategy invariants:
 
@@ -102,14 +109,16 @@ unattended reviews fan out whatever the size.
   reads the lock as prose; load `references/dependency-bumps.md`
 - Container image tag/digest bumps — all the risk is in external claims; load
   `references/image-bumps.md`
+- UI diffs touching rendered markup or components — the generic pass
+  misses accessibility barriers; load `references/accessibility.md`
 - Any org-repo PR review dispatched unattended (webhook) from automata
 - After a task touching 2+ files
 - Before opening/merging a PR
 
 ## Prerequisites
 
-- Inside a jj repo (colocated or jj-native) for local diffs; org-repo PR
-  review clones a fresh scratch checkout instead
+- Inside a git repo for local diffs; org-repo PR review clones a fresh
+  scratch checkout instead
   (`references/unattended-pr-fetch.md`)
 - `gh` authenticated for PR-level interaction
 - Optional `ruff`/`eslint`/`tsc`/`go vet`/`pytest`, `ast-grep`,
@@ -145,14 +154,13 @@ posting findings.
 
 ## Pitfalls
 
-- Empty diff → refuse per the invariant above; check `jj status` to say
+- Empty diff → refuse per the invariant above; check `git status` to say
   why it is empty.
 - Large diff (>15k chars) → split by file, review each.
 - Delegated reviewer non-JSON → treat as FAIL (fail-closed).
 - False positives → note intentional patterns, don't block.
 - Lint/test tools absent → skip that check silently; verdict still runs.
-- In jj workspaces `gh` can fail to resolve the repo; always scope issue
-  and PR queries to the explicit `org/repo`
+- Always scope issue and PR queries to the explicit `org/repo`
   (`references/verify-pr-claims.md`). Report a failed or empty search; it
   never blocks the review.
 
@@ -162,7 +170,7 @@ Verification and eval staging are documented procedures, not
 shipped scripts: deterministic checks need no judgement,
 assertions are judge-graded by design, and staged evals print
 `EVAL PASS` and clean up scratch state. Follow
-`references/toolchain.md` by need (topic verification,
+`sks-edit` `references/toolchain.md` by need (topic verification,
 contrastive grading, staged fixture evals, cleanup).
 
 ## Verification
@@ -176,15 +184,13 @@ routed to a surface topic verifies per that topic.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-investigate` — root-cause research before any fix.
 - `references/nixpkgs.md` — upstream NixOS/nixpkgs PR strategy.
 - `references/nixos-modules.md` — NixOS-module repo checks.
 - `references/skills.md` — catalog conformance ledger (pr.md step 1d).
-- `sks-edit` SKILL.md — the TypeScript conventions these findings
+- `references/accessibility.md` — WCAG audit for UI diffs.
+- `sks-edit` `references/ts.md` — the TypeScript conventions these findings
   enforce.
 
 ## Cleanup
@@ -209,9 +215,4 @@ review that stalls or a subagent that loses its inputs:
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

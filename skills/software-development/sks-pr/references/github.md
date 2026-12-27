@@ -57,14 +57,13 @@ looks for a fork named `<org>` and fails with "No commits between … Head
 ref must be a branch". Use the `<org>:` prefix only when the branch lives
 in a fork. A stacked PR opens with `--base <their-branch>` instead of
 `main`. Every PR opens as a draft: add `--draft` at creation.
-`sks-harness` ships `scripts/push.py`, which runs this sequence for a jj
-workspace under the `gh` account that `--push-as` names.
+`sks-harness` ships `scripts/push.py`, which runs this sequence for a git
+worktree under the `gh` account that `--push-as` names.
 
 ```bash
 ORG=<org>
-jj git remote add origin "git@github.com:$ORG/<repo>.git" 2>/dev/null || true
-jj bookmark track <branch> --remote=origin
-jj git push --remote origin
+git remote add origin "git@github.com:$ORG/<repo>.git" 2>/dev/null || true
+git push -u origin <branch>
 ```
 
 ```bash
@@ -91,7 +90,7 @@ gh pr close --comment <reason> --delete-branch
 
 ## Read the merge state (step 2d)
 
-GitHub's `mergeable` is computed lazily — a fresh `jj rebase -d main` +
+GitHub's `mergeable` is computed lazily — a fresh `git rebase origin/main` +
 re-push forces recompute. Don't declare done on stale `CONFLICTING`.
 
 ```bash
@@ -108,7 +107,7 @@ conflict.
 After the push, the commit list must read EXACTLY the intended commit(s)
 before `gh pr ready` — a foreign commit in the list means rebase the
 branch, not merge-and-apologize. The signature must read `true`; the
-remote head must equal the local bookmark head.
+remote head must equal the local branch head.
 
 ```bash
 gh pr view <N> --json commits

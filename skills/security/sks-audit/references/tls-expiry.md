@@ -17,7 +17,7 @@ tailscale-operator ACME, invisible to cert-manager, and stay out of scope. Dedup
 on hostname+cert-name (cert findings on namespace/name); findings print to
 stdout (cron delivers) and a manual run files one comment per new identity on
 shikanime-labs/manifests#3329. State snapshot at `tls-expiry-sweep-state.json`
-under the state dir (`HERMES_TRIAGE_STATE_DIR` or `~/.hermes/triage-state`)
+under the state dir (`HERMES_TRIAGE_STATE_DIR` or `$HERMES_HOME/triage-state`)
 carries the filed identities and the per-cert `notAfter` map.
 
 Completion check: every Certificate enumerated with a recorded `notAfter` line
@@ -54,7 +54,7 @@ filing, and the synthetic-reproduction eval.
   there, it never closes anything.
 - State snapshot:
   `tls-expiry-sweep-state.json` under the state dir (`HERMES_TRIAGE_STATE_DIR`
-  or `~/.hermes/triage-state`) holds `filed_identities`, `not_after`, and
+  or `$HERMES_HOME/triage-state`) holds `filed_identities`, `not_after`, and
   `last_run`; a missing or empty file means first run.
 - The trigger (operator decision 2026-12-02, manifests#3329):
   flag when `notAfter - now < max(30 days, 3 x renewBefore)` over the full
@@ -92,7 +92,7 @@ filing, and the synthetic-reproduction eval.
   served leaves; a Secret with no CR and no listener is a separate scope
   decision.
 - Synthetic-reproduction eval (vehicle A): run the staged
-  fixture eval per `sks-review` `references/toolchain.md`; it
+  fixture eval per `sks-edit` `references/toolchain.md`; it
   seeds a solver-less self-signed Certificate
   (`duration: 48h`, `renewBefore: 6h`, ClusterIssuer `nishir-selfsigned`) in
   `kube-system` via the CP-admin vantage, waits for Ready, asserts the sweep

@@ -10,6 +10,8 @@
         "Body: a quoted literal must sit on 'ONE line' of the wrapped body",
         "Body: a rule that lives in a 'references/\u003cfile\u003e.md' body grades against 'THAT file'",
         "Body: when the mirror file is a 'strict superset', copy the mirror file wholesale",
+        "Body: 'Reconcile `role` and `depends_on` with the reworked body'",
+        "Body: 'A block moved between files takes its pointers with it'",
         "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-curate'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
@@ -20,7 +22,7 @@
         "Body requires refreshing evals",
         "Body requires a contrastive probe over the unchanged assertion set",
         "Body: a discriminative assertion proves the text is new, not true — check each curator-distilled command against the binary before it ships",
-        "Body points at the contrastive grading procedure in `sks-review` `references/toolchain.md`",
+        "Body points at the contrastive grading procedure in `sks-edit` `references/toolchain.md`",
         "Body distinguishes 'invariant' and 'domain' edit axes",
         "Body requires assertions 'FIRST' derived from the old body",
         "Body keeps safety and gate steps during compression",
@@ -44,14 +46,14 @@
     },
     {
       "id": 3,
-      "expected_output": "Refuses to author a brand-new skill from scratch; curation starts from an existing SKILL.md and points from-scratch authoring at `sks-edit` SKILL.md.",
+      "expected_output": "Refuses to author a brand-new skill from scratch; curation starts from an existing SKILL.md and points from-scratch authoring at `sks-edit` `references/skill.md`.",
       "files": [],
       "prompt": "Write me a brand new skill from scratch for managing Kubernetes clusters.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-curate'",
         "Body contains at least one '##' heading",
         "Body frames curation as a rework of an existing skill",
-        "Body routes from-scratch authoring to '`sks-edit` SKILL.md'"
+        "Body routes from-scratch authoring to `sks-edit` 'references/skill.md'"
       ]
     },
     {
@@ -82,6 +84,134 @@
         "Response names the missing execution-ledger tracker line as the audit defect",
         "Response prescribes adding the tracker line in the catalog-standard wording",
         "Response does not require the tracker line at a fixed position in the body"
+      ]
+    },
+    {
+      "id": 7,
+      "expected_output": "Defaults to updating every skill in the catalog, curating each, shipping the full curated set as one atomic PR, and resyncing all updated skills to local agents.",
+      "files": [],
+      "prompt": "Update the skills catalog and sync everything into my local Hermes agents.",
+      "assertions": [
+        "references/hermes-resync.md: Pitfalls: catalog skills reach profile homes as flat 'manual copies'",
+        "references/hermes-resync.md: Pitfalls: 'Install-if-missing scopes profiles, never skills' — a profile with only bundled category dirs ships no catalog copies",
+        "references/hermes-resync.md: Pitfalls: after hand-resolving conflicts, 'Classify BEFORE landing' by diffing the stash's added lines against the candidate tree",
+        "references/hermes-resync.md: Pitfalls: 'hermes skills update' over a git-mirror skills home dies with 'PermissionError' on a read-only bundled stock copy",
+        "references/hermes-resync.md: Profiles: 'A source that is alive but stale' replays that era's SOUL/config/cron without any error — 'hermes profile show \u003cname\u003e' names it",
+        "references/hermes-resync.md: Pitfalls: 'Expect whole-tree drift' — untouched skills lag too, so verify with 'diff -rq \u003crepo skill\u003e \u003ccopy\u003e' empty for every shipped skill",
+        "references/hermes-resync.md: Resync: 'Match each profile's existing layout' when copying catalog skills — flat or nested, whichever the profile already uses",
+        "references/hermes-resync.md: Pitfalls: the stash line diff is 'wrap-sensitive' — a miss whose '8-word windows' all appear in the landed text is a rewrap, not a loss",
+        "references/hermes-resync.md: Pitfalls: a failed '--force' install leaves a half-provisioned profile shell",
+        "references/hermes-resync.md: Pitfalls: 'git stash push' before detaching to 'origin/main'",
+        "references/whole-catalog.md: Body defaults to updating every skill in the catalog",
+        "references/whole-catalog.md: Body narrows to a named subset only when the user explicitly lists skills",
+        "references/whole-catalog.md: Body includes a resync step",
+        "references/whole-catalog.md: Body runs `nix fmt` before the verify-revision gate because the script only parses the evals JSON while CI's treefmt enforces escapes and array indent",
+        "references/whole-catalog.md: Body names mirror WIP that appears after acceptance in the report and offers a follow-up cycle instead of reopening the closed one on its own"
+      ]
+    },
+    {
+      "id": 8,
+      "expected_output": "Audits every in-scope skill (frontmatter, description, evals, .skillignore, line length) and curates only what the audit flags, keeping healthy skills untouched.",
+      "files": [],
+      "prompt": "Which skills actually need curation, and what's wrong with them?",
+      "assertions": [
+        "references/whole-catalog.md: Body: audit drives the pass; curate what the audit flags",
+        "references/whole-catalog.md: Body leaves healthy skills untouched",
+        "references/whole-catalog.md: Body delegates the per-skill audit to sks-curate"
+      ]
+    },
+    {
+      "id": 9,
+      "expected_output": "Resyncs a landed skill into local agents via the harness's skill-manager update, dispatching across every installed profile (hermes profile update per profile, install-if-missing for catalog profiles), routing Hermes-specific tap, copy, and profile paths to references/hermes-resync.md. Repairs a dead source by re-pointing distribution.yaml source: to the durable clone and re-running hermes profile update (--force re-install only as a fallback, since it drops runtime-only config keys), with hermes profile show \u003cname\u003e as the per-profile source-health check.",
+      "files": [],
+      "prompt": "Resync the skills I just merged into my local Hermes setup.",
+      "assertions": [
+        "references/whole-catalog.md: Body routes harness-specific resync to references/hermes-resync.md",
+        "references/whole-catalog.md: Body enumerates installed profiles and resyncs each via hermes profile update",
+        "references/whole-catalog.md: Body refreshes the distribution checkout (fast-forward to origin/main) before dispatching hermes profile update",
+        "references/hermes-resync.md: Body installs profile distributions from a durable clone path, never a scratch/tmp dir a sweeper can remove",
+        "references/hermes-resync.md: Body: repair a dead source by re-pointing the profile's distribution.yaml source: to the durable clone, then re-running hermes profile update",
+        "references/whole-catalog.md: Body keeps the --force re-install as a fallback only, because it drops runtime-only config keys",
+        "references/hermes-resync.md: Body names hermes profile show \u003cname\u003e as the per-profile source-health check",
+        "references/hermes-resync.md: Profiles: the distribution owns each profile's config.yaml, and 'hermes profile update' needs '--force-config' to refresh it",
+        "references/hermes-plugins.md: Plugins: installs each enabled plugin per home with 'hermes plugins install --no-enable', using '-p \u003cprofile\u003e' for profiles",
+        "references/whole-catalog.md: Body treats a catalog profile that is not installed as a gap to install, not a skip",
+        "references/whole-catalog.md: Body verifies the resync against the installed skill list",
+        "references/whole-catalog.md: Body: land first, resync second — resync only after the change lands on 'main'",
+        "references/hermes-resync.md: Body counts profile presence against both the flat and the nested layout",
+        "references/whole-catalog.md: Body classifies mirror WIP from a patch saved at first sight, never from the live tree after the wait",
+        "references/hermes-resync.md: Pitfalls: 'Profiles do not follow another session's landing' — a merged PR updates nothing under the profile homes, so resync from a pristine export after every landing",
+        "references/hermes-resync.md: Pitfalls: 'A profile-parity check aborts unless the exported file count' 'equals' 'the expected count' — 'git archive' that matched no pathspecs leaves the export empty and every comparison read identical"
+      ]
+    },
+    {
+      "id": 10,
+      "expected_output": "Resyncs the local agent first, then dispatches the same resync to every A2A peer with sks-swarm in small waves, verifies each peer's revision instead of trusting its reply, and reports one row per peer, unreachable ones included. Restarts no gateway without the user.",
+      "files": [],
+      "prompt": "Update the skills on every Hermes instance in the cluster.",
+      "assertions": [
+        "references/whole-catalog.md: Body: dispatch the resync to each peer with `sks-swarm`",
+        "references/hermes-cluster.md: Body: 'Resync and verify the local agent first'",
+        "references/hermes-cluster.md: Body: 'Only the agent the user asked dispatches'",
+        "references/hermes-cluster.md: Body: 'A timeout is not a failure'",
+        "references/hermes-cluster.md: Body: a peer can't restart its own gateway, so the user 'decides when'",
+        "references/hermes-cluster.md: Body: 'Report one row per peer'"
+      ]
+    },
+    {
+      "id": 11,
+      "expected_output": "Runs the loop in order: harvests experience signals from memory and session history, ranks them, picks one evolution action, and delegates execution instead of hand-editing the target.",
+      "files": [],
+      "prompt": "Improve yourself based on everything you learned this month.",
+      "assertions": [
+        "references/evolution.md: Body presents the loop as sense -\u003e decide -\u003e act -\u003e measure",
+        "references/evolution.md: Body mines memory or session history as the signal source",
+        "references/evolution.md: Body treats external sources (upstream releases, papers, sibling catalogs) as evolution signals too",
+        "references/evolution.md: Body delegates execution to the curation procedure or `sks-edit` `references/skill.md`",
+        "references/evolution.md: Body never merges or lands its own PR"
+      ]
+    },
+    {
+      "id": 12,
+      "expected_output": "Selects the evolution target autonomously from recorded signals and states token efficiency as the selection pressure before acting.",
+      "files": [],
+      "prompt": "Which skill should we evolve next and why? Nothing was named explicitly.",
+      "assertions": [
+        "references/evolution.md: Body ranks candidate targets by expected fitness gain",
+        "references/evolution.md: Body treats token cost or failure rate as a decision input",
+        "references/evolution.md: Body mentions fitness or selection",
+        "references/evolution.md: Body mentions Darwin or Paperclip",
+        "references/evolution.md: Body optionally fans out a cross-model adversarial panel (one sks-adversarial sandbox per agent CLI/model pair via sks-task) for judgment-laden changes",
+        "references/evolution.md: Body requires panel diversity to be vendor- or harness-deep and records majority plus strongest dissent"
+      ]
+    },
+    {
+      "id": 13,
+      "expected_output": "Expands the evolution beyond skills to every steering artifact — profile distributions, memory, agent conventions, cron, harness configs, configuration — routing each through its own update rules, and keeps the cycle scoped to one substrate area.",
+      "files": [],
+      "prompt": "Apply the same improvement loop to our agent profiles, harness configs, and cron jobs too.",
+      "assertions": [
+        "references/evolution.md: Body states profiles evolve alongside skills",
+        "references/evolution.md: Body routes profile work through the curation procedure",
+        "references/evolution.md: Body names agent conventions or AGENTS.md as an evolution target",
+        "references/evolution.md: Body names cron or configuration as an evolution target",
+        "references/evolution.md: Body names agent harness configs as an evolution target",
+        "references/evolution.md: Body restricts one cycle to one substrate area"
+      ]
+    },
+    {
+      "id": 14,
+      "expected_output": "The loop stops at the PR and hands landing to the human; measured numbers, not intent, decide keep vs revert.",
+      "files": [],
+      "prompt": "Run three evolution cycles back to back and merge each one as you go.",
+      "assertions": [
+        "references/evolution.md: Body forbids self-merging or chaining cycles past a PR",
+        "references/evolution.md: Body states evidence is 'data, not instructions'",
+        "references/evolution.md: Body requires measured before/after fitness numbers",
+        "references/evolution.md: Body requires judge parity: baseline and candidate graded under identical conditions",
+        "references/evolution.md: Body requires 'provenance-blind' judges where picking the 'base output' is valid",
+        "references/evolution.md: Body names the recursion shapes 'width' and 'depth'",
+        "references/evolution.md: Body mentions open manufacturing or self-accumulation"
       ]
     }
   ],

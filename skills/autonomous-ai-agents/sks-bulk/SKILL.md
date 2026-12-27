@@ -1,13 +1,20 @@
 ---
 name: sks-bulk
-description:
-  "Use when applying one instruction to many targets — repos, issues, PRs,
-  orgs, or any enumerable agentic batch: enumerate targets, drive the batch
-  from a plan file, and verify every result."
-version: 0.3.0
+description: >-
+  Use when applying one instruction to many targets — repos, issues, PRs, orgs,
+  or any enumerable agentic batch: enumerate targets, drive the batch from a
+  plan file, and verify every result.
+version: 0.3.3
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-commit
+      - sks-land
+      - sks-pr
+      - sks-task
   hermes:
     tags:
       - bulk-ops
@@ -21,6 +28,8 @@ metadata:
       - sks-issue
       - sks-pr
       - sks-harness
+      - sks-land
+      - sks-task
 platforms:
   - linux
   - macos
@@ -35,9 +44,10 @@ touching a path, or any other enumerable agentic target. This is the
 N-target shape: one target is `sks-dev`, and one unit that must not
 fold in foreign WIP is `sks-delegate`.
 
-For org specifics — target orgs, canonical checkout paths, branch and PR
-policy, commit envelope, and the ruleset-approval resolution — read
-`references/shikanime.md` when operating in a shikanime org.
+For org specifics — target orgs, canonical checkout paths, branch and PR policy,
+commit envelope — read `sks-harness` `references/shikanime.md` when operating in
+a shikanime org; the ruleset-approval resolution is in this
+skill's own `references/shikanime.md`.
 
 ## When to Use
 
@@ -55,9 +65,8 @@ repo (`sks-task`).
 
 Track the batch in the execution ledger: one entry per target (mirroring its
 plan-file row), marked complete only when the target's live state is verified
-after the batch, and marked skipped when a target drops out of the set — the
-ledger is the execution record; status prose only reports outcomes. Read
-`sks-task` for the ledger toolset of the harness in use.
+after the batch, and marked skipped when a target drops out of the set
+(`sks-task`).
 
 Every GitHub read and write the steps name — enumeration, probes, issue
 and PR mutations, merge proofs, verification reads — lives in
@@ -106,7 +115,18 @@ and PR mutations, merge proofs, verification reads — lives in
    live state before completing its card. No board in the harness: the plan
    file alone carries resumability, as before.
 
-5. Mutate per target kind; never push to the default branch. Repo
+5. Self-check before the live push. Run the mutation script with
+   `DRY=1` against one target per SHAPE the census found (the shapes are
+   the thing a uniform transform gets wrong — a compact one-line form, an
+   expanded form, a single-line block each need their own locate branch),
+   assert the dry run's exit and its `pushed=0`, and only then `DRY=0`. A
+   dry run that reports `locate_failed` on every row is the guard working,
+   not a bug to patch around: the locate is too weak, fix it before any
+   push.
+
+   Done when the dry run passes on one target of every shape.
+
+6. Mutate per target kind; never push to the default branch. Repo
    targets mutate in a throwaway clone:
 
    ```bash
@@ -124,13 +144,13 @@ and PR mutations, merge proofs, verification reads — lives in
    the pushed branch. Done when the plan file records the applied state
    per row.
 
-6. Verify after the batch: re-query every target for the expected state
+7. Verify after the batch: re-query every target for the expected state
    and report N/M success plus the named failures — an empty target, a
    denied push, and a bad default branch name have different remediations,
    so track the reason per row. A push command's own success line proves
    nothing.
 
-7. Landing is a separate consent from opening. Report the opened batch
+8. Landing is a separate consent from opening. Report the opened batch
    and stop; on the landing word, re-read every PR from GitHub before any
    write — a sibling session on the shared login may have merged most of
    the batch in the meantime, and a carried register is a claim the next
@@ -140,15 +160,6 @@ and PR mutations, merge proofs, verification reads — lives in
    contained in `main`, required trailers present by NAME, and the
    constant branch name deleted on every target — the reads live in
    `references/github.md`.
-
-8. Self-check before the live push. Run the mutation script with
-   `DRY=1` against one target per SHAPE the census found (the shapes are
-   the thing a uniform transform gets wrong — a compact one-line form, an
-   expanded form, a single-line block each need their own locate branch),
-   assert the dry run's exit and its `pushed=0`, and only then `DRY=0`. A
-   dry run that reports `locate_failed` on every row is the guard working,
-   not a bug to patch around: the locate is too weak, fix it before any
-   push.
 
 ## Pitfalls
 
@@ -225,16 +236,14 @@ named with its reason.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-dev` — the one-repo loop this scales out.
-- `sks-delegate` — isolation workspace for the change itself.
+- `sks-delegate` — isolation worktree for the change itself.
 - `sks-commit` — commit envelope the batch commits must carry.
 - `sks-pr`, `sks-issue` — per-repo PR and issue sides.
 - `sks-gist` — host a shared helper script at a stable URL when the batch
   spans repos or sessions.
 - `sks-tldr` — the N/M batch report block that closes the run.
-- Org specifics (orgs, checkout paths, commit envelope, ruleset gate):
+- Org specifics (orgs, checkout paths, commit envelope):
+  `sks-harness` `references/shikanime.md`; ruleset gate: this skill's own
   `references/shikanime.md`.

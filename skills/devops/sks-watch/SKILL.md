@@ -1,14 +1,16 @@
 ---
 name: sks-watch
-description:
-  "Use when a PR, check run, or issue must be watched to a
-  terminal state before the next act: one bounded script per watch, one
-  line per state change, distinct exits for success, failure, and
-  timeout."
-version: 0.1.1
+description: >-
+  Use when a PR, check run, or issue must be watched to a terminal state before
+  the next act: one bounded script per watch, one line per state change,
+  distinct exits for success, failure, and timeout.
+version: 0.1.3
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on: []
   hermes:
     tags:
       - watch
@@ -16,9 +18,10 @@ metadata:
       - ci
     related_skills:
       - sks-land
-      - sks-pr-ready
+      - sks-pr
       - sks-converge
       - sks-maintenance
+      - sks-harness
 platforms:
   - linux
   - macos
@@ -33,6 +36,8 @@ platforms:
   before the next act — landing discharge, readiness flip, or
   reconciliation.
 - A wait would otherwise be an unbounded or unlogged inline loop.
+- A deployed surface must be verified after a release, a risky merge,
+  or a dependency upgrade — see `## Deploy watch` below.
 
 Not for the follow-up act itself — the runner skill owns that.
 
@@ -52,9 +57,19 @@ Not for the follow-up act itself — the runner skill owns that.
 | Pattern | Flags | Terminal | Runner |
 | --- | --- | --- | --- |
 | Merge watch | `--pr N --until MERGED` | merged | `sks-land` |
-| Checks watch | `--run ID` | success or failure | `sks-pr-ready`, `sks-converge` |
+| Checks watch | `--run ID` | success or failure | `sks-pr`, `sks-converge` |
 | Queue watch | `--pr N` | merged | `sks-land` |
 | Issue watch | `--issue N` | closed | the delegating skill |
+
+## Deploy watch
+
+CI green in the forge does not prove the live surface works. After a
+release, a risky merge, or a dependency upgrade, verify the deployed
+URLs, not the forge state: HTTP status, console errors, network
+failures, performance against a pre-deploy baseline, key content,
+static assets, and stream health. Read `references/deploy-watch.md`
+for the check dimensions, the baseline/delta report shape, and the
+threshold classes.
 
 ## Pitfalls
 
@@ -78,7 +93,7 @@ Not for the follow-up act itself — the runner skill owns that.
 ## See also
 
 - `sks-land` — the landing discharge after a merge watch.
-- `sks-pr-ready` / `sks-converge` — readiness and reconciliation after
+- `sks-pr` / `sks-converge` — readiness and reconciliation after
   a checks watch.
 - `sks-maintenance` — post-merge validation loops.
 
@@ -87,5 +102,4 @@ Not for the follow-up act itself — the runner skill owns that.
 Track the watch in the execution ledger: one entry per watched target,
 marked complete only when the terminal state and the discharge are both
 confirmed, and marked skipped with a reason when the watch does not
-apply. Read `sks-harness` for the ledger toolset of the harness in
-use.
+apply. Read `sks-task` for the ledger toolset of the harness in use.

@@ -1,144 +1,142 @@
 ---
 name: sks-gc
-description:
-  "Use when reclaiming resources leaked by agent workflows: dangling jj
-  bookmarks, skill-created workspaces, leftover working-copy dirs, stale merged
-  branches, and branch-cleanup cron on automata."
-version: 0.6.0
+description: >-
+  Use when reclaiming resources leaked by agent workflows: dangling git
+  branches, skill-created worktrees, leftover working-copy dirs, stale merged
+  branches, and branch-cleanup cron on automata.
+version: 0.7.4
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-sweep
   hermes:
     tags:
-      - jj
+      - git
       - gc
       - cleanup
-      - workspaces
-      - bookmarks
-      - github
+      - worktrees
       - branches
+      - github
     related_skills:
       - sks-task
       - sks-dev
       - sks-land
       - sks-harness
+      - sks-autopilot
+      - sks-sweep
 platforms:
   - linux
   - macos
   - windows
 ---
 
-# Workspace Garbage Collection
+# Worktree Garbage Collection
 
-Reclaim resources leaked by agent workflows: `jj` bookmarks with no open PR
-and not on `main`, `jj` workspaces the skills created (`<repo>.<unit>`,
+Reclaim resources leaked by agent workflows: git branches with no open PR and
+not on `main`, git worktrees the skills created (`<repo>.<unit>`,
 `<repo>.fix`), the sibling working-copy directories they leave on disk, and
 stale fully-merged branches on GitHub remotes. Destructive — always dry-run
-first.
+first. Automation runs start in `sks-autopilot`, whose auto-archive policy
+gates post-merge-or-close reclamation and loads this skill.
 
 ## Available script
 
 - `scripts/discover.py [REPO_DIR]` — print every GC candidate: dangling
-  bookmarks (not trunk, no open PR) and skill workspaces with a clean/dirty
-  guard per workspace. Dry-run only; never forgets or removes. Run it first,
-  review the list, then apply manually (steps 2–4). It needs `jj`; on
-  hosts without it, the GitHub sweep (step 5) is the whole job.
+  branches (not trunk, no open PR) and skill worktrees with a clean/dirty
+  guard per worktree. Dry-run only; never deletes or removes. Run it first,
+  review the list, then apply manually (steps 2–4).
 
 ## When to Use
 
 - After a finished or stalled `sks-task` fan-out or `sks-dev`
-  isolation pass: workspaces and bookmarks pile up.
-- "Clean up my dangling branches / orphan jj workspaces."
+  isolation pass: worktrees and branches pile up.
+- "Clean up my dangling branches / orphan git worktrees."
 - "Delete the merged branches on GitHub" — the org-wide remote-branch sweep.
 - The daily GitHub cleanup cron for `shikanime-labs` / `shikanime-studio` /
   `cloud-pi-native` — the full cron procedure and the current blocked
   backlog live in `references/cron-sweep.md`.
 - Periodic hygiene on a repo worked across many parallel streams.
+- The agent's accumulated config surface — skills, memory, hooks,
+  permission entries, MCP servers, scheduled jobs, caches — has grown
+  redundant, stale, or orphaned: see `## Config surface` below.
 - A Longhorn disk reports DiskPressure, or the runtime host needs a disk
   sweep — not this skill: see
-  `sks-audit references/host-health.md` for the
-  disk-cleanup remediation (it never touches jj or workspace state).
+  `sks-audit` `references/host-health.md` for the
+  disk-cleanup remediation (it never touches git or worktree state).
 
 ## Hard rules
 
-- **Dry-run first.** Print every candidate; never `forget`/`rm` on the same pass
+- **Dry-run first.** Print every candidate; never delete on the same pass
   that discovers it. Require an explicit apply step after review.
-- **Never drop `main` / `trunk` / `master`** or a bookmark with an OPEN PR.
-- **Never forget a workspace with uncommitted changes.** Skip it and report —
-  losing WIP is data loss. The same guard covers local dirty checkouts and
-  git worktrees: surface them report-only, never clean them.
+- **Never drop `main` / `trunk` / `master`** or a branch with an OPEN PR.
+- **Never remove a worktree with uncommitted changes.** Skip it and report —
+  losing WIP is data loss. Dirty local checkouts get the same treatment:
+  surface them report-only, never clean them.
 - **Never delete a remote branch with an open PR, a recent push (< 7 days),
   or protected status.** Blocked candidates are listed and re-checked next
   run, never forced.
 - Operate in the repo root — when operating in an org repo, read
-  `references/shikanime.md` for the canonical checkout location. The
-  canonical workspace (named after the repo, no unit suffix) is NEVER a
+  `sks-harness` `references/shikanime.md` for the canonical checkout location. The
+  canonical checkout (named after the repo, no unit suffix) is NEVER a
   candidate.
 
 ## Procedure
 
-Track the sweep in the execution ledger: one entry per reclaim class
-(workspaces, dangling bookmarks, remote branches, scratch), marked complete only
-when verification shows the class reclaimed, and marked skipped when the host
-makes a class a no-op — the ledger is the execution record; status prose only
-reports outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track the sweep in the execution ledger: one entry per reclaim class (worktrees,
+dangling branches, remote branches, scratch), marked complete only when
+verification shows the class reclaimed, and marked skipped when the host makes a
+class a no-op (`sks-task`).
 
-On hosts without a `jj` binary (automata), steps 1–4 are no-ops: local
-checkouts there are plain git with no sibling `<repo>.<unit>` dirs, and
-parallel streams use `git worktree add` instead of jj workspaces. Local
-cleanup on such hosts is `git worktree remove` for merged worktrees,
-dry-run one day before removal.
+On automata, parallel streams use `git worktree add`; local cleanup is
+`git worktree remove` for merged worktrees, dry-run one day before removal.
 
 1. **Discover** — run the dry-run scanner, review its output:
 
    ```bash
-   cd "$(jj workspace root)"   # or the repo root; see
-                               # references/shikanime.md for the
-                               # canonical checkout location
+   cd "$(git rev-parse --show-toplevel)"   # or the repo root; see
+                                           # sks-harness for the canonical
+                                           # checkout location
    <skill-dir>/scripts/discover.py   # scripts/ resolves against the
-                                          # skill dir, not the target repo
+                                           # skill dir, not the target repo
    ```
 
-   The script lists `== dangling bookmarks ==` (names only; trunk and
-   open-PR bookmarks already excluded) and `== skill workspaces ==`
+   The script lists `== stale branches ==` (names only; trunk, merged, and
+   open-PR branches already excluded) and `== skill worktrees ==`
    (`CLEAN <name> <path>` vs `DIRTY <name> <path>`).
 
-2. **Apply** (only after review) — forget dangling bookmarks and clean
-   workspaces:
+2. **Apply** (only after review) — remove worktrees and delete dangling
+   branches:
 
    ```bash
-   jj bookmark forget <dangling...>
-   jj workspace forget <name...>       # already confirmed clean
-   rm -rf <path>                        # ONLY the sibling dir from step 1
+   git worktree remove <path>           # already confirmed clean
+   git branch -D <dangling...>          # worktree branches free after removal
    ```
 
-3. **Prune remote-tracking bookmarks no longer on origin** (safe, built-in):
+3. **Prune remote-tracking branches no longer on origin** (safe, built-in):
 
    ```bash
-   jj git fetch --remote origin
+   git fetch --prune origin
    ```
-
-   Note: jj >= 0.43 removed `--prune`; deleted remote branches auto-prune on
-   plain fetch (older builds keep `--prune`).
 
 4. **Verify.**
 
    ```bash
-   jj workspace list && jj bookmark list
+   git worktree list && git branch -a
    # open PRs still listed: the read lives in references/github.md
    ```
 
 5. **GitHub remote-branch sweep** (when the target is merged remote branches,
-   not local jj state). Every call this step names — the branch listing, the
+   not local git state). Every call this step names — the branch listing, the
    compare, the PR-history reads, the delete and the read-back — lives in
    `references/github.md`; read it when the step runs.
 
    A branch is stale when its head is an ancestor of the default branch (the
    compare and its status values are in `references/github.md`) or its PR is
    closed/merged. Never touch the default branch, protected branches,
-   `release/*` tags, or ghstack role branches (`<prefix>/base|head|orig`) —
-   gate ghstack branches on the stack PR: OPEN means blocked, MERGED means
-   the head/base pair is deletable, CLOSED-unmerged follows the 30-day rule.
+   `release/*` tags, or a branch that an open PR uses as head or base.
    Delete stale branches older than 7 days — the REST delete is in
    `references/github.md`, or after a depth-1 clone:
 
@@ -161,22 +159,34 @@ dry-run one day before removal.
 
 ## What "resources from other skills" covers
 
-- `sks-task` → one `jj workspace add ../<repo>.<unit>` per stream and a
-  bookmark + PR branch per link on `origin`.
-- `sks-dev` → `jj workspace add ../<repo>.fix` isolation dirs and
+- `sks-task` → one `git worktree add ../<repo>.<unit>` per stream and a
+  branch + PR per link on `origin`.
+- `sks-dev` → `git worktree add ../<repo>.fix` isolation dirs and
   `/tmp/wip*` scratch copies (the latter are manual — list, but never
   auto-`rm` without asking).
-- Parallel-stream chains → branch bookmarks on `origin`; cleared by forgetting
-  the bookmark plus `jj git fetch` (step 3).
-- Plain-git repos (no `jj`) → `git worktree add` dirs instead of jj
-  workspaces; same clean/dirty guard, reclaimed with `git worktree remove`
-  after a one-day dry-run.
+- Parallel-stream chains → branches on `origin`; cleared by deleting the
+  branch plus `git fetch --prune` (step 3).
+
+## Config surface
+
+The agent's accumulated config — skills, memory files, hooks, permission
+entries, MCP servers, scheduled jobs, caches — is garbage too, scanned
+the same way with one absolute difference: deletion is never
+autonomous. Scan per channel, because each accumulation type has its
+own staleness signal; rank candidates by confidence (broken or orphaned
+high, merely old low) and cap a run at ~20. Soft-delete first — rename
+aside, then a dated trash dir, real deletion only on explicit ask — so
+every removal keeps an undo path, and confirm each candidate one at a
+time: a bulk "yes to all" defeats the design. Log the run — what was
+touched, why, how to undo — and keep the log; age is a signal, not a
+verdict. Run after big additions, not only on a calendar. The channel
+table and scan commands are in `references/config-surface.md`.
 
 ## Pitfalls
 
-- `jj workspace forget` does NOT delete the on-disk directory — `rm -rf` it
-  yourself after confirming it is the sibling skill dir, never the repo root.
-- A dirty workspace skipped by the guard means real WIP; surface it, do not
+- `git worktree remove` takes the on-disk directory with it — confirm the
+  path is the sibling skill worktree, never the main checkout.
+- A dirty worktree skipped by the guard means real WIP; surface it, do not
   force.
 - **`stash@{N}` is positional and goes stale.** A stash index written on a
   card, a comment or a runbook names its entry for the instant it was read:
@@ -198,94 +208,30 @@ dry-run one day before removal.
   survives a drop, and `git stash apply <name>` restores from it. A branch
   at the base commit is not a handle on the preserved content. Without a
   second handle the stash entry is the only reference to the preserved work.
-- Remote-tracking bookmarks (`origin/...`) are cleared by plain
-  `jj git fetch` on jj >= 0.43 (step 3), not `bookmark forget`.
-- The canonical workspace (bare repo name, no dot/`-fix`) is never a candidate;
+- Remote-tracking branches (`origin/...`) are cleared by
+  `git fetch --prune origin` (step 3), not by branch deletion.
+- The canonical checkout (bare repo name, no dot/`-fix`) is never a candidate;
   don't fold the trunk working copy into GC (paths per
-  `references/shikanime.md`).
-- **jj 0.43 output formats.** Parsing plain output: (1) `bookmark list`
-  lines are `name: CHANGEID commitid` — change-id FIRST, so
-  `^name: ([0-9a-f])` never matches; (2) a deleted-tracking bookmark prints
-  a bare `name (deleted)` line with NO colon and an indented `@origin: …`
-  child — parse every non-indented line as a bookmark name, strip the
-  `(deleted)` suffix; (3) `workspace list` has no `commit_id`/`target`
-  keyword — use `-T 'name ++ "\t" ++ root ++ "\n"'`; (4) `op log`/`op show`
-  templates have NO `time.start` or `parents` — id and description only.
-- **Op-log forget pairs**: forget ops are preceded by `snapshot working
-  copy` ops from OTHER workspaces; take `ids[-1]` (the op header immediately
-  above the description line), never `ids[0]` — `ids[0]` is an unrelated
-  snapshot and mislabels every forget. `forget workspace` descriptions may
-  list several quoted names.
-- **Forget-op evaluation is not evidence of emptiness**: `op show` prints
-  the abandoned WC commit under BOTH 'Changed commits' and 'Changed working
-  copy'; regex only the `-` lines' commit-id column, then re-check survival
-  with `::id & ~::(trunk() | bookmarks())` — empty means gone, non-empty
-  means keep.
-- **Stale-WC truth without mutating**: `jj status` at the stale op
-  (`--ignore-working-copy --at-op <op from the error text>`) + git porcelain
-  in the worktree + files newer than `working_copy/*` mtimes (check-ignore
-  filtered) — any of the three dirty ⇒ KEEP.
-- **`jj workspace forget` runtime guard**: after forget, re-run the
-  survival revset at the new head op; non-empty ⇒ `op restore <parent op>`
-  immediately — the dry-run verdict can go stale before the apply.
-- **jj 0.43 default output.** `jj workspace list` lines have no path
-  column, and `jj bookmark list` prints `name: changeid desc` plus indented
-  `@origin` continuation lines — parsing those with `awk '{print $1}'` yields
-  trailing colons and `@origin` noise. `discover.py` templates the exact fields
-  (`-T 'name ++ "\t" ++ root'` for workspaces, `-T 'name ++ "\n"'` for
-  bookmarks); don't revert to awk on the default output.
-- **Remote-branch staleness is per-repo.** The default branch name varies
-  (`main`, `master`, `trunk`); read it per repo
-  instead of assuming — comparing against a hardcoded name marks everything
-  stale on the wrong base. The read, its field names and the empty-object
-  filter trap are in `references/github.md`; an empty default makes every
-  branch compare against "".
-- **Pre-parse API JSON defensively**: a proxied/rate-limited response can
-  be a bare JSON string, so `json.loads` succeeds and a list comprehension
-  over it dies with `string indices must be integers`. Guard with
-  `isinstance(v, list)` after loads, not just JSONDecodeError.
-- **The branch list does not expose the head commit date** — a `pushed<7d`
-  guard built on the list silently never fires (2026-11-07 classify had 0
-  pushed<7d hits; the 2026-11-08 apply re-check found 34/84 pending lines
-  were actually <7d). Read the head date per-branch via the single-branch
-  read (both endpoints in `references/github.md`). Same trap as the
-  default-branch field: a field present on one endpoint may be absent on
-  the sibling — never assume list and single responses match.
-- **An empty-object jq filter renders `{}` — an EMPTY object, not the repo
-  JSON** — a default-branch read through it is always None and every repo
-  SCANERRs identically (2026-11-20 classify pass 1: 22/22 "no
-  default_branch"). Drop the filter and parse the raw response in Python
-  (the exact form is in `references/github.md`).
-- The GitHub compare API caps at 250 commits per side; a very long-lived
-  branch reports `ahead` even when fully merged — cross-check with the
-  branch's merged-PR state before deleting (query in
-  `references/github.md`). The PR listing defaults to 30 results: a repo
-  with >30 closed PRs silently returns nothing for older heads, making
-  merged branches look like no-PR KEEP. Always raise it to 1000.
-- **Resolve a head's full PR history, not only its own PR.** The head's
-  own PRs and the PRs stacked on it **as base** are two different reads
-  (both in `references/github.md`). Deleting a base branch auto-closes
-  every open PR targeting it — a closed head PR does not make the branch
-  dead.
-- REST branch deletes return 404 for a `maintain`-level actor on a
-  non-admined repo — the 404 is a permission mask, not absence; the repo
-  reports `push: true`, and the raw protocol accepts the same delete after
-  a clone. Recipe, read-back and restore: `references/github.md`.
+  `sks-harness` `references/shikanime.md`).
+- **Remote reads lie by omission.** Before classifying a remote branch, read
+  `references/github.md`. It covers the per-repo default branch (an empty
+  default compares everything against ""), the head date the branch list does
+  not carry (so a recent-push guard never fires), the 250-commit compare cap,
+  the 30-result PR listing, error bodies that parse as JSON, and the 404 that
+  masks a missing permission.
+- **Resolve a head's full PR history, not only its own PR.** Deleting a base
+  branch auto-closes every open PR stacked on it; a closed head PR does not
+  make the branch dead (both reads: `references/github.md`).
 - **`cloud-pi-native` is pull-only** for the agent identity — the
   remote-branch sweep is stranded there: report, never retry per-repo;
   archived repos are out of scope. Access and scope facts:
   `references/shikanime.md`.
-- **Auto-delete-on-merge is NOT universal.** It varies per repo: one run
-  found 18/18 merged heads already gone, the next found 66/78 still present
-  (`machines`, `manifests`, `hakurei`, `websites` all retain merged-PR
-  branches). Expect a mix; `ALREADY-GONE` is success, not failure — still
-  re-validate each line's PR state before trusting it.
+- **Auto-delete-on-merge is NOT universal.** It varies per repo, so expect a
+  mix: `ALREADY-GONE` is success, not failure. Still re-validate each line's
+  PR state before trusting it.
 - **A dependency bot re-opens PRs on the same branch head.** A pending
-  `pr-merged#N` line on a bot-managed branch often re-validates as
-  BLOCKED open-pr#M — the bot pushed new commits and opened a fresh PR on
-  the same branch after the old one merged (2026-11-07: 12/78 survivors
-  were exactly this). Keep the survivor line; it resolves when the new PR
-  merges (the bot and its branch prefix: `references/github.md`).
+  `pr-merged#N` line that re-validates as BLOCKED open-pr#M is kept, not
+  forced; it resolves when the new PR merges (`references/github.md`).
 - **Classification precedents (org sweep).** No-PR + diverged branches ⇒
   KEEP (unmerged work), NOT the noPR>7d delete rule — `push-*`,
   `sapling-pr-archive-*`, `refactor/*` with no PR and no ancestry
@@ -301,8 +247,8 @@ dry-run one day before removal.
 ## Verification
 
 ```bash
-jj workspace list && jj bookmark list
-# open PRs still listed (no protected bookmark forgotten, canonical
+git worktree list && git branch -a
+# open PRs still listed (no protected branch deleted, canonical
 # working copy untouched) and deleted branches absent — the two reads
 # live in references/github.md
 ```
@@ -317,13 +263,10 @@ Memory-less environments skip this section.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
-- `sks-task` — the fan-out that creates the workspaces/bookmarks this skill
+- `sks-harness` — environment and harness facts, tool choice; read it first.
+- `sks-task` — the fan-out that creates the worktrees/branches this skill
   reclaims.
-- `sks-dev` — isolation workspace pattern (`../<repo>.fix`).
+- `sks-dev` — isolation worktree pattern (`../<repo>.fix`).
 - `sks-land` — lands PRs (this skill only reclaims after landing, never
   merges).
 - `sks-triage` `references/notification-sweep.md` — the companion

@@ -7,12 +7,8 @@ generic interface and the degradation rule live in `sks-harness`
 
 ## (b) Execution ledger
 
-Track the work in the harness todo toolset (`todo_list`): one entry per
-work item (gate, review round, investigation phase, issue, or hypothesis
-check; one plain entry for a single short action), marked complete only
-when the item's gate has passed and the read-back confirms it, and
-marked skipped with a reason when the item does not apply — the todo list
-is the execution record; status prose only reports outcomes.
+The ledger is the harness todo toolset (`todo_list`), under the common rule of
+`sks-harness` "Execution ledger".
 
 ## (c) Work board
 
@@ -31,7 +27,7 @@ pointing at its claimed card.
 
 A card sits in `todo` until every parent is `done`, then auto-promotes
 to `ready`; the dispatcher claims ready cards and spawns the assigned
-profile in an isolated workspace. Long units send `kanban_heartbeat(task)`
+profile in an isolated worktree. Long units send `kanban_heartbeat(task)`
 so the dispatcher sees liveness instead of reclaiming a still-working
 card; `kanban_comment` leaves notes durable across worker runs;
 `kanban_list` / `kanban_show` read the live board state. A stall is

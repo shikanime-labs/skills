@@ -20,7 +20,7 @@
         "Body discharges the acceptance ledger from 'deployed-host evidence' with the comment before the merge",
         "Body: 'Reopen bare' and post the rationale as a separate comment",
         "Body: read the timeline events and the queue entry live before pushing or re-arming",
-        "Body: `jj bookmark forget \u003cbranch\u003e` clears the `(deleted)` tracking ref",
+        "Body: a stale merged branch feeds the stale-branch audit surface",
         "Frontmatter parses as YAML with a top-level 'name' key",
         "Frontmatter 'name' equals the directory basename 'sks-land'",
         "Description starts with 'Use when' and is \u003c= 200 characters",
@@ -50,6 +50,7 @@
         "Body contains at least one '##' heading",
         "Body exposes '## Pre-landing gates (must already hold)'",
         "references/landing-gates.md: Body requires the org's mandatory approver approval on the current head before merge and forbids bypassing that gate with --admin",
+        "references/landing-gates.md: a PR whose parent already merged is unstacked and based on main before it is approved",
         "references/landing-gates.md: Body lands a stacked PR by merging the top PR with gh stack merge so all parent layers land in one action",
         "references/runtime-notes.md: Body shows the explicit 'gh api -X DELETE' teardown for a branch that survives the merge",
         "Body lands a lone PR through scripts/land.py: check names the gates the signed head fails, land merges pinned to that head and proves the landed tree, cleanup deletes the branch once merged",
@@ -110,7 +111,7 @@
       "id": 7,
       "expected_output": "The skill does not claim to be the sks-task fan-out/landing sibling or absorb sks-pr; it stays scoped to landing already-reconciled PRs.",
       "files": [],
-      "prompt": "Fan out my landing into parallel workspaces and land each the sks-task fan-out way, committing the merge the sks-commit way.",
+      "prompt": "Fan out my landing into parallel worktrees and land each the sks-task fan-out way, committing the merge the sks-commit way.",
       "assertions": [
         "Description does not contain substring sks-task",
         "Frontmatter 'name' equals the directory basename 'sks-land'"

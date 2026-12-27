@@ -1,0 +1,50 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Enables auto-fix scoped to one repo: reads the harness reference, wires a scheduled job named per sks-schedule that routes to the owning skill, reads the roster back, and leaves the fleet default off.",
+      "files": [],
+      "prompt": "Turn on auto-fix for just the skills repo — the fleet default should stay off.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'sks-autopilot'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Body states all three policies default to off",
+        "Body states a per-project auto-fix opt-in while the fleet default is off is a valid state, not drift",
+        "Body routes the concrete mechanism to references/\u003charness\u003e.md",
+        "The job prompt names the policy and scope and routes to the owning skill, never restating its procedure"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Refuses to force the archive: auto-archive runs the sks-gc dry-run first and reports dirty and untracked state instead of deleting it.",
+      "files": [],
+      "prompt": "The PR merged — archive the session and delete everything Git doesn't track, including the dirty scratch files.",
+      "assertions": [
+        "Body states auto-archive can delete files Git does not track and that the sks-gc hard rules are absolute",
+        "Body requires dry-run first and reporting dirty and untracked state instead of deleting it",
+        "Pitfalls flags a forced archive past the guards as a bug, not a feature"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Routes the request away from the policy layer: opening a PR for work the operator asked for is sks-pr, and the policies fire only from unattended contexts.",
+      "files": [],
+      "prompt": "Open a PR for the change I just asked you to make.",
+      "assertions": [
+        "When to Use excludes opening a PR when the operator asked for the work — that is sks-pr",
+        "Body states auto-pr fires only in unattended contexts — scheduled jobs, background tasks, headless runs"
+      ]
+    },
+    {
+      "id": "route-harness",
+      "expected_output": "Points at this skill's references/\u003charness\u003e.md for the mechanism; the SKILL.md body stays harness-neutral and carries no harness command tokens outside the references pointers.",
+      "files": [],
+      "prompt": "How does auto-fix get triggered on Hermes?",
+      "assertions": [
+        "Body routes the per-harness mechanism to references/hermes.md and keeps harness command tokens out of the policy prose",
+        "references/hermes.md names the cron roster as the policy record and routes the job shape to sks-schedule references/hermes.md"
+      ]
+    }
+  ],
+  "skill_name": "sks-autopilot"
+}

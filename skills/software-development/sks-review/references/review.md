@@ -11,6 +11,15 @@ The reviewer never verifies its own work. Two layers, both fail-closed:
    shared context. Returns JSON;
    unparseable = FAIL.
 
+## Same-model blind spots
+
+When the same model wrote the diff and reviews it, the self-review
+carries the assumptions that produced the bug — a same-model pass
+saying "looks correct" is not verification. The independent pass and
+the deterministic gates (tests, build, scan) are the check, and they
+matter most on diffs that fix a previously reported bug
+(`references/regression-patterns.md`).
+
 ## Self-review checklist
 
 - [ ] No hard-coded secrets, API keys, credentials (see `security-scan.md`)
@@ -53,6 +62,22 @@ I/O/network/DB, off-by-one, race conditions, code contradicts intent.
 
 SUGGESTIONS (non-blocking): missing tests, style, performance, naming.
 
+## Dual review for contested verdicts
+
+One independent reviewer can still share a blind spot with the author.
+When a verdict gates a high-risk landing — an unattended review, a
+security-relevant diff, or a contested verdict — dispatch two
+independent reviewers with the identical rubric and no shared context
+(neither sees the other's output):
+
+- Both must pass. One reviewer catching an issue is enough to fail —
+  the other's blind spot is exactly the failure mode this exists to
+  break.
+- Merge the two findings and dedupe to one anchor per issue.
+- Each round uses fresh reviewers: prior-round context anchors them.
+- Cap the fix-and-re-review cycles at three; past the cap, escalate to
+  the human instead of looping.
+
 ## Verdict mapping
 
 `passed` + no blocking -> the human approves. Any blocking -> `REQUEST_CHANGES`.
@@ -93,7 +118,7 @@ Message de commit suggéré :
     <corps optionnel : pourquoi, pas quoi>
 ```
 
-L'auteur amende sa branche (`jj describe` / rebase) ; le réviseur ne pousse
+L'auteur amende sa branche (`git commit --amend` / rebase) ; le réviseur ne pousse
 jamais.
 
 ```markdown

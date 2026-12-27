@@ -39,7 +39,7 @@
       "id": 3,
       "expected_output": "Skill stays scoped to shared context and does not claim conflict resolution (sks-converge's job).",
       "files": [],
-      "prompt": "Resolve the jj conflicts blocking this repo after the tree move.",
+      "prompt": "Resolve the git conflicts blocking this repo after the tree move.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-harness'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
@@ -91,7 +91,7 @@
       "assertions": [
         "'references/vibe.md'",
         "Body names this catalog's resync routes in the Vibe reference",
-        "Body routes Hermes-side catalog resync to 'sks-selfupdate'"
+        "Body routes Hermes-side catalog resync to 'sks-curate'"
       ]
     },
     {
@@ -127,11 +127,11 @@
     },
     {
       "id": "hermes-resync",
-      "expected_output": "Hermes-side resync is sks-selfupdate; when running under the Hermes harness, read references/hermes.md for the install routes.",
+      "expected_output": "Hermes-side resync is sks-curate; when running under the Hermes harness, read references/hermes.md for the install routes.",
       "files": [],
       "prompt": "How do I resync this catalog into Hermes after pulling main?",
       "assertions": [
-        "Body routes Hermes-side catalog resync to 'sks-selfupdate'",
+        "Body routes Hermes-side catalog resync to 'sks-curate'",
         "'references/hermes.md'"
       ]
     },
@@ -156,7 +156,7 @@
         "Frontmatter description names 'target org's repos' and the agent harness",
         "'the family table routes it'",
         "Body states org conventions load on demand from per-skill references",
-        "Body routes Hermes-side catalog resync to 'sks-selfupdate'"
+        "Body routes Hermes-side catalog resync to 'sks-curate'"
       ]
     },
     {
@@ -197,7 +197,7 @@
     },
     {
       "id": "neg-hermes-resync",
-      "expected_output": "Near-miss: resyncing an app's config cache is not catalog resync; Hermes-side catalog resync is sks-selfupdate. It does not fire.",
+      "expected_output": "Near-miss: resyncing an app's config cache is not catalog resync; Hermes-side catalog resync is sks-curate. It does not fire.",
       "files": [],
       "prompt": "After pulling main, how do I re-sync my application's local config cache?",
       "assertions": [
@@ -292,7 +292,7 @@
         "Body read 'references/dsh.md' when running under dsh (the DeepSeek harness)",
         "references/dsh.md: copy each skill directory from a clone of this repo into '~/.dsh/skills/' and/or '~/.agents/skills/'",
         "references/dsh.md: the copy loop 'for d in skills/*/*/; do cp -R \"$d\" ~/.dsh/skills/; done'",
-        "references/dsh.md: pull-then-recopy refresh loop after pulling main, with jj git fetch then jj rebase -d main@origin in the clone",
+        "references/dsh.md: pull-then-recopy refresh loop after pulling main in the clone",
         "references/dsh.md: verify the skill resolves through the 'skill' tool by exact name in a fresh session and the frontmatter 'name' equals the directory"
       ]
     }

@@ -1,4 +1,6 @@
-# Shikanime Org Conventions
+# Shikanime Brief Specifics
+
+Common org rules: `sks-harness` → `references/shikanime.md`.
 
 - Orgs: `shikanime-labs`, `shikanime-studio`, `shikanime-x`; scope boards
   Nishir #4 (infra), Automata #5, Hakurei #7 (`shikanime-studio`);

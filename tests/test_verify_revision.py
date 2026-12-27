@@ -1,7 +1,7 @@
 import json
 import subprocess
 
-SCRIPT = "autonomous-ai-agents/sks-selfupdate/scripts/verify-revision.py"
+SCRIPT = "autonomous-ai-agents/sks-curate/scripts/verify-revision.py"
 OK = subprocess.CompletedProcess([], 0, stdout="")
 FAIL = subprocess.CompletedProcess([], 1, stdout="", stderr="E501 a.py")
 
@@ -21,7 +21,7 @@ def catalog(tmp_path, package_name="alpha"):
     )
 
 
-def test_takes_the_paths_jj_lists_and_skips_a_deleted_one(
+def test_takes_the_paths_git_lists_and_skips_a_deleted_one(
     gh, load_script, monkeypatch, tmp_path
 ):
     verify = load_script(SCRIPT)
@@ -31,7 +31,7 @@ def test_takes_the_paths_jj_lists_and_skips_a_deleted_one(
     gh.results = [listed, OK, OK]
     assert verify.file_gates(verify.changed_paths([])) is True
     assert gh.calls == [
-        ["jj", "diff", "--name-only"],
+        ["git", "diff", "--name-only"],
         ["uvx", "ruff@latest", "check", "kept.py"],
         ["uvx", "ruff@latest", "format", "--check", "kept.py"],
     ]

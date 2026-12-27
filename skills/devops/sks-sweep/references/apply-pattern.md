@@ -14,12 +14,13 @@ state ledger, never trusting yesterday's roster.
   the dry-run is evidence, not authorization.
 - **Put the guard in the APPLY script, not the dry-run pass.** The
   apply script re-verifies every DELETE row at apply time regardless of
-  the dry-run verdict: fresh `jj status`, fresh survival revset
-  (`::id & ~::(trunk() | bookmarks())`), skip-and-report anything that
-  fails. When the survival check finds stranded unique commits after a
-  forget, `op restore <parent op>` immediately — a guard that lives
-  only in the classify pass protects nothing, because the verdict can
-  go stale before the apply runs.
+  the dry-run verdict: fresh `git status`, a fresh survival check
+  (`git log <trunk>..<branch>` must read empty, so no unique commits
+  strand), skip-and-report anything that fails. When the survival check
+  finds stranded unique commits after a delete, recreate the branch at
+  the stranded sha immediately — a guard that lives only in the classify
+  pass protects nothing, because the verdict can go stale before the
+  apply runs.
 
 ## Subtract your own deletions
 

@@ -44,7 +44,7 @@ Before adopting any part of a suggested change, on the current head:
 
 ## Applying an accepted suggestion
 
-- Apply it as the author's own change in the PR's isolation workspace,
+- Apply it as the author's own change in the PR's isolation worktree,
   verify with the repo's gates (`nix fmt`, evals, tests), and push.
 - Resolve the thread citing the exact `- old` → `+ new` diff lines and the
   commit — "applied CodeRabbit's suggestion" alone is not evidence.

@@ -12,6 +12,6 @@ Signed-off-by: Shikanime Deva <22115108+shikanime@users.noreply.github.com>
 Change-Id: I8d3af00example000000000000000000000000example
 ```
 
-`Signed-off-by` and `Change-Id` are appended by jj config and signing on push —
-do NOT add them by hand (duplicate trailers). 80-col wrap; `nix fmt` before
-shipping.
+`Signed-off-by` and `Change-Id` are appended by `git commit -s` and the
+repo's commit-msg hook — do NOT add them by hand (duplicate trailers).
+80-col wrap; `nix fmt` before shipping.

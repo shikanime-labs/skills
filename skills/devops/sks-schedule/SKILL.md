@@ -1,13 +1,19 @@
 ---
 name: sks-schedule
-description:
-  "Use when creating, editing, or auditing scheduled agent jobs — cron
-  for the agent, Hermes cron: job naming, prompt shape, producer
-  contract, toolsets, continuity, idempotency keys, one-shot cleanup."
-version: 0.4.0
+description: >-
+  Use when creating, editing, or auditing scheduled agent jobs — cron for the
+  agent, Hermes cron: job naming, prompt shape, producer contract, toolsets,
+  continuity, idempotency keys, one-shot cleanup.
+version: 0.5.3
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-project
+      - sks-sweep
+      - sks-task
   hermes:
     tags:
       - cron
@@ -19,6 +25,10 @@ metadata:
       - sks-audit
       - sks-triage
       - sks-project
+      - sks-autopilot
+      - sks-harness
+      - sks-sweep
+      - sks-task
 platforms:
   - linux
 ---
@@ -30,7 +40,9 @@ time, keyed by a stable idempotency key, delivering into chats or
 kanban. This skill owns the conventions for creating, renaming, and
 auditing jobs so the fleet stays legible and idempotent. The concrete
 store, mutation tool, and read paths are harness mechanics — see this
-skill's `references/hermes.md`.
+skill's `references/hermes.md`. Automation-policy jobs come
+from `sks-autopilot`, which loads this skill to create them — the roster
+entry is the policy record, created and audited under the conventions below.
 
 ## When to Use
 
@@ -62,17 +74,15 @@ cron fleet drift via `sks-sweep` `references/cron-fleet.md`.
   is the watchdog contract.
 - The concrete store path, read snippet, mutation tool, batching
   rule, toolset names, and the script-only field: see this skill's
-  `references/hermes.md`; under dsh, Mistral Vibe, or AutoClaw, read that
-  harness's file beside it.
+  `references/hermes.md`; under dsh, Mistral Vibe, AutoClaw, or Claude
+  Code, read that harness's file beside it.
 
 ## Procedure
 
 Track the job in the execution ledger: one entry per procedure step, marked
 complete only when the step's "Completes when" readback has passed, and marked
 skipped with a reason when a step does not apply, such as the watchdog wrapper
-on a producer that is not a watchdog — the ledger is the execution record;
-status prose only reports outcomes. Read `sks-task` for the ledger toolset of
-the harness in use.
+on a producer that is not a watchdog (`sks-task`).
 
 1. Name it `<frequency>-<verb>-<subject>`: verb first naming the
    action the run takes, subject second: `daily-sweep-github`,
@@ -104,28 +114,27 @@ the harness in use.
    it again. Completes when a fresh run enumerates units and enqueues
    one card per unit without a twin.
 
-3b. **Choose the dispatch lane per unit type.** Kanban-first is the
-default, not the only lane. For each work unit the producer decides:
+   Choose the dispatch lane per unit type. Kanban-first is the
+   default, not the only lane. For each work unit the producer decides:
 
-- Card lane, the default — the fix needs judgment, touches anything
-  destructive, or depends on a decision the producer cannot make.
-  Wrong action needs a human to undo — card.
+   - Card lane, the default — the fix needs judgment, touches anything
+     destructive, or depends on a decision the producer cannot make.
+     Wrong action needs a human to undo — card.
 
-- Async lane — the fix is mechanical, safe, reversible, and fully
-  codified in the producer's context. Dispatch an isolated worker per
-  unit via `sks-task` — delegate fan-out, plain git worktrees on
-  jj-less hosts; the worker implements and lands through the owning
-  skill's PR contract, re-verifying the drift still exists before
-  writing anything.
+   - Async lane — the fix is mechanical, safe, reversible, and fully
+     codified in the producer's context. Dispatch an isolated worker per
+     unit via `sks-task` — delegate fan-out in fresh git worktrees; the worker
+     implements and lands through the owning skill's PR contract, re-verifying
+     the drift still exists before writing anything.
 
-The async lane replaces card dedupe with a dispatch ledger: an
-append-only JSONL in the job's state dir recording unit key plus
-dispatch date; the producer skips keys already present. Report
-dispatch counts the same way — units found, dispatched,
-skipped-by-ledger. When a unit is borderline, card it — a stale card
-is cheap, a wrong async write is not. Completes when the prompt names
-its lane rule and the ledger path, if async, and its deferral rule
-for a producer at the admission limit.
+   The async lane replaces card dedupe with a dispatch ledger: an
+   append-only JSONL in the job's state dir recording unit key plus
+   dispatch date; the producer skips keys already present. Report
+   dispatch counts the same way — units found, dispatched,
+   skipped-by-ledger. When a unit is borderline, card it — a stale card
+   is cheap, a wrong async write is not. Completes when the prompt names
+   its lane rule and the ledger path, if async, and its deferral rule
+   for a producer at the admission limit.
 
 4. Defer in-session work through a job, never through prose. A
    tracked todo step that cannot complete now — a gate still running,
@@ -203,15 +212,12 @@ The store path and the read snippet: see this skill's
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - This skill's harness references — `references/hermes.md`: the store shape, the
   mutation tool and its rules, the read-back gate, the kanban-first card shape,
   and the drift pitfalls behind the pointers above; `references/dsh.md`,
-  `references/vibe.md`, and `references/autoclaw.md`: those harnesses' scheduler
-  mechanics.
+  `references/vibe.md`, `references/autoclaw.md`, and `references/claude.md`:
+  those harnesses' scheduler mechanics.
 - `sks-task` — carries the kanban card lifecycle, per harness, that the producer
   enqueues into.
 - `sks-project` — owns the admission gate a producer answers to.

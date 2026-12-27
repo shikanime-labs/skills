@@ -51,8 +51,8 @@ still at its gates or asleep on a rate-limit reset timer. Before merging after
 any long wait, and before re-running any post-merge step (board flip, wiki
 sync, issue close, evidence cron), settle the live state first:
 `gh api repos/<R>/pulls/<M> --jq '{merged, mergedAt}'` answers instantly even
-when `gh pr view` still serves OPEN, and `lcm_grep session_scope=all` on the
-PR number surfaces a sibling lane's landing report. Verify each artifact the
+when `gh pr view` still serves OPEN, and `session_search` on the PR number
+surfaces a sibling lane's landing report. Verify each artifact the
 sibling claims before doing the work yourself — issue state, `hermes cron list`
 for a scheduled evidence job, the board card — because a duplicated sweep
 double-posts comments, double-schedules crons, and re-closes closed issues. A
@@ -93,14 +93,14 @@ present in the head commit's own message (a co-author line in the branch
 commit does NOT survive into the landed squash), so the landed-commit
 read-back is the only trailer evidence that counts. Audit the landed BODY
 shape too, not just trailers: the default squash concatenates the branch
-commit messages, so jj `*` bullets and `---------` separators land verbatim
+commit messages, so stray formatting artifacts land verbatim
 on `main` — read `gh api repos/<org>/<repo>/commits/<merge-sha>
 -q .commit.message` and flag artifact-leaked bodies as a follow-up defect
 alongside any missing trailer (already on `main`; nothing to rewrite). A
 subject line that appears TWICE in the landed body (GitHub's default squash
 prepends the bare PR title above a branch commit that already carries the
 `(#N)` suffix) is a benign cosmetic duplicate — note it in the report, do
-not file it as a defect; only jj artifacts and missing/rewritten trailers
+not file it as a defect; only leaked artifacts and missing/rewritten trailers
 are defects. Match trailer IDENTITY (name + email), not
 mere presence: a UI merge can rewrite the co-author trailer to the merger's
 own identity, which passes a presence check yet still violates the org's
@@ -137,7 +137,7 @@ branch head is still the merged PR's `head.sha`: a branch that moved on
 carries someone's follow-up. On a merge that completed minutes ago a 200
 from the branches GET is a surviving ref, not propagation lag. `gh api
 repos/<org>/<repo>/branches/<branch>` 404s when auto-delete-on-merge fired, and
-grep the checkout's bookmarks/branches for
+grep the checkout's branches for
 the branch name to confirm nothing local remains. For slash-containing branch
 names (`chore/foo`, `feat/bar`) that probe is the lying endpoint — settle
 branch absence with `git ls-remote https://github.com/<org>/<repo>.git

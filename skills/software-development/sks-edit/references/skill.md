@@ -21,9 +21,9 @@ skill families ship lives below.
 - Deciding whether source material is a new skill or an amendment to an
   existing one.
 
-Don't use for: improving an existing skill (`sks-curate`), the whole-catalog
-pass (`sks-selfupdate`), or skills outside the catalog families (those stay
-user-local in the harness skill mirror and never ship in this repo).
+Don't use for: improving an existing skill or the whole catalog (`sks-curate`),
+or skills outside the catalog families (those stay user-local in the harness
+skill mirror and never ship in this repo).
 
 A skill must not contain malware, exploit code, or any content that could
 compromise system security. A skill's contents should not surprise the user
@@ -73,31 +73,36 @@ Climb in order; stop at the first rung that holds:
 
 ## Anatomy of a Catalog Skill
 
-The audit gate in `sks-selfupdate` enforces every item below; a skill
+The audit gate in `sks-curate` enforces every item below; a skill
 missing one fails before review.
 
 - `skills/<category>/<name>/SKILL.md` under the Hermes category that
   matches the subject; frontmatter `name` equals the directory.
 - Frontmatter fields (all required): `name`, `description`, `version`
   (`0.1.0` for new skills), `author`, `license: Apache-2.0`, `platforms`,
-  `metadata.hermes.tags`, `metadata.hermes.related_skills`.
+  `metadata.hermes.tags`, `metadata.hermes.related_skills`,
+  `metadata.catalog.role`, `metadata.catalog.depends_on`.
 - `description`: imperative `Use when …`, at most 200 characters, names the
   real triggers. Make it pushy on trigger phrases, not on length: agents
   undertrigger skills, so spell out the contexts ("even if the user never
   names the skill") inside the budget instead of adding words. Quote it
   when it contains a colon.
 - `related_skills`: every entry resolves to a skill that exists in this repo.
-- A tracker line in the body — the execution-ledger tracker: "Track the
-  <work> in the harness todo toolset (`todo_list`): one entry per
-  <procedure unit>, marked complete only when
-  the unit's done condition has passed and been read back, and marked
-  skipped with a reason when the unit does not apply — the todo list is the
-  execution record; status prose only reports outcomes." Every procedural
-  skill carries it, placed where the body's flow puts it; the harness
-  enforces step discipline through the todo toolset, not through prose
-  compliance. Two harness handoffs ride the same doctrine: a step that
-  cannot complete in-session defers through a Hermes cron job
-  (`cronjob_manage`, mechanics in `sks-schedule`), never prose-parked; and
+- `role`: `direct` when a user or a schedule starts the skill, `transient`
+  when other skills load it as a step, `both` when either happens.
+- `depends_on`: the skills the steps load or hand work to, each named in the
+  body at that step and listed in `related_skills`. Leave out the baseline
+  (`sks-harness`, and `sks-task` for the ledger alone), skills the body only
+  routes away to, and the next stage after this one. Loading another
+  skill's file makes it a dependency; dependencies never form a loop.
+- A tracker line in the body — "Track one entry per <procedure
+  unit> in the execution ledger (`sks-task`)". Every procedural skill carries
+  it where the flow puts it, and adds when an entry is complete only if that
+  differs from the common rule in `sks-harness`: complete after the read-back,
+  skipped with a reason. Never restate the common rule.
+  Two harness handoffs ride the same doctrine: a step that cannot
+  complete in-session defers through a Hermes cron job (`cronjob_manage`,
+  mechanics in `sks-schedule`), never prose-parked; and
   a step that needs a decision asks through the `clarify` tool with
   choices, never as open prose.
 - `evals/evals.json`: `{"evals": [...], "skill_name": "<name>"}`; each entry
@@ -112,7 +117,7 @@ missing one fails before review.
   exempt from the body-skeleton and tracker-line rules, and carries the
   vendor as `author`.
 - Every audit surface ships fixture evals staged per the
-  procedures in `sks-review` `references/toolchain.md`: inline
+  procedures in `references/toolchain.md`: inline
   python drives the deterministic logic in `scripts/*.py` in
   stages, printing `EVAL PASS` and cleaning up its own fixtures
   in a `finally` block (`shutil.rmtree`). Fixtures and assertions
@@ -133,8 +138,7 @@ Every `references/*.md` in the catalog obeys:
   fleet names (`automata-cron.md`). One topic owns one file:
   `references/<topic>.md` carries its detail as `##` sections, never
   `<topic>-<detail>.md` fragments; sweeps are `scripts/sweep-<topic>.py`;
-  evals are `evals/<topic>.json`, staged per `sks-review`
-  `references/toolchain.md`.
+  evals are `evals/<topic>.json`, staged per `references/toolchain.md`.
   Base-level shared references keep bare names (`fleet-runtime.md`).
 - **No dated operational state.** Per-run queues, sweep logs, and dated
   resolution lists live in operational state dirs, never in committed
@@ -160,8 +164,8 @@ Every `references/*.md` in the catalog obeys:
    correction ("this flag was wrong", "wait for X before Y"). Those
    corrections become the `## Pitfalls` section.
 
-2. **Isolate.** Open a fresh workspace per `sks-delegate`, pinned to
-   `main@origin`; never author in a dirty checkout.
+2. **Isolate.** Open a fresh git worktree per `sks-delegate`, based on
+   `origin/main`; never author in a dirty checkout.
 
 3. **Write `SKILL.md`.**
    - Section order: `## When to Use`, `## Procedure` (numbered, each step
@@ -179,7 +183,7 @@ Every `references/*.md` in the catalog obeys:
      sibling heading; a restated title adds noise and MD024 duplicates.
    - The body H1 is a Title Case noun phrase of at most three words, with no
      punctuation, no em dash and no repeat of the slug: `# Issue Creation`,
-     `# jj Restack`, `# Fused Authoring`. Qualifiers the body already carries
+     `# Branch Surgery`, `# Fused Authoring`. Qualifiers the body already carries
      stay out of the H1.
    - Reference files follow the same H1 rule: a Title Case phrase naming the
      content, never `slug — description`; a per-surface target file is named
@@ -224,7 +228,7 @@ Every `references/*.md` in the catalog obeys:
    sufficient: an iteration succeeds only when the candidate demonstrates
    its assertions AND the comparison shows no significant regression; a
    re-read alone never substitutes for the comparison. Every `sks-edit`
-   topic per `sks-review` `references/toolchain.md` (rumdl +
+   topic per `references/toolchain.md` (rumdl +
    eval-schema/pointer checks over `evals/<topic>.json`); run it before
    shipping a topic change.
 
@@ -313,8 +317,8 @@ skill appears in all three registration surfaces, and fmt/rumdl are clean.
 
 ## See also
 
-- `sks-curate` — rework pass for an existing skill.
-- `sks-selfupdate` — whole-catalog loop this skill plugs into.
+- `sks-curate` — rework pass for an existing skill, and the whole-catalog
+  loop this skill plugs into.
 - `sks-dev` — the shipping loop; authoring is its Phase 3 content.
 - `sks-adversarial` — sandbox to ground the procedure in before writing.
 - `sks-gist` — the snippet-level sibling: gist a verified one-off, promote to

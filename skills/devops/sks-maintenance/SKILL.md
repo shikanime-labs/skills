@@ -1,13 +1,27 @@
 ---
 name: sks-maintenance
-description:
-  "Use when maintaining the org's repos, fleet, and runtimes: renovate and
-  language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR →
-  land → post-merge validation loop."
-version: 0.3.0
+description: >-
+  Use when maintaining the org's repos, fleet, and runtimes: renovate and
+  language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR → land
+  → post-merge validation loop.
+version: 0.3.3
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on:
+      - sks-commit
+      - sks-delegate
+      - sks-edit
+      - sks-issue
+      - sks-issue-refine
+      - sks-land
+      - sks-plan
+      - sks-pr
+      - sks-project
+      - sks-review
+      - sks-triage
   hermes:
     tags:
       - maintenance
@@ -24,6 +38,12 @@ metadata:
       - sks-project
       - sks-audit
       - sks-harness
+      - sks-commit
+      - sks-delegate
+      - sks-edit
+      - sks-issue-refine
+      - sks-review
+      - sks-triage
 platforms:
   - linux
   - macos
@@ -44,6 +64,8 @@ landing dependency PRs — the renovate pass, ecosystem by ecosystem, plus
 this fleet's landing mechanics, known red classes, and gh CLI quirks.
 `references/flake-input-bump.md` covers deploying a merged fix that lives
 in a repo pinned as a flake input.
+`references/brownfield-retro.md` carries the retrospective register and
+its resumption rules.
 
 ## Plan lookup
 
@@ -100,14 +122,13 @@ The symptom says which layer is lying; read it before editing anything:
 ## Upgrade procedure
 
 Ordered; each phase's gate holds before the next. One component per train,
-applied in an isolated workspace per `sks-delegate`.
+applied in an isolated worktree per `sks-delegate`.
 
 Track the train in the execution ledger: one entry per upgrade-train phase and
 per host/service validated, marked complete only when the phase's gate has
 passed and the live state has been read back, and marked skipped with a reason
 when a phase does not apply (e.g. lane A's running-state validation on a trivial
-fix) — the ledger is the execution record; status prose only reports outcomes.
-Read `sks-task` for the ledger toolset.
+fix) (`sks-task`).
 
 1. Classify the lane and pick exactly one component. Two versions in one
    PR make a failed validation unattributable.
@@ -128,7 +149,7 @@ Read `sks-task` for the ledger toolset.
    with no named rollback is not ready. Post it as an issue comment
    per `sks-issue-refine`, never in the body.
 
-5. Apply in isolation. A `sks-delegate` workspace off `main@origin`, the
+5. Apply in isolation. A `sks-delegate` worktree off `origin/main`, the
    bump, then the repo's own gate: `nix fmt` plus the eval/build of the
    affected outputs on NixOS, tests and lint on code, a render diff on
    manifests. Commit per `sks-commit`.
@@ -163,7 +184,7 @@ Read `sks-task` for the ledger toolset.
    - Soak one full reconcile or poll cycle before declaring it done.
 
 9. Track and close. Board card: ready, then in progress once the
-   workspace exists, in review once the PR is open, and done only after step
+   worktree exists, in review once the PR is open, and done only after step
    8 passed per `sks-project`. The issue closes N of N with the validation
    evidence quoted; merge alone closes nothing per `sks-land` post-merge.
 
@@ -202,6 +223,57 @@ Read `sks-task` for the ledger toolset.
   the previous version, never both.
 - Record the rejected version on the issue so the next pass does not retry it
   blind; re-target only once the blocker is fixed.
+
+## Agent-fleet ops controls
+
+Runtimes that run continuously — agent workers, schedulers, gateways
+— carry controls a single CLI session does not:
+
+- Runtime lifecycle: start, pause, stop, and restart are controlled
+  operations with recorded state, never ad-hoc kills.
+- Observability: logs, metrics, and traces per runtime; track success
+  rate, mean retries per task, time to recovery, cost per successful
+  task, and failure-class distribution.
+- Safety: least-privilege credentials and scopes, kill switches,
+  hard timeout and retry budgets, and an audit log for high-risk
+  actions.
+- Change management: rollout and rollback move through this same
+  loop, and a failure spike freezes new rollouts.
+
+Incident pattern when failures spike: freeze new rollout → capture
+representative traces → isolate the failing route → patch with the
+smallest safe change → run regression and security checks → resume
+gradually.
+
+## Inherited-codebase retrospective
+
+Taking over a repo, module, or service that predates this process — or
+being asked "what was missed, and what would we build differently?" —
+is a retrospective, run retroactively and slice-first:
+
+- Pick one slice the operator cares about today (a named path,
+  feature, incident, or dependency — or the hottest churn paths);
+  budget it at ~15 files / 2,000 lines and cut bigger picks into
+  sub-slices. A slice too big to audit in one session never finishes.
+- Audit the present state with evidence — every finding carries a
+  file:line pointer — and fix nothing mid-audit: edits corrupt the
+  baseline.
+- Reconstruct how it got there (history archaeology, decision
+  inventory); every decision with no written record is itself a gap.
+- Convert to a four-axis gap register — thinking, coding practice,
+  missing features, technology selection — one row per gap with an
+  evidence pointer, severity, effort, and status. Triage each row
+  fix-forward, rewrite, or leave-documented; a wont-fix without a
+  recorded reason reopens the gap.
+- Execute forward through the standard loop, one row per session; the
+  register is the durable state, not the conversation.
+- Close by re-auditing the same perimeter and diffing against the
+  baseline — gaps claimed closed must stay closed; anything
+  resurfaced becomes a new row.
+
+Register shape, artifact layout, and mid-stream resumption:
+`references/brownfield-retro.md` — read it when a retrospective is
+picked up.
 
 ## Cadence
 
@@ -277,10 +349,7 @@ section.
 
 - `sks-watch` — bounded watch for landing waits; the script polls, the
   runner discharges.
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `docs/agent-workflow.md` — the standard workflow map this skill plugs
   into.
 - `sks-plan` / `sks-iterate` — the plan plane and the loop that picks
@@ -293,4 +362,4 @@ section.
 - `sks-project` — the tracking surface the phases mirror.
 - `sks-audit` — the surface that finds maintenance work.
 - `sks-fastlane` — trivial fixes that skip the train.
-- `sks-gc` — retire the workspace and bookmark after landing.
+- `sks-gc` — retire the worktree and branch after landing.

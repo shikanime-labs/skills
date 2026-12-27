@@ -1,13 +1,19 @@
 ---
 name: sks-release
-description:
-  "Use when cutting a release of the skills catalog: verify green main, bump
-  manifest versions, signed tag, published notes, RC pre-release when
-  unproven."
-version: 0.2.0
+description: >-
+  Use when cutting a release of the skills catalog: verify green main, bump
+  manifest versions, signed tag, published notes, RC pre-release when unproven.
+version: 0.2.3
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on:
+      - sks-commit
+      - sks-edit
+      - sks-land
+      - sks-milestone
   hermes:
     tags:
       - github
@@ -19,6 +25,7 @@ metadata:
       - sks-land
       - sks-milestone
       - sks-harness
+      - sks-edit
 platforms:
   - linux
   - macos
@@ -47,14 +54,12 @@ shikanime org.
 Track the cut in the execution ledger: one entry per procedure step, marked
 complete only when the step's verification has run and read back (the green
 gate, the tag signature, the body-length readback), and marked skipped with a
-reason when a step does not apply — the ledger is the execution record; status
-prose only reports outcomes. Read `sks-task` for the ledger toolset of the
-harness in use.
+reason when a step does not apply (`sks-task`).
 
 ### 1. Gate: green main at the remote tip
 
 ```bash
-jj git fetch
+git fetch origin
 ```
 
 Then read the remote tip: zero open PRs (or every one accounted for) and
@@ -80,7 +85,7 @@ the last tag. Bump both to the new version, land via the normal loop
 manifests already read the new version — tagging first ships a release whose
 install metadata disagrees with its tag.
 
-### 4. Tag signed, push via plain git from the main checkout
+### 4. Tag signed, push via git from the main checkout
 
 ```bash
 cd <main checkout> && git pull --ff-only
@@ -88,10 +93,8 @@ git tag -s vX.Y.Z -m "Release vX.Y.Z"
 git push origin vX.Y.Z
 ```
 
-jj trips `pre_receive` on signed annotated tags (a repo-level convention —
-see `references/shikanime.md` when operating in the shikanime org) — plain
-git from the main checkout, never jj and never the isolation
-workspace, which has no git remote.
+Signed annotated tags are the org convention — see
+`references/shikanime.md` when operating in the shikanime org.
 
 ### 5. Publish the release with notes from the range
 
@@ -126,10 +129,10 @@ release notes: highlights up front, themed groups, linked refs):
 <only when something was removed or renamed — else drop the section>
 ```
 
-Publish the release from the notes file with the release-create command
-in `references/github.md`, then read the published body's length back
-(the read is in the same file) — greater than 0 is the gate. Release body
-prose rules: see `sks-edit` SKILL.md — write the body to a file, never
+Publish the release from the notes file with the release-create command in
+`references/github.md`, then read the published body's length back (the read
+is in the same file) — greater than 0 is the gate. Release body prose rules:
+see `sks-edit` `references/github-text.md` — write the body to a file, never
 free inline text, and never wrap the text.
 
 ### 6. Milestone close-off
@@ -140,7 +143,7 @@ restates its provisioning plane.
 ## RC pre-release
 
 Main ahead of the last tag but validation unproven — cut `vX.Y.Z-rc.N`:
-sign and push the tag with the plain-git commands of step 4, then publish
+sign and push the tag with the git commands of step 4, then publish
 it as a pre-release (the create command: `references/github.md`).
 
 The pre-release flag is not optional: without it the RC hijacks Latest.
@@ -155,13 +158,11 @@ one.
   gate.
 - **Tag before the version bump lands.** The release then advertises the
   previous version in its own manifests. Order is bump → land → tag.
-- **jj refuses the signed tag push** with `pre_receive` — recover by pushing
-  the same tag object from the main checkout with plain git.
 - **An RC published without the pre-release flag becomes Latest** and
   every `skills.sh`/installer consumer pins it. Same failure editing a published
   RC's tag — delete the release object first, never move a pushed tag.
-- **Notes from a stale fetch** miss the last landed commits — `jj git fetch`
-  (or `git pull`) in step 1 is what makes the range honest.
+- **Notes from a stale fetch** miss the last landed commits — the
+  `git fetch origin` in step 1 is what makes the range honest.
 
 ## Verification
 
@@ -178,11 +179,8 @@ and both manifests read the released version on main.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-milestone` — the release plane this cut closes out.
 - `sks-land` — landing the version-bump commit.
-- `sks-edit` SKILL.md — notes prose and tooling discipline.
+- `sks-edit` `references/github-text.md` — notes prose and tooling discipline.
 - `sks-commit` — the bump commit's envelope.

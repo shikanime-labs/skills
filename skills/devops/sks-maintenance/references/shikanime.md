@@ -1,9 +1,7 @@
-# Shikanime Maintenance Scope — sks-maintenance
+# Shikanime Maintenance Scope
 
-- Orgs: `shikanime-labs` and `shikanime-studio`; checkouts at
-  `~/Source/Repos/github.com/<org>/<repo>`. The catalog checkout is the live
-  `~/.hermes/skills` mirror (jj, origin `shikanime-labs/skills`); per-unit
-  workspaces are siblings of it (`../skills.<unit>`).
+Common org rules: `sks-harness` → `references/shikanime.md`.
+
 - Repos carrying maintenance work: `machines` (fleet hosts), `manifests`
   (in-cluster apps), `knix` (cluster runtime module), `nix-containers` and
   `niximgs` (images), `actions` (CI), plus every catalog and app repo.
@@ -26,8 +24,6 @@
   disabled repo-wide.
 - Boards (owner `shikanime`): `Skills` (9) for this catalog, `Shikanime
   Studio` (6) for `sks-*` ops units such as `machines`, `manifests`, `knix`.
-- Commit envelope: `Signed-off-by` (gitlint CC1 on `manifests` and
-  `skills`).
 - Post-merge validation, by layer:
   - host: `comin status` (Deployer sha == the merged commit),
     `readlink /run/current-system`, and
@@ -52,7 +48,3 @@
   - requests/limits sized from VPA → `vpa-resource-sizing`
   - NixOS eval proof before a switch → `nixos-config-verification`
   - Linux build falls back to local from macOS → `machines-remote-build`
-- Working doctrine: long-term solutions over short-term fixes — fix the root
-  cause, never land a tactical patch that accrues debt. No hard SLA
-  constraints: correctness and durability outrank turnaround time; take the
-  time to do it properly.

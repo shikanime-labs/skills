@@ -7,7 +7,8 @@ posting; the procedure and gates stay in `SKILL.md`.
 ## Probe the surface
 
 Which repos have Discussions enabled is an org fact — the org references
-(`shikanime.md`, `cloud-pi-native.md`) carry the known surfaces. This
+(`sks-harness` `references/shikanime.md`, this skill's
+`cloud-pi-native.md`) carry the known surfaces. This
 skill probes `has_discussions` before creating on any other repo:
 
 ```bash

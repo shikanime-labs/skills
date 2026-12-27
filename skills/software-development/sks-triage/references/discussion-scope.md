@@ -7,7 +7,7 @@ only — a discussion has no labels, assignees, or milestone surface.
 
 - Category rules, mutations, Q&A marking, closure: the procedure below.
 - Fetch query: `discussion-fetch-query.md`.
-- Org facts: `discussion-scope-shikanime.md` (shikanime orgs),
+- Org facts: `sks-harness` `references/shikanime.md` (shikanime orgs),
   `discussion-scope-cloud-pi-native.md` (cloud-pi-native repos, Ideas /
   General / Q&A routing).
 
@@ -66,9 +66,4 @@ gh api graphql -f query='query($n:Int!){repository(owner:"<OWNER>",'\
 
 ## Execution ledger
 
-Track the work in the harness todo toolset (`todo_list`): one entry per
-work item (gate, review round, investigation phase, issue, or hypothesis
-check; one plain entry for a single short action), marked complete only
-when the item's gate has passed and the read-back confirms it, and marked
-skipped with a reason when the item does not apply — the todo list is the
-execution record; status prose only reports outcomes.
+Track one entry per work item in the execution ledger (`sks-task`).

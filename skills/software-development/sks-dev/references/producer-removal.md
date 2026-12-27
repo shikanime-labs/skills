@@ -12,7 +12,7 @@ not say so — the suites assert the source, not the view.
    now starved — it needs its own change in the same unit.
 3. When a UI element loses its data source, do **not** delete the element to
    make the symptom disappear — check what it displayed before the
-   producer existed (`jj file show -r '<introducing-commit>-' <file>`,
+   producer existed (`git show <introducing-commit>^:<file>`,
    `git log -S'<expression>'`). The historical implementation is the
    precedent: restoring it beats inventing a new model, and it already
    handles the look the user expects.

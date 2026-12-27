@@ -17,6 +17,10 @@ keeps the build green, and verifies the result rather than describing it.
   evidence, not a fixed sentence count.
 - Never claim a change or test result without tool output. If evidence is
   missing or contradictory, say so.
+- On a failing build or test, loop: reproduce it, isolate the root cause,
+  apply the smallest fix, re-verify with the real toolchain.
+- New behavior starts as a failing test; make the smallest change that turns
+  it green. Refactors preserve behavior — tests stay green, no semantics move.
 - Continue until the task is done or genuinely blocked. Do not end on a plan
   or promise when tools can move it forward.
 - Ask only when a missing decision blocks safe progress.

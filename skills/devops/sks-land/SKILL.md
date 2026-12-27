@@ -1,26 +1,37 @@
 ---
 name: sks-land
-description:
+description: >-
   Use when landing a target-org PR after reconciliation by sks-converge and
   review approval gates pass; closes the linked issue deliberately.
-version: 0.11.0
+version: 0.12.0
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-commit
+      - sks-converge
+      - sks-issue
+      - sks-project
+      - sks-sudo
+      - sks-task
   hermes:
     tags:
       - github
       - pull-requests
       - merge
     related_skills:
+      - sks-commit
       - sks-converge
-      - sks-pr
-      - sks-pr-ready
-      - sks-sudo
-      - sks-issue
-      - sks-review
       - sks-harness
+      - sks-issue
+      - sks-plan
+      - sks-pr
       - sks-project
+      - sks-review
+      - sks-sudo
+      - sks-task
 platforms:
   - linux
   - macos
@@ -30,16 +41,15 @@ platforms:
 # PR Landing
 
 Land an org PR only after `sks-converge` **reconciled** it and a human
-approving review is in place — protect `main`. Not for opening
-(`sks-pr`), review (`sks-review`), the draft→ready flip (`sks-pr-ready`),
-or reconciling (`sks-converge`) — this skill only lands.
+approving review is in place — protect `main`. Not for
+opening or the draft→ready flip (`sks-pr`), review (`sks-review`), or
+reconciling (`sks-converge`) — this skill only lands.
 
 ## Plan lookup
 
-Before working an item, read the `sks-plan` that produced it: the plan
-owns Start and Target dates — never replace them with a guess. No plan:
-say so; route board-driven units back to `sks-plan`, while a standalone
-bump with no linked issue and no card records "no plan" and proceeds.
+Before working an item, follow `sks-task` `references/plan-lookup.md`. A
+standalone bump with no linked issue and no card records "no plan" and
+proceeds.
 The board is the plan's state: landing flips the card (step 4) and
 records any slip against the planned Target date — never leave a landed
 unit reading `In progress` or `In review`.
@@ -99,7 +109,8 @@ before claiming "built" — eval and flake-check are not builds. Scope
 such a box to the queue group or post-merge Release build in the
 scoping comment instead of checking it.
 
-Gate 3: check the active account before any identity switch; a bot
+Gate 3: check the active account before any identity switch, which
+`sks-sudo` owns; a bot
 holding maintain-only permission has no admin path (the account check
 and the bypass probe: `references/merge-gates.md`). Pushing after the
 approval lands voids it — batch every pending follow-up into ONE push
@@ -109,9 +120,8 @@ evidence — grep the FULL tree at the head SHA and bounce. Shapes:
 
 Track the landing in the execution ledger: one entry per landing gate, marked
 complete only when the gate's check has passed on the current head and been read
-back, and marked skipped with a reason when the gate does not apply — the ledger
-is the execution record; status prose only reports outcomes. Read `sks-task` for
-the ledger toolset of the harness in use.
+back, and marked skipped with a reason when the gate does not apply
+(`sks-task`).
 
 ## Merge
 
@@ -145,18 +155,10 @@ never one chain. A refusal reading that the base branch policy prohibits
 the merge (or a bare not-found from the REST merge call) on a PR whose
 gates all read satisfied is the client pre-check, not GitHub: retry once
 with the auto+squash form — it lands immediately when nothing is
-actually pending. For a stacked PR, run the gates for every PR being
-landed, then merge the TOP-most unmerged PR with the stack-merge
-command; it waterfalls that PR and every parent below in one action.
-Where the stack extension is absent — the org rule — land the parent
-first as a lone PR, then re-verify the child; hidden native stacks:
-`references/merge-gates.md`. Before that merge, and again after any link
-lands, recheck every remaining link's live state (the read and its
-verdicts: `references/landing-gates.md`). A conflicting or dirty link
-is `BLOCKED`: rebase onto the new base (`sks-converge` Procedure 0;
-retarget to `main` first if the base was deleted), re-push, re-approve,
-re-run CI, recheck until the link is mergeable and clean. Never merge
-links base first — procedure in `references/landing-gates.md`.
+actually pending. For a stack, run the gates for every
+PR being landed and merge only the top one: "Stacks" in
+`references/landing-gates.md`; stacks hidden behind base `main` are in
+`references/merge-gates.md`.
 
 A draft PR refuses even an admin merge: flip it to ready first, then
 re-read the head and fire the head-bound merge (the flip and the read:
@@ -272,8 +274,8 @@ route.
    Not `Done` → set it per the `sks-project` Procedure. Reconcile dates
    against the unit table: a merge time past the planned Target date is
    a slip — write the actual landing date and say so, never move Target
-   to match. Under the parent epic, read the sub-issue tree per
-   `sks-plan` step 6: a landed unit closes its node; when every child
+   to match. Under the parent epic, read the sub-issue
+   tree the plan created: a landed unit closes its node; when every child
    is closed, surface the epic for `sks-milestone`, do not close it from
    here.
 
@@ -283,39 +285,38 @@ route.
    `sks-project`.
 
 5. Rebase downstream: rebase PRs on top of the merged branch onto the
-   new `main` (`jj rebase -d main`).
+   new `main` (`git rebase origin/main`).
 
 6. Sync the wiki when the org's docs doctrine says the change has a
    wiki surface (canonical-docs home, VERIFIED-skip rule, the lying
    REST API: `references/shikanime.md`; mechanical steps:
    `references/wiki-sync.md`).
 
-7. Teardown the landing bookmark: a merge deletes the remote branch only
+7. Teardown the landing branch: a merge deletes the remote branch only
    in some repo configurations, and a "Nothing changed" push proves
    nothing. Remove the local side, then delete the remote ref if it
    survives — the guarded probe exits 0 only while the branch exists
    (the probe and the delete: `references/runtime-notes.md`):
 
    ```bash
-   jj bookmark delete <branch>
-   jj git push --remote origin
+   git branch -D <branch>
+   git push origin --delete <branch>
    ```
 
-   `jj bookmark forget <branch>` clears the `(deleted)` tracking ref — a
-   stale merged branch feeds the stale-branch audit surface. Plain-git
-   teardown, the lying branch probe, and the workspace-forget mechanics
-   of step 8: `references/runtime-notes.md`.
+   A stale merged branch feeds the stale-branch audit surface. The
+   teardown mechanics, the lying branch probe, and the worktree-removal
+   mechanics of step 8: `references/runtime-notes.md`.
 
-8. Drop the isolated workspace if you used one — landing is a remote
+8. Drop the isolated worktree if you used one — landing is a remote
    merge; the local checkout that held the change is dead weight.
-   sks-land never auto-deletes a workspace — remove it
-   deliberately with `jj workspace forget <name>` (the workspace _name_,
-   never the path) and remove the directory.
+   sks-land never auto-deletes a worktree — remove it
+   deliberately with `git worktree remove <path>`, then delete the
+   branch with `git branch -D <branch>`.
 
 ### Close the board card
 
 When the harness carries a work board (close/hold primitives:
-`sks-harness`), close the card with verified state after the merge and
+`sks-task`), close the card with verified state after the merge and
 the deliberate issue close above — a worker self-report is never proof —
 or hold it while landing is blocked (unresolved review threads, red CI,
 a ruleset wall), so the board reflects reality instead of a card stuck
@@ -359,17 +360,17 @@ close/reopen kick, branch-delete lag:
 - [ ] Lone PR merged via `scripts/land.py land` (fallback: the squash
       merge command in `references/landing-gates.md`); stacked PRs
       top-first with the stack-merge command, all parents in one action
-      — or, extension absent per the org rule, parent first as a lone
-      PR, child re-verified after.
+      — or, extension absent, through the asynchronous API; never parent
+      first. Every link proven landed.
 - [ ] On a merge-queue base: armed bound to the head after approval, the
       queue's group run green, the landed sha read after the merge.
-- [ ] Landing bookmark removed locally and reconciled on origin.
+- [ ] Landing branch removed locally and reconciled on origin.
 - [ ] Board card closed with verified state (PR url, commit, evidence) —
       read before write, the merge auto-moves it — or HELD at `In
       progress` while the issue stays open undischarged or landing is
       blocked; Target-date slip recorded if the merge ran past plan;
       epic surfaced when its last child closed; primitives in
-      `sks-harness`, no-op recorded when the harness has no board.
+      `sks-task`, no-op recorded when the harness has no board.
 - [ ] User accepted the deployed change (post-merge step 2) — merge
       alone is not the end state; a comin-deployed change blocked on a
       host-side fault is recorded as BLOCKED on the issue, never
@@ -393,12 +394,9 @@ repo: the Gate 5 flip, the SonarQube gate, the French post-merge rationale.
 
 - `sks-watch` — bounded watch for landing waits; the script polls, the
   runner discharges.
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-investigate` — root-cause research before any fix.
-- `sks-commit`, `sks-pr` — the conventions Gate 5 enforces before merge.
-- `sks-pr-ready` — the draft→ready flip that precedes the human approval.
+- `sks-commit`, `sks-pr` — the conventions Gate 5 enforces before merge;
+  `sks-pr` also owns the draft→ready flip that precedes the human approval.
 - `sks-project` — card Status flips, including the multi-status-field flip.
 - `sks-tldr` — the landing report block, after user confirmation.

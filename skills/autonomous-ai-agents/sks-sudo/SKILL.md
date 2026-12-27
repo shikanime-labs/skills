@@ -1,12 +1,15 @@
 ---
 name: sks-sudo
-description:
-  "Use when a gh operation must run under a different org identity: lock,
-  switch to the agent account, confirm the flip, restore the operator."
-version: 0.5.0
+description: >-
+  Use when a gh operation must run under a different org identity: lock, switch
+  to the agent account, confirm the flip, restore the operator.
+version: 0.5.3
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: transient
+    depends_on: []
   hermes:
     tags:
       - github
@@ -35,11 +38,14 @@ Account inventory and the default identity live in
 
 ## When to Use
 
+Transient: the skill whose step needs another identity loads it. A user asks
+for that step, not for this skill.
+
 - A push, PR post, comment, review, or API read must land under the agent
   identity while the operator identity is active — or the reverse.
 - A workflow skill instructs an identity switch, e.g. `sks-land` Gate 3.
 
-Not for git/jj commit identity — the account switch does not touch
+Not for git commit identity — the account switch does not touch
 `user.email` or signing config. Token-only reads take the identity's token
 without switching — the command lives in `references/github.md`.
 
@@ -49,10 +55,9 @@ The lock script with its restore trap, the switch, the two proof reads and
 the token-only read live in `references/github.md` — read it before step 1.
 
 Track the switched section in the execution ledger: one entry per procedure
-step, marked complete only when the step's proof has run (the login read for
-the flip, the status read for the restore), and marked skipped when a step
-does not apply — the ledger is the execution record; status prose only
-reports outcomes. Read `sks-task` for the ledger toolset.
+step, marked complete only when the step's proof has run (the login read for the
+flip, the status read for the restore), and marked skipped when a step does not
+apply (`sks-task`).
 
 1. Acquire the identity lock — a switched section without it races every
    concurrent `gh` call. The lock is a `mkdir` with a bounded wait (60 tries,
@@ -121,10 +126,7 @@ The status read names the identity recorded in step 2 as the active account
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-land` — Gate 3 approver posting; the canonical switch consumer.
 - `sks-pr` — push identity rules; pushes go to `origin` under the agent
   identity.

@@ -8,7 +8,7 @@ body carries the routing and the post-merge sequence.
 
 **Gate 1 — issue and PR triaged.** Both sides carry complete triage
 metadata (`sks-triage` scope references): labels, assignee,
-milestone, board card. Normally delivered by the `sks-pr-ready` train;
+milestone, board card. Normally delivered by the `sks-pr` ready gate;
 an untriaged side is triaged here — run the owning triage skill on
 it and re-verify, never route upward from a landing.
 
@@ -56,7 +56,7 @@ Approver present → change the last pusher before approving.
 The approval post runs under the approver account — locked identity switch
 via `sks-sudo` — then re-run this gate's verification against the head SHA.
 Re-run the FULL gate set after ANY prior write in the turn (a body edit,
-a re-describe, a triage pass) — a gate verified before an earlier write
+an amend, a triage pass) — a gate verified before an earlier write
 is not a gate verified at merge time, and the turn can end between the
 approve and the merge, so the retry re-reads every gate instead of
 resuming from memory.
@@ -74,11 +74,11 @@ gh api repos/<R>/commits/<head> \
 `verified=false` is `BLOCKED: signature` — not an approval problem. `unsigned`
 means sign-and-repush; `unknown_key` means the signing key is registered to
 an account other than the commit author (sign with the author's registered
-key — key-binding and `jj sign --ignore-immutable` mechanics in
+key — key-binding and `git commit -S` signing mechanics in
 `shikanime-fleet-landing`). Pick the key by the commit's AUTHOR EMAIL, never
 by the gh account you happen to be operating as: a PR authored under the
 operator email (`author.login` = `shikanime`) needs the workstation default
-key (`jj sign` with no `--config`); signing it with the agent's dedicated
+key (`git commit -S` with no key override); signing it with the agent's dedicated
 key — because the approval will come from the agent — reads `unknown_key`
 on every commit and the ruleset's `required_signatures` refuses the merge.
 Read `gh api commits/<sha> --jq '.author.login, .commit.verification'`
@@ -192,7 +192,7 @@ pass` is the only merge-ready signal. If the commit subject violates
 PR title diverges from it, fix before merging:
 
 ```bash
-jj describe -m "<plain-English subject>" \
+git commit --amend -m "<plain-English subject>" \
   -m "<required trailer lines — see references/shikanime.md>"
 ```
 
@@ -204,14 +204,8 @@ deciding.
 
 ## Merge procedure
 
-Land a lone PR with `scripts/land.py`, per Step 2. For a stacked PR, land
-the TOP-most unmerged PR: `gh stack merge <top-pr> --yes --squash`. GitHub
-merges that PR and every unmerged layer below it in ONE all-or-nothing stack
-merge, bottom-up internally — never merge links one at a time from the base.
-On a merge-queue base the command enqueues the PRs instead; the queue chooses
-the merge method and `--squash` is ignored. Link base-chained PRs into a
-native stack before calling it — base chaining alone is not a stack.
-Org tooling state: `references/shikanime.md`.
+Land a lone PR with `scripts/land.py`, per Step 2, and a stack per "Stacks"
+below.
 Never force-push. **Watch and merge are two separate steps — never one
 background chain.** A merge that fires unattended from a watcher is a
 recurring incident class: by the time it lands, gates may have moved (new
@@ -301,7 +295,7 @@ default squash body.
   title when `-t` is omitted, and neither carries the `(#N)` suffix GitHub
   appends to default squash subjects; without an explicit `-t` the landed
   commit loses its PR back-reference (#542, #544). Never auto-concatenate
-  branch commits (leaks jj's `*` / `---------` artifacts). One subject +
+  branch commits. One subject +
   required trailers (`references/shikanime.md`).
 - Lone, self-approval blocked (after verbal lgtm): use `--squash --admin` —
   but only once the refusal line names no pusher. Under
@@ -311,16 +305,6 @@ default squash body.
   not a self-approval block and no retry on that branch clears it — read
   the push-actor set first, then the committer (see the
   approval-on-head section).
-- Stacked (multiple PRs off `main`): Step 2's `gh pr merge` is for a lone PR.
-  For a stack, link the PRs, run Gates 2–5 for every PR the merge will land,
-  then merge the TOP PR with `gh stack merge <top-pr> --yes --squash`. The
-  waterfall lands that PR and all unmerged parent layers below in one
-  action — never base first. Before that merge, and again after any link
-  lands, recheck every remaining link's live state
-  (`gh pr view <n> --json mergeable,mergeStateStatus`). A `CONFLICTING` /
-  `DIRTY` link is `BLOCKED`: rebase onto the new base, re-push, re-approve,
-  re-run CI, recheck until `MERGEABLE` / `CLEAN`. Stack merges cannot
-  bypass merge requirements; no `--admin`.
 - A draft PR refuses even an admin merge: `gh pr ready <M>` first, then
   re-read `headRefOid` and fire the head-bound merge; a `skipping` row
   satisfies CI-green — only `pending` or failed rows block.
@@ -331,6 +315,53 @@ default squash body.
   `commit_message` explicitly on the REST merge.
 - Branch protection may require linear history + signed commits (org example
   in `references/shikanime.md`); squash-merge satisfies both.
+
+## Stacks
+
+Base chaining alone is not a stack: link the PRs into a native one first.
+
+1. Run Gates 2–5 for every PR the merge will land. Reviews and CI bind per PR,
+   so an approval on the top link says nothing about its parents.
+2. Read every link (`gh pr view <n> --json mergeable,mergeStateStatus`). A
+   `CONFLICTING` or `DIRTY` link is `BLOCKED`: rebase it onto its base, push,
+   approve again, wait for CI.
+3. Check that the bottom link is based on `main`. Otherwise the merge can land
+   on another PR's branch while every PR reads merged.
+4. Merge the TOP PR: `gh stack merge <top-pr> --yes --squash`. It lands that PR
+   and every unmerged parent in one all-or-nothing action, never base first.
+   On a merge-queue base only the queueing is atomic: the queue picks the
+   method and may land the PRs in separate groups. The merge cannot bypass a
+   requirement, so `--admin` has no place here.
+5. Wait for the end of that operation: `merged` or `failed`, and in a queue
+   every link merged or ejected. While GitHub still owns the merge, open
+   nothing and submit nothing.
+6. Prove each link by its own PR state and its commit on `main` (`git ls-remote`
+   plus the log); `main` moving is not proof. Only for links that ended
+   without landing, open one PR on `main` with the remaining delta.
+
+Without the extension, use the asynchronous API, the only call GitHub accepts
+on a stacked PR; `gh pr merge` and `--auto` refuse with "part of a stack".
+It goes through the merge queue where the base has one. `enqueued` ends the
+request, not the landing, so follow the queue from there:
+
+```bash
+gh api -X PUT repos/<o>/<r>/pulls/<top-pr>/merge-async \
+  -H 'X-GitHub-Api-Version: 2026-03-10' -f sha=<head>
+gh api repos/<o>/<r>/pulls/<top-pr>/merge-async/<uuid>   # until not pending
+```
+
+Without a queue, add `-f merge_method=squash`, since the default is a merge
+commit, and `commit_title` and `commit_message` per the squash hygiene above.
+A queue supports none of the three. Read the landed trailers back either way.
+
+- **The branch below already merged.** A push or a base change moves the merge
+  base, and the approval disappears within seconds. In this order: unstack
+  (`gh api -X POST repos/<o>/<r>/stacks/<n>/unstack`), set the base to `main`,
+  then approve.
+- **Head branches deleted on merge.** A child's base is the parent's head
+  branch, so a cleanup workflow leaves the child with "Base branch no longer
+  exists". Push the exact base sha back or retarget the child to `main`, then
+  re-read its state.
 
 ## Pitfalls
 
@@ -366,42 +397,19 @@ default squash body.
   so the cheapest path is a new pinned approval, never a dismissal.
 - Re-signing a pushed head: amend on the same commit (`git commit --amend
   --no-edit -S` with `user.signingkey` pointed at the author-registered key
-  via `GIT_CONFIG_*` env — works outside jj), then force-push with the
+  via `GIT_CONFIG_*` env), then force-push with the
   EXPLICIT expected value `--force-with-lease=refs/heads/<branch>:<current
   -remote-sha>` — plain `--force-with-lease` depends on a remote-tracking
   ref that a fresh clone or never-fetched branch does not have and fails
   `stale info` even when the push is safe. A re-sign is a head rewrite:
   re-run CI and post a FRESH approval pinned to the new sha (old approvals
   bind to the old head), and re-check the push-actor set before approving.
-- `jj sign -r <rev>` re-snapshots the working copy and rewrites EVERY
-  descendant: the bookmark's landed sha is NOT the one the sign just printed.
-  Sign each unit bottom-up (`jj log` for the ids after the last sign), push
-  with `jj git push -b <branch>` — a plain `jj git push` after `jj new
-  main@origin` finds nothing and prints `Nothing changed` — and resolve the
-  landed head from the remote ref before any verification read; a sha
-  hardcoded from the pre-push `jj log` 404s.
-- Stacked PRs (GitHub stack feature, Oct 2026+): legacy `gh pr merge`, the
-  GraphQL mutation, and `--auto` all refuse with "part of a stack and must be
-  merged using the asynchronous merge REST API". Prefer
-  `gh stack merge <top-pr> --yes --squash`, which asks GitHub to waterfall the
-  whole stack. API fallback: `PUT /repos/{o}/{r}/pulls/<top-pr>/merge-async`
-  body `{merge_method, merge_action:"direct_merge", commit_message, sha,
-  bypass_rules}` then poll `GET .../merge-async/<uuid>` until status !=
-  `pending`. `bypass_rules` is the async API's `--admin`.
-- Mid-stack async merges can land the squash onto the stack-LINK base branch
-  instead of `main` (empirical: merged status, commit on the child base).
-  After every stacked merge, verify `main` actually advanced
-  (`ls-remote` + commit log); if not, abandon re-merging children and open
-  ONE stack-free PR (base `main`) with the remaining delta — watch its real
-  CI, merge legacy.
-- Repos whose cleanup workflow deletes PR head branches on close: a stacked
-  child's BASE is the PR below's head branch, so every merge deletes the next
-  PR's base → DIRTY / "Base branch no longer exists". Preempt: re-push the
-  exact base SHA (raw git from the colocated checkout; jj no-ops on stale
-  tracking), re-check `mergeStateStatus`, then merge.
-- A `jj git fetch` after remote branch deletion abandons the local commits +
-  bookmark ("no longer reachable"); `jj undo` restores them. Never fetch
-  between a merge and the next push of the stack.
+- Re-signing rewrites the commit, so its sha changes: after
+  `git commit -S --amend --no-edit` the head is a NEW sha, not the one you
+  signed. Sign a stack bottom-up, rebasing the commits above each re-sign,
+  then push with `git push --force-with-lease`. Resolve the landed head
+  from the remote ref before any verification read; a sha hardcoded from
+  the pre-push `git log` 404s.
 - Reopening a CLOSED PR whose branch was deleted: the head survives at
   `refs/pull/<N>/head`, but a raw `git push <sha>:refs/heads/<branch>` fails
   with `remote unpack failed: index-pack failed` when the local store only
@@ -418,8 +426,6 @@ default squash body.
   the merge itself is the deploy, and verify the LIVE target afterward —
   not the file on main.
 - Unchecked criterion — discharge or escalate, don't merge.
-- Landing stacked links one by one from the base — old procedure. Merge the
-  top PR with `gh stack merge` so GitHub waterfalls every parent in one action.
 - Merge after new commits without re-review — approval binds to a head commit.
 - Pushing after the approval lands voids it under
   `dismiss_stale_reviews_on_push`, so each follow-up commit restarts the
@@ -478,7 +484,7 @@ default squash body.
   `removed_from_merge_queue` fires while the intended files are clean.
   Never re-arm on the same head: read `git show --stat HEAD`, strip the
   foreign paths, and re-run every gate on the new head (the sweep rule
-  itself lives in sks-dev `references/git-commit-pitfalls.md`).
+  itself is `sks-dev`'s).
 - Resolving a review thread takes the thread's GraphQL node id
   (`PRRT_...`), not a REST id, and the mutations have exact types:
   `mutation{resolveReviewThread(input:{threadId:"PRRT_..."}){thread{isResolved}}}`
@@ -537,8 +543,8 @@ gh api graphql -f query='query{ repository(owner:"<o>",name:"<r>"){ pullRequest(
 That path is real but narrower than the push-set one: it bites only when
 the committer is the approver AND the push set is clean. Committer ≠
 approver → an author re-key to the agent identity is the remedy
-(mechanics in `jj-workspace-workflows` rule 15; the org email→login
-mapping in `sks-commit` `references/shikanime.md`). Committer = approver
+(the org email→login mapping in `sks-commit` `references/shikanime.md`).
+Committer = approver
 (typically `shikanime`, which owns the workstation signing key) → the
 committer must MOVE, and only a signing key registered on another account
 moves it: generate a dedicated key for the agent identity, register it
@@ -560,10 +566,9 @@ cleared yesterday should clear today.
 
 ## When re-authoring cannot break the cycle
 
-The fresh-PR recovery, mechanically: `jj bookmark set --allow-backwards
-<new-branch> --revision <commit>` points a second bookmark at the SAME
-commit (a sibling of the old bookmark, so `--allow-backwards` is required or
-the set silently no-ops), `jj git push -b <new-branch>` under the agent token,
+The fresh-PR recovery, mechanically: `git branch <new-branch> <commit>`
+points a second branch at the SAME commit, `git push -u origin <new-branch>`
+under the agent token,
 `gh pr create --draft` reusing the old body with a `Related: supersedes
 #<old>` line, `gh pr close <old>` with a trail comment naming the poisoned
 push, then move the Development link off the closed PR (it would otherwise

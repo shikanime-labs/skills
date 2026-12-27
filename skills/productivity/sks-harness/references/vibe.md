@@ -7,7 +7,7 @@ setting or file lives, or why the agent did or did not act. Catalog skill bodies
 stay harness-neutral and name Vibe specifics only through this file. Sections
 below are tagged with the primitive surfaces of `references/harness.md`.
 Hermes-side operation — taps and the `hermes skills` resync — is
-`sks-selfupdate`, not this file. The ledger, board, delegation, and scheduler
+`sks-curate`, not this file. The ledger, board, delegation, and scheduler
 sections each locate the skill that carries that detail.
 
 Mistral Vibe is a coding agent on three surfaces: the Vibe CLI, Vibe
@@ -102,9 +102,6 @@ cd /clone && git pull --ff-only
 for d in skills/*/*/; do cp -R "$d" ~/.vibe/skills/; done
 ```
 
-With jj: `jj git fetch` then `jj rebase -d main@origin` in the clone
-before the copy loop.
-
 These flat homes drift independently of the catalog and hold skills the
 catalog does not ship, so a whole-tree copy is a bulk rewrite: refresh
 only the skills that changed, and classify each drifted copy before
@@ -154,7 +151,7 @@ Carried in `sks-task` `references/vibe.md`.
 
 ## (d) Delegation and fan-out
 
-Carried in `sks-task` `references/harness-delegation.md`.
+Carried in `sks-task` `references/fan-out.md`.
 
 ## (e) Scheduling
 

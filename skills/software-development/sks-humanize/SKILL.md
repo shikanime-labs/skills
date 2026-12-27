@@ -1,12 +1,15 @@
 ---
 name: sks-humanize
-description:
-  "Use when prose reads as AI output — strip the tells and restore a
-  human voice."
-version: 0.1.0
+description: >-
+  Use when prose reads as AI output — strip the tells and restore a human voice.
+version: 0.1.2
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-edit
   hermes:
     tags:
       - writing
@@ -17,6 +20,7 @@ metadata:
       - sks-edit
       - sks-comment
       - sks-pr
+      - sks-harness
 platforms:
   - linux
   - macos
@@ -48,7 +52,7 @@ not apply STE and this skill to the same passage.
 
 Not for procedural instructions, runbooks, or error messages: those
 belong to `sks-edit` under STE rules. Not for code: comments obey
-`sks-edit` references/text.md.
+`sks-edit` `references/text.md`.
 
 ## Procedure
 
@@ -57,11 +61,11 @@ belong to `sks-edit` under STE rules. Not for code: comments obey
    habits, and transition style. Swap the sample's patterns in: short
    sentences stay short, casual words stay casual. No sample: use a
    plain direct voice.
-2. Run the tell pass. Apply `sks-edit` step 4, Remove the AI
-   tells, and the vocabulary step's filler substitutions. In this
-   skill's lane sit the style tells: em dashes become commas, periods,
-   or parentheses; mechanical boldface drops to first use or nothing;
-   headings are sentence case; decorative emojis and curly quotes go.
+2. Run the tell pass. Apply `sks-edit` `references/text.md` step 4, Remove the
+   AI tells, and the vocabulary step's filler substitutions. In this skill's
+   lane sit the style tells: em dashes become commas, periods, or parentheses;
+   mechanical boldface drops to first use or nothing; headings are sentence
+   case; decorative emojis and curly quotes go.
 3. Fix the rhythm tells. Drop forced metaphors, punchy fragment
    kickers, rhetorical questions answered immediately, and a uniform
    sentence length that survives every other fix.
@@ -94,28 +98,21 @@ self-audit pass has run on the final version.
 ## Verification
 
 - No inflated significance, promotional language, chat wrappers, or
-  reassurance kickers remain; `sks-edit` step 4 lists the full
-  set.
+  reassurance kickers remain; `sks-edit` `references/text.md` step 4 lists the
+  full set.
 - Sentence lengths vary and every sentence carries a subject and verb.
 - Voice-sample patterns are present when a sample was given.
 - Code, quotes, and identifiers are byte-identical to the source.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
-- `sks-edit` — STE rules and the AI-tells step this skill routes
-  through.
-- `sks-edit` — prose mechanics for GitHub surfaces.
+- `sks-harness` — environment and harness facts, tool choice; read it first.
+- `sks-edit` `references/text.md` — STE rules and the AI-tells step this
+  skill routes through.
+- `sks-edit` `references/github-text.md` — prose mechanics for GitHub
+  surfaces.
 - `sks-pr`, `sks-comment` — the GitHub surfaces where this prose ships.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

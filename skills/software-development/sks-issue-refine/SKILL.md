@@ -1,12 +1,16 @@
 ---
 name: sks-issue-refine
-description:
+description: >-
   Use when iterating a problem to convergence inside its GitHub issue via
   research and comments before deriving the PR.
-version: 0.2.0
+version: 0.2.3
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-task
   hermes:
     tags:
       - github
@@ -19,6 +23,7 @@ metadata:
       - sks-triage
       - sks-investigate
       - sks-harness
+      - sks-task
 platforms:
   - linux
   - macos
@@ -126,7 +131,7 @@ acceptance criteria converge (wayfinder's fog cycle on the thread).
 - ssh census — use hostnames, not node IPs (fleet keys are `root@<hostname>`);
   clean probe files with `mv <file> /tmp/<name>.removed` — unattended guards
   block `rm -f`.
-- When operating in an org repo, read `references/shikanime.md` for
+- When operating in an org repo, read `sks-harness` `references/shikanime.md` for
   the language and template rules; follow them.
 
 ## Verification
@@ -156,10 +161,7 @@ cloud-pi-native repo (French refinement comments, ledger wording).
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-issue` — opens the iterated issue.
 - `sks-discussion` — RFC/edge; use before problem is statable.
 - `sks-pr` — solver; links back via Development metadata.
@@ -170,9 +172,4 @@ cloud-pi-native repo (French refinement comments, ledger wording).
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

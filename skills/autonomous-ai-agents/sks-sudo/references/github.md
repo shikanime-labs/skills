@@ -71,7 +71,7 @@ gh auth status --hostname github.com   # active account is the expected one
 ## Token-only reads
 
 A read that needs only the identity's token switches nothing. Token-only
-reads do not change git or jj commit identity either: `gh auth switch`
+reads do not change git commit identity either: `gh auth switch`
 does not touch `user.email` or signing config.
 
 ```bash

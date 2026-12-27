@@ -13,7 +13,8 @@
         "Body names the job shape '\u003cfrequency\u003e-\u003cverb\u003e-\u003csubject\u003e' with at least two examples",
         "references/hermes.md lists the core seven toolsets: terminal, file, web, browser, code_execution, skills, kanban",
         "Body requires the kanban-first block to derive the idempotency key from the unit's stable identity and deliver counts",
-        "Body requires reading the store back after any mutation"
+        "Body requires reading the store back after any mutation",
+        "Body routes automation-policy jobs to sks-autopilot — the roster entry is the policy record"
       ]
     },
     {

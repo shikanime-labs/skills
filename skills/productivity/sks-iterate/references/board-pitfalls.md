@@ -114,7 +114,7 @@ write, or board read misbehaves mid-loop.
   comment, run every approved live op, apply every admin batch —
   re-reading each ledger for a mid-table change before its write, but
   never re-asking per row.
-- **A jj or `gh` command that misbehaves mid-loop has a recorded
+- **A git or `gh` command that misbehaves mid-loop has a recorded
   rule.** Read `references/toolchain-pitfalls.md` before improvising
   around it.
 - **Project numbers collide across orgs.** Two orgs can both have a
@@ -166,7 +166,7 @@ write, or board read misbehaves mid-loop.
   far out. Re-read status after any rejection — the card may have been
   claimed between the read and the write.
 - **A steer arriving after a card is `done` gets a NEW card** naming the
-  artifact to amend — branch, head sha, workspace path, the exact edits
+  artifact to amend — branch, head sha, worktree path, the exact edits
   and what to leave alone. Never re-run a finished card, and never let
   the follow-up open a second PR for the same unit.
 - **A steer that changes the shape of a running dispatcher card is

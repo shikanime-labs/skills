@@ -1,6 +1,7 @@
-# Shikanime Org Conventions
+# Shikanime Landing Specifics
 
-- Scope: `shikanime-labs/*` / `shikanime-studio/*`.
+Common org rules: `sks-harness` → `references/shikanime.md`.
+
 - Mandatory approver `$APPROVER` of Gate 3:
   `yorha-operator`. Locally it is
   a second `gh` account — post as `yorha-operator` without touching the
@@ -35,7 +36,7 @@
   an agent-authored PR branch with the approver's token — every push, force
   or fast-forward, rides the agent identity via `sks-sudo`. Approver absent
   and still refused → read the committer next.
-- Committer identity for agent-authored PRs: `jj sign` stamps the
+- Committer identity for agent-authored PRs: `git commit -S` stamps the
   committer with the signing key's owner. The workstation default key is
   registered on `shikanime`; an agent PR authored as `yorha-operator` must be
   committed with a key registered on `yorha-operator` so the committer reads
@@ -44,8 +45,8 @@
   `ssh-keygen -t ed25519 -N '' -f ~/.ssh/yorha_signing_ed25519`, register
   with `POST user/ssh_signing_keys -f key="$(cat …pub)"` under the agent
   token (needs `admin:ssh_signing_key`; `-F key=@file` is not accepted,
-  pass the body), then sign with
-  `jj --config signing.key=~/.ssh/yorha_signing_ed25519.pub sign -r <change>`.
+  pass the body), then sign with `git -c gpg.format=ssh
+  -c user.signingkey=~/.ssh/yorha_signing_ed25519.pub commit -S`.
   Verify on GitHub before pushing anything else:
   `commits/<sha> --jq '.committer.login, .commit.verification'` must read
   `yorha-operator` + `verified=true`; a `valid` signature under the wrong
@@ -59,9 +60,9 @@
   and the gap is reported as a setup finding, never fixed by re-signing
   under a key the
   author does not own. The reverse envelope — a `shikanime`-authored PR —
-  signs with the workstation default key (`jj --config-file <f> sign -r
-  <rev>`, the file carrying the `shikanime` `[user]` plus
-  `[signing] behavior="own" backend="ssh" key=~/.ssh/id_ed25519.pub`),
+  signs with the workstation default key (`git commit -S` against a config
+  file carrying the `shikanime` `[user]` plus `gpg.format="ssh"` and
+  `user.signingkey=~/.ssh/id_ed25519.pub`),
   pushes over HTTPS as `shikanime`, and takes the approval from
   `yorha-operator`; the push-actor set then excludes the approver by
   construction.
@@ -141,8 +142,6 @@
   that the merged doctrine is present by grepping its distinctive phrase
   — a draft shadowing a lower-versioned `main` makes the SHA alone
   meaningless. Drop the stash only after the tree matches the draft.
-- The `gh stack` extension is removed in the org; plain `gh pr` for stacking
-  and landing alike.
 - API-heavy sessions burn the REST rate limit on whichever token ran the
   queries — one full board pull is enough. Before an identity-scoped write,
   `gh api user` under that token, and on a 403 rate-limit fall through to
@@ -152,10 +151,6 @@
   the substitute in the report, approver==merger, rather than silently
   merging under the wrong hat. Restore the keyring default
   with `gh auth switch -u shikanime` at turn end.
-- Working doctrine: long-term solutions over short-term fixes — fix the root
-  cause, never land a tactical patch that accrues debt. No hard SLA
-  constraints: correctness and durability outrank turnaround time; take the
-  time to do it properly.
 
 ## Merge-queue landing
 
@@ -373,8 +368,8 @@ merge step becomes arm, wait, read:
 
 ## Wiki-sync doctrine
 
-- The repo wiki is the canonical home of technical docs — in-repo `docs/`
-  was migrated away from machines, manifests, and tailnet; never recreate it.
+- Where the repo has a `docs/` directory, it is canonical and the wiki links
+  to it (`sks-doc`); otherwise the wiki is the home of technical docs.
 - Mandatory when the merged PR changed anything a wiki page documents,
   such as architecture, ops runbooks, process, or reference pages; skip
   only when the change is purely internal to what the wiki does not cover.

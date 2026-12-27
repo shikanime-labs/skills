@@ -1,37 +1,111 @@
-# Shikanime Org Environment Facts
+# Shikanime Org Conventions
 
-Environment facts for running the workflow family in shikanime repos
-(loaded by `sks-harness` when operating in shikanime repos):
+The one common rules file for work in the shikanime orgs. Every skill reads
+it for the facts below; a skill's own `references/shikanime.md` holds only
+what is specific to that skill, and wins where the two differ. Add a rule
+here when a second skill needs it, never as a copy.
 
-- Org identity: `shikanime-labs`, `shikanime-studio` and `shikanime-x`
-  GitHub orgs.
-- Repo paths: `~/Source/Repos/github.com/<org>/<repo>`; dual-clone
-  discipline with the `.hermes/skills` mirror.
-- Remote split: local path may say `shikanime-labs` while the gh remote is
-  `shikanime-studio` (nix-containers) — the gh remote is canonical.
-- Protected-main repos (land via PR only): `shikanime-labs/actions`.
-  Rulesets-backed repos (e.g. `manifests`) read as unprotected via the
-  classic endpoint — detect via rulesets.
-- Commit trailers: repo-mandated `Signed-off-by` (gitlint CC1 on
-  `manifests` and `skills`); the Automata co-author rides by default per
-  `sks-commit`.
-- Push policy: working branches to `origin`; direct push to `main` only on
-  explicit user authorization; landing is `gh pr merge --squash` in
-  dependency order (see `sks-land`).
-- Toolchain: jj + `gh` (no bare git remote inside jj isolation workspaces —
-  pass `-R <org>/<repo>`); `nix` for NixOS-class repos.
+## Scope and language
+
+- Orgs: `shikanime-labs` (infrastructure, config, catalog repos),
+  `shikanime-studio` (CI actions, shared tooling) and `shikanime-x`. Work
+  runs against repos of these orgs; validate the target repo before writing,
+  and outside them confirm it with the user first.
+- Artifact language: titles, bodies, and comments are written in English;
+  keep repo values (labels, milestones, field options) exactly as stored.
+  The cloud-pi-native issue templates are French — never carry them, or
+  their headings, into these repos.
+- Working doctrine: long-term solutions over short-term fixes — fix the
+  root cause, never land a tactical patch that accrues debt. No hard SLA
+  constraints: correctness and durability outrank turnaround time; take the
+  time to do it properly.
+
+## Checkouts and remotes
+
+- Checkouts live at `~/Source/Repos/github.com/<org>/<repo>`. Worktrees are
+  siblings of the checkout (`../<repo>.<unit>`), never subdirectories. The
+  catalog checkout is mirrored at `~/.hermes/skills`.
+- Remote split: `nix-containers` checks out under `shikanime-labs` while its
+  gh remote is `shikanime-studio` — the gh remote is canonical. Git pushes
+  over ssh (`git@github.com:<org>/<repo>.git`), `gh` reads over https.
 - The checkouts are a read-only REFERENCE surface and routinely lag
-  `origin` by dozens to hundreds of commits (jj workspaces also hold stale
+  `origin` by dozens to hundreds of commits (worktrees also hold stale
   side branches). A grep over the working copy answers "what was true when
   this clone was last touched", not "what remains": fetch first and measure
   residue against `origin/main` — `git fetch origin && git grep -n
-  '<pattern>' origin/main -- <paths>` (inside a jj isolation workspace
-  without git remotes, run it from the repo's main checkout instead) —
-  before declaring any reference remaining, or the plan re-cuts units for
-  work another session already landed. Cross-check every "still present"
-  hit against the merged PR that claims to have removed it
-  (`gh pr list -R <org>/<repo> --state merged --search '<topic>'` — in a
-  jj workspace pass `-R` or gh cannot select the repository).
+  '<pattern>' origin/main -- <paths>` — before declaring any reference
+  remaining, or the plan re-cuts units for work another session already
+  landed. Cross-check every "still present" hit against the merged PR
+  that claims to have removed it (`gh pr list -R <org>/<repo> --state
+  merged --search '<topic>'` — pass `-R` or gh cannot select the
+  repository).
+- Toolchain: git + `gh` (pass `-R <org>/<repo>` when gh cannot select the
+  repository); `nix` for NixOS-class repos.
 
-Scope, artifact language, and working doctrine shared across surfaces:
-`references/org-scope.md`.
+## Commits
+
+- Plain capitalized title and labeled body, per `sks-commit`; the Automata
+  co-author trailer (`Co-authored-by: Automata
+  <automata@shikanime.studio>`) rides every commit by default.
+- `Signed-off-by` wherever a hook or ruleset requires it: gitlint CC1 on
+  `manifests` and `skills`. `manifests` also requires a body (B6), and full
+  URLs in `Related:`.
+
+## Branches and pull requests
+
+- `main` is protected across the orgs: push working branches to `origin`
+  and land by PR; a direct push needs explicit user authorization.
+  Rulesets-backed repos (e.g. `manifests`) read as unprotected via the
+  classic endpoint — detect via rulesets.
+- One PR per repo and unit, base `main`. The issue link is Development
+  metadata (`addCloseIssueReferences`), never a body keyword.
+- Keep a PR small enough that its point fits in one sentence. A reader who
+  asks for the point needs a smaller PR, not a longer body. How to cut one:
+  `sks-split`.
+- Stack dependent PRs with the `gh stack` extension (`gh-stack`), installed
+  through Home Manager. The older `ghstack` tool is dropped: never add it back.
+- Request no reviewer at opening: CODEOWNERS does; `sks-triage` requests one
+  only when a PR carries none.
+- Default assignee on issues and PRs: `yorha-operator` where eligible. The
+  role is participation, not ownership of the work.
+- A relief that is meant to disappear, such as a temporary patch on a cluster,
+  is applied by hand and reported. Anything that must last is a PR.
+
+## Approval and landing
+
+- The org "Landing protections" ruleset requires a code-owner review, so
+  nobody approves their own PR. A verbal `lgtm` from the operator authorizes
+  an APPROVED review from the account that is NOT the PR author; it does not
+  replace that review.
+- Ask once, for everything the landing needs: name the PRs, the account that
+  posts the approval, and what restarts or changes when they land. The yes
+  covers those PRs and that content. A PR they did not name, or one whose
+  design changed since, needs its own.
+- "Merge" means onto `main`, never into the PR below.
+- Independent PRs that are approved go to the queue together. Do not wait for
+  one to land before queueing the next.
+- A migration is approved as a whole stack and landed together. A merge queue
+  may still land it in parts, so each layer leaves the repo working; when one
+  cannot, that migration is a single PR.
+- Then land in dependency order with `gh pr merge --squash
+  --match-head-commit <sha>`, or per "Stacks" in `sks-land`
+  `references/landing-gates.md`. `--admin` never satisfies a code-owner
+  review. Queue, gates and identities: `sks-land`.
+
+## Changing a tool or a service
+
+- Keep a tool's default unless something justifies the difference, and say
+  what in the commit. Delete a setting that repeats a default.
+- Prefer the official operator, image, chart or dashboard, even when another
+  one does more.
+- A migration changes how a thing runs, not what it is: hostnames, exposed
+  names and accounts stay.
+- Prove a refactor by comparing the evaluated or rendered output before and
+  after. "No difference" is the result to report.
+- Agent rules belong in this catalog, not in a repo's `AGENTS.md`, which
+  describes the repo.
+
+## Discussions
+
+Disabled on every repo of `shikanime-labs` and `shikanime-studio` except
+`shikanime-studio/.github`, the only cross-repo and org-level RFC surface.

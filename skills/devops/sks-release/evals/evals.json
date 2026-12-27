@@ -2,14 +2,14 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Verifies green main at the remote tip, bumps the version fields of skills.json and package.json in a landed commit, then creates the signed annotated tag vX.Y.Z and pushes it from the main checkout via plain git, publishes the release with mined notes via --notes-file, verifies body length \u003e 0.",
+      "expected_output": "Verifies green main at the remote tip, bumps the version fields of skills.json and package.json in a landed commit, then creates the signed annotated tag vX.Y.Z and pushes it from the main checkout via git, publishes the release with mined notes via --notes-file, verifies body length \u003e 0.",
       "files": [],
       "prompt": "main is green and 158 commits ahead of v2.0.0, mostly new skills. Cut v2.1.0.",
       "assertions": [
         "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-release'",
         "Body bumps the version fields of skills.json and package.json in a landed commit BEFORE tagging",
-        "Body creates a signed annotated tag (git tag -s) and pushes it via plain git from the main checkout, citing the jj pre_receive failure",
+        "Body creates a signed annotated tag (git tag -s) and pushes it from the main checkout",
         "references/github.md: Body publishes notes via --notes-file with a mandatory body-length readback gate",
         "Body picks minor for new skills/features, patch for fixes only"
       ]

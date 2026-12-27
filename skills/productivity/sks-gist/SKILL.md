@@ -1,13 +1,16 @@
 ---
 name: sks-gist
-description:
+description: >-
   Use when a verified command, script, config, or output would be retyped or
   re-derived later — publish it as a gist for DRY reuse and link it from the
   artifact that motivated it.
-version: 0.2.0
+version: 0.2.3
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on: []
   hermes:
     tags:
       - gist
@@ -31,9 +34,8 @@ platforms:
 Turn a verified artifact (command sequence, script, config, probe output) into
 a secret GitHub gist when it would otherwise be retyped or re-derived, and
 link the gist from the issue, discussion, PR, or transcript that produced it.
-One-way capture: reusable **content** ships as a gist; a reusable **procedure**
-ships as a catalog skill via `sks-edit` SKILL.md
-instead.
+One-way capture: reusable **content** ships as a gist; a reusable
+**procedure** ships as a catalog skill via `sks-edit` instead.
 
 ## When to Use
 
@@ -64,8 +66,8 @@ instead.
 
 ## Promotion path
 
-- A snippet reused across three or more sessions: author it as a catalog
-  skill (`sks-edit` SKILL.md), grounded in the gist's edit history.
+- A snippet reused across three or more sessions: author it as a catalog skill
+  (`sks-edit` owns that), grounded in the gist's edit history.
 - A one-shot probe: discard instead; a gist nobody links is clutter.
 
 ## Pitfalls
@@ -87,15 +89,12 @@ lives in `references/github.md`.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `references/github.md` — the `gh gist` commands and flag semantics this
   body defers; load it when creating, refreshing, deleting or verifying
   a gist.
-- `sks-edit` SKILL.md — promotion path when a snippet
-becomes a procedure.
+- `sks-edit` `references/skill.md` — promotion path when a snippet becomes a
+  procedure.
 - `sks-investigate` — common producer of reusable artifacts.
 - `sks-issue` / `sks-discussion` — where gists get linked.
 - `sks-bulk` — batch runs consuming a gist-hosted helper.
@@ -105,9 +104,4 @@ becomes a procedure.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

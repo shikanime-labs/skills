@@ -27,7 +27,7 @@ attribution labels — so every series is judged against its own leg. Dedup on l
 or ghost job identity; findings print to stdout (cron delivers) and a manual run
 files one comment per new identity on shikanime-labs/manifests#3678. State
 snapshot at `remote-write-attribution-sweep-state.json` under the state dir
-(`HERMES_TRIAGE_STATE_DIR` or `~/.hermes/triage-state`) carries the filed
+(`HERMES_TRIAGE_STATE_DIR` or `$HERMES_HOME/triage-state`) carries the filed
 identities and the last per-leg verdicts.
 
 Completion check: every enumerated leg carries a recorded verdict — `sweep: N
@@ -111,7 +111,7 @@ filing, and the synthetic-reproduction eval.
   probe series absent (expecting `leg: probe verdict: silent`), after deleting
   the probe pod. Do not assert a windowed clear live.
 - Synthetic-reproduction eval (vehicle A, manifests#3678 option 1):
-  run the staged fixture eval per `sks-review`
+  run the staged fixture eval per `sks-edit`
   `references/toolchain.md`; it spawns a `pz-probe-*` pod
   in `kube-system` (`rancher/hardened-flannel:v0.28.9-build20260819`), pushes
   the probe metric without a cluster label through the ingest route, asserts the

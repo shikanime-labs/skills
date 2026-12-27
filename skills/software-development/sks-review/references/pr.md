@@ -6,8 +6,9 @@ coherence, and security checks below, and post one head-pinned
 review. Surface topics run alongside this pass when the diff
 matches their surface: `references/nixpkgs.md` (upstream
 nixpkgs), `references/nixos-modules.md` (module repos),
-`references/skills.md` (catalog skill diffs, step 1d). Reports
-only — never auto-commit/merge/fix. Uses `jj`, `gh`, and standard
+`references/skills.md` (catalog skill diffs, step 1d),
+`references/accessibility.md` (UI diffs with rendered markup). Reports
+only — never auto-commit/merge/fix. Uses `git`, `gh`, and standard
 Hermes tools.
 
 Unattended org-repo PR review (webhook from automata): fetch per
@@ -27,7 +28,7 @@ give no verdict; an empty commit inside a real diff posts as a warning
 finding. Recipe: `references/commands.md`, empty-change gate.
 >15k chars → split by file.
 Command cheat-sheet: `references/commands.md`. Review the diff that would
-merge, not the branch tip: `main@origin..@` locally; a PR's merge-base diff
+merge, not the branch tip: `origin/main..HEAD` locally; a PR's merge-base diff
 against `main`. Unattended PR fetch, big-PR fallbacks, and the
 merge-base sanity check against `gh pr view --json additions,deletions`:
 `references/unattended-pr-fetch.md`. PRs that split, merge, or relocate
@@ -95,6 +96,11 @@ match = `blocking`. Covers hard-coded secrets, shell/SQL injection,
 trust-boundary checks for the repo's stack (org-stack specifics:
 `references/conventions.md`).
 
+When the diff touches authentication, user input, file uploads,
+secrets, payments, or adds an API endpoint, also run the semantic
+checklist in `references/security-checklist.md` — the scan catches the
+known shapes, the checklist catches the missing defenses.
+
 **3b — NixOS-module repos.** For knix/machines/manifests-class PRs
 load `references/nixos-modules.md` and run its checks alongside this
 pass.
@@ -108,6 +114,15 @@ finding.
 
 **5 — Line-by-line.** Correctness (edge/error paths), maintainability
 (naming/DRY/no premature abstraction), conventions.
+
+A diff that fixes a reported bug, or adds a field, branch, or path to
+a shape that exists on more than one path (sandbox vs production, stub
+vs real, feature-flag branches), must carry a regression test at the
+failure shape — the pattern checklist and the bug-fix evidence bar are
+in `references/regression-patterns.md`; load it on those diffs. On a
+file with a measured low structural-health score, the minimal diff is
+the bar: a drive-by refactor is a finding, not a virtue.
+
 When new code matches an id from one subsystem against a
 collection from another, verify the id's declared domain at
 its SOURCE before trusting the match: `references/producer-domain.md`
@@ -195,14 +210,14 @@ request routed to a surface slice verifies per that slice.
 ## PR Conformance Ledger
 
 The step 1e ledger of `SKILL.md`. Load before the verdict on every
-PR review. `sks-pr` owns the conventions
-(`references/pr-conventions.md` there); this file is the review
+PR review. The conventions are in
+`sks-edit` `references/pr-conventions.md`; this file is the review
 checklist over them.
 
 A code-clean
 diff on a non-conforming PR is not an approvable review — check the PR
-itself against the conventions, not only the diff. Run the ledger owned
-by `sks-pr` (`references/pr-conventions.md` there) live at the current
+itself against the conventions, not only the diff. Run them as a
+ledger live at the current
 head: title parity with the head commit subject under the repo's own
 class rules; body headings verbatim from the probed repo-then-org
 template; base `main` or the declared stack parent; draft state; triage

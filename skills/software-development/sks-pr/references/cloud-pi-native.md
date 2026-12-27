@@ -2,10 +2,9 @@
 
 Load when opening a PR in a cloud-pi-native org repo — these override the
 shikanime org defaults (plain-English title, Why/What/References body) while
-the generic procedure in SKILL.md still applies.
-
-Open with the bare `--head <branch>`: the `<org>:` prefix is a fork
-cross-reference and belongs only on a branch that lives in a fork.
+the generic procedure in SKILL.md still applies. Common org rules (repo,
+bare `--head`, reviewers, linkage, quality gate): `sks-harness` →
+`references/cloud-pi-native.md`.
 
 - Repos: `cloud-pi-native/*`; strictest is `cloud-pi-native/console`; doc
   repos `documentation` / `documentation-interne-socle` require `doc:`-prefixed
@@ -50,18 +49,12 @@ cross-reference and belongs only on a branch that lives in a fork.
   frequently mis-linked — verify the linked issue actually describes the
   change; if not, the rationale is unrecorded; say so.
 
-- No reviewer requested at submission: CODEOWNERS assigns when present;
-  `sks-triage` requests one only when a PR carries none.
-
 - console only:
   - Landing: the `main` merge-queue ruleset is the only lane
-    (`gh pr merge --auto --rebase`; squash rejected — mechanics in
-    `sks-land/references/cloud-pi-native.md`). Fallback when
+    (`gh pr merge --auto --rebase`; squash rejected — mechanics are
+    `sks-land`'s). Fallback when
     `mergeStateStatus` = `BLOCKED` with green checks: `gh workflow run
     243523481 --repo cloud-pi-native/console -f PR_NUMBER=<N>`.
-  - Husky `pre-push` runs `vitest` — unit tests must pass before
-    `jj git push`.
-  - Quality Gate: SonarQube Code Analysis (0 new issues) via `gh pr checks`.
 
 - Commits are conventional **only if the repo enforces it**
   (commitlint + Husky `commit-msg`); else follow the repo's established

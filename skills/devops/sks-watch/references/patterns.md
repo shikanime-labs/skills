@@ -8,14 +8,14 @@ acts on it. Procedures are never restated here.
 
 Pull request to merged, then the landing discharge: tick the issue
 ledger from live probes, close with evidence, flip the board card,
-retire the unit workspace. Flags: `--pr N --until MERGED`. Runner:
+retire the unit worktree. Flags: `--pr N --until MERGED`. Runner:
 `sks-land`.
 
 ## Checks watch
 
 A check run to a conclusion before arming auto-merge or flipping a PR
 ready. Flags: `--run ID`. Terminal failure routes to `sks-converge`
-for reconciliation; terminal success routes to `sks-pr-ready`.
+for reconciliation; terminal success routes to `sks-pr`.
 
 ## Queue watch
 

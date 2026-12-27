@@ -141,7 +141,7 @@ resolver flakes per-call). The flake is per-host and intermittent:
 `github.com` may resolve while `api.github.com` fails 10/10 tries; sudo
 is unavailable (no new privileges) so /etc/resolv.conf cannot be touched.
 
-**A flaky run has a ready-made retry wrapper**: `bash
+**A flaky run has a ready-made retry wrapper**: `python
 <skill-dir>/scripts/ghretry.py OUTFILE gh-args...` — see the SKILL.md
 script list. Wrap each write and its read-back in a small retry loop
 (3–5 attempts, ~10s sleeps, retry only while the output matches the

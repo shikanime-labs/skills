@@ -16,16 +16,15 @@ def answers(pull=None):
     out = [
         says("shikanime\n"),
         says("abc\n"),
-        says("abc"),
+        says("abc\n"),
         OK,
         says("yorha-operator\n"),
-        OK,
         OK,
         OK,
         says("abc\n"),
     ]
     if pull:
-        out.insert(7, says(pull + "\n"))
+        out.insert(6, says(pull + "\n"))
     return out
 
 
@@ -39,11 +38,11 @@ def test_pushes_and_opens_the_pull_request_as_the_named_account(
     assert load_script(SCRIPT).main(ARGS + extra) == 0
     switches = [cmd[-1] for cmd in gh.calls if cmd[:3] == ["gh", "auth", "switch"]]
     assert switches == ["yorha-operator", "shikanime"]
-    assert gh.calls[6] == ["jj", "git", "push", "-b", "b"]
-    created = gh.calls[7]
+    assert gh.calls[5] == ["git", "push", "-u", "origin", "b"]
+    created = gh.calls[6]
     assert created[:3] == ["gh", "pr", "create"]
-    assert gh.calls[8][-1] == "shikanime"
-    assert gh.calls[9] == [
+    assert gh.calls[7][-1] == "shikanime"
+    assert gh.calls[8] == [
         "gh",
         "api",
         "repos/o/r/git/ref/heads/b",
@@ -58,7 +57,7 @@ def test_restores_the_starting_identity_without_a_push_failure(gh, load_script, 
     gh.results = answers()
     assert load_script(SCRIPT).main(ARGS) == 0
     assert "pull:" not in capsys.readouterr().out
-    assert gh.calls[7] == [
+    assert gh.calls[6] == [
         "gh",
         "auth",
         "switch",
@@ -71,10 +70,10 @@ def test_restores_the_starting_identity_without_a_push_failure(gh, load_script, 
 
 def test_stops_when_the_remote_head_is_not_the_local_commit(gh, load_script, capsys):
     gh.results = answers()
-    gh.results[8] = says("zzz\n")
+    gh.results[7] = says("zzz\n")
     assert load_script(SCRIPT).main(ARGS) == 1
     assert "remote head zzz is not the local commit abc" in capsys.readouterr().out
-    assert gh.calls[7][-1] == "shikanime"
+    assert gh.calls[6][-1] == "shikanime"
 
 
 def test_stops_before_the_push_when_more_than_one_commit_is_above_the_base(
@@ -88,9 +87,9 @@ def test_stops_before_the_push_when_more_than_one_commit_is_above_the_base(
 
 def test_a_failed_push_still_restores_the_starting_identity(gh, load_script, capsys):
     gh.results = answers()
-    gh.results[6] = subprocess.CompletedProcess(
+    gh.results[5] = subprocess.CompletedProcess(
         [], 1, stdout="", stderr="non-fast-forward"
     )
     assert load_script(SCRIPT).main(ARGS) == 1
-    assert gh.calls[7][-1] == "shikanime"
+    assert gh.calls[6][-1] == "shikanime"
     assert "non-fast-forward" in capsys.readouterr().out

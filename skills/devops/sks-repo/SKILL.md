@@ -1,12 +1,16 @@
 ---
 name: sks-repo
-description:
-  "Use when creating a new org repo: apply the 5-ruleset protection template,
-  bootstrap the devlib devenv scaffold, and tag v0.1.0."
-version: 0.2.0
+description: >-
+  Use when creating a new org repo: apply the 5-ruleset protection template,
+  bootstrap the devlib devenv scaffold, and tag v0.1.0.
+version: 0.2.4
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: direct
+    depends_on:
+      - sks-project
   hermes:
     tags:
       - repo-bootstrap
@@ -15,6 +19,7 @@ metadata:
     related_skills:
       - sks-dev
       - sks-harness
+      - sks-project
 platforms:
   - linux
   - macos
@@ -22,9 +27,8 @@ platforms:
 
 # Repo Bootstrap
 
-For org-specific conventions (template repo, scaffold donors, commit
-trailer values), read `references/shikanime.md` when operating in a
-shikanime org.
+For org-specific conventions (template repo, scaffold donors), read
+`references/shikanime.md` when operating in a shikanime org.
 
 Create a new org repo end to end: GitHub repo with the standard 5-ruleset
 protection template, devlib-based devenv scaffold, generated CI, and an
@@ -49,7 +53,7 @@ loop: that work goes through `sks-dev` instead of running a bootstrap.
   repo-level admin permission must read true PER REPO (ruleset
   create/delete and ref writes need it); an admin on other repos of the
   same org can still read admin=false here.
-- jj signing configured (`jj config get signing.backend` → `ssh`); the Main
+- git signing configured (`git config --get gpg.format` → `ssh`); the Main
   protections ruleset enforces signed commits.
 - The repo may already exist (possibly empty): a size read of `0` means
   empty (the read: `references/github.md`).
@@ -59,9 +63,7 @@ loop: that work goes through `sks-dev` instead of running a bootstrap.
 Track the bootstrap in the execution ledger: one entry per procedure step,
 marked complete only when the step's gate has passed and its readback is in hand
 (rulesets byte-compared, PR merged, tag pushed), and marked skipped with a
-reason when a step does not apply — the ledger is the execution record; status
-prose only reports outcomes. Read `sks-task` for the ledger toolset of the
-harness in use.
+reason when a step does not apply (`sks-task`).
 
 1. Apply the 5-ruleset template. The canonical payloads live on any
    already-protected repo in the org
@@ -134,14 +136,12 @@ harness in use.
 4. Stage the scaffold, then activate direnv and generate. Track all
    scaffold files BEFORE `direnv allow` — direnv evaluates the flake on
    activation and nix evaluates the git tree, so an untracked `flake.nix` is
-   invisible (error: "not tracked by Git"). In a jj colocated repo
-   `jj file track <paths>` is the staging equivalent; in a plain git clone use
+   invisible (error: "not tracked by Git"). Stage the files with
    `git add`. The user directive: use direnv like other repos, not bare
    `nix develop`:
 
    ```bash
-   # or in a plain git clone: git add -A
-   jj file track flake.nix .envrc SECURITY.md CODE_OF_CONDUCT.md
+   git add flake.nix .envrc SECURITY.md CODE_OF_CONDUCT.md
    direnv allow
    eval "$(direnv export bash 2>/dev/null)"
    devenv tasks run devlib:license:install
@@ -162,7 +162,7 @@ harness in use.
 
 5. Land via PR (never direct to main). Branch `feat/<slug>` (branch-naming
    ruleset), commit with the Automata co-author trailer + `Signed-off-by`
-   (value per `references/shikanime.md`), push, open the PR from the
+   (value per `sks-harness` `references/shikanime.md`), push, open the PR from the
    pushed branch (the create command: `references/github.md`). Track
    files only AFTER `.gitignore` exists — the
    devenv run drops `.direnv/` and `.devenv/` caches plus a
@@ -181,8 +181,7 @@ harness in use.
    card to `Done` (`sks-project`) — the new repo's issues and PRs board
    on Shikanime Studio from here on.
 
-7. Tag. On merged main, push a signed annotated tag via git — jj tag
-   pushes get declined by the rules (pre_receive violations):
+7. Tag. On merged main, push a signed annotated tag:
 
    ```bash
    git fetch origin main
@@ -270,11 +269,8 @@ Read every condition back before reporting; the commands live in
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
-- `sks-dev` — the loop this bootstrap feeds into (workspace, commit,
+- `sks-harness` — environment and harness facts, tool choice; read it first.
+- `sks-dev` — the loop this bootstrap feeds into (worktree, commit,
   PR, land).
 - Generated workflows land as rendered YAML; behavior changes go to the
   devlib generator, not the repo.

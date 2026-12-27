@@ -1,13 +1,18 @@
 ---
 name: sks-investigate
-description:
+description: >-
   Use when investigating a bug, test failure, build break, or unexpected
-  behavior — find root cause, form a hypothesis, and propose a solution,
-  never apply the fix itself.
-version: 0.3.1
+  behavior — find root cause, form a hypothesis, and propose a solution, never
+  apply the fix itself.
+version: 0.3.4
 author: Automata
 license: Apache-2.0
 metadata:
+  catalog:
+    role: both
+    depends_on:
+      - sks-doc
+      - sks-task
   hermes:
     tags:
       - debugging
@@ -43,10 +48,9 @@ critical method, and flags where each step is commonly misapplied.
 
 ## Plan lookup
 
-Before investigating an item, read the `sks-plan` that produced it and
-use its unit table and dates. The plan owns Start date and Target date;
-never replace them with a guess. If no plan exists, say so and route the
-item back to `sks-plan` before proceeding.
+Before investigating an item, follow `sks-task` `references/plan-lookup.md`:
+read the plan record on the item, keep its dates, and route an unplanned item
+back to `sks-plan`.
 
 ## When to Use
 
@@ -95,9 +99,9 @@ cannot declare a root cause before you have reproduced the failure on demand.
 
 Two distinct moves; pick by what you suspect:
 
-- **History bisection** when a previously-working thing broke: `jj bisect` /
-  `git bisect` to pin the introducing change; `jj log -p -S <symbol>` to watch a
-  symbol evolve. Most "regressions" are dependency or config, not code — bisect
+- **History bisection** when a previously-working thing broke: `git bisect` to
+  pin the introducing change; `git log -p -S <symbol>` to watch a symbol
+  evolve. Most "regressions" are dependency or config, not code — bisect
   the lockfile and the flag, not just the source.
 - **Boundary logging** in multi-component systems (API → service → DB): add one
   log line per boundary to learn _where_ it breaks, then investigate only that
@@ -184,6 +188,16 @@ as the parallel-implementation skills, applied to a trace instead of parallel
 work. Stop fanning out the moment one component is implicated — then switch to
 single-threaded hypothesis testing inside it.
 
+## State-interaction audit
+
+A touchpoint whose every function works individually can still do nothing: a
+later call silently resets an earlier one's state, and every per-function
+check passes. When systematic checks find no bug but users report a broken
+control, or a refactor touched shared state, re-reading the code will not
+find it — trace the full state-change sequence instead. Read
+`references/state-interaction-audit.md` when auditing a user-facing
+touchpoint end to end.
+
 ## Known cycles (reuse before re-deriving)
 
 Recurring patterns from past investigations — recognize the signature, then
@@ -207,6 +221,15 @@ from documented knowledge, not a cold read.
 - **E2E race selectors.** A row click before data arrives hits a placeholder,
   then "element not found" on the detail heading. Wait for a stable data row and
   visibility before clicking; keep the fix scoped to the shared root cause.
+- **Agent-run failure — capture before retry.** When the failing thing is the
+  agent run itself — looping on the same tool, drifting off task, burning
+  tokens with no progress: record the goal, the last successful step, the
+  last failed command, the repeated pattern, and the environment
+  assumptions (cwd, branch, service state) before any retry; classify
+  deterministic vs transient and logic / state / environment / policy; take
+  the smallest reversible action that tests the diagnosis; close with the
+  pattern, the root cause, the recovery action, and the evidence — never
+  "I fixed it" alone.
 
 Route each phase decision through the compact tree in
 `references/investigation-decision.md` before improvising.
@@ -234,17 +257,14 @@ echo "investigation complete: root cause + hypothesis + proposed fix" \
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-doc` — the per-repo canonical docs read first in phase 1 and updated
   with new known cycles, with the wiki index linking to them.
 - `sks-review` — the review gate enforces the same root-cause discipline on
   incoming PRs.
 - `sks-task` — the isolation pattern, for parallel implementation rather than
   parallel debugging.
-- `sks-delegate` — canonical single-workspace isolation recipe before a fix.
+- `sks-delegate` — canonical single-worktree isolation recipe before a fix.
 - `sks-gist` — publish a verified probe script or recovery sequence for reuse
   instead of letting it die in the transcript.
 - `sks-tldr` — the end-of-loop block the finding and proposal fill.
@@ -255,9 +275,4 @@ echo "investigation complete: root cause + hypothesis + proposed fix" \
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

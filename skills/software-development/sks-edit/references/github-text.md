@@ -132,14 +132,14 @@ add headings it lacks. Typed issue forms (`.yml` files under `ISSUE_TEMPLATE/`)
 render each field's label as a heading — fill them; cross-check the form's
 `labels:` against `gh label list` before passing a label; `blank_issues_enabled:
 false` forbids bypassing the form. No template at any location →
-`references/github-text.md` in this directory.
+"Fallback Body Shapes" below.
 
 Machines-class repos ship no PR/issue template at repo, org, or docs level.
-Probe once per repo to confirm, then build bodies from `references/github-
-text/fallback-pr-body.md`: copy it, fill every field, and keep its baked rules —
-real pasted gate output, one `Related:` line, one co-author trailer. Do not re-
-derive an ad-hoc body shape each time; that template is the fleet's answer to
-the empty probe.
+Probe once per repo to confirm, then build bodies from "Fallback PR Body
+(Machines-Class Repos)": copy it, fill every field, and keep its baked rules —
+real pasted gate output, one `Related:` line, one co-author trailer. Do not
+re-derive an ad-hoc body shape each time; that template is the fleet's answer
+to the empty probe.
 
 ## Comment etiquette (issues and PRs)
 
@@ -172,14 +172,15 @@ wins over the earlier claim.
 ## Org envelope
 
 - Language per the org's convention; org-specific language rules live in
-  `references/github-text.md`. - Agent-assisted commits and squash
-  merges carry exactly ONE Automata co-author trailer,
-  `Co-authored-by: Automata <automata@shikanime.studio>` — the agent's
-  cross-org identity; never a self `Co-authored-by:`, never a duplicate
-  `Signed-off-by:`. - `Signed-off-by: <user>`
-  only where a hook/ruleset requires DCO — detect per repo; hooks always win. -
-  Repo-enforced overrides (gitlint, commitlint, PR templates) beat every default
-  above. Detect first:
+  "Language".
+- Agent-assisted commits and squash merges carry exactly ONE Automata
+  co-author trailer, `Co-authored-by: Automata <automata@shikanime.studio>` —
+  the agent's cross-org identity; never a self `Co-authored-by:`, never a
+  duplicate `Signed-off-by:`.
+- `Signed-off-by: <user>` only where a hook/ruleset requires DCO — detect per
+  repo; hooks always win.
+- Repo-enforced overrides (gitlint, commitlint, PR templates) beat every
+  default above. Detect first:
 
 ```bash
 ls .gitlint .commitlintrc* commitlint.config.* 2>/dev/null
@@ -200,13 +201,13 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
 - `gh pr merge` message flags are `-t <subject>` / `-b <body>`; `-m` is the
   `--merge` strategy boolean. Two `-m "text"` flags fail with "accepts at
   most 1 arg(s)". Pass the squash-merge message as ONE clean block (subject
-  via `-t`, body + trailers via `-b`) or jj `*` bullets and `---------`
+  via `-t`, body + trailers via `-b`) or `*` bullets and `---------`
   separators leak into the landed commit; an empty `-b` body fails repo
   AGENTS enforcement post-landing.
 - A CODEOWNERS-gated merge needs an approval pinned to the exact head SHA,
   and any force-push voids the old approval — say so and ask for a
-  re-approval instead of retrying the merge. Resolve the SHA and merge per
-  `sks-pr/references/landing-protections.md`.
+  re-approval instead of retrying the merge. The merge itself is
+  `sks-land`'s.
 - Mention pings fire on edit too — escaping `@` after posting is too late
   for the notification, only for the rendered text.
 - Auto-generated blocks (CodeRabbit release notes) appended to a body are
@@ -219,7 +220,7 @@ Re-read the stored body/message after every write:
 ```bash
 gh issue view <N> --repo <org>/<repo> --json body -q .body
 gh pr view <N> --repo <org>/<repo> --json body -q .body
-jj log -r @ --no-graph -T description
+git log -1 --format=%B
 ```
 
 Confirm: no hard wraps, standalone refs use `#N` (cross-repo full URL),
@@ -248,10 +249,6 @@ prose style inside the report sections lives here, not there.
   trailer: `Co-authored-by: Automata <automata@shikanime.studio>`.
 - DCO: gitlint CC1 enforces `Signed-off-by` on the `manifests` and `skills`
   repos; hooks always win over the defaults.
-- Working doctrine: long-term solutions over short-term fixes — fix the root
-  cause, never land a tactical patch that accrues debt. No hard SLA
-  constraints: correctness and durability outrank turnaround time; take the
-  time to do it properly.
 
 ## Fallback Body Shapes (no Template Found)
 
@@ -282,8 +279,8 @@ nothing runs (docs, comments).>
 Related: <commits/specs/changelogs proving the solution>
 ````
 
-The issue link is Development metadata (`addCloseIssueReferences`,
-`sks-triage/references/pr-scope.md`), never a body line.
+The issue link is Development metadata (`addCloseIssueReferences`, which
+`sks-pr` runs after opening), never a body line.
 
 ## Issue body
 
