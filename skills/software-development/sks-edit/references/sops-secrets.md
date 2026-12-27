@@ -126,9 +126,10 @@ transcript keep it: use `--value-stdin` or `--value-file`.
 The new value travels inside a JSON document, so quote a scalar as a JSON
 string (`'"value"'`). Prove the edit stayed scoped instead of trusting it:
 decrypt both copies and diff the plaintext in memory, printing only the names
-of the keys that differ, and confirm every other `ENC[...]` value plus the age recipient list are
-byte-identical between the two files. A diff of the raw ciphertext proves
-nothing — the `lastmodified` stamp and the file-level MAC always change.
+of the keys that differ, and confirm every other `ENC[...]` value plus the age
+recipient list are byte-identical between the two files. A diff of the raw
+ciphertext proves nothing — the `lastmodified` stamp and the file-level MAC
+always change.
 
 Prove the decrypt check is real before relying on it: copy the file, swap
 one character inside a `MAC` value, and confirm the copy fails to decrypt.
