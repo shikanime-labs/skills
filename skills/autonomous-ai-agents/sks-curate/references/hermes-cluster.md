@@ -36,7 +36,8 @@ go stale. For such an instance:
 4. Send the task with `a2a_call`, one call per peer, and keep the context id
    each reply carries. Don't use `a2a_orchestrate`: it reaches every peer at
    once, and a slow one leaves no context id to ask again. Peers often share a
-   model server, so start with waves of two.
+   model server, so keep two resyncs running at most: "started" is not the
+   end, and the next peer waits until one of the two has reported its result.
 
 ```text
 Resync your own Hermes home to shikanime-labs/skills at <sha>.
@@ -44,11 +45,13 @@ Follow sks-curate references/whole-catalog.md, step 5 only, for the main
 agent, every installed profile and the plugins. If the main agent's skills
 come from a read-only folder, leave them and don't copy them. Don't ship
 anything, don't contact other agents, don't restart your gateway and don't
-edit the main config.yaml. Start the work in the background, reply "started"
-now, and answer later questions in this conversation with its state.
-Report when done: revision, skills changed, profiles updated, plugins missing,
-skills folder read-only (yes or no, and its version), local edits you kept,
-restart needed (yes or no), errors.
+edit the main config.yaml. Note your current revision first. Start the work in
+the background, reply "started" now, and answer later questions in this
+conversation with its state.
+Report when done: revision before and after, skills changed, profiles updated
+(hermes profile info for each), plugins missing, skills folder read-only (yes
+or no, and its version), local edits you kept, restart needed (yes or no),
+errors.
 ```
 
 A call gives up after 120 seconds and the peer's reply window is 300 seconds,
@@ -61,7 +64,8 @@ context before sending the task again.
 
 - A peer's "done" is a claim. Ask it for the revision of the clone or export it
   resynced from and for the checksum of one updated `SKILL.md`, and compare
-  both with the landed revision.
+  both with the landed revision. Read the per-profile evidence too before
+  marking a peer `current`: a profile can hold a stale copy of its own.
 - A peer whose copy of this skill predates this file still knows step 5. A
   peer without `sks-curate` needs one manual resync
   (`hermes-resync.md`, Manual copy) before it can take the task.
