@@ -23,6 +23,21 @@ go stale. For such an instance:
 - The dispatched resync then covers its profiles and plugins only, and reports
   the version the folder holds.
 
+## First copy
+
+An instance has no catalog of its own when it's new, or when it is leaving a
+read-only folder. Give it one with `hermes-resync.md` (tap, then Manual copy
+for what the scan blocks), all catalog skills included, and pin the commit:
+
+- Put "This is the first copy: install the whole catalog into your own skills
+  folder, also where a read-only folder has the same skills." into the task
+  below, in place of its sentence about read-only folders.
+- Hermes prefers a skill in its own folder over the same one in
+  `skills.external_dirs`. So make and verify the copy first, and only then
+  remove the read-only folder from the host's settings. No instance is
+  without skills in between.
+- A host that isn't an A2A peer, such as a workstation, makes its own copy.
+
 ## Dispatch
 
 1. Resync and verify the local agent first. A resync that fails here would
