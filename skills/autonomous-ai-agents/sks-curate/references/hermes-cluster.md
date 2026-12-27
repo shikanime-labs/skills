@@ -10,6 +10,19 @@ A peer that receives the task below resyncs its own home and stops there.
 Only the agent the user asked dispatches, or the peers would resync each
 other in a loop.
 
+## Read-only catalogs
+
+Some instances load the catalog from a read-only folder named in
+`skills.external_dirs`, such as a Nix store path. The agent can't update that
+folder, and a copy in its own skills folder would hide the packaged one and
+go stale. For such an instance:
+
+- Update the version the folder is built from: for Nix, the `skills` input in
+  the repository that builds the host, shipped with `sks-dev`. The deployment
+  brings it to every host, so ship it once, before the dispatch.
+- The dispatched resync then covers its profiles and plugins only, and reports
+  the version the folder holds.
+
 ## Dispatch
 
 1. Resync and verify the local agent first. A resync that fails here would
@@ -28,12 +41,14 @@ other in a loop.
 ```text
 Resync your own Hermes home to shikanime-labs/skills at <sha>.
 Follow sks-curate references/whole-catalog.md, step 5 only, for the main
-agent, every installed profile and the plugins. Don't ship anything, don't
-contact other agents, don't restart your gateway and don't edit the main
-config.yaml. Start the work in the background, reply "started" now, and answer
+agent, every installed profile and the plugins. If the main agent's skills
+come from a read-only folder, leave them and don't copy them. Don't ship
+anything, don't contact other agents, don't restart your gateway and don't
+edit the main config.yaml. Start the work in the background, reply "started" now, and answer
 later questions in this conversation with its state.
 Report when done: revision, skills changed, profiles updated, plugins missing,
-local edits you kept, restart needed (yes or no), errors.
+skills folder read-only (yes or no, and its version), local edits you kept,
+restart needed (yes or no), errors.
 ```
 
 A call gives up after 120 seconds and the peer's reply window is 300 seconds,
