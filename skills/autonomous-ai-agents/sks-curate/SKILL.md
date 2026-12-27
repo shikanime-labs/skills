@@ -2,7 +2,7 @@
 name: sks-curate
 description: >-
   Use when updating, improving or compressing a skill or profile, or running the whole-catalog pass: rework the body, refresh evals, ship one PR, resync local Hermes agents.
-version: 0.6.0
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -15,6 +15,7 @@ metadata:
       - sks-land
       - sks-project
       - sks-review
+      - sks-swarm
   hermes:
     tags:
       - skill-maintenance
@@ -32,6 +33,7 @@ metadata:
       - sks-delegate
       - sks-land
       - sks-pr
+      - sks-swarm
 platforms:
   - linux
   - macos
@@ -54,7 +56,9 @@ job is to make that procedure sharper and cheaper to load.
   whose agent has no profiles yet: read `references/whole-catalog.md` and run
   that pass. It audits and curates every skill, ships one PR (`sks-dev`,
   isolated by `sks-delegate`, landed by `sks-land`), then resyncs the local
-  agents.
+  agents and, through `sks-swarm`, every A2A peer.
+- "Update every instance / every agent in the cluster" with nothing to ship:
+  run step 5 of that pass alone, against the landed `main`.
 - "Improve / tighten / compress <skill>."
 - "Make <skill> more token-efficient."
 - "Update <skill> after the workflow it describes changed."

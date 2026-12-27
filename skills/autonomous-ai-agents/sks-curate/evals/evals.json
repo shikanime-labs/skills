@@ -144,6 +144,20 @@
         "references/hermes-resync.md: Pitfalls: 'Profiles do not follow another session's landing' — a merged PR updates nothing under the profile homes, so resync from a pristine export after every landing",
         "references/hermes-resync.md: Pitfalls: 'A profile-parity check aborts unless the exported file count' 'equals' 'the expected count' — 'git archive' that matched no pathspecs leaves the export empty and every comparison read identical"
       ]
+    },
+    {
+      "id": 10,
+      "expected_output": "Resyncs the local agent first, then dispatches the same resync to every A2A peer with sks-swarm in small waves, verifies each peer's revision instead of trusting its reply, and reports one row per peer, unreachable ones included. Restarts no gateway without the user.",
+      "files": [],
+      "prompt": "Update the skills on every Hermes instance in the cluster.",
+      "assertions": [
+        "references/whole-catalog.md: Body: dispatch the resync to each peer with `sks-swarm`",
+        "references/hermes-cluster.md: Body: 'Resync and verify the local agent first'",
+        "references/hermes-cluster.md: Body: 'Only the agent the user asked dispatches'",
+        "references/hermes-cluster.md: Body: 'A timeout is not a failure'",
+        "references/hermes-cluster.md: Body: a peer can't restart its own gateway, so the user 'decides when'",
+        "references/hermes-cluster.md: Body: 'Report one row per peer'"
+      ]
     }
   ],
   "skill_name": "sks-curate"
