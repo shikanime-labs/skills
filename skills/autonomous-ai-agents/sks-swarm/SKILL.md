@@ -4,7 +4,7 @@ description: >-
   Use when distributing a task across a cluster of agents over A2A — route by
   capability need, machine resource, and runner pressure, optionally in a
   disposable sks-adversarial sandbox.
-version: 0.3.3
+version: 0.3.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -81,9 +81,7 @@ plan record on the item, keep its dates, and route an unplanned item back to
 
 Track the wave in the execution ledger: one entry per unit in the swarm, marked
 complete only when the unit's gate has re-run in the parent and its board card
-is reconciled, and marked skipped when a unit does not apply — the ledger is the
-execution record; status prose only reports outcomes. Read `sks-task` for the
-ledger toolset of the harness in use.
+is reconciled, and marked skipped when a unit does not apply (`sks-task`).
 
 1. Enable A2A on every host that will run a unit. Publish the inbound
    Agent Card and register peers (config keys and enablement command per
@@ -241,10 +239,7 @@ debugging A2A delivery.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-adversarial` — wrap an uncertain swarm in a disposable sandbox.
 - `sks-task` — in-repo parallel streams when no agent cluster is needed.
 - `sks-investigate` — root-cause discipline before executing a swarm.

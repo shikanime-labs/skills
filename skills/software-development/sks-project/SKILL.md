@@ -3,7 +3,7 @@ name: sks-project
 description: >-
   Use when tracking issue/PR advancement on an org board: resolve the board from
   context or provision one, set Status to the real phase, audit drift.
-version: 0.7.3
+version: 0.7.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -307,10 +307,7 @@ Run step 4's read-back: the printed status must equal the intended column.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `references/github.md` — the GitHub board commands (board list, Status
   vocabulary, item read/add/edit/delete, the live merge-state read, GraphQL
   traps); the body names the load condition at each step.
@@ -344,9 +341,4 @@ target.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

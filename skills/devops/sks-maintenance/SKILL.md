@@ -4,7 +4,7 @@ description: >-
   Use when maintaining the org's repos, fleet, and runtimes: renovate and
   language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR → land
   → post-merge validation loop.
-version: 0.3.2
+version: 0.3.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -128,8 +128,7 @@ Track the train in the execution ledger: one entry per upgrade-train phase and
 per host/service validated, marked complete only when the phase's gate has
 passed and the live state has been read back, and marked skipped with a reason
 when a phase does not apply (e.g. lane A's running-state validation on a trivial
-fix) — the ledger is the execution record; status prose only reports outcomes.
-Read `sks-task` for the ledger toolset.
+fix) (`sks-task`).
 
 1. Classify the lane and pick exactly one component. Two versions in one
    PR make a failed validation unattributable.
@@ -343,10 +342,7 @@ section.
 
 - `sks-watch` — bounded watch for landing waits; the script polls, the
   runner discharges.
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `docs/agent-workflow.md` — the standard workflow map this skill plugs
   into.
 - `sks-plan` / `sks-iterate` — the plan plane and the loop that picks

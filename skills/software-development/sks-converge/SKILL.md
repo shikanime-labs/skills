@@ -4,7 +4,7 @@ description: >-
   Use when a branch needs restacking onto moved origin/main, hits merge
   conflicts or has diverged, or a PR's review threads, DoD ledger, and red
   required checks need reconciling before landing.
-version: 0.9.3
+version: 0.9.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -407,10 +407,7 @@ recovers the intended content of any file.
 
 - `sks-watch` — bounded watch for landing waits; the script polls, the
   runner discharges.
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-land` — rewritten branch PRs land there; never force-push shared
   branches.
 - `references/pr-resolve.md` — the GitHub plane (review threads, DoD
@@ -428,9 +425,4 @@ recovers the intended content of any file.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

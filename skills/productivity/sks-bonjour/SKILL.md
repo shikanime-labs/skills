@@ -4,7 +4,7 @@ description: >-
   Use when the operator asks for the morning brief or the day's opening state:
   collect overnight signals, classify, present the decision brief, route
   actions.
-version: 0.4.3
+version: 0.4.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -249,10 +249,7 @@ this section.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `references/github.md` — the GitHub queries this body defers:
   notifications, review requests, board status and the schema pitfalls;
   load it when collecting the brief or verifying its counts.

@@ -4,7 +4,7 @@ description: >-
   Use when the user asks to learn, absorb, or turn a source — a doc URL, a code
   directory, a book, a spec, pasted notes — into a reusable skill: one tight
   body or a knowledge-base layout.
-version: 0.1.2
+version: 0.1.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -54,12 +54,10 @@ Don't use for authoring from an execution the agent ran — that is
 `sks-curate`, which also evolves the agent from experience; gisting a
 verified snippet — that is `sks-gist`.
 
-Track the distillation in the execution ledger: one entry per source
-inventoried and per unit distilled, marked complete only when the unit's
-file is written and read back, and marked skipped with a reason when the
-unit does not apply — the ledger is the execution record; status prose only
-reports outcomes. Read `sks-task` for the ledger toolset of the harness in
-use.
+Track the distillation in the execution ledger: one entry per source inventoried
+and per unit distilled, marked complete only when the unit's file is written and
+read back, and marked skipped with a reason when the unit does not apply
+(`sks-task`).
 
 ## Procedure
 

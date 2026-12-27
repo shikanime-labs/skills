@@ -123,9 +123,7 @@ majority revert overrides favorable self-measurement.
 
 Track the cycle in the execution ledger: one entry per target skill in the pass,
 marked complete only when the cycle's fitness numbers are recorded for it, and
-marked skipped with a reason when a target is dropped — the ledger is the
-execution record; status prose only reports outcomes. Read `sks-task` for the
-ledger toolset of the harness in use.
+marked skipped with a reason when a target is dropped (`sks-task`).
 
 1. Harvest signals — sweep memory, recent sessions, and the results
    recent skill-governed work produced (the retrospective); list each signal

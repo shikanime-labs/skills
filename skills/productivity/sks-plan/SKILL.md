@@ -4,7 +4,7 @@ description: >-
   Use when planning a milestone from a goal or a single unit: converge
   direction, decompose into dependency-ordered units, fill the milestone with
   triaged, boarded issues ready for sks-iterate.
-version: 0.6.2
+version: 0.6.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -348,10 +348,7 @@ hand-off to `sks-iterate`.
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `references/github.md` — the GitHub mechanics this body defers:
   milestone, issue, issue-type and board commands; load it when a step
   names it.
@@ -370,9 +367,4 @@ hand-off to `sks-iterate`.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).

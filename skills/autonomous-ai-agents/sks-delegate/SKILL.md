@@ -4,7 +4,7 @@ description: >-
   Use when isolating one unit of work in a fresh git worktree — the mandatory
   entry to implementation for every unit, so concurrent WIP never folds in and
   branches/pushes stay scoped.
-version: 0.6.3
+version: 0.6.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -97,9 +97,7 @@ an audit trail, or belongs to a different profile.
 
 Track the unit in the execution ledger: one entry per isolation unit, marked
 complete only when the unit's gates have passed and been re-read, and marked
-skipped when a phase does not apply — the ledger is the execution record; status
-prose only reports outcomes. Read `sks-task` for the ledger toolset of the
-harness in use.
+skipped when a phase does not apply (`sks-task`).
 
 0. Durable escalation check. If the unit must survive the current session
    or needs an audit trail, create the board card with the contract in the
@@ -215,10 +213,7 @@ closing it — a child self-report is not proof. Board read primitive:
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-dev` — full loop; this skill is its stack isolation lane.
 - `sks-task` — fan-out; each stream uses this same worktree recipe.
 - `sks-adversarial` — disposable sandbox; composes this skill + `sks-task`.

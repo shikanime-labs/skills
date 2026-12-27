@@ -4,7 +4,7 @@ description: >-
   Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work.
-version: 0.5.2
+version: 0.5.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -326,10 +326,7 @@ for the harness in use carries it).
 
 ## See also
 
-- `sks-harness` — environment and harness facts, tool choice; read it first. The
-  mapping table in its `references/harness.md` names, per surface, the skill
-  that carries the concrete primitives (execution ledger, board, delegation,
-  scheduler, operator surface).
+- `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-project` — the board this loop reads.
 - `sks-plan` — the strategy plane upstream of this loop; an empty board
   with an unconverged backlog routes back there.
@@ -370,9 +367,4 @@ leave through the normal landing path or not at all.
 
 ## Execution ledger
 
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. Read `sks-task` for the ledger toolset of the harness in use.
+Track one entry per work item in the execution ledger (`sks-task`).
