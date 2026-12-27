@@ -27,7 +27,7 @@ memory:
   provider: honcho
 model:
   base_url: https://inference.i.shikanime.studio/v1
-  default: z-ai/glm-latest
+  default: shikanime/pro-auto
   provider: custom:shikanime
 platform_toolsets:
   cli:
