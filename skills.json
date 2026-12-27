@@ -51,7 +51,7 @@
     },
     {
       "name": "sks-curate",
-      "description": "Use when updating, improving or compressing a skill or profile, or running the whole-catalog pass: rework the body, refresh evals, ship one PR, resync local Hermes agents.",
+      "description": "Use when updating, improving or compressing a skill or profile, evolving the agent from experience, or running the whole-catalog pass: refresh evals, ship one PR, resync Hermes agents.",
       "path": "skills/autonomous-ai-agents/sks-curate"
     },
     {
@@ -78,11 +78,6 @@
       "name": "sks-edit",
       "description": "Use when a write-phase change needs authoring conventions: match edited files to a topic in the index and load its reference (TypeScript, Nix, secrets, manifests, prose, GitHub text, skills).",
       "path": "skills/software-development/sks-edit"
-    },
-    {
-      "name": "sks-evolve",
-      "description": "Use when evolving the agent substrate without a hand-named target: mine experience for signals, evolve skills, profiles, memory, conventions, cron, or config, and repeat the fitness loop.",
-      "path": "skills/autonomous-ai-agents/sks-evolve"
     },
     {
       "name": "sks-fastlane",

@@ -1,8 +1,8 @@
 ---
 name: sks-curate
 description: >-
-  Use when updating, improving or compressing a skill or profile, or running the whole-catalog pass: rework the body, refresh evals, ship one PR, resync local Hermes agents.
-version: 0.7.0
+  Use when updating, improving or compressing a skill or profile, evolving the agent from experience, or running the whole-catalog pass: refresh evals, ship one PR, resync Hermes agents.
+version: 0.8.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -12,10 +12,13 @@ metadata:
       - sks-delegate
       - sks-dev
       - sks-edit
+      - sks-issue
       - sks-land
+      - sks-pr
       - sks-project
       - sks-review
       - sks-swarm
+      - sks-task
   hermes:
     tags:
       - skill-maintenance
@@ -23,6 +26,8 @@ metadata:
       - token-efficiency
       - distillation
       - resync
+      - self-evolution
+      - experience-mining
     related_skills:
       - sks-dev
       - sks-edit
@@ -34,6 +39,9 @@ metadata:
       - sks-land
       - sks-pr
       - sks-swarm
+      - sks-issue
+      - sks-task
+      - sks-adversarial
 platforms:
   - linux
   - macos
@@ -59,6 +67,10 @@ job is to make that procedure sharper and cheaper to load.
   agents and, through `sks-swarm`, every A2A peer.
 - "Update every instance / every agent in the cluster" with nothing to ship:
   run step 5 of that pass alone, against the landed `main`.
+- "Evolve yourself", "improve the catalog from what you learned", or friction
+  that keeps coming back with no named target: read `references/evolution.md`
+  and run one cycle, tracked in an issue (`sks-issue`). It also covers memory,
+  conventions, cron and config, and never merges its own PR.
 - "Improve / tighten / compress <skill>."
 - "Make <skill> more token-efficient."
 - "Update <skill> after the workflow it describes changed."

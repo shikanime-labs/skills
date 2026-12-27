@@ -4,7 +4,7 @@ description: >-
   Use when the user asks to learn, absorb, or turn a source — a doc URL, a code
   directory, a book, a spec, pasted notes — into a reusable skill: one tight
   body or a knowledge-base layout.
-version: 0.1.1
+version: 0.1.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -23,7 +23,6 @@ metadata:
     related_skills:
       - sks-edit
       - sks-curate
-      - sks-evolve
       - sks-gist
       - sks-harness
       - sks-delegate
@@ -52,8 +51,8 @@ never restates.
 
 Don't use for authoring from an execution the agent ran — that is
 `sks-edit` `references/skill.md`; reworking an existing skill — that is
-`sks-curate`; evolving the substrate from experience — that is
-`sks-evolve`; gisting a verified snippet — that is `sks-gist`.
+`sks-curate`, which also evolves the agent from experience; gisting a
+verified snippet — that is `sks-gist`.
 
 Track the distillation in the execution ledger: one entry per source
 inventoried and per unit distilled, marked complete only when the unit's
@@ -169,9 +168,8 @@ files match the planned units, and the control-character scan is clean.
   the admission gates, registration, and the eval loop this skill hands off
   to.
 - `sks-curate` — rework an existing skill; the fold target when a covering
-  skill exists.
-- `sks-evolve` — experience-driven substrate evolution; this skill is
-  source-driven.
+  skill exists. Its evolution loop starts from experience; this skill starts
+  from a source.
 - `sks-gist` — a verified snippet too small for a skill.
 - `sks-delegate`, `sks-dev` — the isolation and the shipping loop the new
   skill passes through.
