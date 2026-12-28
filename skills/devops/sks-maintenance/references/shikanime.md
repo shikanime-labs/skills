@@ -23,7 +23,7 @@ Common org rules: `sks-harness` → `references/shikanime.md`.
   mergeStateStatus BLOCKED→UNSTABLE. `machines` also has auto-merge
   disabled repo-wide.
 - Boards (owner `shikanime`): `Skills` (9) for this catalog, `Shikanime
-  Studio` (6) for `sks-*` ops units such as `machines`, `manifests`, `knix`.
+  Labs` (6) for `sks-*` ops units such as `machines`, `manifests`, `knix`.
 - Post-merge validation, by layer:
   - host: `comin status` (Deployer sha == the merged commit),
     `readlink /run/current-system`, and

@@ -179,7 +179,7 @@ reason when a step does not apply (`sks-task`).
    delete + recreate), merge, then restore the exact template ruleset and
    byte-verify. After the merge reads live, flip the bootstrap PR's board
    card to `Done` (`sks-project`) — the new repo's issues and PRs board
-   on Shikanime Studio from here on.
+   on Shikanime Labs from here on.
 
 7. Tag. On merged main, push a signed annotated tag:
 
