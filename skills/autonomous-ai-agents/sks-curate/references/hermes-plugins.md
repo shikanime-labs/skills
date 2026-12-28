@@ -6,14 +6,14 @@ a fresh host or pod has no plugins yet.
 
 ## What to install
 
-Every home, the main agent's and each profile's, needs `honcho`. The main
-home also needs `obsidian`.
+Every home, the main agent's and each profile's, needs `honcho`.
 
-On the cluster, install only `honcho`. The image carries `obsidian` and these
-plugins, patched because Hermes's Nix build reports version `0.0.0` and refuses
-them from the catalog: `advanced-delegation`, `google`, `google-meet`,
-`hermes-mobile-app-connector`, `hermes-security`, `mcp-serve`, `memory-wiki`,
-`proof-finder` and `rea`. An installed copy replaces the patched one.
+The cluster image also carries these, so never install them there:
+`advanced-delegation`, `google`, `google-meet`, `hermes-mobile-app-connector`,
+`hermes-security`, `mcp-serve`, `memory-wiki`, `obsidian`, `proof-finder` and
+`rea`. They are patched because Hermes's Nix build reports version `0.0.0` and
+refuses most of them from the catalog. An installed copy replaces the patched
+one.
 
 `plugins.enabled` in each home's `config.yaml` is the source of truth. When
 it names another plugin, install that one too and add it here.
@@ -24,7 +24,6 @@ Bundled plugins (`disk-cleanup`, `security-guidance`,
 
 ```bash
 hermes plugins install honcho --no-enable --yes-deps
-hermes plugins install obsidian --no-enable --yes-deps
 hermes -p coder plugins install honcho --no-enable --yes-deps
 hermes plugins update --yes      # every plugin of the main home
 hermes -p coder plugins update --yes
