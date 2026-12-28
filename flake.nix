@@ -74,19 +74,9 @@
         treefmt-nix.flakeModule
       ];
 
-      perSystem = { pkgs, ... }: {
+      perSystem = { config, pkgs, ... }: {
         checks = {
-          pytest = pkgs.python3Packages.buildPythonPackage {
-            name = "pytest-check";
-            pyproject = false;
-            src = ./.;
-            nativeCheckInputs = [ pkgs.python3Packages.pytestCheckHook ];
-            installPhase = ''
-              runHook preInstall
-              cp -r skills "$out"
-              runHook postInstall
-            '';
-          };
+          default = config.packages.default;
 
           ty =
             pkgs.runCommand "ty-check"
@@ -110,6 +100,20 @@
             devlib.devenvModules.python
             devlib.devenvModules.shell
           ];
+        };
+
+        packages.default = pkgs.python3Packages.buildPythonPackage {
+          pname = "shikanime-skills";
+          inherit (pkgs.lib.importJSON ./package.json) version;
+          pyproject = false;
+          src = ./.;
+          nativeCheckInputs = [ pkgs.python3Packages.pytestCheckHook ];
+          installPhase = ''
+            runHook preInstall
+            mkdir -p "$out/share"
+            cp -r skills "$out/share/skills"
+            runHook postInstall
+          '';
         };
       };
 

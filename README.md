@@ -270,7 +270,7 @@ nix flake check --accept-flake-config --no-pure-eval
 Run one part alone while you work:
 
 ```bash
-nix build --no-pure-eval .#checks.x86_64-linux.pytest
+nix build --accept-flake-config --no-pure-eval
 uv run --locked pytest
 uv run --locked ruff check .
 uv run --locked ty check
