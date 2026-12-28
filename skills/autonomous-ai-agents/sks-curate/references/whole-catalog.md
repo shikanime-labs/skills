@@ -43,6 +43,9 @@ passed, and marked skipped with a reason when a skill is out of scope
 
 2. Audit every skill in scope. Run `scripts/catalog-audit.py` and
    record the defects it reports per skill; curation acts on that evidence.
+   Check each defect against the open PRs before curating a fix
+   (`gh pr list -R <org>/<repo> --state open`): when one already delivers it,
+   credit that PR instead of opening a duplicate.
 
 3. Curate per skill. Follow the curation procedure; apply improvement/compression/
    update to each audited defect, and refresh its `evals/evals.json`. Record
