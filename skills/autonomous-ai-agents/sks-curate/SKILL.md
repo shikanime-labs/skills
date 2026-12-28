@@ -2,7 +2,7 @@
 name: sks-curate
 description: >-
   Use when updating, improving or compressing a skill or profile, evolving the agent from experience, or running the whole-catalog pass: refresh evals, ship one PR, resync Hermes agents.
-version: 0.8.2
+version: 0.8.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -285,6 +285,10 @@ naming the ceiling and the upgrade path.
   A `MD032` (list must be preceded by a blank line) in a freshly written
   reference file is the most common miss — `uvx rumdl check` catches it before
   the push, a missing local `rumdl` binary does not.
+- **A code span wrapped before `<...>` trips MD033.** When the 80-column wrap
+  puts a placeholder such as `<head>` at the start of the next line, the lint
+  reads it as inline HTML. Rewrap so the span stays on one line, or move it
+  into a fenced block, then run `uvx rumdl check` on the file.
 - **Orphan reference = create, don't delete.** If the body points at
   `references/<x>.md` that does not exist, the author intended progressive
   disclosure — create `<x>.md` with the extracted content and keep the

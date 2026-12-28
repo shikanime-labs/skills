@@ -4,7 +4,7 @@ description: >-
   Use when investigating a bug, test failure, build break, or unexpected
   behavior — find root cause, form a hypothesis, and propose a solution, never
   apply the fix itself.
-version: 0.3.4
+version: 0.3.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -241,6 +241,10 @@ Route each phase decision through the compact tree in
 - "Simple" bugs have root causes too; the process is fast for them, so skipping
   it buys nothing.
 - Trusting a doc's claim about the code without verifying it is how drift ships.
+- An inherited blocker is a claim, not a fact: a "host unreachable" or "blocked
+  on access" verdict may come from another session on another host. Run
+  `hostname`, then probe the target from there; the agent host can be the
+  target itself.
 - A symptom patch worn as a root-cause finding is the most expensive mistake: it
   hides the real defect and makes the next failure harder.
 - Parallel hypothesis testing of one component is not diligence — it is thrash.
