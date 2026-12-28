@@ -74,20 +74,24 @@
         treefmt-nix.flakeModule
       ];
 
-      perSystem = { pkgs, ... }: {
-        checks.ty =
-          pkgs.runCommand "ty-check"
-            {
-              nativeBuildInputs = [ pkgs.ty ];
-              src = ./.;
-            }
-            ''
-              cp -r "$src" src
-              chmod -R u+w src
-              cd src
-              ty check --python "${pkgs.python312.withPackages (ps: [ ps.pytest ])}/bin/python"
-              touch "$out"
-            '';
+      perSystem = { config, pkgs, ... }: {
+        checks = {
+          default = config.packages.default;
+
+          ty =
+            pkgs.runCommand "ty-check"
+              {
+                nativeBuildInputs = [ pkgs.ty ];
+                src = ./.;
+              }
+              ''
+                cp -r "$src" src
+                chmod -R u+w src
+                cd src
+                ty check --python "${pkgs.python312.withPackages (ps: [ ps.pytest ])}/bin/python"
+                touch "$out"
+              '';
+        };
 
         devenv.shells.default = {
           imports = [
@@ -96,12 +100,19 @@
             devlib.devenvModules.python
             devlib.devenvModules.shell
           ];
-          # .python-version names a uv-managed interpreter that this shell,
-          # with uv downloads off, cannot fetch: use the one it synced.
-          enterTest = ''
-            export UV_PYTHON="$UV_PROJECT_ENVIRONMENT/bin/python"
-            uv run --locked pytest
-            uv run --locked ruff check .
+        };
+
+        packages.default = pkgs.python3Packages.buildPythonPackage {
+          pname = "shikanime-skills";
+          version = "2.1.0";
+          pyproject = false;
+          src = ./.;
+          nativeCheckInputs = [ pkgs.python3Packages.pytestCheckHook ];
+          installPhase = ''
+            runHook preInstall
+            mkdir -p "$out/share"
+            cp -r skills "$out/share/skills"
+            runHook postInstall
           '';
         };
       };
