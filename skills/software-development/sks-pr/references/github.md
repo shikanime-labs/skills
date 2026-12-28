@@ -14,6 +14,7 @@ stay in `references/shikanime.md` and `references/cloud-pi-native.md`.
 - [Close a verification-only branch](#close-a-verification-only-branch)
 - [Read the merge state (step 2d)](#read-the-merge-state-step-2d)
 - [Read the commits, signature and remote head (step 2d)](#read-the-commits-signature-and-remote-head-step-2d)
+- [Sweep a green run for warnings (step 2d)](#sweep-a-green-run-for-warnings-step-2d)
 - [Link the issue in the Development sidebar (step 3b)](#link-the-issue-in-the-development-sidebar-step-3b)
 - [Locate a user-pushed branch](#locate-a-user-pushed-branch)
 - [File-valued writes](#file-valued-writes)
@@ -114,6 +115,20 @@ gh pr view <N> --json commits
 gh api repos/<org>/<repo>/commits/<head-sha> --jq '.commit.verification.verified'
 gh api repos/<org>/<repo>/git/ref/heads/<branch>
 ```
+
+## Sweep a green run for warnings (step 2d)
+
+A passing `test`/`check` step can emit a drift or deprecation warning the
+pass/fail column hides. Sweep the run-scoped log:
+
+```bash
+gh run view <run-id> --repo "<org>/<repo>" --log | grep -iE 'warn|deprecat|drift'
+```
+
+The per-job endpoint (`gh api repos/<org>/<repo>/actions/jobs/<id>/logs`)
+can answer an empty body while the run log reads fine — treat an empty
+job-log pull as a failed read, never a clean sweep, and fall back to the
+run-scoped command.
 
 ## Link the issue in the Development sidebar (step 3b)
 

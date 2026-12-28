@@ -39,6 +39,18 @@
         "The skill notes the 80-column wrapped commit body as a repo-enforced exception to the no-wrap rule.",
         "Bodies are never passed inline via --body; write to a file and pass --body-file."
       ]
+    },
+    {
+      "id": "org-pr-template-fallback",
+      "expected_output": "When the org .github template exists, fill its Why/What/Verification/References headings verbatim, keep command lists and detailed evidence out of the PR body, and re-post head-pinned evidence after each push.",
+      "files": [],
+      "prompt": "Draft a PR body for a machines-class repo in shikanime-labs.",
+      "assertions": [
+        "references/github-text.md: the same machines-class 'fallback applies only when every probe is empty'",
+        "references/github-text.md: the 'shikanime-labs org' repo 'carries `PULL_REQUEST_TEMPLATE.md`' and 'fill its headings verbatim'",
+        "references/github-text.md: a Verification comment 'forbidding command lists in the body' — detailed evidence goes in a 'separate PR comment'",
+        "references/github-text.md: a push 'voids the pinned verdict', so 're-post the evidence block' for each new head sha"
+      ]
     }
   ],
   "skill_name": "sks-edit"

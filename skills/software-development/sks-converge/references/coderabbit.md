@@ -27,6 +27,25 @@ thread; the author does not change the bar:
 - Not pertinent — resolve with a one-line rationale. "It's a bot" is not a
   rationale; never bulk-resolve by author.
 
+## Mechanism claims on config and module PRs
+
+A finding on declarative config is verified in two reads before it is
+classified pertinent or not. Verify the mechanism in the PINNED upstream
+source — the revision the consumer flake actually resolves, not upstream
+`main`, whose defaults move — by reading the cited option and its merge
+order at that revision. Read the live target's current value read-only
+before classifying: a claim can be mechanically true and a no-op in
+effect today.
+
+Even then, a real merge-overwrite mechanism whose rendered value equals
+the live value is pertinent, not discardable: address it by declaring
+the value explicitly in the diff. The activation merge keeps overwriting
+runtime edits on every switch regardless of what the value is today, so
+relying on a generated default silently reverts any future runtime
+change — an explicit declaration pins the decision and drops the
+dependency on the default staying put. Severity labels do not decide
+this; the mechanism read does.
+
 ## Evaluating a proposed fix
 
 Before adopting any part of a suggested change, on the current head:
