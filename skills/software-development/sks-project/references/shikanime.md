@@ -20,7 +20,7 @@ Two owner planes; resolve the owner before any `--owner` flag:
   | Family | Board |
   | --- | --- |
   | this catalog | Skills (9) |
-  | `sks-*` ops (machines, manifests) | Shikanime Studio (6) |
+  | `sks-*` ops (machines, manifests) | Shikanime Labs (6) |
   | `cpn-*` / cloud-pi-native console | Cloud Pi Native (7) |
   | upstream OSS (nixpkgs PRs and allies) | Open Source Contributions (3) |
 
