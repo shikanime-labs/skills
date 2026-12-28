@@ -104,7 +104,7 @@
 
         packages.default = pkgs.python3Packages.buildPythonPackage {
           pname = "shikanime-skills";
-          inherit (pkgs.lib.importJSON ./package.json) version;
+          version = "2.1.0";
           pyproject = false;
           src = ./.;
           nativeCheckInputs = [ pkgs.python3Packages.pytestCheckHook ];
