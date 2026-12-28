@@ -40,6 +40,8 @@ hermes plugins update --yes      # every plugin of the main home
 hermes -p coder plugins update --yes
 ```
 
+- Skip `google-meet` on the cluster. The image carries a patched copy, and an
+  installed one would replace it.
 - Hermes installs `google` and `hermes-mobile-app-connector` by itself, so
   the loop can report that they already exist.
 - `-p <profile>` targets a profile's own plugin directory. A plugin in the
