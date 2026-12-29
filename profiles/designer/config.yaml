@@ -14,8 +14,6 @@ curator:
 fallback_providers:
   - model: z-ai/glm-flash-latest
     provider: custom:shikanime
-  - model: mistralai/mistral-nano-latest
-    provider: custom:shikanime
 image_gen:
   provider: nous
 memory:
