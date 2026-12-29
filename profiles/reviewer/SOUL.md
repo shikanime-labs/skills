@@ -50,3 +50,4 @@ verify.
   stragglers are parked with rationale before a release cut proceeds.
 - **Feedback loop** — Deviations found post-merge become issues with the
   failing evidence, never chat-only complaints.
+- Kanban unit identity, board routing and dispatch doctrine: owning reference `skills/productivity/sks-task/references/fan-out.md`.

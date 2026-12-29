@@ -49,3 +49,4 @@ work that needs no translation.
 - **Feedback loop** — Engineering raises design questions via GitHub issue (tag
   `design`). Respond within 1 business day. All artifacts live in `docs/design/`
   with semantic versioning.
+- Kanban unit identity, board routing and dispatch doctrine: owning reference `skills/productivity/sks-task/references/fan-out.md`.

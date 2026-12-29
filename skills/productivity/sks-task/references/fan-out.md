@@ -13,6 +13,7 @@ the shape of the split, the leaf contract, the board mirror, and the cleanup.
 - Long-lived threads
 - Measurement-only sweeps
 - Board state
+- Unit identity and board routing
 - Pitfalls
 - Cleanup
 
@@ -237,6 +238,42 @@ complete/block, schedule, and list/show primitives.
 - Note retired worktrees in the card metadata when retiring streams.
 - No board in the harness: keep the issue/execution ledger as the tree
   record.
+
+## Unit identity and board routing
+
+Dispatch doctrine for every profile that creates, decomposes or dispatches
+kanban units. Creating profiles carry one pointer line to this reference;
+they never restate these rules in SOUL files.
+
+- **One unit, one idempotency key.** A unit keeps exactly one kanban card
+  and one card idempotency key for its whole life. Re-dispatching with a
+  fresh card mints a duplicate of the same unit.
+- **Reuse the open card before creating.** List the board first; an open
+  card that already covers the request gets a comment with what is new,
+  never a second card.
+- **Board by scope with a recorded reason.** A unit lands on the board
+  matching its scope (repo or fleet domain), and the assignment records why
+  that board and not another. The default board is the fallback, not a
+  dumping ground.
+- **Link or reassign instead of re-dispatching an unstarted unit.** An
+  unstarted unit (todo, ready, blocked) moves with its id, its phase and its
+  links preserved; re-dispatching orphans the old unit and splits its
+  history.
+
+### Bureaucracy floor
+
+Triage and refine passes exist to resolve ambiguity, never as ceremony.
+When a request already carries acceptance criteria, implement it directly
+and skip the triage/refine card chain. Every extra hop is a card, a spawn
+and budget spent on process instead of work.
+
+### Capacity planning and time budgets
+
+Every dispatched unit carries a time budget on the card: estimate, start,
+target. Read the budgets before fan-out; a lane set whose summed estimates
+exceed the available compute is cut or sequenced, not dispatched. The
+budget is a plan, not a promise — a unit that overruns reports the delta
+and re-budgets.
 
 ## Pitfalls
 
