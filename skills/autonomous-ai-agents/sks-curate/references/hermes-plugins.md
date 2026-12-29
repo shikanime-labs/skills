@@ -20,13 +20,12 @@ Some hosts already carry plugins, for the main agent and every profile. Never
 install these there, because an installed copy replaces the patched one:
 
 - **Nix hosts:** `advanced-delegation`, `google`, `hermes-security`,
-  `memory-wiki`, `obsidian`, `proof-finder` and `rea`.
+  `obsidian`, `proof-finder` and `rea`.
 - **The cluster image:** the same, plus `google-meet`,
   `hermes-mobile-app-connector` and `mcp-serve`.
 
 They are patched because Hermes's Nix build reports version `0.0.0` and refuses
 most of them from the catalog. Every other host installs what its homes enable.
-The catalog calls `memory-wiki` `hermes-memory-wiki`.
 
 `plugins.enabled` in each home's `config.yaml` is the source of truth. When
 it names another plugin, install that one too and add it here.
