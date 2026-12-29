@@ -30,6 +30,23 @@ the body. Before flagging anything, scan trunk history for the touched files
 — a follow-up commit may already have landed the fix; cite that commit instead
 of re-flagging it.
 
+## Rebased head: compare the changed lines, not `patch-id`
+
+A rebase onto a newer main changes the context of the hunks, so
+`git patch-id --stable` can differ when the author changed nothing. Compare
+the added and removed lines instead:
+
+```bash
+changed() {
+  git show "$1" --format= --patch | grep -E '^[+-]' \
+    | grep -vE '^(\+\+\+|---)'
+}
+diff <(changed <old-sha>) <(changed <new-sha>)
+```
+
+Empty output means the same change. Otherwise review the difference, name both
+shas, and report it: the PR body rarely mentions an amend hidden in a rebase.
+
 ## Same head = NOT a new review
 
 The webhook re-fires review requests on PRs you already reviewed. Before

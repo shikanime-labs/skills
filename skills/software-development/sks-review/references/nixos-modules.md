@@ -87,6 +87,12 @@ ships module config that CI can't catch, `suggestion`: add a
 `flake.checks` (or CI step) that builds a `nixosSystem` importing the
 module with the real sops-nix, one eval per role/gate branch.
 
+A flake that exposes `nixosConfigurations` is different: `nix flake check`
+evaluates every host's `config.system.build.toplevel`, so failed assertions
+and a missing `sopsFile` do surface there. Without `nix` in the review
+sandbox, cite the head's green check as "evaluated by CI at <sha>", never as
+your own eval, and name what it cannot see: decryption and activation.
+
 ## sops recipient audit
 
 Cross-check the age recipients of any new `*.enc.yaml` against the fleet's
@@ -98,6 +104,27 @@ live: a `sops -d` from an agent box must fail with "Failed to get the
 data key". When the agent legitimately can't decrypt, it also can't
 verify the re-encrypted value matches the old source — flag that as a
 manual confirmation item in the review body instead of guessing.
+
+A green `kustomize build`, skaffold render, or `nix flake check` never
+decrypts: Flux does that at reconcile. "Decrypts with a valid checksum" is
+verified only by `sops -d` on a key holder or by the reconciled Secret.
+Otherwise mark it unverified and name the Secret to watch.
+
+## `hashedPasswordFile` for a new account
+
+With `users.mutableUsers = true` (the default), activation applies the hash
+only while the account has no `/etc/shadow` entry, and a missing file is a
+warning. When the secret fails to decrypt on the first switch, the account is
+created locked and no later switch repairs it: key login works, `sudo` never
+does. Ask for a check per host after rollout: the shadow hash starts with `$`
+and `sudo -v` succeeds. The remedy is a manual `passwd`.
+
+## A formatter failure on the `sops:` block
+
+sops rewrites its metadata block on every save, and the YAML formatter may
+want another key order, so a file saved after the last `nix fmt` fails the
+treefmt check. A diff that only reorders the `sops:` keys is harmless: the MAC
+covers the encrypted values, not the metadata order.
 
 ## Config moved from consumers into a shared module
 

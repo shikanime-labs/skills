@@ -238,6 +238,9 @@ kubeconform -strict -ignore-missing-schemas \
 ```
 
 Cataloged kinds validate strictly; org-internal CRDs pass through.
+kubeconform lowercases the kind before it fills `{{.ResourceKind}}`, so look a
+schema up in lowercase: a 404 on the capitalized URL does not mean the CRD was
+skipped. It prints nothing on success.
 Negative-control accordingly: an unknown `apiVersion` falls into
 ignore-missing and stays green; mutate a FIELD (`replicas` → `replicasX`)
 to prove the check can actually fail. Smoke-set renders (app base, app
