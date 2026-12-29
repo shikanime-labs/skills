@@ -312,10 +312,9 @@ internal fan-out.
 
 ## Time-to-prod and reliability metrics
 
-Read `sks-audit` `references/sdlc-efficiency.md` for delivery metrics and
-`sks-maintenance` `references/reliability-metrics.md` for incident and recovery
-timing. Track time-to-prod, the MTTR family, SLI/SLO, and error budget only
-when service-specific sources exist; never infer values from PR latency or
+Read `sks-audit` for delivery metrics and `sks-maintenance` for incident and
+recovery timing. Track time-to-prod, the MTTR family, SLI/SLO, and error budget
+only when service-specific sources exist; never infer values from PR latency or
 watch timeouts.
 
 ## See also

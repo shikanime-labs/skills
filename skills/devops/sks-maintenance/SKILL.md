@@ -245,9 +245,21 @@ representative traces → isolate the failing route → patch with the
 smallest safe change → run regression and security checks → resume
 gradually.
 
-Incident timing: read `references/reliability-metrics.md` when recording
-detection, acknowledgment, containment, restoration, verification, or
-postmortem timestamps.
+Incident timing uses one contract: every metric carries start/end ISO
+timestamps, window, denominator, source, and median beside p90. Label MTTR as
+restore or resolve. MTTR restore is the chosen failure or detection timestamp
+to verified service restoration; MTTR resolve is restoration to postmortem
+completion. MTTD is failure start to detection; MTTA is alert to
+acknowledgment; MTTI is detection to root cause; MTTC is detection to
+containment; MTTv is fix to steady-state health. MTBF is mean time between
+repairable failures; MTTF is expected life of non-repairable components;
+MTBSI is mean time between system incidents.
+Time-to-prod is verified production deployment time minus the chosen
+change-start timestamp. DORA change failure rate is failed production changes
+divided by all production changes. Derive SLI, SLO, SLA, error budget, and burn
+rate only from service-specific sources. Do not invent targets or values for a
+service that lacks them. Track false-positive, duplicate, and recurrence rates
+when alert or triage data exists.
 
 ## Inherited-codebase retrospective
 
