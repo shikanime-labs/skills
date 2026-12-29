@@ -236,8 +236,8 @@ complete/block, schedule, and list/show primitives.
 - The parent re-verifies each leaf gate before closing its card; a child
   self-report is not proof.
 - Note retired worktrees in the card metadata when retiring streams.
-- No board in the harness: keep the issue/execution ledger as the tree
-  record.
+- No board in the harness: keep the execution ledger/todo state as the tree
+  record; never create a forge issue only to replace the missing board.
 
 ## Unit identity and board routing
 
@@ -260,6 +260,16 @@ they never restate these rules in SOUL files.
   links preserved; re-dispatching orphans the old unit and splits its
   history.
 
+### Forge boundary
+
+Internal task splitting stays in the harness: inline session, `delegate_task`,
+todo/kanban, or threads. Do not create GitHub issues, sub-issues, or
+tasklists as a systematic precursor. A PR may open without a linked issue;
+link an existing issue when present. When a webhook originates from an
+issue, traverse the existing issue/card with the unit's idempotency key and
+coalesce duplicates. Forge issue trees are reserved for externally visible
+decomposition or an explicit user request.
+
 ### Bureaucracy floor
 
 Triage and refine passes exist to resolve ambiguity, never as ceremony.
@@ -269,11 +279,11 @@ and budget spent on process instead of work.
 
 ### Capacity planning and time budgets
 
-Every dispatched unit carries a time budget on the card: estimate, start,
-target. Read the budgets before fan-out; a lane set whose summed estimates
-exceed the available compute is cut or sequenced, not dispatched. The
-budget is a plan, not a promise — a unit that overruns reports the delta
-and re-budgets.
+For long or resource-constrained units, record estimate, start, and target on
+the card or internal ledger. Read budgets before fan-out when compute is
+pressured; a lane set whose summed estimates exceed headroom is cut or
+sequenced. Small inline units skip budgets. A budget is a plan, not a hard
+SLA; an overrun reports the delta and re-budgets.
 
 ## Pitfalls
 

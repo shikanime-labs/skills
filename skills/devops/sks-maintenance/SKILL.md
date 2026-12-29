@@ -245,6 +245,10 @@ representative traces → isolate the failing route → patch with the
 smallest safe change → run regression and security checks → resume
 gradually.
 
+Incident timing: read `references/reliability-metrics.md` when recording
+detection, acknowledgment, containment, restoration, verification, or
+postmortem timestamps.
+
 ## Inherited-codebase retrospective
 
 Taking over a repo, module, or service that predates this process — or

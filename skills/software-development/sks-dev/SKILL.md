@@ -104,7 +104,8 @@ the ladder takes the minimum tool that fits:
 
 Escalation is one-way: `sks-delegate` → `sks-task` → `sks-swarm`. Never
 implement in the cloned checkout; never spin a swarm for one unit; never fan
-out before the issue ledger is settled.
+out before the applicable ledger is settled. Harness-only units use the
+internal execution ledger, not a forge issue tree.
 
 Before picking up any unit, read the org's board
 (`sks-project`), pass its admission gate, and take the next card from the
@@ -125,7 +126,15 @@ picks the coordination tool for the unit you already have.
 | 7   | Land (squash merge via the PR)                | `sks-land`           | **branch protection** |
 | 8   | Close issue deliberately (N of N)            | `sks-issue`          | **ledger discharged** |
 
-Never skip triage (ledger unsettled), review, or the draft→ready flip
+### Forge boundary
+
+Phases 0–2 and 8 are conditional. For a harness-only unit or a PR without a
+linked issue, skip discussion, issue creation, issue refinement, and issue
+close, and mark those phases skipped in the execution ledger. An
+issue-originated webhook continues the existing issue/card; it does not create
+another issue. Never skip review or required checks.
+
+Never skip triage when a forge contract exists, review, or the draft→ready flip
 (`sks-pr`).
 
 Every phase transition also moves the linked issue's planning status —

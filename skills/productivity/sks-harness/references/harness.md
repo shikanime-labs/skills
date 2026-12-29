@@ -78,6 +78,20 @@ by the harness's word for it:
   goals surface, where the harness maps one. A task tree layered
   under the goal decomposes it into checkable leaves.
 
+### Capability and forge boundaries
+
+Sessions and threads provide context and goal continuity; they are not
+another work ledger. Profiles provide persona, capabilities, and assignment;
+they do not own card lifecycle, triage, or SDLC policy. A subagent owns one
+bounded leaf and its evidence. A worktree provides git isolation, not
+durability by itself.
+
+Forge boundary: internal task splitting stays in the harness. The GitHub
+issue tree is for externally visible decomposition or an explicit user
+request, never a systematic precursor. A PR may have no linked issue. When a
+webhook originates from an issue, traverse the existing issue/card with
+idempotency and coalescing instead of creating a duplicate unit.
+
 The mapping table below names, per surface and harness, the file that carries
 the concrete primitives. A skill that plans tasks routes here; it never
 carries a second task vocabulary.
