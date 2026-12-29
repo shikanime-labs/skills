@@ -8,6 +8,13 @@ a fresh host or pod has no plugins yet.
 
 Every home, the main agent's and each profile's, needs `honcho`.
 
+The cluster image also carries these, so never install them there:
+`advanced-delegation`, `google`, `google-meet`, `hermes-mobile-app-connector`,
+`hermes-security`, `mcp-serve`, `memory-wiki`, `obsidian`, `proof-finder` and
+`rea`. They are patched because Hermes's Nix build reports version `0.0.0` and
+refuses most of them from the catalog. An installed copy replaces the patched
+one.
+
 `plugins.enabled` in each home's `config.yaml` is the source of truth. When
 it names another plugin, install that one too and add it here.
 Bundled plugins (`disk-cleanup`, `security-guidance`,
@@ -49,6 +56,9 @@ gateway proves nothing about plugins.
 - **honcho needs the `honcho-ai` package.** The image and the hosts ship it
   with Hermes. When the install reports it missing, fix the package in
   `machines`; never install it into the agent's home.
+- **"needs Hermes >=X; this is 0.0.0".** The Nix build does not know its
+  version. Do not work around it on the host: `machines` carries patched copies
+  for the image only.
 - **A distribution cannot grant plugin permissions.** Hermes drops
   `allow_tool_override` and capability grants from a distributed
   `config.yaml`. `honcho` doesn't need one; a grant is the operator's call.
