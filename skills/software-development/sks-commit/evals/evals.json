@@ -116,6 +116,31 @@
         "Body: push the rewrite with 'git push --force-with-lease origin \u003cbranch\u003e'",
         "Body: the rewrite is the PR head only when the remote ref equals it; read the remote ref back"
       ]
+    },
+    {
+      "id": "gitlint-body-line-wrap",
+      "expected_output": "Explains that a gitlint-enforced repo also caps body lines at 80 characters under B1, so a long body line fails the commit even when the subject is fine; wrap the body instead of lengthening it.",
+      "files": [],
+      "prompt": "gitlint rejected my commit in a repo where only one body line runs past 80 characters — the subject is fine. What do I fix?",
+      "assertions": [
+        "Body: a gitlint-enforced repo also enforces 'body lines ≤ 80 characters' under B1",
+        "Body: 'a long body line fails the commit even when the subject is' fine",
+        "Body: when B1 fails a body line, 'wrap the body instead of lengthening it'",
+        "Body: the B1 cap is '80 characters' per body line in a gitlint-enforced repo"
+      ]
+    },
+    {
+      "id": "amend-stages-index",
+      "expected_output": "Explains that an amend commits the staged index, not the working tree; re-stage every patched file before git commit --amend, then verify absorption by comparing git show --stat HEAD against git diff HEAD --stat.",
+      "files": [],
+      "prompt": "I patched two files after committing, ran git commit --amend, force-pushed, and the PR is missing my changes. Why?",
+      "assertions": [
+        "Body: an amend commits 'the staged index, not the working tree'",
+        "Body: 're-stage' every patched file before 'git commit --amend'",
+        "Body: the amend 'silently carries the older diff' and the 'force-push publishes only part of the change set'",
+        "Body: verify 'absorption' by comparing 'git show --stat HEAD' against 'git diff HEAD --stat'",
+        "Body: 'an empty `git diff HEAD -- \u003cintended file\u003e`' means 'everything is in the commit'"
+      ]
     }
   ],
   "skill_name": "sks-commit"
