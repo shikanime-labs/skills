@@ -17,7 +17,7 @@ agent:
 browser:
   cloud_provider: nous
 fallback_providers:
-  - model: z-ai/glm-flash-latest
+  - model: shikanime/flash-auto
     provider: custom:shikanime
   - model: mistralai/mistral-nano-latest
     provider: custom:shikanime
