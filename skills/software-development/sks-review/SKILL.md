@@ -203,6 +203,8 @@ Unattended org-repo reviews clone a fresh uniquely-named
 scratch checkout (`references/unattended-pr-fetch.md`). Remove
 the directory after posting (`rm -rf <scratch-dir>`); the
 cloned head ref goes with it. Local reviews create no checkout.
+Where recursive delete is approval-blocked, leave the checkout in the
+scratch workspace and say so in the report.
 
 ### Review scratch files
 

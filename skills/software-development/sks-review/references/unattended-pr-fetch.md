@@ -14,6 +14,9 @@ git fetch -q origin pull/<N>/head:pr<N> && git checkout -q pr<N>
 
 There is no `.ghtok` file — the token comes from `gh auth token`.
 
+Fetch a historical head by its full 40-character SHA. An abbreviated one fails
+with `couldn't find remote ref`.
+
 Never `rm -rf` the old dir to clean up first — recursive delete is
 approval-BLOCKED unattended; a fresh dir name is the whole fix.
 

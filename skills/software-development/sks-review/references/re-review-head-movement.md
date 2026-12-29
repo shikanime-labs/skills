@@ -30,6 +30,24 @@ the body. Before flagging anything, scan trunk history for the touched files
 — a follow-up commit may already have landed the fix; cite that commit instead
 of re-flagging it.
 
+## Rebased head: `range-diff`, not `patch-id`
+
+A rebase onto a newer main changes the context of the hunks, so
+`git patch-id --stable` can differ when the author changed nothing. Compare
+the two versions of the whole PR, commit by commit:
+
+```bash
+git range-diff \
+  "$(git merge-base origin/main <old-sha>)..<old-sha>" \
+  "$(git merge-base origin/main <new-sha>)..<new-sha>"
+```
+
+`=` marks an unchanged commit. For `!`, read the inner diff: when only context
+lines moved, the author changed nothing. `<` and `>` mark a commit that was
+dropped, added or rewritten. Review every real difference, name both shas, and
+report it: the PR body rarely mentions an amend hidden in a rebase. An error
+such as `bad revision` means a head was not fetched, not that nothing changed.
+
 ## Same head = NOT a new review
 
 The webhook re-fires review requests on PRs you already reviewed. Before
