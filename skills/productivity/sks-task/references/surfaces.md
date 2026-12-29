@@ -21,10 +21,6 @@ surface so routing is one hop. Procedures are never restated here.
 - Mistral Vibe — `references/vibe.md`: ledger (b) the
   `todo` tool; board none — degrade to the issue plus the ledger;
   scheduler (e) the `cron` tool in `sks-schedule` `references/vibe.md`.
-- AutoClaw — `references/autoclaw.md`: ledger (b)
-  `session-goals.json`; board (c) the team-runs registry in
-  `agent-team-sessions.json`; scheduler (e) `cron/jobs.json` in `sks-schedule`
-  `references/autoclaw.md`.
 - Claude Code — `references/claude.md`: ledger (b) the in-session todo
   list; board none — degrade to the issue plus the ledger; scheduler (e)
   no native scheduler — system cron plus headless `claude -p`, in

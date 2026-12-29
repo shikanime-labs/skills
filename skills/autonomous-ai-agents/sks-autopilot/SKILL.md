@@ -175,6 +175,5 @@ reason when the harness degrades a mechanism (`sks-task`).
 - `sks-gc` — the reclamation and its hard rules auto-archive rides.
 - `sks-schedule` — the trigger jobs and their roster mechanics.
 - This skill's harness references — `references/hermes.md`,
-  `references/vibe.md`, `references/autoclaw.md`, `references/dsh.md`,
-  and `references/claude.md`: the per-harness mechanism for each
-  policy.
+  `references/vibe.md`, `references/dsh.md`, and `references/claude.md`:
+  the per-harness mechanism for each policy.

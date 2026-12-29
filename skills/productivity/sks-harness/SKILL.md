@@ -2,7 +2,7 @@
 name: sks-harness
 description: >-
   Use when working in a target org's repos or operating the agent harness
-  (Hermes, Mistral Vibe, AutoClaw, dsh, or Claude Code): the ecosystem map,
+  (Hermes, Mistral Vibe, dsh, or Claude Code): the ecosystem map,
   environment facts, and harness references.
 version: 0.9.0
 author: Automata
@@ -242,8 +242,6 @@ locate the skill that implements them:
 - When running under Mistral Vibe, read `references/vibe.md` for skill
   discovery, the config and env surface, Desktop-vs-CLI differences,
   plugins, and this catalog's resync routes.
-- When running under AutoClaw, read `references/autoclaw.md` for the skills
-  directory and the config file surface.
 - When running under dsh (the DeepSeek harness), read
   `references/dsh.md` for the profiles and sessions layout and the plugin
   surface.
@@ -287,8 +285,8 @@ The coordination ladder is one-way and takes the minimum rung that fits:
    `references/shikanime.md`; for cloud-pi-native repos,
    `references/cloud-pi-native.md`. When running under a harness, also
    read its mapping file — `references/hermes.md`, `references/vibe.md`,
-   `references/autoclaw.md`, `references/dsh.md`, or `references/claude.md`
-   — routed by `references/harness.md`.
+   `references/dsh.md`, or `references/claude.md` — routed by
+   `references/harness.md`.
 2. Run the assumption probes above before any unit; report unmet ones as
    blockers.
 3. Route the work through the family table, and load the owning skill before

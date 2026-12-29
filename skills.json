@@ -1,7 +1,7 @@
 {
   "name": "shikanime-labs/skills",
   "version": "2.1.0",
-  "description": "A curated catalog of self-improved agent skills for Hermes, Mistral Vibe, AutoClaw, dsh, and Claude Code agents: two parallel org workflows (shikanime sks-*, cloud-pi-native cpn-*) covering the full discussion, issue, and PR lifecycle, with proven-done gates, assumption validation, worktree parallel fan-out, and stacked PR landing.",
+  "description": "A curated catalog of self-improved agent skills for Hermes, Mistral Vibe, dsh, and Claude Code agents: two parallel org workflows (shikanime sks-*, cloud-pi-native cpn-*) covering the full discussion, issue, and PR lifecycle, with proven-done gates, assumption validation, worktree parallel fan-out, and stacked PR landing.",
   "license": "Apache-2.0",
   "skills": [
     {
@@ -41,7 +41,7 @@
     },
     {
       "name": "sks-harness",
-      "description": "Use when working in a target org's repos or operating the agent harness (Hermes, Mistral Vibe, AutoClaw, dsh, or Claude Code): the ecosystem map, environment facts, and harness references.",
+      "description": "Use when working in a target org's repos or operating the agent harness (Hermes, Mistral Vibe, dsh, or Claude Code): the ecosystem map, environment facts, and harness references.",
       "path": "skills/productivity/sks-harness"
     },
     {

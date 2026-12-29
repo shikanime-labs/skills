@@ -74,7 +74,7 @@ cron fleet drift via `sks-sweep` `references/cron-fleet.md`.
   is the watchdog contract.
 - The concrete store path, read snippet, mutation tool, batching
   rule, toolset names, and the script-only field: see this skill's
-  `references/hermes.md`; under dsh, Mistral Vibe, AutoClaw, or Claude
+  `references/hermes.md`; under dsh, Mistral Vibe, or Claude
   Code, read that harness's file beside it.
 
 ## Procedure
@@ -216,7 +216,7 @@ The store path and the read snippet: see this skill's
 - This skill's harness references — `references/hermes.md`: the store shape, the
   mutation tool and its rules, the read-back gate, the kanban-first card shape,
   and the drift pitfalls behind the pointers above; `references/dsh.md`,
-  `references/vibe.md`, `references/autoclaw.md`, and `references/claude.md`:
+  `references/vibe.md`, and `references/claude.md`:
   those harnesses' scheduler mechanics.
 - `sks-task` — carries the kanban card lifecycle, per harness, that the producer
   enqueues into.
