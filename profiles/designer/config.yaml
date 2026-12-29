@@ -35,6 +35,7 @@ plugins:
   enabled:
     - disk-cleanup
     - honcho
+    - obsidian
 providers:
   shikanime:
     api: https://inference.i.shikanime.studio/v1

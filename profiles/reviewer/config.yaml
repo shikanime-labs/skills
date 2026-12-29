@@ -1,5 +1,6 @@
 agent:
-  coding_context: focus
+  # `focus` would drop the plugin toolsets inside a repository.
+  coding_context: auto
   disabled_toolsets:
     - computer_use
     - homeassistant
@@ -33,8 +34,10 @@ platform_toolsets:
   cli:
     - hermes-cli
     - kanban
+    - security
 plugins:
   enabled:
+    - hermes-security
     - honcho
 providers:
   shikanime:

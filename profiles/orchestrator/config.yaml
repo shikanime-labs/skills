@@ -35,6 +35,7 @@ platform_toolsets:
     - kanban
 plugins:
   enabled:
+    - advanced-delegation
     - honcho
 providers:
   shikanime:

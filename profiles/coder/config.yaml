@@ -1,5 +1,6 @@
 agent:
-  coding_context: focus
+  # `focus` would drop the plugin toolsets inside a repository.
+  coding_context: auto
   disabled_toolsets:
     - computer_use
     - homeassistant
@@ -33,9 +34,13 @@ platform_toolsets:
   cli:
     - hermes-cli
     - kanban
+    - proof_finder
 plugins:
   enabled:
     - honcho
+    - proof-finder
+    - rea
+    - security-guidance
 providers:
   shikanime:
     api: https://inference.i.shikanime.studio/v1
