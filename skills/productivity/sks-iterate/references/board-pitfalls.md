@@ -1,8 +1,5 @@
 # Board pitfalls
 
-Read `references/board-pitfalls.md` when a pull, gate, ledger
-write, or board read misbehaves mid-loop.
-
 - **Re-read the plan's writes before applying them.** A plan whose boarding,
   triage fields and dependency edges were already landed is a no-op: verify
   with targeted reads, report it as already applied, and start the loop
