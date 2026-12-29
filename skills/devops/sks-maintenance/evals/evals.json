@@ -86,13 +86,15 @@
     {
       "id": "reliability-metrics",
       "expected_output": "Uses timestamped incident and recovery metrics without inventing SLI or SLO values.",
-      "files": ["skills/devops/sks-maintenance/references/reliability-metrics.md"],
       "prompt": "How do I measure MTTR and time to production?",
       "assertions": [
         "MTTR restore",
         "MTTv",
         "Time-to-prod is verified production deployment time minus",
         "Do not invent targets or values"
+      ],
+      "files": [
+        "skills/devops/sks-maintenance/references/reliability-metrics.md"
       ]
     }
   ],
