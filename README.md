@@ -2,7 +2,7 @@
 
 A curated catalog of self-improved agent skills for
 [Hermes](https://hermes-agent.nousresearch.com/docs), Mistral Vibe,
-AutoClaw, dsh (DeepSeek Harness), and Claude Code agents.
+dsh (DeepSeek Harness), and Claude Code agents.
 
 This catalog encodes **one org-agnostic workflow** distilled from practice,
 covering the full lifecycle: **discussion → issue → issue comments → PR**,
@@ -197,7 +197,7 @@ Operates on information about work: planning, reporting, context.
 | Skill | Role | Description |
 | --- | --- | --- |
 | `sks-bonjour` | direct | Use when the operator asks for the morning brief or the day's opening state: collect overnight signals, classify, present the decision brief, route actions. |
-| `sks-harness` | both | Use when working in a target org's repos or operating the agent harness (Hermes, Mistral Vibe, AutoClaw, dsh, or Claude Code): the ecosystem map, environment facts, and harness references. |
+| `sks-harness` | both | Use when working in a target org's repos or operating the agent harness (Hermes, Mistral Vibe, dsh, or Claude Code): the ecosystem map, environment facts, and harness references. |
 | `sks-doc` | both | Use when documenting a project's technical knowledge in its in-repo docs/ and GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and syncing both after a behavior-changing PR. |
 | `sks-gist` | direct | Use when a verified command, script, config, or output would be retyped or re-derived later — publish it as a gist for DRY reuse and link it from the artifact that motivated it. |
 | `sks-iterate` | direct | Use when running a board-driven work loop: pull the next card, apply the coordination ladder, and stop only when done or blocked, or to raise a question or a finding that may derive work. |
