@@ -88,10 +88,13 @@ ships module config that CI can't catch, `suggestion`: add a
 module with the real sops-nix, one eval per role/gate branch.
 
 A flake that exposes `nixosConfigurations` is different: `nix flake check`
-evaluates every host's `config.system.build.toplevel`, so failed assertions
-and a missing `sopsFile` do surface there. Without `nix` in the review
-sandbox, cite the head's green check as "evaluated by CI at <sha>", never as
-your own eval, and name what it cannot see: decryption and activation.
+evaluates every host's `config.system.build.toplevel`, so failed module
+assertions do surface there. It does not force the derivation, so a missing
+`sopsFile` can still pass; evaluate `config.system.build.toplevel.drvPath` per
+host to catch it. Without `nix` in the review sandbox, find the CI check whose
+log shows that evaluation and cite it as "evaluated by CI at <sha>", never as
+your own eval: a green formatting or test check proves nothing about the hosts.
+Name what no evaluation can see: decryption and activation.
 
 ## sops recipient audit
 
