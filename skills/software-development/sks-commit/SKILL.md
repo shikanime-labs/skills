@@ -119,7 +119,9 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
 ```
 
 - A gitlint-enforced repo enforces a **body** under B6, "body message is
-  missing", and a `Signed-off-by` under CC1. A commit with both + no
+  missing", a `Signed-off-by` under CC1, and **body lines ≤ 80 characters**
+  under B1 — a long body line fails the commit even when the subject is
+  fine, so wrap the body instead of lengthening it. A commit with both + no
   `Related:` passes. See `references/example-commit.md` for a filled example.
 - PR↔commit parity: the PR title equals the commit subject and the PR body
   restates the commit message. The landed squash subject appends the
@@ -235,6 +237,14 @@ commit only.
   explicitly when a user-level config would stamp a trailer the repo does
   not carry (a Gerrit `Change-Id`, a duplicated sign-off) — it lands in the
   stored message and only a read of the raw commit object exposes it.
+
+- **An amend commits the staged index, not the working tree.** Re-stage
+  every file you patched since the initial commit before
+  `git commit --amend` — otherwise the amend silently carries the older diff
+  and the force-push publishes only part of the change set. Verify
+  absorption by comparing `git show --stat HEAD` against
+  `git diff HEAD --stat`: an empty `git diff HEAD -- <intended file>` means
+  everything is in the commit.
 
 - **A follow-up `git commit --amend` re-renders the trailers under the
   CALLING identity — a one-line trailer append through a bare amend
