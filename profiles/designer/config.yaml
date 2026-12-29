@@ -12,9 +12,7 @@ browser:
 curator:
   consolidate: true
 fallback_providers:
-  - model: z-ai/glm-flash-latest
-    provider: custom:shikanime
-  - model: mistralai/mistral-nano-latest
+  - model: shikanime/pro-auto
     provider: custom:shikanime
 image_gen:
   provider: nous
