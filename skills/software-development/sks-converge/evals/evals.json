@@ -189,6 +189,17 @@
         "Body mentions that relevance is judged by the TREE at the branch head, never by its ancestry",
         "Body mentions a 'restack on' instruction to read the PR's files first"
       ]
+    },
+    {
+      "id": "coderabbit-config-mechanism",
+      "expected_output": "Verifies a config or module merge-overwrite finding against the pinned upstream revision and live value, and keeps a real mechanism pertinent when the rendered value already equals live.",
+      "files": [],
+      "prompt": "CodeRabbit says our config change is a no-op because the rendered value already matches the live value; is the thread pertinent?",
+      "assertions": [
+        "references/coderabbit.md: a declarative config finding is verified in 'PINNED upstream' source and the live value before it is classified",
+        "references/coderabbit.md: a real 'merge-overwrite' mechanism whose rendered value equals the live value is pertinent — address it by 'declaring' the value 'explicitly' in the diff",
+        "references/coderabbit.md: an 'explicit declaration pins the decision' and drops the dependency on the default; 'severity labels do not decide' this"
+      ]
     }
   ],
   "skill_name": "sks-converge"

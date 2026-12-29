@@ -134,12 +134,15 @@ render each field's label as a heading — fill them; cross-check the form's
 false` forbids bypassing the form. No template at any location →
 "Fallback Body Shapes" below.
 
-Machines-class repos ship no PR/issue template at repo, org, or docs level.
-Probe once per repo to confirm, then build bodies from "Fallback PR Body
-(Machines-Class Repos)": copy it, fill every field, and keep its baked rules —
-real pasted gate output, one `Related:` line, one co-author trailer. Do not
-re-derive an ad-hoc body shape each time; that template is the fleet's answer
-to the empty probe.
+The same machines-class fallback applies only when every probe is empty.
+The shikanime-labs org `.github` repo carries `PULL_REQUEST_TEMPLATE.md`
+(`# Why`, `## What`, `## Verification`, `## References`, and a Verification
+comment forbidding command lists in the body — detailed evidence goes in a
+separate PR comment). The probe still decides: when the org template
+answers, fill its headings verbatim and keep the evidence out of the body
+instead of building a Fallback Body. Evidence comments pin a head — a push
+moves the head and voids the pinned verdict, so re-post the evidence block
+for each new head sha.
 
 ## Comment etiquette (issues and PRs)
 

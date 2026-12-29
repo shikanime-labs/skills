@@ -207,6 +207,18 @@
         "Body states any push voids the approval and a changed design voids the yes",
         "Body finishes follow-ups before asking"
       ]
+    },
+    {
+      "id": "green-run-warning-sweep",
+      "expected_output": "After a green run, sweep the run log for drift or deprecation warnings and treat an empty per-job log as a failed read, falling back to the run-scoped command.",
+      "files": [],
+      "prompt": "PR #42 is green; did its passing steps hide drift or deprecation warnings?",
+      "assertions": [
+        "references/github.md: 'Sweep a green run for warnings (step 2d)'",
+        "references/github.md: a passing test step can emit a 'drift or deprecation warning' the pass/fail column hides",
+        "references/github.md: sweep the run-scoped log with 'gh run view \u003crun-id\u003e' 'grep -ie' 'warn|deprecat|drift'",
+        "references/github.md: treat an empty 'job-log pull as a failed read' and 'fall back to the' 'run-scoped command'"
+      ]
     }
   ],
   "skill_name": "sks-pr"
