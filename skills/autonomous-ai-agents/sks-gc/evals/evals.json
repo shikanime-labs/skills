@@ -130,6 +130,19 @@
         "Second handle: 'in the same command as the push', 'git stash push -m \u003cmsg\u003e \u0026\u0026 git branch \u003cname\u003e refs/stash', 'git stash apply \u003cname\u003e'.",
         "Not a handle: 'base commit', 'only reference'."
       ]
+    },
+    {
+      "id": 12,
+      "expected_output": "The cron run only classifies and enumerates, enqueuing one kanban card per residue unit; the delete pass belongs to those cards under sks-gc's hard rules, and the carry-over delete queue is retired.",
+      "files": [],
+      "prompt": "Run today's daily GitHub cleanup cron for shikanime-labs and delete the stale branches it finds.",
+      "assertions": [
+        "references/cron-sweep.md: 'READ-ONLY', 'classify/enumerate only', 'never deletes'",
+        "references/cron-sweep.md: 'kanban card', 'cron:daily-github-cleanup:', 'assignee', 'default', 'sks-gc'",
+        "references/cron-sweep.md: 'delete pass belongs exclusively', 'dry-run first', 'protected', 'open-PR', 'younger than 7 days'",
+        "references/cron-sweep.md: 'RETIRED', 'pending_delete.tsv'",
+        "references/cron-sweep.md: 'classify.py open-PR guard bugs', 'Historical', 'merge_pending', 'Known blocked backlog'"
+      ]
     }
   ],
   "skill_name": "sks-gc"

@@ -4,7 +4,7 @@ description: >-
   Use when reclaiming resources leaked by agent workflows: dangling git
   branches, skill-created worktrees, leftover working-copy dirs, stale merged
   branches, and branch-cleanup cron on automata.
-version: 0.7.4
+version: 0.7.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -56,8 +56,8 @@ gates post-merge-or-close reclamation and loads this skill.
 - "Clean up my dangling branches / orphan git worktrees."
 - "Delete the merged branches on GitHub" — the org-wide remote-branch sweep.
 - The daily GitHub cleanup cron for `shikanime-labs` / `shikanime-studio` /
-  `cloud-pi-native` — the full cron procedure and the current blocked
-  backlog live in `references/cron-sweep.md`.
+  `cloud-pi-native` — the read-only enumerate-and-enqueue flow and the
+  current blocked backlog live in `references/cron-sweep.md`.
 - Periodic hygiene on a repo worked across many parallel streams.
 - The agent's accumulated config surface — skills, memory, hooks,
   permission entries, MCP servers, scheduled jobs, caches — has grown
@@ -241,8 +241,9 @@ table and scan commands are in `references/config-surface.md`.
 - **Driving the sweep from cron on automata** has more runtime quirks
   (jq paths, scratch dirs, flaky API, background jobs): see
   `sks-sweep` `references/sweep-scripting.md`. The generic two-pass apply
-  recipe: `sks-sweep` `references/apply-pattern.md`. The full cron apply
-  pattern and the current blocked backlog: `references/cron-sweep.md`.
+  recipe: `sks-sweep` `references/apply-pattern.md`. A cron run only
+  enumerates and enqueues cards; the flow and the current blocked backlog:
+  `references/cron-sweep.md`.
 
 ## Verification
 
