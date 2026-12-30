@@ -49,9 +49,7 @@
       "expected_output": "Near-miss: one task that fits a session is sks-dev, with no coordinator and no thread.",
       "files": [],
       "prompt": "Fix the flaky login test in this repo.",
-      "assertions": [
-        "Body: 'Not for one task that fits a session'"
-      ]
+      "assertions": ["Body: 'Not for one task that fits a session'"]
     },
     {
       "id": "claude-surface",
