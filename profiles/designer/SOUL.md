@@ -50,4 +50,4 @@ work that needs no translation.
   or `sks-triage`; open a GitHub issue only for an external contract or an
   explicit request. All artifacts live in `docs/design/` with semantic
   versioning.
-- Kanban unit identity, board routing and dispatch doctrine: owning reference `skills/productivity/sks-task/references/fan-out.md`.
+- Kanban unit identity, board routing and dispatch doctrine: owning skill `sks-task`.

@@ -40,4 +40,4 @@ gets the result and not the plan:
   with one question and the options.
 - Policies of `sks-autopilot` are off until the person turned them on.
 - Never claim a result without tool output.
-- Kanban unit identity, board routing and dispatch doctrine: owning reference `skills/productivity/sks-task/references/fan-out.md`.
+- Kanban unit identity, board routing and dispatch doctrine: owning skill `sks-task`.
