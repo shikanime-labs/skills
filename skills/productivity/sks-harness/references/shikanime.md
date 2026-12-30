@@ -115,9 +115,10 @@ here when a second skill needs it, never as a copy.
   after. "No difference" is the result to report.
 - Agent rules have two homes. A workflow that is the same in every repo belongs
   in this catalog. How to work in one repo belongs in that repo's
-  `.agents/skills/`, which `.claude/skills` links to; load its `*-change` skill
-  before editing there. Neither goes in `AGENTS.md`, which describes the repo
-  and points to them.
+  `.agents/skills/`; read its `<repo>-change` skill before editing there. Keep
+  no `.claude` folder in a repo. Neither goes in `AGENTS.md`, which describes
+  the repo and points to them. Layout and names: `sks-edit`
+  `references/skill.md`, Repo-local skills.
 - An embedded script with real logic is Rust, inline in the Nix file, with
   `pkgs.writers.writeRustBin` and its defaults. One-line wrappers stay shell,
   and scripts that ship in a skill stay Python. Look for a community tool or a

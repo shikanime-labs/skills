@@ -152,6 +152,18 @@ until a full pass comes up empty:
 4. Post one head-pinned review per head (`sks-review`
    `references/re-review-head-movement.md`).
 
+## After the merge
+
+"Merged" is not the end. Do these in order, also when no issue is linked:
+
+1. Check the live result, not the merge: the running pod, host, site or
+   package shows the new value.
+2. Open `sks-doc` `references/record.md` and follow it. Whatever cost you time
+   or surprised you in this unit is a lesson: write it into the skill or page
+   that would have warned you, and open that change as a pull request.
+3. Close the linked issue, if there is one, and retire the worktree.
+4. Report, with the `Recorded:` line. Do not start a new unit in its place.
+
 ## Done
 
 - Done means proven: the checks ran and passed, the PR's state and head were read
