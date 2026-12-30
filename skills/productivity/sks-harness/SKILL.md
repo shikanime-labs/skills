@@ -5,7 +5,7 @@ description: >-
   Mistral Vibe, dsh, Claude Code), or running gh as another account: ecosystem
   map, environment facts, identity switch.
 user-invocable: false
-version: 0.10.0
+version: 0.11.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -46,6 +46,8 @@ with each other.
 - A `gh` operation must run under another account: read
   `references/identity-switch.md`. It locks, switches, proves the flip and
   restores.
+- A Hermes profile lacks its credentials, or a profile was created or a token
+  rotated: read `references/hermes-credentials.md`.
 - Starting work in any target-org repo, before picking a workflow skill.
 - Unsure which sibling skill owns a concern — the family table routes it.
 - Sibling skills appear to conflict — this doctrine arbitrates.
