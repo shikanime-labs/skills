@@ -15,6 +15,14 @@ to a superseded head lands on the old-commit view and reads as
 unreviewed on the current files. Verify each inline anchor before
 posting (`references/inline-comments.md`).
 
+## Unattended posting
+
+A Hermes run with nobody present refuses `gh api` writes, except the review
+POST its profile allows, matched as text. Use the command in
+`references/inline-comments.md` exactly as written, in its own call. When it
+is still refused, do not try another route: keep the payload, block the card
+and say the review was not posted. Never report such a review as done.
+
 ## Re-fired review requests
 
 Before posting anything on a re-fired review request, compare the current
