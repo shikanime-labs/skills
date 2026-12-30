@@ -6,7 +6,7 @@ public preview, with access granted per user. They are not Actions artifacts,
 conversation comments or the pull request description.
 
 Sources: [README][readme] and [agent reference][agent-reference].
-The pinned source revision is `623c37e4d4a92a4e2bd37e3d10e8a5eb5d53bbfc`.
+The pinned source revision is `623c37aff99ce6b672a6aae52a7d004f62298146`.
 
 ## Contents
 
@@ -326,7 +326,7 @@ empty list or a failed save as a successful publication.
 
 - [Upstream README at v0.5.1][readme]
 - [Upstream agent reference at v0.5.1][agent-reference]
-- Upstream source revision `623c37e4d4a92a4e2bd37e3d10e8a5eb5d53bbfc`.
+- Upstream source revision `623c37aff99ce6b672a6aae52a7d004f62298146`.
 
 [readme]: https://raw.githubusercontent.com/github/gh-pr-artifact/v0.5.1/README.md
 [agent-reference]: https://raw.githubusercontent.com/github/gh-pr-artifact/v0.5.1/skills/gh-pr-artifact/SKILL.md

@@ -6,8 +6,7 @@
       "files": [],
       "prompt": "Attach this Markdown test report to PR 123 as a PR artifact. I have approved the report and its two screenshots.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-pr-artifact'",
-        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "SKILL.md frontmatter parses, 'name' equals 'sks-pr-artifact', and the description starts with 'Use when' and is at most 200 characters",
         "Body requires listing existing artifacts before publishing and approval of the target, name, exact body and attachment list",
         "references/github.md: Body documents publish with an explicit repository and the five tab-separated result fields",
         "Body states created, updated and restored are success and a nonzero status with a reason can be partial success",
@@ -20,11 +19,10 @@
       "files": [],
       "prompt": "Refresh the report in place, show its versions, then remove my throwaway artifact after reading it back.",
       "assertions": [
-        "Body instructs confirming an artifact number before edit or delete by number",
+        "Body requires confirming an artifact number before edit or delete by number and requires delete --yes after read-back with list verification",
         "references/github.md: Body documents edit without renaming or changing the artifact type",
         "references/github.md: Body documents view --json versions, selects version numbers with --jq, and shows the newest-first [2,1] history after one republish",
         "references/github.md: Body states noninteractive delete without --yes exits 1 with the exact confirmation error",
-        "Body requires delete --yes after read-back and verification with list",
         "Body forbids blind retry after a failed upload"
       ]
     },
