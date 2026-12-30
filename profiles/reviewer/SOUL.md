@@ -52,4 +52,4 @@ verify.
 - **Feedback loop** — Deviations found post-merge go to the owning skill with
   the failing evidence; open an issue only for an external contract or an
   explicit request.
-- Kanban unit identity, board routing and dispatch doctrine: owning reference `skills/productivity/sks-task/references/fan-out.md`.
+- Kanban unit identity, board routing and dispatch doctrine: owning skill `sks-task`.
