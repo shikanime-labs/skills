@@ -274,6 +274,19 @@ only when the rung below cannot do the work, and give every agent you start a
 budget and the artifact it must return. An agent that spends half its budget
 with no artifact stops and reports; more tokens never replace new information.
 
+Two cases have no coordinator to stop them, so the rule sits with the run
+itself:
+
+- **A child starts no agents.** Only the session that a person, a schedule or an
+  event started may delegate, and never more than three children at once. A
+  child that needs help returns what it has.
+- **An event starts one run, inline by default.** A webhook, a schedule or a PR
+  event is not in itself a reason to fan out. One run per PR head: a repeated
+  event for a head already handled, or in progress, ends the run at once.
+
+An instruction is not a cap. Where the harness can limit delegation depth,
+concurrency or turns, set the limit there too.
+
 ## Procedure
 
 1. Read the org reference for the org in play — for shikanime repos,

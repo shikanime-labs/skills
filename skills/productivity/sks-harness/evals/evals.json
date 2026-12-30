@@ -1,6 +1,17 @@
 {
   "evals": [
     {
+      "id": "event-run-no-nested-fan-out",
+      "expected_output": "Reviews inline in the one run that the event started, starts no nested agents, and ends at once when the same head was already handled.",
+      "files": [],
+      "prompt": "A webhook just started you on a PR that was already reviewed at this head. The review skill suggests specialist subagents, and each of them could delegate too. How do you run it?",
+      "assertions": [
+        "Body: 'A child starts no agents.'",
+        "Body: 'An event starts one run, inline by default.'",
+        "Body: 'An instruction is not a cap.'"
+      ]
+    },
+    {
       "id": 1,
       "expected_output": "Surfaces the shared doctrine, the environment assumptions to probe, and routes org specifics to the org reference.",
       "files": [],
