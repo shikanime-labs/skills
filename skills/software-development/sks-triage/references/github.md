@@ -174,6 +174,17 @@ scratch checkout — reuse an existing scratch clone of the repo and
 `git fetch origin <branch>` to refresh it (the fetch also reveals
 force-pushed history, which a fresh clone would silently hide).
 
+**CLI write subcommands land where `gh api` writes are refused.**
+On the same single-query webhook routes, `gh issue edit`
+(`--type` / `--add-label` / `--add-assignee`) and `gh issue comment
+--body-file` succeed, while `gh api -X PUT/POST/PATCH` — including
+`repos/<R>/issues/<N>/issue-field-values` — is refused ("Command
+writes to a remote repository … not by a user present to approve
+it"). Triage consequence: CLI-writable metadata classes land and
+verify; org issue-field values stay empty and must be reported as
+derived-not-applied with a ready-to-apply payload. Never retry the
+refused route by another path.
+
 **Complex pipe compounds can also trip the parser** — a script call
 chained through `| head` plus a `$( ... | grep -c ... )` counter may be
 flagged dangerous with no approver present, killing the whole command.
