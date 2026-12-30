@@ -5,7 +5,7 @@ description: >-
   humanizing prose that reads as AI output: match the edited file to a topic and
   load its reference.
 user-invocable: false
-version: 0.9.1
+version: 0.9.2
 author: Automata
 license: Apache-2.0
 metadata:
