@@ -14,7 +14,7 @@ the work, take the first row that fits:
 | --- | --- | --- |
 | runs with the machine off | cloud scheduled task, `/schedule` | 1 hour |
 | needs local files or tools | Desktop scheduled task | 1 minute |
-| a wait inside an open session | `/loop`, or a one-time reminder | 1 minute |
+| a wait that ends before the session does | `/loop`, or a one-time reminder | 1 minute |
 | no claude.ai login | system cron and `claude -p` | the cron's own |
 
 - A cloud task starts on a schedule, an API call or a GitHub event. It works in
@@ -23,6 +23,8 @@ the work, take the first row that fits:
 - `/schedule list`, `/schedule update` and `/schedule run` read the roster,
   change a task and start one. `/schedule` does not work inside a cloud
   session: use the web page there.
+- Deferred work that must survive the session never goes to `/loop`: use a
+  cloud or Desktop task.
 - `/loop` tasks fire only while the session runs and is idle. A recurring one
   expires after 30 days, and missed runs are not caught up.
 - The stable job identity is the idempotency key: the entry names the
