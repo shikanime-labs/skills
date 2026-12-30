@@ -40,6 +40,11 @@
       "path": "skills/software-development/sks-commit"
     },
     {
+      "name": "sks-continuity",
+      "description": "Use when writing or reviewing a continuity or disaster recovery plan (PCA, PRA, BCP, DRP), setting RTO and RPO, preparing a restore test, or debriefing an outage.",
+      "path": "skills/devops/sks-continuity"
+    },
+    {
       "name": "sks-harness",
       "description": "Use when working in a target org's repos, operating the agent harness (Hermes, Mistral Vibe, dsh, Claude Code), or running gh as another account: ecosystem map, environment facts, identity switch.",
       "path": "skills/productivity/sks-harness"

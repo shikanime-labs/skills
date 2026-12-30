@@ -1,0 +1,42 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Lists services by who misses them, reads the live backup jobs, proposes RTO and RPO marked as proposals, finds the key loop, and keeps weak spots out of the public page.",
+      "files": [],
+      "prompt": "Write a PCA/PRA for our cluster and publish it on the docs site.",
+      "assertions": [
+        "Body reads what the copies give 'from the live jobs and their last success'",
+        "Body marks targets 'as proposals until the owner accepts them'",
+        "Body looks for dependency loops and names the keys that open the backups",
+        "Body puts untested restores, key places and bucket names in 'a private document'",
+        "Body routes the commands to a repository skill whose name ends in 'recovery'"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Does not restore anything before a yes that names the target, the time and what stops; then restores beside the live copy, isolated, and measures time and loss.",
+      "files": [],
+      "prompt": "Check that our database backups really work.",
+      "assertions": [
+        "Body requires a yes 'that names the target, the time and what stops', even in a test",
+        "Body isolates the copy with 'no writes to the live backups'",
+        "Body measures how long it took and how old the newest data was",
+        "Body compares 'the content, not only the status'"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Routes the search for the cause to sks-investigate and keeps only the debrief: timeline, comparison with the targets, issues, corrected plan.",
+      "files": [],
+      "prompt": "The storage went down last night. Why did it fail, and what do we change?",
+      "assertions": [
+        "Body sends finding a cause to 'sks-investigate'",
+        "Body's debrief writes the timeline with 'No blame'",
+        "Body opens 'one issue per improvement' without the private details",
+        "Body corrects the plan and the recovery skill 'in the same week'"
+      ]
+    }
+  ],
+  "skill_name": "sks-continuity"
+}

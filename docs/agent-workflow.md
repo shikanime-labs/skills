@@ -77,7 +77,7 @@ python3 scripts/catalog-audit.py --roles ../../..
 | Layer | Skill | Role | Depends on | Used by |
 | --- | --- | --- | --- | --- |
 | 0 | `sks-design` | direct | none | none |
-| 0 | `sks-doc` | both | none | `sks-autopilot`, `sks-coordinate`, `sks-dev`, `sks-investigate`, `sks-iterate`, `sks-maintenance` |
+| 0 | `sks-doc` | both | none | `sks-autopilot`, `sks-continuity`, `sks-coordinate`, `sks-dev`, `sks-investigate`, `sks-iterate`, `sks-maintenance` |
 | 0 | `sks-edit` | both | none | `sks-audit`, `sks-bonjour`, `sks-comment`, `sks-commit`, `sks-curate`, `sks-dev`, `sks-issue`, `sks-maintenance`, `sks-pr`, `sks-release`, `sks-review`, `sks-tldr`, `sks-triage` |
 | 0 | `sks-harness` | both | none | every skill |
 | 0 | `sks-pr-artifact` | direct | none | none |
@@ -90,10 +90,11 @@ python3 scripts/catalog-audit.py --roles ../../..
 | 2 | `sks-comment` | both | `sks-edit`, `sks-review` | `sks-dev`, `sks-issue`, `sks-iterate`, `sks-land`, `sks-plan` |
 | 2 | `sks-milestone` | both | `sks-task`, `sks-triage` | `sks-iterate`, `sks-plan`, `sks-release` |
 | 2 | `sks-project` | both | `sks-task`, `sks-tldr` | `sks-curate`, `sks-dev`, `sks-iterate`, `sks-land`, `sks-maintenance`, `sks-plan`, `sks-repo`, `sks-schedule` |
-| 3 | `sks-issue` | both | `sks-comment`, `sks-edit`, `sks-task`, `sks-triage` | `sks-audit`, `sks-bonjour`, `sks-curate`, `sks-dev`, `sks-iterate`, `sks-land`, `sks-maintenance`, `sks-plan`, `sks-pr` |
+| 3 | `sks-issue` | both | `sks-comment`, `sks-edit`, `sks-task`, `sks-triage` | `sks-audit`, `sks-bonjour`, `sks-continuity`, `sks-curate`, `sks-dev`, `sks-iterate`, `sks-land`, `sks-maintenance`, `sks-plan`, `sks-pr` |
 | 3 | `sks-repo` | direct | `sks-project` | none |
 | 3 | `sks-schedule` | both | `sks-project`, `sks-task` | `sks-audit`, `sks-autopilot`, `sks-gc` |
 | 4 | `sks-bonjour` | direct | `sks-edit`, `sks-issue`, `sks-tldr`, `sks-triage` | none |
+| 4 | `sks-continuity` | direct | `sks-doc`, `sks-issue` | none |
 | 4 | `sks-gc` | both | `sks-schedule` | `sks-adversarial`, `sks-autopilot`, `sks-converge`, `sks-dev`, `sks-swarm` |
 | 5 | `sks-adversarial` | both | `sks-gc`, `sks-investigate`, `sks-task` | `sks-audit`, `sks-plan`, `sks-swarm` |
 | 5 | `sks-converge` | both | `sks-gc`, `sks-investigate` | `sks-autopilot`, `sks-land`, `sks-pr` |
