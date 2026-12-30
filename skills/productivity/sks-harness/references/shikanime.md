@@ -71,6 +71,13 @@ here when a second skill needs it, never as a copy.
 - A relief that is meant to disappear, such as a temporary patch on a cluster,
   is applied by hand and reported. Anything that must last is a PR.
 
+## Issues
+
+- Repos ship no issue templates of their own. The org forms are in
+  `shikanime-labs/.github` under `.github/ISSUE_TEMPLATE/`: `BUG-REPORT`,
+  `EXPERIMENT`, `IMPROVEMENT` and `TASK`. Blank issues are off, so read the form
+  and use its headings. Issue fields: `sks-triage` `references/issue.md`.
+
 ## Approval and landing
 
 - The org "Landing protections" ruleset requires a code-owner review, so

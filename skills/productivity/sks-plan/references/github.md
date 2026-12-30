@@ -98,7 +98,7 @@ filtered on `content.number`: `item-add` prints a long node id that a
 "Could not resolve to a node" while the item sits in the default column.
 
 ```bash
-gh project item-list <board> --owner <board-owner> --limit 200 \
+gh project item-list <board> --owner <board-owner> --limit 1000 \
   --format json
 ```
 
@@ -108,6 +108,6 @@ gh project item-list <board> --owner <board-owner> --limit 200 \
 gh api repos/<org>/<repo>/milestones --jq '.[].title'   # milestone exists
 gh issue list -R <org>/<repo> --json number,milestone \
   --jq '.[] | select(.milestone.title == "<goal>") | .number'
-gh project item-list <board> --owner <board-owner> --limit 200 --format json \
+gh project item-list <board> --owner <board-owner> --limit 1000 --format json \
   --jq '.items[] | select(.status == "Ready") | .content.number'
 ```

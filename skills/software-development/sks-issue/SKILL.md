@@ -5,7 +5,7 @@ description: >-
   issue to convergence: problem statement, command-decidable acceptance
   tasklist, create then triage.
 user-invocable: false
-version: 0.8.0
+version: 0.8.1
 author: Automata
 license: Apache-2.0
 metadata:

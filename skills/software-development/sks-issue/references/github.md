@@ -48,8 +48,16 @@ gh label list --repo <org>/<repo> --limit 100
 ```
 
 ```bash
-gh issue create --repo <org>/<repo> --title "<summary>" --label <type> --body "..."
+gh issue create --repo <org>/<repo> --title "<summary>" --label <type> \
+  --body-file <file> --type <TypeName> --milestone "<title>" \
+  --assignee <login> [--blocked-by <N | full-issue-URL>]
 ```
+
+`--type` sets the issue type at creation (read back with
+`gh issue view <N> --repo <R> --json issueType`); `--blocked-by` records
+the dependency on the blocked item at creation — a cross-repo blocker
+takes the full issue URL, and the edge reads back at
+`gh api repos/<R>/issues/<N>/dependencies/blocked_by`.
 
 ## Post findings as a comment (step 2)
 
@@ -75,7 +83,8 @@ questions route to Discussions, not issues.
 ## Issue type and clone-free writes (step 3)
 
 Clone-free field writes: `gh issue create` prints the issue URL and has no
-`--json` flag — parse the number from the URL. The issue type is a GraphQL
+`--json` flag — parse the number from the URL. The type is set at creation
+with `--type <TypeName>`; retyping an existing issue needs the GraphQL
 write, `updateIssueIssueType(input:{issueId, issueTypeId})`, with `issueId`
 from `gh api repos/<R>/issues/<N> --jq .node_id` and `issueTypeId` read from
 a sibling issue of the DESIRED type — a same-repo sibling can carry any
@@ -113,8 +122,9 @@ gh project item-list <board> --owner <owner> --format json
 ## Clone-free field writes
 
 `gh issue create` prints the issue URL and has no `--json` flag — parse
-the number from the URL. The issue type is a GraphQL write,
-`updateIssueIssueType(input:{issueId, issueTypeId})`, with `issueId` from
+the number from the URL. The type is set at creation with
+`--type <TypeName>`; retyping an existing issue needs the GraphQL
+write, `updateIssueIssueType(input:{issueId, issueTypeId})`, with `issueId` from
 `gh api repos/<R>/issues/<N> --jq .node_id` and `issueTypeId` read from a
 sibling issue of the DESIRED type — a same-repo sibling can carry any
 type, so copying the first sibling's id sets that sibling's type, not

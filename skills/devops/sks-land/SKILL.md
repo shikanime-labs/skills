@@ -5,7 +5,7 @@ description: >-
   approval, or fastlaning one the user calls trivial: run the gates, merge,
   close the linked issue deliberately.
 user-invocable: false
-version: 0.13.0
+version: 0.13.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -189,10 +189,10 @@ read the repo's merge settings first — the settings read and the
 explicit title-and-body merge payload live in
 `references/landing-gates.md`; a force-push over a head the operator is
 reviewing is never the lazy option. A merge-queue lane takes no
-merge-time message: the generated squash keeps `Signed-off-by` but
-regenerates `Co-authored-by`
-from commit authorship, so read the trailers back by name from the
-landed commit per `references/shikanime.md`.
+merge-time message. A PR with one commit can keep both trailers, while a
+squash built from the title and PR body regenerates `Co-authored-by` from
+commit authorship. Assume neither: read the trailers back by name from the
+landed commit per `references/shikanime.md`, and report a missing one.
 
 CI red at merge time: reproduce the failing check on `main` first —
 if main fails identically the red is repo-level; never self-authorize

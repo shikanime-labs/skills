@@ -4,7 +4,7 @@ description: >-
   Use when tracking issue/PR advancement on an org board: resolve the board from
   context or provision one, set Status to the real phase, audit drift.
 user-invocable: false
-version: 0.7.4
+version: 0.7.5
 author: Automata
 license: Apache-2.0
 metadata:

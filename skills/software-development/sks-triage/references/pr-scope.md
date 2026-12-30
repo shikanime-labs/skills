@@ -179,7 +179,7 @@ metadata edit.
 gh pr view "$N" --repo "$R" --json number,title,labels,assignees,\
 milestone,reviewRequests
 # Development link to the issue present (closingIssuesReferences non-empty)
-gh project item-list <number> --owner <board-owner> --limit 200 --format json \
+gh project item-list <number> --owner <board-owner> --limit 1000 --format json \
   --jq '.items[] | select(.content.number == <N>)'
 # board read-back: every custom field on the card is decided — set, or
 # skip recorded with its reason; unset-and-unnamed fails triage

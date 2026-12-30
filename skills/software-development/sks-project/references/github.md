@@ -56,13 +56,18 @@ with the stale id fails again and masks the real state.
 ## Read an item by number (step 1)
 
 `gh project item-list` takes the project number/owner, not a repo, so one
-call covers every repo the board tracks. **Always pass `--limit 200`** — the
-default 30 truncates and returns "no item" for real cards.
+call covers every repo the board tracks. **Set `--limit` above the board's item
+count** (`totalCount` in the output). The default 30 truncates and returns "no
+item" for real cards.
 
 ```bash
-gh project item-list <number> --owner <board-owner> --limit 200 --format json \
+gh project item-list <number> --owner <board-owner> --limit 1000 --format json \
   --jq '.items[] | select(.content.number == <N>) | {id, status, title}'
 ```
+
+In the JSON, field values are lowercase top-level keys such as `status`, and a
+field that is not set has no key. There is no `fieldValues` key. Write the output
+to a file and parse that, because a terminal can add control characters.
 
 ## Add an item (step 2)
 
@@ -104,7 +109,7 @@ own success output. A review request decides `review`.
 The printed status equals the intended column, or the move did not happen.
 
 ```bash
-gh project item-list <number> --owner <board-owner> --limit 200 --format json \
+gh project item-list <number> --owner <board-owner> --limit 1000 --format json \
   --jq '.items[] | select(.content.number == <N>) | .status'
 ```
 

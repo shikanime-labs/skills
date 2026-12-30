@@ -175,7 +175,7 @@ guess or reuse a generic string. Post a comment first, then close.
 gh issue view "$N" --repo "$R" --json number,title,labels,assignees,milestone,projectCards,blockedBy,blocking
 gh api repos/"$R"/issues/"$N" \
   --jq '{type: (.type // ""), parent: (.parent_issue.number // null)}'
-gh project item-list <number> --owner <board-owner> --limit 200 --format json \
+gh project item-list <number> --owner <board-owner> --limit 1000 --format json \
   --jq '.items[] | select(.content.number == <N>)'
 # board read-back: every custom field on the card is decided — set, or
 # skip recorded with its reason; unset-and-unnamed fails triage
