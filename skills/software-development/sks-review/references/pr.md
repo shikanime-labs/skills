@@ -65,8 +65,8 @@ PR; a diff touching no skill files skips this step.
 **1e — PR convention ledger.** Before the verdict on a PR, run
 the PR Conformance Ledger below live at the
 current head. `sks-pr` owns the conventions; a determinable
-failure posts under the `## Flag test` and blocks `APPROVE` until
-the author or triager fixes it or waives it on the PR. For a
+failure goes in one line of the review body and never blocks
+`APPROVE`. For a
 local diff with no PR, apply only the items that exist locally.
 
 **1f — Deterministic gate and context bundle.** Run `references/pipeline.md`
@@ -105,12 +105,9 @@ known shapes, the checklist catches the missing defenses.
 load `references/nixos-modules.md` and run its checks alongside this
 pass.
 
-**4 — Parallel specialists.** Self-review checklist first,
-`references/review.md`. Run `references/pipeline.md` pass 2: fan out the
-specialist subagents on the step 1f bundle; under the
-`references/execution-pitfalls.md` cap run the lenses inline, unattended
-reviews fan out whatever the size. `passed` false on any security/logic
-finding.
+**4 — Specialist lenses.** Run `references/pipeline.md` pass 2 on the step 1f
+bundle, inline unless the diff is above its cap. `passed` false on any
+security/logic finding.
 
 **5 — Line-by-line.** Correctness (edge/error paths), maintainability
 (naming/DRY/no premature abstraction), conventions.
@@ -166,12 +163,6 @@ body (author amends — reviewer never pushes).
 Posting mechanics — payload file and head pin, and the re-fire
 rule: `references/posting.md` — load before posting a PR review.
 
-Mark viewed: once the review is accepted, mark the files the pass read as
-viewed under the identity that posted it, then read the state back over
-the whole PR (`references/commands.md`). A file left `UNVIEWED` was not
-reviewed — review it before closing the pass. A `DISMISSED` file changed
-since the last pass: re-review it, never only re-mark it.
-
 Verdict-choice rules (look-back corroboration, the
 requested-review COMMENT case, bot-authored PRs):
 `references/posting.md`.
@@ -197,8 +188,7 @@ review.
 
 Done when: an empty change ended as a warning with no review posted;
 all findings posted inline (severity-prefixed) in one review
-pinned to the current head, every reviewed file read back `VIEWED`
-by the posting identity, the skills ledger (`references/skills.md`,
+pinned to the current head, the skills ledger (`references/skills.md`,
 step 1d) discharged or its failures posted as findings in that
 review, body = verdict + praise (2-3 sentences),
 corrected commit message suggested, and the posted review read back
@@ -214,15 +204,11 @@ PR review. The conventions are in
 `sks-edit` `references/pr-conventions.md`; this file is the review
 checklist over them.
 
-A code-clean
-diff on a non-conforming PR is not an approvable review — check the PR
-itself against the conventions, not only the diff. Run them as a
-ledger live at the current
-head: title parity with the head commit subject under the repo's own
+Check them once, from one read of the PR at the current head: title parity with
+the head commit subject under the repo's own
 class rules; body headings verbatim from the probed repo-then-org
 template; base `main` or the declared stack parent; draft state; triage
-completeness (labels, assignee, milestone, board card, reviewer — an
-empty determinable field is a failure, not a detail to skip);
+completeness (labels, assignee, milestone, board card, reviewer);
 Development linkage read back through `closingIssuesReferences` with no
 closing keyword or issue-link line in the body; and `mergeable`,
 `mergeStateStatus`, `reviewDecision`, and unresolved-thread count
@@ -232,14 +218,8 @@ unmergeable even once APPROVED (`gh api
 repos/<org>/<repo>/commits/<head-sha> --jq .commit.verification`), so
 report it as a gate note before the approval is spent. This ledger is PR
 metadata and body shape, distinct from the code conventions in step 5.
-Record each item
-pass/fail; a determinable failure is posted as a finding under the
-`## Flag test` and blocks `APPROVE` and thread resolution until the
-author or triager fixes it or waives it on the PR — the reviewer
-reports, never pushes the fix. Resolved threads never imply approval:
-`reviewDecision` persists per head until the current head is
-re-reviewed. For a local diff with no PR, apply only the items that
-exist locally (commit subject, drafted body template) and mark the
-rest not applicable. Reviewing a PR whose ledger was never run repeats
-the defect at landing, where template, linkage, and triage fixes cost
-an extra edit round on an already-reviewed head.
+Name the
+failures in one line of the review body. They never become findings and never
+block `APPROVE`: a merge gate already enforces the ones that matter, and the
+author or triager fixes the rest. For a local diff with no PR, apply only the
+items that exist locally (commit subject, drafted body template).

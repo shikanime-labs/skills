@@ -1,11 +1,11 @@
 # Multi-Pass Review Pipeline
 
 Four passes reproduce a layered review pipeline instead of one diff prompt:
-deterministic gate and context, parallel specialist subagents, a critic noise
+deterministic gate and context, the specialist lenses, a critic noise
 filter, then the walkthrough post. The passes are steps, not rituals: a small
 diff runs every pass inline in one head — delegating under ~30k chars is slower
 and less reliable, `references/execution-pitfalls.md`. Fan out only when the
-diff exceeds one head's reliable span or the review runs unattended.
+diff exceeds one head's reliable span, attended or not.
 
 ## Pass 1 — Deterministic gate and context bundle
 
@@ -13,8 +13,9 @@ Collect the evidence before any LLM judgement:
 
 1. Metadata, comments, and the merge-base diff, `references/pr.md` step 1,
    `references/unattended-pr-fetch.md`.
-2. Run the repo's own linters, type-checkers, and test suite on the changed
-   files, plus `semgrep --config=auto` when installed,
+2. Read the CI results. Only for a check CI does not run, run the repo's own
+   linters, type-checkers, and tests on the changed files, plus
+   `semgrep --config=auto` when installed,
    `ruff`/`eslint`/`tsc`/`go vet`/`pytest` class. Record exact tool
    errors; absent tools skip silently and the verdict still runs.
    When the repo has a structural-health or maintainability analyzer,
@@ -33,10 +34,12 @@ The bundle — the diff plus scan results: static-tool output and the caller/tes
 map — is the shared input for every pass-2 specialist, the dispatch input
 `references/review.md` defines.
 
-## Pass 2 — Parallel specialist subagents
+## Pass 2 — Specialist lenses
 
-Fan out via `delegate_task`; harness mapping:
-`sks-task/references/fan-out.md`. One task per specialist. Each
+Work through the four lenses inline. Above the ~30k-char cap, split the files
+between at most two children via `delegate_task`; harness mapping:
+`sks-task/references/fan-out.md`. Each child applies all four lenses to its
+files, stops at 25 tool calls, and never delegates. Each
 child receives the full bundle inline in its own context — a child knows
 nothing about this session — and
 returns the fail-closed JSON contract of `references/review.md`, unparseable =
@@ -58,8 +61,8 @@ FAIL:
 
 ## Pass 3 — Critic / noise filter
 
-One critic subagent, inline on a small diff, takes the union of specialist
-findings and grounds each one before it may post:
+The reviewing head takes the union of the findings itself, never a subagent,
+and grounds each one before it may post:
 
 - the line number is real at the head sha — fetch the file and confirm the cited
   text sits there;

@@ -16,8 +16,9 @@ before claiming or denying authorship in chat.
 ## Already-merged PRs
 
 Before scoping ANY review request, read `state`/`mergedAt`
-(`gh pr view <N> --json state,mergedAt,mergeCommit`): an already-merged PR
-is a post-merge review — re-fetch the live head, grade findings against
+(`gh pr view <N> --json state,mergedAt,mergeCommit`). A merged or closed PR
+ends the review there with a one-line result. Only when the request asks for a
+post-merge review, do one — re-fetch the live head, grade findings against
 merged main (a defect that landed is a follow-up finding for the author to
 fix forward, never a merge gate), and post `event=COMMENT` noting it is
 post-merge. Also diff the PR head against the merge commit — a non-empty

@@ -12,11 +12,17 @@ agent:
   environment_probe: false
   gateway_notify_interval: 600
   max_turns: 60
-  reasoning_effort: max
+  reasoning_effort: high
   verbose: false
-  verify_on_stop: true
+  verify_on_stop: false
 browser:
   cloud_provider: nous
+compression:
+  threshold_tokens: 100000
+delegation:
+  compression_threshold_tokens: 60000
+  max_concurrent_children: 2
+  max_iterations: 30
 fallback_providers:
   - model: shikanime/flash-auto
     provider: custom:shikanime

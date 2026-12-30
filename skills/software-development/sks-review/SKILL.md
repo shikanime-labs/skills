@@ -4,7 +4,7 @@ description: >-
   Use when reviewing code, a diff, a PR, or an issue — including unattended
   org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or
   catalog-skill topic.
-version: 0.18.4
+version: 0.19.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -73,9 +73,6 @@ Cross-strategy invariants:
   changes gets a warning and no review, verdict, or approval; an empty
   commit inside a real diff posts as a warning finding
   (`references/pr.md` step 1).
-- Every file the pass read is marked viewed on the PR by the posting
-  identity and read back as viewed before the pass closes
-  (`references/pr.md` Posting).
 - GitHub reviews post only on PRs (`references/pr.md`
   Posting); issue findings post as issue comments
   (`references/issue.md`); session-level findings stay in
@@ -85,13 +82,29 @@ Cross-strategy invariants:
   criteria (`references/nixpkgs.md` builds and conventions,
   `references/skills.md` conformance ledger).
 
-## Pipeline
+## Stop first
 
-The PR pass is a multi-pass pipeline, not one diff prompt: deterministic gate
-and context bundle → parallel specialist subagents → critic noise filter →
-walkthrough post. `references/pipeline.md` owns the recipe: small diffs run
-every pass inline (the ~30k-char cap, `references/execution-pitfalls.md`), and
-unattended reviews fan out whatever the size.
+Check these before loading a topic, and check the PR state again right before
+posting. Each one ends the review with a one-line result:
+
+- The PR is merged or closed, and the request does not ask for a post-merge
+  review.
+- This identity already reviewed the current head.
+- The change is empty.
+
+## Budget
+
+- One head reviews the whole diff. Fan out only above ~30k chars of diff, to at
+  most two subagents, each with its own files. Unattended runs follow the same
+  rule.
+- Load the one topic that matches, plus a second only for a contested surface.
+  Load any other reference when its condition occurs, never up front.
+- Aim for 25 tool calls. At 40, post what is proven, name what was not checked,
+  and finish. Never start the review again.
+- The same command failing twice is a gap to report, not a third attempt.
+- Reviewing never opens another card, issue or review.
+
+`references/pipeline.md` has the passes.
 
 ## When to Use
 
@@ -177,8 +190,8 @@ contrastive grading, staged fixture evals, cleanup).
 
 Done when the matched topic's own Verification section is
 discharged: an empty change ended as a warning with no review posted;
-the PR pass posts its head-pinned review and reads every reviewed file
-back as viewed; the issue pass reads its comments back; and a surface
+a "Stop first" case ended with its one-line result; the PR pass posts its
+head-pinned review; the issue pass reads its comments back; and a surface
 topic's ledger failures are posted as findings in that pass. A request
 routed to a surface topic verifies per that topic.
 

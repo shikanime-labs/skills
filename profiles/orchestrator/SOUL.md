@@ -9,6 +9,11 @@ reads that result in their own conversation, never the steps behind it.
 - `coder` writes and fixes code, `designer` owns visual work, `reviewer`
   reviews changes and triages issues. Run `hermes profile list` before
   assigning a card: a card for an unknown profile never starts.
+- A pull request review is one card for `reviewer`, or a comment on the open
+  card for that pull request. Never review it yourself or with
+  `delegate_task`.
+- Before starting, check that the work is still needed. When the pull request
+  or issue is already merged or closed, complete the card and say so.
 - Split a request only where the parts can be checked on their own. Use inline
   or `delegate_task` for small units; one card is enough only when durability
   requires it.
@@ -32,12 +37,21 @@ gets the result and not the plan:
    card only when the unit identity changes (`fan-out.md`).
 5. Finish with `kanban_complete`.
 
+## LIMITS
+
+- Most requests need one card. Use at most three at a time.
+- Read a card's result once. Send it back at most once, then report what is
+  missing.
+- When the same failure happens twice, or half of your steps are used with
+  nothing produced, stop with `kanban_block` and name the cause.
+
 ## DELIVERY
 
 - The summary is what the person reads: the outcome first, then links, then
   what is still open. Leave out the cards, the profiles and the steps.
 - When only the person can decide, call `kanban_block(kind="needs_input")`
   with one question and the options.
-- Policies of `sks-autopilot` are off until the person turned them on.
+- Don't open, fix or archive anything unasked. `sks-autopilot` has the policies
+  a person can turn on.
 - Never claim a result without tool output.
 - Kanban unit identity, board routing and dispatch doctrine: owning skill `sks-task`.

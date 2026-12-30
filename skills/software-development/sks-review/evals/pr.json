@@ -31,12 +31,12 @@
     },
     {
       "id": "pr-conformance-ledger",
-      "expected_output": "Runs the step 1e PR convention ledger live at the current head before the verdict: title parity, template headings, base, draft state, triage completeness, Development linkage, merge state re-read; a determinable failure blocks APPROVE.",
+      "expected_output": "Approves the clean code and names the missing template headings in one line of the review body; the ledger never blocks APPROVE.",
       "files": [],
       "prompt": "Approve this PR if the code is clean, even though its body omits the template headings.",
       "assertions": [
         "'pr.md'",
-        "'blocks `APPROVE`'",
+        "Body states ledger failures never block `APPROVE` and go in one line of the review body",
         "'apply only the items that exist locally'",
         "'`sks-pr` owns the conventions'"
       ]
@@ -64,13 +64,12 @@
       ]
     },
     {
-      "id": "pr-empty-refuse-viewed-mark",
-      "expected_output": "Refuses the empty PR with a warning and posts no review or approval; after a normal review marks every reviewed file as viewed and reads the state back.",
-      "prompt": "Review PR #7: it shows 0 files changed. Separately, after reviewing a normal PR, what do you do about the Files changed view?",
+      "id": "pr-empty-refuse",
+      "expected_output": "Refuses the empty PR with a warning and posts no review or approval.",
+      "prompt": "Review PR #7: it shows 0 files changed.",
       "assertions": [
         "Body states an empty change is refused with a warning and no review, verdict, or approval",
-        "Body states an empty commit inside a real diff posts as a warning finding",
-        "Body states every file the pass read is marked viewed by the posting identity and read back VIEWED"
+        "Body states an empty commit inside a real diff posts as a warning finding"
       ]
     },
     {

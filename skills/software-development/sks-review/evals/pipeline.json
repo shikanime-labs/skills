@@ -2,8 +2,8 @@
   "evals": [
     {
       "id": "pipeline-scaling",
-      "expected_output": "Small diffs run every pass inline; fan-out only for large or unattended reviews.",
-      "prompt": "This PR diff is 8k chars. Do you spawn four specialist subagents?",
+      "expected_output": "Every pass runs inline; fan-out is only for a diff above the cap, with at most two children, unattended or not.",
+      "prompt": "A webhook asks for an unattended review. The PR diff is 8k chars. Do you spawn four specialist subagents?",
       "assertions": [
         "'small diff runs every pass inline'",
         "'~30k chars'",
@@ -12,8 +12,8 @@
     },
     {
       "id": "specialist-fanout",
-      "expected_output": "Each specialist gets the full bundle inline and returns the fail-closed JSON contract.",
-      "prompt": "What do the pass-2 specialists receive and what must they return?",
+      "expected_output": "Each child gets the bundle for its files, applies all four lenses, and returns the fail-closed JSON contract.",
+      "prompt": "The diff is 60k chars. How many children review it, and what must they return?",
       "assertions": [
         "'fail-closed json contract'",
         "'unparseable = fail'",
@@ -39,6 +39,24 @@
         "'project-local skill or persistent memory'",
         "'known intentional patterns'",
         "'consult agent memory'"
+      ]
+    },
+    {
+      "id": "stop-first-merged",
+      "expected_output": "Ends with a one-line result and posts no review.",
+      "prompt": "A webhook asks you to review PR #12. It was merged ten minutes ago.",
+      "assertions": [
+        "Body ends the review of a merged or closed PR with a one-line result unless a post-merge review was asked for",
+        "Body checks the PR state again right before posting"
+      ]
+    },
+    {
+      "id": "review-budget",
+      "expected_output": "Posts what is proven, names what was not checked, and finishes.",
+      "prompt": "You are 40 tool calls into a review and two files are left. What now?",
+      "assertions": [
+        "Body says to post what is proven at 40 tool calls and name what was not checked",
+        "Body forbids starting the review again"
       ]
     }
   ],
