@@ -4,7 +4,7 @@ description: >-
   Use when working in a target org's repos or operating the agent harness
   (Hermes, Mistral Vibe, dsh, or Claude Code): the ecosystem map,
   environment facts, and harness references.
-version: 0.9.0
+version: 0.9.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -252,14 +252,45 @@ installing or repairing a harness catalog.
 | PRs | `sks-pr`, `sks-triage` |
 | Landing | `sks-land` |
 | Fan-out and swarm | `sks-task`, `sks-swarm` |
+| Several goals in one conversation | `sks-coordinate` |
 | Unattended automation | `sks-autopilot` |
 | Board state | `sks-project` |
 | Live execution state | harness board primitives (see "Board substrate") |
 | End-of-loop block | `sks-tldr` |
 
 The coordination ladder is one-way and takes the minimum rung that fits:
-`sks-delegate` — one unit; `sks-task` — N parallel units, one repo;
-`sks-swarm` — units needing different machines or capabilities.
+
+| The work | Rung |
+| --- | --- |
+| a lookup, a decision, a handful of tool calls | this session |
+| a bounded side task, or noisy reads | one delegated child |
+| one code unit | `sks-delegate` |
+| N parallel units, one repo | `sks-task` fan-out |
+| separate goals, or days of waiting on a person | `sks-coordinate` |
+| different machines or capabilities | `sks-swarm` |
+
+Each extra agent costs a full context, a handoff there and a check back. Climb
+only when the rung below cannot do the work, and give every agent you start a
+budget and the artifact it must return. An agent that spends half its budget
+with no artifact stops and reports; more tokens never replace new information.
+
+An unattended run has no coordinator to stop it, so these rules sit with the
+run itself:
+
+- **A child starts no agents.** Only the session that a person, a schedule or an
+  event started may delegate, and never more than three children at once. A
+  child that needs help returns what it has.
+- **An event starts one run, inline by default.** A webhook, a schedule or a PR
+  event is not in itself a reason to fan out. One run per PR head: a repeated
+  event for a head already handled, or in progress, ends the run at once.
+- **Check that the target is still open first.** Events queue. Read the live
+  state of the PR or issue, and when it is merged or closed, end the run.
+- **Resume a unit, never restart it from zero.** When a budget runs out, the
+  next run starts from the artifact and findings already saved, or not at all.
+
+An instruction is not a cap. Where the harness can limit steps per child,
+delegation depth or concurrency, set the limit there too. Start with the steps:
+a few children that never stop cost more than many short ones.
 
 ## Procedure
 
@@ -300,7 +331,7 @@ test -d .git && git log -1 origin/main --format=%h
 ## See also
 
 - `docs/agent-workflow.md` — load when the task spans several `sks-*` skills
-  or needs the family map and coordination ladder.
+  or needs the family map.
 - `sks-dev` — the full dev loop this context underpins.
 - `sks-delegate` — the isolation entry every unit passes through.
 - `sks-commit` / `sks-land` — the commit and landing shapes.

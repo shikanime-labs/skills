@@ -65,6 +65,11 @@
         "path": "skills/software-development/sks-converge"
       },
       {
+        "name": "sks-coordinate",
+        "description": "Use when one conversation feeds several goals or days of work: route each message, start one thread per goal with a brief and a budget, track who acts next, and bring back results and decisions.",
+        "path": "skills/autonomous-ai-agents/sks-coordinate"
+      },
+      {
         "name": "sks-curate",
         "description": "Use when updating, improving or compressing a skill or profile, evolving the agent from experience, or running the whole-catalog pass: refresh evals, ship one PR, resync Hermes agents.",
         "path": "skills/autonomous-ai-agents/sks-curate"

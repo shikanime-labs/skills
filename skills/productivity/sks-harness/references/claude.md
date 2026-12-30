@@ -54,9 +54,9 @@ Carried in `sks-task` `references/claude.md`.
 
 ## (d) Delegation and fan-out
 
-Carried in `sks-task` `references/fan-out.md`; its "Long-lived threads" is the
-model for Claude Code projects, where a coordinator session starts one thread
-per goal.
+Carried in `sks-task` `references/fan-out.md` for one goal. Projects, where a
+coordinator starts one thread per goal, and the choice between subagents, agent
+view, agent teams, workflows and projects are in `sks-coordinate`.
 
 ## (e) Scheduling
 

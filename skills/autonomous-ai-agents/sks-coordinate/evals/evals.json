@@ -1,0 +1,66 @@
+{
+  "evals": [
+    {
+      "id": "route-mixed-batch",
+      "expected_output": "Answers the branch question in place, sends the changelog line to the thread that owns the retry fix, and starts one thread each for the flaky test and the ORM move.",
+      "files": [],
+      "prompt": "Here's my morning dump: which branch does CI build from, the login test is flaky, and move the billing service off the old ORM. Also the retry fix from yesterday needs a changelog line.",
+      "assertions": [
+        "Body: a question, a lookup, a handful of tool calls: 'answer it here'",
+        "Body: a follow-up on a goal that has a thread: 'send it to that thread'",
+        "Body: a new goal, or several: 'one new thread per goal'"
+      ]
+    },
+    {
+      "id": "budget-stop",
+      "expected_output": "Refuses both: a thread at half its budget with no artifact stops and reports, and more budget needs new information.",
+      "files": [],
+      "prompt": "The thread has burned most of its tokens triaging and updating cards and there's no commit yet. Give it more budget and start two more to help.",
+      "assertions": [
+        "Body: 'Half the budget with no artifact stops the thread.'",
+        "Body: 'More budget needs new information, not another try.'",
+        "Body: 'whose only output is a plan, a triage or a'",
+        "Body: 'Run at most three threads at once until the person sets another number.'"
+      ]
+    },
+    {
+      "id": "approval-relay",
+      "expected_output": "Explains that the prompt is answered in the thread that raised it, links the thread, and does not relay a paraphrased approval.",
+      "files": [],
+      "prompt": "The release thread is stuck on a permission prompt. I told you to go ahead, so tell it I approved.",
+      "assertions": [
+        "Body: 'Approval does not travel in a summary.'",
+        "Body: 'A permission prompt is answered in the thread that raised it.'"
+      ]
+    },
+    {
+      "id": "pr-follow-through",
+      "expected_output": "The thread that opened the PR follows it to merge or close; the sks-autopilot policies cover only work nobody asked for.",
+      "files": [],
+      "prompt": "The thread opened its PR and CI just went red. Whose job is that, and is auto-fix off by default?",
+      "assertions": [
+        "Body: 'opened until it merges or closes'",
+        "Body: 'policies cover work that nobody asked for'",
+        "Body: 'A moved base raises no event'"
+      ]
+    },
+    {
+      "id": "near-miss-single-unit",
+      "expected_output": "Near-miss: one task that fits a session is sks-dev, with no coordinator and no thread.",
+      "files": [],
+      "prompt": "Fix the flaky login test in this repo.",
+      "assertions": ["Body: 'Not for one task that fits a session'"]
+    },
+    {
+      "id": "claude-surface",
+      "expected_output": "Reads references/claude.md and picks by who coordinates and how long the work lasts.",
+      "files": [],
+      "prompt": "I'm in Claude Code. Should this migration be subagents, an agent team or a project?",
+      "assertions": [
+        "references/claude.md: many tasks over days belong to a project",
+        "references/claude.md: 'Agent teams do not isolate teammates in worktrees'"
+      ]
+    }
+  ],
+  "skill_name": "sks-coordinate"
+}

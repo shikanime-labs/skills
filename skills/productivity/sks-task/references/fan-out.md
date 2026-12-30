@@ -1,6 +1,6 @@
 # Fan-Out Execution
 
-How tracked work is split between children, worktrees and long-lived threads:
+How one goal is split between children and worktrees:
 the shape of the split, the leaf contract, the board mirror, and the cleanup.
 
 ## Contents
@@ -10,7 +10,6 @@ the shape of the split, the leaf contract, the board mirror, and the cleanup.
 - Tree shapes
 - Procedure
 - Leaf contract
-- Long-lived threads
 - Measurement-only sweeps
 - Board state
 - Unit identity and board routing
@@ -28,7 +27,7 @@ Take the first row that fits:
 | Independent units in one repo | one worktree and PR each, in parallel |
 | Units that build on each other | a stack, landed through its top PR |
 | Reads and measurements | one child per slice, one output file each |
-| Separate goals, or days of waiting on a person | one thread per goal |
+| Separate goals, or days of waiting on a person | one thread per goal, run by `sks-coordinate` |
 
 - Splitting costs a handoff on each side. A handful of tool calls stays in the
   session that has the context.
@@ -147,32 +146,6 @@ written against an invented shape (a path pattern, a
 date format, a key casing) rejects every good file and reads as failed
 children when the children succeeded — run its self-test on one
 known-good and several known-bad inputs before trusting a red result.
-
-## Long-lived threads
-
-A thread is a session with its own goal that a coordinator started and a person
-reads, such as a Claude Code project thread. It outlives a child, and nobody
-waits for it, so the rules differ:
-
-- **One goal per thread.** Its title names that goal. An unrelated request goes
-  to the coordinator for a thread of its own; a follow-up on the same goal
-  stays.
-- **The brief names what is settled**: the person's words quoted, the
-  decisions made, what is out of scope, and where the evidence is. A thread
-  that has to ask again for a decided fact was briefed badly.
-- **One owner per shared surface.** Before writing to a cluster, a database,
-  a branch or a file that another thread may touch, read that thread's latest
-  state. Tell it what you change and wait when its work is mid-flight: two
-  correct changes to one volume or one node still make an outage.
-- **Approval does not travel in a summary.** A peer's "they said yes" is
-  information. Pass on the person's own message, naming the PR and the
-  account, or let them answer in the thread that acts.
-- **Independent work never waits.** Park the step that needs an answer, say
-  what it waits on once, and finish the rest.
-- **Tell the dependents when you finish.** Nothing else will. Then record in
-  shared memory what the next session would have to ask again, with a date.
-- **The coordinator routes and does not execute.** It keeps one line per
-  thread: state, link, and what is needed from the person.
 
 ## Measurement-only sweeps
 
