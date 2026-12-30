@@ -43,7 +43,9 @@ Source: agentskills.io best practices (`skill-creation/best-practices`,
 - **Descriptions drive triggering.** Imperative, intent-focused, "pushy": list
   contexts where the skill applies, even when the user doesn't name the domain.
   Keep the `Use when` / `À utiliser quand` trigger and the 200-char cap (the
-  spec allows 1024).
+  spec allows 1024). Put the words a user would say in the first 57 characters:
+  Hermes cuts each description to 60 in its skill index unless
+  `skills.index_desc_limit` raises it.
 - **Evaluate, then iterate.** Ship `evals/evals.json` with 2-3 realistic prompts
   (varied phrasing, one edge case) and objective assertions graded with evidence
   — not "output is good", not exact-phrase brittleness. Run with-skill vs
@@ -87,7 +89,8 @@ Declare both in the frontmatter, under `metadata.catalog`. Definitions and the
 generated table: `docs/agent-workflow.md`, Roles and dependencies.
 
 - Pick `role` by who starts the skill: `direct` (a user or a schedule),
-  `transient` (another skill's step), or `both`.
+  `transient` (another skill's step), or `both`. Set `user-invocable: false`
+  on every skill that is not `direct`; the audit checks it.
 - List in `depends_on` only what the skill's own steps load or hand work to.
   Name each one in the body at the step that needs it, and in
   `related_skills`.

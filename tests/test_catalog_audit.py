@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -26,9 +27,10 @@ def skill(root, name, role="direct", depends_on=(), body="", references=None):
     (home / "evals").mkdir(parents=True)
     (home / "evals" / "evals.json").write_text("{}")
     deps = "".join(f"      - {d}\n" for d in depends_on)
+    menu = "" if role == "direct" else "user-invocable: false\n"
     (home / "SKILL.md").write_text(
         f"---\nname: {name}\ndescription: >-\n  Use when testing {name}.\n"
-        f"version: 0.1.0\nmetadata:\n  catalog:\n    role: {role}\n"
+        f"{menu}version: 0.1.0\nmetadata:\n  catalog:\n    role: {role}\n"
         f"    depends_on:{chr(10) + deps if deps else ' []' + chr(10)}"
         f"  hermes:\n    related_skills:\n{deps}---\n\n# Title\n\n{SECTIONS}\n"
         f"{body}\n\n## See also\n\nTrack it in the execution ledger.\n"
@@ -63,6 +65,31 @@ def test_a_loaded_role_needs_a_dependent(audit, tmp_path, role):
     skill(tmp_path, "sks-step", role)
     issues, _ = findings(audit(tmp_path), "sks-step")
     assert issues == [f"role is {role} but no skill depends on it"]
+
+
+@pytest.mark.parametrize(
+    ("role", "old", "new", "issue"),
+    [
+        (
+            "direct",
+            "version:",
+            "user-invocable: false\nversion:",
+            "role is direct but user-invocable is false",
+        ),
+        (
+            "transient",
+            "user-invocable: false\n",
+            "",
+            "role is transient but user-invocable: false is missing",
+        ),
+    ],
+)
+def test_only_a_direct_skill_is_in_the_menu(audit, tmp_path, role, old, new, issue):
+    skill(tmp_path, "sks-step", role)
+    path = tmp_path / "skills" / "tools" / "sks-step" / "SKILL.md"
+    path.write_text(path.read_text().replace(old, new, 1))
+    issues, _ = findings(audit(tmp_path), "sks-step")
+    assert issue in issues
 
 
 def test_a_dependency_the_body_never_names_is_an_issue(audit, tmp_path):
@@ -199,6 +226,16 @@ def test_the_readme_shows_the_declared_roles(load_script):
     readme = (ROOT / "README.md").read_text()
     for name, entry in script.load_catalog(ROOT).items():
         assert f"| `{name}` | {entry['role']} |" in readme
+
+
+def test_the_readme_lists_the_skills_a_person_starts(load_script):
+    catalog = load_script(SCRIPT).load_catalog(ROOT)
+    readme = (ROOT / "README.md").read_text()
+    section = readme.split("## Skills you start yourself\n")[1].split("\n## ")[0]
+    listed = re.findall(r"^\| `([\w-]+)` \|", section, re.M)
+    assert sorted(listed) == sorted(
+        name for name, entry in catalog.items() if entry["role"] == "direct"
+    )
 
 
 def test_the_roles_table_puts_each_skill_after_what_it_loads(audit, tmp_path):

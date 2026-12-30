@@ -4,6 +4,7 @@ description: >-
   Use when documenting a project in its in-repo docs/ and GitHub wiki, syncing
   both after a behavior-changing PR, or publishing a verified command or script
   as a reusable gist.
+user-invocable: false
 version: 0.7.0
 author: Automata
 license: Apache-2.0

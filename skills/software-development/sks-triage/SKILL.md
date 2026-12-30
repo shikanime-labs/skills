@@ -4,6 +4,7 @@ description: >-
   Use when triaging org issues, PRs, discussions, or notification queues: sweep
   a repo or org, assign empty context-derivable fields, close unworkable items,
   requalify when evidence moved.
+user-invocable: false
 version: 0.17.0
 author: Automata
 license: Apache-2.0

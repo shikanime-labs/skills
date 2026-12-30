@@ -118,6 +118,29 @@ Shared doctrine:
    (`addCloseIssueReferences`), never a closing keyword in the body; close
    deliberately after verifying the ledger.
 
+## Skills you start yourself
+
+Describe the work, and the agent loads the skills it needs. You never have to
+name one. These are the only ones in the slash menu of Claude Code and Mistral
+Vibe, because each starts a run that you decide on; asking in plain words works
+too:
+
+| Skill | You want to |
+| --- | --- |
+| `sks-bonjour` | get the morning brief |
+| `sks-coordinate` | run several goals from one conversation |
+| `sks-iterate` | work through the board, card after card |
+| `sks-bulk` | apply one instruction to many repos, issues or PRs |
+| `sks-design` | design or redesign an interface |
+| `sks-autopilot` | let automation open, fix and close out PRs |
+| `sks-audit` | check the health of the fleet or an org |
+| `sks-maintenance` | update dependencies and runtimes |
+| `sks-repo` | create a repo |
+| `sks-release` | release this catalog |
+| `sks-curate` | improve these skills |
+
+Hermes has no setting to hide a skill from its commands, so it lists them all.
+
 ## What's Here
 
 All skills follow the [Agent Skills](https://agentskills.io/specification)
@@ -134,9 +157,10 @@ information about work: planning, reporting, context), and
 what a skill operates on — see Categorization in
 [authoring practices](docs/authoring-practices.md).
 
-The role column says how a skill is meant to be reached. A **direct** skill is
-one you ask for. A **transient** skill is loaded by other skills as a step, so
-you need it installed but do not start from it. **Both** covers the rest. The
+The role column says how a skill is reached. A **direct** skill starts a run you
+decide on. A **transient** skill is a step that other skills load, so you need it
+installed but do not start from it. A skill marked **both** loads by itself when
+your request matches it, and other skills load it too. The
 dependencies behind each role are in
 [agent workflow](docs/agent-workflow.md#roles-and-dependencies).
 
@@ -146,8 +170,8 @@ Operates a running system: release, landing, maintenance, sweeps.
 
 | Skill | Role | Description |
 | --- | --- | --- |
-| `sks-land` | both | Use when landing a target-org PR after sks-converge and review approval, or fastlaning one the user calls trivial: run the gates, merge, close the linked issue deliberately. |
-| `sks-maintenance` | direct | Use when maintaining the org's repos, fleet, and runtimes: renovate and language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR → land → post-merge validation loop. |
+| `sks-land` | both | Use when merging or landing a target-org PR after sks-converge and review approval, or fastlaning one the user calls trivial: run the gates, merge, close the linked issue deliberately. |
+| `sks-maintenance` | direct | Use when updating dependencies or runtimes, or maintaining the org's repos and fleet: Renovate and language bumps, nixpkgs upgrades, and the issue → PR → land → post-merge validation loop. |
 | `sks-release` | direct | Use when cutting a release of the skills catalog: verify green main, bump manifest versions, signed tag, published notes, RC pre-release when unproven. |
 | `sks-repo` | direct | Use when creating a new org repo: apply the 5-ruleset protection template, bootstrap the devlib devenv scaffold, and tag v0.1.0. |
 | `sks-schedule` | both | Use when creating, editing or auditing scheduled agent jobs, or running or authoring a sweep: job naming, producer contract, idempotency keys, silent when green, two-pass applies. |
@@ -163,7 +187,7 @@ Operates on code: authoring families, the local loop, the GitHub review loop.
 | `sks-commit` | both | Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks such as gitlint or DCO win. |
 | `sks-converge` | both | Use when a branch needs restacking, conflicts or has diverged, a PR's review threads or red checks need reconciling before landing, or a PR, check run or issue must be watched to its end state. |
 | `sks-design` | direct | Use when designing or redesigning an interface — landing page, app screen, dashboard, deck, or report — with a taste anchor, a real component system, and screenshot verification. |
-| `sks-dev` | both | Use when running the local dev loop in a target org's repos: branching in a fresh git worktree, push-to-origin, branch tracking, and landing via a plain PR merge or direct push. |
+| `sks-dev` | both | Use when changing code in a target org's repo — a feature, fix or refactor — from a fresh git worktree to landing: branching, commits, push to origin, branch tracking, plain PR merge or direct push. |
 | `sks-edit` | both | Use when writing code, manifests, secrets, docs, GitHub text or skills, or humanizing prose that reads as AI output: match the edited file to a topic and load its reference. |
 | `sks-investigate` | both | Use when investigating a bug, test failure, build break, or unexpected behavior — find root cause, form a hypothesis, and propose a solution, never apply the fix itself. |
 | `sks-issue` | both | Use when opening an RFC discussion or an issue in an org repo, or refining an issue to convergence: problem statement, command-decidable acceptance tasklist, create then triage. |
@@ -203,7 +227,7 @@ Agent orchestration and substrate.
 | `sks-adversarial` | both | Use when probing uncertain results in a disposable sandbox — large investigation, development, debugging, testing, UAT, white-room, or data validation before promoting a change. |
 | `sks-autopilot` | direct | Use when enabling or running unattended repo automation — auto-opening PRs, auto-fixing PR checks and reviews, archiving sessions after PR merge or close — on any harness. |
 | `sks-bulk` | direct | Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result. |
-| `sks-coordinate` | direct | Use when one conversation feeds several goals or days of work: route each message, start one thread per goal with a brief and a budget, track who acts next, and bring back results and decisions. |
+| `sks-coordinate` | direct | Use when coordinating several goals or days of work from one conversation: route each message, start one thread per goal with a brief and a budget, track who acts next, bring back the results. |
 | `sks-curate` | direct | Use when improving, compressing or resyncing skills and profiles, evolving the agent from experience, or turning a source (URL, book, code directory, notes) into a skill: evals, one PR, resync. |
 | `sks-delegate` | transient | Use when isolating one unit of work in a fresh git worktree — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and branches/pushes stay scoped. |
 | `sks-gc` | both | Use when reclaiming resources leaked by agent workflows: dangling git branches, skill-created worktrees, leftover working-copy dirs, stale merged branches, and branch-cleanup cron on automata. |

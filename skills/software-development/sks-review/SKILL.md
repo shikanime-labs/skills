@@ -4,6 +4,7 @@ description: >-
   Use when reviewing code, a diff, a PR, or an issue — including unattended
   org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or
   catalog-skill topic.
+user-invocable: false
 version: 0.19.0
 author: Automata
 license: Apache-2.0

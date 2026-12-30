@@ -2,6 +2,7 @@
 name: sks-comment
 description: >-
   Use when reading, writing, updating, hiding or moderating comments on issues, PRs, or discussions, or locking a conversation: extraction, the directed-value bar, look-back, Hide classifiers.
+user-invocable: false
 version: 0.4.2
 author: Automata
 license: Apache-2.0

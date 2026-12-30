@@ -23,13 +23,22 @@ the file states the condition. A generic pointer does not count.
 Each skill declares how it is reached and what it needs, in its frontmatter
 under `metadata.catalog`.
 
-- `role: direct` — a user or a schedule starts it. No skill depends on it.
+- `role: direct` — a user or a schedule starts it. No skill depends on it. It
+  is the only role in the slash menu.
 - `role: transient` — other skills load it as a step. It is not a starting
   point, but it must be installed for the skills that use it.
-- `role: both` — a user can start it, and other skills load it too.
+- `role: both` — it loads by itself when a request matches its description, and
+  other skills load it too.
 - `depends_on` — the skills this one loads, or hands work to, to finish its
   own run. A skill it only routes away to, or names as the next stage, is not
   a dependency; that belongs in See also.
+
+Every skill loads by itself, direct ones included: the user describes the work
+and never has to name a skill. `transient` and `both` skills set
+`user-invocable: false`, which takes them out of the menu in Claude Code and
+Mistral Vibe and changes nothing for the model. Hermes ignores that key and lists
+every skill as a command. Never set `disable-model-invocation: true`: it stops
+automatic loading in Claude Code.
 
 Every skill also relies on two baseline skills, which `depends_on` lists only
 when a step uses more than the baseline: `sks-harness` for environment facts

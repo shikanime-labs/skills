@@ -4,6 +4,7 @@ description: >-
   Use when a branch needs restacking, conflicts or has diverged, a PR's review
   threads or red checks need reconciling before landing, or a PR, check run or
   issue must be watched to its end state.
+user-invocable: false
 version: 0.10.0
 author: Automata
 license: Apache-2.0

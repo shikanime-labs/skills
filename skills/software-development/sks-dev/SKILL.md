@@ -1,9 +1,10 @@
 ---
 name: sks-dev
 description: >-
-  Use when running the local dev loop in a target org's repos: branching in a
-  fresh git worktree, push-to-origin, branch tracking, and landing via a
-  plain PR merge or direct push.
+  Use when changing code in a target org's repo — a feature, fix or refactor —
+  from a fresh git worktree to landing: branching, commits, push to origin,
+  branch tracking, plain PR merge or direct push.
+user-invocable: false
 version: 0.15.6
 author: Automata
 license: Apache-2.0

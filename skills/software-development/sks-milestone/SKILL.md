@@ -4,6 +4,7 @@ description: >-
   Use when provisioning, assigning or auditing GitHub milestones: milestone
   shape and title convention, release planes per org, drift audit, rename
   backfill.
+user-invocable: false
 version: 0.5.4
 author: Automata
 license: Apache-2.0
