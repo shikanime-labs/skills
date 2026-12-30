@@ -5,7 +5,7 @@ description: >-
   a durable analytical report — migration, incident, comparison, architecture
   decision — measured from real snapshots.
 user-invocable: false
-version: 0.3.3
+version: 0.3.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -227,6 +227,9 @@ and every claim names the file or command behind it.
 
 - "Complete." followed by a tool warning that an edit failed: evidence wins;
   downgrade the status.
+- An artifact named without its link costs the person a round trip. Link every
+  PR, run, image, issue and milestone where you first mention it, in interim
+  answers too.
 - An unnamed failure inside "8/10 done" — the two names are the report.
 - `BLOCKED` silently filed as `PARTIAL`.
 - "Pushed" is not "landed" until the pushed TREE was read back through the

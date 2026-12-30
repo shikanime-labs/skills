@@ -47,7 +47,7 @@ Drift check over a whole board — cards whose Status disagrees with live
 GitHub state:
 
 ```bash
-gh project item-list <number> --owner <board-owner> --limit 200 --format json \
+gh project item-list <number> --owner <board-owner> --limit 1000 --format json \
   --jq '.items[] | select(.status != null) |
         {n: .content.number, url: .content.url, status}'
 ```

@@ -5,7 +5,7 @@ description: >-
   humanizing prose that reads as AI output: match the edited file to a topic and
   load its reference.
 user-invocable: false
-version: 0.9.0
+version: 0.9.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -84,6 +84,9 @@ cross-reference shorthand) and `references/text.md` owns the sentence content.
 Each topic file in the table carries surface detail; these rules apply
 to every topic, before and during an edit.
 
+- **Show the exact diff first when asked.** Post the unified diff and wait for a
+  yes. When the same request says "apply", show the diff in that reply, before
+  the write.
 - **Force the facts before the first edit.** Self-evaluation does not
   work: asked "are you sure?", the answer is always yes. Before the
   first edit to a file, state the facts: every file that imports or
