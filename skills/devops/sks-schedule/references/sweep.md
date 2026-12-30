@@ -29,9 +29,11 @@ This is the recipe, not the palate.
    identity (`<job or object id>` plus drift kind); each becomes one
    kanban card keyed for dedupe; the run closes with counts — found,
    enqueued, deduped, deferred.
-3. Two-pass apply. A destructive sweep classifies on run N as a
-   dry-run and re-validates before applying on run N+1: the world
-   moved between runs, and a cron has no reviewer.
+3. A cron never applies. It has no reviewer, so it enqueues one card
+   per unit and the card's assignee applies under the domain skill's
+   hard rules (`sks-gc` owns the worked example).
+   Only an interactive sweep, where a human reads the dry-run, applies
+   in two passes (`references/apply-pattern.md`).
 4. Re-measure before acting. Daily sweeps churn the fleet
    continuously; a stale roster overcounts. Act on what the fresh
    pass returns, never on the issue body's list.
@@ -53,7 +55,8 @@ unit is out of scope for this run (`sks-task`).
 | --- | --- |
 | Auditing the cron fleet (store drift, naming, toolsets) | `references/cron-fleet.md` |
 | Auditing what automation is live, broken, redundant, or missing before fixing anything | `references/automation-inventory.md` |
-| A destructive sweep that applies (delete branches, remove jobs) | `references/apply-pattern.md` |
+| A cron-driven sweep that finds things to delete | None here: enqueue cards, `sks-gc` owns the delete pass |
+| An interactive sweep that applies (delete branches, remove jobs) | `references/apply-pattern.md` |
 | A sweep silently reports nothing, or the cron runtime fights the script | `references/sweep-scripting.md` |
 | At-rest sops integrity: plaintext secret-shaped values in `.enc.` files | `references/sops-integrity.md` |
 
@@ -69,7 +72,7 @@ match a destructive cron sweep — read both.
   guard built on it. Check the exit code of each read.
 - **A hardcoded interpreter.** A `/nix/store/<hash>-env/bin/python3` path dies
   once the store path is collected; resolve the interpreter at run time.
-- **Acting on yesterday's list.** Re-measure on the apply run; the issue
+- **Acting on yesterday's list.** Re-measure before applying; the issue
   body's roster is already stale.
 
 Read `references/sweep-scripting.md` for the full trap list when a sweep

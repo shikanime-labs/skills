@@ -243,8 +243,9 @@ table and scan commands are in `references/config-surface.md`.
   compare says merged-into-default.
 - **Driving the sweep from cron on automata** has more runtime quirks
   (jq paths, scratch dirs, flaky API, background jobs): see
-  `sks-schedule` `references/sweep-scripting.md`. The generic two-pass apply
-  recipe: `sks-schedule` `references/apply-pattern.md`. A cron run only
+  `sks-schedule` `references/sweep-scripting.md`. The two-pass apply
+  recipe for interactive sweeps: `sks-schedule`
+  `references/apply-pattern.md`. A cron run only
   enumerates and enqueues cards; the flow and the current blocked backlog:
   `references/cron-sweep.md`.
 

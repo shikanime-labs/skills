@@ -3,9 +3,9 @@ name: sks-schedule
 description: >-
   Use when creating, editing or auditing scheduled agent jobs, or running or
   authoring a sweep: job naming, producer contract, idempotency keys, silent
-  when green, two-pass applies.
+  when green, who applies a finding.
 user-invocable: false
-version: 0.6.0
+version: 0.6.1
 author: Automata
 license: Apache-2.0
 metadata:

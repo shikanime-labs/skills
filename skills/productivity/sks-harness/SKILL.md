@@ -5,7 +5,7 @@ description: >-
   Mistral Vibe, dsh, Claude Code), or running gh as another account: ecosystem
   map, environment facts, identity switch.
 user-invocable: false
-version: 0.11.0
+version: 0.12.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -53,6 +53,8 @@ Skill bodies name no organization and no harness. Load what applies:
 - Installing or repairing this catalog in a harness:
   `references/harness-setup.md`. A resync on Hermes is `sks-curate`.
 - A `gh` operation must run as another account: `references/identity-switch.md`.
+- A Hermes profile lacks its credentials, or a profile was created or a token
+  rotated: `references/hermes-credentials.md`.
 - A GitHub probe, the planning-status write, or a rate-limit error:
   `references/github.md`.
 - A GitHub setting that no API covers: `references/cdp-attach.md`.

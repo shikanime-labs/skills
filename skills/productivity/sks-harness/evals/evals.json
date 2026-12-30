@@ -273,6 +273,17 @@
         "Body: 'A PR may open without a linked issue.'",
         "Body: 'originates from an issue, continue that issue's unit'"
       ]
+    },
+    {
+      "id": "hermes-profile-credentials",
+      "expected_output": "Explains that each profile reads only its own .env, runs the check that prints names only, applies it for the missing names, checks again, and asks before restarting the gateway.",
+      "files": [],
+      "prompt": "The github MCP server works in the default Hermes profile, but the coder profile says GITHUB_TOKEN is unresolved. The variable is set in the container. Fix it.",
+      "assertions": [
+        "references/hermes-credentials.md: 'python3 scripts/profile_env.py --apply'",
+        "references/hermes-credentials.md: 'A variable of the process or the container does not count'",
+        "references/hermes-credentials.md: 'Never read, print or paste a `.env`'"
+      ]
     }
   ],
   "skill_name": "sks-harness"

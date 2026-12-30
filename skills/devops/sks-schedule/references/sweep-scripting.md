@@ -75,5 +75,6 @@ worse: a zeroed sweep looks like a green day.
 - **Renovate's author login is `app/renovate`**, not `renovate[bot]` —
   matching only reference bot names gives a silent zero-bot-row sweep.
 - **One-shot branch-delete crons can sit unfired past their
-  `next_run`** when the scheduler is busy — delete the ref inline,
-  then remove the cron.
+  `next_run`** when the scheduler is busy. No cron run deletes a ref:
+  let it enqueue the card, or delete the ref in an interactive session
+  and then remove the cron.
