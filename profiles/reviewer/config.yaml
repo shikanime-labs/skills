@@ -17,6 +17,11 @@ agent:
   verify_on_stop: false
 browser:
   cloud_provider: nous
+# Unattended runs refuse every `gh api` write. These let the reviewer post a
+# review, and match only a plain command: no pipe, `&&` or quoted variable.
+command_allowlist:
+  - "gh api -X POST repos/shikanime-labs/*/pulls/[0-9]*/reviews --input *"
+  - "gh api -X POST repos/shikanime-studio/*/pulls/[0-9]*/reviews --input *"
 compression:
   threshold_tokens: 100000
 delegation:

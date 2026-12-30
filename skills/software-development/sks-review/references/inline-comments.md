@@ -45,9 +45,12 @@ API never sees JSON types. Write `review.json`:
 ```
 
 ```bash
-gh api -X POST "repos/shikanime-labs/<repo>/pulls/$PR/reviews" \
-  --input review.json
+gh api -X POST repos/<org>/<repo>/pulls/<N>/reviews --input review.json
 ```
+
+Run it exactly so, as one plain command with the values written in: no
+quotes, variables, pipes, redirections or `&&`. Unattended Hermes runs
+allow this form only (`references/posting.md`).
 
 Include `commit_id` from
 `gh api repos/<org>/<repo>/pulls/<N> --jq .head.sha` and

@@ -159,8 +159,7 @@ skipped matrix or a red `renovate/artifacts` means.
 the head sha:
 
 ```bash
-gh api -X POST "repos/<org>/<repo>/pulls/$PR/reviews" --input review.json \
-  --jq '{id, state, user: .user.login}'
+gh api -X POST repos/<org>/<repo>/pulls/<N>/reviews --input review.json
 ```
 
 Re-check `gh pr view <N> --json headRefOid` immediately before posting: a
