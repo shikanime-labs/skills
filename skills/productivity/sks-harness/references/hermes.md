@@ -45,6 +45,8 @@ Hermes-specific operation loads through this file.
 - A profile whose MCP servers or peers fail with an unresolved variable or a
   401 is missing credentials in its own `.env`: read
   `references/hermes-credentials.md`.
+- Pod gh extensions come from the image; in-pod `gh extension install`
+  fails on the read-only store, so a missing extension needs an image change.
 - The admission gate counts active cards against the limit — REFUSE at
   or over, ADMIT below. A harness without `hermes` has no kanban read: the
   Projects verdict alone decides.
