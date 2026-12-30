@@ -42,6 +42,9 @@ Hermes-specific operation loads through this file.
   session store.
 - The home layout is `~/.hermes/`: `kanban.db`, `state.db`, `sessions.db`,
   `cron/`, `skills/`, plus gateway state.
+- A profile whose MCP servers or peers fail with an unresolved variable or a
+  401 is missing credentials in its own `.env`: read
+  `references/hermes-credentials.md`.
 - The admission gate counts active cards against the limit — REFUSE at
   or over, ADMIT below. A harness without `hermes` has no kanban read: the
   Projects verdict alone decides.
