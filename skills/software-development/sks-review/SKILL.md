@@ -5,7 +5,7 @@ description: >-
   org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or
   catalog-skill topic.
 user-invocable: false
-version: 0.19.2
+version: 0.19.3
 author: Automata
 license: Apache-2.0
 metadata:

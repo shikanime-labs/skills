@@ -48,8 +48,9 @@ API never sees JSON types. Write `review.json`:
 gh api -X POST repos/<org>/<repo>/pulls/<N>/reviews --input review.json
 ```
 
-Run it exactly so, as one plain command with the values written in: no
-quotes, variables, pipes, redirections or `&&`. Unattended Hermes runs
+Run it exactly so, from the directory that holds `review.json`, as one
+plain command with the values written in: same file name, no other option,
+no quotes, variables, pipes, redirections or `&&`. Unattended Hermes runs
 allow this form only (`references/posting.md`).
 
 Include `commit_id` from

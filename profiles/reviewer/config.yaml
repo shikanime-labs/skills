@@ -18,10 +18,33 @@ agent:
 browser:
   cloud_provider: nous
 # Unattended runs refuse every `gh api` write. These let the reviewer post a
-# review, and match only a plain command: no pipe, `&&` or quoted variable.
+# review. Keep them exact: `*` also matches spaces and options, so a rule with
+# one could let through another write, even a merge. Only the digits of the
+# number may vary; add a line when a repository's numbers grow a digit.
 command_allowlist:
-  - "gh api -X POST repos/shikanime-labs/*/pulls/[0-9]*/reviews --input *"
-  - "gh api -X POST repos/shikanime-studio/*/pulls/[0-9]*/reviews --input *"
+  - "gh api -X POST repos/shikanime-labs/devlib/pulls/[0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/manifests/pulls/[0-9][0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/knix/pulls/[0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/machines/pulls/[0-9][0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/actions/pulls/[0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/skills/pulls/[0-9][0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/tailnet/pulls/[0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/dotfiles/pulls/[0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/wharf/pulls/[0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/minishells/pulls/[0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/colemak/pulls/[0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/colemak/pulls/[0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/dashboards/pulls/[0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/xqbit/pulls/[0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/.github/pulls/[0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/identities/pulls/[0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/enhancements/pulls/[0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-labs/template/pulls/[0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-studio/websites/pulls/[0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-studio/websites/pulls/[0-9][0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-studio/hakurei/pulls/[0-9][0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-studio/.github/pulls/[0-9][0-9]/reviews --input review.json"
+  - "gh api -X POST repos/shikanime-studio/.github/pulls/[0-9][0-9][0-9]/reviews --input review.json"
 compression:
   threshold_tokens: 100000
 delegation:
