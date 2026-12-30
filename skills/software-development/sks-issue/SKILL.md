@@ -5,7 +5,7 @@ description: >-
   issue to convergence: problem statement, command-decidable acceptance
   tasklist, create then triage.
 user-invocable: false
-version: 0.8.1
+version: 0.8.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -152,9 +152,10 @@ verified N of N after final merge.
 ### 3. Triage metadata
 
 Delegate to `sks-triage` before this skill is done: it sets every
-empty, determinable field (type, labels, assignee, milestone, project);
+empty, determinable field (type, labels, assignee, project);
 rules live there. Labels ride step 1's create command — type, assignee,
-milestone, project, and issue fields exist only after this step. A
+project, and issue fields exist only after this step. Triage never sets a
+milestone: pass one at creation only when `sks-plan` or the user named it. A
 labels-only issue is the known miss, not a triaged one; the verification
 read-back must cover every class or triage did not happen. NEVER FORGET
 to self-triage.
@@ -207,9 +208,8 @@ applicable to the issue type has a value, the default assignee
 board card with Status `Ready` (`Backlog` only with a parked rationale)
 — the authoritative check is the board's item list filtered to the issue
 number (shows Status + custom Fields; fix with the board's item edit — both
-in `references/github.md`). `milestone` may be null when the
-repo genuinely lacks a value — but null must be a seen decision, not an
-unread field.
+in `references/github.md`). A null `milestone` is
+normal: triage never sets one.
 
 ## Repo-specific notes
 

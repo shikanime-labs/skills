@@ -28,13 +28,13 @@ gh pr checks <N> --repo <org>/<repo>
 
 ## Triage complete (step 5)
 
-Labels, assignee, milestone and the linked issue in one read.
+Labels, assignee and the linked issue in one read.
 `closingIssuesReferences` non-empty; an empty array means the issue link
 was never created — run the Development-link procedure in
 `sks-triage/references/pr-scope.md` before the flip.
 
 ```bash
-gh pr view <N> --repo <org>/<repo> --json labels,assignees,milestone,\
+gh pr view <N> --repo <org>/<repo> --json labels,assignees,\
 closingIssuesReferences
 ```
 

@@ -73,8 +73,7 @@ re-derive only fields whose derivation changed.
   list; else `ASSIGNEE=$(gh api user --jq .login)`. Always assign —
   the role is participation, not machine-routability.
 
-- **milestone** — if none and milestones exist: which convention applies is an
-  org fact (`shikanime.md`); apply it, never a hardcoded scheme.
+- **milestone** — never set here.
 
 - **project** — if a Projects V2 board exists and this is unboarded:
   `--add-project "<title>"` (title, not number). Skip if ambiguous.
@@ -137,8 +136,6 @@ gh issue edit "$N" --repo "$R" \
   --add-label "bug" --add-label "area/..."
 # --add-label, never --label
 gh issue edit "$N" --repo "$R" --add-assignee "$ASSIGNEE"
-gh issue edit "$N" --repo "$R" --milestone "<title>"
-# milestone by TITLE, not number — '37' fails with "'37' not found"
 gh issue edit "$N" --repo "$R" --add-project "Roadmap"        # title, not number
 gh issue edit "$N" --repo "$R" --parent <number>             # only if derivable
 gh issue edit "$N" --repo "$R" --add-blocked-by <n> --add-sub-issue <n>,<n>

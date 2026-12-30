@@ -7,8 +7,7 @@ PR body"). Triage never closes PRs.
 Core model: fill every metadata field **empty on the PR** and
 **derivable from its own content**; never invent a missing repo value;
 labels/assignee/reviewer writes are additive (`--add-label`,
-`--add-assignee`); the milestone goes through a typed PATCH on the
-issues endpoint and needs a read-back.
+`--add-assignee`). Triage never sets a milestone (`references/triage.md`).
 
 - Single-PR flow: the procedure below (fetch → discover → decide →
   apply → Development link → verify → reword → requalify).
@@ -21,15 +20,13 @@ issues endpoint and needs a read-back.
 ## Fetch
 
 ```bash
-gh pr view "$N" --repo "$R" --json number,title,body,labels,assignees,\
-milestone,reviewRequests
+gh pr view "$N" --repo "$R" --json number,title,body,labels,assignees,reviewRequests
 ```
 
 ### 2. Metadata source of truth
 
 ```bash
 gh label list --repo "$R" --limit 200 --json name,description
-gh api repos/"$R"/milestones?state=open --jq '.[] | "\(.number)\t\(.title)"'
 gh project list --owner "${R%/*}"
 gh api repos/"$R"/assignees --jq '.[].login'
 ```
@@ -45,8 +42,7 @@ gh api repos/"$R"/assignees --jq '.[].login'
   `ASSIGNEE=$(gh api user --jq .login)` — always assign; the role is
   participation, not machine-routability.
 
-- **milestone**: which convention applies is an org fact
-  (`shikanime.md`); apply it, never a hardcoded scheme.
+- **milestone**: never set here.
 
 - **project**: if repo boards and the PR unboarded, add it with:
 
@@ -75,21 +71,12 @@ gh api repos/"$R"/assignees --jq '.[].login'
 ```bash
 gh pr edit "$N" --repo "$R" --add-label "bug" --add-label "area/..."
 gh pr edit "$N" --repo "$R" --add-assignee "$ASSIGNEE"
-# milestone: typed integer on the ISSUES endpoint, then read back
-gh api -X PATCH "repos/$R/issues/$N" -F milestone=<number>
 gh pr edit "$N" --repo "$R" --add-reviewer <login>
 ```
 
 The sweep applies PR metadata writes with these additive flags only
 (`--add-label`, `--add-assignee`, never `--label`); issue fields merge
 then write per `references/issue.md`.
-
-Set the milestone by its **number** from the step-2 milestone list, as a
-typed field (`-F`, not `-f`) on the `issues` endpoint — a PR is an issue
-there. `gh pr edit --milestone "<title>"` and a string-typed `-f` PATCH
-on `pulls` both return success-shaped output while leaving the milestone
-unset; the title-matching flag is not reliable. Read the field back after
-the write rather than trusting either command's output.
 
 ### Development link (issue ↔ PR)
 
@@ -130,15 +117,11 @@ that forced it; relinking without one is a silent metadata edit.
 ### 6. Verify
 
 ```bash
-gh pr view "$N" --repo "$R" --json number,title,labels,assignees,\
-milestone,reviewRequests
+gh pr view "$N" --repo "$R" --json number,title,labels,assignees,reviewRequests
 ```
 
 Read back **every** class from one call and compare each field to what you
-wrote. Labels and assignees land through `gh pr edit`; the milestone goes
-through a different endpoint and can silently miss while the others succeed.
-A read-back that shows `milestone=null` means triage is not done — fix it,
-then re-read, before reporting.
+wrote.
 
 ### Reword / body↔diff reconciliation
 
@@ -176,8 +159,7 @@ metadata edit.
 ## Verification
 
 ```bash
-gh pr view "$N" --repo "$R" --json number,title,labels,assignees,\
-milestone,reviewRequests
+gh pr view "$N" --repo "$R" --json number,title,labels,assignees,reviewRequests
 # Development link to the issue present (closingIssuesReferences non-empty)
 gh project item-list <number> --owner <board-owner> --limit 1000 --format json \
   --jq '.items[] | select(.content.number == <N>)'

@@ -5,7 +5,7 @@ description: >-
   shape and title convention, release planes per org, drift audit, rename
   backfill.
 user-invocable: false
-version: 0.5.4
+version: 0.5.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -46,8 +46,7 @@ known.
 
 - "Create the release milestones across the org's repos" — provision a plane
   (`references/shikanime.md` for the nixpkgs plane).
-- An issue or PR targets a release — assign the milestone (also reached from
-  `sks-triage` sweeps).
+- An issue or PR targets a release — assign the milestone.
 - "Which repos still lack the current release milestone?" — audit.
 - A release just shipped — close its milestone, provision the next.
 - Standardize or backfill milestone titles.
@@ -130,9 +129,9 @@ Creation is additive only; never delete or edit an existing milestone here.
 
 ### 3. Assign items
 
-Assignment is the triage write (`sks-triage` scope references), by
-title; this skill and the org reference own the
-eligibility rule they apply. Unrelated work stays milestone-less — an empty
+Assign by title (`references/github.md`), then read the field back. This skill
+and `sks-plan` own the write, and triage never does it. The org reference owns
+the eligibility rule. Unrelated work stays milestone-less — an empty
 milestone is honest, a wrong one is noise.
 
 ### 4. Audit
@@ -142,8 +141,7 @@ the audit query lives in `references/github.md`.
 
 Offenders: a roster repo missing the current title; a shipped release whose
 milestone is still open; items the plane's eligibility rule marks
-assignable but which sit milestone-less (`sks-triage` finds those in its
-scan).
+assignable but which sit milestone-less.
 
 ### 5. Board drift
 
@@ -190,8 +188,7 @@ convention table (`$ORGS` from the org reference); the audit loop lives in
 ## See also
 
 - `sks-harness` — environment and harness facts, tool choice; read it first.
-- `sks-triage` — per-item assignment during sweeps; this skill is the
-  plane owner behind it.
+- `sks-triage` — fills the other fields; it never sets a milestone.
 - `sks-commit` / `sks-pr` / `sks-issue` — the family title standard this
   skill's Title convention extends to milestones.
 - `sks-project` — the board plane (cards and Status); milestones track

@@ -5,7 +5,7 @@ description: >-
   approval, or fastlaning one the user calls trivial: run the gates, merge,
   close the linked issue deliberately.
 user-invocable: false
-version: 0.13.1
+version: 0.13.2
 author: Automata
 license: Apache-2.0
 metadata:
