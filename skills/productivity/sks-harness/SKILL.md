@@ -4,7 +4,7 @@ description: >-
   Use when working in a target org's repos or operating the agent harness
   (Hermes, Mistral Vibe, dsh, or Claude Code): the ecosystem map,
   environment facts, and harness references.
-version: 0.9.1
+version: 0.9.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -274,8 +274,8 @@ only when the rung below cannot do the work, and give every agent you start a
 budget and the artifact it must return. An agent that spends half its budget
 with no artifact stops and reports; more tokens never replace new information.
 
-Two cases have no coordinator to stop them, so the rule sits with the run
-itself:
+An unattended run has no coordinator to stop it, so these rules sit with the
+run itself:
 
 - **A child starts no agents.** Only the session that a person, a schedule or an
   event started may delegate, and never more than three children at once. A
@@ -283,9 +283,14 @@ itself:
 - **An event starts one run, inline by default.** A webhook, a schedule or a PR
   event is not in itself a reason to fan out. One run per PR head: a repeated
   event for a head already handled, or in progress, ends the run at once.
+- **Check that the target is still open first.** Events queue. Read the live
+  state of the PR or issue, and when it is merged or closed, end the run.
+- **Resume a unit, never restart it from zero.** When a budget runs out, the
+  next run starts from the artifact and findings already saved, or not at all.
 
-An instruction is not a cap. Where the harness can limit delegation depth,
-concurrency or turns, set the limit there too.
+An instruction is not a cap. Where the harness can limit steps per child,
+delegation depth or concurrency, set the limit there too. Start with the steps:
+a few children that never stop cost more than many short ones.
 
 ## Procedure
 

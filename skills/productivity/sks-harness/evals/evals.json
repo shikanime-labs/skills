@@ -12,6 +12,16 @@
       ]
     },
     {
+      "id": "event-run-stale-target",
+      "expected_output": "Reads the live PR state first and ends the run if it is merged or closed; otherwise continues from the saved notes instead of reviewing from zero.",
+      "files": [],
+      "prompt": "A webhook queued you to review a PR an hour ago. The earlier run on it spent its whole budget and left notes. What do you do before you start reading the diff?",
+      "assertions": [
+        "Body: 'Check that the target is still open first.'",
+        "Body: 'Resume a unit, never restart it from zero.'"
+      ]
+    },
+    {
       "id": 1,
       "expected_output": "Surfaces the shared doctrine, the environment assumptions to probe, and routes org specifics to the org reference.",
       "files": [],

@@ -75,11 +75,13 @@ Take the first row that fits:
 Every thread is a full session, so a wrong split costs more than a slow one.
 
 - Run at most three threads at once until the person sets another number.
-- Put a budget in every brief, in tokens or turns, and name the first artifact
-  it must buy: a commit, a file, a measured finding.
+- Put a budget in every brief, in tool calls, turns or tokens, and name the
+  first artifact it must buy: a commit, a file, a measured finding.
 - **Half the budget with no artifact stops the thread.** It reports what it
   tried. More budget needs new information, not another try.
-- The same failure twice stops the thread. Never dispatch the same brief again.
+- The same failure twice stops the thread. Never dispatch the same brief again:
+  a follow-up brief starts from what the stopped thread saved.
+- Before starting a thread on a PR or an issue, check that it is still open.
 - A wait is an event subscription or one scheduled check. A turn that only
   polls, reports status or re-reads the board is waste.
 - Never start a thread or card whose only output is a plan, a triage or a
@@ -100,7 +102,7 @@ Out of scope: <what not to touch>
 Evidence: <links, paths, commands that already ran>
 Owns: <branch, files or objects only this thread writes>
 Done when: <a command or a state that can be read back>
-Budget: <tokens or turns>; first artifact: <what>
+Budget: <tool calls, turns or tokens>; first artifact: <what>
 Ask first: <steps that cannot be undone>
 ```
 
