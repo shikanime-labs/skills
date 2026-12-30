@@ -21,6 +21,9 @@ User → Envoy AI Gateway (apps/inference/) → AIGatewayRoute rules
          mistralai/mistral-nano-latest
                                   → Backend gufo
                                   → StatefulSet apps/gufo
+         shikanime/mesh-auto, qwen/qwen-35b-a3b-latest
+                                  → Backend mesh
+                                  → llama.cpp on the workstations
          qwen/qwen3-embedding-4b → Backend llama-cpp
                                   → StatefulSet apps/llama-cpp
          everything else         → remote providers (nous, openrouter,
@@ -54,9 +57,15 @@ nodeAffinity on `feature.node.kubernetes.io/pci-0380_1002.present` and the
   2560 dims). The `model-prefetch` init container pulls the checkpoint
   into the `cache-huggingface` claim; `llama-server` reads the preset
   ConfigMap below.
+- **mesh** (`apps/inference/components/mesh/`) — `nishir-mesh`, a Tailscale
+  Service that NixOS workstations join by importing
+  `modules/nixos/profiles/inference.nix` in machines. They serve Qwen4 35B
+  with llama.cpp and may be off, so its routes give up connecting after 2
+  seconds. `shikanime/mesh-auto` goes there first, then to gufo;
+  `qwen/qwen-35b-a3b-latest` goes there first, then to nous and openrouter.
 - **Everything else is remote** — z-ai, mistral, hetzner, deepseek,
-  openai, google, meta, nous, openrouter. No local LLM serving remains
-  beyond gufo, so only gufo and llama-cpp need local GGUF capacity.
+  openai, google, meta, nous, openrouter. On the cluster, only gufo and
+  llama-cpp need local GGUF capacity.
 
 ## Gateway plane
 
