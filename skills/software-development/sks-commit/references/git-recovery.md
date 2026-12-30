@@ -124,12 +124,11 @@ resurrects an old token, and zero hits is the proof the rider is gone.
 The finished diff must be reviewed against main, not against the branch tip
 it came from: `git diff origin/main` of the RESULT, hunk by hunk.
 
-When the stale branch is large or the classification is ambiguous, delegate
-the finish instead of doing it inline: `sks-delegate` isolates the finish in
-a fresh git worktree, so the per-hunk classification, the token grep, and the
-result-vs-main review happen against a clean checkout without touching the
-shared working copy. Same gates afterward (result diffed against main hunk by
-hunk, CI on the pushed head).
+When the stale branch is large or the classification is ambiguous, finish it in
+a fresh worktree (`sks-harness` `references/worktree.md`), so the per-hunk
+classification, the token grep, and the result-vs-main review happen against a
+clean checkout without touching the shared working copy. Same gates afterward
+(result diffed against main hunk by hunk, CI on the pushed head).
 
 ## Folding working-copy edits into a pushed head
 

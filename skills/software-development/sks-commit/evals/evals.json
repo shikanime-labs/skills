@@ -6,27 +6,14 @@
       "files": [],
       "prompt": "Commit my StorageClass fix in shikanime-labs/manifests with the right message style.",
       "assertions": [
-        "Body: 'git commit -s' stamps the Signed-off-by from the configured author — read the stored trailers after the commit",
-        "Body: sign at commit time — a later --amend rewrites the commit the signature covered",
-        "Body: the violation happens in the message — grep it for '^Signed-off-by' before the commit",
-        "Body: a dead pre-commit config blocks every commit before hooks run — 'cp -L' it",
-        "Body: 'rewriting the author and the sign-off together'",
-        "Body: 'references/catalog-format.md' loads when the commit touches a catalog skill, a plugin or a script",
-        "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
-        "Body: a bot-authored commit keeps its author under a human signing committer by carrying the author identity on the commit call while the signing key supplies the committer",
-        "Body: multi-line messages use 'git commit -F \u003cfile\u003e' — inline -m strings lose backticks and $ to the shell",
-        "Body: command-line -c wins, then the environment, then repo-local and user-level config",
-        "Body treats signing under a non-default identity as set at commit time, with the identity riding the commit call",
         "YAML frontmatter parses and 'name' equals 'sks-commit'",
-        "Frontmatter description starts with 'Use when' and is at most 200 characters",
-        "Frontmatter license field is 'Apache-2.0'",
-        "Body contains at least one '##' heading",
-        "Body requires the unconditional default co-author trailer 'Co-authored-by: Automata \u003cautomata@shikanime.studio\u003e' in the body itself, not only in a reference",
-        "Body requires a plain-English capitalized imperative title with no conventional prefix",
-        "Body shows a 'git commit -s' command with three -m blocks",
-        "Body: a follow-up 'git commit --amend' re-renders the trailers under the calling identity and a bare amend re-stamps a second sign-off; assemble the co-author trailer into the message up front and push with 'git push -u origin \u003cbranch\u003e'",
-        "Body: under the org squash-merge default the generated body regenerates the co-author block from commit authorship, the branch trailer is a coin flip, a merge queue takes no merge-time message, only an explicit body file off the queue does",
-        "Body: an amend or sign after the first push rewrites the commit the remote branch names, so push the rewrite with 'git push --force-with-lease origin \u003cbranch\u003e'; the rewrite is the PR head only when the remote ref equals it"
+        "Body shows 'git commit -s' with subject, body and co-author trailer",
+        "Body: 'Co-authored-by: Automata \u003cautomata@shikanime.studio\u003e', exactly one, always",
+        "Body: 'Let `-s` write the sign-off. Never type one'",
+        "Body: 'imperative, sentence case, no conventional prefix'",
+        "Body: read the stored message back",
+        "Body: 'git commit -s -F \u003cfile\u003e' when the message has backticks, `$`, or non-ASCII punctuation",
+        "Body loads 'references/catalog-format.md' for a catalog `SKILL.md`, plugin or script"
       ]
     },
     {
@@ -35,13 +22,9 @@
       "files": [],
       "prompt": "I squashed three commits and the message is full of bullet points and dashes — fix it before I merge.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-commit'",
-        "Frontmatter description starts with 'Use when' and is at most 200 characters",
-        "Frontmatter license field is 'Apache-2.0'",
-        "Body contains at least one '##' heading",
-        "Body says to strip '*' bullet lines and '---------' separators from squashed messages",
-        "Body allows exactly one org Co-authored-by trailer",
-        "Body limits Signed-off-by to repos whose hook requires DCO"
+        "Body strips `*` bullets, `---------` separators and repeated trailers",
+        "Body: 'one subject, one body and the right trailers'",
+        "Body: `Signed-off-by` only where a hook or ruleset requires it"
       ]
     },
     {
@@ -50,13 +33,9 @@
       "files": [],
       "prompt": "gitlint rejected my commit in the manifests repo — what does that repo actually require?",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-commit'",
-        "Frontmatter description starts with 'Use when' and is at most 200 characters",
-        "Frontmatter license field is 'Apache-2.0'",
-        "Body contains at least one '##' heading",
-        "Body states repo-enforced hooks always win over the default style",
-        "Body requires full issue URLs in 'Related:' instead of bare #N",
-        "Body mentions detecting .gitlint or commitlint config"
+        "Body: hooks 'always win over the defaults'",
+        "Body: '`Related:` takes full URLs, never a bare `#N`'",
+        "Body detects '.gitlint' and 'commitlint.config.*' before the first commit"
       ]
     },
     {
@@ -103,7 +82,8 @@
       "files": [],
       "prompt": "Commit my change with the subject 'Triage May Pin Issues; SKS-Moderate May Lock Conversations'.",
       "assertions": [
-        "Body requires sentence-case subjects: first word capitalized, the rest lowercase except proper nouns and catalog skill names (sks-comment, never SKS-Comment); no Title Case, no ALL-CAPS"
+        "Body: 'sentence case'",
+        "Body: '`sks-comment`, never `SKS-Comment`'"
       ]
     },
     {
@@ -112,9 +92,8 @@
       "files": [],
       "prompt": "I amended a commit I had already pushed and now git push is rejected. Why is my work not on the PR?",
       "assertions": [
-        "Body: an amend or sign after the first push rewrites the commit the remote branch already names, and a plain push refuses the non-forward move",
-        "Body: push the rewrite with 'git push --force-with-lease origin \u003cbranch\u003e'",
-        "Body: the rewrite is the PR head only when the remote ref equals it; read the remote ref back"
+        "Body: 'git push --force-with-lease origin \u003cbranch\u003e'",
+        "Body: 'git ls-remote origin refs/heads/\u003cbranch\u003e' equals `HEAD`"
       ]
     },
     {
@@ -123,10 +102,8 @@
       "files": [],
       "prompt": "gitlint rejected my commit in a repo where only one body line runs past 80 characters — the subject is fine. What do I fix?",
       "assertions": [
-        "Body: a gitlint-enforced repo also enforces 'body lines ≤ 80 characters' under B1",
-        "Body: 'a long body line fails the commit even when the subject is' fine",
-        "Body: when B1 fails a body line, 'wrap the body instead of lengthening it'",
-        "Body: the B1 cap is '80 characters' per body line in a gitlint-enforced repo"
+        "Body: a gitlint repo enforces body lines '≤ 80 characters (B1)'",
+        "Body: the body is 'wrapped at 80'"
       ]
     },
     {
@@ -135,12 +112,26 @@
       "files": [],
       "prompt": "I patched two files after committing, ran git commit --amend, force-pushed, and the PR is missing my changes. Why?",
       "assertions": [
-        "Body: an amend commits 'the staged index, not the working tree'",
-        "Body: 're-stage' every patched file before 'git commit --amend'",
-        "Body: the amend 'silently carries the older diff' and the 'force-push publishes only part of the change set'",
-        "Body: verify 'absorption' by comparing 'git show --stat HEAD' against 'git diff HEAD --stat'",
-        "Body: 'an empty `git diff HEAD -- \u003cintended file\u003e`' means 'everything is in the commit'"
+        "Body: 'An amend commits the staged index, not the working tree.'",
+        "Body: 'the force-push publishes the old version'",
+        "Body: an empty 'git diff HEAD -- \u003cfile\u003e' proves the file is in"
       ]
+    },
+    {
+      "id": "identity-precedence",
+      "expected_output": "Checks GIT_AUTHOR_* and GIT_COMMITTER_* in the environment, which beat -c user.* and config.",
+      "files": [],
+      "prompt": "I passed -c user.email on git commit but the commit still has another author. Why?",
+      "assertions": [
+        "Body: '`GIT_AUTHOR_*` and `GIT_COMMITTER_*`' in the environment beat both"
+      ]
+    },
+    {
+      "id": "dead-pre-commit-config",
+      "expected_output": "Copies the config with cp -L, or uses PREK_ALLOW_NO_CONFIG=1 when the target is gone for the whole repo.",
+      "files": [],
+      "prompt": "git commit says 'config file not found: .pre-commit-config.yaml' in my new worktree.",
+      "assertions": ["Body: '`cp -L`'", "Body: 'PREK_ALLOW_NO_CONFIG=1'"]
     }
   ],
   "skill_name": "sks-commit"

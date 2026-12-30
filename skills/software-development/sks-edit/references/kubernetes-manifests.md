@@ -5,7 +5,7 @@ Kustomize) the way the fleet already reads them. The repo's own `AGENTS.md` is
 the source of truth for its directory layout: read it first. The Nix side of a
 render flake is `references/nix.md`; `.enc.*` files are
 `references/sops-secrets.md`; worktree, commit and PR mechanics are
-`sks-delegate`, `sks-commit` and `sks-pr`.
+`sks-dev`, `sks-commit` and `sks-pr`.
 
 ## Contents
 

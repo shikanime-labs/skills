@@ -68,8 +68,7 @@ PR to the full gates and say which criterion failed.
 ## Procedure
 
 1. PR exists and is pushed. Fastlane merges; it does not build. No
-   PR yet means ship the unit first (`sks-delegate` → `sks-commit` →
-   `sks-pr`), then come back.
+   PR yet means ship the unit first (`sks-dev` → `sks-pr`), then come back.
 
 2. Run the eligibility gate — risk label first. Any fail →
    the full gates.
@@ -132,4 +131,3 @@ in `references/github-fastlane.md`.
 - `sks-triage` — assigns the `risk:*` label this gate consumes.
 - `sks-pr` — ship the PR fastlane then merges.
 - `sks-commit` — conventions kept under fastlane.
-- `sks-delegate` — isolation worktree for the change itself.

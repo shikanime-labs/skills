@@ -9,7 +9,7 @@
 - [Completion-gate rules](#completion-gate-rules)
 
 Load this reference before opening a PR or declaring a unit done
-(`SKILL.md`, "Test-first and pre-PR verification"). It carries the
+(`SKILL.md`, "Implement"). It carries the
 evidence shapes and the report contract the body summarizes.
 
 ## RED/GREEN discipline

@@ -52,8 +52,8 @@ graph LR
    existing skill or profile (`SKILL.md`), run a batch catalog/profile
    refresh (`references/whole-catalog.md`), author a profile distribution,
    update memory, conventions (`AGENTS.md`), cron, harness, or config by their
-   own update rules, or fan out independent targets (`sks-delegate`,
-   `sks-task`, `sks-swarm`). Token efficiency is a first-class selection
+   own update rules, or fan out independent targets (`sks-task`,
+   `sks-swarm`). Token efficiency is a first-class selection
    pressure: a change is worth landing only when it measurably reduces load
    cost or failure rate. Recursion has two shapes: width — fan out k
    candidates in parallel (`sks-task`) and compose from the shared pool; depth
@@ -136,7 +136,8 @@ marked skipped with a reason when a target is dropped (`sks-task`).
 3. Pick the action per the Decide mapping; open the issue
    (`sks-issue`) unless one exists.
 4. Execute through the delegated skill in a fresh git worktree
-   (`sks-delegate`); fan out only when targets are provably independent.
+   (`sks-harness` `references/worktree.md`); fan out only when targets are
+   provably independent.
 5. Record fitness — measure before/after (line/token counts of the
    changed skill, eval pass rate, failure recurrence) and post the numbers as
    an issue comment. The numbers, not the intent, decide keep vs. revert.

@@ -22,9 +22,9 @@ here when a second skill needs it, never as a copy.
 
 ## Checkouts and remotes
 
-- Checkouts live at `~/Source/Repos/github.com/<org>/<repo>`. Worktrees are
-  siblings of the checkout (`../<repo>.<unit>`), never subdirectories. The
-  catalog checkout is mirrored at `~/.hermes/skills`.
+- Checkouts live at `~/Source/Repos/github.com/<org>/<repo>`. Worktrees go
+  where the harness puts them (`references/worktree.md`); only one made by hand
+  sits beside the checkout. The catalog checkout is mirrored at `~/.hermes/skills`.
 - Remote split: `nix-containers` checks out under `shikanime-labs` while its
   gh remote is `shikanime-studio` — the gh remote is canonical. Git pushes
   over ssh (`git@github.com:<org>/<repo>.git`), `gh` reads over https.

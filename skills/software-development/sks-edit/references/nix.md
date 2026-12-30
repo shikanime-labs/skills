@@ -296,7 +296,7 @@ through the real lock with no override.
 
 `nix fmt` owns formatting: do not hand-align around it. Write sorted anyway,
 since the formatter does not sort in every repo. A bare `nix fmt` rewrites
-everything treefmt owns (`sks-dev`, "Formatting: nix fmt + markdown"), so scope
+everything treefmt owns (`sks-dev`), so scope
 it to the files you touched:
 
 ```bash

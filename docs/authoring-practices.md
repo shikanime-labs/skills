@@ -3,6 +3,22 @@
 The agentskills.io best-practices distillation for catalog skills.
 Read this before authoring or materially editing any SKILL.md.
 
+## What a skill is for
+
+A skill is the glue between what a harness does not do and what a model wrongly
+assumes. Put every rule through these questions, in order, and stop at the first
+yes:
+
+1. **Can a harness setting or a GitHub rule do it?** Turn that on, and take the
+   rule out. Ask for each harness in use, because the answer differs.
+2. **Would the model get it wrong alone, or is it our own convention?** It goes
+   in the skill body, written once, in the skill that owns the step.
+3. **Is it missing from one harness only?** It goes in the reference file for
+   that harness, with a line in `docs/harness-gaps.md`. Delete both when the
+   harness catches up.
+4. **None of these?** Delete it. Known advice, repeats of another skill and
+   sections kept for symmetry cost tokens in every run.
+
 ## Skill Authoring Practices
 
 Source: agentskills.io best practices (`skill-creation/best-practices`,

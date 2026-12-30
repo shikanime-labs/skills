@@ -54,8 +54,8 @@ passed, and marked skipped with a reason when a skill is out of scope
 
 4. Ship through the dev workflow — Follow `sks-dev` for the
    branch/commit/PR/land path:
-   - Isolate in a fresh worktree at `origin/main` (`sks-delegate`) so foreign
-     WIP is never folded in.
+   - Isolate in a fresh worktree at `origin/main` (`sks-harness`
+     `references/worktree.md`) so foreign WIP is never folded in.
    - Ship the pass through `sks-dev`. A full pass is one atomic PR
      carrying the whole curated set (one objective, reviewed in one sitting);
      split into stacked PRs only when the change set grows past a comfortable

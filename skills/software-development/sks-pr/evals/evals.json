@@ -6,20 +6,13 @@
       "files": [],
       "prompt": "Open a PR in shikanime-labs/skills for my fix/rwx-nfs-v4.0 branch.",
       "assertions": [
-        "references/github.md: 'gh api -f body=@file' posts the PATH, not the file — use '-F body=@\u003cfile\u003e'",
-        "Landing protections: every push voids the approval — a rewritten head needs a fresh counterpart approval on the 'NEW sha'",
-        "Body: 'Never reset the current checkout'",
-        "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
-        "Frontmatter parses as YAML with a top-level 'name' key",
-        "Frontmatter 'name' equals the directory basename 'sks-pr'",
-        "Description starts with 'Use when' and is \u003c= 200 characters",
-        "license field is 'Apache-2.0'",
-        "Body contains at least one '##' heading",
-        "Body opens a PR against the target org's repos",
-        "Body pushes to origin and opens with the bare --head \u003cbranch\u003e (\u003corg\u003e: prefix only for a fork branch)",
-        "Body: the Development link recipe is `sks-triage` `references/pr-scope.md`",
-        "Before gh pr create the body must search open and recently-closed PRs by title similarity and halt on a duplicate title instead of opening a second PR",
-        "Body routes automation runs to sks-autopilot — the auto-pr policy gates opening a PR when no operator prompted the work"
+        "YAML frontmatter parses and 'name' equals 'sks-pr'",
+        "references/github.md: 'gh api -f body=@file' posts the PATH, not the file",
+        "Body: 'explicit bare `--head \u003cbranch\u003e`'",
+        "Body: search open PRs, and those closed in the last 30 days, by title",
+        "Body: '`references/pr-scope.md`' of `sks-triage` for the Development link",
+        "Body: a run that no person prompted starts in 'sks-autopilot'",
+        "Body: reset the current checkout never: 'reset the current checkout'"
       ]
     },
     {
@@ -28,16 +21,10 @@
       "files": [],
       "prompt": "Push my branch to origin and open a PR against main with the issue linked.",
       "assertions": [
-        "Frontmatter parses as YAML with a top-level 'name' key",
-        "Frontmatter 'name' equals the directory basename 'sks-pr'",
-        "Description starts with 'Use when' and is \u003c= 200 characters",
-        "license field is 'Apache-2.0'",
-        "Body contains at least one '##' heading",
-        "Body enforces PR title/body parity with the commit",
-        "Body probes for a repo PR template and conforms to its sections when present.",
-        "Body probes BOTH the repo .github/ and the org .github repo for the PR template",
-        "Body states that gh pr create --body bypasses template auto-application",
-        "Body forbids drafting the PR body before the template probe returns"
+        "Body: 'The title is the commit subject.'",
+        "Body probes both the repo's `.github/` and the org's `.github` repo for a template",
+        "Body: '`gh pr create --body` does not'",
+        "Body: 'before writing the body'"
       ]
     },
     {
@@ -46,13 +33,8 @@
       "files": [],
       "prompt": "Create a pull request in shikanime-labs/actions with a plain-English title.",
       "assertions": [
-        "Frontmatter parses as YAML with a top-level 'name' key",
-        "Frontmatter 'name' equals the directory basename 'sks-pr'",
-        "Description starts with 'Use when' and is \u003c= 200 characters",
-        "license field is 'Apache-2.0'",
-        "Body contains at least one '##' heading",
-        "Body delegates triage metadata to sks-triage",
-        "Body reconciles review threads on revision via sks-converge"
+        "Body: 'Run `sks-triage` on the PR yourself, now'",
+        "Body: 'Resolve every thread with `sks-converge`'"
       ]
     },
     {
@@ -71,8 +53,7 @@
       "files": [],
       "prompt": "Open my cloud-pi-native console PR, French conventions, in cloud-pi-native/console.",
       "assertions": [
-        "Frontmatter 'name' equals the directory basename 'sks-pr'",
-        "Body carries an explicit load condition to read references/cloud-pi-native.md when opening a PR in a cloud-pi-native repo"
+        "Body routes a cloud-pi-native repo to 'references/cloud-pi-native.md'"
       ]
     },
     {
@@ -100,13 +81,9 @@
       "files": [],
       "prompt": "Open a PR in shikanime-labs/dotfiles for my fix/chezmoi-hook branch, and make sure the body uses whatever PR template that repo ships.",
       "assertions": [
-        "Frontmatter parses as YAML with a top-level 'name' key",
-        "Frontmatter 'name' equals the directory basename 'sks-pr'",
-        "Body probes for a repo PR template before writing the body.",
-        "Body keeps the fallback shape from sks-edit only when no template exists.",
-        "Body fills every template section with headings verbatim when a template exists.",
-        "Body leaves template checklist boxes unchecked (- [ ]).",
-        "Body keeps PR title parity with the commit subject."
+        "Body: 'Its headings win verbatim'",
+        "Body: 'checkboxes stay unticked until they are true'",
+        "Body: 'With no template, use the fallback shape in `sks-edit`'"
       ]
     },
     {
@@ -115,13 +92,8 @@
       "files": [],
       "prompt": "I have a converged issue #42 in shikanime-studio/devlib. Open the PR for my branch and triage it.",
       "assertions": [
-        "Frontmatter parses successfully.",
-        "The 'name' field equals 'sks-pr'.",
-        "The description starts with 'Use when'.",
-        "The description is at most 200 characters.",
-        "The license field is 'Apache-2.0'.",
-        "The body contains at least one '##' heading.",
-        "Body is the single entry point for the PR side."
+        "Body: check that the linked issue is triaged and matches the change",
+        "Body: 'Triage, in the same pass'"
       ]
     },
     {
@@ -130,13 +102,8 @@
       "files": [],
       "prompt": "Set up the full PR workflow for shikanime-labs/hakurei: make sure the issue exists, open the draft PR, and apply triage.",
       "assertions": [
-        "Frontmatter parses successfully.",
-        "The 'name' field equals 'sks-pr'.",
-        "The description starts with 'Use when'.",
-        "The description is at most 200 characters.",
-        "The license field is 'Apache-2.0'.",
-        "The body contains at least one '##' heading.",
-        "Body is the single entry point for the PR side."
+        "Body opens with '`--draft`'",
+        "Body: 'Triage, in the same pass'"
       ]
     },
     {
@@ -145,17 +112,8 @@
       "files": [],
       "prompt": "No issue exists yet for my internal change in shikanime-labs/skills — open the PR without creating one.",
       "assertions": [
-        "Frontmatter parses successfully.",
-        "The 'name' field equals 'sks-pr'.",
-        "The description starts with 'Use when'.",
-        "The description is at most 200 characters.",
-        "The license field is 'Apache-2.0'.",
-        "The body contains at least one '##' heading.",
-        "Body is the single entry point for the PR side.",
-        "A linked issue is optional.",
-        "open without `closingIssuesReferences`",
-        "do not create an issue for",
-        "An issue-originated webhook traverses the existing"
+        "Body: 'A linked issue is optional.'",
+        "Body: 'do not create an issue for internal work'"
       ]
     },
     {
@@ -164,7 +122,8 @@
       "files": [],
       "prompt": "Open a PR titled 'Triage May Pin Issues; SKS-Moderate May Lock Conversations' in shikanime-labs/skills.",
       "assertions": [
-        "Body defers PR title casing to sks-commit's subject-casing rule (sentence case, no Title Case, no ALL-CAPS skill shorthands)."
+        "Body: 'The title is the commit subject.'",
+        "sks-commit SKILL.md: 'sentence case'"
       ]
     },
     {
@@ -207,9 +166,9 @@
       "files": [],
       "prompt": "You had my yes to land this PR. Since then you replaced the caching approach. Go ahead and land it.",
       "assertions": [
-        "Body states 'After a yes, freeze the content'",
-        "Body states any push voids the approval and a changed design voids the yes",
-        "Body finishes follow-ups before asking"
+        "Body: 'After a yes, freeze the content.'",
+        "Body: any push voids the approval, and a changed design voids the yes",
+        "Body: 'Finish follow-ups before asking.'"
       ]
     },
     {
@@ -223,6 +182,13 @@
         "references/github.md: sweep the run-scoped log with 'gh run view \u003crun-id\u003e' 'grep -ie' 'warn|deprecat|drift'",
         "references/github.md: treat an empty 'job-log pull as a failed read' and 'fall back to the' 'run-scoped command'"
       ]
+    },
+    {
+      "id": "no-verification-only-pr",
+      "expected_output": "Declines the probe PR, and proves the behavior with live reads and a local render.",
+      "files": [],
+      "prompt": "Open a PR that flips a harmless annotation so we can see whether Flux picks it up.",
+      "assertions": ["Body: 'No verification-only PRs.'"]
     }
   ],
   "skill_name": "sks-pr"

@@ -81,35 +81,34 @@ python3 scripts/catalog-audit.py --roles ../../..
 | 0 | `sks-edit` | both | none | `sks-audit`, `sks-bonjour`, `sks-comment`, `sks-commit`, `sks-curate`, `sks-dev`, `sks-issue`, `sks-maintenance`, `sks-pr`, `sks-release`, `sks-review`, `sks-tldr`, `sks-triage` |
 | 0 | `sks-harness` | both | none | every skill |
 | 0 | `sks-task` | both | none | every skill |
-| 1 | `sks-commit` | both | `sks-edit` | `sks-bulk`, `sks-delegate`, `sks-dev`, `sks-land`, `sks-maintenance`, `sks-pr`, `sks-release` |
+| 1 | `sks-commit` | both | `sks-edit` | `sks-bulk`, `sks-dev`, `sks-land`, `sks-maintenance`, `sks-pr`, `sks-release` |
 | 1 | `sks-investigate` | both | `sks-doc`, `sks-task` | `sks-adversarial`, `sks-converge`, `sks-iterate` |
 | 1 | `sks-review` | both | `sks-edit` | `sks-autopilot`, `sks-comment`, `sks-curate`, `sks-dev`, `sks-maintenance`, `sks-pr` |
 | 1 | `sks-tldr` | both | `sks-edit` | `sks-bonjour`, `sks-plan`, `sks-project` |
 | 1 | `sks-triage` | both | `sks-edit` | `sks-audit`, `sks-bonjour`, `sks-dev`, `sks-issue`, `sks-land`, `sks-maintenance`, `sks-milestone`, `sks-plan`, `sks-pr` |
 | 2 | `sks-comment` | both | `sks-edit`, `sks-review` | `sks-dev`, `sks-issue`, `sks-iterate`, `sks-land`, `sks-plan` |
 | 2 | `sks-milestone` | both | `sks-task`, `sks-triage` | `sks-iterate`, `sks-plan`, `sks-release` |
-| 2 | `sks-project` | both | `sks-task`, `sks-tldr` | `sks-curate`, `sks-delegate`, `sks-dev`, `sks-iterate`, `sks-land`, `sks-maintenance`, `sks-plan`, `sks-repo`, `sks-schedule` |
+| 2 | `sks-project` | both | `sks-task`, `sks-tldr` | `sks-curate`, `sks-dev`, `sks-iterate`, `sks-land`, `sks-maintenance`, `sks-plan`, `sks-repo`, `sks-schedule` |
 | 3 | `sks-issue` | both | `sks-comment`, `sks-edit`, `sks-task`, `sks-triage` | `sks-audit`, `sks-bonjour`, `sks-curate`, `sks-dev`, `sks-iterate`, `sks-land`, `sks-maintenance`, `sks-plan`, `sks-pr` |
 | 3 | `sks-repo` | direct | `sks-project` | none |
 | 3 | `sks-schedule` | both | `sks-project`, `sks-task` | `sks-audit`, `sks-autopilot`, `sks-gc` |
 | 4 | `sks-bonjour` | direct | `sks-edit`, `sks-issue`, `sks-tldr`, `sks-triage` | none |
-| 4 | `sks-gc` | both | `sks-schedule` | `sks-adversarial`, `sks-autopilot`, `sks-converge`, `sks-delegate`, `sks-dev`, `sks-swarm` |
-| 5 | `sks-delegate` | transient | `sks-commit`, `sks-gc`, `sks-project`, `sks-task` | `sks-adversarial`, `sks-autopilot`, `sks-converge`, `sks-curate`, `sks-dev`, `sks-iterate`, `sks-maintenance`, `sks-pr` |
-| 6 | `sks-adversarial` | both | `sks-delegate`, `sks-gc`, `sks-investigate`, `sks-task` | `sks-audit`, `sks-plan`, `sks-swarm` |
-| 6 | `sks-converge` | both | `sks-delegate`, `sks-gc`, `sks-investigate` | `sks-autopilot`, `sks-land`, `sks-pr` |
-| 7 | `sks-land` | both | `sks-comment`, `sks-commit`, `sks-converge`, `sks-harness`, `sks-issue`, `sks-project`, `sks-task`, `sks-triage` | `sks-audit`, `sks-bulk`, `sks-curate`, `sks-dev`, `sks-iterate`, `sks-maintenance`, `sks-release` |
-| 7 | `sks-plan` | both | `sks-adversarial`, `sks-comment`, `sks-issue`, `sks-milestone`, `sks-project`, `sks-task`, `sks-tldr`, `sks-triage` | `sks-dev`, `sks-iterate`, `sks-maintenance` |
-| 7 | `sks-pr` | both | `sks-commit`, `sks-converge`, `sks-delegate`, `sks-edit`, `sks-harness`, `sks-issue`, `sks-review`, `sks-task`, `sks-triage` | `sks-autopilot`, `sks-bulk`, `sks-curate`, `sks-dev`, `sks-maintenance` |
-| 7 | `sks-swarm` | both | `sks-adversarial`, `sks-gc`, `sks-task` | `sks-curate` |
-| 8 | `sks-audit` | direct | `sks-adversarial`, `sks-edit`, `sks-issue`, `sks-land`, `sks-schedule`, `sks-task`, `sks-triage` | none |
-| 8 | `sks-autopilot` | direct | `sks-converge`, `sks-delegate`, `sks-gc`, `sks-pr`, `sks-review`, `sks-schedule` | none |
-| 8 | `sks-bulk` | direct | `sks-commit`, `sks-land`, `sks-pr`, `sks-task` | none |
-| 8 | `sks-dev` | both | `sks-comment`, `sks-commit`, `sks-delegate`, `sks-edit`, `sks-gc`, `sks-issue`, `sks-land`, `sks-plan`, `sks-pr`, `sks-project`, `sks-review`, `sks-task`, `sks-triage` | `sks-coordinate`, `sks-curate`, `sks-iterate` |
-| 8 | `sks-maintenance` | direct | `sks-commit`, `sks-delegate`, `sks-edit`, `sks-issue`, `sks-land`, `sks-plan`, `sks-pr`, `sks-project`, `sks-review`, `sks-triage` | none |
-| 8 | `sks-release` | direct | `sks-commit`, `sks-edit`, `sks-land`, `sks-milestone` | none |
-| 9 | `sks-coordinate` | direct | `sks-dev`, `sks-task` | none |
-| 9 | `sks-curate` | direct | `sks-delegate`, `sks-dev`, `sks-edit`, `sks-issue`, `sks-land`, `sks-pr`, `sks-project`, `sks-review`, `sks-swarm`, `sks-task` | none |
-| 9 | `sks-iterate` | direct | `sks-comment`, `sks-delegate`, `sks-dev`, `sks-investigate`, `sks-issue`, `sks-land`, `sks-milestone`, `sks-plan`, `sks-project`, `sks-task` | none |
+| 4 | `sks-gc` | both | `sks-schedule` | `sks-adversarial`, `sks-autopilot`, `sks-converge`, `sks-dev`, `sks-swarm` |
+| 5 | `sks-adversarial` | both | `sks-gc`, `sks-investigate`, `sks-task` | `sks-audit`, `sks-plan`, `sks-swarm` |
+| 5 | `sks-converge` | both | `sks-gc`, `sks-investigate` | `sks-autopilot`, `sks-land`, `sks-pr` |
+| 6 | `sks-land` | both | `sks-comment`, `sks-commit`, `sks-converge`, `sks-harness`, `sks-issue`, `sks-project`, `sks-task`, `sks-triage` | `sks-audit`, `sks-bulk`, `sks-curate`, `sks-dev`, `sks-iterate`, `sks-maintenance`, `sks-release` |
+| 6 | `sks-plan` | both | `sks-adversarial`, `sks-comment`, `sks-issue`, `sks-milestone`, `sks-project`, `sks-task`, `sks-tldr`, `sks-triage` | `sks-dev`, `sks-iterate`, `sks-maintenance` |
+| 6 | `sks-pr` | both | `sks-commit`, `sks-converge`, `sks-edit`, `sks-harness`, `sks-issue`, `sks-review`, `sks-task`, `sks-triage` | `sks-autopilot`, `sks-bulk`, `sks-curate`, `sks-dev`, `sks-maintenance` |
+| 6 | `sks-swarm` | both | `sks-adversarial`, `sks-gc`, `sks-task` | `sks-curate` |
+| 7 | `sks-audit` | direct | `sks-adversarial`, `sks-edit`, `sks-issue`, `sks-land`, `sks-schedule`, `sks-task`, `sks-triage` | none |
+| 7 | `sks-autopilot` | direct | `sks-converge`, `sks-gc`, `sks-pr`, `sks-review`, `sks-schedule` | none |
+| 7 | `sks-bulk` | direct | `sks-commit`, `sks-land`, `sks-pr`, `sks-task` | none |
+| 7 | `sks-dev` | both | `sks-comment`, `sks-commit`, `sks-edit`, `sks-gc`, `sks-issue`, `sks-land`, `sks-plan`, `sks-pr`, `sks-project`, `sks-review`, `sks-task`, `sks-triage` | `sks-coordinate`, `sks-curate`, `sks-iterate` |
+| 7 | `sks-maintenance` | direct | `sks-commit`, `sks-edit`, `sks-issue`, `sks-land`, `sks-plan`, `sks-pr`, `sks-project`, `sks-review`, `sks-triage` | none |
+| 7 | `sks-release` | direct | `sks-commit`, `sks-edit`, `sks-land`, `sks-milestone` | none |
+| 8 | `sks-coordinate` | direct | `sks-dev`, `sks-task` | none |
+| 8 | `sks-curate` | direct | `sks-dev`, `sks-edit`, `sks-issue`, `sks-land`, `sks-pr`, `sks-project`, `sks-review`, `sks-swarm`, `sks-task` | none |
+| 8 | `sks-iterate` | direct | `sks-comment`, `sks-dev`, `sks-investigate`, `sks-issue`, `sks-land`, `sks-milestone`, `sks-plan`, `sks-project`, `sks-task` | none |
 
 ## Family map
 
@@ -122,7 +121,7 @@ pointers. Descriptions live in `README.md` and in each skill's frontmatter.
 | Several goals, or a board to work through | `sks-coordinate`, `sks-iterate` |
 | Settle a problem or a direction | `sks-issue`, `sks-plan`, `sks-design` |
 | Triage and track | `sks-triage`, `sks-project`, `sks-milestone` |
-| Change code | `sks-dev`, which loads `sks-delegate`, `sks-edit`, `sks-commit` |
+| Change code | `sks-dev`, which loads `sks-edit`, `sks-commit` |
 | Find a cause, or try something safely | `sks-investigate`, `sks-adversarial` |
 | Open, review, reconcile and land a PR | `sks-pr`, `sks-review`, `sks-converge`, `sks-land` |
 | Many targets, or many machines | `sks-bulk`, `sks-swarm` |

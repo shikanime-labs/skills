@@ -7,8 +7,13 @@ Desktop-vs-CLI split and the trust rules are in `sks-harness`
 
 ## Policy state
 
-No native toggles: the `cron` tool roster is the record — the stable
-job id is the idempotency key.
+For Vibe Desktop local sessions, `experimental_enable_pr_auto_fix` turns on
+native toggles, and they are the record: `pr_auto_fix_new_prs`,
+`pr_archive_on_merge_new_prs` and `pr_auto_merge_new_prs`. All are off by
+default. Leave `pr_auto_merge_new_prs` off: merging needs the operator's yes.
+
+Everywhere else the `cron` tool roster is the record, and the stable job id is
+the idempotency key.
 
 ## Triggers
 

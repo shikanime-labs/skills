@@ -37,8 +37,8 @@ platforms:
 # Worktree Garbage Collection
 
 Reclaim resources leaked by agent workflows: git branches with no open PR and
-not on `main`, git worktrees the skills created (`<repo>.<unit>`,
-`<repo>.fix`), the sibling working-copy directories they leave on disk, and
+not on `main`, git worktrees made by hand beside the checkout
+(`<repo>.<unit>`, `<repo>.fix`), the directories they leave on disk, and
 stale fully-merged branches on GitHub remotes. Destructive — always dry-run
 first. Automation runs start in `sks-autopilot`, whose auto-archive policy
 gates post-merge-or-close reclamation and loads this skill.
@@ -160,11 +160,13 @@ On automata, parallel streams use `git worktree add`; local cleanup is
 
 ## What "resources from other skills" covers
 
-- `sks-task` → one `git worktree add ../<repo>.<unit>` per stream and a
-  branch + PR per link on `origin`.
-- `sks-dev` → `git worktree add ../<repo>.fix` isolation dirs and
-  `/tmp/wip*` scratch copies (the latter are manual — list, but never
-  auto-`rm` without asking).
+- `sks-task` and `sks-dev` → worktrees made by hand beside the checkout, a
+  branch and PR per unit on `origin`, and `/tmp/wip*` scratch copies (list
+  them, but never remove them without asking).
+- Worktrees a harness made (`.claude/worktrees/`, `.worktrees/`,
+  `.agents/worktrees/`, `~/.vibe/worktrees/`) are not candidates. The harness
+  cleans up its own; the exceptions are in `sks-harness`
+  `references/worktree.md`, Retire it.
 - Parallel-stream chains → branches on `origin`; cleared by deleting the
   branch plus `git fetch --prune` (step 3).
 
@@ -269,7 +271,6 @@ Memory-less environments skip this section.
 - `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-task` — the fan-out that creates the worktrees/branches this skill
   reclaims.
-- `sks-dev` — isolation worktree pattern (`../<repo>.fix`).
 - `sks-land` — lands PRs (this skill only reclaims after landing, never
   merges).
 - `sks-triage` `references/notification-sweep.md` — the companion

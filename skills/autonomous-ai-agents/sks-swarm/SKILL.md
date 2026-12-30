@@ -74,7 +74,7 @@ plan record on the item, keep its dates, and route an unplanned item back to
 
 - A few sibling PRs in one repo: use `sks-task` (git worktrees, no
   cluster).
-- One unit, one machine: use `sks-delegate`; do not spin up a swarm.
+- One unit, one machine: use `sks-dev`; do not spin up a swarm.
 - Root cause only: use `sks-investigate`; this skill executes, not
   analyzes.
 
@@ -204,7 +204,7 @@ the synthesis name the tensions instead of averaging them.
   a hot runner — measure headroom, then place.
 - Treating a child's "done" self-report as verified — re-run its gate in the
   parent before promoting.
-- Spinning a swarm for one unit — `sks-delegate` is the smaller, correct tool.
+- Spinning a swarm for one unit — `sks-dev` is the smaller, correct tool.
 - A dispatch decision made by anchoring — when the split or the route has
   multiple credible paths, the council's visible disagreement beats a
   quiet consensus.
