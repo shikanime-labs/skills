@@ -4,6 +4,7 @@ description: >-
   Use when opening an RFC discussion or an issue in an org repo, or refining an
   issue to convergence: problem statement, command-decidable acceptance
   tasklist, create then triage.
+user-invocable: false
 version: 0.8.0
 author: Automata
 license: Apache-2.0

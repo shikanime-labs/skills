@@ -4,6 +4,7 @@ description: >-
   Use when creating, editing or auditing scheduled agent jobs, or running or
   authoring a sweep: job naming, producer contract, idempotency keys, silent
   when green, two-pass applies.
+user-invocable: false
 version: 0.6.0
 author: Automata
 license: Apache-2.0

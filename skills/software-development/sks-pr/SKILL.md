@@ -4,6 +4,7 @@ description: >-
   Use when opening a PR in a target-org repo, taking its draft to ready for
   human review, or splitting a mixed commit, stack or PR into single-purpose
   units: push to origin, issue linkage, gates.
+user-invocable: false
 version: 0.9.0
 author: Automata
 license: Apache-2.0

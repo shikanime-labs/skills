@@ -1,9 +1,9 @@
 ---
 name: sks-coordinate
 description: >-
-  Use when one conversation feeds several goals or days of work: route each
-  message, start one thread per goal with a brief and a budget, track who acts
-  next, and bring back results and decisions.
+  Use when coordinating several goals or days of work from one conversation:
+  route each message, start one thread per goal with a brief and a budget,
+  track who acts next, bring back the results.
 version: 0.1.0
 author: Automata
 license: Apache-2.0

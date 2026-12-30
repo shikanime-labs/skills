@@ -89,7 +89,8 @@ missing one fails before review.
   when it contains a colon.
 - `related_skills`: every entry resolves to a skill that exists in this repo.
 - `role`: `direct` when a user or a schedule starts the skill, `transient`
-  when other skills load it as a step, `both` when either happens.
+  when other skills load it as a step, `both` when either happens. Add
+  `user-invocable: false` to every skill that is not `direct`.
 - `depends_on`: the skills the steps load or hand work to, each named in the
   body at that step and listed in `related_skills`. Leave out the baseline
   (`sks-harness`, and `sks-task` for the ledger alone), skills the body only

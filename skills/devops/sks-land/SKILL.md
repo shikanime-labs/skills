@@ -1,9 +1,10 @@
 ---
 name: sks-land
 description: >-
-  Use when landing a target-org PR after sks-converge and review approval, or
-  fastlaning one the user calls trivial: run the gates, merge, close the linked
-  issue deliberately.
+  Use when merging or landing a target-org PR after sks-converge and review
+  approval, or fastlaning one the user calls trivial: run the gates, merge,
+  close the linked issue deliberately.
+user-invocable: false
 version: 0.13.0
 author: Automata
 license: Apache-2.0

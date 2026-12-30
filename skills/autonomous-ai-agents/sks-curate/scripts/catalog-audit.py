@@ -16,6 +16,8 @@ Checks per skills/<category>/<name>/SKILL.md:
   - no list was flattened into a paragraph, in the body or a reference
   - no reference tells the reader to load the file they are already in
   - role and depends_on agree with the rest of the catalog
+  - only a direct skill is in the slash menu; the others set
+    user-invocable: false and load by themselves
   - a step that loads another skill's file declares that skill in depends_on
     (routing sections and the baseline skills are exempt)
   - no skill depends on itself through other skills
@@ -82,6 +84,10 @@ def role_of(fmraw):
     return m.group(1) if m else None
 
 
+def in_menu(fmraw):
+    return not re.search(r"^user-invocable: *false\s*$", fmraw, re.M)
+
+
 def flattened_lines(text):
     fenced = False
     for number, line in enumerate(text.splitlines(), 1):
@@ -124,6 +130,7 @@ def load_catalog(root):
             "fm": fmraw,
             "body": body,
             "role": role_of(fmraw),
+            "in_menu": in_menu(fmraw),
             "depends_on": yaml_list(fmraw, "depends_on"),
             "related": yaml_list(fmraw, "related_skills"),
         }
@@ -217,6 +224,10 @@ def role_issues(catalog, name):
     issues = []
     if role not in ROLES:
         issues.append(f"role '{role}' is not one of {', '.join(ROLES)}")
+    elif role == "direct" and not skill["in_menu"]:
+        issues.append("role is direct but user-invocable is false")
+    elif role != "direct" and skill["in_menu"]:
+        issues.append(f"role is {role} but user-invocable: false is missing")
     for dep in depends_on:
         if dep == name:
             issues.append("depends_on names the skill itself")

@@ -4,6 +4,7 @@ description: >-
   Use when writing code, manifests, secrets, docs, GitHub text or skills, or
   humanizing prose that reads as AI output: match the edited file to a topic and
   load its reference.
+user-invocable: false
 version: 0.9.0
 author: Automata
 license: Apache-2.0

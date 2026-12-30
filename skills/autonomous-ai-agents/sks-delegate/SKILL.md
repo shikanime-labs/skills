@@ -4,6 +4,7 @@ description: >-
   Use when isolating one unit of work in a fresh git worktree — the mandatory
   entry to implementation for every unit, so concurrent WIP never folds in and
   branches/pushes stay scoped.
+user-invocable: false
 version: 0.6.4
 author: Automata
 license: Apache-2.0

@@ -4,6 +4,7 @@ description: >-
   Use when working in a target org's repos, operating the agent harness (Hermes,
   Mistral Vibe, dsh, Claude Code), or running gh as another account: ecosystem
   map, environment facts, identity switch.
+user-invocable: false
 version: 0.10.0
 author: Automata
 license: Apache-2.0

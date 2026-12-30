@@ -4,6 +4,7 @@ description: >-
   Use when reclaiming resources leaked by agent workflows: dangling git
   branches, skill-created worktrees, leftover working-copy dirs, stale merged
   branches, and branch-cleanup cron on automata.
+user-invocable: false
 version: 0.7.6
 author: Automata
 license: Apache-2.0
