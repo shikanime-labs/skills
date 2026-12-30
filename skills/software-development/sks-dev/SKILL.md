@@ -5,7 +5,7 @@ description: >-
   from its own git worktree to landing: branching, commits, push to origin,
   branch tracking, plain PR merge or direct push.
 user-invocable: false
-version: 0.16.0
+version: 0.17.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -14,6 +14,7 @@ metadata:
     depends_on:
       - sks-comment
       - sks-commit
+      - sks-doc
       - sks-edit
       - sks-gc
       - sks-issue
@@ -45,6 +46,7 @@ metadata:
       - sks-gc
       - sks-project
       - sks-triage
+      - sks-doc
 platforms:
   - linux
   - macos
@@ -63,16 +65,18 @@ harness facts are in `sks-harness`.
 | Discussion, if the direction is open | `sks-issue` | converged |
 | Issue: create, triage, refine | `sks-issue`, `sks-triage` | acceptance ledger settled |
 | Implement in a worktree | this skill, `sks-edit` | the repo's own checks pass |
+| Record docs and lessons | `sks-doc` `references/record.md` | in the diff, or nothing to record and why |
 | Commit | `sks-commit` | stored message is right |
 | Review | `sks-review` | no blocking finding |
 | Pull request | `sks-pr` | open, triaged, ready |
 | Land | `sks-land` | merged state read back |
+| Record what landing taught | `sks-doc` `references/record.md` | `Recorded:` line in the report |
 | Close the issue | `sks-issue` | every item proven |
 
 The discussion and issue phases, and the close, apply only when a linked issue
 exists or one is needed. Without one, skip them and create none. An
-issue-originated webhook continues the existing issue or card. Never skip review
-or required checks.
+issue-originated webhook continues the existing issue or card. Never skip
+review, required checks or the record.
 
 Move the linked issue's planning status with the work: `In progress` at the
 start, `In review` when the PR is ready, `Done`, `Not planned` or `Duplicate`

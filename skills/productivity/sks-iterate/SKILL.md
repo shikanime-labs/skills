@@ -4,7 +4,7 @@ description: >-
   Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work.
-version: 0.5.4
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -13,6 +13,7 @@ metadata:
     depends_on:
       - sks-comment
       - sks-dev
+      - sks-doc
       - sks-investigate
       - sks-issue
       - sks-land
@@ -37,6 +38,7 @@ metadata:
       - sks-issue
       - sks-land
       - sks-milestone
+      - sks-doc
 platforms:
   - linux
   - macos
@@ -165,8 +167,11 @@ is parked on the org owner, not on the loop.
    command misbehaves mid-loop, and before the first branch or push of a
    unit.
 
-4. Close the iteration. One status block per iteration: card taken,
-   unit outcome, evidence links (PR, issue). Park BLOCKED cards with the
+4. Close the iteration. Follow `sks-doc` `references/record.md` before the
+   next pull: a card whose docs and lesson are not recorded is not done, and a
+   lesson from one card may change how the next one is run. One status block
+   per iteration: card taken, unit outcome, evidence links (PR, issue), and
+   the `Recorded:` line. Park BLOCKED cards with the
    rationale on the card, not in prose.
 
 5. Stop or repeat. Stop when a stop condition fires (below). Otherwise
@@ -327,6 +332,7 @@ for the harness in use carries it).
 - `sks-project` — the board this loop reads.
 - `sks-plan` — the strategy plane upstream of this loop; an empty board
   with an unconverged backlog routes back there.
+- `sks-doc` — docs and lessons, recorded at the close of each iteration.
 - `sks-dev` — the unit lifecycle each card runs, and the owner of the
   stacked-branch rule.
 - `sks-land` — landing a stack, top link first.

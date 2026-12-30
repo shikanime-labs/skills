@@ -5,7 +5,7 @@ description: >-
   both after a behavior-changing PR, or publishing a verified command or script
   as a reusable gist.
 user-invocable: false
-version: 0.7.0
+version: 0.8.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -46,6 +46,9 @@ Two zones:
 
 - A verified command, script, config or output would be retyped or re-derived
   later: read `references/gist.md`, publish it as a gist and link it.
+- A work loop closes a unit: read `references/record.md`, update the docs the
+  change made wrong, and record the lesson where the next person or agent will
+  find it.
 - "Write or update the canonical `docs/` page for <repo>."
 - "Set up / enable the wiki for <repo>."
 - "Add a page to <repo>'s wiki."
@@ -230,6 +233,8 @@ section.
   flag flip, the first-page web UI step, the page-creation API gap and the
   wiki git remote; load it when enabling, creating, syncing or verifying
   a wiki.
+- `references/record.md` — the closing step of every work loop: docs first,
+  then the lesson and its home.
 - `references/adr.md`, `references/codebase-guides.md`,
   `references/governance.md` — the ADR template and workflow, the
   walkthrough and onboarding mechanics, and the role contract and integrity

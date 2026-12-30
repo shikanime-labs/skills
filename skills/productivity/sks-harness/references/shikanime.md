@@ -80,10 +80,14 @@ here when a second skill needs it, never as a copy.
 
 ## Approval and landing
 
-- The org "Landing protections" ruleset requires a code-owner review, so
-  nobody approves their own PR. A verbal `lgtm` from the operator authorizes
-  an APPROVED review from the account that is NOT the PR author; it does not
-  replace that review.
+- Read the rulesets of the repo before a landing, because they differ. The
+  main `shikanime-labs` repos (`machines`, `manifests`, `knix`, `devlib`,
+  `dotfiles`, `skills`) need green checks and the merge queue but no
+  approval; the operator's word to merge is still required. Other repos may
+  require a code-owner review: nobody approves their own PR there, and a verbal
+  `lgtm` from the operator authorizes an APPROVED review from the account that
+  is NOT the PR author; it does not replace that review.
+- A role that can bypass a ruleset is not permission to do so. Ask for each PR.
 - Ask once, for everything the landing needs: name the PRs, the account that
   posts the approval, and what restarts or changes when they land. The yes
   covers those PRs and that content. A PR they did not name, or one whose
@@ -109,8 +113,15 @@ here when a second skill needs it, never as a copy.
   names and accounts stay.
 - Prove a refactor by comparing the evaluated or rendered output before and
   after. "No difference" is the result to report.
-- Agent rules belong in this catalog, not in a repo's `AGENTS.md`, which
-  describes the repo.
+- Agent rules have two homes. A workflow that is the same in every repo belongs
+  in this catalog. How to work in one repo belongs in that repo's
+  `.agents/skills/`, which `.claude/skills` links to; load its `*-change` skill
+  before editing there. Neither goes in `AGENTS.md`, which describes the repo
+  and points to them.
+- An embedded script with real logic is Rust, inline in the Nix file, with
+  `pkgs.writers.writeRustBin` and its defaults. One-line wrappers stay shell,
+  and scripts that ship in a skill stay Python. Look for a community tool or a
+  NixOS option first.
 
 ## Discussions
 

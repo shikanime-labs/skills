@@ -76,9 +76,10 @@ render flake is `references/nix.md`; `.enc.*` files are
 8. **Render, compare, ship.** `kustomize build` every directory you touched,
    and every directory with a `kustomization.yaml` for a wide change. For a
    refactor, diff the render before and after with list order kept: an env or
-   volume entry that moved restarts the pod. Specialized overlays apply the
-   standard label set with `includeTemplates: true`, and the image `version`
-   label moves with `newTag`.
+   volume entry that moved restarts the pod. Keep the label settings of the
+   sibling apps, `includeTemplates` above all: turning it on or off changes the
+   pod template and restarts the app. The image `version` label moves with
+   `newTag`.
 
 ## Base, components, overlays
 

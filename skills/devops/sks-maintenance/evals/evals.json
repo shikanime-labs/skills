@@ -94,6 +94,16 @@
         "Time-to-prod is verified production deployment time minus",
         "Do not invent targets or values"
       ]
+    },
+    {
+      "id": "record-at-close",
+      "expected_output": "Corrects the runbook the upgrade made wrong and records the new trap, or says that nothing had to be recorded.",
+      "files": [],
+      "prompt": "The RKE2 upgrade is validated on every node. Close it out.",
+      "assertions": [
+        "Step 11 follows 'sks-doc' 'references/record.md'",
+        "'A routine bump records nothing, and says so'"
+      ]
     }
   ],
   "skill_name": "sks-maintenance"

@@ -60,6 +60,16 @@
         "references/claude.md: many tasks over days belong to a project",
         "references/claude.md: 'Agent teams do not isolate teammates in worktrees'"
       ]
+    },
+    {
+      "id": "record-at-close",
+      "expected_output": "Reads the result at its source and checks the Recorded line before resolving.",
+      "files": [],
+      "prompt": "The thread says the migration is done. Can we resolve it?",
+      "assertions": [
+        "Close step 1 checks the 'Recorded:' line",
+        "A missing record is asked for before the thread is resolved"
+      ]
     }
   ],
   "skill_name": "sks-coordinate"
