@@ -91,49 +91,31 @@ language, checkouts, remotes, commits, pull requests, approvals) or
 
 ## Board substrate
 
-The board is the live execution state of the workflow — not an optional
-add-on. The three surfaces keep distinct roles:
+When a harness board exists, it is live execution state, not a mandatory
+ledger for every unit. Keep three roles distinct: an issue is an external
+contract only when one exists, a board card is durable live state, and a PR is
+the artifact. Create a card only when a unit must outlive the session, needs
+an audit trail, belongs to another profile, or must survive a parent crash.
+Internal task splitting never requires minting forge issues or sub-issues.
 
-- The **issue** is the external contract: problem statement plus
-  command-decidable acceptance criteria.
-- The **board card** is the live execution state: cards move
-  `ready → running → done/blocked`; the dispatcher claims ready cards and
-  spawns the assigned profile in an isolated worktree.
-- The **PR** is the artifact; the card's metadata carries the evidence
-  (changed files, findings, verification output).
+The main session thread handles small units, lookups, decisions, routing, and
+final verification. Use delegation for a bounded leaf or parallel internal
+work; use a durable card or thread only across session, profile, audit, or
+crash boundaries. A delegated child is in-process unless the harness persists
+it; a card is out-of-process and can be claimed by a dispatcher. The two
+compose, but never mirror the same unit into two ledgers.
 
-A card is created when a unit becomes executable — by `sks-plan` when a
-unit is scheduled, by `sks-iterate` when work is picked up — wired to its
-dependencies and closed only on verified evidence with the harness board
-primitives; `references/harness.md` names the file that implements the board
-surface for the harness in use. One card per unit of work: the card
-references the issue, it never restates it — no duplicate ledgers.
+A child self-report is never proof: verify the artifact before the card moves
+to done. When the harness has no board, degrade gracefully to the execution
+ledger; the doctrine holds without creating forge issues.
 
-The main session thread is a command center: it coordinates, decides,
-routes, and verifies, and it does not execute work units itself. Every
-non-trivial request splits into child-agent work through the delegation
-primitive, mapped per harness as surface (d) in `references/harness.md`;
-only trivially simple requests — a question, a single lookup — are
-answered inline in the main thread. The routing machinery is not
-restated here: "Delegation vs cards" below separates in-process
-children from durable cards, and the coordination ladder in "How the
-family fits" takes the minimum rung that fits.
+## Forge boundary
 
-Delegation vs cards: delegated children are in-process — same session,
-results return to the parent directly, and the fan-out dies with the
-session. Cards are out-of-process — the dispatcher spawns the assignee in
-an isolated worktree, state survives restarts, and joins are scheduled
-by auto-promotion instead of by a waiting parent. Delegate when the unit
-fits inside the current work and the parent will verify and fold in the
-result itself; card it when the unit must outlive the session, needs an
-audit trail, belongs to a different profile, or the join must survive the
-parent crashing. The two compose: a delegated parent may mirror its tree
-to cards (see `sks-task`).
-
-A child self-report is never proof: verify the artifact before the card
-moves to done. When the harness has no board, degrade gracefully to the
-existing issue/execution ledger — the doctrine holds, the board is simply
-implicit.
+A PR may open without a linked issue. Open one only for an explicit user
+request or an externally visible contract, and link an existing issue when
+present. When a webhook originates from an issue, traverse that issue's
+existing unit or card with idempotency and coalescing; do not classify the
+event as pure noise or dispatch a duplicate.
 
 ## Coherence gate
 

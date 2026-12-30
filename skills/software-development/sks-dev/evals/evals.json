@@ -181,6 +181,17 @@
         "Body contains 'driving issue or board entry'",
         "Body contains 'read-back evidence'"
       ]
+    },
+    {
+      "id": "forge-boundary",
+      "expected_output": "Skips issue-only lifecycle phases for harness-only work and continues an issue-originated webhook without creating another issue.",
+      "files": [],
+      "prompt": "Implement an internal unit and land a PR with no linked issue.",
+      "assertions": [
+        "Phases 0–2 and 8 are conditional.",
+        "skip discussion, issue creation, issue refinement, and issue",
+        "issue-originated webhook continues the existing issue/card"
+      ]
     }
   ],
   "skill_name": "sks-dev"

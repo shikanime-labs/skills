@@ -52,6 +52,22 @@ the audit mutates nothing it measures.
   (compare returns `No common ancestor`) has no defined behind count — list
   it as orphaned history, never drop it.
 
+## Time to production
+
+PR review and merge latency stops at merge. When production deployment
+timestamps exist, add time-to-prod: verified production deployment time minus
+the chosen change-start timestamp, with the same window, median/p90, and bot
+separation. DORA change failure rate is failed production changes divided by
+all production changes in that population. Failed-deployment recovery follows
+the maintenance reliability-metrics contract. If no deployment source exists,
+report "not measured"; never substitute merge time.
+
+## Noise metrics
+
+When alert or triage data exists, track false-positive rate, duplicate rate,
+and recurrence rate. Deduplicate before filing; issue counts alone do not
+prove noise.
+
 ## Gaps
 
 A gap is a metric worse than its recorded baseline or above an absolute

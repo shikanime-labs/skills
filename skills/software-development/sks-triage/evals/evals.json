@@ -158,6 +158,17 @@
         "Authoritative read-back via REST sub_issues on the new parent, not the mutation return",
         "A reply that leaves the stale parent link untouched fails"
       ]
+    },
+    {
+      "id": "forge-boundary",
+      "expected_output": "Requires explicit approval for summary issues and coalesces issue-originated webhooks with the existing card.",
+      "files": [],
+      "prompt": "Sweep for noise and create summary issues for internal task splits.",
+      "assertions": [
+        "require explicit user approval",
+        "internal harness splitting never creates",
+        "traverse and coalesce with the"
+      ]
     }
   ],
   "skill_name": "sks-triage"

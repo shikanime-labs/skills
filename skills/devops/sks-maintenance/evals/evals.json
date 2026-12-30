@@ -82,6 +82,18 @@
         "That file assigns the summary issue to 'yorha-operator' where eligible, always (participation role)",
         "The renovate pass re-checks a head that moved after the checks ran"
       ]
+    },
+    {
+      "id": "reliability-metrics",
+      "expected_output": "Uses timestamped incident and recovery metrics without inventing SLI or SLO values.",
+      "files": [],
+      "prompt": "How do I measure MTTR and time to production?",
+      "assertions": [
+        "MTTR restore",
+        "MTTv",
+        "Time-to-prod is verified production deployment time minus",
+        "Do not invent targets or values"
+      ]
     }
   ],
   "skill_name": "sks-maintenance"

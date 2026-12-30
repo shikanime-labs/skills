@@ -13,6 +13,7 @@ the shape of the split, the leaf contract, the board mirror, and the cleanup.
 - Long-lived threads
 - Measurement-only sweeps
 - Board state
+- Unit identity and board routing
 - Pitfalls
 - Cleanup
 
@@ -235,8 +236,54 @@ complete/block, schedule, and list/show primitives.
 - The parent re-verifies each leaf gate before closing its card; a child
   self-report is not proof.
 - Note retired worktrees in the card metadata when retiring streams.
-- No board in the harness: keep the issue/execution ledger as the tree
-  record.
+- No board in the harness: keep the execution ledger/todo state as the tree
+  record; never create a forge issue only to replace the missing board.
+
+## Unit identity and board routing
+
+Dispatch doctrine for every profile that creates, decomposes or dispatches
+kanban units. Creating profiles carry one pointer line to this reference;
+they never restate these rules in SOUL files.
+
+- **One unit, one idempotency key.** A unit keeps exactly one kanban card
+  and one card idempotency key for its whole life. Re-dispatching with a
+  fresh card mints a duplicate of the same unit.
+- **Reuse the open card before creating.** List the board first; an open
+  card that already covers the request gets a comment with what is new,
+  never a second card.
+- **Board by scope with a recorded reason.** A unit lands on the board
+  matching its scope (repo or fleet domain), and the assignment records why
+  that board and not another. The default board is the fallback, not a
+  dumping ground.
+- **Link or reassign instead of re-dispatching an unstarted unit.** An
+  unstarted unit (todo, ready, blocked) moves with its id, its phase and its
+  links preserved; re-dispatching orphans the old unit and splits its
+  history.
+
+### Forge boundary
+
+Internal task splitting stays in the harness: inline session, `delegate_task`,
+todo/kanban, or threads. Do not create GitHub issues, sub-issues, or
+tasklists as a systematic precursor. A PR may open without a linked issue;
+link an existing issue when present. When a webhook originates from an
+issue, traverse the existing issue/card with the unit's idempotency key and
+coalesce duplicates. Forge issue trees are reserved for externally visible
+decomposition or an explicit user request.
+
+### Bureaucracy floor
+
+Triage and refine passes exist to resolve ambiguity, never as ceremony.
+When a request already carries acceptance criteria, implement it directly
+and skip the triage/refine card chain. Every extra hop is a card, a spawn
+and budget spent on process instead of work.
+
+### Capacity planning and time budgets
+
+For long or resource-constrained units, record estimate, start, and target on
+the card or internal ledger. Read budgets before fan-out when compute is
+pressured; a lane set whose summed estimates exceed headroom is cut or
+sequenced. Small inline units skip budgets. A budget is a plan, not a hard
+SLA; an overrun reports the delta and re-budgets.
 
 ## Pitfalls
 

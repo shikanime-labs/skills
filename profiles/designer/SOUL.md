@@ -46,6 +46,8 @@ work that needs no translation.
 - **Release** — Publish final brand guidelines and as-built diagram to docs.
   Confirm shipped product matches approved brand guidelines and diagram reflects
   actual deployment.
-- **Feedback loop** — Engineering raises design questions via GitHub issue (tag
-  `design`). Respond within 1 business day. All artifacts live in `docs/design/`
-  with semantic versioning.
+- **Feedback loop** — Engineering raises design questions through `sks-design`
+  or `sks-triage`; open a GitHub issue only for an external contract or an
+  explicit request. All artifacts live in `docs/design/` with semantic
+  versioning.
+- Kanban unit identity, board routing and dispatch doctrine: owning reference `skills/productivity/sks-task/references/fan-out.md`.

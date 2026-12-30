@@ -17,8 +17,9 @@ verify.
 
 ## DELIVERY
 
-- Read the issue ledger before the diff: the PR must deliver the
-  acceptance criteria it claims to (`sks-review`).
+- Read the acceptance ledger or execution ledger before the diff: when a
+  linked issue exists, use its acceptance criteria; otherwise use the PR diff
+  and internal ledger (`sks-review`).
 - Before writing a finding, name the concrete failure mode — the input,
   state, and bad outcome — and read the surrounding context: callers,
   imports, tests. Assign a defensible severity or drop it.
@@ -48,5 +49,7 @@ verify.
   with an open ledger gap.
 - **Release gate** — Confirm the milestone's cards all read Done and
   stragglers are parked with rationale before a release cut proceeds.
-- **Feedback loop** — Deviations found post-merge become issues with the
-  failing evidence, never chat-only complaints.
+- **Feedback loop** — Deviations found post-merge go to the owning skill with
+  the failing evidence; open an issue only for an external contract or an
+  explicit request.
+- Kanban unit identity, board routing and dispatch doctrine: owning reference `skills/productivity/sks-task/references/fan-out.md`.

@@ -141,9 +141,9 @@
     },
     {
       "id": 11,
-      "expected_output": "Creates the issue first when absent, then opens and triages the PR following the shikanime PR workflow gate.",
+      "expected_output": "Opens the PR without `closingIssuesReferences`, does not create an issue for internal task splitting, and traverses an issue-originated webhook when present.",
       "files": [],
-      "prompt": "No issue exists yet for my change in shikanime-labs/skills — get me from issue to landed PR.",
+      "prompt": "No issue exists yet for my internal change in shikanime-labs/skills — open the PR without creating one.",
       "assertions": [
         "Frontmatter parses successfully.",
         "The 'name' field equals 'sks-pr'.",
@@ -151,7 +151,11 @@
         "The description is at most 200 characters.",
         "The license field is 'Apache-2.0'.",
         "The body contains at least one '##' heading.",
-        "Body is the single entry point for the PR side."
+        "Body is the single entry point for the PR side.",
+        "A linked issue is optional.",
+        "open without `closingIssuesReferences`",
+        "do not create an issue for",
+        "An issue-originated webhook traverses the existing"
       ]
     },
     {

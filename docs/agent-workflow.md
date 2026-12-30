@@ -275,36 +275,47 @@ skills own docs, wiki, and notices.
 
 ## Board substrate
 
-The harness kanban board is this family's live execution state. Three ledgers,
-one role each: the GitHub issue is the contract (problem statement, acceptance
-criteria), the kanban card is the live state (`todo` → `ready` → `running` →
-`done`/`blocked`), and the PR is the artifact. One card per unit of work —
-the card references the issue, it never restates it.
+The harness kanban board is the live execution state when it exists. Keep
+three ledgers distinct: a GitHub issue is an external contract only when one
+exists, a kanban card is durable live state, and a PR is the artifact. Do not
+create a forge issue or sub-issue tree to split internal harness work. Task
+splitting stays in the harness: inline session, `delegate_task`, todo/kanban,
+or threads as appropriate. A PR may open without a linked issue; link an
+existing issue when present. An issue-originated webhook continues the
+existing issue/card with idempotency and coalescing instead of minting another
+unit.
 
-Cards are created when a unit becomes executable: `sks-plan` fills the board
-from the unit table, `sks-iterate` pulls from it, and the gateway dispatcher
-spawns the assigned profile in an isolated workspace for every `ready` card.
-Dependency edges (`kanban_link`) are the scheduler — a card auto-promotes when
-its parents close — and time- or event-gated units park via `kanban_schedule`
-instead of being polled. A card closes only on verified evidence:
+Create a card only when a unit must outlive the session, needs an audit trail,
+belongs to another profile, or must survive a parent crash. Dependency edges
+(`kanban_link`) are the scheduler. A card closes only on verified evidence:
 `kanban_complete` metadata carries the changed files and PR link, and a child
-self-report is never proof. When the harness has no kanban, each skill degrades
-gracefully to the issue/`todo` ledger.
+self-report is never proof. When the harness has no kanban, degrade to the
+execution ledger/todo state; do not fall back to creating forge issues.
 
 ## Coordination ladder
 
-Use the smallest rung that fits the unit count and the infrastructure.
+Use the smallest rung that fits the unit:
 
-- `sks-delegate` for one unit in one fresh workspace.
-- `sks-task` fan-out for N parallel units in one repo.
-- `sks-swarm` for units that need different machines or capabilities.
+- Inline main thread for small units, lookups, decisions, and final
+  verification.
+- `delegate_task` for one bounded leaf or parallel internal work; the artifact
+  and evidence return to the parent.
+- Durable card or thread only across session, profile, audit, or crash
+  boundaries.
+- Forge issue tree only for externally visible decomposition or an explicit
+  user request.
+- `sks-swarm` only for cross-machine or capability needs.
 
-Every rung runs on the board substrate: units above a single session's
-lifetime exist as cards, so an interrupted wave resumes from board state,
-not from memory.
+Every rung keeps one execution ledger; the parent verifies child evidence.
+Never spin a swarm for one unit, and never require an issue ledger before
+internal fan-out.
 
-Escalation is one way. Never spin a swarm for one unit, and never fan out before
-the issue ledger is settled.
+## Time-to-prod and reliability metrics
+
+Read `sks-audit` for delivery metrics and `sks-maintenance` for incident and
+recovery timing. Track time-to-prod, the MTTR family, SLI/SLO, and error budget
+only when service-specific sources exist; never infer values from PR latency or
+watch timeouts.
 
 ## See also
 

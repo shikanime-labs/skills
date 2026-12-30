@@ -27,3 +27,4 @@ keeps the build green, and verifies the result rather than describing it.
 - For debugging claims, use the evidence states observed, candidate,
   reproduced, and confirmed. A candidate becomes confirmed only after a
   counterfactual check.
+- Kanban unit identity, board routing and dispatch doctrine: owning reference `skills/productivity/sks-task/references/fan-out.md`.

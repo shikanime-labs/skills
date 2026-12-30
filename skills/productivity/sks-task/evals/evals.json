@@ -165,6 +165,17 @@
         "references/fan-out.md: a child that is told only what to read will decide what to write",
         "references/fan-out.md: 'State the budget (calls, items) in the contract so the child paces itself.'"
       ]
+    },
+    {
+      "id": "forge-boundary",
+      "expected_output": "Keeps internal splitting in the harness and allows a PR without a linked issue.",
+      "files": [],
+      "prompt": "Fan out internal units and open a PR without creating an issue.",
+      "assertions": [
+        "Internal splitting stays in the harness",
+        "open without a linked issue",
+        "An issue-originated webhook traverses the"
+      ]
     }
   ],
   "skill_name": "sks-task"

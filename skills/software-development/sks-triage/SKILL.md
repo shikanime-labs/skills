@@ -122,6 +122,12 @@ live in `references/triage-field-rules.md`.
   `issue-close.md`.
 - Zero untriaged items found means report that and change nothing.
 
+Forge boundary: summary issues, thematic epics, sub-issues, and tasklists
+require explicit user approval; internal harness splitting never creates
+them. When a webhook originates from an issue, traverse and coalesce with the
+existing issue/card instead of treating the event as noise or dispatching a
+duplicate.
+
 Not for: assigning a milestone (`sks-plan` / `sks-milestone`), diagnosing a
 defect (`sks-investigate`).
 

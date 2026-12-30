@@ -45,7 +45,8 @@ platforms:
 
 Open PRs against the org repos (scope per `sks-harness` `references/shikanime.md`):
 push to `origin`, open with `--head <branch>` (bare — add `<org>:` only for
-a fork branch), base `main`, plain-English (or `doc:`) title, issue linkage.
+a fork branch), base `main`, plain-English (or `doc:`) title, issue linkage
+when present.
 Repo enforcement (branch protection, CI, hooks) is detected per repo.
 
 Automation runs start in `sks-autopilot`, whose auto-pr policy gates
@@ -99,10 +100,11 @@ the gh remote as canonical.
   collaborator with push right. Do NOT switch identity here; push to
   `origin` directly — `sks-sudo` owns identity switches when one is genuinely
   required.
-- Linked issue exists and is triaged (entry gates owned by `sks-issue`, then
-  `sks-triage`; an untriaged issue routes there before this skill
-  proceeds); verify it matches the change
-  (`git blame` / `git show <commit>` if unsure).
+- A linked issue is optional. When one exists, verify it is triaged and
+  matches the change (`git blame` / `git show <commit>` if unsure); otherwise
+  open without `closingIssuesReferences` and do not create an issue for
+  internal task splitting. An issue-originated webhook traverses the existing
+  issue/card instead of dispatching a duplicate.
 - Branch pushed to `origin` before opening.
 
 Deep detail (squash/author/sign a finalized commit, content verification, and

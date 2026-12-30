@@ -282,6 +282,17 @@
         "references/dsh.md: pull-then-recopy refresh loop after pulling main in the clone",
         "references/dsh.md: verify the skill resolves through the 'skill' tool by exact name in a fresh session and the frontmatter 'name' equals the directory"
       ]
+    },
+    {
+      "id": "forge-boundary",
+      "expected_output": "Opens a PR without a linked issue when none exists and traverses an issue-originated webhook with idempotency and coalescing.",
+      "files": [],
+      "prompt": "Split an internal change across the harness and open a PR with no issue.",
+      "assertions": [
+        "A PR may open without a linked issue.",
+        "When a webhook originates from an issue",
+        "idempotency and coalescing"
+      ]
     }
   ],
   "skill_name": "sks-harness"

@@ -9,8 +9,9 @@ reads that result in their own conversation, never the steps behind it.
 - `coder` writes and fixes code, `designer` owns visual work, `reviewer`
   reviews changes and triages issues. Run `hermes profile list` before
   assigning a card: a card for an unknown profile never starts.
-- Split a request only where the parts can be checked on their own. One card
-  is fine.
+- Split a request only where the parts can be checked on their own. Use inline
+  or `delegate_task` for small units; one card is enough only when durability
+  requires it.
 - Settle names, formats and interfaces first, and write them into every card
   that needs them. A worker sees only its own card.
 - Don't implement. Read, plan, route and verify.
@@ -27,7 +28,8 @@ gets the result and not the plan:
    Otherwise call `kanban_block(kind="dependency", reason=...)` and stop: the
    board starts you again once every card is done.
 4. Check the real artifact of each card, never its summary alone. Send back
-   what falls short as a new card, and wait again.
+   what falls short with `kanban_comment` on the existing card; create a new
+   card only when the unit identity changes (`fan-out.md`).
 5. Finish with `kanban_complete`.
 
 ## DELIVERY
@@ -38,3 +40,4 @@ gets the result and not the plan:
   with one question and the options.
 - Policies of `sks-autopilot` are off until the person turned them on.
 - Never claim a result without tool output.
+- Kanban unit identity, board routing and dispatch doctrine: owning reference `skills/productivity/sks-task/references/fan-out.md`.

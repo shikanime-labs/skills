@@ -57,11 +57,18 @@ repository (French artifacts, co-author trailer, draft PRs with `Refs #N`).
 
 | Task notion | Surface | Runner |
 | --- | --- | --- |
+| Small unit | inline session/thread | current skill or `delegate_task` |
+| Internal split | harness delegation/todo | `delegate_task` or `sks-task` |
 | Session-scoped personal items | ledger | the current skill; toolset per `sks-task` `references/` |
 | Work that outlives the session, or feeds a dispatcher | board | `sks-plan` plans, `sks-project` boards, `sks-iterate` runs |
 | An objective decomposed into dependency-ordered units | GitHub issue tree | `sks-plan` cuts it, `sks-triage` wires it |
 | A tasklist or sub-issue write | GitHub relationships | `sks-triage` |
 | Recurring or time-gated work | scheduler | `sks-schedule` for the producer contract |
+
+Forge boundary: the GitHub rows apply only to an external contract or an
+explicit user request. Internal splitting stays in the harness, and a PR may
+open without a linked issue. An issue-originated webhook traverses the
+existing issue/card instead of creating another unit.
 
 ## Procedure
 
