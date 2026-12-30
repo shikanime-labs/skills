@@ -62,8 +62,7 @@ nodeAffinity on `feature.node.kubernetes.io/pci-0380_1002.present` and the
   `modules/nixos/profiles/inference.nix` in machines. They serve Qwen4 35B
   with llama.cpp and may be off, so its routes give up connecting after 2
   seconds. `shikanime/mesh-auto` goes there first, then to gufo;
-  `qwen/qwen-35b-a3b-latest` goes there first, then to nous and openrouter;
-  `shikanime/flash-auto` goes there last.
+  `qwen/qwen-35b-a3b-latest` goes there first, then to nous and openrouter.
 - **Everything else is remote** — z-ai, mistral, hetzner, deepseek,
   openai, google, meta, nous, openrouter. On the cluster, only gufo and
   llama-cpp need local GGUF capacity.
