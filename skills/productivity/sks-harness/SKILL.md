@@ -4,7 +4,7 @@ description: >-
   Use when working in a target org's repos or operating the agent harness
   (Hermes, Mistral Vibe, dsh, or Claude Code): the ecosystem map,
   environment facts, and harness references.
-version: 0.9.0
+version: 0.9.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -252,14 +252,27 @@ installing or repairing a harness catalog.
 | PRs | `sks-pr`, `sks-triage` |
 | Landing | `sks-land` |
 | Fan-out and swarm | `sks-task`, `sks-swarm` |
+| Several goals in one conversation | `sks-coordinate` |
 | Unattended automation | `sks-autopilot` |
 | Board state | `sks-project` |
 | Live execution state | harness board primitives (see "Board substrate") |
 | End-of-loop block | `sks-tldr` |
 
 The coordination ladder is one-way and takes the minimum rung that fits:
-`sks-delegate` — one unit; `sks-task` — N parallel units, one repo;
-`sks-swarm` — units needing different machines or capabilities.
+
+| The work | Rung |
+| --- | --- |
+| a lookup, a decision, a handful of tool calls | this session |
+| a bounded side task, or noisy reads | one delegated child |
+| one code unit | `sks-delegate` |
+| N parallel units, one repo | `sks-task` fan-out |
+| separate goals, or days of waiting on a person | `sks-coordinate` |
+| different machines or capabilities | `sks-swarm` |
+
+Each extra agent costs a full context, a handoff there and a check back. Climb
+only when the rung below cannot do the work, and give every agent you start a
+budget and the artifact it must return. An agent that spends half its budget
+with no artifact stops and reports; more tokens never replace new information.
 
 ## Procedure
 
@@ -300,7 +313,7 @@ test -d .git && git log -1 origin/main --format=%h
 ## See also
 
 - `docs/agent-workflow.md` — load when the task spans several `sks-*` skills
-  or needs the family map and coordination ladder.
+  or needs the family map.
 - `sks-dev` — the full dev loop this context underpins.
 - `sks-delegate` — the isolation entry every unit passes through.
 - `sks-commit` / `sks-land` — the commit and landing shapes.

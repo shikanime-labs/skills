@@ -66,10 +66,11 @@ python3 scripts/catalog-audit.py --roles ../../..
 | `sks-comment` | both | `sks-edit`, `sks-review` | `sks-dev`, `sks-discussion`, `sks-fastlane`, `sks-hypothesis`, `sks-issue`, `sks-iterate` |
 | `sks-commit` | both | `sks-edit` | `sks-bulk`, `sks-delegate`, `sks-dev`, `sks-land`, `sks-maintenance`, `sks-pr`, `sks-release`, `sks-split` |
 | `sks-converge` | both | `sks-delegate`, `sks-gc`, `sks-investigate`, `sks-watch` | `sks-autopilot`, `sks-land`, `sks-pr` |
+| `sks-coordinate` | direct | `sks-dev`, `sks-task` | none |
 | `sks-curate` | both | `sks-delegate`, `sks-dev`, `sks-edit`, `sks-issue`, `sks-land`, `sks-pr`, `sks-project`, `sks-review`, `sks-swarm`, `sks-task` | `sks-learn` |
 | `sks-delegate` | transient | `sks-commit`, `sks-gc`, `sks-project`, `sks-task` | `sks-adversarial`, `sks-autopilot`, `sks-converge`, `sks-curate`, `sks-dev`, `sks-iterate`, `sks-learn`, `sks-maintenance`, `sks-split` |
 | `sks-design` | direct | none | none |
-| `sks-dev` | both | `sks-comment`, `sks-commit`, `sks-delegate`, `sks-discussion`, `sks-edit`, `sks-gc`, `sks-issue`, `sks-issue-refine`, `sks-land`, `sks-plan`, `sks-pr`, `sks-project`, `sks-review`, `sks-swarm`, `sks-task`, `sks-triage` | `sks-curate`, `sks-iterate`, `sks-learn` |
+| `sks-dev` | both | `sks-comment`, `sks-commit`, `sks-delegate`, `sks-discussion`, `sks-edit`, `sks-gc`, `sks-issue`, `sks-issue-refine`, `sks-land`, `sks-plan`, `sks-pr`, `sks-project`, `sks-review`, `sks-task`, `sks-triage` | `sks-coordinate`, `sks-curate`, `sks-iterate`, `sks-learn` |
 | `sks-discussion` | both | `sks-comment`, `sks-edit`, `sks-triage` | `sks-dev`, `sks-plan` |
 | `sks-doc` | both | none | `sks-investigate` |
 | `sks-edit` | transient | none | `sks-audit`, `sks-comment`, `sks-commit`, `sks-curate`, `sks-dev`, `sks-discussion`, `sks-humanize`, `sks-issue`, `sks-learn`, `sks-maintenance`, `sks-pr`, `sks-release`, `sks-review`, `sks-triage` |
@@ -96,7 +97,7 @@ python3 scripts/catalog-audit.py --roles ../../..
 | `sks-schedule` | both | `sks-project`, `sks-sweep`, `sks-task` | `sks-autopilot` |
 | `sks-split` | direct | `sks-commit`, `sks-delegate`, `sks-land`, `sks-pr`, `sks-task` | none |
 | `sks-sudo` | transient | none | `sks-land`, `sks-pr` |
-| `sks-swarm` | both | `sks-adversarial`, `sks-gc`, `sks-task` | `sks-curate`, `sks-dev` |
+| `sks-swarm` | both | `sks-adversarial`, `sks-gc`, `sks-task` | `sks-curate` |
 | `sks-sweep` | both | none | `sks-audit`, `sks-gc`, `sks-schedule` |
 | `sks-task` | both | none | every skill |
 | `sks-tldr` | both | `sks-humanize` | `sks-bonjour`, `sks-plan`, `sks-project` |
@@ -123,6 +124,9 @@ pick-next-step decision.
 - `sks-dev` — Use when running the local dev loop in a target org's repos:
   branching in a fresh git worktree, push-to-origin, branch tracking, and
   landing via a plain PR merge or direct push.
+- `sks-coordinate` — Use when one conversation feeds several goals or days of
+  work: route each message, start one thread per goal with a brief and a
+  budget, and track who acts next.
 - `sks-iterate` — Use when running a board-driven work loop across cards: pull
   the next card, apply the coordination ladder per card, stop on empty column,
   BLOCKED parking, or budget exhaustion.
@@ -294,21 +298,10 @@ execution ledger/todo state; do not fall back to creating forge issues.
 
 ## Coordination ladder
 
-Use the smallest rung that fits the unit:
-
-- Inline main thread for small units, lookups, decisions, and final
-  verification.
-- `delegate_task` for one bounded leaf or parallel internal work; the artifact
-  and evidence return to the parent.
-- Durable card or thread only across session, profile, audit, or crash
-  boundaries.
-- Forge issue tree only for externally visible decomposition or an explicit
-  user request.
-- `sks-swarm` only for cross-machine or capability needs.
-
-Every rung keeps one execution ledger; the parent verifies child evidence.
-Never spin a swarm for one unit, and never require an issue ledger before
-internal fan-out.
+`sks-harness` owns the ladder: take the smallest rung that fits, from this
+session up to `sks-swarm`, and give every agent a budget and an artifact to
+return. Every rung keeps one execution ledger, and the parent verifies child
+evidence.
 
 ## Time-to-prod and reliability metrics
 

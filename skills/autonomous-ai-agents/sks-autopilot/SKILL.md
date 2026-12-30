@@ -4,7 +4,7 @@ description: >-
   Use when enabling or running unattended repo automation — auto-opening
   PRs, auto-fixing PR checks and reviews, archiving sessions after PR
   merge or close — on any harness.
-version: 0.1.4
+version: 0.1.5
 author: Automata
 license: Apache-2.0
 metadata:

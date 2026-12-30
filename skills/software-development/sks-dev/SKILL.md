@@ -4,7 +4,7 @@ description: >-
   Use when running the local dev loop in a target org's repos: branching in a
   fresh git worktree, push-to-origin, branch tracking, and landing via a
   plain PR merge or direct push.
-version: 0.15.4
+version: 0.15.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -24,7 +24,6 @@ metadata:
       - sks-pr
       - sks-project
       - sks-review
-      - sks-swarm
       - sks-task
       - sks-triage
   hermes:
@@ -88,29 +87,16 @@ route the item back to `sks-plan` before proceeding.
 - "Distribute across a cluster of agents" — `sks-swarm` (A2A routing).
 - Assumption validation gate fails — probe and report blockers before work.
 
-## Coordination ladder (stack → async → swarm)
+## Coordination
 
-Pick the coordination tool by unit count and infrastructure before branching;
-the ladder takes the minimum tool that fits:
-
-| Situation                          | Tool        | Shape                                  |
-| ---------------------------------- | ----------- | -------------------------------------- |
-| One unit (always, even trivial)    | `sks-delegate` | fresh git worktree based on            |
-|                                    |             | `origin/main`, branch scoped to it     |
-| N parallel units, one repo         | `sks-task` | one worktree per unit; fix shared      |
-|                                    |             | contracts before fan-out               |
-| Units needing different machines   | `sks-swarm` | A2A routing by capability tag,         |
-| or capabilities                    |             | machine, live runner pressure          |
-
-Escalation is one-way: `sks-delegate` → `sks-task` → `sks-swarm`. Never
-implement in the cloned checkout; never spin a swarm for one unit; never fan
-out before the applicable ledger is settled. Harness-only units use the
-internal execution ledger, not a forge issue tree.
+Pick the smallest rung of the coordination ladder in `sks-harness`. A code unit
+always runs in a `sks-delegate` worktree, never in the cloned checkout, and
+nothing fans out before the applicable ledger is settled.
 
 Before picking up any unit, read the org's board
 (`sks-project`), pass its admission gate, and take the next card from the
-rightmost active column — the board is the tactical plan; this ladder only
-picks the coordination tool for the unit you already have.
+rightmost active column — the board is the tactical plan; the ladder only picks
+how to run the unit you already have.
 
 ## Lifecycle (ordered phases; gates in **bold**)
 
@@ -489,8 +475,7 @@ worker's own say-so.
 ## See also
 
 - `sks-harness` — environment and harness facts, tool choice; read it first.
-- `docs/agent-workflow.md` — the standard workflow map and coordination
-  ladder this loop plugs into.
+- `docs/agent-workflow.md` — the standard workflow map this loop plugs into.
 - `sks-plan` / `sks-iterate` — the plan plane and the loop that hands this
   skill its units.
 - `sks-issue` / `sks-pr` — the issue and PR sides. `sks-commit` — the

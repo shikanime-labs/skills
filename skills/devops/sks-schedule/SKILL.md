@@ -4,7 +4,7 @@ description: >-
   Use when creating, editing, or auditing scheduled agent jobs — cron for the
   agent, Hermes cron: job naming, prompt shape, producer contract, toolsets,
   continuity, idempotency keys, one-shot cleanup.
-version: 0.5.3
+version: 0.5.4
 author: Automata
 license: Apache-2.0
 metadata:

@@ -23,8 +23,8 @@ surface so routing is one hop. Procedures are never restated here.
   scheduler (e) the `cron` tool in `sks-schedule` `references/vibe.md`.
 - Claude Code — `references/claude.md`: ledger (b) the in-session todo
   list; board none — degrade to the issue plus the ledger; scheduler (e)
-  no native scheduler — system cron plus headless `claude -p`, in
-  `sks-schedule` `references/claude.md`.
+  cloud and Desktop scheduled tasks and `/loop`, in `sks-schedule`
+  `references/claude.md`.
 
 ## GitHub surfaces
 
