@@ -75,18 +75,13 @@
         "path": "skills/autonomous-ai-agents/sks-curate"
       },
       {
-        "name": "sks-delegate",
-        "description": "Use when isolating one unit of work in a fresh git worktree — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and branches/pushes stay scoped.",
-        "path": "skills/autonomous-ai-agents/sks-delegate"
-      },
-      {
         "name": "sks-design",
         "description": "Use when designing or redesigning an interface — landing page, app screen, dashboard, deck, or report — with a taste anchor, a real component system, and screenshot verification.",
         "path": "skills/software-development/sks-design"
       },
       {
         "name": "sks-dev",
-        "description": "Use when changing code in a target org's repo — a feature, fix or refactor — from a fresh git worktree to landing: branching, commits, push to origin, branch tracking, plain PR merge or direct push.",
+        "description": "Use when changing code in a target org's repo — a feature, fix or refactor — from its own git worktree to landing: branching, commits, push to origin, branch tracking, plain PR merge or direct push.",
         "path": "skills/software-development/sks-dev"
       },
       {

@@ -28,7 +28,6 @@ metadata:
       - sks-doc
       - sks-review
       - sks-task
-      - sks-delegate
       - sks-issue
       - sks-dev
       - sks-harness
@@ -269,7 +268,6 @@ echo "investigation complete: root cause + hypothesis + proposed fix" \
   incoming PRs.
 - `sks-task` — the isolation pattern, for parallel implementation rather than
   parallel debugging.
-- `sks-delegate` — canonical single-worktree isolation recipe before a fix.
 - `sks-doc` `references/gist.md` — publish a verified probe script or recovery
   sequence for reuse instead of letting it die in the transcript.
 - `sks-tldr` — the end-of-loop block the finding and proposal fill.

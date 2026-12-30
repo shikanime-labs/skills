@@ -12,7 +12,6 @@ metadata:
     role: direct
     depends_on:
       - sks-converge
-      - sks-delegate
       - sks-gc
       - sks-pr
       - sks-review
@@ -30,7 +29,6 @@ metadata:
       - sks-schedule
       - sks-harness
       - sks-converge
-      - sks-delegate
 platforms:
   - linux
   - macos
@@ -87,7 +85,8 @@ Watch open PRs for failing checks and review feedback, then push
 fixes and post comments as the operator's agent account. The fleet
 default is off, but a project may opt in on its own — per-project on
 while the global switch is off is a valid state, not drift. Pushes
-run pinned to the agent account per `sks-delegate`; comments never
+run pinned to the agent account per `sks-harness`
+`references/worktree.md`; comments never
 impersonate a human reviewer.
 
 ### auto-archive — archive sessions after PR merge or close
@@ -151,7 +150,7 @@ reason when the harness degrades a mechanism (`sks-task`).
   native toggle, it is the record.
 - **Wrong push actor.** An auto-fix push that runs as the wrong
   account breaks the push-actor gate on approval. Pin the identity
-  per `sks-delegate`.
+  per `sks-harness` `references/worktree.md`.
 - **Restating owners.** A policy job that carries the PR or fix
   procedure inline becomes a second dialect of `sks-pr`/`sks-review`.
   The job prompt routes to the owner.

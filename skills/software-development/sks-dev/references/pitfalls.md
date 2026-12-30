@@ -278,7 +278,7 @@ anchor, dead reference, wrong command). The unit never absorbs it silently
 and never works around it:
 
 1. File an upstream issue (`sks-issue`) with the evidence.
-2. Fix it as its own stacked link (`sks-delegate` → `sks-pr`) — same stack
+2. Fix it as its own stacked link (new worktree, then `sks-pr`) — same stack
    as the current unit when the unit depends on it, otherwise the next link
    off `main`; never a hidden hunk inside the current PR's diff.
 3. Do not leave it behind: an issue recorded without the stacked fix is an

@@ -12,7 +12,6 @@ metadata:
     role: direct
     depends_on:
       - sks-commit
-      - sks-delegate
       - sks-edit
       - sks-issue
       - sks-land
@@ -38,7 +37,6 @@ metadata:
       - sks-audit
       - sks-harness
       - sks-commit
-      - sks-delegate
       - sks-edit
       - sks-review
       - sks-triage
@@ -120,7 +118,7 @@ The symptom says which layer is lying; read it before editing anything:
 ## Upgrade procedure
 
 Ordered; each phase's gate holds before the next. One component per train,
-applied in an isolated worktree per `sks-delegate`.
+applied in its own worktree (`sks-harness` `references/worktree.md`).
 
 Track the train in the execution ledger: one entry per upgrade-train phase and
 per host/service validated, marked complete only when the phase's gate has
@@ -147,7 +145,7 @@ fix) (`sks-task`).
    with no named rollback is not ready. Post it as an issue comment
    per `sks-issue` `references/refine.md`, never in the body.
 
-5. Apply in isolation. A `sks-delegate` worktree off `origin/main`, the
+5. Apply in isolation. A new worktree off `origin/main`, the
    bump, then the repo's own gate: `nix fmt` plus the eval/build of the
    affected outputs on NixOS, tests and lint on code, a render diff on
    manifests. Commit per `sks-commit`.

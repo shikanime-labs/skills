@@ -187,7 +187,7 @@ Operates on code: authoring families, the local loop, the GitHub review loop.
 | `sks-commit` | both | Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks such as gitlint or DCO win. |
 | `sks-converge` | both | Use when a branch needs restacking, conflicts or has diverged, a PR's review threads or red checks need reconciling before landing, or a PR, check run or issue must be watched to its end state. |
 | `sks-design` | direct | Use when designing or redesigning an interface — landing page, app screen, dashboard, deck, or report — with a taste anchor, a real component system, and screenshot verification. |
-| `sks-dev` | both | Use when changing code in a target org's repo — a feature, fix or refactor — from a fresh git worktree to landing: branching, commits, push to origin, branch tracking, plain PR merge or direct push. |
+| `sks-dev` | both | Use when changing code in a target org's repo — a feature, fix or refactor — from its own git worktree to landing: branching, commits, push to origin, branch tracking, plain PR merge or direct push. |
 | `sks-edit` | both | Use when writing code, manifests, secrets, docs, GitHub text or skills, or humanizing prose that reads as AI output: match the edited file to a topic and load its reference. |
 | `sks-investigate` | both | Use when investigating a bug, test failure, build break, or unexpected behavior — find root cause, form a hypothesis, and propose a solution, never apply the fix itself. |
 | `sks-issue` | both | Use when opening an RFC discussion or an issue in an org repo, or refining an issue to convergence: problem statement, command-decidable acceptance tasklist, create then triage. |
@@ -229,7 +229,6 @@ Agent orchestration and substrate.
 | `sks-bulk` | direct | Use when applying one instruction to many targets — repos, issues, PRs, orgs, or any enumerable agentic batch: enumerate targets, drive the batch from a plan file, and verify every result. |
 | `sks-coordinate` | direct | Use when coordinating several goals or days of work from one conversation: route each message, start one thread per goal with a brief and a budget, track who acts next, bring back the results. |
 | `sks-curate` | direct | Use when improving, compressing or resyncing skills and profiles, evolving the agent from experience, or turning a source (URL, book, code directory, notes) into a skill: evals, one PR, resync. |
-| `sks-delegate` | transient | Use when isolating one unit of work in a fresh git worktree — the mandatory entry to implementation for every unit, so concurrent WIP never folds in and branches/pushes stay scoped. |
 | `sks-gc` | both | Use when reclaiming resources leaked by agent workflows: dangling git branches, skill-created worktrees, leftover working-copy dirs, stale merged branches, and branch-cleanup cron on automata. |
 | `sks-swarm` | both | Use when distributing a task across a cluster of agents over A2A — route by capability need, machine resource, and runner pressure, optionally in a disposable sks-adversarial sandbox. |
 

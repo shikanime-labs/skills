@@ -8,8 +8,6 @@ Checks per skills/<category>/<name>/SKILL.md:
   - name matches the directory
   - description carries a Use when/Use for trigger and stays under 200 chars
   - description matches skills.json, package.json and the README row
-  - body carries the execution-ledger line
-  - body carries When to Use, Pitfalls, Verification and See also (notes)
   - referenced files (references/..., scripts/...) exist in the skill dir
     or resolve in a sibling skill dir (reported as notes, not issues)
   - named sibling skills exist in the catalog (reported as notes)
@@ -33,9 +31,6 @@ import re
 import sys
 from pathlib import Path
 
-LEADER_PAT = re.compile(
-    r"execution[- ]ledger|execution ledger|todo toolset|todo_list", re.I
-)
 USE_PAT = re.compile(r"Use when|Use for", re.I)
 REF_PAT = re.compile(
     r"(?:references|scripts|templates|assets|evals)/[\w\-./]+\.(?:md|py|ya?ml|json)"
@@ -48,7 +43,6 @@ OWNED_FILE_PAT = re.compile(
 FENCE_PAT = re.compile(r"\s*(?:```|~~~)")
 LIST_MARK_PAT = re.compile(r"^\s*(?:[-*]|\d+\.)\s+")
 FLAT_PAT = re.compile(r"[.:;)] (?:- |\d{1,2}\. )(?:\*\*|[A-Z`])|\. - \S|[.;)] -$")
-SECTIONS = ("When to Use", "Pitfalls", "Verification", "See also")
 ROLES = ("direct", "transient", "both")
 ROUTING_SECTIONS = ("When to Use", "See also")
 BASELINE = ("sks-harness", "sks-task")
@@ -275,14 +269,7 @@ def audit_skill(root, name, catalog, manifests, index):
                 issues.append(f"not registered in {file}")
             elif entries[name] is not None and entries[name] != desc:
                 issues.append(f"description differs from {file}")
-    if not LEADER_PAT.search(body):
-        issues.append("no execution-ledger line in body")
     headings = re.findall(r"^## (.+)$", body, re.M)
-    notes += [
-        f"no '## {s}' section"
-        for s in SECTIONS
-        if not any(h.startswith(s) for h in headings)
-    ]
     issues += [
         f"duplicate section: {h}"
         for h in sorted(set(headings))

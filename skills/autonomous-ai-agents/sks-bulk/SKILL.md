@@ -23,7 +23,6 @@ metadata:
       - github
     related_skills:
       - sks-commit
-      - sks-delegate
       - sks-dev
       - sks-issue
       - sks-pr
@@ -41,8 +40,7 @@ platforms:
 Apply one instruction to N targets. A target is whatever the instruction
 names: every repo in an org, every open issue matching a filter, every PR
 touching a path, or any other enumerable agentic target. This is the
-N-target shape: one target is `sks-dev`, and one unit that must not
-fold in foreign WIP is `sks-delegate`.
+N-target shape: one target is `sks-dev`.
 
 For org specifics — target orgs, canonical checkout paths, branch and PR policy,
 commit envelope — read `sks-harness` `references/shikanime.md` when operating in
@@ -238,7 +236,6 @@ named with its reason.
 
 - `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-dev` — the one-repo loop this scales out.
-- `sks-delegate` — isolation worktree for the change itself.
 - `sks-commit` — commit envelope the batch commits must carry.
 - `sks-pr`, `sks-issue` — per-repo PR and issue sides.
 - `sks-doc` `references/gist.md` — host a shared helper script at a stable URL

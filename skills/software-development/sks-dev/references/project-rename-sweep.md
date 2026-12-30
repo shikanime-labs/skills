@@ -6,7 +6,7 @@ package dir, flake outputs, docs) in an isolated git worktree. Verified on
 
 ## Sweep recipe (order matters)
 
-1. Isolate per `sks-delegate` (`git worktree add ../<repo>.<unit> -b <unit> origin/main`).
+1. Open a worktree per `sks-harness` `references/worktree.md`.
    A project rename touches many files — the clone's foreign WIP will exist.
 2. Survey the surface FIRST: `grep -rn "<old-name>" --include=... . | grep -v vendor`
    — class the hit list into module paths / URLs, bare binary references,

@@ -11,7 +11,6 @@ metadata:
   catalog:
     role: direct
     depends_on:
-      - sks-delegate
       - sks-dev
       - sks-edit
       - sks-issue
@@ -37,7 +36,6 @@ metadata:
       - sks-project
       - sks-review
       - sks-commit
-      - sks-delegate
       - sks-land
       - sks-pr
       - sks-swarm
@@ -68,8 +66,8 @@ job is to make that procedure sharper and cheaper to load.
 - "Update / improve / resync the catalog", "all skills", or a fresh host
   whose agent has no profiles yet: read `references/whole-catalog.md` and run
   that pass. It audits and curates every skill, ships one PR (`sks-dev`,
-  isolated by `sks-delegate`, landed by `sks-land`), then resyncs the local
-  agents and, through `sks-swarm`, every A2A peer.
+  landed by `sks-land`), then resyncs the local agents and,
+  through `sks-swarm`, every A2A peer.
 - "Update every instance / every agent in the cluster" with nothing to ship:
   run step 5 of that pass alone, against the landed `main`.
 - "Evolve yourself", "improve the catalog from what you learned", or friction
@@ -110,18 +108,17 @@ place. Four properties decide whether a body is worth its weight:
    list. You cannot judge compression without a number to beat.
    - Whole-catalog shortcut: `scripts/catalog-audit.py <repo-root>` prints the
      per-skill JSON audit: frontmatter fields, name and directory match,
-     Use-when trigger, tracker line, dangling references, eval-manifest parse,
+     Use-when trigger, dangling references, eval-manifest parse,
      description drift against the published manifests, lists a formatter
      flattened into prose, references that tell the reader to load the file
      they are already in, and roles that contradict the dependency graph.
      Cross-skill pointers and skill names the catalog does not hold surface as
      notes; quoted progressive-disclosure examples can still flag as missing.
      Classify against sibling skill directories before acting on a flag.
-   - Tracker line: the body must name the execution ledger and what one entry
-     is ("Track one entry per <unit> in the execution ledger (`sks-task`)").
-     The common rule for completing and skipping an entry lives in
-     `sks-harness`; a copy of it is entropy. A procedural skill without the
-     line fails the audit.
+   - Sort every rule with the four questions in `docs/authoring-practices.md`,
+     What a skill is for. A rule that answers none of them is deleted.
+   - After a harness upgrade, read `docs/harness-gaps.md` first: a gap that has
+     closed takes its line and the text that filled it with it.
 
 2. Decide the operation. From the baseline and the trigger, pick one:
    - Improve — the procedure is right but guidance is thin: add pitfalls,

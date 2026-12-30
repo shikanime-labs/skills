@@ -93,19 +93,9 @@ missing one fails before review.
   `user-invocable: false` to every skill that is not `direct`.
 - `depends_on`: the skills the steps load or hand work to, each named in the
   body at that step and listed in `related_skills`. Leave out the baseline
-  (`sks-harness`, and `sks-task` for the ledger alone), skills the body only
-  routes away to, and the next stage after this one. Loading another
-  skill's file makes it a dependency; dependencies never form a loop.
-- A tracker line in the body — "Track one entry per <procedure
-  unit> in the execution ledger (`sks-task`)". Every procedural skill carries
-  it where the flow puts it, and adds when an entry is complete only if that
-  differs from the common rule in `sks-harness`: complete after the read-back,
-  skipped with a reason. Never restate the common rule.
-  Two harness handoffs ride the same doctrine: a step that cannot
-  complete in-session defers through a Hermes cron job (`cronjob_manage`,
-  mechanics in `sks-schedule`), never prose-parked; and
-  a step that needs a decision asks through the `clarify` tool with
-  choices, never as open prose.
+  (`sks-harness` and `sks-task`), skills the body only routes away to, and the
+  next stage after this one. Loading another skill's file makes it a
+  dependency; dependencies never form a loop.
 - `evals/evals.json`: `{"evals": [...], "skill_name": "<name>"}`; each entry
   carries `id`, `prompt`, `expected_output`, `files`, and 3-5 objective
   `assertions` gradeable without a human.
@@ -115,8 +105,7 @@ missing one fails before review.
   provenance (snapshot and last-touch commits) in the importing commit and
   beside the text, and keeps the vendor's license file next to the skill.
   A whole vendored skill also adapts the frontmatter to the anatomy, is
-  exempt from the body-skeleton and tracker-line rules, and carries the
-  vendor as `author`.
+  keeps its own section order, and carries the vendor as `author`.
 - Every audit surface ships fixture evals staged per the
   procedures in `references/toolchain.md`: inline
   python drives the deterministic logic in `scripts/*.py` in
@@ -165,14 +154,19 @@ Every `references/*.md` in the catalog obeys:
    correction ("this flag was wrong", "wait for X before Y"). Those
    corrections become the `## Pitfalls` section.
 
-2. **Isolate.** Open a fresh git worktree per `sks-delegate`, based on
-   `origin/main`; never author in a dirty checkout.
+2. **Isolate.** Open a worktree per `sks-harness` `references/worktree.md`,
+   based on `origin/main`; never author in a dirty checkout.
 
 3. **Write `SKILL.md`.**
-   - Section order: `## When to Use`, `## Procedure` (numbered, each step
-     with a checkable completion criterion), `## Pitfalls`,
-     `## Verification`, `## See also`. The heading is always `## Pitfalls`;
-     `## Gotchas` is never used.
+   - No section is required. Use the ones that carry rules, in the order the
+     agent needs them, and number the steps that must run in order. `When to
+     Use` that repeats the description, a `Verification` that repeats the
+     steps, a `See also` that repeats links in the text, and a reminder to
+     track the work are left out: they cost tokens in every run and change
+     nothing. A list of corrections is headed `## Pitfalls`, never
+     `## Gotchas`.
+   - Every rule passes the four questions in `docs/authoring-practices.md`,
+     What a skill is for.
    - One default tool per decision; alternatives are an escape hatch, not a
      menu.
    - The body stays at the instruction layer: forge and harness
@@ -320,7 +314,7 @@ skill appears in all three registration surfaces, and fmt/rumdl are clean.
 
 - `sks-curate` — rework pass for an existing skill, and the whole-catalog
   loop this skill plugs into.
-- `sks-dev` — the shipping loop; authoring is its Phase 3 content.
+- `sks-dev` — the shipping loop; authoring happens in its implement step.
 - `sks-adversarial` — sandbox to ground the procedure in before writing.
 - `sks-doc` `references/gist.md` — the snippet-level sibling: gist a verified
   one-off, promote to a catalog skill when reuse recurs.

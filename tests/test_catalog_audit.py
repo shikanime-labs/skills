@@ -6,9 +6,6 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = "autonomous-ai-agents/sks-curate/scripts/catalog-audit.py"
-SECTIONS = "\n".join(
-    f"## {s}\n\nText.\n" for s in ("When to Use", "Pitfalls", "Verification")
-)
 
 
 @pytest.fixture
@@ -32,8 +29,7 @@ def skill(root, name, role="direct", depends_on=(), body="", references=None):
         f"---\nname: {name}\ndescription: >-\n  Use when testing {name}.\n"
         f"{menu}version: 0.1.0\nmetadata:\n  catalog:\n    role: {role}\n"
         f"    depends_on:{chr(10) + deps if deps else ' []' + chr(10)}"
-        f"  hermes:\n    related_skills:\n{deps}---\n\n# Title\n\n{SECTIONS}\n"
-        f"{body}\n\n## See also\n\nTrack it in the execution ledger.\n"
+        f"  hermes:\n    related_skills:\n{deps}---\n\n# Title\n\n{body}\n\n## See also\n"
     )
     for file, text in (references or {}).items():
         (home / "references").mkdir(exist_ok=True)

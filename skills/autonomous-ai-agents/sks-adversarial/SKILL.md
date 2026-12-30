@@ -12,7 +12,6 @@ metadata:
   catalog:
     role: both
     depends_on:
-      - sks-delegate
       - sks-gc
       - sks-investigate
       - sks-task
@@ -24,7 +23,6 @@ metadata:
       - validation
       - git
     related_skills:
-      - sks-delegate
       - sks-task
       - sks-investigate
       - sks-review
@@ -40,7 +38,8 @@ platforms:
 
 Try a change where failure costs nothing. This skill builds a disposable
 sandbox around an uncertain result and promotes only what survives. It composes
-`sks-delegate`, `sks-task`, and `sks-investigate`; it adds only the sandbox
+the unit worktree (`sks-harness` `references/worktree.md`), `sks-task`, and
+`sks-investigate`; it adds only the sandbox
 shape and the promote-or-discard decision. It does NOT replace those skills.
 
 For org specifics, read
@@ -57,7 +56,7 @@ For org specifics, read
 
 ## When NOT to Use
 
-- One clean change with a known shape: use `sks-delegate` alone.
+- One clean change with a known shape: use `sks-dev`.
 - You need the root cause, not a trial: use `sks-investigate` (it proposes,
   never applies). This skill may run a trial; keep the two separate.
 - A finished change awaiting review: use `sks-review`.
@@ -71,7 +70,7 @@ does not apply (`sks-task`).
 
 1. Decide the sandbox shape before opening anything:
 
-   - Single trial, one hypothesis: one `sks-delegate` worktree.
+   - Single trial, one hypothesis: one worktree.
    - N independent trials, or trials that must run in parallel: one worktree
      per trial via `sks-task` (fan-out).
    - Known reproduction + unknown fix: `sks-investigate` first, then isolate
@@ -79,7 +78,7 @@ does not apply (`sks-task`).
 
 2. Open the sandbox with the chosen primitive — never the main checkout:
 
-   - One unit: `sks-delegate` (fresh worktree based on `origin/main`).
+   - One unit: one worktree per `sks-harness` `references/worktree.md`.
    - Many units: `sks-task` (one worktree per leaf, dot-qualified name
      `<repo>.<trial>`).
 
@@ -137,7 +136,6 @@ git status && git branch --show-current
 ## See also
 
 - `sks-harness` — environment and harness facts, tool choice; read it first.
-- `sks-delegate` — the single-worktree primitive for one trial.
 - `sks-task` — fan-out; one worktree per trial when trials run in parallel.
 - `sks-investigate` — root-cause discipline; use before isolating a fix.
 - `sks-review` — the review gate a promoted change must still pass.
@@ -153,10 +151,10 @@ moment the verdict is recorded.
 
 ### Probe worktree
 
-Units run via the `sks-delegate` pattern — a fresh worktree based on
-`origin/main`. Reclaim the worktree and branch through `sks-gc`. Escape
-hatch when `sks-gc` is unavailable: `git worktree remove` takes the
-directory with it; the branch survives — delete it too:
+Units run in a worktree per `sks-harness` `references/worktree.md`. Reclaim the
+worktree and branch through `sks-gc`. Escape hatch when `sks-gc` is unavailable:
+`git worktree remove` takes the directory with it; the branch survives — delete
+it too:
 
 ```bash
 git worktree remove <probe-dir>

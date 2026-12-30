@@ -6,5 +6,5 @@ Common org rules: `sks-harness` → `references/shikanime.md`.
   is `nix eval`/`nix build` gates before switch and a control-plane quorum
   requirement.
 - A manifests-class repo's `AGENTS.md` carries the `Related:` URL
-  convention (body, Repo class detection).
+  convention for commit bodies.
 - Gitlint envelope in full: `references/git-commit-pitfalls.md`.

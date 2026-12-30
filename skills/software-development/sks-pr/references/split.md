@@ -1,10 +1,10 @@
 # Split
 
 Decide and execute the split of one oversized commit or in-flight stack into
-units with a single responsibility each, as parallel siblings or a
-parent/child stack. This topic owns the decision and the split mechanics;
-`sks-delegate` owns unit isolation and `sks-task` owns fan-out after the
-shape is settled.
+units with a single responsibility each, as parallel siblings or a parent/child
+stack. This topic owns the decision and the split mechanics; `sks-harness`
+`references/worktree.md` owns unit isolation and `sks-task` owns fan-out after
+the shape is settled.
 
 ## When to Use
 
@@ -15,9 +15,8 @@ shape is settled.
 - A PR turned out to carry mixed responsibilities (the range check found
   stray commits) and must be split into sibling PRs.
 
-Not for: choosing units before any work exists (`sks-task`), moving a whole
-existing stack onto a moved base (`sks-converge`), or isolating one unit you
-already know is single (`sks-delegate`).
+Not for: choosing units before any work exists (`sks-task`), or moving a whole
+existing stack onto a moved base (`sks-converge`).
 
 ## Procedure
 
@@ -90,8 +89,8 @@ already know is single (`sks-delegate`).
    link they build on; siblings each parent directly on `origin/main`.
 
 5. Isolate, branch per unit, push, land. One branch per unit; each
-   unit gets its own PR per `SKILL.md`. Isolate each sibling with
-   `git worktree add ../<repo>.<unit> -b <branch> origin/main` — parallel
+   unit gets its own PR per `SKILL.md`. Give each sibling its
+   own worktree (`sks-harness` `references/worktree.md`) — parallel
    siblings each parent directly on `origin/main`;
    no stack, so landing order is free. Commit per unit with the repo's
    required inline signing/author `-c` flags, push all sibling branches in
@@ -157,7 +156,6 @@ dependency shape matches the table, and each unit has its own branch.
 
 ## See also
 
-- `sks-delegate` — isolate one already-single unit.
 - `sks-task` — fan-out once units and contracts are settled.
 - `sks-converge` — move an existing stack onto a moved base, then resolve.
 - `sks-land` — landing order for stacked PRs.

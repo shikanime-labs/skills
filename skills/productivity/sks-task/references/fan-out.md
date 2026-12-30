@@ -84,12 +84,8 @@ stream is retired, and marked skipped when a unit does not apply (`sks-task`).
    harness work board, mirror the tree as cards — see *Board state*.
 
 2. Fan out — ALWAYS a NEW git worktree; never an existing one (default is
-   for trunk observation). One worktree per unit, rooted at trunk; name
-   `<repo-name>.<unit>` (repo-global, dot-qualified):
-
-   ```bash
-   git worktree add ../<repo-name>.<unit> -b <unit> origin/main
-   ```
+   for trunk observation). One worktree per unit, rooted at trunk, opened
+   per `sks-harness` `references/worktree.md`.
 
    The new worktree's branch starts at `origin/main`; for depth > 1 start
    it at the parent unit's branch instead.
@@ -299,13 +295,9 @@ the whole wave closes.
 
 ### Stream worktrees
 
-Each stream gets `git worktree add ../<repo>.<unit> -b <unit> origin/main`.
-`git worktree remove <path>` removes the worktree and its directory
-together:
-
-```bash
-git worktree remove ../<repo>.<unit>
-```
+Retire each stream's worktree per `sks-harness` `references/worktree.md`. For
+one made by hand, `git worktree remove <path>` removes the worktree and its
+directory together.
 
 Verify with `git worktree list` before reporting the wave done; on a
 board, record the retirement in the unit card's metadata.

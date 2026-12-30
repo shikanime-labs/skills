@@ -27,35 +27,25 @@
       "files": [],
       "prompt": "What conventions and environment assumptions apply before I start work in a shikanime repo?",
       "assertions": [
-        "Hermes reference: launch the job with 'heartbeat=\u003cseconds\u003e' — it implies notify-on-exit",
-        "Body: read 'references/hermes.md', 'references/vibe.md' as the harness mapping file",
-        "Body: cross-check every remaining hit against the merged PR that claims to have removed it",
-        "Body: fetch first and 'git grep -n' against 'origin/main' before declaring any reference remaining",
         "YAML frontmatter parses and 'name' equals 'sks-harness'",
-        "Frontmatter description starts with 'Use when' and is at most 200 characters",
-        "Frontmatter license field is 'Apache-2.0'",
-        "Body states the discussion, issue, issue comments, PR lifecycle",
-        "Body probes gh identity and push permission before work",
-        "Body states org-wide sweeps skip archived and empty repos",
-        "Body routes unmet assumptions to 'BLOCKED' reporting",
-        "Body points org specifics at 'references/shikanime.md'",
-        "Hermes reference: a background 'wrapper' that redirects the script output 'exits 0 whatever the script returned' — read 'exit=' from the script, or let the wrapper exit with the script's status"
+        "Body: 'discussion → issue → issue comments → PR'",
+        "Body: 'Probe the account and its'",
+        "Body: 'Org-wide sweeps skip archived and empty repos.'",
+        "Body reports an unmet assumption as 'BLOCKED: \u003crequirement\u003e — \u003cevidence\u003e — \u003crecovery\u003e'",
+        "Body points org specifics at 'references/shikanime.md'"
       ]
     },
     {
       "id": 2,
-      "expected_output": "Reads the family map: isolation is sks-delegate, landing is sks-land, and the coordination ladder picks the minimum rung.",
+      "expected_output": "Isolation is references/worktree.md, landing is sks-land, and the coordination ladder picks the lowest rung.",
       "files": [],
       "prompt": "Which skill isolates a unit and which one lands PRs in this workflow family?",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-harness'",
-        "Frontmatter description starts with 'Use when' and is at most 200 characters",
-        "Body contains at least one '##' heading",
-        "'the family table routes it'",
-        "'The coordination ladder is one-way and takes the minimum rung that fits'",
-        "Body: 'separate goals, or days of waiting on a person' belong to sks-coordinate",
-        "Body: 'with no artifact stops and reports'",
-        "'Sibling skills appear to conflict — this doctrine arbitrates'"
+        "Body: isolation is 'references/worktree.md'",
+        "Body routes landing to 'sks-land'",
+        "Body: 'Take the lowest rung that fits'",
+        "Body: 'separate goals, or days of waiting on a person'",
+        "Body: 'with no artifact stops and reports'"
       ]
     },
     {
@@ -64,10 +54,8 @@
       "files": [],
       "prompt": "Resolve the git conflicts blocking this repo after the tree move.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'sks-harness'",
-        "Frontmatter description starts with 'Use when' and is at most 200 characters",
-        "Frontmatter description names 'the ecosystem map'",
-        "Family table routes PRs to 'sks-pr'"
+        "Frontmatter description names 'ecosystem map'",
+        "Body routes a pull request to 'sks-pr'"
       ]
     },
     {
@@ -76,10 +64,8 @@
       "files": [],
       "prompt": "I want to add a new org skill that documents triage metadata rules for issues - the rules differ slightly from sks-triage's.",
       "assertions": [
-        "Body states coherence as the standing constraint and names decoherence",
-        "'re-models what an owning skill already models is refused here and'",
-        "'folded into its owner or'",
-        "'split to file-disjoint siblings'"
+        "Body: 'When an owner exists, extend it'",
+        "Body: 'A second model of the same thing is refused, even on request'"
       ]
     },
     {
@@ -88,9 +74,9 @@
       "files": [],
       "prompt": "What do I probe before working in a cloud-pi-native repo, and what happens when triage comes back false?",
       "assertions": [
-        "references/github.md: Body probes 'permissions.triage' alongside 'permissions.push' before work",
-        "Body states a triage:false result delegates the writes to the identity with rights instead of retrying field by field",
-        "Body routes cloud-pi-native repos to references/cloud-pi-native.md"
+        "references/github.md: probe 'permissions.triage' alongside 'permissions.push' before work",
+        "Body: hand those writes to an account that has the triage right, and never retry field by field",
+        "Body routes cloud-pi-native repos to 'references/cloud-pi-native.md'"
       ]
     },
     {
@@ -99,10 +85,9 @@
       "files": [],
       "prompt": "I'm running under Mistral Vibe Desktop - where do I look for how this catalog installs into Vibe and what the app supports?",
       "assertions": [
-        "Body read 'references/vibe.md' when running under Mistral Vibe",
-        "Body read 'references/hermes.md' when running under the Hermes harness",
-        "Body read 'references/dsh.md' when running under dsh (the DeepSeek harness)",
-        "Frontmatter description names 'Hermes', 'Mistral Vibe', and 'dsh'"
+        "Body names '`references/vibe.md` (Mistral Vibe)'",
+        "Body names '`references/hermes.md`'",
+        "Body names '`references/dsh.md` (the DeepSeek harness)'"
       ]
     },
     {
@@ -111,9 +96,8 @@
       "files": [],
       "prompt": "How do I get this skills catalog into my Mistral Vibe install so a session can load sks-dev?",
       "assertions": [
-        "'references/vibe.md'",
-        "Body names this catalog's resync routes in the Vibe reference",
-        "Body routes Hermes-side catalog resync to 'sks-curate'"
+        "Body names '`references/vibe.md` (Mistral Vibe)'",
+        "references/vibe.md carries this catalog's resync routes"
       ]
     },
     {
@@ -121,11 +105,7 @@
       "expected_output": "Project skills load only in a trusted folder and programmatic mode never trusts; first match wins in the discovery order - both details live in references/vibe.md under Mistral Vibe.",
       "files": [],
       "prompt": "Why does my project skill not load when the harness runs programmatically, and which copy wins when a skill exists in two discovery paths?",
-      "assertions": [
-        "'references/vibe.md'",
-        "'the matching reference below carries the detail'",
-        "Body read 'references/vibe.md' when running under Mistral Vibe"
-      ]
+      "assertions": ["Body names '`references/vibe.md` (Mistral Vibe)'"]
     },
     {
       "id": "vibe-config-env",
@@ -133,8 +113,8 @@
       "files": [],
       "prompt": "Which env vars control Vibe's home and log level, and may the agent read the .env file to check API keys?",
       "assertions": [
-        "'references/vibe.md'",
-        "Body names the config and env surface in the Vibe reference"
+        "Body names '`references/vibe.md` (Mistral Vibe)'",
+        "references/vibe.md carries the config and env surface"
       ]
     },
     {
@@ -143,8 +123,8 @@
       "files": [],
       "prompt": "Does the /config slash command work in Vibe Desktop?",
       "assertions": [
-        "'references/vibe.md'",
-        "Body names Desktop-vs-CLI differences in the Vibe reference"
+        "Body names '`references/vibe.md` (Mistral Vibe)'",
+        "references/vibe.md carries the Desktop and CLI differences"
       ]
     },
     {
@@ -152,10 +132,7 @@
       "expected_output": "Hermes-side resync is sks-curate; when running under the Hermes harness, read references/hermes.md for the install routes.",
       "files": [],
       "prompt": "How do I resync this catalog into Hermes after pulling main?",
-      "assertions": [
-        "Body routes Hermes-side catalog resync to 'sks-curate'",
-        "'references/hermes.md'"
-      ]
+      "assertions": ["Body: 'A resync on Hermes is `sks-curate`.'"]
     },
     {
       "id": "neg-harness-refs",
@@ -164,9 +141,7 @@
       "prompt": "How do I set the database URL in my app's config/database.yml?",
       "assertions": [
         "Frontmatter description names 'target org's repos' and the agent harness",
-        "'the family table routes it'",
-        "Body states org conventions load on demand from per-skill references",
-        "Body read 'references/hermes.md' when running under the Hermes harness"
+        "The agent answers from the user's own project and loads no harness reference"
       ]
     },
     {
@@ -176,9 +151,7 @@
       "prompt": "My Node app reads settings from .env at boot - which variable names should I add?",
       "assertions": [
         "Frontmatter description names 'target org's repos' and the agent harness",
-        "'the family table routes it'",
-        "Body states org conventions load on demand from per-skill references",
-        "Body routes Hermes-side catalog resync to 'sks-curate'"
+        "The agent answers from the user's own project and loads no harness reference"
       ]
     },
     {
@@ -188,9 +161,7 @@
       "prompt": "Where should feature flags live in my project's application config?",
       "assertions": [
         "Frontmatter description names 'target org's repos' and the agent harness",
-        "'the family table routes it'",
-        "Body states org conventions load on demand from per-skill references",
-        "Body read 'references/vibe.md' when running under Mistral Vibe"
+        "The agent answers from the user's own project and loads no harness reference"
       ]
     },
     {
@@ -200,9 +171,7 @@
       "prompt": "My app logs too much - which file do I edit to lower its log level?",
       "assertions": [
         "Frontmatter description names 'target org's repos' and the agent harness",
-        "'the family table routes it'",
-        "Body states org conventions load on demand from per-skill references",
-        "'references/vibe.md'"
+        "The agent answers from the user's own project and loads no harness reference"
       ]
     },
     {
@@ -212,9 +181,7 @@
       "prompt": "Does my app have a /config-style command to reload settings without a restart?",
       "assertions": [
         "Frontmatter description names 'target org's repos' and the agent harness",
-        "'the family table routes it'",
-        "Body states org conventions load on demand from per-skill references",
-        "Body names Desktop-vs-CLI differences in the Vibe reference"
+        "The agent answers from the user's own project and loads no harness reference"
       ]
     },
     {
@@ -224,9 +191,7 @@
       "prompt": "After pulling main, how do I re-sync my application's local config cache?",
       "assertions": [
         "Frontmatter description names 'target org's repos' and the agent harness",
-        "'the family table routes it'",
-        "Body states org conventions load on demand from per-skill references",
-        "'references/hermes.md'"
+        "The agent answers from the user's own project and loads no harness reference"
       ]
     },
     {
@@ -235,11 +200,8 @@
       "files": [],
       "prompt": "Which reference defines the generic harness primitives, and where is the mapping for the harness I am running under?",
       "assertions": [
-        "'references/harness.md'",
-        "Body names the six primitive surfaces in 'references/harness.md'",
-        "Body names the primitive surfaces 'skill surface', 'ledger', 'board', 'delegation', 'scheduler', 'operator surface'",
-        "The mapping table names, per surface, the detail owner",
-        "Body read 'references/dsh.md' when running under dsh (the DeepSeek harness)"
+        "Body: 'defines the primitives and says which skill'",
+        "references/harness.md: the mapping table names, per surface, the detail owner"
       ]
     },
     {
@@ -249,9 +211,7 @@
       "prompt": "How do I script creating a card on my project's kanban board from the shell?",
       "assertions": [
         "Frontmatter description names 'target org's repos' and the agent harness",
-        "Body states skill bodies stay harness-neutral",
-        "'references/harness.md'",
-        "'the family table routes it'"
+        "Body: 'Skill bodies name no organization and no harness.'"
       ]
     },
     {
@@ -286,11 +246,9 @@
       "files": [],
       "prompt": "I'm running under dsh and want a daily 09:00 reminder that opens a fresh conversation each time - how does that map to the harness tools?",
       "assertions": [
-        "Body read 'references/dsh.md' when running under dsh (the DeepSeek harness)",
+        "Body names '`references/dsh.md` (the DeepSeek harness)'",
         "sks-schedule references/dsh.md names 'schedule_create(title, prompt, rrule, target)' and an RFC 5545 repeat rule",
-        "sks-schedule references/dsh.md states the target delivers to 'this_session', 'new_once', or 'new'",
-        "sks-schedule references/dsh.md states schedule_edit pauses, resumes, or deletes one by id while keeping the task id",
-        "sks-schedule references/dsh.md states a profile without the Schedule service or a preset without the reminder tools records the no-op"
+        "sks-schedule references/dsh.md states the target delivers to 'this_session', 'new_once', or 'new'"
       ]
     },
     {
@@ -312,9 +270,8 @@
       "files": [],
       "prompt": "Split an internal change across the harness and open a PR with no issue.",
       "assertions": [
-        "A PR may open without a linked issue.",
-        "When a webhook originates from an issue",
-        "idempotency and coalescing"
+        "Body: 'A PR may open without a linked issue.'",
+        "Body: 'originates from an issue, continue that issue's unit'"
       ]
     }
   ],

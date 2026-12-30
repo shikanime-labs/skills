@@ -12,7 +12,6 @@ metadata:
     role: direct
     depends_on:
       - sks-comment
-      - sks-delegate
       - sks-dev
       - sks-investigate
       - sks-issue
@@ -29,7 +28,6 @@ metadata:
     related_skills:
       - sks-plan
       - sks-project
-      - sks-delegate
       - sks-task
       - sks-investigate
       - sks-dev
@@ -151,8 +149,8 @@ is parked on the org owner, not on the loop.
 
 2. Route. Defect cards go through `sks-investigate` first (root cause +
    proposal in issue comments settles the ledger; the investigation emits
-   its own summary block). Every card then takes the ladder: one card takes
-   `sks-delegate`; independent cards run together through `sks-task` fan-out.
+   its own summary block). Every card then takes the ladder: one card runs
+   in one worktree; independent cards run together through `sks-task` fan-out.
    The gate is on the ISSUE, not in private state: a card routes to the
    ladder only after its acceptance ledger is settled in the issue's
    comments. A defect card also needs its root cause and fix decision
@@ -332,7 +330,7 @@ for the harness in use carries it).
 - `sks-dev` — the unit lifecycle each card runs, and the owner of the
   stacked-branch rule.
 - `sks-land` — landing a stack, top link first.
-- `sks-delegate` / `sks-task` fan-out — the ladder rungs.
+- `sks-task` fan-out — several units at once.
 - `sks-investigate` — defect routing before the ladder.
 - `sks-milestone` / `sks-release` — milestone close and the release cut at
   milestone end.
@@ -348,9 +346,9 @@ Resources one loop iteration creates, and their removal.
 
 ### Unit worktrees
 
-Units run through `sks-delegate` or `sks-task` fan-out worktrees.
-When a unit lands or is abandoned, remove its worktree per
-that skill's cleanup (`git worktree remove` plus `git branch -D`
+Units run in worktrees, opened per `sks-harness`
+`references/worktree.md`. When a unit lands or is abandoned, remove its
+worktree per that file's cleanup (`git worktree remove` plus `git branch -D`
 of the branch). A leftover worktree from a finished unit is
 garbage, whatever its name suggests.
 

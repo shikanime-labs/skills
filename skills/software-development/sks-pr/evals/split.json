@@ -31,8 +31,7 @@
       "prompt": "I need to open three parallel worktrees for three new features we scoped in the issue ledger.",
       "assertions": [
         "references/split.md: Body's When to Use section routes choosing units before work exists to sks-task",
-        "references/split.md: Body's When to Use section routes moving an existing stack onto a moved base to sks-converge",
-        "references/split.md: Body's When to Use section routes isolating one already-single unit to sks-delegate"
+        "references/split.md: Body's When to Use section routes moving an existing stack onto a moved base to sks-converge"
       ]
     }
   ],

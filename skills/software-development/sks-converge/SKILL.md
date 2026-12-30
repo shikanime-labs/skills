@@ -12,7 +12,6 @@ metadata:
   catalog:
     role: both
     depends_on:
-      - sks-delegate
       - sks-gc
       - sks-investigate
   hermes:
@@ -24,7 +23,6 @@ metadata:
       - recovery
     related_skills:
       - sks-dev
-      - sks-delegate
       - sks-task
       - sks-land
       - sks-review
@@ -308,8 +306,8 @@ when a required check is red.
      second identical failure gets traced as a real fault, not re-rolled.
 
    - **Caused by this change** (the log names the diff), or by base drift
-     in the merged tree: fix at the root cause in the PR worktree
-     (`sks-delegate`), re-push, re-review the new head. A lint failure on
+     in the merged tree: fix at the root cause in the PR worktree,
+     re-push, re-review the new head. A lint failure on
      commit metadata is fixed by rewrapping the commits, not the code. A
      fix with no stated root cause routes to `sks-investigate`.
 
@@ -367,8 +365,8 @@ planes pass the read-back.
   — see `nixos-config-verification`); `nix-instantiate --parse` proves
   syntax only, never scope or option merges.
 - **Shared working copy.** A rebase rewrites the current branch in place. On
-  a shared checkout with concurrent editors, isolate first (`sks-delegate`)
-  so the rewrite does not collide with their WIP.
+  a shared checkout with concurrent editors, isolate first (`sks-harness`
+  `references/worktree.md`) so the rewrite does not collide with their WIP.
 - **Rebasing onto the wrong base drops commits.** A `git rebase --onto
   <new-base> <old-base>` with an incorrect `<old-base>` drops or duplicates
   commits — the PR push then lands a truncated series missing
@@ -420,9 +418,6 @@ rebase: `git reflog` lists the original commits, and
 - `sks-dev` — landing gates; never force-push shared branches.
 - `sks-pr` `references/split.md` — carve the series of commits into units before
   resolving when one commit mixes them.
-- `sks-delegate` — isolate before resolving when the main checkout is
-  crowded; mandatory fresh-worktree isolation for every implementation
-  unit.
 - `sks-task` — multi-link series whose streams each need this loop.
 - `sks-gc` — reclaim orphaned commits and stale worktrees afterwards.
 
