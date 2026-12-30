@@ -136,6 +136,7 @@ too:
 | `sks-pr-artifact` | attach a report or plan to a PR |
 | `sks-audit` | check the health of the fleet or an org |
 | `sks-maintenance` | update dependencies and runtimes |
+| `sks-continuity` | plan for outages, or test a restore |
 | `sks-repo` | create a repo |
 | `sks-release` | release this catalog |
 | `sks-curate` | improve these skills |
@@ -171,6 +172,7 @@ Operates a running system: release, landing, maintenance, sweeps.
 
 | Skill | Role | Description |
 | --- | --- | --- |
+| `sks-continuity` | direct | Use when writing or reviewing a continuity or disaster recovery plan (PCA, PRA, BCP, DRP), setting RTO and RPO, preparing a restore test, or debriefing an outage. |
 | `sks-land` | both | Use when merging or landing a target-org PR after sks-converge and review approval, or fastlaning one the user calls trivial: run the gates, merge, close the linked issue deliberately. |
 | `sks-maintenance` | direct | Use when updating dependencies or runtimes, or maintaining the org's repos and fleet: Renovate and language bumps, nixpkgs upgrades, and the issue → PR → land → post-merge validation loop. |
 | `sks-release` | direct | Use when cutting a release of the skills catalog: verify green main, bump manifest versions, signed tag, published notes, RC pre-release when unproven. |
