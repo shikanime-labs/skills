@@ -48,8 +48,8 @@ The desktop app has **Auto-archive sessions after PR merge or close** in its
 Claude Code settings. It skips cloud sessions and running ones.
 
 **It can delete files without asking.** Files that Git ignores, such as `.env`,
-do not count as changes, and untracked files alone raise no prompt once the PR
-merges. Before turning it on, and before each merge, commit the untracked files
+do not count as changes, and untracked files alone may raise no prompt. Before
+turning it on, and before each PR merges or closes, commit the untracked files
 worth keeping and copy ignored ones outside the worktree. When the app does ask
 about uncommitted changes, cancel and commit them. Reclaim what is left through
 `sks-gc`, dry-run first.
