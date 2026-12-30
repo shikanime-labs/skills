@@ -57,7 +57,7 @@ nodeAffinity on `feature.node.kubernetes.io/pci-0380_1002.present` and the
   2560 dims). The `model-prefetch` init container pulls the checkpoint
   into the `cache-huggingface` claim; `llama-server` reads the preset
   ConfigMap below.
-- **nishir-mesh** (`apps/inference/components/nishir-mesh/`) — a Tailscale
+- **nishir-mesh** (`apps/inference/components/mesh/`) — a Tailscale
   Service that NixOS workstations join by importing
   `modules/nixos/profiles/inference.nix` in machines. They serve Qwen4 35B
   with llama.cpp and may be off, so its routes give up connecting after 2
