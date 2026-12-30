@@ -108,13 +108,13 @@
     },
     {
       "id": 9,
-      "expected_output": "PR-scope triage fills empty derivable fields additively, sets the milestone via a typed PATCH with read-back, links the issue, never closes PRs.",
+      "expected_output": "PR-scope triage fills empty derivable fields additively, leaves the milestone unset and says planning owns it, links the issue, never closes PRs.",
       "files": [],
       "prompt": "Triage PR #21 in shikanime-labs/actions: add labels, assignee, milestone, reviewers, and link the issue.",
       "assertions": [
-        "Body assigns PR labels, assignee, milestone, and reviewers only when empty and derivable, never inventing a repo-lacking value",
+        "Body assigns PR labels, assignee, and reviewers only when empty and derivable, never inventing a repo-lacking value",
         "references/pr-scope.md: Body applies PR metadata with additive '--add-label' and '--add-assignee' writes",
-        "Body sets the PR milestone through a typed PATCH on the issues endpoint and reads the field back",
+        "Body never sets a milestone, and names sks-plan / sks-milestone as its owners",
         "Body requests the org default reviewer unless they authored the PR, falling back to another collaborator",
         "Body never closes PRs",
         "Body links issue ↔ PR through addCloseIssueReferences and reads closingIssuesReferences back to confirm it equals the derived set"

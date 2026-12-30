@@ -5,7 +5,7 @@ description: >-
   a repo or org, assign empty context-derivable fields, close unworkable items,
   requalify when evidence moved.
 user-invocable: false
-version: 0.17.0
+version: 0.17.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -240,7 +240,7 @@ body cites already-triaged siblings (or a meaning-match label family),
 read their field values in the same pass and calibrate against them —
 the calibration mechanics are in `references/issue.md`. On a unit with
 no sibling citation (typically a PR), calibrate against the repo's
-recently merged items instead: read labels, assignees, milestone,
+recently merged items instead: read labels, assignees,
 project and review requests off 3–4 of them in one batch and replicate
 every class — the landed set is the repo's revealed convention for what
 "triaged" means, and a class they consistently leave null is a seen

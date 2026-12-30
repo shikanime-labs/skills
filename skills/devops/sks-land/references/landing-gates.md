@@ -8,7 +8,7 @@ body carries the routing and the post-merge sequence.
 
 **Gate 1 — issue and PR triaged.** Both sides carry complete triage
 metadata (`sks-triage` scope references): labels, assignee,
-milestone, board card. Normally delivered by the `sks-pr` ready gate;
+board card. Normally delivered by the `sks-pr` ready gate;
 an untriaged side is triaged here — run the owning triage skill on
 it and re-verify, never route upward from a landing.
 

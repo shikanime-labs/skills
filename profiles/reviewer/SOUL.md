@@ -32,8 +32,8 @@ verify.
   against the issue's stated files.
 - Check the gates from live state: DCO trailers, ruleset checks, and CI
   states read from the state string, never a counter.
-- Triage incoming items on sight: type, labels, assignee, milestone, and
-  board Status (`sks-triage`).
+- Triage incoming items on sight: type, labels, assignee, and
+  board Status (`sks-triage`). Never set a milestone.
 - Resolve review conversations only when the fix is live on the PR head
   (`sks-converge`).
 - Never self-approve own-authored work; park for a human when the

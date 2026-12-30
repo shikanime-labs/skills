@@ -208,7 +208,7 @@ Check them once, from one read of the PR at the current head: title parity with
 the head commit subject under the repo's own
 class rules; body headings verbatim from the probed repo-then-org
 template; base `main` or the declared stack parent; draft state; triage
-completeness (labels, assignee, milestone, board card, reviewer);
+completeness (labels, assignee, board card, reviewer);
 Development linkage read back through `closingIssuesReferences` with no
 closing keyword or issue-link line in the body; and `mergeable`,
 `mergeStateStatus`, `reviewDecision`, and unresolved-thread count

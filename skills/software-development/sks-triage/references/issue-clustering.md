@@ -64,9 +64,9 @@ Rules:
 - **Acceptance ledger**: a `- [x]` tick needs verified diff/check evidence,
   not a comment or a label. Unticked criteria mean not done, even with a
   merged PR attached.
-- Consequence: a done issue in a future milestone moves to the current
-  shipping milestone (milestone = what ships); close as `completed` only with
-  the trail comment and the evidence.
+- Consequence: close as `completed` only with the trail comment and the
+  evidence. A done issue in a future milestone is reported for `sks-milestone`
+  to move.
 
 ## 4. Thematic grouping of parentless issues
 

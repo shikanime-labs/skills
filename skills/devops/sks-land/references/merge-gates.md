@@ -180,13 +180,13 @@ nobody maintains. The hard gates (approver on head, threads, CI, Gate 5
 shape) still bind in full.
 
 The third shape: the repo DOES maintain triage metadata (the linked issue
-carries labels + assignee + milestone) but the PR shipped bare. Mirror the
-issue's own metadata onto the PR instead of waiving or bouncing — the
+carries labels + assignee) but the PR shipped bare. Mirror the
+issue's own labels and assignee onto the PR instead of waiving or bouncing — the
 issue already decided the triage, copying it invents nothing:
 
 ```bash
 gh pr edit <M> -R "$R" --add-label <issue-label> \
-  --add-assignee <issue-assignee> --milestone "<issue-milestone>"
+  --add-assignee <issue-assignee>
 ```
 
 Re-read the PR after the edit to confirm the write landed before counting

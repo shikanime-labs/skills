@@ -51,7 +51,7 @@ earlier gate — restart at step 1.
    voids prior reviews.
 
 5. Triage complete. `sks-triage` has filled the empty derivable
-   fields — labels, assignee, milestone — and the Development link exists
+   fields — labels, assignee — and the Development link exists
    (the metadata query lives in `references/ready-gate-github.md`). The linked issue
    must be present; an empty link means the issue link was never created —
    run the Development-link procedure in

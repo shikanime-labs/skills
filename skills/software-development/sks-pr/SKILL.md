@@ -5,7 +5,7 @@ description: >-
   human review, or splitting a mixed commit, stack or PR into single-purpose
   units: push to origin, issue linkage, gates.
 user-invocable: false
-version: 0.10.0
+version: 0.10.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -145,7 +145,7 @@ against the new head.
 
 ### 3. Triage, in the same pass
 
-Run `sks-triage` on the PR yourself, now: labels, assignee, milestone, project,
+Run `sks-triage` on the PR yourself, now: labels, assignee, project,
 reviewer. A PR with labels only is not triaged. Leave a field empty only as a
 decision.
 

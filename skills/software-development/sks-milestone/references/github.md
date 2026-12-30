@@ -11,8 +11,10 @@ only in this file.
 verbatim. Assignment (step 3) assigns via `gh pr edit --milestone` with the
 TITLE (`26.11`), never the number — a warning: the number form
 (`--milestone 12`) fails with "'12' not found"; the number is not an
-identifier. A bare date in `due_on` 422s — send a full ISO timestamp with
-timezone.
+identifier. On a PR the flag can report success and leave the field unset:
+read it back, and if it is empty write the number with `gh api -X PATCH
+repos/<org>/<repo>/issues/<N> -F milestone=<number>`. A bare date in
+`due_on` 422s — send a full ISO timestamp with timezone.
 
 ## Discover the roster (step 1)
 

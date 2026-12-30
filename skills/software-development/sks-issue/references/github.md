@@ -49,8 +49,8 @@ gh label list --repo <org>/<repo> --limit 100
 
 ```bash
 gh issue create --repo <org>/<repo> --title "<summary>" --label <type> \
-  --body-file <file> --type <TypeName> --milestone "<title>" \
-  --assignee <login> [--blocked-by <N | full-issue-URL>]
+  --body-file <file> --type <TypeName> --assignee <login> \
+  [--milestone "<title>"] [--blocked-by <N | full-issue-URL>]
 ```
 
 `--type` sets the issue type at creation (read back with

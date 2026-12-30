@@ -5,7 +5,7 @@ description: >-
   unproven belief a goal rests on: converge, decompose into ordered units, fill
   the milestone with boarded issues.
 user-invocable: false
-version: 0.7.0
+version: 0.7.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -224,9 +224,7 @@ new milestone; triage → converge → issue → board still apply.
    the plan prose or an earlier unit. This step owns the milestone
    assignment: triage never sets one, so every unit lands on the
    milestone here (or in step 5 when the issue already exists). The
-   assignment survives the lifecycle: a unit's PR triages onto its
-   issue's milestone (`sks-triage` owns the mechanics) — a milestone
-   dropped at PR open is the plan's decision lost.
+   issue carries it; triage does not copy it onto the unit's PR.
 
    Units that already exist as open issues are attached, not re-opened:
    reuse the issue and complete its triage instead. Link it to the parent

@@ -232,9 +232,3 @@ the triage skills route to.
   Priority/Effort derivation onto the card. Resolve the board, field,
   and option ids per board via `sks-project` (`gh project
   field-list`); ids are never portable across boards.
-- Milestone convention: Nix repos (root a `flake.nix`) follow
-  `sks-milestone` — assign the current nixpkgs release milestone when
-  the issue moves the nixpkgs baseline; unrelated work stays
-  milestone-less. Repos with open semver milestones but no release
-  plane: bug→highest open patch on current minor (max `Z`);
-  enhancement→next minor/major.

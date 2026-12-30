@@ -4,7 +4,7 @@ description: >-
   Use when tracking issue/PR advancement on an org board: resolve the board from
   context or provision one, set Status to the real phase, audit drift.
 user-invocable: false
-version: 0.7.5
+version: 0.7.6
 author: Automata
 license: Apache-2.0
 metadata:
@@ -159,7 +159,7 @@ signal, reset on reversal:
 
 | Card   | Phase        | Signal that fires the move                     |
 | ------ | ------------ | ---------------------------------------------- |
-| Issue  | ready        | triage complete (labels, milestone, board)     |
+| Issue  | ready        | triage complete (labels, assignee, board)      |
 | Issue  | active       | isolation worktree created for its fix        |
 | Issue  | done         | issue closed deliberately, ledger N of N       |
 | PR     | active       | PR opened from the isolation worktree          |
