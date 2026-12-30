@@ -54,7 +54,9 @@ Read `references/shikanime.md` when the plan covers a shikanime org.
 
 1. **List what people need, not what runs.** For each service: who misses it
    first, what they do meanwhile, and which data exists nowhere else. Data that
-   can be found or built again gets no backup and no target.
+   can be found or built again needs no backup, if rebuilding it fits the time
+   the service may be down or the owner accepts the wait. Count that time in
+   the plan.
 
 2. **Read what the copies give today.** Take it from the live jobs and their last
    success, not from the documentation: how often, how many are kept, where, who
