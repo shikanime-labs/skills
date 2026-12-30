@@ -24,8 +24,9 @@ patches target the source overlay, never rendered output.
   certs — fastlane patches target the source overlay, never rendered output.
 - Assignee for filed issues: `yorha-operator` where eligible — always
   (participation role).
-- Fastlane merge mechanics and receipt comment are `sks-fastlane`'s; the
-  manifests repo adds a `Signed-off-by: <committer-name>
-  <committer-email>` trailer to commit envelopes.
+- Fastlane merge mechanics and receipt comment live in
+  `sks-land` `references/fastlane.md`; the manifests repo adds a
+  `Signed-off-by: <committer-name> <committer-email>` trailer to commit
+  envelopes.
 - No `gotk_*` metrics series exist in this fleet: readiness comes from the
   Kubernetes API, not metrics.

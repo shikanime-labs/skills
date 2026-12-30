@@ -4,14 +4,14 @@ description: >-
   Use when closing a work loop with a status block, or when a body of work needs
   a durable analytical report — migration, incident, comparison, architecture
   decision — measured from real snapshots.
-version: 0.3.2
+version: 0.3.3
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
-      - sks-humanize
+      - sks-edit
   hermes:
     tags:
       - reporting
@@ -29,7 +29,7 @@ metadata:
       - sks-issue
       - sks-dev
       - sks-harness
-      - sks-humanize
+      - sks-edit
       - sks-doc
       - sks-adversarial
       - sks-design
@@ -146,9 +146,9 @@ summary — appends the fourth.
   "read-only". A write that was refused still happened as an attempt, and
   an attempt belongs in the block.
 
-Before delivery, the prose sections run the voice pass: `sks-humanize`
-strips the AI tells from title, objective, and prose; ledger lines,
-evidence, command output, and references stay literal.
+Before delivery, the prose sections run the voice pass: `sks-edit`
+`references/voice.md` strips the AI tells from title, objective, and prose;
+ledger lines, evidence, command output, and references stay literal.
 
 ## Procedure
 
@@ -293,7 +293,7 @@ retract it in one line and re-deliver from the file.
 - `sks-bulk` — N/M batch reporting; the aggregation rule.
 - `sks-investigate` — the finding plus proposal fills the block; its root
   cause is what an artifact then binds to evidence.
-- `sks-humanize` — the voice pass over the prose sections.
+- `sks-edit` `references/voice.md` — the voice pass over the prose sections.
 - `sks-doc` — repo-resident documentation and wiki sync.
 - `sks-design` — the visual pass an artifact borrows from.
 - `sks-adversarial` — sandbox the comparison in when the measurement is

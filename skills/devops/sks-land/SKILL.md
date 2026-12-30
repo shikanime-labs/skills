@@ -1,21 +1,24 @@
 ---
 name: sks-land
 description: >-
-  Use when landing a target-org PR after reconciliation by sks-converge and
-  review approval gates pass; closes the linked issue deliberately.
-version: 0.12.0
+  Use when landing a target-org PR after sks-converge and review approval, or
+  fastlaning one the user calls trivial: run the gates, merge, close the linked
+  issue deliberately.
+version: 0.13.0
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
+      - sks-comment
       - sks-commit
       - sks-converge
+      - sks-harness
       - sks-issue
       - sks-project
-      - sks-sudo
       - sks-task
+      - sks-triage
   hermes:
     tags:
       - github
@@ -30,8 +33,9 @@ metadata:
       - sks-pr
       - sks-project
       - sks-review
-      - sks-sudo
       - sks-task
+      - sks-comment
+      - sks-triage
 platforms:
   - linux
   - macos
@@ -56,6 +60,10 @@ unit reading `In progress` or `In review`.
 
 ## When to Use
 
+- "Fastlane this", or the user calls the change trivial: read
+  `references/fastlane.md` and run its eligibility gate, which starts from the
+  risk label `sks-triage` set and ends in a receipt per `sks-comment`. Any
+  failed criterion returns to the full gates below.
 - "Land an org PR after DoD gates pass."
 - "Close an issue deliberately after merge and verify N-of-N."
 - "Run post-merge sync for docs and downstream rebases."
@@ -110,13 +118,13 @@ such a box to the queue group or post-merge Release build in the
 scoping comment instead of checking it.
 
 Gate 3: check the active account before any identity switch, which
-`sks-sudo` owns; a bot
-holding maintain-only permission has no admin path (the account check
-and the bypass probe: `references/merge-gates.md`). Pushing after the
-approval lands voids it — batch every pending follow-up into ONE push
-before requesting review. Gate 4: repo-wide removal claims are not
-evidence — grep the FULL tree at the head SHA and bounce. Shapes:
-`references/merge-gates.md`, `references/ledger-and-board.md`.
+`sks-harness` `references/identity-switch.md` owns; a bot holding maintain-only
+permission has no admin path (the account check and the bypass probe:
+`references/merge-gates.md`). Pushing after the approval lands voids it — batch
+every pending follow-up into ONE push before requesting review. Gate 4:
+repo-wide removal claims are not evidence — grep the FULL tree at the head SHA
+and bounce. Shapes: `references/merge-gates.md`,
+`references/ledger-and-board.md`.
 
 Track the landing in the execution ledger: one entry per landing gate, marked
 complete only when the gate's check has passed on the current head and been read
@@ -392,8 +400,8 @@ repo: the Gate 5 flip, the SonarQube gate, the French post-merge rationale.
 
 ## See also
 
-- `sks-watch` — bounded watch for landing waits; the script polls, the
-  runner discharges.
+- `sks-converge` `references/watch.md` — bounded watch for landing waits; the
+  script polls, the runner discharges.
 - `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-investigate` — root-cause research before any fix.
 - `sks-commit`, `sks-pr` — the conventions Gate 5 enforces before merge;

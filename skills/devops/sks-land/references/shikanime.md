@@ -14,7 +14,8 @@ Common org rules: `sks-harness` → `references/shikanime.md`.
   works too; switch back to `shikanime` immediately after. Request the
   review with
   `gh pr edit <M> -R "$R" --add-reviewer yorha-operator`. The
-  switch-verify-restore sequence follows `sks-sudo`.
+  switch-verify-restore sequence follows `sks-harness`
+  `references/identity-switch.md`.
 - Self-approval is blocked by branch protection on e.g.
   `shikanime-labs/skills` and `nix-containers`; there, a verbal `lgtm` from
   the operator, the user who owns the approver account, AUTHORIZES the
@@ -34,8 +35,9 @@ Common org rules: `sks-harness` → `references/shikanime.md`.
   --jq '[.workflow_runs[].actor.login] | unique'`): approver present →
   the branch is dead, open a fresh PR from the same commit. So NEVER push
   an agent-authored PR branch with the approver's token — every push, force
-  or fast-forward, rides the agent identity via `sks-sudo`. Approver absent
-  and still refused → read the committer next.
+  or fast-forward, rides the agent identity via `sks-harness`
+  `references/identity-switch.md`. Approver absent and still refused → read the
+  committer next.
 - Committer identity for agent-authored PRs: `git commit -S` stamps the
   committer with the signing key's owner. The workstation default key is
   registered on `shikanime`; an agent PR authored as `yorha-operator` must be

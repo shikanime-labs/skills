@@ -4,7 +4,7 @@ description: >-
   Use when probing uncertain results in a disposable sandbox — large
   investigation, development, debugging, testing, UAT, white-room, or data
   validation before promoting a change.
-version: 0.2.3
+version: 0.2.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -141,7 +141,8 @@ git status && git branch --show-current
 - `sks-investigate` — root-cause discipline; use before isolating a fix.
 - `sks-review` — the review gate a promoted change must still pass.
 - `sks-gc` — reclaim the sandbox once the trial is done.
-- `sks-gist` — publish a probe that survived as a reusable artifact.
+- `sks-doc` `references/gist.md` — publish a probe that survived as a reusable
+  artifact.
 
 ## Cleanup
 

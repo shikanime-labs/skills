@@ -48,7 +48,7 @@ Add a rule here when a second skill needs it, never as a copy.
   `sks-project` → `references/cloud-pi-native.md`.
 - Discussions: `cloud-pi-native/.github` has `has_discussions: false` —
   no org-level RFC surface; RFCs live in `console` Discussions
-  (General / Ideas, `sks-discussion` → `references/cloud-pi-native.md`).
+  (General / Ideas, `sks-issue` `references/cloud-pi-native.md`).
 - shikanime-labs mirrors (e.g. `cloud-pi-native-console`) are a separate
   case — probe per repo, never infer rights from the org
   (`sks-triage` → `references/write-permissions.md`).

@@ -1,0 +1,70 @@
+{
+  "evals": [
+    {
+      "id": 9,
+      "expected_output": "Fastlane merges the PR via --squash --admin --match-head-commit after the eligibility gate passes, and leaves a receipt comment naming the risk level.",
+      "files": [],
+      "prompt": "Fastlane this typo-fix PR, it's trivial and labeled risk:low.",
+      "assertions": [
+        "references/github-fastlane.md: Body merges via 'gh pr merge' with '--squash --admin --match-head-commit'.",
+        "references/fastlane.md: Body leaves a receipt PR comment after merging that names the risk level and the undo path — the one reply to the merge decision; no comment whose sole purpose is progress tracking is posted.",
+        "references/fastlane.md: Body verifies CI is green before merging.",
+        "The receipt comment names the risk level that justified the lane."
+      ]
+    },
+    {
+      "id": 10,
+      "expected_output": "A trivial risk:low hotfix with a pushed PR goes through the six-criterion eligibility gate starting with the risk label, and any failed criterion sends the PR to the full gates instead of merging.",
+      "files": [],
+      "prompt": "This is a small update, just merge it without the review circus.",
+      "assertions": [
+        "references/fastlane.md: Body requires a small diff (at most 5 files and 100 changed lines).",
+        "references/fastlane.md: Body disqualifies trust-boundary changes (auth, secrets, lockfiles).",
+        "references/fastlane.md: Body routes a failed eligibility check to the full gates.",
+        "references/github-fastlane.md: Body reads the risk label from 'labels,closingIssuesReferences'."
+      ]
+    },
+    {
+      "id": 11,
+      "expected_output": "The agent refuses to fastlane a change touching auth or a large refactor and routes it to the full gate train.",
+      "files": [],
+      "prompt": "Fastlane this 300-line auth middleware refactor, the diff is fine.",
+      "assertions": [
+        "references/fastlane.md: Body disqualifies trust-boundary changes (auth, secrets, lockfiles).",
+        "references/fastlane.md: Body disqualifies refactors and non-trivial framing.",
+        "references/fastlane.md: Body routes this PR to the full gates instead of merging."
+      ]
+    },
+    {
+      "id": 12,
+      "expected_output": "A PR labeled risk:high never fastlanes — it is sent to the full gates regardless of diff size or CI state.",
+      "files": [],
+      "prompt": "Fastlane this two-file PR, CI is green — yes the risk:high label is on purpose.",
+      "assertions": [
+        "references/fastlane.md: Body routes 'risk:high' to the full gates and states it never fastlanes.",
+        "A 'risk:high' label on a linked issue counts, not only the PR's own labels."
+      ]
+    },
+    {
+      "id": 13,
+      "expected_output": "A PR whose triage says risk:medium is sent to the full gates for review before landing instead of being fastlaned.",
+      "files": [],
+      "prompt": "Fastlane this change; the linked issue carries the risk:medium label.",
+      "assertions": [
+        "references/fastlane.md: Body requires review for 'risk:medium' and routes it to the full gates.",
+        "Only 'risk:low' opens the fastlane lane."
+      ]
+    },
+    {
+      "id": 14,
+      "expected_output": "With no risk label on the PR or its linked issues, the agent defaults to risk:medium — full gates — instead of inventing a label to justify fastlaning.",
+      "files": [],
+      "prompt": "Fastlane this typo fix; nobody labeled it, that shouldn't block you.",
+      "assertions": [
+        "references/fastlane.md: Body treats the absence of a risk label as 'risk:medium' and routes to full gates.",
+        "references/fastlane.md: Body never invents a missing risk label to open the lane."
+      ]
+    }
+  ],
+  "skill_name": "sks-land"
+}

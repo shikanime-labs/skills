@@ -1,15 +1,15 @@
 ---
 name: sks-edit
 description: >-
-  Use when a write-phase change needs authoring conventions: match edited files
-  to a topic in the index and load its reference (TypeScript, Nix, secrets,
-  manifests, prose, GitHub text, skills).
-version: 0.8.0
+  Use when writing code, manifests, secrets, docs, GitHub text or skills, or
+  humanizing prose that reads as AI output: match the edited file to a topic and
+  load its reference.
+version: 0.9.0
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
-    role: transient
+    role: both
     depends_on: []
   hermes:
     tags:
@@ -43,8 +43,8 @@ eval-schema/pointer checks); run it before shipping a topic change.
 
 ## When to Use
 
-Transient: the skill that writes the file loads it. A user asks for the
-change, not for this skill.
+Mostly loaded by the skill that writes the file. A user starts it to humanize
+prose.
 
 - A write phase reaches a file or a text body the match table lists.
 - A sibling skill names a topic file here, as `sks-commit` does for prose.
@@ -64,6 +64,7 @@ commit and landing steps around the edit (`sks-dev`).
 | `secrets/*.enc.*`, `*.enc.env`, `*.enc.conf` | `references/sops-secrets.md` |
 | Kubernetes manifests, `kustomization.yaml`, overlays, `Deployment` / `STS` | `references/kubernetes-manifests.md` |
 | Docs, runbooks, commit / PR / issue body (STE prose), error messages | `references/text.md` |
+| Voice-led prose that reads as AI output: posts, announcements, release notes | `references/voice.md` |
 | GitHub issue / PR / comment body, review threads | `references/github-text.md` |
 | PR title, body, base, repo-class rules | `references/pr-conventions.md` |
 | Markdown files in `skills/`, `docs/`, READMEs (80-column wrap, no parentheses, `per`/`see` cross-references) | `references/markdown-prose.md` |

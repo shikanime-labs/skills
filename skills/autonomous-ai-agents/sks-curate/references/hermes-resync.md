@@ -26,6 +26,10 @@ from the tap; `sks-review` and `sks-harness` stay blocked with `--force`.
 Copy those. Resolve the real home from `$HERMES_HOME` when a profile is
 active (`~/.hermes/profiles/<name>/skills/...`), never hardcode `~/.hermes`.
 
+Neither route removes a skill the catalog dropped or merged into another, so the
+old copy keeps competing for the same requests. List the installed `sks-*`
+directories that `skills.json` no longer names, and delete those.
+
 ## Profiles
 
 The resync dispatches across every installed profile, not just the default

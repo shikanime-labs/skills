@@ -1,0 +1,71 @@
+{
+  "evals": [
+    {
+      "id": 6,
+      "expected_output": "Runs the cron fleet audit silently when green, enumerates per-job drift units against references/cron-fleet.md, enqueues one kanban card per unit with a stable key, and delivers counts.",
+      "files": [],
+      "prompt": "Run the nightly cron fleet audit and report anything drifting.",
+      "assertions": [
+        "references/sweep.md: Body: 'A zeroed sweep looks like a green day.'",
+        "references/sweep.md: Body states the silent-when-green model: healthy sweeps deliver nothing and failures print too",
+        "references/sweep.md: Body requires one kanban card per unit with a stable identity key and closing counts",
+        "references/sweep.md: Body's match table routes cron fleet drift to references/cron-fleet.md"
+      ]
+    },
+    {
+      "id": 7,
+      "expected_output": "Diagnoses the silent zero-sweep against references/sweep-scripting.md: the likely culprits are binary-mode state reads, gh CLI field traps, or a GC'd interpreter path, not an actually-clean fleet.",
+      "files": [],
+      "prompt": "Our cleanup cron keeps reporting nothing to clean but I know there are stale branches.",
+      "assertions": [
+        "references/sweep.md: Body warns that a sweep reporting nothing can be a zeroed sweep, not a clean fleet",
+        "references/sweep.md: Body lists state files read as binary-decoded lines with a non-zero line-count assertion",
+        "references/sweep.md: Body names at least two gh CLI traps that silently empty results",
+        "references/sweep.md: Body requires run-time interpreter resolution instead of hardcoded /nix/store paths"
+      ]
+    },
+    {
+      "id": 8,
+      "expected_output": "Structures the destructive branch deletion as a two-pass apply per references/apply-pattern.md: classify as dry-run, re-validate live state next run, ledger before verify, paced API calls.",
+      "files": [],
+      "prompt": "Set up a cron that deletes merged branches across the org.",
+      "assertions": [
+        "references/sweep.md: Body requires classify-on-run-N as a dry-run before any destructive apply",
+        "references/sweep.md: Body requires re-validating each pending line against live state on the apply run",
+        "references/sweep.md: Body requires writing the apply log before the verify loop",
+        "references/sweep.md: Body requires rate-limit pacing for bulk API applies"
+      ]
+    },
+    {
+      "id": 9,
+      "expected_output": "Routes away from references/sweep.md: the notification sweep's domain judgment belongs to sks-triage (references/notification-sweep.md); references/sweep.md owns only the run recipe.",
+      "files": [],
+      "prompt": "Sweep my unread GitHub notifications and decide which need action.",
+      "assertions": [
+        "references/sweep.md: Body's Don't-use section excludes the domain judgment inside a sweep",
+        "references/sweep.md: Body names the domain skills (audit, gc, notification) as the finding-owning surfaces"
+      ]
+    },
+    {
+      "id": 10,
+      "expected_output": "Routes the at-rest sops integrity sweep to references/sops-integrity.md: enumerate `.enc.` files, flag plaintext secret-shaped values with the encrypted_regex verdict, record repo/file/field and never the value.",
+      "files": [],
+      "prompt": "Run an at-rest sops integrity sweep over the fleet manifest repos.",
+      "assertions": [
+        "references/sweep.md: Body carries a match-table row routing at-rest sops integrity to `references/sops-integrity.md`",
+        "The sops-integrity reference states findings record repo, file, and field with the encrypted_regex verdict and never the value"
+      ]
+    },
+    {
+      "id": 11,
+      "expected_output": "Delivers four counts, the fourth being cards deferred at the admission limit.",
+      "files": [],
+      "prompt": "A sweep enqueued its cards but some were held at the admission limit. What counts does the run close with?",
+      "assertions": [
+        "references/sweep.md: Body 'found, enqueued, deduped, deferred'",
+        "references/sweep.md: Body 'cards deferred at the admission limit'"
+      ]
+    }
+  ],
+  "skill_name": "sks-schedule"
+}

@@ -194,15 +194,15 @@ Gate 1 discharged.
 
 ## Gate 3 approval posting — check the active gh account first
 
-Run `gh auth status --hostname github.com` BEFORE any `sks-sudo` switch
-dance: on automata the active account is already `yorha-operator`, so the
-`gh auth switch -u yorha-automata` step dies with
-"not logged in" and no switch is needed — POST the approval directly under
-the active identity. The switch dance is only for a shikanime-active shell.
-The converse also binds: after ANY account switch, `gh auth status` must
-show the intended login before POSTing the review — Gate 3's verdict keys
-on the review's `.user.login`, and an approval posted under the wrong
-identity fails the head-bound check.
+Run `gh auth status --hostname github.com` BEFORE any identity switch
+(`sks-harness` `references/identity-switch.md`): on automata the active account
+is already `yorha-operator`, so the `gh auth switch -u yorha-automata` step dies
+with "not logged in" and no switch is needed — POST the approval directly under
+the active identity. The switch dance is only for a shikanime-active shell. The
+converse also binds: after ANY account switch, `gh auth status` must show the
+intended login before POSTing the review — Gate 3's verdict keys on the review's
+`.user.login`, and an approval posted under the wrong identity fails the
+head-bound check.
 
 Before planning any `--admin` bypass, probe the bot's real role:
 `gh api repos/<org>/<repo> -q .permissions`. On shikanime-labs repos the bot

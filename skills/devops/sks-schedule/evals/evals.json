@@ -35,7 +35,7 @@
       "prompt": "Our nightly watchdog stopped alerting after the last rebuild and I cannot see any errors.",
       "assertions": [
         "Body identifies a GC'd hardcoded /nix/store interpreter path as the likely root cause",
-        "Body points at sks-sweep references/sweep-scripting.md for the watchdog wrapper recipe",
+        "Body points at sks-schedule references/sweep-scripting.md for the watchdog wrapper recipe",
         "Body requires hand-running the wrapper once to verify silence on green and a FAILED line on forced failure"
       ]
     },

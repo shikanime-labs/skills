@@ -4,11 +4,11 @@ Single home for the prose rules every GitHub surface repeats: body
 formatting, mention escaping, link hygiene, evidence style, template
 detection, report-block delivery, and the org identity envelope.
 `sks-commit` (commit message), `sks-issue` (issue body/comments),
-`sks-pr` (PR body), and `sks-discussion` (RFC) own their surface's
-structure and procedure; they hand the writing rules to this skill
+`sks-pr` (PR body), and `sks-issue` (RFC) own their
+surface's structure and procedure; they hand the writing rules to this skill
 instead of restating them. `sks-comment` owns the comment mechanism —
-extraction, the directed-value bar, look-back loop, update/rectification
-— and hands its prose rules here.
+extraction, the directed-value bar, look-back loop, update/rectification — and
+hands its prose rules here.
 
 ## When to Use
 
@@ -50,7 +50,7 @@ extraction, the directed-value bar, look-back loop, update/rectification
   `<host>`) and URLs that are part of a command or config stay literal.
 - **Voice pass on voice-led prose**: a draft meant to persuade or
   announce — release notes, announcements, summaries, docs intros —
-  passes through `sks-humanize` before delivery: strip the AI tells,
+  passes through `references/voice.md` before delivery: strip the AI tells,
   restore a human voice. Every skill's end-of-loop final message runs
   the same pass through `sks-tldr`. Technical instructions stay under
   `sks-edit`.
@@ -95,7 +95,7 @@ extraction, the directed-value bar, look-back loop, update/rectification
 | Issue body    | `sks-issue`      | Repo/org template; fallback otherwise     |
 | Issue comment | `sks-issue`      | One subject; findings, not status chatter |
 | PR body       | `sks-pr`         | Repo/org template; fallback otherwise     |
-| Discussion    | `sks-discussion` | Context + open questions; no criteria     |
+| Discussion    | `sks-issue` | Context + open questions; no criteria     |
 
 Fallback shapes apply only when every probed location comes back empty; a
 template — repo or org — replaces them and is filled with its own headings
@@ -233,10 +233,10 @@ color — pasted command output is the usual leak vector.
 
 ## See also
 
-`sks-commit`, `sks-issue`, `sks-pr`, `sks-discussion` — surface owners.
-`sks-dev` — drafting invariants (lifecycle-level).
-`sks-tldr` — emits the report block this skill routes into artifacts;
-prose style inside the report sections lives here, not there.
+`sks-commit`, `sks-issue`, `sks-pr` —
+surface owners. `sks-dev` — drafting invariants (lifecycle-level). `sks-tldr` —
+emits the report block this skill routes into artifacts; prose style inside the
+report sections lives here, not there.
 
 ## Shikanime Org Conventions
 

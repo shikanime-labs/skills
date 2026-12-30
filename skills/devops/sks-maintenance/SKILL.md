@@ -4,7 +4,7 @@ description: >-
   Use when maintaining the org's repos, fleet, and runtimes: renovate and
   language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR → land
   → post-merge validation loop.
-version: 0.3.3
+version: 0.3.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -15,7 +15,6 @@ metadata:
       - sks-delegate
       - sks-edit
       - sks-issue
-      - sks-issue-refine
       - sks-land
       - sks-plan
       - sks-pr
@@ -41,7 +40,6 @@ metadata:
       - sks-commit
       - sks-delegate
       - sks-edit
-      - sks-issue-refine
       - sks-review
       - sks-triage
 platforms:
@@ -147,7 +145,7 @@ fix) (`sks-task`).
 4. Record the rollback target before applying anything: the previous
    version/digest/commit/pin and the command that returns to it. An upgrade
    with no named rollback is not ready. Post it as an issue comment
-   per `sks-issue-refine`, never in the body.
+   per `sks-issue` `references/refine.md`, never in the body.
 
 5. Apply in isolation. A `sks-delegate` worktree off `origin/main`, the
    bump, then the repo's own gate: `nix fmt` plus the eval/build of the
@@ -363,8 +361,8 @@ section.
 
 ## See also
 
-- `sks-watch` — bounded watch for landing waits; the script polls, the
-  runner discharges.
+- `sks-converge` `references/watch.md` — bounded watch for landing waits; the
+  script polls, the runner discharges.
 - `sks-harness` — environment and harness facts, tool choice; read it first.
 - `docs/agent-workflow.md` — the standard workflow map this skill plugs
   into.
@@ -377,5 +375,5 @@ section.
 - `sks-issue`, `sks-pr`, `sks-land` — the train each phase delegates to.
 - `sks-project` — the tracking surface the phases mirror.
 - `sks-audit` — the surface that finds maintenance work.
-- `sks-fastlane` — trivial fixes that skip the train.
+- `sks-land` `references/fastlane.md` — trivial fixes that skip the train.
 - `sks-gc` — retire the worktree and branch after landing.

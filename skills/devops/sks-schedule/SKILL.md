@@ -1,10 +1,10 @@
 ---
 name: sks-schedule
 description: >-
-  Use when creating, editing, or auditing scheduled agent jobs — cron for the
-  agent, Hermes cron: job naming, prompt shape, producer contract, toolsets,
-  continuity, idempotency keys, one-shot cleanup.
-version: 0.5.4
+  Use when creating, editing or auditing scheduled agent jobs, or running or
+  authoring a sweep: job naming, producer contract, idempotency keys, silent
+  when green, two-pass applies.
+version: 0.6.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -12,7 +12,6 @@ metadata:
     role: both
     depends_on:
       - sks-project
-      - sks-sweep
       - sks-task
   hermes:
     tags:
@@ -27,7 +26,6 @@ metadata:
       - sks-project
       - sks-autopilot
       - sks-harness
-      - sks-sweep
       - sks-task
 platforms:
   - linux
@@ -46,6 +44,8 @@ entry is the policy record, created and audited under the conventions below.
 
 ## When to Use
 
+- Running or writing a sweep (cron fleet, repo hygiene, notifications, sops), or
+  a sweep that reports nothing: read `references/sweep.md`.
 - "Create / edit / rename a scheduled cron job."
 - "Turn the routine we just ran into a scheduled producer."
 - "Defer this until later." — a tracked step that cannot complete in
@@ -56,9 +56,9 @@ entry is the policy record, created and audited under the conventions below.
 
 Don't use for: kube CronJobs in the cluster — that surface belongs to
 the manifests tooling; a cron sweep may audit it as a unit, but each
-world keeps its own store and tooling. Running the fleet audit sweep
-is also not this skill: `sks-sweep` owns the sweep recipe and routes
-cron fleet drift via `sks-sweep` `references/cron-fleet.md`.
+world keeps its own store and tooling. Running or authoring a sweep has its own
+recipe: read `references/sweep.md`, which routes cron fleet drift to
+`references/cron-fleet.md`.
 
 ## The Store and the Tool
 
@@ -157,7 +157,7 @@ on a producer that is not a watchdog (`sks-task`).
 6. For watchdogs, run the wrapper script directly with no agent turn;
    the wrapper recipe — run-time interpreter resolution, the
    fail-loud-on-non-empty branch, parked-husk filtering — is owned by
-   `sks-sweep` `references/sweep-scripting.md`; a hardcoded
+   `references/sweep-scripting.md`; a hardcoded
    `/nix/store/<hash>-env/bin/python3` dies at the next rebuild once
    the store path is GC'd and the job rots with rc=127. Completes
    when a hand-run stays silent on green and prints FAILED on a
@@ -224,5 +224,5 @@ The store path and the read snippet: see this skill's
 - `sks-audit` — the fleet-health audit surface a sweep files findings
   under.
 - `sks-triage` — triage rules for the GitHub sweep producer.
-- `sks-sweep` — owns the sweep recipe itself: run shape, applies,
+- `references/sweep.md` — owns the sweep recipe itself: run shape, applies,
   runtime traps.

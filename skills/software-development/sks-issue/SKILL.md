@@ -1,10 +1,10 @@
 ---
 name: sks-issue
 description: >-
-  Use when opening an issue in an org repo: body is the problem statement,
-  acceptance criteria as a command-decidable tasklist; owns the create → triage
-  order.
-version: 0.7.3
+  Use when opening an RFC discussion or an issue in an org repo, or refining an
+  issue to convergence: problem statement, command-decidable acceptance
+  tasklist, create then triage.
+version: 0.8.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -13,18 +13,19 @@ metadata:
     depends_on:
       - sks-comment
       - sks-edit
+      - sks-task
       - sks-triage
   hermes:
     tags:
       - github
       - issues
     related_skills:
-      - sks-issue-refine
       - sks-pr
       - sks-harness
       - sks-comment
       - sks-edit
       - sks-triage
+      - sks-task
 platforms:
   - linux
   - macos
@@ -34,24 +35,26 @@ platforms:
 # Issue Creation
 
 Open issues in the org repos; language and repo scoping rules live in
-`sks-harness` `references/shikanime.md` (load it when working in an org repo). Open
-the issue before the PR, link it via `sks-pr`. This skill owns the issue
-order — create (procedure below) → triage (step 3). Refinement to
-convergence is a separate loop, `sks-issue-refine`, run on demand; it is
-not part of this procedure.
+`sks-harness` `references/shikanime.md` (load it when working in an org repo).
+Open the issue before the PR, link it via `sks-pr`. This skill owns the issue
+order — create (procedure below) → triage (step 3). Refinement to convergence is
+a separate loop, `references/refine.md`, run on demand; it is not part of this
+procedure.
 
 Prereqs: authenticated to the forge for the target repo; target it directly
 on every command — the status read is in `references/github.md`.
 
 ## When to Use
 
+- "RFC for <design>", or the problem cannot be stated yet: read
+  `references/discussion.md`. An org discussion settles it before any issue.
 - "Create a new org issue."
 - "Track and manage a GitHub issue."
 - "Verify issue exists before opening a PR (issue-first policy)."
 - "Open and set up an issue" / "take this problem through to a triaged
   issue" — create → triage, this skill.
-- "Refine the issue to convergence" — that is `sks-issue-refine`, a
-  separate loop outside this procedure.
+- "Refine the issue to convergence": read `references/refine.md`, a separate
+  loop outside this procedure.
 
 ## Procedure
 
@@ -187,8 +190,8 @@ its literal reason value and the read-back state are in
 - Rewriting body with findings — findings go in a comment.
 - Inventing labels the repo lacks — verify against the repo's label list
   first (`references/github.md`).
-- Language and template rules live in `sks-harness` `references/shikanime.md`; follow
-  them.
+- Language and template rules live in `sks-harness` `references/shikanime.md`;
+  follow them.
 
 ## Verification
 
@@ -222,12 +225,12 @@ gates).
   condition at each step.
 - `sks-edit` `references/github-text.md` — prose rules. `sks-comment` —
   comment mechanics.
-- `sks-discussion` — the pre-issue stage. `sks-pr` — links back via
+- `references/discussion.md` — the pre-issue stage. `sks-pr` — links back via
   Development metadata.
-- `sks-issue-refine` — refinement to convergence, a separate loop.
+- `references/refine.md` — refinement to convergence, a separate loop.
   `sks-triage` — run after creation.
-- `sks-gist` — verified snippets too long for a comment. `sks-tldr` —
-  the status word closes the issue's ledger. `sks-doc` — docs sync.
+- `sks-doc` `references/gist.md` — verified snippets too long for a comment.
+  `sks-tldr` — the status word closes the issue's ledger. `sks-doc` — docs sync.
 
 ## Execution ledger
 

@@ -6,10 +6,13 @@
 - [Board tracking](#board-tracking)
 - [Checkout et layout](#checkout-et-layout)
 - [Toolchain et commandes](#toolchain-et-commandes)
-- [Deep recipes (load on demand, cloud-pi-native/console only)](#deep-recipes-load-on-demand-cloud-pi-nativeconsole-only)
-- [Pitfalls (console-specific, load on demand)](#pitfalls-console-specific-load-on-demand)
-- [cloud-pi-native-core Extraction Library](#cloud-pi-native-core-extraction-library)
-Load when working in the cloud-pi-native/console repository.
+- [Deep recipes (load on demand, cloud-pi-native/console
+  only)](#deep-recipes-load-on-demand-cloud-pi-nativeconsole-only)
+- [Pitfalls (console-specific, load on
+  demand)](#pitfalls-console-specific-load-on-demand)
+- [cloud-pi-native-core Extraction
+  Library](#cloud-pi-native-core-extraction-library) Load when working in the
+  cloud-pi-native/console repository.
 
 ## Org identity
 
@@ -149,8 +152,9 @@ Load when working in the cloud-pi-native/console repository.
   files unique to your PR.
 - Patching an in-flight PR: read files at the PR BRANCH state (worktree
   pinned to the PR head), never at main — the branch may already carry
-  reshaping (e.g. the contract already imports a `CreatePersonalAccessTokenBodySchema`
-  that main lacks) and main-based analysis will misplace the edit.
+  reshaping (e.g. the contract already imports a
+  `CreatePersonalAccessTokenBodySchema` that main lacks) and main-based analysis
+  will misplace the edit.
 - Trust git/gh ground truth, not subagent self-reports — verify with
   `git branch -vv` / `gh pr view <N> --json headRefOid` /
   `git diff --stat <rev>` before reporting done.
@@ -164,7 +168,7 @@ Load when working in the cloud-pi-native/console repository.
   generator/DI/param threading — user rejected all three.
 - Push 403 = wrong gh account: git's HTTPS helper uses the ACTIVE gh account
   (`gh auth switch --user <user>` first); `GH_ACCOUNT=` does not affect it.
-  Locked switch: `sks-sudo`.
+  Locked switch: `sks-harness` `references/identity-switch.md`.
 - Fresh git worktree gates without devenv: `pnpm install --frozen-lockfile
   --ignore-scripts` inside the worktree works standalone (store hardlinks,
   seconds). Do NOT symlink the parent checkout's `node_modules` into the
@@ -201,7 +205,8 @@ cloud-pi-native/console repo — different org, different rules).
 - Alchemy version: `2.0.0-beta.81` (Effect-based). `reconcile` receives
   `{ id, fqn, instanceId, news, olds, output, session, bindings }`;
   `olds` is `Props<Res> | undefined`.
-- Branch naming ruleset requires `^(main|(feat|fix|chore|docs|refactor|test|ci|build|perf|renovate)/[a-z0-9][a-z0-9._/-]*|release-x.y.z)$`.
+- Branch naming ruleset requires
+  `^(main|(feat|fix|chore|docs|refactor|test|ci|build|perf|renovate)/[a-z0-9][a-z0-9._/-]*|release-x.y.z)$`.
 
 ### Gates
 

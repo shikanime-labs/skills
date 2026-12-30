@@ -32,7 +32,7 @@ there; on a pull-only repo the finding prints `unfiled:` with the
 permission reason and this surface never fakes a filing — the
 unfiled list is reported on shikanime-labs/manifests#3221.
 Read-only posture: this surface files findings, it bumps nothing;
-dependency remediation is `sks-fastlane` territory.
+dependency remediation is `sks-land` `references/fastlane.md` territory.
 
 Completion check: `sweep: N repos enumerated` where N is the whole
 org (76 for cloud-pi-native at first run), each repo carrying a

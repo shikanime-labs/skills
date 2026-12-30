@@ -12,7 +12,8 @@ Common org rules: `sks-harness` → `references/shikanime.md`.
   automata SA, a per-identity verdict: a `BadRequest` is a suspect
   expression until `up` answers on that route. Working vantages are in
   `monitoring-reads.md`.
-- Fastlane merge mechanics and receipt comment are `sks-fastlane`'s.
+- Fastlane merge mechanics and receipt comment live in
+  `sks-land` `references/fastlane.md`.
 
 Per-surface targets live in the sibling reference named by the surface
 section (`github.md`, `redteam.md`, `ci-failures.md`,

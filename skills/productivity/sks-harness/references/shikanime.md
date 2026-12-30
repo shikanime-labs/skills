@@ -61,7 +61,7 @@ here when a second skill needs it, never as a copy.
   metadata (`addCloseIssueReferences`), never a body keyword.
 - Keep a PR small enough that its point fits in one sentence. A reader who
   asks for the point needs a smaller PR, not a longer body. How to cut one:
-  `sks-split`.
+  `sks-pr` `references/split.md`.
 - Stack dependent PRs with the `gh stack` extension (`gh-stack`), installed
   through Home Manager. The older `ghstack` tool is dropped: never add it back.
 - Request no reviewer at opening: CODEOWNERS does; `sks-triage` requests one
@@ -109,3 +109,21 @@ here when a second skill needs it, never as a copy.
 
 Disabled on every repo of `shikanime-labs` and `shikanime-studio` except
 `shikanime-studio/.github`, the only cross-repo and org-level RFC surface.
+
+## Identities
+
+The switch itself: `references/identity-switch.md`.
+
+- Operator identity and default active account: `shikanime`.
+- Agent identity for automation, pushes, and PR posts: `yorha-automata`.
+- `sks-land` Gate 2 posts the approval as `yorha-operator`; locally that is
+  the `yorha-automata` account — switch to it, confirm, post, restore
+  `shikanime` immediately after.
+- Both accounts authenticate on `github.com` on the workstations running the
+  dev loop; `gh auth status --hostname github.com` lists them. On an agent
+  host the active default is the agent account, so the switch runs from the
+  agent account to the operator there; always confirm the active account
+  rather than assuming the workstation default.
+- The agent account is pull-only on some repos (e.g.
+  `cloud-pi-native/console`): any write there — resolve thread, request
+  reviewer, re-trigger run, queue — is a switch to the operator.

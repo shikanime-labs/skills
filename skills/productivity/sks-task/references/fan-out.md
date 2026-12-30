@@ -33,7 +33,7 @@ Take the first row that fits:
   session that has the context.
 - Two units that write the same file, lock, database or cluster object are not
   independent. Sequence them or give them to one owner.
-- How to cut an existing change into PRs is `sks-split`.
+- How to cut an existing change into PRs is `sks-pr` `references/split.md`.
 
 ## Lane matrix
 

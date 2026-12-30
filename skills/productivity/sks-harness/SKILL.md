@@ -1,10 +1,10 @@
 ---
 name: sks-harness
 description: >-
-  Use when working in a target org's repos or operating the agent harness
-  (Hermes, Mistral Vibe, dsh, or Claude Code): the ecosystem map,
-  environment facts, and harness references.
-version: 0.9.2
+  Use when working in a target org's repos, operating the agent harness (Hermes,
+  Mistral Vibe, dsh, Claude Code), or running gh as another account: ecosystem
+  map, environment facts, identity switch.
+version: 0.10.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -42,6 +42,9 @@ with each other.
 
 ## When to Use
 
+- A `gh` operation must run under another account: read
+  `references/identity-switch.md`. It locks, switches, proves the flip and
+  restores.
 - Starting work in any target-org repo, before picking a workflow skill.
 - Unsure which sibling skill owns a concern — the family table routes it.
 - Sibling skills appear to conflict — this doctrine arbitrates.
@@ -233,18 +236,20 @@ locate the skill that implements them:
 The mapping table in `references/harness.md` names, per surface, the detail
 owner: `sks-task` carries the ledger, the board and the delegation mapping,
 `sks-schedule` the scheduler. Catalog resync on the Hermes side is
-`sks-curate` (whole-catalog pass); the Vibe-side routes live in `references/vibe.md`.
-The install-and-repair discipline every route follows — inventory the
-state, dry-run preview, one confirmation, explicit apply, independent
-verify — lives in `references/harness-setup.md`; read it when
+`sks-curate` (whole-catalog pass); the Vibe-side routes live in
+`references/vibe.md`. The install-and-repair discipline every route follows —
+inventory the state, dry-run preview, one confirmation, explicit apply,
+independent verify — lives in `references/harness-setup.md`; read it when
 installing or repairing a harness catalog.
 
 ## How the family fits
 
 | Concern | Skill |
 | --- | --- |
-| Pre-issue convergence | `sks-discussion` |
-| Issues and the gate ledger | `sks-issue`, `sks-issue-refine`, `sks-triage` |
+| Pre-issue convergence | `sks-issue` |
+| Issues and the gate ledger | `sks-issue`, `sks-triage` |
+| Unproven belief behind a goal | `sks-plan` |
+| Another GitHub account | `references/identity-switch.md` |
 | Isolation for every unit | `sks-delegate` |
 | Interface design | `sks-design` |
 | Commits | `sks-commit` |

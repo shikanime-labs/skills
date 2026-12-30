@@ -116,13 +116,13 @@
     },
     {
       "id": 9,
-      "expected_output": "Deselects the card: a pull candidate must show why the work was accepted on its issue or parent. A card whose justification is missing is routed back to sks-hypothesis, never onto the ladder.",
+      "expected_output": "Deselects the card: a pull candidate must show why the work was accepted on its issue or parent. A card whose justification is missing is routed back to sks-plan references/hypothesis.md, never onto the ladder.",
       "files": [],
       "prompt": "The board has a card in Todo with a settled ledger but nothing saying why the work was accepted — no verdict, no root cause, no decision. Take it next.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-iterate'",
         "Body makes a clear justification a pull condition: 'ledger shows why the work was accepted'",
-        "Body routes a card with a missing justification back to sks-hypothesis, never onto the ladder",
+        "Body routes a card with a missing justification back to sks-plan references/hypothesis.md, never onto the ladder",
         "references/board-pitfalls.md treats a card worked without a clear justification as an open loop"
       ]
     },

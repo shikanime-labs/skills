@@ -31,7 +31,8 @@ CVE or advisory absence is blind, not clean — audit the sweep's own path.
   `*.i.shikanime.studio`.
 - mTLS-gated inference endpoints return curl `000` by design — that is the
   gateway rejecting an unauthenticated client, never a finding.
-- Fastlane merge mechanics and receipt comment are `sks-fastlane`'s.
+- Fastlane merge mechanics and receipt comment live in
+  `sks-land` `references/fastlane.md`.
 - Cross-reference GitHub-side alerts with the security-alerts surface of
   `sks-audit` before filing; already-tracked findings are listed, not
   re-filed.

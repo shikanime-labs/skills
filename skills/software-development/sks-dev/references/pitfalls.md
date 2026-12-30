@@ -2,28 +2,39 @@
 
 ## Contents
 
-- [Dual-clone discipline (`.hermes/skills` vs `~/Source/Repos`)](#dual-clone-discipline-hermesskills-vs-sourcerepos)
-- [Reused branch names land on the wrong branch](#reused-branch-names-land-on-the-wrong-branch)
-- [`git checkout <path>` silently discards uncommitted edits](#git-checkout-path-silently-discards-uncommitted-edits)
-- [Uncommitted working-copy clutter from prior sessions](#uncommitted-working-copy-clutter-from-prior-sessions)
+- [Dual-clone discipline (`.hermes/skills` vs
+  `~/Source/Repos`)](#dual-clone-discipline-hermesskills-vs-sourcerepos)
+- [Reused branch names land on the wrong
+  branch](#reused-branch-names-land-on-the-wrong-branch)
+- [`git checkout <path>` silently discards uncommitted
+  edits](#git-checkout-path-silently-discards-uncommitted-edits)
+- [Uncommitted working-copy clutter from prior
+  sessions](#uncommitted-working-copy-clutter-from-prior-sessions)
 - [Squashing into a protected branch](#squashing-into-a-protected-branch)
-- [Recovering a commit after a bad reset](#recovering-a-commit-after-a-bad-reset)
+- [Recovering a commit after a bad
+  reset](#recovering-a-commit-after-a-bad-reset)
 - [Pre-existing defects found mid-unit](#pre-existing-defects-found-mid-unit)
-- [GitHub additions count is real — never call it "context"](#github-additions-count-is-real--never-call-it-context)
+- [GitHub additions count is real — never call it
+  "context"](#github-additions-count-is-real--never-call-it-context)
 - [Bash aliases in prose](#bash-aliases-in-prose)
-- [Recovering from missing CLI tools (brew on macOS)](#recovering-from-missing-cli-tools-brew-on-macos)
-- [`gh pr create` stdout is empty when PR is created](#gh-pr-create-stdout-is-empty-when-pr-is-created)
-- [GitHub issue/PR bodies are free text — never 80-column wrap](#github-issuepr-bodies-are-free-text--never-80-column-wrap)
-- [Kustomize ConfigMap/Secret not found — generator not in active overlay](#kustomize-configmapsecret-not-found--generator-not-in-active-overlay)
-- [Two `patches:` blocks in a kustomization (app overlays)](#two-patches-blocks-in-a-kustomization-app-overlays)
+- [Recovering from missing CLI tools (brew on
+  macOS)](#recovering-from-missing-cli-tools-brew-on-macos)
+- [`gh pr create` stdout is empty when PR is
+  created](#gh-pr-create-stdout-is-empty-when-pr-is-created)
+- [GitHub issue/PR bodies are free text — never 80-column
+  wrap](#github-issuepr-bodies-are-free-text--never-80-column-wrap)
+- [Kustomize ConfigMap/Secret not found — generator not in active
+  overlay](#kustomize-configmapsecret-not-found--generator-not-in-active-overlay)
+- [Two `patches:` blocks in a kustomization (app
+  overlays)](#two-patches-blocks-in-a-kustomization-app-overlays)
 
 ## Dual-clone discipline (`.hermes/skills` vs `~/Source/Repos`)
 
 The shikanime-labs/skills repository exists in two working clones:
 
-- **Operational clone** — `~/.hermes/skills/` (read by `skill_view`, `skills_list`,
-  and the live agent at runtime). This is what Hermes loads when you invoke a
-  skill.
+- **Operational clone** — `~/.hermes/skills/` (read by `skill_view`,
+  `skills_list`, and the live agent at runtime). This is what Hermes loads when
+  you invoke a skill.
 - **Source-of-truth clone** — `~/Source/Repos/github.com/shikanime-labs/skills/`
   (the canonical git repo where PRs are opened).
 
@@ -193,7 +204,7 @@ the `sks-dev` Formatting section reads as applying to ALL markdown,
 including GitHub bodies. It does NOT — committed repo Markdown (SKILL.md, docs,
 README) wraps at 80; GitHub issue/PR bodies are free text.
 
-Escape (per `sks-issue`, `sks-pr`, `sks-issue`, `sks-pr`):
+Escape (per `sks-issue`, `sks-pr`):
 
 - Write issue/PR bodies as natural prose paragraphs — no line wrapping, no hard
   line breaks at a column width. A blank line separates paragraphs; everything

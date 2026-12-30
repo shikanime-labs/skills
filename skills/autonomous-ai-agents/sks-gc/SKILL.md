@@ -4,14 +4,14 @@ description: >-
   Use when reclaiming resources leaked by agent workflows: dangling git
   branches, skill-created worktrees, leftover working-copy dirs, stale merged
   branches, and branch-cleanup cron on automata.
-version: 0.7.5
+version: 0.7.6
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
-      - sks-sweep
+      - sks-schedule
   hermes:
     tags:
       - git
@@ -26,7 +26,7 @@ metadata:
       - sks-land
       - sks-harness
       - sks-autopilot
-      - sks-sweep
+      - sks-schedule
 platforms:
   - linux
   - macos
@@ -79,8 +79,8 @@ gates post-merge-or-close reclamation and loads this skill.
   or protected status.** Blocked candidates are listed and re-checked next
   run, never forced.
 - Operate in the repo root — when operating in an org repo, read
-  `sks-harness` `references/shikanime.md` for the canonical checkout location. The
-  canonical checkout (named after the repo, no unit suffix) is NEVER a
+  `sks-harness` `references/shikanime.md` for the canonical checkout location.
+  The canonical checkout (named after the repo, no unit suffix) is NEVER a
   candidate.
 
 ## Procedure
@@ -240,8 +240,8 @@ table and scan commands are in `references/config-surface.md`.
   compare says merged-into-default.
 - **Driving the sweep from cron on automata** has more runtime quirks
   (jq paths, scratch dirs, flaky API, background jobs): see
-  `sks-sweep` `references/sweep-scripting.md`. The generic two-pass apply
-  recipe: `sks-sweep` `references/apply-pattern.md`. A cron run only
+  `sks-schedule` `references/sweep-scripting.md`. The generic two-pass apply
+  recipe: `sks-schedule` `references/apply-pattern.md`. A cron run only
   enumerates and enqueues cards; the flow and the current blocked backlog:
   `references/cron-sweep.md`.
 

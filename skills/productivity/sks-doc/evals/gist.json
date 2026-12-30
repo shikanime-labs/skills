@@ -1,0 +1,36 @@
+{
+  "evals": [
+    {
+      "id": 9,
+      "expected_output": "Publishes the verified sequence as a secret gist, links the full URL from the issue, and does not author a catalog skill for a snippet.",
+      "files": [],
+      "prompt": "My investigation produced a recovery sequence that works. Save it somewhere reusable and link it from the issue.",
+      "assertions": [
+        "references/github-gist.md: Body instructs creating the gist with 'gh gist create' and linking the full URL where the motivation lives",
+        "references/gist.md: Body states gists are secret by default and secret means unlisted, not private"
+      ]
+    },
+    {
+      "id": 10,
+      "expected_output": "Updates the existing gist in place with edit -a and a refreshed description; never re-creates.",
+      "files": [],
+      "prompt": "The fix script changed since we published it — refresh the published copy without breaking the link in the issue.",
+      "assertions": [
+        "references/github-gist.md: Body instructs 'gh gist edit' for updates, noting the URL is stable",
+        "references/github-gist.md: Body warns that 'edit -a' renames the file when the name differs",
+        "references/gist.md: Body forbids putting tokens or credentials in gists"
+      ]
+    },
+    {
+      "id": 11,
+      "expected_output": "Routes to `sks-edit` `references/skill.md` instead: the reusable unit is a procedure, not a snippet, so it belongs in the catalog.",
+      "files": [],
+      "prompt": "I keep re-running the same five-step hotfix dance every month. Should I gist it again?",
+      "assertions": [
+        "references/gist.md: Body routes recurring multi-step procedures to catalog skills via `sks-edit` 'references/skill.md'",
+        "references/gist.md: Body defines a recurrence threshold of three or more sessions"
+      ]
+    }
+  ],
+  "skill_name": "sks-doc"
+}

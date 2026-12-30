@@ -134,15 +134,28 @@ def users_of(catalog, name):
     return sorted(other for other, s in catalog.items() if name in s["depends_on"])
 
 
+def layer_of(catalog, name, path=()):
+    """Return 0 for a skill that loads nothing, else one above its highest load."""
+    if name in path:
+        return 0
+    deps = [d for d in catalog[name]["depends_on"] if d in catalog]
+    return max((layer_of(catalog, d, (*path, name)) + 1 for d in deps), default=0)
+
+
 def roles_table(catalog):
     def cell(names):
         return ", ".join(f"`{n}`" for n in names) or "none"
 
-    rows = ["| Skill | Role | Depends on | Used by |", "| --- | --- | --- | --- |"]
-    for name, s in sorted(catalog.items()):
+    rows = [
+        "| Layer | Skill | Role | Depends on | Used by |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    layers = {name: layer_of(catalog, name) for name in catalog}
+    for name, s in sorted(catalog.items(), key=lambda item: (layers[item[0]], item[0])):
         users = "every skill" if name in BASELINE else cell(users_of(catalog, name))
         rows.append(
-            f"| `{name}` | {s['role']} | {cell(sorted(s['depends_on']))} | {users} |"
+            f"| {layers[name]} | `{name}` | {s['role']} "
+            f"| {cell(sorted(s['depends_on']))} | {users} |"
         )
     return "\n".join(rows)
 

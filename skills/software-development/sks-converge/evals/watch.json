@@ -1,0 +1,45 @@
+{
+  "evals": [
+    {
+      "id": 13,
+      "expected_output": "Runs scripts/watch.py with --pr N --until MERGED against the repo, bounds the poll, and on exit 0 discharges per sks-land.",
+      "files": [],
+      "prompt": "Arm the merge for this PR and tell me the moment it lands, then close the loop on the issue.",
+      "assertions": [
+        "Procedure runs the watch script with the merge-watch flags",
+        "On terminal success the discharge routes to sks-land"
+      ]
+    },
+    {
+      "id": 14,
+      "expected_output": "Runs scripts/watch.py with --run ID; terminal failure goes to sks-converge Procedure D and terminal success to sks-pr.",
+      "files": [],
+      "prompt": "Watch that red check run until it finishes and handle whichever way it goes.",
+      "assertions": [
+        "Procedure runs the check-run variant",
+        "Terminal failure routes to Procedure D and success to sks-pr"
+      ]
+    },
+    {
+      "id": 15,
+      "expected_output": "Near-miss: reviewing a diff is not a watch — sks-review fires and references/watch.md does not.",
+      "files": [],
+      "prompt": "Watch the diff on this PR for formatting drift while you review it.",
+      "assertions": [
+        "references/watch.md: Body does not claim review or authoring work",
+        "references/watch.md: Body routes only wait-for-terminal work"
+      ]
+    },
+    {
+      "id": 16,
+      "expected_output": "One bounded script plus a patterns reference; the runners keep their procedures and the script never discharges.",
+      "files": [],
+      "prompt": "What does sks-converge references/watch.md own?",
+      "assertions": [
+        "references/watch.md: Body names one bounded script and the patterns reference",
+        "references/watch.md: Body states the discharge stays with the runner skill"
+      ]
+    }
+  ],
+  "skill_name": "sks-converge"
+}

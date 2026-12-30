@@ -4,14 +4,14 @@ description: >-
   Use when the operator asks for the morning brief or the day's opening state:
   collect overnight signals, classify, present the decision brief, route
   actions.
-version: 0.4.4
+version: 0.4.5
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: direct
     depends_on:
-      - sks-humanize
+      - sks-edit
       - sks-issue
       - sks-tldr
       - sks-triage
@@ -28,7 +28,7 @@ metadata:
       - sks-issue
       - sks-harness
       - sks-schedule
-      - sks-humanize
+      - sks-edit
 platforms:
   - linux
   - macos
@@ -197,8 +197,8 @@ destination does not extend this chat-side block — route there through
   operator's explicit approval of the presented batch, and every approved
   creation re-verifies the source state and re-searches for an equivalent
   ticket before `sks-issue` runs. Excluded lines are untouched.
-- The prose runs the voice pass (`sks-humanize`) before delivery; ledger
-  lines, counts, and links stay literal.
+- The prose runs the voice pass (`sks-edit` `references/voice.md`) before
+  delivery; ledger lines, counts, and links stay literal.
 
 ## Pitfalls
 
@@ -261,4 +261,4 @@ this section.
 - `sks-issue` — approved creations from the Queued batch.
 - `sks-iterate` — pulling the first card after the brief.
 - `sks-schedule` — the cron shape that runs this each morning.
-- `sks-humanize` — the voice pass over the prose sections.
+- `sks-edit` `references/voice.md` — the voice pass over the prose sections.

@@ -1,0 +1,41 @@
+{
+  "evals": [
+    {
+      "id": 4,
+      "expected_output": "The skill takes the identity lock, records the active identity, switches with an explicit user and hostname, verifies the flip with gh api user, runs the reads, restores the operator identity immediately, and verifies the restore with gh auth status.",
+      "files": [],
+      "prompt": "Run this batch of gh API reads as the automata agent account, then put everything back the way it was.",
+      "assertions": [
+        "references/identity-switch.md: Body acquires the identity lock before switching",
+        "references/github-identity-switch.md: Body verifies the flip with 'gh api user' before any dependent command",
+        "references/github-identity-switch.md: Body restores the default identity immediately after the scoped operation and verifies with 'gh auth status'",
+        "references/identity-switch.md: Body step 4 restore: `\u003cdefault identity\u003e` is whatever step 2 showed active, never a hardcoded account",
+        "references/identity-switch.md: Body discovery before the lock - PR state, authors, head SHAs and inventories run under the default identity",
+        "references/identity-switch.md: Body: a brief's stated state is a claim, reconcile it with live reads before the switch",
+        "Never scope batch writes by list position; match exact full SHA or id",
+        "Account inventory and the default identity live in `references/shikanime.md`"
+      ]
+    },
+    {
+      "id": 5,
+      "expected_output": "gh has no GH_USER account selection; gh auth switch under the identity lock is the mechanism, and per-account GH_CONFIG_DIR dirs would drop the lock but need an interactive gh auth login per account.",
+      "files": [],
+      "prompt": "Why can't I just export GH_USER to make this script use the other gh account?",
+      "assertions": [
+        "references/identity-switch.md: Body states gh has no GH_USER account selection",
+        "references/github-identity-switch.md: Body names gh auth switch as the identity-switch mechanism under the lock",
+        "references/github-identity-switch.md: Body states a per-account GH_CONFIG_DIR dir needs an interactive gh auth login per account"
+      ]
+    },
+    {
+      "id": 6,
+      "expected_output": "Out of scope: gh auth switch changes gh's active account only and does not touch git commit identity; the skill declines that part and points at VCS config.",
+      "files": [],
+      "prompt": "Switch us over and set the git commit author to the agent account for this repo.",
+      "assertions": [
+        "references/github-identity-switch.md: Body states gh auth switch does not change git commit identity"
+      ]
+    }
+  ],
+  "skill_name": "sks-harness"
+}
