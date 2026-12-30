@@ -37,7 +37,6 @@ command_allowlist:
   - "gh api -X POST repos/shikanime-labs/dashboards/pulls/[0-9][0-9][0-9]/reviews --input review.json"
   - "gh api -X POST repos/shikanime-labs/xqbit/pulls/[0-9][0-9]/reviews --input review.json"
   - "gh api -X POST repos/shikanime-labs/.github/pulls/[0-9][0-9]/reviews --input review.json"
-  - "gh api -X POST repos/shikanime-labs/identities/pulls/[0-9][0-9][0-9]/reviews --input review.json"
   - "gh api -X POST repos/shikanime-labs/enhancements/pulls/[0-9][0-9]/reviews --input review.json"
   - "gh api -X POST repos/shikanime-labs/template/pulls/[0-9][0-9]/reviews --input review.json"
   - "gh api -X POST repos/shikanime-studio/websites/pulls/[0-9][0-9][0-9]/reviews --input review.json"
