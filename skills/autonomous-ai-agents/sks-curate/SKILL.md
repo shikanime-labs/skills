@@ -1,13 +1,15 @@
 ---
 name: sks-curate
 description: >-
-  Use when updating, improving or compressing a skill or profile, evolving the agent from experience, or running the whole-catalog pass: refresh evals, ship one PR, resync Hermes agents.
-version: 0.8.3
+  Use when improving, compressing or resyncing skills and profiles, evolving the
+  agent from experience, or turning a source (URL, book, code directory, notes)
+  into a skill: evals, one PR, resync.
+version: 0.9.0
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
-    role: both
+    role: direct
     depends_on:
       - sks-delegate
       - sks-dev
@@ -60,6 +62,9 @@ job is to make that procedure sharper and cheaper to load.
 
 ## When to Use
 
+- "Learn this", or turn a URL, a code directory, a book, a spec or notes
+  into a skill: read `references/learn.md` and follow it instead of the
+  procedure below.
 - "Update / improve / resync the catalog", "all skills", or a fresh host
   whose agent has no profiles yet: read `references/whole-catalog.md` and run
   that pass. It audits and curates every skill, ships one PR (`sks-dev`,
@@ -77,7 +82,7 @@ job is to make that procedure sharper and cheaper to load.
 - "Curate the catalog before shipping the next batch of skills."
 - A review found the skill wordy, redundant, or drifting from the procedure.
 
-Don't use for authoring a brand-new skill (`sks-edit`
+Don't use for authoring a brand-new skill from your own work (`sks-edit`
 `references/skill.md`); curation starts from an existing `SKILL.md`.
 
 ## How a skill earns its keep
@@ -383,8 +388,8 @@ probing whether a skill or rule is followed.
 
 ## Repo-specific curation notes
 
-- Shikanime-org specifics (mirror-catalog recovery): read `references/shikanime.md`
-  when operating in shikanime repos.
+- Shikanime-org specifics (mirror-catalog recovery): read
+  `references/shikanime.md` when operating in shikanime repos.
 
 ## See also
 

@@ -56,6 +56,7 @@ endpoint. Record the pair as unreadable, never as zero alerts.
   use the slash path.
 - Dependabot alerts pause on repos inactive for a year, which turns the
   per-repo endpoint 404: record the repo as paused, never as zero alerts.
-- Fastlane merge mechanics and receipt comment are `sks-fastlane`'s.
+- Fastlane merge mechanics and receipt comment live in
+  `sks-land` `references/fastlane.md`.
 - Findings already proven or tracked by the perimeter redteam surface of
   `sks-audit` are cross-referenced, not re-filed.

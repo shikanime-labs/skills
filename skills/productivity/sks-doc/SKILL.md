@@ -1,10 +1,10 @@
 ---
 name: sks-doc
 description: >-
-  Use when documenting a project's technical knowledge in its in-repo docs/ and
-  GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and
-  syncing both after a behavior-changing PR.
-version: 0.6.4
+  Use when documenting a project in its in-repo docs/ and GitHub wiki, syncing
+  both after a behavior-changing PR, or publishing a verified command or script
+  as a reusable gist.
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -43,6 +43,8 @@ Two zones:
 
 ## When to Use
 
+- A verified command, script, config or output would be retyped or re-derived
+  later: read `references/gist.md`, publish it as a gist and link it.
 - "Write or update the canonical `docs/` page for <repo>."
 - "Set up / enable the wiki for <repo>."
 - "Add a page to <repo>'s wiki."

@@ -2,7 +2,7 @@
 name: sks-comment
 description: >-
   Use when reading, writing, updating, hiding or moderating comments on issues, PRs, or discussions, or locking a conversation: extraction, the directed-value bar, look-back, Hide classifiers.
-version: 0.4.1
+version: 0.4.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -20,7 +20,6 @@ metadata:
     related_skills:
       - sks-issue
       - sks-converge
-      - sks-discussion
       - sks-harness
       - sks-edit
       - sks-review
@@ -44,8 +43,8 @@ Boundary map:
 - Prose mechanics (no-wrap, `@` escaping, body-file transport): `sks-edit`
   `references/github-text.md`; sentence content (STE): `sks-edit`
   `references/text.md`.
-- Bodies are owned by their surface skills: `sks-issue`, `sks-pr`,
-  `sks-discussion` — this skill covers comments, never a body.
+- Bodies are owned by their surface skills: `sks-issue` (issues and
+  discussions) and `sks-pr` — this skill covers comments, never a body.
 - Review output (severity labels, inline anchors, one review per head):
   `sks-review`. Thread resolution: `sks-converge`.
 
@@ -75,10 +74,9 @@ and mutations — load only the one in play:
 | PR review-thread comments and review summaries | `references/pr-review-comments.md` |
 | Discussion replies | `references/discussion-comments.md` |
 
-A PR is backed by two stores and a discussion body is `sks-discussion`'s
-— "all comments on a thread" means every enabled store, merged.
-Bots stay in extraction, never moderation (the bot test is in each store
-reference).
+A PR is backed by two stores and a discussion body is `sks-issue`'s — "all
+comments on a thread" means every enabled store, merged. Bots stay in
+extraction, never moderation (the bot test is in each store reference).
 
 ## Directed-value bar
 
@@ -197,7 +195,7 @@ references.
   `references/text.md` — sentence content under STE.
 - `sks-review` — review verdicts and inline anchors on the diff.
 - `sks-converge` — resolving review threads after comments land.
-- `sks-issue`, `sks-discussion`, `sks-pr` — the surface bodies.
+- `sks-issue`, `sks-pr` — the surface bodies.
 
 ## Execution ledger
 

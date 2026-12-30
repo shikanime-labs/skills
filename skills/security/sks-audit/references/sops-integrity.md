@@ -2,8 +2,8 @@
 
 Read-only surface for manifests#3450: plaintext secret-shaped values at
 rest inside Sops-managed files. Detection only. Remediation, regex
-widening and re-encryption are `sks-fastlane` territory and never happen
-on this surface.
+widening and re-encryption are `sks-land` `references/fastlane.md` territory and
+never happen on this surface.
 
 ## Enumerate
 
@@ -67,6 +67,6 @@ re-filed.
 
 ## See also
 
-- `sks-sweep` `references/sops-integrity.md` owns the sweep run shape:
+- `sks-schedule` `references/sops-integrity.md` owns the sweep run shape:
   the clone unit, the verdict line and the cron delivery.
-- `sks-fastlane` owns the fix once a finding is filed.
+- `sks-land` `references/fastlane.md` owns the fix once a finding is filed.

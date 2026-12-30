@@ -4,7 +4,7 @@ description: >-
   Use when auditing fleet or org health: security alerts, redteam, CI failures,
   alerting, Flux readiness, k8s events, SDLC efficiency, source-code audits —
   dedup, file findings, fastlane fixes.
-version: 1.16.4
+version: 1.16.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -13,9 +13,9 @@ metadata:
     depends_on:
       - sks-adversarial
       - sks-edit
-      - sks-fastlane
       - sks-issue
-      - sks-sweep
+      - sks-land
+      - sks-schedule
       - sks-task
       - sks-triage
   hermes:
@@ -30,12 +30,11 @@ metadata:
     related_skills:
       - sks-adversarial
       - sks-edit
-      - sks-fastlane
+      - sks-land
       - sks-harness
       - sks-issue
       - sks-maintenance
       - sks-schedule
-      - sks-sweep
       - sks-task
       - sks-triage
 platforms:
@@ -66,7 +65,7 @@ state dir, never into the catalogued ledger.
 
 Don't use for: fixing the finding beyond the fastlane scope (`sks-dev`),
 root-causing one defect (`sks-investigate`), or the recipe of the sweep
-itself (`sks-sweep`).
+itself (`sks-schedule` `references/sweep.md`).
 
 ## Procedure
 
@@ -106,8 +105,8 @@ itself (`sks-sweep`).
    re-checked and filed on a later run if still live.
 
 6. **Fastlane small fixes** in the surface's eligible scope through the
-   `sks-fastlane` gate, which applies in full. Ineligible or checks
-   pending leaves the PR open, never waits.
+   `sks-land` `references/fastlane.md` gate, which applies in full. Ineligible
+   or checks pending leaves the PR open, never waits.
 
 7. **Note resolutions.** Findings resolved since the last sweep are
    listed and marked resolved in the ledger; the audit closes nothing
@@ -163,7 +162,7 @@ deep-dive references:
   `references/monitoring-reads.md`.
 - Sweep-script and `gh` CLI traps (silent zero-sweeps, JSON shapes, cron
   approval blocks, secret scrubbing) and stale-branch remediation
-  mechanics: `sks-sweep` `references/sweep-scripting.md`.
+  mechanics: `sks-schedule` `references/sweep-scripting.md`.
 - KubeVirt/CDI virtualization surface (VMI Ready, virt-handler
   desired vs ready, CDI conditions, stuck DataVolumes; node-caused
   pod wedges cross-referenced, never filed): `references/kubevirt-cdi.md`.
@@ -196,7 +195,8 @@ findings, confirmed resolutions, and carry-over.
 - `sks-issue` — issue body shape for filed findings.
 - `sks-edit` `references/toolchain.md` — the staged fixture procedure the topic
   files' evals follow.
-- `sks-fastlane` — the full eligibility gate referenced by step 6.
+- `sks-land` `references/fastlane.md` — the full eligibility gate referenced by
+  step 6.
 - `sks-adversarial` — disposable sandbox for uncertain reads (step 1).
 - `sks-maintenance` (`references/renovate.md`) — owns renovate PR checks;
   the CI surface drops them.

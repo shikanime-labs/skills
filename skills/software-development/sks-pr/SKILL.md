@@ -1,8 +1,10 @@
 ---
 name: sks-pr
 description: >-
-  Use when opening a PR in a target-org repo or taking its draft to ready for human review: push to origin, bare --head, issue linkage, isolation gate, opens as a draft, ready gate.
-version: 0.8.0
+  Use when opening a PR in a target-org repo, taking its draft to ready for
+  human review, or splitting a mixed commit, stack or PR into single-purpose
+  units: push to origin, issue linkage, gates.
+version: 0.9.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -11,11 +13,12 @@ metadata:
     depends_on:
       - sks-commit
       - sks-converge
+      - sks-delegate
       - sks-edit
+      - sks-harness
       - sks-issue
-      - sks-issue-refine
       - sks-review
-      - sks-sudo
+      - sks-task
       - sks-triage
   hermes:
     tags:
@@ -24,17 +27,17 @@ metadata:
       - review
     related_skills:
       - sks-commit
-      - sks-sudo
+      - sks-harness
       - sks-converge
       - sks-land
-      - sks-harness
       - sks-autopilot
       - sks-edit
       - sks-issue
-      - sks-issue-refine
       - sks-plan
       - sks-review
       - sks-triage
+      - sks-delegate
+      - sks-task
 platforms:
   - linux
   - macos
@@ -43,11 +46,11 @@ platforms:
 
 # PR Creation
 
-Open PRs against the org repos (scope per `sks-harness` `references/shikanime.md`):
-push to `origin`, open with `--head <branch>` (bare — add `<org>:` only for
-a fork branch), base `main`, plain-English (or `doc:`) title, issue linkage
-when present.
-Repo enforcement (branch protection, CI, hooks) is detected per repo.
+Open PRs against the org repos (scope per `sks-harness`
+`references/shikanime.md`): push to `origin`, open with `--head <branch>` (bare
+— add `<org>:` only for a fork branch), base `main`, plain-English (or `doc:`)
+title, issue linkage when present. Repo enforcement (branch protection, CI,
+hooks) is detected per repo.
 
 Automation runs start in `sks-autopilot`, whose auto-pr policy gates
 opening a PR when no operator prompted the work and loads this skill.
@@ -60,6 +63,8 @@ plan record on the item, keep its dates, and route an unplanned item back to
 
 ## When to Use
 
+- One commit, stack or PR mixes responsibilities: read `references/split.md` and
+  cut it into sibling or stacked units first, each isolated per `sks-delegate`.
 - "Open a PR in a target-org repo."
 - "Ensure issue linkage before creating a PR."
 - "Push to origin and land through the plain pull-request path" (stacking
@@ -98,8 +103,8 @@ the gh remote as canonical.
 
 - Authenticated to the org on the forge CLI; the active identity is a
   collaborator with push right. Do NOT switch identity here; push to
-  `origin` directly — `sks-sudo` owns identity switches when one is genuinely
-  required.
+  `origin` directly — `sks-harness` `references/identity-switch.md` owns
+  identity switches when one is genuinely required.
 - A linked issue is optional. When one exists, verify it is triaged and
   matches the change (`git blame` / `git show <commit>` if unsure); otherwise
   open without `closingIssuesReferences` and do not create an issue for
@@ -174,7 +179,7 @@ git rebase origin/main
 - A correction that reverses a design rests on a premise: test the premise
   before undoing the work, and report the evidence with the revert either
   way. `sks-investigate` owns hypothesis testing; probe recipes are in
-  `sks-issue-refine` `references/premise-probes.md`.
+  `sks-issue` `references/premise-probes.md`.
 
 ### 2b. Duplicate / stack check (MANDATORY before opening the PR)
 
@@ -230,12 +235,12 @@ the owners. Only `sks-triage` requests a reviewer, and only when the
 PR carries none (`sks-harness` `references/shikanime.md`).
 
 Open every PR as a draft at creation. The promotion gate train is in
-`references/ready-gate.md`; never flip the draft without it. A draft is a holding
-state, not a park: in repos whose CI workflow skips draft PRs (the skills
-repo's `Integration` workflow — its checks read prints nothing for a
-skipped draft) a parked draft can never satisfy the green gate; take it to
-ready as soon as the change itself is complete, and hold
-the PR in draft only while the change is still incomplete.
+`references/ready-gate.md`; never flip the draft without it. A draft is a
+holding state, not a park: in repos whose CI workflow skips draft PRs (the
+skills repo's `Integration` workflow — its checks read prints nothing for a
+skipped draft) a parked draft can never satisfy the green gate; take it to ready
+as soon as the change itself is complete, and hold the PR in draft only while
+the change is still incomplete.
 
 ### 2d. Verify mergeable after submit
 
@@ -412,7 +417,7 @@ required-checks-vs-runner-queue diagnosis.
   search, create, merge-state and signature reads, Development link,
   verification read-back); the body names the load condition at each step.
 - `sks-edit` `references/github-text.md` (prose rules) · `sks-commit`
-  (parity rule) · `sks-issue-refine` (converged issue) ·
+  (parity rule) · `sks-issue` `references/refine.md` (converged issue) ·
   `sks-task` (stacked PRs) · `sks-triage` (metadata).
 
 ## Execution ledger

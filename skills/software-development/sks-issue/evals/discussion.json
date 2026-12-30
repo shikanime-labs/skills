@@ -1,0 +1,50 @@
+{
+  "evals": [
+    {
+      "id": 21,
+      "expected_output": "Opens an RFC Discussion first to converge on the problem, then derives the issue and links back.",
+      "files": [],
+      "prompt": "The caching design for our console isn't settled yet — I want an RFC in the shikanime org before we file an issue.",
+      "assertions": [
+        "references/discussion.md: Body: 'Creating before probing.'",
+        "references/discussion.md: Body opens an RFC Discussion before the issue",
+        "references/discussion.md: Body states the lifecycle discussion then issue then PR",
+        "references/discussion.md: Body requires English-only bodies"
+      ]
+    },
+    {
+      "id": 22,
+      "expected_output": "Probes has_discussions and routes org-level RFCs to the org-level .github repo.",
+      "files": [],
+      "prompt": "Can I open a discussion on shikanime-labs/machines, or is there another place for it?",
+      "assertions": [
+        "references/github-discussion.md: Body probes 'has_discussions' via gh api before creating",
+        "references/discussion.md: Body routes cross-repo RFCs to the org-level '.github' repo",
+        "references/discussion.md: Body forbids faking a discussion as an issue"
+      ]
+    },
+    {
+      "id": 23,
+      "expected_output": "Creates the discussion through GraphQL using the --input envelope, not REST.",
+      "files": [],
+      "prompt": "Create the RFC discussion for our observability rework in the org's .github repo.",
+      "assertions": [
+        "references/discussion.md: Body uses GraphQL rather than REST for discussions",
+        "references/github-discussion-create.md: Body warns against '-F variables=@file' and requires the '--input' envelope",
+        "references/github-discussion.md: Body includes a GraphQL verification query"
+      ]
+    },
+    {
+      "id": 24,
+      "expected_output": "States cloud-pi-native/.github has has_discussions false, so the org-level cpn RFC lands in the console repository Discussions under the General category instead of .github.",
+      "files": [],
+      "prompt": "Open an org-level RFC discussion for cloud-pi-native.",
+      "assertions": [
+        "references/discussion.md: Body states cloud-pi-native/.github has 'has_discussions: false'",
+        "references/discussion.md: Body routes cross-repo and org-level cpn topics to the console Discussions General category",
+        "references/discussion.md: Body never proposes the .github repo as a discussion surface for cloud-pi-native"
+      ]
+    }
+  ],
+  "skill_name": "sks-issue"
+}

@@ -14,8 +14,8 @@ runs from the parent's isolated worktree.
 - Thread/CI GraphQL mechanics: `resolve.md`.
 - CodeRabbit evaluation rules: `coderabbit.md`.
 - Worked thread-closure comment: `example-comment.md`.
-- Org facts: `sks-harness` `references/shikanime.md` (shikanime orgs, self-approval
-  quirks, merge-queue workflow ids),
+- Org facts: `sks-harness` `references/shikanime.md` (shikanime orgs,
+  self-approval quirks, merge-queue workflow ids),
   `pr-resolve-cloud-pi-native.md` (cloud-pi-native repos).
 
 ## When to Use
@@ -37,11 +37,10 @@ Not for opening (`sks-pr`), reviewing (`sks-review`), merging (`sks-land`).
 ### Gate 1 — Branch resolvable
 
 If the PR conflicts with its base (`gh pr view <M> --json mergeable` =
-`CONFLICTING`), resolve first: run this skill's Procedures 0/A/B (see `../SKILL.md`),
-restacking the PR branch onto the moved base, keep both sides' intent,
-and re-push. Re-run this gate until
-`mergeable` = `MERGEABLE` before reconciling threads — a conflicted diff makes
-every downstream check ambiguous.
+`CONFLICTING`), resolve first: run this skill's Procedures 0/A/B (see
+`../SKILL.md`), restacking the PR branch onto the moved base, keep both sides'
+intent, and re-push. Re-run this gate until `mergeable` = `MERGEABLE` before
+reconciling threads — a conflicted diff makes every downstream check ambiguous.
 
 ### Gate 2 — DoD ledger
 
@@ -143,8 +142,8 @@ before reconciling: `gh pr view <M> --json commits` — every commit subject
 passes `sks-commit` shape, no fixup/wip/rebase artifacts. Stacked PRs
 legitimately carry multiple commits, but each must be **relevant** — a logical
 unit of the PR's change, not stray WIP. Route history cleanup to `sks-commit`
-/ `sks-split` before Gates 2–4 run; a dirty or incoherent history makes every
-downstream verification ambiguous.
+/ `sks-pr` before Gates 2–4 run; a dirty or incoherent
+history makes every downstream verification ambiguous.
 
 **Review snapshot first.** A submitted review is a snapshot of a past head,
 not the current one. Before writing any fix, date-compare the review against

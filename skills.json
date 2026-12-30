@@ -41,12 +41,12 @@
     },
     {
       "name": "sks-harness",
-      "description": "Use when working in a target org's repos or operating the agent harness (Hermes, Mistral Vibe, dsh, or Claude Code): the ecosystem map, environment facts, and harness references.",
+      "description": "Use when working in a target org's repos, operating the agent harness (Hermes, Mistral Vibe, dsh, Claude Code), or running gh as another account: ecosystem map, environment facts, identity switch.",
       "path": "skills/productivity/sks-harness"
     },
     {
       "name": "sks-converge",
-      "description": "Use when a branch needs restacking onto moved origin/main, hits merge conflicts or has diverged, or a PR's review threads, DoD ledger, and red required checks need reconciling before landing.",
+      "description": "Use when a branch needs restacking, conflicts or has diverged, a PR's review threads or red checks need reconciling before landing, or a PR, check run or issue must be watched to its end state.",
       "path": "skills/software-development/sks-converge"
     },
     {
@@ -56,7 +56,7 @@
     },
     {
       "name": "sks-curate",
-      "description": "Use when updating, improving or compressing a skill or profile, evolving the agent from experience, or running the whole-catalog pass: refresh evals, ship one PR, resync Hermes agents.",
+      "description": "Use when improving, compressing or resyncing skills and profiles, evolving the agent from experience, or turning a source (URL, book, code directory, notes) into a skill: evals, one PR, resync.",
       "path": "skills/autonomous-ai-agents/sks-curate"
     },
     {
@@ -75,39 +75,14 @@
       "path": "skills/software-development/sks-dev"
     },
     {
-      "name": "sks-discussion",
-      "description": "Use when opening an RFC Discussion in the target org as the pre-issue stage: converge on the problem, then derive the issue.",
-      "path": "skills/software-development/sks-discussion"
-    },
-    {
       "name": "sks-edit",
-      "description": "Use when a write-phase change needs authoring conventions: match edited files to a topic in the index and load its reference (TypeScript, Nix, secrets, manifests, prose, GitHub text, skills).",
+      "description": "Use when writing code, manifests, secrets, docs, GitHub text or skills, or humanizing prose that reads as AI output: match the edited file to a topic and load its reference.",
       "path": "skills/software-development/sks-edit"
-    },
-    {
-      "name": "sks-fastlane",
-      "description": "Use when the user designates a change as trivial and asks for an expedited merge: run the eligibility gate — risk label first — then merge once CI is green.",
-      "path": "skills/software-development/sks-fastlane"
-    },
-    {
-      "name": "sks-humanize",
-      "description": "Use when prose reads as AI output — strip the tells and restore a human voice.",
-      "path": "skills/software-development/sks-humanize"
     },
     {
       "name": "sks-gc",
       "description": "Use when reclaiming resources leaked by agent workflows: dangling git branches, skill-created worktrees, leftover working-copy dirs, stale merged branches, and branch-cleanup cron on automata.",
       "path": "skills/autonomous-ai-agents/sks-gc"
-    },
-    {
-      "name": "sks-gist",
-      "description": "Use when a verified command, script, config, or output would be retyped or re-derived later — publish it as a gist for DRY reuse and link it from the artifact that motivated it.",
-      "path": "skills/productivity/sks-gist"
-    },
-    {
-      "name": "sks-hypothesis",
-      "description": "Use when a goal rests on an unproven belief before any planning: state the hypothesis, run the experiment, record the verdict, and hand only confirmed outcomes to sks-plan.",
-      "path": "skills/software-development/sks-hypothesis"
     },
     {
       "name": "sks-investigate",
@@ -116,18 +91,8 @@
     },
     {
       "name": "sks-issue",
-      "description": "Use when opening an issue in an org repo: body is the problem statement, acceptance criteria as a command-decidable tasklist; owns the create → triage order.",
+      "description": "Use when opening an RFC discussion or an issue in an org repo, or refining an issue to convergence: problem statement, command-decidable acceptance tasklist, create then triage.",
       "path": "skills/software-development/sks-issue"
-    },
-    {
-      "name": "sks-issue-refine",
-      "description": "Use when iterating a problem to convergence inside its GitHub issue via research and comments before deriving the PR.",
-      "path": "skills/software-development/sks-issue-refine"
-    },
-    {
-      "name": "sks-learn",
-      "description": "Use when the user asks to learn, absorb, or turn a source — a doc URL, a code directory, a book, a spec, pasted notes — into a reusable skill: one tight body or a knowledge-base layout.",
-      "path": "skills/software-development/sks-learn"
     },
     {
       "name": "sks-iterate",
@@ -136,7 +101,7 @@
     },
     {
       "name": "sks-land",
-      "description": "Use when landing a target-org PR after reconciliation by sks-converge and review approval gates pass; closes the linked issue deliberately.",
+      "description": "Use when landing a target-org PR after sks-converge and review approval, or fastlaning one the user calls trivial: run the gates, merge, close the linked issue deliberately.",
       "path": "skills/devops/sks-land"
     },
     {
@@ -151,12 +116,12 @@
     },
     {
       "name": "sks-plan",
-      "description": "Use when planning a milestone from a goal or a single unit: converge direction, decompose into dependency-ordered units, fill the milestone with triaged, boarded issues ready for sks-iterate.",
+      "description": "Use when planning a milestone or a single unit from a goal, or testing the unproven belief a goal rests on: converge, decompose into ordered units, fill the milestone with boarded issues.",
       "path": "skills/productivity/sks-plan"
     },
     {
       "name": "sks-pr",
-      "description": "Use when opening a PR in a target-org repo or taking its draft to ready for human review: push to origin, bare --head, issue linkage, isolation gate, opens as a draft, ready gate.",
+      "description": "Use when opening a PR in a target-org repo, taking its draft to ready for human review, or splitting a mixed commit, stack or PR into single-purpose units: push to origin, issue linkage, gates.",
       "path": "skills/software-development/sks-pr"
     },
     {
@@ -176,28 +141,13 @@
     },
     {
       "name": "sks-schedule",
-      "description": "Use when creating, editing, or auditing scheduled agent jobs — cron for the agent, Hermes cron: job naming, prompt shape, producer contract, toolsets, continuity, idempotency keys, one-shot cleanup.",
+      "description": "Use when creating, editing or auditing scheduled agent jobs, or running or authoring a sweep: job naming, producer contract, idempotency keys, silent when green, two-pass applies.",
       "path": "skills/devops/sks-schedule"
-    },
-    {
-      "name": "sks-sweep",
-      "description": "Use when running or authoring a sweep — cron fleet audits, repo hygiene, notification scans: the silent-when-green contract, two-pass applies, and the traps that silently zero a sweep.",
-      "path": "skills/devops/sks-sweep"
     },
     {
       "name": "sks-review",
       "description": "Use when reviewing code, a diff, a PR, or an issue — including unattended org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or catalog-skill topic.",
       "path": "skills/software-development/sks-review"
-    },
-    {
-      "name": "sks-split",
-      "description": "Use when one commit or in-flight stack has grown multiple responsibilities and must be split into parallel sibling units or a parent/child stack, per unit pair by dependency.",
-      "path": "skills/software-development/sks-split"
-    },
-    {
-      "name": "sks-sudo",
-      "description": "Use when a gh operation must run under a different org identity: lock, switch to the agent account, confirm the flip, restore the operator.",
-      "path": "skills/autonomous-ai-agents/sks-sudo"
     },
     {
       "name": "sks-swarm",
@@ -221,13 +171,8 @@
     },
     {
       "name": "sks-doc",
-      "description": "Use when documenting a project's technical knowledge in its in-repo docs/ and GitHub wiki: writing canonical docs/, enabling and indexing the wiki, and syncing both after a behavior-changing PR.",
+      "description": "Use when documenting a project in its in-repo docs/ and GitHub wiki, syncing both after a behavior-changing PR, or publishing a verified command or script as a reusable gist.",
       "path": "skills/productivity/sks-doc"
-    },
-    {
-      "name": "sks-watch",
-      "description": "Use when a PR, check run, or issue must be watched to a terminal state before the next act: one bounded script per watch, one line per state change, distinct exits for success, failure, and timeout.",
-      "path": "skills/devops/sks-watch"
     }
   ]
 }

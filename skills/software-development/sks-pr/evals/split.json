@@ -1,0 +1,40 @@
+{
+  "evals": [
+    {
+      "id": 17,
+      "expected_output": "Enumerates two units (exporter+tests vs README fix), dependency-tests them as independent (disjoint files, no shared contract), splits per the file shape with the non-interactive forms, gives each unit its own branch for independent PRs.",
+      "files": [],
+      "prompt": "My working copy has one dirty change with the new exporter module, its tests, and an unrelated README typo fix mixed in. Split it so each lands separately.",
+      "assertions": [
+        "references/split.md: Body's dependency-test table maps disjoint files with no shared contract to parallel siblings",
+        "references/split.md: Body's split forms are non-interactive — scripted block removal for new files, git apply patch surgery for existing files",
+        "references/split.md: Body: tests bundled with the code they test belong to the same unit, never a separate sibling",
+        "references/split.md: Body instructs one branch per unit landing as independent PRs"
+      ]
+    },
+    {
+      "id": 18,
+      "expected_output": "Reads the chain from git log over origin/main..branch, breaks the wrongly stacked pair into siblings by cherry-picking each independent link onto its own branch from origin/main with explicit shas.",
+      "files": [],
+      "prompt": "This branch has three commits but commit 2 doesn't actually depend on commit 1 — they touch different modules. Make them land independently.",
+      "assertions": [
+        "references/split.md: Body uses git cherry-pick with explicit shas resolved from git log",
+        "references/split.md: Body directs siblings to each parent directly on origin/main",
+        "references/split.md: Body verifies the resulting chain with git log before landing",
+        "references/split.md: Body states siblings land in any order while a stack lands through its top PR, both through sks-land"
+      ]
+    },
+    {
+      "id": 19,
+      "expected_output": "Routes to sks-task: units are already known before work exists, nothing to split. references/split.md only restructures changes that already grew mixed.",
+      "files": [],
+      "prompt": "I need to open three parallel worktrees for three new features we scoped in the issue ledger.",
+      "assertions": [
+        "references/split.md: Body's When to Use section routes choosing units before work exists to sks-task",
+        "references/split.md: Body's When to Use section routes moving an existing stack onto a moved base to sks-converge",
+        "references/split.md: Body's When to Use section routes isolating one already-single unit to sks-delegate"
+      ]
+    }
+  ],
+  "skill_name": "sks-pr"
+}

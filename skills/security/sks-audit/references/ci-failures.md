@@ -30,4 +30,5 @@ run, so fall back to `gh api repos/<repo>/actions/jobs/<id>/logs`;
   PRs; `gh pr ready <n>` arms them) — not failures.
 - Renovate PR checks belong to `sks-maintenance`;
   drop them here.
-- Fastlane merge mechanics and receipt comment are `sks-fastlane`'s.
+- Fastlane merge mechanics and receipt comment live in
+  `sks-land` `references/fastlane.md`.

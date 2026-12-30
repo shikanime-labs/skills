@@ -108,3 +108,64 @@ behaves a certain way, trace the change instead of guessing:
    (or `gh search prs --repo cloud-pi-native/console "<title fragment>"`).
 5. Follow the linked issue (`Issues liées: #XXXX` in the PR body) and verify
    it describes the change — see the mis-link caveat above.
+
+## Refining an issue
+
+Load when refining an issue in the cloud-pi-native/console repository — the
+generic loop in SKILL.md is unchanged; these are the org overrides.
+
+- Artifact language is **French only** — comments and convergence summaries.
+  Common org rules: `sks-harness` → `references/cloud-pi-native.md`.
+- Run every `gh` command against `--repo cloud-pi-native/console`.
+- `research` fan-out: one `delegate_task` child per independent fact — never
+  bundle several questions into a single `goal`. Isolate each child on a
+  `research/<name>` branch (via `sks-task`) when the repo is touched;
+  read-only, post only the conclusion as a comment, never edit product code.
+- Suggested fan-out shape (French):
+
+```python
+delegate_task(
+    tasks=[
+        {
+            "goal": "Rechercher <fait> : source autoritative pour <question>. "
+            "Read-only ; poster la conclusion en commentaire (pas de "
+            "trouvaille ni de liste de Références) ; n'éditer aucun code.",
+            "context": "Issue <N> dans cloud-pi-native/console ; "
+            "isole sur branche "
+            "research/<name> si dépôt touché.",
+            "toolsets": ["web", "terminal"],
+        },
+    ]
+)
+```
+
+- Routing: open with `sks-issue`, RFC surface `references/discussion.md` (before
+  the problem is statable), solver `sks-pr` (links back via `Refs:`), metadata
+  via `sks-triage` once converged.
+
+## Discussions
+
+Load when working in a cloud-pi-native org repo.
+
+### Org identity
+
+- Target repo: `cloud-pi-native/console` — **Issues disabled, Discussions
+  active** (the inverse of the shikanime layout); GraphQL examples use
+  `repository(owner: "cloud-pi-native", name: "console")`.
+- Artifact language: **français** — discussion bodies, sections, and comments
+  follow the French house structure (`## Contexte`, open-question sections,
+  `## PR liée` with a `#NNNN` link, not a raw URL).
+- Categories: `General` (défaut pour une ouverture), `Ideas`.
+- Links: full URL or `owner/repo#N` for cross-repo refs; bare `#N` links only
+  within console.
+- A discussion is an **ouverture** (contexte + questions ouvertes), never
+  « Décision attendue » / « Définition du fini » (issue scope); lifecycle
+  discussion → issue → issue comments → PR.
+
+### Org-level surface
+
+- `cloud-pi-native/.github` has `has_discussions: false` — unlike the
+  shikanime org, there is **no org-level RFC
+  surface** here. Cross-repo / org-level topics go to `console`
+  Discussions, `General` category; never propose `.github` as a
+  discussion surface in this org.

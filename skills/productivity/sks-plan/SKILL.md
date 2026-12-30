@@ -1,18 +1,18 @@
 ---
 name: sks-plan
 description: >-
-  Use when planning a milestone from a goal or a single unit: converge
-  direction, decompose into dependency-ordered units, fill the milestone with
-  triaged, boarded issues ready for sks-iterate.
-version: 0.6.3
+  Use when planning a milestone or a single unit from a goal, or testing the
+  unproven belief a goal rests on: converge, decompose into ordered units, fill
+  the milestone with boarded issues.
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
-      - sks-discussion
-      - sks-hypothesis
+      - sks-adversarial
+      - sks-comment
       - sks-issue
       - sks-milestone
       - sks-project
@@ -25,8 +25,6 @@ metadata:
       - planning
       - milestone
     related_skills:
-      - sks-discussion
-      - sks-hypothesis
       - sks-issue
       - sks-triage
       - sks-milestone
@@ -37,6 +35,8 @@ metadata:
       - sks-harness
       - sks-bulk
       - sks-task
+      - sks-adversarial
+      - sks-comment
 platforms:
   - linux
   - macos
@@ -61,9 +61,14 @@ dispatcher drives.
 
 ## When to Use
 
+- A goal rests on an unproven belief ("we should build X"): read
+  `references/hypothesis.md`, run its experiment, in the `sks-adversarial`
+  sandbox when it is destructive, record the verdict per `sks-comment`, and plan
+  only a confirmed one.
 - "Plan the <goal> milestone" / a goal too large for one unit — decompose
   and fill the milestone.
-- An RFC just converged (`sks-discussion`) and its direction needs units.
+- An RFC just converged (`sks-issue` `references/discussion.md`) and its
+  direction needs units.
 - A single unit that wants a plan — same plane, no decomposition or new
   milestone; converge → issue → board → `sks-dev`.
 - Not for minting the nixpkgs-release milestone plane across repos — that
@@ -80,17 +85,16 @@ new milestone; triage → converge → issue → board still apply.
    zero gaps. Planning on an untriaged backlog re-cuts units around stale
    metadata. Field rules stay in `sks-triage`; never restate them here.
 
-2. Converge the goal. Unconverged direction goes to `sks-discussion`
-   first; units cut before the direction settles are rework. Converged
-   means the RFC closed or the user stated the goal as fact. A goal that
-   rests on a belief about the outcome — that a change will pay off, that
-   users want it, that an approach is faster — is not converged until its
-   hypothesis is confirmed: route it to `sks-hypothesis` and decompose
-   only the confirmed verdict. A defect fix, a compliance demand or a
-   stated decision needs no hypothesis.
-   Convergence is a research step, not just an RFC check. For an
-   "add support for X" goal on a deployed component, run these probes
-   before cutting units — they often converge the goal on the spot and
+2. Converge the goal. Unconverged direction goes to `sks-issue`
+   `references/discussion.md` first; units cut before the direction settles are
+   rework. Converged means the RFC closed or the user stated the goal as fact. A
+   goal that rests on a belief about the outcome — that a change will pay off,
+   that users want it, that an approach is faster — is not converged until its
+   hypothesis is confirmed: route it to `references/hypothesis.md` and decompose
+   only the confirmed verdict. A defect fix, a compliance demand or a stated
+   decision needs no hypothesis. Convergence is a research step, not just an RFC
+   check. For an "add support for X" goal on a deployed component, run these
+   probes before cutting units — they often converge the goal on the spot and
    collapse the plan:
    - **Upstream may already ship it.** Search the upstream repo's issues
      (the query lives in `references/github.md`) — a feature issue
@@ -177,23 +181,22 @@ new milestone; triage → converge → issue → board still apply.
    plan only work whose justification is clear: each unit names the
    evidence that warrants it (the confirmed verdict, the defect's root
    cause, the decision). A unit whose justification cannot be stated is
-   not planned work; it is a hypothesis — open it with `sks-hypothesis`
-   or drop it. Run the table past an adversarial reviewer first: a
-   fresh session that did not write the plan, holding the goal and the
-   unit table and nothing of the conversation behind it, checks
-   completeness, dependency correctness, and whether every unit is
-   executable cold. Fix the critical findings before the table goes
-   out; the review and its fixes ride as a plan comment on the issue,
-   not in the message. Present the
+   not planned work; it is a hypothesis — open it with
+   `references/hypothesis.md` or drop it. Run the table past an adversarial
+   reviewer first: a fresh session that did not write the plan, holding the goal
+   and the unit table and nothing of the conversation behind it, checks
+   completeness, dependency correctness, and whether every unit is executable
+   cold. Fix the critical findings before the table goes out; the review and its
+   fixes ride as a plan comment on the issue, not in the message. Present the
    table — unit, depends on, fan-out group — and wait for approval before
-   writing anything: opening issues is a gated batch.
-   The director reads plans as a decision menu, not an analysis essay.
-   Emit, in this order and nothing before it: one line naming what the work
-   is after; if the direction is not yet converged, a two-option fork with
-   the recommendation and the single axis the choice trades on; the unit
-   table; then one go/no-go question. Analysis prose (audit evidence,
-   tradeoff discussion) belongs in the issue bodies the plan opens, not in
-   the plan message — leading with it gets "what are you after" back.
+   writing anything: opening issues is a gated batch. The director reads plans
+   as a decision menu, not an analysis essay. Emit, in this order and nothing
+   before it: one line naming what the work is after; if the direction is not
+   yet converged, a two-option fork with the recommendation and the single axis
+   the choice trades on; the unit table; then one go/no-go question. Analysis
+   prose (audit evidence, tradeoff discussion) belongs in the issue bodies the
+   plan opens, not in the plan message — leading with it gets "what are you
+   after" back.
 
 5. Fill the milestone. Org-wide planning skips archived and empty repos
    per `sks-harness`. Attach the milestone the user names when one
@@ -354,7 +357,8 @@ hand-off to `sks-iterate`.
   names it.
 - `docs/agent-workflow.md` — load when the unit depends on other skills or
   when the milestone spans more than one concern.
-- `sks-discussion` — convergence gate before decomposition.
+- `sks-issue` `references/discussion.md` — convergence gate before
+  decomposition.
 - `sks-issue` / `sks-triage` — the artifacts this plan emits.
 - `sks-milestone` — release readiness; owns due-date discipline and the
   nixpkgs-release plane.

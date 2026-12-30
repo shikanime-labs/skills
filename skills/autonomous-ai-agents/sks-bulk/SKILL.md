@@ -4,12 +4,12 @@ description: >-
   Use when applying one instruction to many targets — repos, issues, PRs, orgs,
   or any enumerable agentic batch: enumerate targets, drive the batch from a
   plan file, and verify every result.
-version: 0.3.3
+version: 0.3.4
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
-    role: both
+    role: direct
     depends_on:
       - sks-commit
       - sks-land
@@ -241,8 +241,8 @@ named with its reason.
 - `sks-delegate` — isolation worktree for the change itself.
 - `sks-commit` — commit envelope the batch commits must carry.
 - `sks-pr`, `sks-issue` — per-repo PR and issue sides.
-- `sks-gist` — host a shared helper script at a stable URL when the batch
-  spans repos or sessions.
+- `sks-doc` `references/gist.md` — host a shared helper script at a stable URL
+  when the batch spans repos or sessions.
 - `sks-tldr` — the N/M batch report block that closes the run.
 - Org specifics (orgs, checkout paths, commit envelope):
   `sks-harness` `references/shikanime.md`; ruleset gate: this skill's own

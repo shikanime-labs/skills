@@ -32,16 +32,15 @@ context**; nothing else:
   revert-and-re-add wastes a call per flip and leaves a noisy timeline;
   the read-back confirms, it never arbitrates. When re-deriving the tier
   from a closing PR, read its actual patch, not its title
-  (`references/evidence-grounding.md`). `sks-fastlane` consumes the label
-  as an eligibility input; its gate is its own.
-  The sweep's mandatory second pass is the **risk audit**: the scan only
-  checks label presence, so bulk-read `/issues?state=open`, filter
-  `labels[] | startswith("risk:")`, and flag items without exactly one
-  tier.
+  (`references/evidence-grounding.md`). `sks-land`
+  consumes the label as an eligibility input; its gate is its own. The sweep's
+  mandatory second pass is the **risk audit**: the scan only checks label
+  presence, so bulk-read `/issues?state=open`, filter
+  `labels[] | startswith("risk:")`, and flag items without exactly one tier.
 - **assignee** — if none: the org default assignee
-  (`sks-harness` `references/shikanime.md`) when present in the eligible list; else
-  `$(gh api user --jq .login)`. Always assign — the role is
-  participation, not machine-routability.
+  (`sks-harness` `references/shikanime.md`) when present in the eligible list;
+  else `$(gh api user --jq .login)`. Always assign — the role is participation,
+  not machine-routability.
 - **milestone** — never set here; milestone assignment is planning's
   decision and belongs to `sks-plan` (or the org release plane,
   `sks-milestone`). Leave it empty even when open milestones exist.

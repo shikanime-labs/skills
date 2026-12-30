@@ -199,3 +199,15 @@ def test_the_readme_shows_the_declared_roles(load_script):
     readme = (ROOT / "README.md").read_text()
     for name, entry in script.load_catalog(ROOT).items():
         assert f"| `{name}` | {entry['role']} |" in readme
+
+
+def test_the_roles_table_puts_each_skill_after_what_it_loads(audit, tmp_path):
+    skill(tmp_path, "sks-all", "direct", ["sks-base", "sks-mid"])
+    skill(tmp_path, "sks-base", "transient")
+    skill(tmp_path, "sks-mid", "both", ["sks-base"])
+    rows = audit(tmp_path, "--roles").out.splitlines()[2:]
+    assert [row.split(" | ")[:2] for row in rows] == [
+        ["| 0", "`sks-base`"],
+        ["| 1", "`sks-mid`"],
+        ["| 2", "`sks-all`"],
+    ]

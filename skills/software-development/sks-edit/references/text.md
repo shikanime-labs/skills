@@ -32,7 +32,7 @@ Sibling skills point at them as `sks-edit` references/<file>.md.
 
 Not for marketing copy, blog voice, or brand writing: STE deletes
 persuasion by design. Say so and offer it for the docs instead; the
-voice-led rewrite itself routes to `sks-humanize`.
+voice-led rewrite itself routes to `references/voice.md`.
 
 Two modes:
 

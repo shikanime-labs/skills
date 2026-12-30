@@ -57,13 +57,13 @@ gh api repos/"$R"/assignees --jq '.[].login'
 
   This subcommand takes `--owner` + `--url`, NOT `-R`/`--repo`; a
   `--add-project` flag on `gh pr edit` does not exist. Board writes ride the
-  identity that owns project scope (`sks-sudo`), then set Status to the real
-  phase — a freshly opened PR with review requests is `In review`
-  (`gh project item-edit`, ids in `sks-project`). Then decide EVERY board
-  custom field from `gh project field-list <number> --owner <board-owner>`:
-  fill when derivable from the PR's content, skip with a named reason when
-  human-owned (Size, Estimate, Target date) — decided, never silently
-  dropped.
+  identity that owns project scope (`sks-harness`
+  `references/identity-switch.md`), then set Status to the real phase — a
+  freshly opened PR with review requests is `In review` (`gh project item-edit`,
+  ids in `sks-project`). Then decide EVERY board custom field from
+  `gh project field-list <number> --owner <board-owner>`: fill when derivable
+  from the PR's content, skip with a named reason when human-owned (Size,
+  Estimate, Target date) — decided, never silently dropped.
 
 - **reviewers**: if no review requests, request the org default reviewer
   (`shikanime.md`) unless they authored the PR — GitHub

@@ -4,7 +4,7 @@ description: >-
   Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work.
-version: 0.5.3
+version: 0.5.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -15,7 +15,7 @@ metadata:
       - sks-delegate
       - sks-dev
       - sks-investigate
-      - sks-issue-refine
+      - sks-issue
       - sks-land
       - sks-milestone
       - sks-plan
@@ -28,7 +28,6 @@ metadata:
       - board
     related_skills:
       - sks-plan
-      - sks-hypothesis
       - sks-project
       - sks-delegate
       - sks-task
@@ -37,7 +36,7 @@ metadata:
       - sks-release
       - sks-harness
       - sks-comment
-      - sks-issue-refine
+      - sks-issue
       - sks-land
       - sks-milestone
 platforms:
@@ -134,8 +133,8 @@ is parked on the org owner, not on the loop.
    - A card is a pull candidate only when its
      ledger shows why the work was accepted: a confirmed hypothesis verdict,
      a root cause, or a stated decision on the issue or its parent. A card
-     whose justification is missing is routed back to `sks-hypothesis`,
-     never onto the ladder.
+     whose justification is missing is routed back to `sks-plan`
+     `references/hypothesis.md`, never onto the ladder.
    - Run `scripts/board-pull.py <org> <project#> <out.json>` before every
      pull and again before closing an iteration. Exit 0 means every card was
      read; never pull on exit 3, a partial read. `LEDGER=1` adds each
@@ -158,7 +157,7 @@ is parked on the org owner, not on the loop.
    ladder only after its acceptance ledger is settled in the issue's
    comments. A defect card also needs its root cause and fix decision
    there. A defect PR opened ahead of that record inverts the order
-   (`sks-issue-refine` settles the ledger, then `sks-dev`).
+   (`sks-issue` `references/refine.md` settles the ledger, then `sks-dev`).
 
 3. Run. The unit itself is `sks-dev`'s lifecycle, end to end — this
    skill never re-derives it. Milestone-scoped units: `sks-milestone`.

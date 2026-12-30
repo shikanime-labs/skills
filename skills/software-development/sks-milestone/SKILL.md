@@ -4,14 +4,13 @@ description: >-
   Use when provisioning, assigning or auditing GitHub milestones: milestone
   shape and title convention, release planes per org, drift audit, rename
   backfill.
-version: 0.5.3
+version: 0.5.4
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
-      - sks-bulk
       - sks-task
       - sks-triage
   hermes:
@@ -99,8 +98,8 @@ Fixing a drifted title is a PATCH on the milestone — the number is stable,
 items and audit history follow the title. The rename command and its
 read-back live in `references/github.md`.
 
-Batch shape: every rename lands behind the gated sks-bulk table — repo,
-milestone number, old title, new title — approved before the first PATCH.
+Batch shape: present every rename in one table — repo, milestone number, old
+title, new title — and wait for approval before the first PATCH.
 
 ## Procedure
 
@@ -124,7 +123,7 @@ midday, because a midnight anchor lands a day early in western timezones
 (the forge stores the date only). The create call, its payload and the
 read-back live in `references/github.md`.
 
-A full-roster roll is a gated batch (`sks-bulk` shape): present the table —
+A full-roster roll is a gated batch: present the table —
 repo, action (create / exists / skip), title, due — and wait for approval.
 Creation is additive only; never delete or edit an existing milestone here.
 

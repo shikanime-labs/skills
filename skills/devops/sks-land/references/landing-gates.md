@@ -54,12 +54,12 @@ gh api "repos/<R>/actions/runs?branch=<branch>&per_page=30" \
 Approver present → change the last pusher before approving.
 
 The approval post runs under the approver account — locked identity switch
-via `sks-sudo` — then re-run this gate's verification against the head SHA.
-Re-run the FULL gate set after ANY prior write in the turn (a body edit,
-an amend, a triage pass) — a gate verified before an earlier write
-is not a gate verified at merge time, and the turn can end between the
-approve and the merge, so the retry re-reads every gate instead of
-resuming from memory.
+via `sks-harness` `references/identity-switch.md` — then re-run this gate's
+verification against the head SHA. Re-run the FULL gate set after ANY prior
+write in the turn (a body edit, an amend, a triage pass) — a gate verified
+before an earlier write is not a gate verified at merge time, and the turn can
+end between the approve and the merge, so the retry re-reads every gate instead
+of resuming from memory.
 
 **Signature gate comes BEFORE the approval.** Where the base branch carries
 `required_signatures`, read the head's verification first — an approval
@@ -78,12 +78,12 @@ key — key-binding and `git commit -S` signing mechanics in
 `shikanime-fleet-landing`). Pick the key by the commit's AUTHOR EMAIL, never
 by the gh account you happen to be operating as: a PR authored under the
 operator email (`author.login` = `shikanime`) needs the workstation default
-key (`git commit -S` with no key override); signing it with the agent's dedicated
-key — because the approval will come from the agent — reads `unknown_key`
-on every commit and the ruleset's `required_signatures` refuses the merge.
-Read `gh api commits/<sha> --jq '.author.login, .commit.verification'`
-on BOTH units before posting any approval. No approval, `--admin`, or
-bypass window clears
+key (`git commit -S` with no key override); signing it with the agent's
+dedicated key — because the approval will come from the agent — reads
+`unknown_key` on every commit and the ruleset's `required_signatures` refuses
+the merge. Read
+`gh api commits/<sha> --jq '.author.login, .commit.verification'` on BOTH units
+before posting any approval. No approval, `--admin`, or bypass window clears
 this gate; re-run every earlier gate on the NEW head after the re-push.
 
 `False` → `BLOCKED: <approver> approval required` — request it

@@ -4,7 +4,7 @@ description: >-
   Use when running the local dev loop in a target org's repos: branching in a
   fresh git worktree, push-to-origin, branch tracking, and landing via a
   plain PR merge or direct push.
-version: 0.15.5
+version: 0.15.6
 author: Automata
 license: Apache-2.0
 metadata:
@@ -14,11 +14,9 @@ metadata:
       - sks-comment
       - sks-commit
       - sks-delegate
-      - sks-discussion
       - sks-edit
       - sks-gc
       - sks-issue
-      - sks-issue-refine
       - sks-land
       - sks-plan
       - sks-pr
@@ -43,11 +41,9 @@ metadata:
       - sks-converge
       - sks-harness
       - sks-comment
-      - sks-discussion
+      - sks-issue
       - sks-edit
       - sks-gc
-      - sks-issue
-      - sks-issue-refine
       - sks-project
       - sks-triage
 platforms:
@@ -102,9 +98,9 @@ how to run the unit you already have.
 
 | #   | Phase                                        | Owner                | Gate                  |
 | --- | -------------------------------------------- | -------------------- | --------------------- |
-| 0   | Discussion (RFC) if unconverged              | `sks-discussion`     | entry                 |
+| 0   | Discussion (RFC) if unconverged              | `sks-issue` (discussion) | entry                 |
 | 1   | Issue: create → triage                       | `sks-issue`          | —                     |
-| 2   | Refine issue to convergence                  | `sks-issue-refine`   | **ledger settled**    |
+| 2   | Refine issue to convergence                  | `sks-issue` (refine) | **ledger settled**    |
 | 3   | Branch + implement (fresh git worktree)      | `sks-delegate`          | **worktree created** |
 | 4   | Commit (plain-English + org trailer)         | `sks-commit`         | **commit shape**      |
 | 5   | Adversarial code review                      | `sks-review`      | **review gate**       |
@@ -309,7 +305,7 @@ Exact shapes live in the owning skills:
 | ---------- | ---------------- | ---------------------------------- |
 | Commit     | `sks-commit`     | plain title, org trailer, sign-off |
 | Issue      | `sks-issue`      | problem statement + `- [ ]` ledger |
-| Discussion | `sks-discussion` | context + open question            |
+| Discussion | `sks-issue` (discussion) | context + open question            |
 | Comment    | `sks-comment`    | one finding per comment            |
 | PR         | `sks-pr`         | title = commit subject             |
 
@@ -407,13 +403,13 @@ Deep recipes live in `references/`; read the file when its condition fires:
   or a push/merge is rejected: ruleset-based detection (the classic read
   404s), the code-owner-review rule forcing the admin squash merge, gitlint
   CC1 sign-off.
-- `sks-commit` `references/git-recovery.md` — a git op errors, sha-width compare:
-  stray commit on protected `main`, foreign WIP commit, rebase onto moved
-  `main`, silent push no-op, diverged branch, lost worktree, mine-a-revert
+- `sks-commit` `references/git-recovery.md` — a git op errors, sha-width
+  compare: stray commit on protected `main`, foreign WIP commit, rebase onto
+  moved `main`, silent push no-op, diverged branch, lost worktree, mine-a-revert
   backport, re-applying a stale PR diff (reverts newer main as a rider),
-  pathless `restore` wiping the whole tree, discarding an unpushed
-  commit, cross-branch parity check, a fix that must stay a child commit
-  of a pushed head, headless squash of a conflicted commit.
+  pathless `restore` wiping the whole tree, discarding an unpushed commit,
+  cross-branch parity check, a fix that must stay a child commit of a pushed
+  head, headless squash of a conflicted commit.
 - `references/git-commit-pitfalls.md` — any git-based repo
   (`manifests`): commit envelope (gitlint CC1), DU conflicts, autosquash
   duplicate subjects, polluted PRs, parallel agents on a shared checkout,
@@ -428,8 +424,8 @@ Deep recipes live in `references/`; read the file when its condition fires:
   (French artifacts, checkout layout, toolchain commands,
   unsalted-token/ArgoCD/GitLab-409 pitfalls, migration parity, preview
   deploys on `labeled` only, reading the reference checkout read-only).
-- `sks-harness` `references/cdp-attach.md` — driving a GitHub page through the Chrome
-  debug port for UI-only recipes (Origin-suppressed WS attach).
+- `sks-harness` `references/cdp-attach.md` — driving a GitHub page through the
+  Chrome debug port for UI-only recipes (Origin-suppressed WS attach).
 - `references/pitfalls.md` — dual-clone discipline (skill mirror vs the
   org repo root), dirty working copies, kustomize generator-not-found,
   two `patches:` blocks, alias-in-prose, body wrapping.

@@ -183,8 +183,8 @@ Every `references/*.md` in the catalog obeys:
      sibling heading; a restated title adds noise and MD024 duplicates.
    - The body H1 is a Title Case noun phrase of at most three words, with no
      punctuation, no em dash and no repeat of the slug: `# Issue Creation`,
-     `# Branch Surgery`, `# Fused Authoring`. Qualifiers the body already carries
-     stay out of the H1.
+     `# Branch Surgery`, `# Fused Authoring`. Qualifiers the body already
+     carries stay out of the H1.
    - Reference files follow the same H1 rule: a Title Case phrase naming the
      content, never `slug — description`; a per-surface target file is named
      for its surface (`# Alertmanager Alerts`), not for the skill that owns
@@ -321,8 +321,8 @@ skill appears in all three registration surfaces, and fmt/rumdl are clean.
   loop this skill plugs into.
 - `sks-dev` — the shipping loop; authoring is its Phase 3 content.
 - `sks-adversarial` — sandbox to ground the procedure in before writing.
-- `sks-gist` — the snippet-level sibling: gist a verified one-off, promote to
-  a catalog skill when reuse recurs.
+- `sks-doc` `references/gist.md` — the snippet-level sibling: gist a verified
+  one-off, promote to a catalog skill when reuse recurs.
 
 ## Shikanime Org Conventions
 

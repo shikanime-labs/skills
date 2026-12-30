@@ -27,9 +27,10 @@ against active alerts — runs whenever the audit enumerates alerts.
   the vm* APIs, never Grafana's.
 - Assignee for filed issues: `yorha-operator` where eligible — always
   (participation role).
-- Fastlane merge mechanics and receipt comment are `sks-fastlane`'s; the
-  manifests repo adds a `Signed-off-by: <committer-name>
-  <committer-email>` trailer to commit envelopes.
+- Fastlane merge mechanics and receipt comment live in
+  `sks-land` `references/fastlane.md`; the manifests repo adds a
+  `Signed-off-by: <committer-name> <committer-email>` trailer to commit
+  envelopes.
 
 ## Closure regression read
 

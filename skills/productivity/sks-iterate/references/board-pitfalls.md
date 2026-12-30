@@ -10,9 +10,9 @@
 - **A card worked without a clear justification is an open loop.** When the
   loop already ran a card whose ledger never showed a verdict, a root cause
   or a decision, the unit is not accepted: report the gap in the status
-  block and route the card to `sks-hypothesis` before any further pull.
-  Rebuilding the justification after the build is the waste the gate
-  exists to prevent.
+  block and route the card to `sks-plan` `references/hypothesis.md` before any
+  further pull. Rebuilding the justification after the build is the waste the
+  gate exists to prevent.
 - **A parent card whose open criteria already live as sub-issues is an
   investigation-only iteration.** Record the split in its comments, reset its
   Status to the phase its ledger supports, then pull the children — opening

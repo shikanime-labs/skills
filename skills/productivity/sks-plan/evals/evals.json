@@ -8,7 +8,7 @@
       "assertions": [
         "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'sks-plan'",
-        "Body routes unconverged goals to sks-discussion before decomposition",
+        "Body routes unconverged goals to sks-issue references/discussion.md before decomposition",
         "Body presents the unit table for approval before opening issues (gated batch)",
         "Body seeds command-decidable ledgers at issue creation and records dependencies as issue relationships at triage",
         "Body skips archived and empty repos in org-wide planning",
@@ -51,12 +51,12 @@
     },
     {
       "id": 4,
-      "expected_output": "Refuses to decompose on the belief: a goal whose payoff is unproven is routed to sks-hypothesis and only the confirmed verdict is decomposed; a unit that cannot name its justification is opened as a hypothesis or dropped, not planned.",
+      "expected_output": "Refuses to decompose on the belief: a goal whose payoff is unproven is routed to sks-plan references/hypothesis.md and only the confirmed verdict is decomposed; a unit that cannot name its justification is opened as a hypothesis or dropped, not planned.",
       "files": [],
       "prompt": "Plan the wizard onboarding milestone — I'm sure it will lift activation. Cut the issues now.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-plan'",
-        "Body routes a goal resting on an unproven belief to sks-hypothesis before decomposition",
+        "Body routes a goal resting on an unproven belief to sks-plan references/hypothesis.md before decomposition",
         "Body decomposes only the confirmed verdict: 'decompose only the confirmed verdict'",
         "Body accepts into the plan only work whose justification is clear",
         "Body exempts a stated decision, defect fix or compliance demand from the hypothesis gate",

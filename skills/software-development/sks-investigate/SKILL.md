@@ -4,7 +4,7 @@ description: >-
   Use when investigating a bug, test failure, build break, or unexpected
   behavior — find root cause, form a hypothesis, and propose a solution, never
   apply the fix itself.
-version: 0.3.5
+version: 0.3.6
 author: Automata
 license: Apache-2.0
 metadata:
@@ -269,8 +269,8 @@ echo "investigation complete: root cause + hypothesis + proposed fix" \
 - `sks-task` — the isolation pattern, for parallel implementation rather than
   parallel debugging.
 - `sks-delegate` — canonical single-worktree isolation recipe before a fix.
-- `sks-gist` — publish a verified probe script or recovery sequence for reuse
-  instead of letting it die in the transcript.
+- `sks-doc` `references/gist.md` — publish a verified probe script or recovery
+  sequence for reuse instead of letting it die in the transcript.
 - `sks-tldr` — the end-of-loop block the finding and proposal fill.
 - `sks-plan` / `sks-iterate` / `sks-dev` — the standard workflow an
   approved proposal enters: planned as a unit, picked from the board,

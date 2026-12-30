@@ -36,8 +36,8 @@ Fetch: `discussion-fetch-query.md` (GraphQL).
   body alone; the mutation is the same `updateDiscussion` call. Post a
   rationale comment first — old → new category and the reply that forced
   it; a recategorization without one is a silent metadata edit.
-- **Body shape**: keep context + open questions (see `sks-discussion`); trim
-  solution scaffolding via `updateDiscussion` body edit.
+- **Body shape**: keep context + open questions (see `sks-issue`); trim solution
+  scaffolding via `updateDiscussion` body edit.
 - **Converged → issue**: if open questions resolved, comment so and route to
   `sks-issue`; don't keep solving in the discussion.
 - **Mark answered** (Q&A only):

@@ -1,10 +1,10 @@
 ---
 name: sks-converge
 description: >-
-  Use when a branch needs restacking onto moved origin/main, hits merge
-  conflicts or has diverged, or a PR's review threads, DoD ledger, and red
-  required checks need reconciling before landing.
-version: 0.9.4
+  Use when a branch needs restacking, conflicts or has diverged, a PR's review
+  threads or red checks need reconciling before landing, or a PR, check run or
+  issue must be watched to its end state.
+version: 0.10.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -14,7 +14,6 @@ metadata:
       - sks-delegate
       - sks-gc
       - sks-investigate
-      - sks-watch
   hermes:
     tags:
       - git
@@ -31,7 +30,6 @@ metadata:
       - sks-gc
       - sks-harness
       - sks-investigate
-      - sks-watch
 platforms:
   - linux
   - macos
@@ -48,11 +46,14 @@ restack. Exit condition: no unmerged paths in `git status`, the branch in
 sync with its remote, every open review thread on the PR resolved, and every
 required check green on the current head.
 
-For org specifics, read `sks-harness` `references/shikanime.md` when operating in
-shikanime repos.
+For org specifics, read `sks-harness` `references/shikanime.md` when operating
+in shikanime repos.
 
 ## When to Use
 
+- A PR, check run, issue or deployed surface must reach its end state before the
+  next step: read `references/watch.md`. It bounds the wait with one script,
+  `scripts/watch.py`, instead of polling here.
 - Trunk moved (squash-landed PR, cascading rebase) and your commits must
   follow: "restack and resolve the conflicts".
 - "Rebase my branch onto origin/main and fix the conflicts."
@@ -294,8 +295,9 @@ and the rerun command live in `references/pr-resolve.md` Gate 3 — read it
 when a required check is red.
 
 1. Read the required checks on the current head: green = done, pending =
-   hand the wait to `sks-watch`, never poll it inside this conversation.
-   Completion: every verdict names the current head, never a stale one.
+   hand the wait to `references/watch.md`, never poll it inside this
+   conversation. Completion: every verdict names the current head, never a stale
+   one.
 
 2. Red required check — this procedure classifies from the failing job's
    log, never from the check name; classification comes in three kinds:
@@ -400,12 +402,12 @@ git diff <pre-restack-head> <new-head> --stat
 
 Account for EVERY entry as trunk content or a deliberate port — anything
 else is a silent regression. The pre-restack head stays reachable after the
-rebase: `git reflog` lists the original commits, and `git show <orig-sha>:<path>`
-recovers the intended content of any file.
+rebase: `git reflog` lists the original commits, and
+`git show <orig-sha>:<path>` recovers the intended content of any file.
 
 ## See also
 
-- `sks-watch` — bounded watch for landing waits; the script polls, the
+- `references/watch.md` — bounded watch for landing waits; the script polls, the
   runner discharges.
 - `sks-harness` — environment and harness facts, tool choice; read it first.
 - `sks-land` — rewritten branch PRs land there; never force-push shared
@@ -415,8 +417,8 @@ recovers the intended content of any file.
   thread loop, Procedure D its Gate 3 checks loop, Gate 1 routes here, and
   Gate 3 drives this loop back onto the PR.
 - `sks-dev` — landing gates; never force-push shared branches.
-- `sks-split` — carve the series of commits into units before resolving when
-  one commit mixes them.
+- `sks-pr` `references/split.md` — carve the series of commits into units before
+  resolving when one commit mixes them.
 - `sks-delegate` — isolate before resolving when the main checkout is
   crowded; mandatory fresh-worktree isolation for every implementation
   unit.

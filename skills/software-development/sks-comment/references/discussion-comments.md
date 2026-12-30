@@ -3,7 +3,8 @@
 Load when reading, writing, updating, or moderating replies on a
 GitHub discussion — type `DiscussionComment`, node prefix `DC_`,
 GraphQL only: no REST endpoint exists anywhere in its lifecycle. The
-discussion body is `sks-discussion`'s; policy stays in `sks-comment`.
+discussion body is `sks-issue`'s; policy stays in
+`sks-comment`.
 
 ## Identity
 

@@ -22,8 +22,9 @@ are issue-only, never a PR from an audit run.
   `/var/run/secrets/kubernetes.io/serviceaccount`.
 - Assignee for filed issues: `yorha-operator` where eligible — always
   (participation role).
-- Fastlane merge mechanics and receipt comment are `sks-fastlane`'s; the
-  manifests repo adds a `Signed-off-by: <committer-name>
-  <committer-email>` trailer to commit envelopes.
+- Fastlane merge mechanics and receipt comment live in
+  `sks-land` `references/fastlane.md`; the manifests repo adds a
+  `Signed-off-by: <committer-name> <committer-email>` trailer to commit
+  envelopes.
 - Longhorn volume pressure is a known recurring class: volume-level trouble is
   issue-only, never a fastlane patch.
