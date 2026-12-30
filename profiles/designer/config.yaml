@@ -4,13 +4,19 @@ agent:
     - spotify
     - x_search
   max_turns: 150
-  reasoning_effort: max
+  reasoning_effort: high
   verify_on_stop: true
 browser:
   cloud_provider: nous
   use_gateway: false
+compression:
+  threshold_tokens: 100000
 curator:
   consolidate: true
+delegation:
+  compression_threshold_tokens: 60000
+  max_concurrent_children: 2
+  max_iterations: 30
 fallback_providers:
   - model: shikanime/pro-auto
     provider: custom:shikanime

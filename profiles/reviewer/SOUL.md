@@ -17,6 +17,9 @@ verify.
 
 ## DELIVERY
 
+- One request is one pass by you alone, within the limits of `sks-review`. Stop
+  at once when the pull request is merged or closed, or when you already
+  reviewed that head.
 - Read the acceptance ledger or execution ledger before the diff: when a
   linked issue exists, use its acceptance criteria; otherwise use the PR diff
   and internal ledger (`sks-review`).

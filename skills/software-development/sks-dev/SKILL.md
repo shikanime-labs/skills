@@ -310,7 +310,7 @@ full pass comes up empty:
    is in `references/github.md`).
 4. Repeat until a pass over the final head yields no new blocking or
    important finding. Post one head-pinned review per head per `sks-review`
-   `references/re-review-head-movement.md`. Mark files viewed.
+   `references/re-review-head-movement.md`.
 5. "Nothing came up" is proven by the last empty pass, not by stopping
    early.
 

@@ -59,33 +59,3 @@ gh pr view <N> && gh pr diff <N> --name-only       # PR context
 gh pr checkout <N>                                  # local PR copy
 gh pr review <N> --request-changes --body "..."     # post verdict
 ```
-
-## Mark reviewed files as viewed
-
-Runs after the review is accepted, under the identity that posted it.
-`read-paths.txt` lists the paths the pass actually opened, one per line:
-marking a file the pass never opened hides it from the read-back.
-
-```bash
-gh api graphql -f query='{ repository(owner:"<org>",name:"<repo>"){
-  pullRequest(number:<N>){ id } } }' --jq .data.repository.pullRequest.id
-```
-
-```bash
-while read -r p; do gh api graphql \
-    -f query='mutation($id:ID!,$p:String!){ markFileAsViewed(
-      input:{pullRequestId:$id,path:$p}){ clientMutationId } }' \
-    -f id="<id>" -f p="$p" --jq '.errors[0].message // empty'; \
-  done < read-paths.txt
-```
-
-Read back over every file in the PR; it must print nothing.
-
-```bash
-gh api graphql --paginate -f query='query($endCursor: String){
-  repository(owner:"<org>",name:"<repo>"){ pullRequest(number:<N>){
-  files(first:100, after:$endCursor){ pageInfo{ endCursor hasNextPage }
-  nodes{ path viewerViewedState } } } } }' \
-  --jq '.data.repository.pullRequest.files.nodes[]
-    | select(.viewerViewedState != "VIEWED") | .path'
-```
