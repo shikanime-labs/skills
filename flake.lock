@@ -68,11 +68,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798398244,
-        "narHash": "sha256-86/EG2mSQdongFcOEjEuzzuvIw0UNHVwL6nhD5TXykw=",
+        "lastModified": 1798647557,
+        "narHash": "sha256-q+Vx5gPhZPo44w5z/WyCYJlqFUHHX/Q29EmN7vCniF0=",
         "owner": "shikanime-labs",
         "repo": "devlib",
-        "rev": "8b5222b276f31e04c1cf7ae3b628e83399571ddc",
+        "rev": "f7b58a23cf290f118b16a0992709327a01223e67",
         "type": "github"
       },
       "original": {
