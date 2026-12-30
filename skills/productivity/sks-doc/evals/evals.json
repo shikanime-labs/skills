@@ -101,6 +101,18 @@
         "The description does not contain substring 'sks-dev'.",
         "Body does not contain substring 'sks-dev'."
       ]
+    },
+    {
+      "id": "close-the-loop",
+      "expected_output": "Updates the page the change made wrong in the same PR, records the trap in the repository's own skill, and ends with a Recorded line.",
+      "files": [],
+      "prompt": "I fixed the restart order of our DNS nodes and found out the check passes while DNS is still down. The code is ready, what is left?",
+      "assertions": [
+        "Body routes a work loop that closes a unit to references/record.md",
+        "references/record.md: a lesson that holds for this repository goes in 'the matching skill in its `.agents/skills/`'",
+        "references/record.md: 'Recorded: \u003cdocs page or skill, linked\u003e, or nothing, because \u003creason\u003e'",
+        "references/record.md: private facts are removed before writing to a public repository"
+      ]
     }
   ],
   "skill_name": "sks-doc"

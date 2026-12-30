@@ -44,6 +44,16 @@
         "Body routes the per-harness mechanism to references/hermes.md and keeps harness command tokens out of the policy prose",
         "references/hermes.md names the cron roster as the policy record and routes the job shape to sks-schedule references/hermes.md"
       ]
+    },
+    {
+      "id": "record-at-close",
+      "expected_output": "The job prompt ends each acting run with the record step.",
+      "files": [],
+      "prompt": "Turn on auto-fix for this repo and make sure we learn from what it does at night.",
+      "assertions": [
+        "Step 5 writes the closing step into the job prompt",
+        "auto-archive waits for the record"
+      ]
     }
   ],
   "skill_name": "sks-autopilot"

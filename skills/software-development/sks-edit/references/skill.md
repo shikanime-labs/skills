@@ -139,8 +139,19 @@ Every `references/*.md` in the catalog obeys:
 - **Table of contents.** A reference file over 300 lines carries a table
   of contents at the top, so the reader jumps straight to the section
   instead of scrolling the whole file into context.
-- **Repo-local skills.** `.agents/skills/<name>/SKILL.md` in an app repo
-  follows these same conventions as catalog skills.
+- **Repo-local skills.** How to work in one repo lives in that repo, in
+  `.agents/skills/<name>/SKILL.md`, with these same conventions and one layout
+  everywhere:
+  - The entry skill is `<repo>-change`. Every other name ends in the kind of
+    job: `authoring`, `migration`, `rollout` or `recovery`.
+  - The entry skill has these sections, in this order: Find the skill or the
+    file, Look before editing, Edit, Check, Say what it affects, Ask first,
+    Finish, Pitfalls, Verification. Every skill ends with the last two.
+  - `AGENTS.md` has a `## Skills` section that names the path of the entry
+    skill. A harness that does not discover `.agents/skills/`, such as Claude
+    Code, reads the files from there. Add no `.claude` folder and no second
+    copy.
+  - Hermes loads them by name only after `hermes skills trust <path>`.
 - **Python only.** Every script a skill ships — `scripts/` and eval
   runners alike — is Python, stdlib-only, executable. No shell scripts
   anywhere in the catalog. Each script parses its arguments with

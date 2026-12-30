@@ -6,7 +6,9 @@ Read this before authoring or materially editing any SKILL.md.
 ## What a skill is for
 
 A skill is the glue between what a harness does not do and what a model wrongly
-assumes. Put every rule through these questions, in order, and stop at the first
+assumes. This catalog holds workflows that are the same in every repository. A
+rule that is true in one repository goes in that repository's `.agents/skills/`.
+Put every other rule through these questions, in order, and stop at the first
 yes:
 
 1. **Can a harness setting or a GitHub rule do it?** Turn that on, and take the

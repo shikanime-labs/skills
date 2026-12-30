@@ -4,7 +4,7 @@ description: >-
   Use when updating dependencies or runtimes, or maintaining the org's repos
   and fleet: Renovate and language bumps, nixpkgs upgrades, and the issue → PR
   → land → post-merge validation loop.
-version: 0.3.4
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -12,6 +12,7 @@ metadata:
     role: direct
     depends_on:
       - sks-commit
+      - sks-doc
       - sks-edit
       - sks-issue
       - sks-land
@@ -40,6 +41,7 @@ metadata:
       - sks-edit
       - sks-review
       - sks-triage
+      - sks-doc
 platforms:
   - linux
   - macos
@@ -189,6 +191,10 @@ fix) (`sks-task`).
     validation reopens the card, leaves its ledger item unchecked, and lands
     the evidence as a comment.
 
+11. Follow `sks-doc` `references/record.md`: correct the runbook or page the
+    upgrade made wrong, and record a new trap in the skill that owns the
+    component. A routine bump records nothing, and says so.
+
 ## Format drift
 
 - Run the repo's `nix fmt` BEFORE drafting a content change; if it
@@ -201,11 +207,11 @@ fix) (`sks-task`).
   backgrounded fmt job can complete AFTER its session's checks: when the
   completion notification arrives, re-run `git status` instead of trusting
   an earlier clean-tree read.
-- In sops-managed repos such as manifests, treefmt's global excludes cover
-  `*.enc.xml` but not `*.enc.yaml`, so yaml envelopes get reformatted. The
-  reformat sits outside the encrypted envelope, so decryption survives —
-  but keep envelopes out of the drift commit regardless: verify decrypt,
-  then `git checkout --` them so merged ciphertext stays byte-identical.
+- `nix fmt` also covers encrypted files. A current devlib only changes their
+  layout, and they still open. An older one can reorder their keys, and then
+  nobody can open them. After a reformat, check that one changed file of each
+  kind still decrypts to `/dev/null`; when one does not, restore the encrypted
+  files and raise devlib first.
 - A `git checkout -B <branch> origin/main` with fmt modifications in the
   worktree carries them onto the new base unchanged — after such a checkout
   the drift is already in place for a commit; do not re-apply a saved
@@ -371,6 +377,7 @@ section.
 - `references/flake-input-bump.md` — deploy a merged fix through a
   consumer's flake-input pin.
 - `sks-issue`, `sks-pr`, `sks-land` — the train each phase delegates to.
+- `sks-doc` — docs and lessons, recorded when the train closes.
 - `sks-project` — the tracking surface the phases mirror.
 - `sks-audit` — the surface that finds maintenance work.
 - `sks-land` `references/fastlane.md` — trivial fixes that skip the train.

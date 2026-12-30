@@ -182,6 +182,16 @@
       "assertions": [
         "sks-harness references/worktree.md: 'the push already updated that PR'"
       ]
+    },
+    {
+      "id": "record-at-close",
+      "expected_output": "Runs the record phase before closing: docs in the diff, the lesson in its home, or nothing with a reason.",
+      "files": [],
+      "prompt": "The fix is merged. Are we done?",
+      "assertions": [
+        "Phase table has 'Record docs and lessons' before Commit and 'Record what landing taught' after Land",
+        "Both rows name 'sks-doc' 'references/record.md'"
+      ]
     }
   ],
   "skill_name": "sks-dev"

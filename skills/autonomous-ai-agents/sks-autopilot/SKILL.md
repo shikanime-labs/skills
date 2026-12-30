@@ -4,7 +4,7 @@ description: >-
   Use when enabling or running unattended repo automation — auto-opening
   PRs, auto-fixing PR checks and reviews, archiving sessions after PR
   merge or close — on any harness.
-version: 0.1.5
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -12,6 +12,7 @@ metadata:
     role: direct
     depends_on:
       - sks-converge
+      - sks-doc
       - sks-gc
       - sks-pr
       - sks-review
@@ -29,6 +30,7 @@ metadata:
       - sks-schedule
       - sks-harness
       - sks-converge
+      - sks-doc
 platforms:
   - linux
   - macos
@@ -132,7 +134,12 @@ reason when the harness degrades a mechanism (`sks-task`).
    scope, or the native toggle reads on. Completes when the read-back
    shows the state the operator asked for.
 
-5. Audit: enumerate the roster and every native toggle; for each
+5. Write the closing step into the job prompt: every run that opened, fixed or
+   archived something ends with `sks-doc` `references/record.md`. Nobody was there
+   to see what it learned. auto-archive waits for it, because the session is
+   the only other copy.
+
+6. Audit: enumerate the roster and every native toggle; for each
    entry, confirm the policy is still wanted at that scope. A job
    whose policy the operator turned off is drift — remove it and
    record the removal.
@@ -173,6 +180,7 @@ reason when the harness degrades a mechanism (`sks-task`).
 - `sks-review`, `sks-converge` — the fix loop auto-fix fires.
 - `sks-gc` — the reclamation and its hard rules auto-archive rides.
 - `sks-schedule` — the trigger jobs and their roster mechanics.
+- `sks-doc` — docs and lessons, recorded at the end of each run.
 - This skill's harness references — `references/hermes.md`,
   `references/vibe.md`, `references/dsh.md`, and `references/claude.md`:
   the per-harness mechanism for each policy.

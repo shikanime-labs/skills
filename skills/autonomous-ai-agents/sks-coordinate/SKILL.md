@@ -4,7 +4,7 @@ description: >-
   Use when coordinating several goals or days of work from one conversation:
   route each message, start one thread per goal with a brief and a budget,
   track who acts next, bring back the results.
-version: 0.1.0
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -12,6 +12,7 @@ metadata:
     role: direct
     depends_on:
       - sks-dev
+      - sks-doc
       - sks-task
   hermes:
     tags:
@@ -27,6 +28,7 @@ metadata:
       - sks-iterate
       - sks-swarm
       - sks-task
+      - sks-doc
 platforms:
   - linux
   - macos
@@ -144,6 +146,8 @@ make one message, not one each.
 - **Pushed work.** Commit and push before a turn ends; a sandbox can vanish.
 - **Independent work never waits.** Park the step that needs an answer, say
   once what it waits on, and finish the rest.
+- **The record.** Before it reports done, it follows `sks-doc` `references/record.md`:
+  docs and lessons go into the repository or the catalog, not only into memory.
 - **A handoff at the end.** Tell the threads that depend on the result. Record
   in shared memory, with a date, what the next session would have to ask again.
 
@@ -159,6 +163,8 @@ make one message, not one each.
 ## Close
 
 1. Read the result at its source: the merged sha, the file, the live object.
+   Check that its report has the `Recorded:` line. When it is missing, ask the
+   thread for it before you resolve the thread.
 2. Report it, resolve the thread, and start the goal that waited on it.
 3. Several threads blocked or guessing on the same thing is one setup gap. Fix
    the instructions or the environment once, then send one thread before the
@@ -185,5 +191,6 @@ Track one entry per thread in the execution ledger (`sks-task`).
 
 - `sks-harness` — environment facts and the coordination ladder; read it first.
 - `sks-task` `references/fan-out.md` — splitting one goal over worktrees.
+- `sks-doc` — where docs and lessons go when a thread finishes.
 - `sks-iterate` — pulling work from a board instead of a conversation.
 - `sks-autopilot` — acting when nobody asked.
