@@ -133,6 +133,7 @@ too:
 | `sks-bulk` | apply one instruction to many repos, issues or PRs |
 | `sks-design` | design or redesign an interface |
 | `sks-autopilot` | let automation open, fix and close out PRs |
+| `sks-pr-artifact` | attach a report or plan to a PR |
 | `sks-audit` | check the health of the fleet or an org |
 | `sks-maintenance` | update dependencies and runtimes |
 | `sks-repo` | create a repo |
@@ -216,6 +217,7 @@ Operates on information about work: planning, reporting, context.
 | `sks-doc` | both | Use when documenting a project in its in-repo docs/ and GitHub wiki, syncing both after a behavior-changing PR, or publishing a verified command or script as a reusable gist. |
 | `sks-iterate` | direct | Use when running a board-driven work loop: pull the next card, apply the coordination ladder, and stop only when done or blocked, or to raise a question or a finding that may derive work. |
 | `sks-plan` | both | Use when planning a milestone or a single unit from a goal, or testing the unproven belief a goal rests on: converge, decompose into ordered units, fill the milestone with boarded issues. |
+| `sks-pr-artifact` | direct | Use when a Markdown or HTML report, plan, test result or visual comparison should be attached to a pull request as a PR artifact: publish, edit, view, list or delete it through `gh pr-artifact`. |
 | `sks-tldr` | both | Use when closing a work loop with a status block, or when a body of work needs a durable analytical report — migration, incident, comparison, architecture decision — measured from real snapshots. |
 
 ### Autonomous AI agents

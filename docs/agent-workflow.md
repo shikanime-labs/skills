@@ -80,6 +80,7 @@ python3 scripts/catalog-audit.py --roles ../../..
 | 0 | `sks-doc` | both | none | `sks-autopilot`, `sks-coordinate`, `sks-dev`, `sks-investigate`, `sks-iterate`, `sks-maintenance` |
 | 0 | `sks-edit` | both | none | `sks-audit`, `sks-bonjour`, `sks-comment`, `sks-commit`, `sks-curate`, `sks-dev`, `sks-issue`, `sks-maintenance`, `sks-pr`, `sks-release`, `sks-review`, `sks-tldr`, `sks-triage` |
 | 0 | `sks-harness` | both | none | every skill |
+| 0 | `sks-pr-artifact` | direct | none | none |
 | 0 | `sks-task` | both | none | every skill |
 | 1 | `sks-commit` | both | `sks-edit` | `sks-bulk`, `sks-dev`, `sks-land`, `sks-maintenance`, `sks-pr`, `sks-release` |
 | 1 | `sks-investigate` | both | `sks-doc`, `sks-task` | `sks-adversarial`, `sks-converge`, `sks-iterate` |
@@ -124,6 +125,7 @@ pointers. Descriptions live in `README.md` and in each skill's frontmatter.
 | Change code | `sks-dev`, which loads `sks-edit`, `sks-commit` |
 | Find a cause, or try something safely | `sks-investigate`, `sks-adversarial` |
 | Open, review, reconcile and land a PR | `sks-pr`, `sks-review`, `sks-converge`, `sks-land` |
+| Attach a report to a PR | `sks-pr-artifact` |
 | Many targets, or many machines | `sks-bulk`, `sks-swarm` |
 | Run without a prompt | `sks-schedule`, `sks-autopilot` |
 | Keep the fleet healthy | `sks-audit`, `sks-maintenance`, `sks-gc` |

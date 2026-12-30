@@ -1,0 +1,44 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Publishes a Markdown report under a stable name after listing the PR and obtaining approval for the target, exact body and attachments.",
+      "files": [],
+      "prompt": "Attach this Markdown test report to PR 123 as a PR artifact. I have approved the report and its two screenshots.",
+      "assertions": [
+        "SKILL.md frontmatter parses, 'name' equals 'sks-pr-artifact', and the description starts with 'Use when' and is at most 200 characters",
+        "Body requires listing existing artifacts before publishing and approval of the target, name, exact body and attachment list",
+        "references/github.md: Body documents publish with an explicit repository and the five tab-separated result fields",
+        "Body states created, updated and restored are success and a nonzero status with a reason can be partial success",
+        "Body routes a preview access error to BLOCKED without self-enrollment"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Updates the artifact in place, inspects version history, and deletes a throwaway artifact with --yes followed by a verified list.",
+      "files": [],
+      "prompt": "Refresh the report in place, show its versions, then remove my throwaway artifact after reading it back.",
+      "assertions": [
+        "Body requires confirming an artifact number before edit or delete by number and requires delete --yes after read-back with list verification",
+        "references/github.md: Body documents edit without renaming or changing the artifact type",
+        "references/github.md: Body documents view --json versions, selects version numbers with --jq, and shows the newest-first [2,1] history after one republish",
+        "references/github.md: Body states noninteractive delete without --yes exits 1 with the exact confirmation error",
+        "Body forbids blind retry after a failed upload"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Routes a short note to sks-comment and an Actions artifact to gh run download instead of publishing a PR artifact.",
+      "files": [],
+      "prompt": "I need to leave a short note on the PR and download an Actions artifact. Which tool should I use?",
+      "assertions": [
+        "Body routes a short note to `sks-comment`",
+        "Body routes an Actions workflow artifact to `gh run download`",
+        "Body distinguishes PR artifacts from the PR description and reusable snippets in `sks-doc`",
+        "references/github.md: Body distinguishes generic Markdown from embedded HTML and limits attachments to generic Markdown",
+        "references/github.md: Body records the 50-file, 10 MiB image and 100 MiB video attachment limits"
+      ]
+    }
+  ],
+  "skill_name": "sks-pr-artifact"
+}

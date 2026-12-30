@@ -120,6 +120,11 @@
       "path": "skills/software-development/sks-pr"
     },
     {
+      "name": "sks-pr-artifact",
+      "description": "Use when a Markdown or HTML report, plan, test result or visual comparison should be attached to a pull request as a PR artifact: publish, edit, view, list or delete it through `gh pr-artifact`.",
+      "path": "skills/productivity/sks-pr-artifact"
+    },
+    {
       "name": "sks-project",
       "description": "Use when tracking issue/PR advancement on an org board: resolve the board from context or provision one, set Status to the real phase, audit drift.",
       "path": "skills/software-development/sks-project"
