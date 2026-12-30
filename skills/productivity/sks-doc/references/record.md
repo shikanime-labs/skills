@@ -47,8 +47,8 @@ Then pick one home:
 - Keep it short enough for a small model: exact commands, a stop condition, no
   story about the session.
 - A repository without `.agents/skills/` gets its first skill only when the
-  lesson describes a job that will come back. Copy the layout and the names from a
-  sibling repository of the same organization.
+  lesson describes a job that will come back. Copy the layout and
+  the names from a sibling repository of the same organization.
 - An outside source worth keeping, such as an article or a manual, goes through
   the learning path of `sks-curate`.
 
