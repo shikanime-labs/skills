@@ -214,12 +214,14 @@ a recipient key.
 
 ### Recipient coverage of a shared file
 
-Derive each consumer host's age recipient from its ssh host key and diff
-against the ciphertext's own recipient list:
+Derive each consumer host's age recipient from its declared ssh host key and
+diff against the ciphertext's own recipient list. Never take the key from
+`ssh-keyscan`: nothing proves who answered, and a wrong key becomes a reader of
+the secret.
 
 ```bash
 for h in <hosts>; do
-  ssh-keyscan -t ed25519 "$h" 2>/dev/null | grep -v '^#' \
+  ssh-keygen -F "$h" -f /etc/ssh/ssh_known_hosts | grep -v '^#' \
     | ssh-to-age
 done | sort -u > /tmp/want
 grep -o 'recipient: age1[0-9a-z]*' secrets/<shared>.enc.yaml \
@@ -227,7 +229,8 @@ grep -o 'recipient: age1[0-9a-z]*' secrets/<shared>.enc.yaml \
 diff /tmp/want /tmp/got   # empty = every consumer can decrypt
 ```
 
-An offline host's known_hosts entry works as the source too. A non-empty diff
+This works for offline hosts too. A host with no output has no key in the
+machines repo's `modules/lib/fleet.nix`: add it there first. A non-empty diff
 names the host whose recipient is missing.
 
 ### Envelope health audit

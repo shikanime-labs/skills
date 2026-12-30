@@ -119,7 +119,9 @@ first — it may not exist yet), push with stdin guarded
 **Push labs wikis over the SSH remote** — anonymous https clone reads fine
 but the https token is refused on push: `git remote set-url origin
 git@github.com:<org>/<repo>.wiki.git` and prefix the push with
-`GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new"`.
+`GIT_SSH_COMMAND="ssh -o BatchMode=yes"`. The machines and the Hermes image
+already know GitHub's host key. On `Host key verification failed`, stop and
+report it: never pass `StrictHostKeyChecking=accept-new` or `no`.
 To sign the wiki commit anyway, sign per-command with the registered key
 (`git -c gpg.format=ssh -c user.signingkey=~/.ssh/id_ed25519 commit -S`) —
 the sops signingkey path fails `invalid format` on this node (see
