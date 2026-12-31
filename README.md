@@ -251,6 +251,22 @@ plugins they enable. Profiles ship no cron jobs; cron ownership lives in
 `sks-schedule` and operator-level Hermes cron. Credential values are blanked
 in this repo — fill them in after install.
 
+With Home Manager, import the profiles you want next to Hermes's own module:
+
+```nix
+imports = [
+  inputs.hermes-agent.homeManagerModules.default
+  inputs.skills.homeModules.coder
+  inputs.skills.homeModules.reviewer
+];
+```
+
+`homeModules` has `coder`, `designer`, `orchestrator` and `reviewer`. Each needs
+`services.hermes-agent.enable` and takes the skills from the Nix store. Every
+activation puts back the profile's files, `config.yaml` included, so change
+settings here instead. The rest of the profile stays, and so does its `.env`,
+which you create yourself.
+
 ### Skill auto-load
 
 Each profile's `config.yaml` and the Home Manager module list
