@@ -154,12 +154,11 @@ in the review body so the greens are not read as endorsement of the stale diff.
 checks: whether a red one gates, whether it already fails on main, and what a
 skipped matrix or a red `renovate/artifacts` means.
 
-**5 — Post** per `references/posting.md` doctrine. Prefer one JSON payload via
-`gh api --input`, handles quoted/multi-paragraph bodies and pins `commit_id` to
-the head sha:
+**5 — Post** per `references/posting.md` doctrine. Send one JSON payload, which
+handles quoted/multi-paragraph bodies and pins `commit_id` to the head sha:
 
 ```bash
-gh api -X POST repos/<org>/<repo>/pulls/<N>/reviews --input review.json
+python3 <skill-dir>/scripts/post_review.py <org>/<repo> <N> review.json
 ```
 
 Re-check `gh pr view <N> --json headRefOid` immediately before posting: a
