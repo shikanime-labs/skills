@@ -8,29 +8,27 @@ name:
 }:
 
 let
-  cfg = config.services.hermes-agent;
-  merge = pkgs.writeShellApplication {
-    excludeShellChecks = [ "SC2016" ];
-    name = "hermes-profile-merge";
-    runtimeInputs = [ pkgs.yq-go ];
-    text = ''
-      umask 077
-      existing=/dev/null
-      if [ -s "$2" ]; then existing=$2; fi
-      yq eval-all '. as $file ireduce ({}; . * $file) | .skills.external_dirs = ["${../../skills}"]' \
-        "$existing" "$1" > "$2.tmp"
-      mv "$2.tmp" "$2"
-    '';
-  };
+  cfg = config.programs.hermes-profiles.${name};
+  json = pkgs.formats.json { };
+  settings = pkgs.runCommand "hermes-profile-${name}" { } ''
+    ${lib.getExe (pkgs.callPackage ../../pkgs/hermes-profile-config { })} \
+      ${source}/config.yaml ${json.generate "settings.json" cfg.settings} > "$out"
+  '';
   source = ../../profiles + "/${name}";
 in
 {
-  home.activation = lib.mkIf cfg.enable {
-    "hermesProfile-${name}" = lib.hm.dag.entryAfter [ "hermesAgentSetup" ] ''
-      run ${lib.getExe merge} ${source}/config.yaml ${lib.escapeShellArg "${cfg.hermesHome}/profiles/${name}/config.yaml"}
-    '';
+  config = {
+    programs.hermes-profiles.${name}.settings.skills.external_dirs = [ ../../skills ];
+    services.hermes-agent.hermesHomeFiles = lib.mapAttrs' (
+      file: _:
+      lib.nameValuePair "profiles/${name}/${file}" (
+        if file == "config.yaml" then "${settings}" else source + "/${file}"
+      )
+    ) (builtins.readDir source);
   };
-  services.hermes-agent.hermesHomeFiles = lib.mapAttrs' (
-    file: _: lib.nameValuePair "profiles/${name}/${file}" (source + "/${file}")
-  ) (removeAttrs (builtins.readDir source) [ "config.yaml" ]);
+  options.programs.hermes-profiles.${name}.settings = lib.mkOption {
+    inherit (json) type;
+    default = { };
+    description = "Settings merged over the config.yaml of the ${name} profile.";
+  };
 }

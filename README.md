@@ -262,11 +262,15 @@ imports = [
 ```
 
 `homeModules` has `coder`, `designer`, `orchestrator` and `reviewer`. Each needs
-`services.hermes-agent.enable` and takes the skills from the Nix store. An
-activation merges the profile's settings into its `config.yaml`. A setting you
-added stays, but one that the profile also sets goes back to the profile's
-value, and one that a later version drops has to be removed by hand. `SOUL.md`
-and the other files are replaced. Create the profile's `.env` yourself.
+`services.hermes-agent.enable` and takes the skills from the Nix store. Your own
+settings go over the profile's `config.yaml` when Nix builds it:
+
+```nix
+programs.hermes-profiles.coder.settings.voice.voice_chat_mode = "chained";
+```
+
+A switch replaces the profile's files, so settings changed on the machine are
+lost. Create the profile's `.env` yourself.
 
 ### Skill auto-load
 
