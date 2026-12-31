@@ -5,7 +5,7 @@ description: >-
   both after a behavior-changing PR, or publishing a verified command or script
   as a reusable gist.
 user-invocable: false
-version: 0.8.0
+version: 0.9.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -176,6 +176,12 @@ existing doc surface one of four roles — roles matter, filenames do not:
 - **History** — durable decisions, removals, replacements, and material
   incidents. Must not become a duplicate of every commit.
 
+Leave out what goes stale. Do not write counts ("eight plugins"), version
+numbers, or other values that change without anyone editing the page. Say
+"the plugins", or link to the file that holds the value. Keep an exact value
+only when the reader needs it to act. Read "Values that go stale" in
+`references/governance.md` for what to keep and how to reword.
+
 One canonical owner per fact — the same discipline as the per-page owner
 comment, one level up: other files link to the owner, never copy it.
 Inventory the existing sources before creating anything; reuse in place,
@@ -199,6 +205,8 @@ contract, the adoption template, and the integrity audit.
   Deliberate trade-off — do not use the wiki for content that needs review.
 - **Duplicating in-repo `docs/`** — `docs/` is canonical once it exists.
   Link it from wiki pages; never fork the same fact into both surfaces.
+- **Counts and versions in prose** go wrong at the next change, and nobody
+  notices. Search the edited pages for them before the pull request opens.
 - **Stale `Home` index** — a page added but missing from `Home.md` is
   unreachable. Update the index on every add/move.
 - **Unowned pages** — add the owner/zone/purpose comment or the page rots.

@@ -1,9 +1,9 @@
 ---
 name: sks-repo
 description: >-
-  Use when creating a new org repo: apply the 5-ruleset protection template,
+  Use when creating a new org repo: apply the ruleset protection template,
   bootstrap the devlib devenv scaffold, and tag v0.1.0.
-version: 0.2.4
+version: 0.2.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -30,7 +30,7 @@ platforms:
 For org-specific conventions (template repo, scaffold donors), read
 `references/shikanime.md` when operating in a shikanime org.
 
-Create a new org repo end to end: GitHub repo with the standard 5-ruleset
+Create a new org repo end to end: GitHub repo with the standard ruleset
 protection template, devlib-based devenv scaffold, generated CI, and an
 initial semver tag.
 
@@ -65,13 +65,13 @@ marked complete only when the step's gate has passed and its readback is in hand
 (rulesets byte-compared, PR merged, tag pushed), and marked skipped with a
 reason when a step does not apply (`sks-task`).
 
-1. Apply the 5-ruleset template. The canonical payloads live on any
+1. Apply the ruleset template. The canonical payloads live on any
    already-protected repo in the org
    (org examples in
    `references/shikanime.md`). Fetch each ruleset by id — the list
    endpoint omits the rules — strip the server fields, and POST to the
    target (the fetch, the field list and the rule identifiers:
-   `references/github.md`). The five, in creation order:
+   `references/github.md`). The rulesets, in creation order:
 
    - `Main branch protections` (branch, `refs/heads/main`): linear
      history + signed commits.

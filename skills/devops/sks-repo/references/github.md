@@ -1,12 +1,12 @@
 # GitHub Ruleset Bootstrap Commands
 
 Read when probing the account and the target repo, copying the
-5-ruleset template, landing the bootstrap PR, or reading the bootstrap
+ruleset template, landing the bootstrap PR, or reading the bootstrap
 back; the body carries the order and the gates. Org examples (template
 repo, scaffold donors, trailer values): `references/shikanime.md`.
 
 - [Probe the account and the target repo](#probe-the-account-and-the-target-repo)
-- [Copy the 5-ruleset template](#copy-the-5-ruleset-template)
+- [Copy the ruleset template](#copy-the-ruleset-template)
 - [Ruleset call refusals — probe in this order](#ruleset-call-refusals--probe-in-this-order)
 - [Empty repo: create main and flip the default branch](#empty-repo-create-main-and-flip-the-default-branch)
 - [Open and merge the bootstrap PR](#open-and-merge-the-bootstrap-pr)
@@ -27,7 +27,7 @@ Org membership does NOT imply repo admin — ruleset create/delete and
 ref writes need the per-repo admin permission; an admin on other repos
 of the same org can still read `admin=false` here.
 
-## Copy the 5-ruleset template
+## Copy the ruleset template
 
 Fetch each ruleset by id (the list endpoint OMITS `rules` — always
 fetch `repos/<org>/<repo>/rulesets/<id>`), strip server fields (`id`,
