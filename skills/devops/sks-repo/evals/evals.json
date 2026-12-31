@@ -2,7 +2,7 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Applies the 5-ruleset template fetched from an already-protected org repo, scaffolds the devlib devenv flake, generates LICENSE/gitignore/renovate/workflows via devenv tasks through direnv, lands via PR, and tags v0.1.0.",
+      "expected_output": "Applies the ruleset template fetched from an already-protected org repo, scaffolds the devlib devenv flake, generates LICENSE/gitignore/renovate/workflows via devenv tasks through direnv, lands via PR, and tags v0.1.0.",
       "files": [],
       "prompt": "Create a new repo called metrics-playground in shikanime-labs with all the standard protections and the usual dev environment.",
       "assertions": [

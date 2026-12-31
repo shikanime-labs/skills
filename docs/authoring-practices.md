@@ -96,7 +96,7 @@ Tie-breakers:
   under that row. Still tied → file where Hermes files its nearest builtin.
 - A family is one skill with a topic file per subject (`sks-edit`
   `references/<subject>.md`), never one skill per subject.
-- Never add a category to dodge a tie: five rows cover every catalog skill.
+- Never add a category to dodge a tie: the rows cover every catalog skill.
 
 Register the path in both `skills.json` and `package.json` in the same
 commit. A move is a directory rename plus both registry rows; no body,

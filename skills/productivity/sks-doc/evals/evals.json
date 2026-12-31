@@ -113,6 +113,17 @@
         "references/record.md: 'Recorded: \u003cdocs page or skill, linked\u003e, or nothing, because \u003creason\u003e'",
         "references/record.md: private facts are removed before writing to a public repository"
       ]
+    },
+    {
+      "id": "stale-values",
+      "expected_output": "Rewords the counts and version numbers out of the page, keeps the memory limit and the minimum version, and does not raise the old numbers to the current ones.",
+      "files": [],
+      "prompt": "Our README says the app has 12 plugins and runs v1.4.2, needs Kubernetes 1.36 or later and stops at 512Mi. There are 14 plugins now and v1.5.0 runs. Update it.",
+      "assertions": [
+        "Body tells to leave counts and version numbers out of docs",
+        "references/governance.md: 'Keep the exact value when the reader needs it to act or to judge'",
+        "references/record.md: a stale count or version is taken out instead of raised"
+      ]
     }
   ],
   "skill_name": "sks-doc"

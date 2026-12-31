@@ -21,9 +21,10 @@ pull request:
 | a choice between real alternatives | a decision record, once the user agrees (`references/adr.md`) |
 | nothing a reader relies on | nothing |
 
-Search for the old name or value to find the pages. Fix a page that is wrong;
-do not add a second page beside it. A wiki that indexes `docs/` follows after
-the merge.
+Search for the old name or value to find the pages. When it is a count or a
+version, take it out instead of raising it (`references/governance.md`). Fix a
+page that is wrong; do not add a second page beside it. A wiki that indexes
+`docs/` follows after the merge.
 
 ## 2. Record the lesson
 

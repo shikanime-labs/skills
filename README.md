@@ -145,7 +145,7 @@ Hermes has no setting to hide a skill from its commands, so it lists them all.
 All skills follow the [Agent Skills](https://agentskills.io/specification)
 specification, compatible with the
 [Hermes format](https://hermes-agent.nousresearch.com/docs). Skills live in
-five subdirectories named after the Hermes built-in categories:
+subdirectories named after the Hermes built-in categories:
 `skills/devops/` (operates a running system: release, backport, landing,
 maintenance), `skills/software-development/` (operates on code: authoring
 families, the local code loop, and the GitHub review loop),
@@ -173,7 +173,7 @@ Operates a running system: release, landing, maintenance, sweeps.
 | `sks-land` | both | Use when merging or landing a target-org PR after sks-converge and review approval, or fastlaning one the user calls trivial: run the gates, merge, close the linked issue deliberately. |
 | `sks-maintenance` | direct | Use when updating dependencies or runtimes, or maintaining the org's repos and fleet: Renovate and language bumps, nixpkgs upgrades, and the issue → PR → land → post-merge validation loop. |
 | `sks-release` | direct | Use when cutting a release of the skills catalog: verify green main, bump manifest versions, signed tag, published notes, RC pre-release when unproven. |
-| `sks-repo` | direct | Use when creating a new org repo: apply the 5-ruleset protection template, bootstrap the devlib devenv scaffold, and tag v0.1.0. |
+| `sks-repo` | direct | Use when creating a new org repo: apply the ruleset protection template, bootstrap the devlib devenv scaffold, and tag v0.1.0. |
 | `sks-schedule` | both | Use when creating, editing or auditing scheduled agent jobs, or running or authoring a sweep: job naming, producer contract, idempotency keys, silent when green, who applies a finding. |
 | `sks-task` | both | Use when a task, todo, timeline, kanban card, or GitHub tasklist needs a home or a runner: classify it by lifetime and audience, then route it to the surface and skill that owns it. |
 

@@ -9,6 +9,7 @@ fallbacks, not mandatory repository structure.
 
 - [The four roles](#the-four-roles)
 - [One owner per fact](#one-owner-per-fact)
+- [Values that go stale](#values-that-go-stale)
 - [Adoption](#adoption)
 - [Wiring the harness](#wiring-the-harness)
 - [Docs are evidence](#docs-are-evidence)
@@ -36,6 +37,31 @@ belongs to status. "Why was the legacy auth path removed?" belongs to
 history or an ADR. Other files link to the canonical owner rather than
 copying it. A small repository may keep several roles in one file when the
 sections are clearly separated and each fact still has one owner.
+
+## Values that go stale
+
+A count or a version in prose has an owner already: the code, the lock file or
+the list it counts. The copy in the docs is wrong after the next change, and no
+check notices.
+
+| Instead of | Write |
+| --- | --- |
+| "installs eight plugins" | "installs the plugins", or a link to their list |
+| "runs v1.144.1" | nothing, or a link to the file that pins it |
+| "in three languages" | "in every language" |
+| "needs three edits: a, b and c" | "also edit b and c" |
+| `uses: owner/action@v10.1.0` in an example | `uses: owner/action@<version>` |
+| "version 18 is held back" | what blocks the upgrade, and what to check before it |
+
+Keep the exact value when the reader needs it to act or to judge:
+
+- a limit, a threshold, a timeout, a size, a port
+- a minimum version, or the name of a standard
+- a measurement or a decision, with its date
+- a number that is the rule itself, such as "two copies must never run at once"
+
+When unsure, ask what happens if the value changes tomorrow and nobody edits
+the page. If the page is then wrong, take the value out.
 
 ## Adoption
 
@@ -135,6 +161,9 @@ verification step. Check, mechanically:
 - The ADR index matches the `docs/adr/` directory — no missing rows, no
   orphan files, valid statuses.
 - No orphan docs: a page nothing links to and no index lists.
+- No count or version in prose that the reader does not need. Search for
+  number words and `v1.2`-like strings, and judge each hit against
+  [Values that go stale](#values-that-go-stale).
 
 Report findings as warnings (review prompts) or failures (mechanically
 provable integrity breaks); history differences are warnings, because

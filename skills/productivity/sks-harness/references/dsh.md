@@ -19,7 +19,7 @@ locate the skill that carries that detail.
   `caveman`/`ponytail` families, `cavecrew`, `megacave`,
   `ultracave`, `github`). Docs: skills also load from
   `.agents/skills/` — observed here as `~/.agents/skills/` holding
-  62 skills, including the whole `sks-*` catalog this file ships in.
+  the whole `sks-*` catalog this file ships in, among others.
 
 ### Resync this catalog
 
