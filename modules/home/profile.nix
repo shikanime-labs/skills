@@ -11,11 +11,10 @@ let
   cfg = config.programs.hermes-profiles.${name};
   defaults = lib.importJSON (
     pkgs.runCommand "hermes-profile-${name}.json" { nativeBuildInputs = [ pkgs.yq-go ]; } ''
-      yq -o=json ${source}/config.yaml > "$out"
+      yq -o=json ${../../profiles + "/${name}/config.yaml"} > "$out"
     ''
   );
   json = pkgs.formats.json { };
-  source = ../../profiles + "/${name}";
 in
 {
   config = {
@@ -29,9 +28,9 @@ in
         if file == "config.yaml" then
           "${json.generate "hermes-profile-${name}-config.json" cfg.settings}"
         else
-          source + "/${file}"
+          ../../profiles + "/${name}/${file}"
       )
-    ) (builtins.readDir source);
+    ) (builtins.readDir (../../profiles + "/${name}"));
   };
   options.programs.hermes-profiles.${name}.settings = lib.mkOption {
     inherit (json) type;
