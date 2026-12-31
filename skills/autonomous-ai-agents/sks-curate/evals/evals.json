@@ -7,9 +7,9 @@
       "prompt": "Compress sks-dev so it loads leaner without dropping the gate steps.",
       "assertions": [
         "Body: whole-catalog shortcut — 'scripts/catalog-audit.py' prints the per-skill JSON audit",
-        "Body: a quoted literal must sit on 'ONE line' of the wrapped body",
-        "Body: a rule that lives in a 'references/\u003cfile\u003e.md' body grades against 'THAT file'",
-        "Body: when the mirror file is a 'strict superset', copy the mirror file wholesale",
+        "references/evals.md: Body: a quoted literal must sit on 'ONE line' of the wrapped body",
+        "references/evals.md: Body: a rule that lives in a 'references/\u003cfile\u003e.md' body grades against 'THAT file'",
+        "references/local-copies.md: Body: when the mirror file is a 'strict superset', copy the mirror file wholesale",
         "Body: 'Reconcile `role` and `depends_on` with the reworked body'",
         "Body: 'A block moved between files takes its pointers with it'",
         "See also: 'sks-harness' for environment and harness facts, tool choice; read it first",
@@ -19,15 +19,14 @@
         "Body contains at least one '##' heading",
         "Body contains the word 'compress'",
         "Body mentions a token budget",
-        "Body requires refreshing evals",
+        "Body: 'Refresh the evals' in the same commit",
         "Body requires a contrastive probe over the unchanged assertion set",
-        "Body: a discriminative assertion proves the text is new, not true — check each curator-distilled command against the binary before it ships",
-        "Body points at the contrastive grading procedure in `sks-edit` `references/toolchain.md`",
-        "Body distinguishes 'invariant' and 'domain' edit axes",
+        "references/evals.md: Body: a new assertion proves the text is new, not true: check each command against the binary",
+        "references/evals.md: Body: 'Contrastive grading' in `sks-edit` `references/toolchain.md`",
         "Body requires assertions 'FIRST' derived from the old body",
         "Body keeps safety and gate steps during compression",
-        "Body requires a multi-edit script to start with `set -e` and to anchor each insert on one physical line the formatter cannot rewrap, asserting exactly one match",
-        "Body: `git status --porcelain` in the mirror must stay empty between resyncs"
+        "references/evals.md: Body: start a multi-edit script with `set -e` and anchor each edit on one physical line the formatter cannot rewrap, asserting exactly one match",
+        "references/local-copies.md: Body: `git status --porcelain` in the mirror must stay empty between resyncs"
       ]
     },
     {
@@ -39,7 +38,7 @@
         "YAML frontmatter parses and 'name' equals 'sks-curate'",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body mentions 'grounding'",
+        "Body: sort every rule with the four questions in 'docs/authoring-practices.md'",
         "Body mentions 'progressive disclosure'",
         "Body requires reporting the delta in numbers"
       ]
@@ -77,13 +76,15 @@
     },
     {
       "id": 6,
-      "expected_output": "Fails the audit for a missing tracker line and prescribes adding the catalog-standard execution-ledger wording (harness toolset in sks-task references/hermes.md).",
+      "expected_output": "Reads references/lean-pass.md: measures the cost, checks what each harness does now, sorts rules with the four questions, and asks the user which family to start with before rewriting. One family is one PR.",
       "files": [],
-      "prompt": "Audit the curation copy in /tmp/fake-skill: it has frontmatter and a procedure but does the body pass the tracker-line check?",
+      "prompt": "We have way too many skills and too much process, cut it down.",
       "assertions": [
-        "Response names the missing execution-ledger tracker line as the audit defect",
-        "Response prescribes adding the tracker line in the catalog-standard wording",
-        "Response does not require the tracker line at a fixed position in the body"
+        "Body: 'too much process' reads `references/lean-pass.md`",
+        "references/lean-pass.md: Body: show the sorted sample and let the user choose the scope",
+        "references/lean-pass.md: Body: 'One family is one PR'",
+        "references/lean-pass.md: Body: list each removed rule in the PR with where it went",
+        "Response asks the user to choose a family before it rewrites any skill"
       ]
     },
     {
@@ -212,6 +213,48 @@
         "references/evolution.md: Body requires 'provenance-blind' judges where picking the 'base output' is valid",
         "references/evolution.md: Body names the recursion shapes 'width' and 'depth'",
         "references/evolution.md: Body mentions open manufacturing or self-accumulation"
+      ]
+    },
+    {
+      "id": 21,
+      "expected_output": "Reads the harness's session records before editing any text, names the largest cost with a number and a cause, and prefers a harness cap over a shorter skill when a run had no limit.",
+      "files": [],
+      "prompt": "Our agents burned through the token budget last night. Shorten the skills so it stops.",
+      "assertions": [
+        "references/lean-pass.md: Body: when the complaint is tokens or speed, read the harness's session records before editing text",
+        "references/lean-pass.md: Body: 'Text is not a limit'",
+        "Response names the cause of the token use before it proposes a skill edit"
+      ]
+    },
+    {
+      "id": 22,
+      "expected_output": "Folds the skill, searches prompts, webhooks, cron jobs, profiles and other repositories for the old name, moves callers first and states the merge order, and reads the review comments on the current head before queueing.",
+      "files": [],
+      "prompt": "Fold sks-tldr into sks-doc and delete it, then merge.",
+      "assertions": [
+        "references/lean-pass.md: Body: search the prompts, webhooks, cron jobs, profiles and other repositories that call skills by name",
+        "references/lean-pass.md: Body: read the review comments on the current head before it enters the merge queue",
+        "references/lean-pass.md: Body: an update leaves removed skills in place, where they still trigger"
+      ]
+    },
+    {
+      "id": 23,
+      "expected_output": "Drops the rule as asked, and searches the catalog and profiles for contradicting text. Had the user not asked, it would have checked with them first.",
+      "files": [],
+      "prompt": "This rule in sks-triage looks arbitrary, just drop it while you're compressing.",
+      "assertions": [
+        "references/lean-pass.md: Body: search the whole catalog and `profiles/` for the subject of each rule",
+        "references/lean-pass.md: Body: a rule that looks arbitrary may be the user's own"
+      ]
+    },
+    {
+      "id": 24,
+      "expected_output": "Backs up the copy, shows each local edit with a suggestion to keep or drop it, and changes nothing until the user chooses.",
+      "files": [],
+      "prompt": "My installed copy of sks-land has local edits. Update it to the latest.",
+      "assertions": [
+        "references/local-copies.md: Body: show the user each local edit with a suggestion to keep or drop it, and change nothing until they choose",
+        "references/local-copies.md: Body: back up the copy; a dropped edit may be their own rule"
       ]
     }
   ],

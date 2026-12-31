@@ -61,7 +61,7 @@
     },
     {
       "name": "sks-curate",
-      "description": "Use when improving, compressing or resyncing skills and profiles, evolving the agent from experience, or turning a source (URL, book, code directory, notes) into a skill: evals, one PR, resync.",
+      "description": "Use when improving, merging, compressing or resyncing skills and profiles, evolving the agent from experience, or turning a source (URL, book, code directory, notes) into a skill: evals, PR, resync.",
       "path": "skills/autonomous-ai-agents/sks-curate"
     },
     {

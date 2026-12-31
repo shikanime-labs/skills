@@ -5,8 +5,8 @@ Common org rules: `sks-harness` → `references/shikanime.md`.
 ## Mirror catalog
 
 - Repo doctrine ships only the `sks` and `cpn` skill families; local
-  mirror-only categories stay untracked (see the mirror bullets in the body's
-  Pitfalls).
+  mirror-only categories stay untracked (see
+  `references/local-copies.md`).
 - Mirror catalog lives untracked; syncs can cull it silently. `origin/main`
   tracks only a subset of the operational catalog
   (~196 `SKILL.md` dirs on disk); whole categories (`apple/`, `media/`,
