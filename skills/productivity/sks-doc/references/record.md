@@ -22,9 +22,10 @@ pull request:
 | nothing a reader relies on | nothing |
 
 Search for the old name or value to find the pages. When it is a count or a
-version, take it out instead of raising it (`references/governance.md`). Fix a
-page that is wrong; do not add a second page beside it. A wiki that indexes
-`docs/` follows after the merge.
+version that the reader does not need, take it out instead of raising it.
+Update the ones they do need, such as a limit or a minimum version
+(`references/governance.md`). Fix a page that is wrong; do not add a second page
+beside it. A wiki that indexes `docs/` follows after the merge.
 
 ## 2. Record the lesson
 

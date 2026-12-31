@@ -48,7 +48,7 @@ check notices.
 | --- | --- |
 | "installs eight plugins" | "installs the plugins", or a link to their list |
 | "runs v1.144.1" | nothing, or a link to the file that pins it |
-| "in three languages" | "in every language" |
+| "in three languages" | "in the supported languages", or a link to their list |
 | "needs three edits: a, b and c" | "also edit b and c" |
 | `uses: owner/action@v10.1.0` in an example | `uses: owner/action@<version>` |
 | "version 18 is held back" | what blocks the upgrade, and what to check before it |
