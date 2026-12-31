@@ -177,17 +177,6 @@ When collapsing `modules/<type>/<name>/{default,nixos,home}.nix` into a single
 flat `modules/<type>/<name>.nix`, every relative import path inside the file
 must be adjusted: one fewer `../` since the file moved up one directory level.
 
-**Path adjustment rules by module type:**
-
-- NixOS profile modules (`modules/profiles/<name>.nix`): `../../` → `../`
-  (e.g. `../../../secrets` → `../../secrets`, `../../../pkgs` → `../pkgs`)
-- Home-manager modules (`modules/profiles/<name>-home.nix`): same as profiles
-  above — `../../../` → `../../`
-- NixOS user modules (`modules/users/<name>.nix`): `../../profiles/` → `../profiles/`
-  and `../../apps/` → `../apps/` (one level up to `modules/`)
-- Darwin user modules (`modules/darwin/users/<name>.nix`): `../../` → `../../`
-  (stays at 2 levels — darwin/users is nested one deeper than nixos/users)
-
 **Verification shortcut:** `nix-instantiate --parse` on every file catches syntax
 errors fast without full evaluation. Parse-check ALL module files after a
 flattening refactor — a single un-fixed path produces a cryptic "path does not

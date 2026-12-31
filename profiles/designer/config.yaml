@@ -48,9 +48,6 @@ providers:
     session_affinity_header: x-session-id
     transport: chat_completions
 skills:
-  external_dirs:
-    - ~/home/skills/skills
-    - ~/skills/skills
   auto_load:
     - sks-harness
   disabled:

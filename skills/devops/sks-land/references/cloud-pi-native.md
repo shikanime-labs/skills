@@ -30,7 +30,7 @@ console; base `main`).
 - The `main` ruleset also carries `required_signatures`: a head rewritten
   via `git commit-tree` (plumbing ignores `commit.gpgsign`) lands unsigned
   and the queue hangs CLEAN-armed with no entry. Sign manually:
-  `git cat-file commit <sha> > f; ssh-keygen -Y sign -f ~/.ssh/id_ed25519
+  `git cat-file commit <sha> > f; ssh-keygen -Y sign -f <path of id_ed25519>
   -n git f`, splice the sig in as a `gpgsig` last header,
   `git hash-object -t commit -w`, force-with-lease push. Verify via
   GraphQL `object(...) { ... on Commit { signature { isValid } } }` — REST

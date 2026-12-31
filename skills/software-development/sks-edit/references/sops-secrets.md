@@ -385,7 +385,7 @@ value.
    PUBLIC means world-readable; PRIVATE still means every repo member saw it.
 
 2. **Enumerate targets.** `git ls-tree -r --name-only origin/main |
-   grep -E '\.enc\.(yaml|yml|env|conf)$'` (or the paths the report names).
+   grep -E '\.enc\.(yaml|yml|conf|env)$'` (or the paths the report names).
    Read content with `git show origin/main:<path>` — audit what is on the
    default branch, not a stale worktree.
 

@@ -49,9 +49,6 @@ providers:
     session_affinity_header: x-session-id
     transport: chat_completions
 skills:
-  external_dirs:
-    - ~/home/skills/skills
-    - ~/skills/skills
   creation_nudge_interval: 15
   disabled:
     - manim-video

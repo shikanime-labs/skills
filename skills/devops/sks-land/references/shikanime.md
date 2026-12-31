@@ -42,14 +42,9 @@ Common org rules: `sks-harness` → `references/shikanime.md`.
   committer with the signing key's owner. The workstation default key is
   registered on `shikanime`; an agent PR authored as `yorha-operator` must be
   committed with a key registered on `yorha-operator` so the committer reads
-  `yorha-operator`. GitHub refuses one key on two accounts (`key is
-  already in use`) — generate a dedicated one:
-  `ssh-keygen -t ed25519 -N '' -f ~/.ssh/yorha_signing_ed25519`, register
-  with `POST user/ssh_signing_keys -f key="$(cat …pub)"` under the agent
-  token (needs `admin:ssh_signing_key`; `-F key=@file` is not accepted,
-  pass the body), then sign with `git -c gpg.format=ssh
-  -c user.signingkey=~/.ssh/yorha_signing_ed25519.pub commit -S`.
-  Verify on GitHub before pushing anything else:
+  `yorha-operator`. GitHub refuses one key on two accounts, so sign
+  with its own: `git -c gpg.format=ssh -c user.signingkey=<its .pub file>
+  commit -S`. Verify on GitHub before pushing anything else:
   `commits/<sha> --jq '.committer.login, .commit.verification'` must read
   `yorha-operator` + `verified=true`; a `valid` signature under the wrong
   committer is the trap, not a pass. When that key is absent from the
@@ -62,9 +57,7 @@ Common org rules: `sks-harness` → `references/shikanime.md`.
   and the gap is reported as a setup finding, never fixed by re-signing
   under a key the
   author does not own. The reverse envelope — a `shikanime`-authored PR —
-  signs with the workstation default key (`git commit -S` against a config
-  file carrying the `shikanime` `[user]` plus `gpg.format="ssh"` and
-  `user.signingkey=~/.ssh/id_ed25519.pub`),
+  signs with the workstation default key (`git commit -S`),
   pushes over HTTPS as `shikanime`, and takes the approval from
   `yorha-operator`; the push-actor set then excludes the approver by
   construction.

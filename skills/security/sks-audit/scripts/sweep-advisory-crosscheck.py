@@ -36,6 +36,14 @@ DEFAULT_ECOSYSTEMS = [
     "maven",
     "nuget",
 ]
+CLEAN_ENV = [
+    "env",
+    "-uhttp_proxy",
+    "-uHTTP_PROXY",
+    "-uhttps_proxy",
+    "-uHTTPS_PROXY",
+    "GIT_TERMINAL_PROMPT=0",
+]
 SEVERITY_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 SKIP_DIRS = {".git", "node_modules"}
 
@@ -44,21 +52,11 @@ class SweepError(Exception):
     pass
 
 
-def clean_env():
-    env = dict(os.environ)
-    for key in list(env):
-        if key.lower() in ("http_proxy", "https_proxy"):
-            del env[key]
-    env["GIT_TERMINAL_PROMPT"] = "0"
-    return env
-
-
 def run(command, cwd=None):
     return subprocess.run(
-        command,
+        [*CLEAN_ENV, *command],
         check=False,
         cwd=cwd,
-        env=clean_env(),
         capture_output=True,
         text=True,
     )

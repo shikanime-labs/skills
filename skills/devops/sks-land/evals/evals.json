@@ -143,7 +143,7 @@
         "runtime-notes.md: 'Building the document from `-f` kwargs and then hand-prefixing `query=`'",
         "runtime-notes.md: 'and the API rejects the whole call'",
         "runtime-notes.md: lint the builder with `py_compile` and render every document to stdout before the first write",
-        "runtime-notes.md: '`-F` for `ID!`/`Int!` variables, `-f` for strings'",
+        "runtime-notes.md: '`-F` for ID and Int variables, `-f` for strings'",
         "runtime-notes.md: 'Type mismatch on variable $t'",
         "runtime-notes.md: repeat the flag on every variable, never `-F id=$ID sha=$SHA`",
         "references/shikanime.md: the mirror WIP is the SAME change's superseded first draft, and the reviewed text on `main` is its strict superset, so take `main` wholesale",

@@ -115,8 +115,8 @@ was deployed, and name what to watch.
 ## `hashedPasswordFile` for a new account
 
 With `users.mutableUsers = true` (the default), activation applies the hash
-only while the account has no `/etc/shadow` entry, and a missing file is a
-warning. When the secret fails to decrypt on the first switch, the account is
+only while the account has no shadow entry, and a missing file is a warning.
+When the secret fails to decrypt on the first switch, the account is
 created locked and no later switch repairs it: key login works, `sudo` never
 does. Ask for a check per host after rollout: the shadow hash starts with `$`
 and `sudo -v` succeeds. The remedy is a manual `passwd`.

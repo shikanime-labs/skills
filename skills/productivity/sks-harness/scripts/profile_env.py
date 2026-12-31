@@ -75,12 +75,12 @@ def main(argv=None):
         parser.error(f"no config.yaml in {home}")
 
     source = values(home / ".env")
-    source.update({name: value for name, value in os.environ.items() if value})
     unknown, stale = set(), False
     for profile in [home, *sorted((home / "profiles").glob("[!.]*/"))]:
         needed = referenced(home / "config.yaml", profile / "config.yaml")
         current = values(profile / ".env")
-        known = {name: source[name] for name in needed if source.get(name)}
+        found = {name: os.getenv(name) or source.get(name) for name in needed}
+        known = {name: value for name, value in found.items() if value}
         unknown |= {name for name in needed - known.keys() if not current.get(name)}
         wrong = {name: v for name, v in known.items() if current.get(name) != v}
         label = "default" if profile == home else profile.name

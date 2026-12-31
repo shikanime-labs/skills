@@ -7,6 +7,7 @@ Harness-specific resync paths for Hermes agents. The neutral flow lives in
 
 ```bash
 hermes skills tap add <org>/<repo> 2>/dev/null || true
+hermes skills install --yes <org>/<repo>/skills/<category>/<skill>  # new skill
 hermes skills update            # every outdated skill
 hermes skills update <skill>    # one skill by name
 ```
@@ -21,10 +22,10 @@ Re-adding the tap (it may already exist) points it at the current repo.
 cp -r skills/<category>/<skill> ~/.hermes/skills/   # edit/ or workflow/
 ```
 
-Repeat per updated skill. Hermes's security scan blocks some catalog skills
-from the tap; `sks-review` and `sks-harness` stay blocked with `--force`.
-Copy those. Resolve the real home from `$HERMES_HOME` when a profile is
-active (`~/.hermes/profiles/<name>/skills/...`), never hardcode `~/.hermes`.
+Repeat per updated skill, only for one that Hermes's security scan blocks. The
+catalog is written to pass that scan, so also fix the blocked line. Resolve the
+real home from `$HERMES_HOME` when a profile is active
+(`~/.hermes/profiles/<name>/skills/...`), never hardcode `~/.hermes`.
 
 Neither route removes a skill the catalog dropped or merged into another, so the
 old copy keeps competing for the same requests. List the installed `sks-*`
@@ -70,14 +71,12 @@ not the resync's call. Repair with `git checkout --detach origin/main`:
 the working tree moves to the landed tip and every branch stays.
 
 Install profile distributions from the durable clone at `~/skills`, never a
-scratch or `/tmp` dir a sweeper can remove. The profiles also read the
-catalog from it, so clone it there first when it is missing. A dead source
-path leaves every profile installed from it unrefreshable.
+scratch or `/tmp` dir a sweeper can remove. A dead source path leaves every
+profile installed from it unrefreshable.
 
-`skills.external_dirs` lists the clone twice. In a container, commands run
-with `~` at `$HERMES_HOME/home`, while Hermes itself reads its settings with
-`~` at `$HERMES_HOME`, so it finds the clone at `~/home/skills`. Hermes skips
-the path that doesn't exist.
+The clone gives the profiles no skills. Install the catalog in each profile
+with `hermes -p <name> skills install`, before a config that loads
+`sks-harness` replaces one that read the clone.
 
 When the recorded source is dead — `hermes profile update` fails with
 `Cannot resolve distribution source` — repair by re-pointing the
@@ -161,14 +160,9 @@ and confirming the new content landed.
   nested `skills/<category>/<name>/`, whichever the profile already uses.
   Count presence against both layouts as well — a check that looks only at
   the flat path reads a profile that keeps one skill nested as a skill short.
-- **Install-if-missing scopes profiles, never skills.** A profile whose
-  `skills/` holds only bundled category dirs ships no catalog copies by
-  design (the reviewer profile); a sync loop that copies every unshipped
-  skill flat into every profile installs the whole catalog where none was
-  meant to live. Target only skill dirs already present, and install a
-  missing catalog skill only where that profile already carries catalog
-  copies. Profiles are mostly store-served (`skills.external_dirs`):
-  those copies follow the store path, never an rsync.
+- **Every profile carries the whole catalog.** Install a skill that a profile
+  lacks with `hermes -p <name> skills install`, never with a copy: Hermes
+  doesn't update a skill it did not install.
   Expect whole-tree drift, not just the landed PR's files (untouched
   skills lag too), so diff the whole catalog per profile and verify with
   `diff -rq <repo skill> <copy>` empty for every shipped skill.
@@ -204,13 +198,10 @@ and confirming the new content landed.
   15 skills identical. After every landing, diff the whole catalog per
   profile and resync from a pristine export.
 - **Drive parity from a pristine export.** Export with
-  `git archive <sha> skills profiles` into a scratch dir. Store-served
-  profiles (`skills.external_dirs`) are outside the loop: their copies
-  follow the store path, never an rsync. For the remaining profiles loop
-  `diff -rq` over `skills/*/*` but only for skill dirs already present —
-  a missing destination is not drift, and syncing it would install the
-  catalog into a profile that ships no copies (reviewer). Apply each
-  drifted dir with `rsync -a --delete`, then re-run the `diff -rq` loop.
+  `git archive <sha> skills profiles` into a scratch dir. For each profile
+  loop `diff -rq` over `skills/*/*`. Update a drifted skill with
+  `hermes -p <name> skills update <skill>`, and use `rsync -a --delete` only
+  for a copy Hermes did not install, then re-run the `diff -rq` loop.
   An empty re-check is the parity proof.
 - **A profile-parity check aborts unless the exported file count equals
   the expected count.** `git archive` matched none of a script's glob

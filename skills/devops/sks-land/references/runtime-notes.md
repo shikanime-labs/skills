@@ -92,7 +92,7 @@ responses.
   reads `query=query…` and the API rejects the whole call. Lint the builder
   with `py_compile` and render every document to stdout before the first
   write; eyeball its first 80 characters.
-- `-F` for `ID!`/`Int!` variables, `-f` for strings: a mutation declaring
+- `-F` for ID and Int variables, `-f` for strings: a mutation declaring
   `$t:ID!` and `$p:String!` takes the thread id as `-F t=PRRT_…` and the
   body as `-f p=<text>`; an `ID!` passed as `-f` arrives as a plain string
   and the API answers `Type mismatch on variable $t`. Repeat the flag on
