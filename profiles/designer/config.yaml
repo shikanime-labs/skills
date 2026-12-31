@@ -18,9 +18,9 @@ delegation:
   max_concurrent_children: 2
   max_iterations: 30
 fallback_providers:
-  - model: shikanime/mesh-auto:vision
+  - model: shikanime/mesh-auto
     provider: custom:shikanime
-  - model: shikanime/free-auto:vision
+  - model: shikanime/free-auto
     provider: custom:shikanime
 image_gen:
   provider: nous
@@ -28,7 +28,7 @@ memory:
   provider: honcho
 model:
   base_url: https://inference.i.shikanime.studio/v1
-  default: shikanime/flash-auto:vision
+  default: shikanime/flash-auto
   provider: custom:shikanime
 platform_toolsets:
   cli:
@@ -45,14 +45,12 @@ plugins:
 providers:
   shikanime:
     api: https://inference.i.shikanime.studio/v1
-    default_model: shikanime/flash-auto:vision
+    default_model: shikanime/flash-auto
     key_env: INFERENCE_API_KEY
     models:
-      shikanime/flash-auto:vision:
+      shikanime/flash-auto:
         supports_vision: true
-      shikanime/free-auto:vision:
-        supports_vision: true
-      shikanime/mesh-auto:vision:
+      shikanime/pro-auto:
         supports_vision: true
     session_affinity_header: x-session-id
     transport: chat_completions

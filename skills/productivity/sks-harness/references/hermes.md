@@ -75,8 +75,7 @@ The harness carries a visual surface beside the six primitives:
 
 - `vision_analyze` loads an image — local path, url, or screenshot
   capture path — into the conversation so the agent can see it. The
-  fleet uses the `:vision` routers (`shikanime/flash-auto:vision`), whose
-  models all accept images, but Hermes only knows it from
+  fleet's default models accept images, but Hermes only knows it from
   `providers.shikanime.models.<model>.supports_vision: true`, because no
   catalog lists the routers. Without that, or with an `auxiliary.vision`
   model set, the agent gets a written description instead of the image.
