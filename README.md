@@ -186,7 +186,7 @@ Operates on code: authoring families, the local loop, the GitHub review loop.
 | `sks-comment` | both | Use when reading, writing, updating, hiding or moderating comments on issues, PRs, or discussions, or locking a conversation: extraction, the directed-value bar, look-back, Hide classifiers. |
 | `sks-commit` | both | Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks such as gitlint or DCO win. |
 | `sks-converge` | both | Use when a branch needs restacking, conflicts or has diverged, a PR's review threads or red checks need reconciling before landing, or a PR, check run or issue must be watched to its end state. |
-| `sks-design` | direct | Use when designing or redesigning an interface — landing page, app screen, dashboard, deck, or report — with a taste anchor, a real component system, and screenshot verification. |
+| `sks-design` | direct | Use when building, changing or redesigning a web page, app screen, component, style, dashboard, deck or report: taste anchor, real component system, screenshot verification. |
 | `sks-dev` | both | Use when changing code in a target org's repo — a feature, fix or refactor — from its own git worktree to landing: branching, commits, push to origin, branch tracking, plain PR merge or direct push. |
 | `sks-edit` | both | Use when writing code, manifests, secrets, docs, GitHub text or skills, or humanizing prose that reads as AI output: match the edited file to a topic and load its reference. |
 | `sks-investigate` | both | Use when investigating a bug, test failure, build break, or unexpected behavior — find root cause, form a hypothesis, and propose a solution, never apply the fix itself. |
@@ -271,7 +271,8 @@ on the machine are lost. Create the profile's `.env` yourself.
 Each profile's `config.yaml` and the Home Manager module list
 `sks-harness`, the catalog's entry point, under `skills.auto_load`, so every
 new session starts with it fully loaded in the system prompt. It routes to
-the other skills, which load when the work needs them.
+the other skills, which load when the work needs them. `designer` also loads
+`sks-design`, because all its work needs it.
 
 The `orchestrator` profile loads none, so it starts light. It takes multi-step
 work from an agent that loads no catalog skill itself, runs it through the

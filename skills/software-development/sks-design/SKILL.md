@@ -1,10 +1,10 @@
 ---
 name: sks-design
 description: >-
-  Use when designing or redesigning an interface — landing page, app screen,
-  dashboard, deck, or report — with a taste anchor, a real component system, and
+  Use when building, changing or redesigning a web page, app screen, component,
+  style, dashboard, deck or report: taste anchor, real component system,
   screenshot verification.
-version: 0.1.4
+version: 0.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -80,15 +80,16 @@ work:
 
 1. Model tier and vision. Read `model.default` from the profile config,
    filtering the read with `grep -v -iE "key|token|secret"`. A flash-tier
-   or free model with unconfirmed image input caps every later step.
+   or free model caps every later step. Then check that a `vision_analyze`
+   result attaches the image: a written description means the harness does
+   not know that the model accepts images (`sks-harness`
+   `references/hermes.md`).
 2. Routing. Count the sessions that wrote a UI file (`.css`, `.scss`,
    `.tsx`, `.jsx`, `.vue`, `.svelte`, `.html`) through `write_file` or
-   `patch` with no `skill_view` of a design skill before it. This skill
-   routes by its description line alone — the harness has no trigger
-   that force-loads a skill — so a request phrased as a feature never
-   loads it. The only way to reach the model at the moment of a write is
-   a plugin `pre_tool_call` hook returning a block whose message names
-   this skill; treat that as a hypothesis to measure, not a fix.
+   `patch` with no `skill_view` of a design skill before it, leaving out
+   profiles that auto-load this skill. Elsewhere it loads from its
+   description and from the design rule in `sks-harness`, so a request
+   worded as a feature can miss it.
 3. Feedback. Count `vision_analyze` calls. Step 6 does not run by
    itself: a profile that never reads a screenshot is designing blind.
 
@@ -107,6 +108,9 @@ feedback stay unwired.
   `sks-dev`; route prose to `sks-edit` `references/text.md`.
 
 ## Procedure
+
+A small change to an existing interface keeps its direction and system: do
+steps 4 to 6 for what changed, then run the repo's checks.
 
 1. Name the surface archetype. Choose one: Monitor, Operate, Compare,
    Configure, Decide/Learn, Explore, or Command/Inspect. Write one sentence:

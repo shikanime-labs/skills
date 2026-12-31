@@ -5,7 +5,7 @@ description: >-
   from its own git worktree to landing: branching, commits, push to origin,
   branch tracking, plain PR merge or direct push.
 user-invocable: false
-version: 0.17.0
+version: 0.18.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -97,7 +97,8 @@ only at the deliberate close (`sks-triage` `references/issue-close.md`).
 
 1. Open the worktree per `sks-harness` `references/worktree.md`. Branch names
    are `fix/<slug>`, `feat/<slug>` and so on.
-2. Load `sks-edit` and the topic that matches the files.
+2. Load `sks-edit` and the topic that matches the files. A change to how an
+   interface looks follows the design rule in `sks-harness` first.
 3. For a behavior change, write the test first and see it fail for the intended
    reason. A failure from broken setup is not that.
 4. Run the repo's own pinned checks over what changed. A check that could not

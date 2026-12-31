@@ -5,7 +5,7 @@ description: >-
   Mistral Vibe, dsh, Claude Code), or running gh as another account: ecosystem
   map, environment facts, identity switch.
 user-invocable: false
-version: 0.12.1
+version: 0.13.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -128,7 +128,9 @@ so and offer the fold. A new paradigm needs its reason written in the change.
 | Status block at the end of a loop | `sks-tldr` |
 
 Load `sks-commit` before any commit and `sks-pr` before any pull request,
-whatever the size of the change.
+whatever the size of the change. Load `sks-design` before the first edit that
+changes how a page, component or stylesheet looks, even when the request is
+worded as a feature or a fix.
 
 ## Coordination ladder
 
