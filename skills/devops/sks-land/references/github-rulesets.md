@@ -13,7 +13,7 @@ Safe required set for the org's nix repos: the stable pair
 `nix / Checks (x86_64-linux, ubuntu-latest)` +
 `nix / Checks (aarch64-linux, ubuntu-24.04-arm)`. Repos whose CI is a pure
 matrix (minishells) get no required checks — auto-merge gates on approval
-only. Repos emitting only setup jobs (actions, knix) gate on
+only. Repos emitting only setup jobs (actions) gate on
 `nix / Setup Checks Jobs`.
 
 ## Ruleset API param names

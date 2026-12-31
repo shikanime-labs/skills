@@ -101,7 +101,7 @@ secrets, payments, or adds an API endpoint, also run the semantic
 checklist in `references/security-checklist.md` — the scan catches the
 known shapes, the checklist catches the missing defenses.
 
-**3b — NixOS-module repos.** For knix/machines/manifests-class PRs
+**3b — NixOS-module repos.** For machines/manifests-class PRs
 load `references/nixos-modules.md` and run its checks alongside this
 pass.
 

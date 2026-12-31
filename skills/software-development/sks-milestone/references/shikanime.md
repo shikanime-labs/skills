@@ -30,8 +30,8 @@ Nix repos (root a `flake.nix`, non-archived; verified by live scan — GitHub
 repo list ∩ `flake.nix` probe):
 
 - `shikanime-labs`: .github, actions, algorithm, colemak, cpin-operator,
-  curriculum-vitae, dashboards, devlib, dotfiles, enhancements, identities,
-  knix, machines, manifests, minishells, skills, tailnet, wharf, xqbit
+  curriculum-vitae, dashboards, devlib, dotfiles, enhancements,
+  machines, manifests, minishells, skills, tailnet, wharf, xqbit
 - `shikanime-studio`: .github, hakurei, tailscale-gateway, websites
 - `shikanime-x`: curriculum-vitae, enhancements
 

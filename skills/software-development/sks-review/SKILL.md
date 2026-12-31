@@ -52,7 +52,7 @@ stays reports-only.
 | Local diff, no PR | `references/pr.md` (local-diff items only) |
 | Issue | `references/issue.md` |
 | Upstream NixOS/nixpkgs PR | `references/nixpkgs.md` |
-| NixOS-module repo PR (knix, machines, manifests class) | `references/nixos-modules.md` |
+| NixOS-module repo PR (machines, manifests class) | `references/nixos-modules.md` |
 | Catalog or repo-local skill diff | `references/skills.md` |
 | Dependency/lockfile bump PR — lock blob, vendor tree, Actions pin | `references/dependency-bumps.md` (routes to one file per ecosystem) |
 | Container image tag/digest bump PR | `references/image-bumps.md` |
@@ -115,7 +115,7 @@ posting. Each one ends the review with a one-line result:
   `references/issue.md`
 - "review this nixpkgs PR", "is this package update good to merge" →
   `references/nixpkgs.md`
-- PRs in NixOS-module repos (knix, machines, manifests class) — the
+- PRs in NixOS-module repos (machines, manifests class) — the
   generic pass misses them; load `references/nixos-modules.md`
 - PRs touching catalog skills (`skills/**`, `.agents/skills/**`) — the
   generic pass misses convention drift; load `references/skills.md`

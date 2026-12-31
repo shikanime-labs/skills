@@ -7,7 +7,7 @@ dive below this intro; the load-bearing rules stay inline.
 
 ## When to Use
 
-- PRs in NixOS-module repos (knix, machines, manifests class)
+- PRs in NixOS-module repos (machines, manifests class)
 - A diff adds `sopsFile`, `secretGenerator`, or other path
   literals inside a Nix module
 
@@ -48,7 +48,7 @@ a finding under the `sks-review` flag test.
 
 ## NixOS Module Review (deep dive)
 
-These checks cover the NixOS-module repos (knix, machines, manifests
+These checks cover the NixOS-module repos (machines, manifests
 class) that dominate the org's review queue; the generic pass misses
 them.
 

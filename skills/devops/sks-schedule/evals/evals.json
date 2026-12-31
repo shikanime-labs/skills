@@ -43,7 +43,7 @@
       "id": 4,
       "expected_output": "Routes the request away from sks-schedule: a cluster CronJob belongs to the manifests surface, not the Hermes cron store, and the skill's When to Use section draws that boundary.",
       "files": [],
-      "prompt": "Set up a nightly Kubernetes CronJob in knix that rotates the Loki logs.",
+      "prompt": "Set up a nightly Kubernetes CronJob in manifests that rotates the Loki logs.",
       "assertions": [
         "Body's When to Use section excludes kube CronJobs in the cluster",
         "references/hermes.md distinguishes the Hermes cron store in jobs.json from the cluster CronJob surface"
