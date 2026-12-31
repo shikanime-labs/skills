@@ -238,6 +238,9 @@ Every `references/*.md` in the catalog obeys:
    eval-schema/pointer checks over `evals/<topic>.json`); run it before
    shipping a topic change.
 
+   The agent runs below cost tokens and are optional: offer them, let the
+   maintainer decide, and say in the PR whether they ran.
+
    The loop runs in `<skill>-workspace/iteration-N/eval-M/` per test case,
    with one `eval_metadata.json` per eval carrying the prompt and
    assertions. Create the directories as you go.

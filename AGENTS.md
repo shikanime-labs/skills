@@ -131,8 +131,9 @@ categorization table and tie-breakers live in `docs/authoring-practices.md`.
 Bodies stay at the instruction layer; implementation and org specifics
 live in per-skill references loaded on demand.
 
-_Each skill must include a valid `SKILL.md` with YAML frontmatter. Test against
-the target agent before submitting_
+_Each skill must include a valid `SKILL.md` with YAML frontmatter. A
+test with the target agent is optional, because it costs tokens: the maintainer
+decides, and the PR says whether one ran_
 
 ## Environment
 
