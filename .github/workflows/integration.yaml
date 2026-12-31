@@ -19,7 +19,7 @@ permissions:
       CACHIX_AUTH_TOKEN:
         required: false
       OPERATOR_PRIVATE_KEY:
-        required: true
+        required: false
   workflow_dispatch: {}
 jobs:
   nix:
@@ -32,7 +32,7 @@ jobs:
       OPERATOR_PRIVATE_KEY: ${{ secrets.OPERATOR_PRIVATE_KEY }}
     uses: $/.github/workflows/nix.yaml
     with:
-      cachix-name: shikanime-studio
+      cachix-name: shikanime-labs
   integration:
     name: Integration
     if: ${{ always() && github.event_name == 'merge_group' }}
