@@ -74,8 +74,9 @@ effect on agent behavior is not.
 ## Another team's catalog
 
 The method carries over, the conventions do not. Follow that repository's own
-instructions for language, commits, approval and merging, and keep personal
-conventions and private details out. Ask before hiding skills from the menu or
+instructions for language, commits, approval and merging, run its own checks
+instead of the gates in step 8, and keep personal conventions and private
+details out. Ask before hiding skills from the menu or
 reversing a choice an earlier PR made, because both change how teammates work.
 Read the merge method from the branch rules of each repository.
 
