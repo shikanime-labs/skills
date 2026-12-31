@@ -68,7 +68,6 @@
       ];
       perSystem = { config, pkgs, ... }: {
         checks = {
-          inherit (config.packages) hermes-profile-config;
           default = config.packages.default;
           ty =
             pkgs.runCommand "ty-check"
@@ -90,21 +89,18 @@
           devlib.devenvModules.python
           devlib.devenvModules.shell
         ];
-        packages = {
-          default = pkgs.python3Packages.buildPythonPackage {
-            installPhase = ''
-              runHook preInstall
-              mkdir -p "$out/share"
-              cp -r skills "$out/share/skills"
-              runHook postInstall
-            '';
-            nativeCheckInputs = [ pkgs.python3Packages.pytestCheckHook ];
-            pname = "shikanime-skills";
-            pyproject = false;
-            src = ./.;
-            version = "2.1.0";
-          };
-          hermes-profile-config = pkgs.callPackage ./pkgs/hermes-profile-config { };
+        packages.default = pkgs.python3Packages.buildPythonPackage {
+          installPhase = ''
+            runHook preInstall
+            mkdir -p "$out/share"
+            cp -r skills "$out/share/skills"
+            runHook postInstall
+          '';
+          nativeCheckInputs = [ pkgs.python3Packages.pytestCheckHook ];
+          pname = "shikanime-skills";
+          pyproject = false;
+          src = ./.;
+          version = "2.1.0";
         };
       };
       systems = [
