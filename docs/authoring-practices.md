@@ -66,10 +66,11 @@ Source: agentskills.io best practices (`skill-creation/best-practices`,
   `skills.index_desc_limit` raises it.
 - **Evaluate, then iterate.** Ship `evals/evals.json` with 2-3 realistic prompts
   (varied phrasing, one edge case) and objective assertions graded with evidence
-  — not "output is good", not exact-phrase brittleness. Run with-skill vs
-  baseline, review with a human, fix, rerun. Stop when feedback is empty or
-  improvement plateaus. `skill-creator` automates the loop (run → grade →
-  benchmark → eval-viewer).
+  — not "output is good", not exact-phrase brittleness. The agent run
+  is optional and the maintainer decides; the PR says whether one ran. When it
+  runs, compare with-skill to baseline, review with a human, fix, rerun. Stop
+  when feedback is empty or improvement plateaus. `skill-creator` automates the
+  loop (run → grade → benchmark → eval-viewer).
 
 ## Categorization
 
