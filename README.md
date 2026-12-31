@@ -256,21 +256,15 @@ With Home Manager, import the profiles you want next to Hermes's own module:
 ```nix
 imports = [
   inputs.hermes-agent.homeManagerModules.default
-  inputs.skills.homeModules.coder
-  inputs.skills.homeModules.reviewer
+  inputs.skills.homeModules.coder-profile
+  inputs.skills.homeModules.reviewer-profile
 ];
 ```
 
-`homeModules` has `coder`, `designer`, `orchestrator` and `reviewer`. Each needs
-`services.hermes-agent.enable` and takes the skills from the Nix store. Your own
-settings go over the profile's `config.yaml` when Nix builds it:
-
-```nix
-programs.hermes-profiles.coder.settings.voice.voice_chat_mode = "chained";
-```
-
-A switch replaces the profile's files, so settings changed on the machine are
-lost. Create the profile's `.env` yourself.
+There are also `designer-profile` and `orchestrator-profile`. Importing one is
+enough, with `services.hermes-agent.enable` on. The profile reads the skills
+from the Nix store. A switch replaces the profile's files, so settings changed
+on the machine are lost. Create the profile's `.env` yourself.
 
 ### Skill auto-load
 
