@@ -18,7 +18,9 @@ delegation:
   max_concurrent_children: 2
   max_iterations: 30
 fallback_providers:
-  - model: shikanime/pro-auto
+  - model: shikanime/mesh-auto
+    provider: custom:shikanime
+  - model: shikanime/free-auto
     provider: custom:shikanime
 image_gen:
   provider: nous

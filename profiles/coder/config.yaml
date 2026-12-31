@@ -24,7 +24,9 @@ delegation:
   max_concurrent_children: 2
   max_iterations: 30
 fallback_providers:
-  - model: shikanime/flash-auto
+  - model: shikanime/mesh-auto
+    provider: custom:shikanime
+  - model: shikanime/free-auto
     provider: custom:shikanime
 group_sessions_per_user: true
 memory:
@@ -32,7 +34,7 @@ memory:
   provider: honcho
 model:
   base_url: https://inference.i.shikanime.studio/v1
-  default: shikanime/pro-auto
+  default: shikanime/flash-auto
   provider: custom:shikanime
 platform_toolsets:
   cli:

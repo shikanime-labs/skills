@@ -1,5 +1,10 @@
 name: designer
-version: 0.2.1
+version: 0.3.0
 description: Creates architectural diagrams, brand guidelines, and web designs using TouchDesigner MCP. Specializes in visual design workflows and digital asset management.
-author: Shikanime Deva <22115108+shikanime@users.noreply.github.com>
+author: Automata
 license: Apache-2.0
+distribution_owned:
+  - SOUL.md
+  - config.yaml
+  - distribution.yaml
+  - profile.yaml

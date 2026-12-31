@@ -52,6 +52,10 @@ delegation:
 fallback_providers:
   - model: shikanime/flash-auto
     provider: custom:shikanime
+  - model: shikanime/mesh-auto
+    provider: custom:shikanime
+  - model: shikanime/free-auto
+    provider: custom:shikanime
 group_sessions_per_user: true
 memory:
   flush_min_turns: 6
