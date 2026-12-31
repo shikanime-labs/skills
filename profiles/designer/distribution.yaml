@@ -1,7 +1,7 @@
 name: designer
 version: 0.3.0
 description: Creates architectural diagrams, brand guidelines, and web designs using TouchDesigner MCP. Specializes in visual design workflows and digital asset management.
-author: Automata
+author: Automata <automata@shikanime.studio>
 license: Apache-2.0
 distribution_owned:
   - SOUL.md
