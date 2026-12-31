@@ -75,9 +75,11 @@ The harness carries a visual surface beside the six primitives:
 
 - `vision_analyze` loads an image — local path, url, or screenshot
   capture path — into the conversation so the agent can see it. The
-  fleet's default models are vision-capable, so pasted or attached
-  images ride the session natively; `vision.replay_recent_images`
-  replays recent ones on follow-up turns.
+  fleet's default models accept images, but Hermes only knows it from
+  `providers.shikanime.models.<model>.supports_vision: true`, because no
+  catalog lists the routers. Without that, or with an `auxiliary.vision`
+  model set, the agent gets a written description instead of the image.
+  `vision.replay_recent_images` replays recent ones on follow-up turns.
 - Agent Screen streams a per-agent desktop: TigerVNC and Xfce are
   baked into the automata containerdisk, so
   `hermes computer-use screen status` reports installed and stays the
