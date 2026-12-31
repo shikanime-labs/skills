@@ -122,9 +122,6 @@ git@github.com:<org>/<repo>.wiki.git` and prefix the push with
 `GIT_SSH_COMMAND="ssh -o BatchMode=yes"`. The machines and the Hermes image
 already know GitHub's host key. On `Host key verification failed`, stop and
 report it: never pass `StrictHostKeyChecking=accept-new` or `no`.
-To sign the wiki commit anyway, sign per-command with the registered key
-(`git -c gpg.format=ssh -c user.signingkey=~/.ssh/id_ed25519 commit -S`) —
-the sops signingkey path fails `invalid format` on this node (see
-`git-ssh-signing`). The wiki repo's REST commits API 404s — no signature or
+The wiki repo's REST commits API 404s — no signature or
 verification read-back exists; the `git ls-remote` sha match against local
 HEAD is the only landing evidence.

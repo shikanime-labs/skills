@@ -418,8 +418,8 @@ The style is the same; the surface differs.
   `nix flake lock`, and `nix eval` probes through the terminal tool with the
   checkout as workdir; keep the file edits themselves in the edit tool.
 - When `nix eval` dies with `database or disk is full` on a sqlite or packfile
-  under `~/.cache/nix/`, purge the fetch cache
-  (`rm -rf ~/.cache/nix/tarball-cache-v2`) and retry before investigating the
+  under `~/.cache/nix/`, delete the fetch cache,
+  the `tarball-cache-v2` folder there, and retry before investigating the
   filesystem. The fetcher's git-pack writes hit ENOSPC transiently, so `df`
   shows free space again by the time you look, and nix refetches everything
   the cache held.

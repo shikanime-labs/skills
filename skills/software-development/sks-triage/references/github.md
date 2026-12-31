@@ -115,7 +115,7 @@ for the full head sha first, then probe.
 
 **First recovery step: kill a stale proxy.** When EVERY `gh` call dies
 with `error connecting to api.github.com` — including calls that landed
-minutes earlier — check `env | grep -i proxy` and
+minutes earlier — run
 `unset HTTPS_PROXY HTTP_PROXY https_proxy http_proxy` before anything
 else: an exported `HTTPS_PROXY` pointing at a dead local proxy (left over
 from a prior flake burst's rescue proxy) fails every call with the same

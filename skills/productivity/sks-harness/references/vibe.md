@@ -130,17 +130,6 @@ only at startup, so restart the app for those.
   once per process as shadowed; catalog names are `sks-*` or `cpn-*`,
   so they never collide with the `vibe:*` built-ins.
 
-### Migration from sks-vibe
-
-The former `sks-vibe` skill was folded into `sks-harness`; its directory no
-longer ships in this catalog. When installing or resyncing, remove any
-pre-existing copy from both user-global Vibe skill dirs so the old
-instructions do not linger next to `sks-harness`:
-
-```bash
-rm -rf ~/.vibe/skills/sks-vibe ~/.agents/skills/sks-vibe
-```
-
 ## (b) Execution ledger
 
 Carried in `sks-task` `references/vibe.md`.

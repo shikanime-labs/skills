@@ -61,7 +61,6 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         ./modules/flake/home.nix
-        ./modules/flake/nixos.nix
         devenv.flakeModule
         devlib.flakeModule
         git-hooks.flakeModule

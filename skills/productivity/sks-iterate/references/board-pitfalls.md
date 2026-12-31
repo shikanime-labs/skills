@@ -152,8 +152,7 @@
   completes, post the full briefing on the child: CANCEL with the reason,
   the allowed action if dispatched anyway (make no writes, post one
   comment citing the cancellation, self-block `needs_input`), and the
-  operator decision it waits on. A worker that reads this no-ops cleanly
-  even when no one is watching.
+  operator decision it waits on.
 - **`kanban_block` is claim-aware, not status-aware in your favor.** It
   only lands on a card the dispatcher is not holding — a `running` or
   freshly claimed card rejects it ("unknown id or not in running/ready"),

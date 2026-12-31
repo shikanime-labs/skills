@@ -48,26 +48,23 @@ Verify the load: the skill resolves through the harness `skill` tool by
 exact name in a fresh session, with the frontmatter `name` equal to the
 directory.
 
-### Install as a Hermes skill source
+### Install in Hermes
 
-Add the repo as a tap:
-
-```bash
-# Add as a tap
-hermes skills tap add shikanime-labs/skills
-
-# Verify loaded skills
-hermes skills list
-```
-
-### Install individual skills
+Hermes installs the skills into its own folder and scans each one first. Each
+agent and profile has its own copy, so add `-p <profile>` after `hermes` for a
+profile.
 
 ```bash
-# Install a single skill from the tap
-hermes skills install shikanime-labs/skills/software-development/sks-dev
+# One skill
+hermes skills install --yes \
+  shikanime-labs/skills/skills/software-development/sks-dev
 
-# Or copy manually
-cp -r skills/software-development/sks-dev ~/.hermes/skills/sks-dev
+# The whole catalog, from a clone of this repository
+ls -d skills/*/sks-* |
+  xargs -I{} hermes skills install --yes shikanime-labs/skills/{}
+
+# Later, every outdated skill
+hermes skills update
 ```
 
 ### Install via npm
