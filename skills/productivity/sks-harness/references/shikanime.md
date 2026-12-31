@@ -81,7 +81,7 @@ here when a second skill needs it, never as a copy.
 ## Approval and landing
 
 - Read the rulesets of the repo before a landing, because they differ. The
-  main `shikanime-labs` repos (`machines`, `manifests`, `knix`, `devlib`,
+  main `shikanime-labs` repos (`machines`, `manifests`, `devlib`,
   `dotfiles`, `skills`) need green checks and the merge queue but no
   approval; the operator's word to merge is still required. Other repos may
   require a code-owner review: nobody approves their own PR there, and a verbal

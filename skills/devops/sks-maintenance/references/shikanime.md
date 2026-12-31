@@ -2,11 +2,11 @@
 
 Common org rules: `sks-harness` → `references/shikanime.md`.
 
-- Repos carrying maintenance work: `machines` (fleet hosts), `manifests`
-  (in-cluster apps), `knix` (cluster runtime module), `nix-containers` and
+- Repos carrying maintenance work: `machines` (fleet hosts, cluster runtime),
+  `manifests` (in-cluster apps), `nix-containers` and
   `niximgs` (images), `actions` (CI), plus every catalog and app repo.
 - Runtime roster: `nixpkgs` pinned `nixos-unstable` in the `machines` flake;
-  the cluster runtime is RKE2 behind `services.knix` (role `server`/`agent`,
+  the cluster runtime is RKE2 through `services.rke2` (role `server`/`agent`,
   token `sops.secrets.rke2-token`); Flux runs the manifests layer and reads
   GitHub directly, so cluster changes land before host changes; `comin`
   deploys each NixOS host from `main` through its `github` remote (600s poll)
@@ -23,7 +23,7 @@ Common org rules: `sks-harness` → `references/shikanime.md`.
   mergeStateStatus BLOCKED→UNSTABLE. `machines` also has auto-merge
   disabled repo-wide.
 - Boards (owner `shikanime`): `Skills` (9) for this catalog, `Shikanime
-  Labs` (6) for `sks-*` ops units such as `machines`, `manifests`, `knix`.
+  Labs` (6) for `sks-*` ops units such as `machines`, `manifests`.
 - Post-merge validation, by layer:
   - host: `comin status` (Deployer sha == the merged commit),
     `readlink /run/current-system`, and

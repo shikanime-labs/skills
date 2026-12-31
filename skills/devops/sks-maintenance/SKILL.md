@@ -82,7 +82,7 @@ authorization and reports per PR, it does not open new units.
 - Judging green/red on renovate PRs from their checks (the read and its
   quirks: `references/renovate.md`).
 - A runtime, pin, or digest to bump: a flake input or nixpkgs pin, a
-  cluster runtime such as knix/RKE2, kernel, or containerd, an OCI image,
+  cluster runtime such as RKE2, kernel, or containerd, an OCI image,
   a vendored source.
 - A pinned dependency misbehaving — read its released changelog before
   touching the repo.

@@ -1,10 +1,10 @@
-# Landing Protections Per Repo (Machines, knix, Manifests)
+# Landing Protections Per Repo (Machines, Manifests)
 
 Deep detail on the repo rulesets that block agent merges, and the only
 paths that clear them. Read before attempting any merge variant on these
 repos; `SKILL.md` keeps the short pointers.
 
-## CODEOWNERS-gated repos (`machines`, `knix`)
+## CODEOWNERS-gated repos (`machines`)
 
 Agent merges are blocked from every direction and `--admin` does NOT
 bypass the code-owner rule:
@@ -28,7 +28,7 @@ bypass the code-owner rule:
   rewritten head needs a fresh counterpart approval on the NEW sha — the
   old review stays on the PR and reads `APPROVED` while the queue holds
   the PR. Pin `commit_id` to the live head when approving.
-- On `knix`, or wherever the core team is human-only, an agent-authored
+- Wherever the core team is human-only, an agent-authored
   PR needs a human core approval before any merge variant works — surface
   the approve link immediately instead of retrying merge variants. Even an
   explicit verbal "land it" does not lift the gate — attempt once, report

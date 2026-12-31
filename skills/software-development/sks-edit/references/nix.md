@@ -110,7 +110,7 @@ surfaces that may already solve it, top down:
 2. **Options beyond the ones already known** — search before inventing:
    `nix eval .#nixosConfigurations.<host>.options`, or grep the nixpkgs
    module sources for the resource about to be hand-rolled. Before adding a
-   raw `services.knix.manifests.<name>.content` entry, grep the pinned
+   raw `services.rke2.manifests.<name>.content` entry, grep the pinned
    input's module tree for an existing typed knob — procedure in
    "Check the pinned input for an existing knob first".
 3. **Hand-written units, scripts, and copy logic** — last resort, only
@@ -242,32 +242,26 @@ consistency without re-resolving.
 
 ## Check the pinned input for an existing knob first
 
-Before adding a raw `services.knix.manifests.<name>.content` entry in a
-consumer repo, grep the pinned input's module tree for the chart/manifest
-name:
+Before adding a raw `services.rke2.manifests.<name>.content` entry in a
+consumer repo, grep the repo's own profiles and the pinned nixpkgs module for
+the chart/manifest name:
 
 ```bash
-grep -rn '<chart-name>' <input-worktree>/modules/
+grep -rn '<chart-name>' modules/ <nixpkgs-worktree>/nixos/modules/services/cluster/rancher/
 ```
 
-The option may live in a module file whose name does not match the chart.
-A module already rendering that manifest collides with a duplicate
-attrSet definition at eval, and it usually exposes a freeform
-`extraConfig` knob whose `recursiveUpdate` merges your values into the
-same manifest. Prefer the typed knob over a hand-rolled manifest, and make
-the merged `valuesContent` (not just the unchanged agent toplevel) the
-eval evidence in the PR body.
+The setting may live in a file whose name does not match the chart, and a
+typed option such as `services.rke2.autoDeployCharts.<chart>.values` may
+already render it. Prefer the typed option over a hand-rolled manifest, and
+make the rendered values (not just the unchanged agent toplevel) the eval
+evidence in the PR body.
 
-When the grep was skipped, the eval collision is the discovery, not an
-error to fight: read the module the merge marker names for its knob and
-rewire the consumer block through it
-(`services.knix.<addon>.extraConfig.<path> = { ... }` in the consumer's
-profile), never a parallel `manifests.<name>.content`.
-
-Confirm the merge by rendering the knob's own output:
+Chart `values` and manifest `content` are `types.attrs`: two files that set
+the same key do NOT collide at eval, one of them is silently lost. Set each
+key in one file only, and confirm it by rendering the result:
 
 ```bash
-attr=".#nixosConfigurations.<host>.config.services.knix"
+attr=".#nixosConfigurations.<host>.config.services.rke2"
 nix eval --raw "$attr.manifests.<name>.content.spec.valuesContent"
 ```
 
@@ -434,7 +428,7 @@ The style is the same; the surface differs.
 
 Never hardcode a runtime-assigned address (ClusterIP, pod IP) into a host or
 fleet profile; the operator rejects such PRs. Fix it in the repo that owns the
-mechanism (the knix host module, not a machines band-aid). Two
+mechanism (the shared profile, not one host's file). Two
 kinds of address are guaranteed by the framework itself:
 
 - loopback for hostNetwork DaemonSet metrics: node-local-dns serves its

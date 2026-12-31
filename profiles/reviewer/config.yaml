@@ -24,7 +24,6 @@ browser:
 command_allowlist:
   - "gh api -X POST repos/shikanime-labs/devlib/pulls/[0-9][0-9][0-9]/reviews --input review.json"
   - "gh api -X POST repos/shikanime-labs/manifests/pulls/[0-9][0-9][0-9][0-9]/reviews --input review.json"
-  - "gh api -X POST repos/shikanime-labs/knix/pulls/[0-9][0-9][0-9]/reviews --input review.json"
   - "gh api -X POST repos/shikanime-labs/machines/pulls/[0-9][0-9][0-9][0-9]/reviews --input review.json"
   - "gh api -X POST repos/shikanime-labs/actions/pulls/[0-9][0-9][0-9]/reviews --input review.json"
   - "gh api -X POST repos/shikanime-labs/skills/pulls/[0-9][0-9][0-9][0-9]/reviews --input review.json"

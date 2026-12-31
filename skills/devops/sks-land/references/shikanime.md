@@ -89,9 +89,9 @@ Common org rules: `sks-harness` → `references/shikanime.md`.
   Deployer on the target sha with an old running generation means a reboot
   is pending when it reads `Need to reboot: yes`, not a deploy. Fleet detail in
   `shikanime-fleet-landing`.
-- `services.knix.manifests`, rke2 HelmChartConfig and friends, apply ONLY on
-  nodes running `rke2 server` (`mkManifests` gates on `knix.role ==
-  "server"` in knix `rke2.nix`); agent nodes carry no manifests by design,
+- `services.rke2.manifests`, rke2 HelmChartConfig and friends, apply ONLY on
+  nodes running `rke2 server` (in `machines`, the server profiles
+  `control-plane.nix` and `leader.nix` set them); agent nodes carry none,
   so their building the commit is NOT rollout progress. Read the role from
   the running process via `ps` for `rke2 server` vs `rke2 agent`, never from
   the `control-plane` node label — the label is applied uniformly and does
