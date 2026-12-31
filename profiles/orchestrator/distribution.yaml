@@ -1,5 +1,10 @@
 name: orchestrator
-version: 0.1.0
+version: 0.2.0
 description: Plans and runs multi-step work for the default agent — splits a request into cards for coder, designer and reviewer, verifies what they deliver, and reports one result. Give it any orchestration, unattended automation or skill catalog work.
-author: Shikanime Deva <22115108+shikanime@users.noreply.github.com>
+author: Automata <automata@shikanime.studio>
 license: Apache-2.0
+distribution_owned:
+  - SOUL.md
+  - config.yaml
+  - distribution.yaml
+  - profile.yaml
