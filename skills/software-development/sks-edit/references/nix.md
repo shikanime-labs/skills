@@ -114,7 +114,14 @@ surfaces that may already solve it, top down:
    input's module tree for an existing typed knob — procedure in
    "Check the pinned input for an existing knob first".
 3. **Hand-written units, scripts, and copy logic** — last resort, only
-   when no option composes what is needed.
+   when no option composes what is needed. Check that the called program
+   can't already do it, as `tailscale wait` replaces a polling loop. Then:
+   - **A few lines that call other programs stay shell.**
+   - **Parsing, computing or error handling goes in Rust**, with
+     `pkgs.writers.writeRustBin` and its defaults. Write the code inside the
+     Nix file, not in a `.rs` file; `''` and `${` need escaping there. Each
+     machine compiles the program itself, which first downloads the Rust
+     compiler.
 
 Every copy of a credential is a rotation hazard and a second thing that
 can break; reading in place usually deletes the whole problem.
