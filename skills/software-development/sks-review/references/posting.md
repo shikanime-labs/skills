@@ -7,9 +7,9 @@ Load before posting a PR review.
 ## Payload and head pin
 
 The full review payload (`event`, `body`, `comments[]`) goes through
-`gh api --input` on a file written with the file-write tool — `-f`/`-F`
-stringify arrays and the API 422s `"..." is not an array`. Pin
-`commit_id` to the head sha re-fetched immediately before posting
+`scripts/post_review.py` on a file written with the file-write tool. `gh api`
+with `-f`/`-F` would stringify arrays, and the API 422s `"..." is not an
+array`. Pin `commit_id` to the head sha re-fetched immediately before posting
 (`gh api repos/<org>/<repo>/pulls/<N> --jq .head.sha`); a review pinned
 to a superseded head lands on the old-commit view and reads as
 unreviewed on the current files. Verify each inline anchor before
@@ -17,11 +17,11 @@ posting (`references/inline-comments.md`).
 
 ## Unattended posting
 
-A Hermes run with nobody present refuses `gh api` writes, except the review
-POST its profile allows, matched as text. Use the command in
-`references/inline-comments.md` exactly as written, in its own call. When it
-is still refused, do not try another route: keep the payload, block the card
-and say the review was not posted. Never report such a review as done.
+A Hermes run with nobody present refuses `gh api` writes, so post with
+`scripts/post_review.py`. It can post a review in our organizations and nothing
+else. Never edit it, and never put another write in a script to get past a
+refusal. When the post fails, keep the payload, block the card and say the
+review was not posted. Never report such a review as done.
 
 ## Re-fired review requests
 

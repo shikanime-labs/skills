@@ -45,13 +45,12 @@ API never sees JSON types. Write `review.json`:
 ```
 
 ```bash
-gh api -X POST repos/<org>/<repo>/pulls/<N>/reviews --input review.json
+python3 <skill-dir>/scripts/post_review.py <org>/<repo> <N> review.json
 ```
 
-Run it exactly so, from the directory that holds `review.json`, as one
-plain command with the values written in: same file name, no other option,
-no quotes, variables, pipes, redirections or `&&`. Unattended Hermes runs
-allow this form only (`references/posting.md`).
+The script checks its arguments and the file, posts the review and prints its
+link. It covers the organizations it lists. For another one, run
+`gh api -X POST repos/<org>/<repo>/pulls/<N>/reviews --input review.json`.
 
 Include `commit_id` from
 `gh api repos/<org>/<repo>/pulls/<N> --jq .head.sha` and
