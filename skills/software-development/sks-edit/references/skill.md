@@ -147,7 +147,12 @@ Every `references/*.md` in the catalog obeys:
   - The entry skill has these sections, in this order: Find the skill or the
     file, Look before editing, Edit, Check, Say what it affects, Ask first,
     Finish, Pitfalls, Verification. Every skill ends with the last two.
-  - `AGENTS.md` has a `## Skills` section that names the path of the entry
+  - `AGENTS.md` is enough for a small model to make a simple change. It starts
+    with these sections, in this order: Start here, Find the file (or the rule),
+    Check, Commit and pull request, Ask first, Never. Each command in it has
+    been run, and says what a good result looks like. What describes the repo
+    follows, and the traps of one kind of task stay in its skill.
+  - Its `## Skills` section, and step 3 of Start here, name the path of the entry
     skill. A harness that does not discover `.agents/skills/`, such as Claude
     Code, reads the files from there. Add no `.claude` folder and no second
     copy.
