@@ -124,6 +124,34 @@ here when a second skill needs it, never as a copy.
   and scripts that ship in a skill stay Python. Look for a community tool or a
   NixOS option first.
 
+## Knowledge base
+
+- It is an Obsidian vault of plain Markdown files: `~/Documents/Obsidian Vault`
+  in the cluster's agent pod, `~/Sync/Obsidian` on the workstations. Other hosts
+  have no copy: put the note in the report instead.
+
+- Write only in these folders. The rest of the vault is personal: leave it
+  alone, and do not create a folder for agent memory or activity logs.
+
+  | What | Folder |
+  | --- | --- |
+  | research and comparisons | `Notes/Research` |
+  | a running project | `Notes/Projects` |
+  | a list of places | `Notes/Places` |
+  | links to sources | `Bookmarks/Research/<field>`, `Bookmarks/Projects/<field>` |
+
+- `Notes` and `Bookmarks` are separate vaults, so a wikilink works only inside
+  its own. Read the `Index.md` of the vault first, and update it with every note
+  you add.
+
+- A note carries the properties `date` and `tags`.
+
+- Every change, deletions included, syncs to all devices within minutes. Delete
+  or move notes only on the operator's word.
+
+- The vault is private and these repositories are public. Never copy from it
+  into a repository, an issue or a pull request without a yes.
+
 ## Discussions
 
 Disabled on every repo of `shikanime-labs` and `shikanime-studio` except

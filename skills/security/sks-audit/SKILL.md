@@ -4,7 +4,7 @@ description: >-
   Use when auditing fleet or org health: security alerts, redteam, CI failures,
   alerting, Flux readiness, k8s events, SDLC efficiency, source-code audits —
   dedup, file findings, fastlane fixes.
-version: 1.16.5
+version: 1.17.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -12,6 +12,7 @@ metadata:
     role: direct
     depends_on:
       - sks-adversarial
+      - sks-doc
       - sks-edit
       - sks-issue
       - sks-land
@@ -37,6 +38,7 @@ metadata:
       - sks-schedule
       - sks-task
       - sks-triage
+      - sks-doc
 platforms:
   - linux
   - macos
@@ -112,11 +114,10 @@ itself (`sks-schedule` `references/sweep.md`).
    listed and marked resolved in the ledger; the audit closes nothing
    automatically.
 
-8. **Memory loop.** Before reporting: honcho_search this surface's audit
-   and honcho_context for recurring context (findings that recur,
-   remediations in flight, known flappers), re-verifying the top open
-   items instead of rediscovering them. After reporting: honcho_conclude
-   one line per durable lesson.
+8. **Memory loop.** Before reporting, recall this surface's audit per `sks-doc`
+   `references/knowledge.md`: findings that recur, remediations in flight, known
+   flappers. Verify the top open items again instead of rediscovering them.
+   After reporting, record one line per durable lesson.
 
 ## Surfaces
 

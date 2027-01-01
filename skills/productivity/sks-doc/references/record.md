@@ -41,6 +41,7 @@ Then pick one home:
 | --- | --- | --- |
 | this repository | the matching skill in its `.agents/skills/` | same pull request |
 | several repositories, or the way of working | the shared skill catalog | its own small pull request, per `sks-curate` |
+| no repository: research, a comparison, a source or a decision worth finding again | the knowledge base | per `references/knowledge.md` |
 | this machine, account or person only | the memory of the harness | never a repository |
 | this one event | the issue or the pull request | a comment |
 
@@ -59,7 +60,7 @@ Then pick one home:
 End the unit with one line in its report or pull request:
 
 ```text
-Recorded: <docs page or skill, linked>, or nothing, because <reason>
+Recorded: <docs page, skill or note, linked>, or nothing, because <reason>
 ```
 
 "Nothing" is a good answer for a routine unit. An empty answer is not.
@@ -68,7 +69,8 @@ Recorded: <docs page or skill, linked>, or nothing, because <reason>
 
 - Before writing to a public repository, remove names of private repositories,
   personal data, secret values, incident details and open weaknesses. When the
-  lesson makes no sense without them, keep it in memory.
+  lesson makes no sense without them, keep it in the knowledge base or in memory,
+  and never put a secret in either.
 - Record what was checked, not what was guessed.
 - Recording never approves anything. The change is reviewed and merged like any
   other, and an unattended run opens it for review.

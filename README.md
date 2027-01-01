@@ -213,7 +213,7 @@ Operates on information about work: planning, reporting, context.
 | --- | --- | --- |
 | `sks-bonjour` | direct | Use when the operator asks for the morning brief or the day's opening state: collect overnight signals, classify, present the decision brief, route actions. |
 | `sks-harness` | both | Use when working in a target org's repos, operating the agent harness (Hermes, Mistral Vibe, dsh, Claude Code), or running gh as another account: ecosystem map, environment facts, identity switch. |
-| `sks-doc` | both | Use when documenting a project in its in-repo docs/ and GitHub wiki, syncing both after a behavior-changing PR, or publishing a verified command or script as a reusable gist. |
+| `sks-doc` | both | Use when documenting a project in docs/ or its wiki, recalling or recording long-term knowledge, distilling memory, or publishing a verified command as a gist. |
 | `sks-iterate` | direct | Use when running a board-driven work loop: pull the next card, apply the coordination ladder, and stop only when done or blocked, or to raise a question or a finding that may derive work. |
 | `sks-plan` | both | Use when planning a milestone or a single unit from a goal, or testing the unproven belief a goal rests on: converge, decompose into ordered units, fill the milestone with boarded issues. |
 | `sks-pr-artifact` | direct | Use when a Markdown or HTML report, plan, test result or visual comparison should be attached to a pull request as a PR artifact: publish, edit, view, list or delete it through `gh pr-artifact`. |

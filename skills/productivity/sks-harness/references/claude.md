@@ -82,6 +82,15 @@ Carried in `sks-schedule` `references/claude.md`.
   `plugins/`, `backups/`, `cache/`, and `file-history/`. The desktop
   app is `/Applications/Claude.app`.
 
+### Long-term memory
+
+- A project thread in the cloud reads the project's memory: `MEMORY.md` is the
+  index, with one file per subject. Keep a line per file in the index, and
+  details in the file.
+- A local session keeps its own memory on that machine only. Whatever another
+  harness or person needs goes to a layer they can read: `sks-doc`
+  `references/knowledge.md`.
+
 ### Cloud sessions and projects
 
 Observed 2026-12-27, in project threads that run in cloud containers:

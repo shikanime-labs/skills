@@ -5,13 +5,14 @@ description: >-
   a repo or org, assign empty context-derivable fields, close unworkable items,
   requalify when evidence moved.
 user-invocable: false
-version: 0.17.1
+version: 0.18.0
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
+      - sks-doc
       - sks-edit
   hermes:
     tags:
@@ -29,6 +30,7 @@ metadata:
       - sks-milestone
       - sks-plan
       - sks-pr
+      - sks-doc
 platforms:
   - linux
   - macos
@@ -383,9 +385,9 @@ untriaged set shrank:
 
 ## Memory loop
 
-In memory-equipped environments, close the loop around the report: read
-`references/memory-loop.md` when honcho memory tools are loaded. Memory-less
-environments skip this section.
+Before reporting, recall per `sks-doc` `references/knowledge.md`: systemic
+findings already filed, and items a previous run left pending on purpose. After
+it, record one line per durable lesson.
 
 ## See also
 

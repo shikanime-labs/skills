@@ -1,11 +1,11 @@
 ---
 name: sks-doc
 description: >-
-  Use when documenting a project in its in-repo docs/ and GitHub wiki, syncing
-  both after a behavior-changing PR, or publishing a verified command or script
-  as a reusable gist.
+  Use when documenting a project in docs/ or its wiki, recalling or recording
+  long-term knowledge, distilling memory, or publishing a verified command as a
+  gist.
 user-invocable: false
-version: 0.9.0
+version: 0.10.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -49,6 +49,10 @@ Two zones:
 - A work loop closes a unit: read `references/record.md`, update the docs the
   change made wrong, and record the lesson where the next person or agent will
   find it.
+- A task starts, or someone asks what is already known about a subject: read
+  `references/knowledge.md`, Recall.
+- "Distill the memory", "clean up what you remember", "save this to my notes":
+  the same file, Distill memory or Add a note.
 - "Write or update the canonical `docs/` page for <repo>."
 - "Set up / enable the wiki for <repo>."
 - "Add a page to <repo>'s wiki."
@@ -227,12 +231,9 @@ ADR README or `Home`; an unlisted page is unreachable.
 
 ## Memory loop
 
-In memory-equipped environments, close the loop around the report:
-`honcho_search "docs sync"` and `honcho_context` before reporting reuse
-recurring context (wikis that keep lagging, pages that keep drifting,
-ground-truth sources that settled past drift); `honcho_conclude` after it
-records one line per durable lesson. Memory-less environments skip this
-section.
+Before reporting, recall per `references/knowledge.md`: wikis that keep
+lagging, pages that keep drifting, the source that settled it last time. After
+it, record one line per durable lesson.
 
 ## See also
 
@@ -243,6 +244,8 @@ section.
   a wiki.
 - `references/record.md` — the closing step of every work loop: docs first,
   then the lesson and its home.
+- `references/knowledge.md` — the layers of long-term knowledge: recall at the
+  start of a task, notes in the knowledge base, and distilling memory.
 - `references/adr.md`, `references/codebase-guides.md`,
   `references/governance.md` — the ADR template and workflow, the
   walkthrough and onboarding mechanics, and the role contract and integrity

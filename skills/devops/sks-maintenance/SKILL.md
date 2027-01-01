@@ -4,7 +4,7 @@ description: >-
   Use when updating dependencies or runtimes, or maintaining the org's repos
   and fleet: Renovate and language bumps, nixpkgs upgrades, and the issue → PR
   → land → post-merge validation loop.
-version: 0.4.0
+version: 0.5.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -357,12 +357,9 @@ running-state evidence, rollback target, board card state.
 
 ## Memory loop
 
-In memory-equipped environments, close the loop around the report:
-`honcho_search "renovate sweep"` and `honcho_context` before reporting
-reuse recurring context (PRs reported in previous runs and why they are
-stuck, repos with known renovate CI quirks); `honcho_conclude` after it
-records one line per durable lesson. Memory-less environments skip this
-section.
+Before reporting, recall per `sks-doc` `references/knowledge.md`: PRs reported in
+previous runs and why they are stuck, and repos with known Renovate CI quirks.
+After it, record one line per durable lesson.
 
 ## See also
 
