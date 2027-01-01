@@ -7,8 +7,8 @@ here when a second skill needs it, never as a copy.
 
 ## Scope and language
 
-- Orgs: `shikanime-labs` (infrastructure, config, catalog repos),
-  `shikanime-studio` (CI actions, shared tooling) and `shikanime-x`. Work
+- Orgs: `shikanime-labs` (infrastructure, config, catalog repos and the shared
+  CI actions), `shikanime-studio` (public sites and apps) and `shikanime-x`. Work
   runs against repos of these orgs; validate the target repo before writing,
   and outside them confirm it with the user first.
 - Artifact language: titles, bodies, and comments are written in English;

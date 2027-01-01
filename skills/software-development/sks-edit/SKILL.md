@@ -5,7 +5,7 @@ description: >-
   humanizing prose that reads as AI output: match the edited file to a topic and
   load its reference.
 user-invocable: false
-version: 0.9.3
+version: 0.9.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -64,6 +64,7 @@ commit and landing steps around the edit (`sks-dev`).
 | `.py` under `skills/` — a script or an eval runner | `references/skill.md` |
 | `secrets/*.enc.*`, `*.enc.env`, `*.enc.conf` | `references/sops-secrets.md` |
 | Kubernetes manifests, `kustomization.yaml`, overlays, `Deployment` / `STS` | `references/kubernetes-manifests.md` |
+| `.github/workflows/*`, a required check, a merge queue | `references/github-workflows.md` |
 | Docs, runbooks, commit / PR / issue body (STE prose), error messages | `references/text.md` |
 | Voice-led prose that reads as AI output: posts, announcements, release notes | `references/voice.md` |
 | GitHub issue / PR / comment body, review threads | `references/github-text.md` |
