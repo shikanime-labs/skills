@@ -5,13 +5,14 @@ description: >-
   branches, skill-created worktrees, leftover working-copy dirs, stale merged
   branches, and branch-cleanup cron on automata.
 user-invocable: false
-version: 0.7.6
+version: 0.8.0
 author: Automata
 license: Apache-2.0
 metadata:
   catalog:
     role: both
     depends_on:
+      - sks-doc
       - sks-schedule
   hermes:
     tags:
@@ -28,6 +29,7 @@ metadata:
       - sks-harness
       - sks-autopilot
       - sks-schedule
+      - sks-doc
 platforms:
   - linux
   - macos
@@ -260,11 +262,9 @@ git worktree list && git branch -a
 
 ## Memory loop
 
-In memory-equipped environments, close the loop around the report:
-`honcho_search "stale branch cleanup"` and `honcho_context` before
-reporting reuse recurring context (branches a previous run flagged blocked
-and why); `honcho_conclude` after it records one line per durable lesson.
-Memory-less environments skip this section.
+Before reporting, recall per `sks-doc` `references/knowledge.md`: branches a
+previous run flagged blocked, and why. After it, record one line per durable
+lesson. Memory that grew too large is distilled with the same file.
 
 ## See also
 

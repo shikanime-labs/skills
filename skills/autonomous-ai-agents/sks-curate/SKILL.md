@@ -4,7 +4,7 @@ description: >-
   Use when improving, merging, compressing or resyncing skills and profiles,
   evolving the agent from experience, or turning a source (URL, book, code
   directory, notes) into a skill: evals, PR, resync.
-version: 0.10.0
+version: 0.11.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -12,6 +12,7 @@ metadata:
     role: direct
     depends_on:
       - sks-dev
+      - sks-doc
       - sks-edit
       - sks-issue
       - sks-land
@@ -42,6 +43,7 @@ metadata:
       - sks-issue
       - sks-task
       - sks-adversarial
+      - sks-doc
 platforms:
   - linux
   - macos
@@ -67,6 +69,7 @@ and track one ledger entry per skill (`sks-task`):
 | Update, improve or resync the catalog, "all skills", or a fresh host with no profiles yet | `references/whole-catalog.md` |
 | Update every agent in the cluster, with nothing to ship | step 5 of `references/whole-catalog.md`, against the landed `main`; it reaches the peers through `sks-swarm` |
 | "Evolve yourself", or friction that keeps coming back with no named target | `references/evolution.md`: one cycle, tracked in an issue (`sks-issue`), never merges its own PR |
+| Memory is full, repeats itself or is out of date | `sks-doc` `references/knowledge.md`, Distill memory |
 | "Learn this": a URL, a code directory, a book, a spec or notes | `references/learn.md` |
 
 Don't use for authoring a brand-new skill from your own work (`sks-edit`

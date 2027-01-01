@@ -5,7 +5,7 @@ description: >-
   from its own git worktree to landing: branching, commits, push to origin,
   branch tracking, plain PR merge or direct push.
 user-invocable: false
-version: 0.18.0
+version: 0.19.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -62,6 +62,7 @@ harness facts are in `sks-harness`.
 
 | Phase | Owner | Done when |
 | --- | --- | --- |
+| Recall what is known | `sks-doc` `references/knowledge.md` | reused facts named, or none found |
 | Discussion, if the direction is open | `sks-issue` | converged |
 | Issue: create, triage, refine | `sks-issue`, `sks-triage` | acceptance ledger settled |
 | Implement in a worktree | this skill, `sks-edit` | the repo's own checks pass |
@@ -84,6 +85,8 @@ only at the deliberate close (`sks-triage` `references/issue-close.md`).
 
 ## Before starting
 
+- Recall first, per `sks-doc` `references/knowledge.md`: someone may have solved,
+  refused or measured this already.
 - Picking your own next unit: read the board (`sks-project`), pass its admission
   gate, and take the next card from the rightmost active column.
 - A planned item: follow `sks-task` `references/plan-lookup.md`. The plan's dates

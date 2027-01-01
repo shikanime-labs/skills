@@ -5,7 +5,7 @@ description: >-
   behavior — find root cause, form a hypothesis, and propose a solution, never
   apply the fix itself.
 user-invocable: false
-version: 0.3.6
+version: 0.4.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -83,9 +83,10 @@ cannot declare a root cause before you have reproduced the failure on demand.
 
 ### 1. Understand — documented knowledge, observed vs expected, then reproduce
 
-- Check the repo's canonical `docs/` first (`sks-doc`): technical docs,
-  runbooks, and known cycles live there — exhaust documented knowledge before
-  re-deriving. Follow the wiki index when one exists.
+- Recall first, per `sks-doc` `references/knowledge.md`. The repo's canonical
+  `docs/` comes before the other layers: runbooks and known cycles live there —
+  exhaust documented knowledge before re-deriving. Follow the wiki index when
+  one exists.
 - State the contract: what should happen, what does, and the smallest delta
   between them.
 - Reproduce consistently with the exact command (`pytest -q tests/test_x.py::t`,
@@ -152,7 +153,8 @@ step that would have shown the failure is in the network layer, not the handler.
   root cause traces to over-engineering — speculative abstraction, dead
   flexibility, reinvented stdlib — let the delete/simplify list double as the
   fix plan.
-- Record it in the linked issue. The proposal is verified when the repro
+- Record it in the linked issue, and what outlives this defect per `sks-doc`
+  `references/record.md`. The proposal is verified when the repro
   confirms the theory and the proposed change addresses the source — not when
   code is merged. Hand off the application.
 

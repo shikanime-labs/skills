@@ -5,7 +5,7 @@ description: >-
   unproven belief a goal rests on: converge, decompose into ordered units, fill
   the milestone with boarded issues.
 user-invocable: false
-version: 0.7.1
+version: 0.8.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -14,6 +14,7 @@ metadata:
     depends_on:
       - sks-adversarial
       - sks-comment
+      - sks-doc
       - sks-issue
       - sks-milestone
       - sks-project
@@ -38,6 +39,7 @@ metadata:
       - sks-task
       - sks-adversarial
       - sks-comment
+      - sks-doc
 platforms:
   - linux
   - macos
@@ -86,7 +88,11 @@ new milestone; triage → converge → issue → board still apply.
    zero gaps. Planning on an untriaged backlog re-cuts units around stale
    metadata. Field rules stay in `sks-triage`; never restate them here.
 
-2. Converge the goal. Unconverged direction goes to `sks-issue`
+2. Recall what is known about the goal, per `sks-doc`
+   `references/knowledge.md`. An idea that was refused or measured before
+   needs a new reason, not a new plan.
+
+   Then converge the goal. Unconverged direction goes to `sks-issue`
    `references/discussion.md` first; units cut before the direction settles are
    rework. Converged means the RFC closed or the user stated the goal as fact. A
    goal that rests on a belief about the outcome — that a change will pay off,

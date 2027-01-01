@@ -116,11 +116,9 @@ noise skipped, threads marked read.
 
 ## Memory loop
 
-In memory-equipped environments, close the loop around the report:
-`honcho_search "notification sweep"` and `honcho_context` before reporting
-reuse recurring context (threads a previous run answered, noise patterns
-to skip); `honcho_conclude` after it records one line per durable lesson.
-Memory-less environments skip this section.
+Before reporting, recall per `sks-doc` `references/knowledge.md`: threads a
+previous run answered, and noise patterns to skip. After it, record one line per
+durable lesson.
 
 ## See also
 

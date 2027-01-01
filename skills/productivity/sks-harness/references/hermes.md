@@ -69,6 +69,18 @@ hermes kanban list --assignee <profile> --json \
       + (if length >= $limit then "REFUSE" else "ADMIT" end)'
 ```
 
+## Long-term memory
+
+The `honcho` provider, where a profile enables it. When its tools are not
+loaded, skip this layer.
+
+- `honcho_context` gives the standing snapshot, `honcho_search "<words>"` a past
+  fact. Use both to recall.
+- `honcho_conclude` records one line per durable lesson. It takes the text
+  inline, never a file path.
+
+What to record where: `sks-doc` `references/knowledge.md`.
+
 ## Media and Screen
 
 The harness carries a visual surface beside the six primitives:

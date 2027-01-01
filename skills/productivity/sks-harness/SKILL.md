@@ -5,7 +5,7 @@ description: >-
   Mistral Vibe, dsh, Claude Code), or running gh as another account: ecosystem
   map, environment facts, identity switch.
 user-invocable: false
-version: 0.13.0
+version: 0.14.0
 author: Automata
 license: Apache-2.0
 metadata:
