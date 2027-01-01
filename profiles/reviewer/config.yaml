@@ -1,4 +1,5 @@
 agent:
+  budget_warning_ratio: 0.6
   # `focus` would drop the plugin toolsets inside a repository.
   coding_context: auto
   disabled_toolsets:
