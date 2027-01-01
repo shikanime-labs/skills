@@ -5,7 +5,8 @@ deterministic gate and context, the specialist lenses, a critic noise
 filter, then the walkthrough post. The passes are steps, not rituals: a small
 diff runs every pass inline in one head — delegating under ~30k chars is slower
 and less reliable, `references/execution-pitfalls.md`. Fan out only when the
-diff exceeds one head's reliable span, attended or not.
+diff exceeds one head's reliable span, and never in an unattended run: its
+children wait for the same model, and the run ends before they do.
 
 ## Pass 1 — Deterministic gate and context bundle
 
@@ -36,8 +37,8 @@ map — is the shared input for every pass-2 specialist, the dispatch input
 
 ## Pass 2 — Specialist lenses
 
-Work through the four lenses inline. Above the ~30k-char cap, split the files
-between at most two children via `delegate_task`; harness mapping:
+Work through the four lenses inline. Above the ~30k-char cap, an attended run
+splits the files between at most two children via `delegate_task`; harness mapping:
 `sks-task/references/fan-out.md`. Each child applies all four lenses to its
 files, stops at 25 tool calls, and never delegates. Each
 child receives the full bundle inline in its own context — a child knows
