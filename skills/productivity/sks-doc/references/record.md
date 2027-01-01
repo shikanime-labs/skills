@@ -52,8 +52,9 @@ Then pick one home:
 - A repository without `.agents/skills/` gets its first skill only when the
   lesson describes a job that will come back. Copy the layout and
   the names from a sibling repository of the same organization.
-- An outside source worth keeping, such as an article or a manual, goes through
-  the learning path of `sks-curate`.
+- An outside source, such as an article or a manual, goes in the knowledge base.
+  Only one that should change how agents work goes through the learning path of
+  `sks-curate`.
 
 ## 3. Say what you did
 

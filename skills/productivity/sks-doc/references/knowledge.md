@@ -65,12 +65,12 @@ same subject has several entries. For each entry, take the first line that fits:
 
 | The entry | Do |
 | --- | --- |
+| is finished, wrong or out of date | delete it |
+| repeats another one | merge the two, and keep the newer fact |
+| is the state of work in progress, or a preference | keep it, shorten it, date it |
 | is a rule or a fact about a repository | move it to that repository, by pull request |
 | is a way of working that holds everywhere | move it to the catalog, per `sks-curate` |
 | is research, a source or a decision that lasts | move it to the knowledge base |
-| is still needed by an agent: a preference, work in progress | keep it, shorten it, date it |
-| repeats another one | merge the two, and keep the newer fact |
-| is finished, wrong or out of date | delete it |
 
 Move first, read the new home back, and only then delete the entry. A pull
 request counts as a home once it is merged. Show the list of deletions and wait
