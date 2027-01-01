@@ -151,7 +151,7 @@
       },
       {
         "name": "sks-release",
-        "description": "Use when cutting a release of the skills catalog: verify green main, bump manifest versions, signed tag, published notes, RC pre-release when unproven.",
+        "description": "Use when cutting a release or backporting a fix to an older version, in any repository with version tags: green main, signed tag, published notes, support branch made only when needed.",
         "path": "skills/devops/sks-release"
       },
       {

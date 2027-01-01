@@ -1,9 +1,10 @@
 ---
 name: sks-release
 description: >-
-  Use when cutting a release of the skills catalog: verify green main, bump
-  manifest versions, signed tag, published notes, RC pre-release when unproven.
-version: 0.2.3
+  Use when cutting a release or backporting a fix to an older version, in any
+  repository with version tags: green main, signed tag, published notes, support
+  branch made only when needed.
+version: 0.3.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -34,133 +35,163 @@ platforms:
 
 # Release Cut
 
-Cut a release of this catalog: gate on green main, bump the manifest version,
-tag signed, publish notes. An RC pre-release covers the case where main is
-ahead but validation is still wanted before the final cut.
+Cut a release of a repository that has version tags, or bring a fix to an older
+version. A tag starts the release workflow, which builds what the merge queue
+did not build, and publishes a GitHub release with its notes. Those releases are
+the changelog: do not add a `CHANGELOG.md`.
 
-Org facts — the release repo, the signed-tag convention's origin, previous
-cuts — live in `references/shikanime.md`; read it when operating in the
+Org facts — which repositories have versions, who takes them, what differs per
+repository — live in `references/shikanime.md`; read it when operating in the
 shikanime org.
 
 ## When to Use
 
 - "Cut a release" / "ship v2.1.0" — main is ahead of the last tag and green.
-- "Give me a release candidate" — same, but final validation is unproven.
+- "Backport this fix to v10" — someone cannot move to the newest version.
 - A milestone just shipped (`sks-milestone`) and the release plane follows it.
+- Not for a repository without version tags: there, `main` is the release. Do
+  not give it a first version without an explicit user call.
 - Not for milestone provisioning or item assignment — that is `sks-milestone`.
 
 ## Procedure
 
 Track the cut in the execution ledger: one entry per procedure step, marked
 complete only when the step's verification has run and read back (the green
-gate, the tag signature, the body-length readback), and marked skipped with a
+gate, the tag signature, the notes readback), and marked skipped with a
 reason when a step does not apply (`sks-task`).
 
 ### 1. Gate: green main at the remote tip
 
 ```bash
-git fetch origin
+git fetch origin --tags
 ```
 
-Then read the remote tip: zero open PRs (or every one accounted for) and
-every check on `main` concluded success — the two reads live in
+Then read the remote tip: every check on `main` concluded success, and no open
+PR that the user wants in this release — the two reads live in
 `references/github.md`. Red or pending checks stop the cut — a gate doing
 its job, never an admin bypass past it.
 
 ### 2. Pick the version from the tag range
 
 ```bash
-git tag -l | sort -V | tail -1        # previous cut
-git log --oneline <prev>..main        # the mine for notes and the version
+git tag -l 'v*' | sort -V | tail -1                  # previous cut
+git log --oneline <prev>..refs/remotes/origin/main   # what goes out
 ```
 
-Minor (`v2.1.0`) when the range adds skills or features; patch (`v2.0.1`)
-when it only fixes. Never a major without an explicit user call.
+- **Patch** (`v2.0.1`): only fixes.
+- **Minor** (`v2.1.0`): something new, and nobody has to change anything.
+- **Major** (`v3.0.0`): someone who takes it must change something, such as a
+  removed or renamed input. Never without an explicit user call.
 
-### 3. Bump the manifests in a landed commit
+Name the version and the range to the user, and wait for a yes: a pushed tag
+cannot be taken back once its release is published.
 
-Both `skills.json` and `package.json` carry a top-level `version` equal to
-the last tag. Bump both to the new version, land via the normal loop
-(`sks-commit` → PR → `sks-land`). The tag must point at a main whose
-manifests already read the new version — tagging first ships a release whose
-install metadata disagrees with its tag.
+### 3. Bump the version files, when the repository has them
+
+Most repositories carry the version in the tag alone: skip this step. Where
+files carry it (`references/shikanime.md`), bump them all to the new version and
+land that via the normal loop (`sks-commit` → PR → `sks-land`). The tag must
+point at a main whose files already read the new version.
 
 ### 4. Tag signed, push via git from the main checkout
 
 ```bash
-cd <main checkout> && git pull --ff-only
+cd <main checkout> && git switch main && git pull --ff-only
 git tag -s vX.Y.Z -m "Release vX.Y.Z"
 git push origin vX.Y.Z
 ```
 
-Signed annotated tags are the org convention — see
-`references/shikanime.md` when operating in the shikanime org.
+The tag rule accepts `vX.Y.Z` only, so there are no `-rc.N` tags. To try a change
+before its release, point the one who uses it at the commit.
 
-### 5. Publish the release with notes from the range
+### 5. Read the release back
 
-Notes are mandatory: v2.0.0 shipped an empty body — that is the defect
-this step exists to prevent. Never a raw 150-line commit dump — distill the
-mined log into the changelog template (shape after Longhorn/Kubernetes
-release notes: highlights up front, themed groups, linked refs):
+The release workflow publishes it, with the titles of the merged pull requests
+since the previous tag as notes. Wait for the run, then read the length of the
+notes (`references/github.md`): greater than 0 is the gate.
+
+- **Empty notes:** the repository still pins a release action that writes none.
+  Generate them with the command in `references/github.md`.
+- **A minor or major version:** put a short text above the generated list. It
+  says what is new, and for a major version what the reader must change. Notes
+  can still be edited after the release is published; its tag and files cannot.
+
+Write that text to a file, never as free inline text, and never wrap it: prose
+rules in `sks-edit` `references/github-text.md`. Keep the generated list:
 
 ```markdown
-## What's new
+<one paragraph: what this release is about>
 
-<one-paragraph summary of the release theme>
+### What you must change
 
-### Highlights
+- <old> is now <new> (#PR)
 
-- <user-visible change> (#PR)
-
-### New skills
-
-- `sks-<name>` — <one-line trigger> (#PR)
-
-### Enhancements
-
-- <change> (#PR)
-
-### Fixes
-
-- <fix> (#PR)
-
-### Deprecations
-
-<only when something was removed or renamed — else drop the section>
+<the generated list>
 ```
 
-Publish the release from the notes file with the release-create command in
-`references/github.md`, then read the published body's length back (the read
-is in the same file) — greater than 0 is the gate. Release body prose rules:
-see `sks-edit` `references/github-text.md` — write the body to a file, never
-free inline text, and never wrap the text.
+Drop the section when nothing has to change.
 
-### 6. Milestone close-off
+### 6. Raise it where it is used
 
-Sweep and close the release milestone via `sks-milestone` — this skill never
-restates its provisioning plane.
+A release reaches nobody until the repositories that use it raise their version.
+Renovate does that where it runs. Elsewhere open the pull request, or tell the
+user which ones are left.
 
-## RC pre-release
+### 7. Milestone close-off
 
-Main ahead of the last tag but validation unproven — cut `vX.Y.Z-rc.N`:
-sign and push the tag with the git commands of step 4, then publish
-it as a pre-release (the create command: `references/github.md`).
+When the release closes a milestone, sweep and close it via `sks-milestone` —
+this skill never restates its provisioning plane.
 
-The pre-release flag is not optional: without it the RC hijacks Latest.
-Iterate N per validation round; promote by running the full procedure at
-the final version — a fresh tag and release, never editing the RC into
-one.
+## Backport a fix
+
+A support branch `release-X.Y` exists only once a fix needs it. Do not make one
+in advance: the tag keeps the old code, so nothing is lost by waiting.
+
+1. Ask first whether the one who needs the fix can move to the newest version.
+   Backport only when not, and say who needs it.
+
+2. Land the fix on `main` before anything else, or the next version loses it.
+
+3. Make the branch from the newest tag of that minor version, unless it exists:
+
+   ```bash
+   git fetch origin --tags
+   git push origin 'vX.Y.Z^{commit}:refs/heads/release-X.Y'
+   ```
+
+4. Cherry-pick onto a branch of its own:
+
+   ```bash
+   git fetch origin release-X.Y
+   git switch -c fix/<name>-X.Y origin/release-X.Y
+   git cherry-pick -x <commit on main>
+   ```
+
+5. Open a pull request into `release-X.Y`, start its checks by hand
+   (`references/github.md`), and land it once they are green and the user says
+   yes. Take fixes only, never a feature.
+
+6. Tag the next patch version on `release-X.Y` with step 4 of the procedure, run
+   from that branch instead of `main`, then do step 5.
+
+7. Give "Latest" back to the newest version: `references/github.md`.
+
+8. Delete the branch, with the user's yes, once nobody uses that version. Its
+   tags stay.
 
 ## Pitfalls
 
-- **Empty release body.** A release created without notes succeeds
-  silently — v2.0.0 proves it. The body-length readback in step 5 is the
-  gate.
+- **Empty notes look like success.** The workflow is green either way. The
+  readback in step 5 is the gate.
 - **Tag before the version bump lands.** The release then advertises the
-  previous version in its own manifests. Order is bump → land → tag.
-- **An RC published without the pre-release flag becomes Latest** and
-  every `skills.sh`/installer consumer pins it. Same failure editing a published
-  RC's tag — delete the release object first, never move a pushed tag.
+  previous version in its own files. Order is bump → land → tag.
+- **A backport becomes "Latest".** GitHub gives that mark to the release that is
+  published last, not to the highest version.
+- **Nothing checks a backport by itself.** Pull request checks start for `main`
+  only, and no rule protects `release-*`. Green means that you started them.
+- **The name has a dot:** `release-1.2`. With a dash, the release workflow does
+  not run.
+- **Never move a pushed tag.** Cut the next patch version instead.
 - **Notes from a stale fetch** miss the last landed commits — the
   `git fetch origin` in step 1 is what makes the range honest.
 
@@ -168,14 +199,12 @@ one.
 
 ```bash
 git tag -v vX.Y.Z                          # signature verifies
-python3 -c "import json; assert json.load(open('skills.json'))['version'] \
-  == json.load(open('package.json'))['version'] == 'X.Y.Z'"
 ```
 
 Read the release back with the command in `references/github.md`.
 
-Done when: tag verifies signed, release is Latest with a non-empty body,
-and both manifests read the released version on main.
+Done when: the tag verifies signed, the release is published with notes, the
+newest version is Latest, and any version file reads the released version.
 
 ## See also
 

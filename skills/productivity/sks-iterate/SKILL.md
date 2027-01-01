@@ -4,7 +4,7 @@ description: >-
   Use when running a board-driven work loop: pull the next card, apply the
   coordination ladder, and stop only when done or blocked, or to raise a
   question or a finding that may derive work.
-version: 0.6.0
+version: 0.6.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -288,9 +288,8 @@ the stack top first when every link passes its gates (`sks-land`).
 ## Milestone end
 
 When the loop empties a release milestone's board: close its milestone
-(`sks-milestone`) and hand the release cut to `sks-release` — RC first when
-main is ahead but validation is unproven. The loop does not cut releases
-itself.
+(`sks-milestone`) and hand the release cut to `sks-release`. The loop does not
+cut releases itself.
 
 ## Pitfalls
 
