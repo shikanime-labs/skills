@@ -149,9 +149,10 @@ Common org rules: `sks-harness` → `references/shikanime.md`.
 
 ## Merge-queue landing
 
-`main` requires a merge queue on `shikanime-labs/skills`, `machines` and
-`manifests`: squash method, `ALLGREEN` grouping, `Integration` among the
-required checks. Confirm the lane per repo before choosing a merge command:
+`main` requires a merge queue on nearly every `shikanime-labs` repository and on
+`shikanime-studio/hakurei`: squash method, `ALLGREEN` grouping, `Integration`
+among the required checks. Confirm the lane per repo before choosing a merge
+command:
 
 ```bash
 gh api repos/<o>/<r>/rules/branches/main \
