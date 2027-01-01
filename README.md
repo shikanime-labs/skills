@@ -135,7 +135,7 @@ too:
 | `sks-maintenance` | update dependencies and runtimes |
 | `sks-continuity` | plan for outages, or test a restore |
 | `sks-repo` | create a repo |
-| `sks-release` | release this catalog |
+| `sks-release` | release a repository, or backport a fix |
 | `sks-curate` | improve these skills |
 
 Hermes has no setting to hide a skill from its commands, so it lists them all.
@@ -172,7 +172,7 @@ Operates a running system: release, landing, maintenance, sweeps.
 | `sks-continuity` | direct | Use when writing or reviewing a continuity or disaster recovery plan (PCA, PRA, BCP, DRP), setting RTO and RPO, preparing a restore test, or debriefing an outage. |
 | `sks-land` | both | Use when merging or landing a target-org PR after sks-converge and review approval, or fastlaning one the user calls trivial: run the gates, merge, close the linked issue deliberately. |
 | `sks-maintenance` | direct | Use when updating dependencies or runtimes, or maintaining the org's repos and fleet: Renovate and language bumps, nixpkgs upgrades, and the issue → PR → land → post-merge validation loop. |
-| `sks-release` | direct | Use when cutting a release of the skills catalog: verify green main, bump manifest versions, signed tag, published notes, RC pre-release when unproven. |
+| `sks-release` | direct | Use when cutting a release or backporting a fix to an older version, in any repository with version tags: green main, signed tag, published notes, support branch made only when needed. |
 | `sks-repo` | direct | Use when creating a new org repo: apply the ruleset protection template, bootstrap the devlib devenv scaffold, and tag v0.1.0. |
 | `sks-schedule` | both | Use when creating, editing or auditing scheduled agent jobs, or running or authoring a sweep: job naming, producer contract, idempotency keys, silent when green, who applies a finding. |
 | `sks-task` | both | Use when a task, todo, timeline, kanban card, or GitHub tasklist needs a home or a runner: classify it by lifetime and audience, then route it to the surface and skill that owns it. |

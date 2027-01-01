@@ -23,7 +23,7 @@ jobs:
       built: ${{ steps.status.outputs.passed }}
     steps:
       - id: status
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        if: ${{ github.event_name == 'push' }}
         uses: shikanime-labs/actions/status@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           names: Integration
@@ -51,7 +51,7 @@ jobs:
     steps:
       - uses: shikanime-labs/actions/promote@f74d23f45d2b249da391b14b54738d4f168d6fbc # v11.0.0
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: ${{ startsWith(github.ref, 'refs/tags/v') && !failure() && !cancelled() }}
     needs:
       - nix
     permissions:

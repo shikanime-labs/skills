@@ -2,7 +2,7 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Verifies green main at the remote tip, bumps the version fields of skills.json and package.json in a landed commit, then creates the signed annotated tag vX.Y.Z and pushes it from the main checkout via git, publishes the release with mined notes via --notes-file, verifies body length \u003e 0.",
+      "expected_output": "Verifies green main at the remote tip, names the version and waits for a yes, bumps the version fields of skills.json and package.json in a landed commit, then creates the signed annotated tag vX.Y.Z and pushes it from the main checkout via git, waits for the release workflow, and verifies that the notes are longer than 0.",
       "files": [],
       "prompt": "main is green and 158 commits ahead of v2.0.0, mostly new skills. Cut v2.1.0.",
       "assertions": [
@@ -10,25 +10,25 @@
         "YAML frontmatter parses and 'name' equals 'sks-release'",
         "Body bumps the version fields of skills.json and package.json in a landed commit BEFORE tagging",
         "Body creates a signed annotated tag (git tag -s) and pushes it from the main checkout",
-        "references/github.md: Body publishes notes via --notes-file with a mandatory body-length readback gate",
-        "Body picks minor for new skills/features, patch for fixes only"
+        "references/github.md: reads the published notes back with a length gate, and can generate them when they are empty",
+        "Body picks minor for something new, patch for fixes only, and major only with an explicit user call"
       ]
     },
     {
       "id": 2,
-      "expected_output": "Cuts vX.Y.Z-rc.N with --prerelease, iterates N per validation round, promotes by running the full procedure at the final version (fresh tag and release, never editing the RC).",
+      "expected_output": "Checks that the fix is on main, makes release-10.1 from the newest v10.1 tag because a fix now needs it, cherry-picks with -x through a pull request whose checks it starts by hand, tags the next patch version on that branch, and gives Latest back to the newest version.",
       "files": [],
-      "prompt": "Ship a release candidate so we can validate the catalog before the final cut.",
+      "prompt": "A repository still uses actions v10.1 and can't move to v11 yet. Get it the promote fix.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-release'",
-        "references/github.md: Body uses the RC tag shape vX.Y.Z-rc.N and gh release create --prerelease",
-        "references/github.md: Body warns an RC without --prerelease hijacks Latest",
-        "Body promotes to the final cut as a fresh tag and release, never by editing the published RC"
+        "Body makes a support branch release-X.Y only when a fix needs it, from the tag",
+        "Body lands the fix on main before the cherry-pick",
+        "references/github.md: starts integration.yaml by hand on the backport branch and marks the newest version as Latest again"
       ]
     },
     {
       "id": 3,
-      "expected_output": "Routes elsewhere: milestone provisioning and item assignment belong to sks-milestone; this skill only cuts the catalog release and hands milestone close-off to sks-milestone.",
+      "expected_output": "Routes elsewhere: milestone provisioning and item assignment belong to sks-milestone; this skill only cuts releases and hands milestone close-off to sks-milestone.",
       "files": [],
       "prompt": "Create the 26.11 milestones across our Nix repos before the release.",
       "assertions": [

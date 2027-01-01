@@ -38,14 +38,14 @@
     },
     {
       "id": 2,
-      "expected_output": "Runs the loop on remaining cards; at milestone end closes the milestone via sks-milestone and hands the release cut to sks-release, RC first when validation unproven; never cuts the release itself.",
+      "expected_output": "Runs the loop on remaining cards; at milestone end closes the milestone via sks-milestone and hands the release cut to sks-release and never cuts the release itself.",
       "files": [],
       "prompt": "The milestone board is nearly drained. Finish the remaining cards, then wrap up the release.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'sks-iterate'",
         "Body hands milestone close-off to sks-milestone at milestone end",
         "Body hands the release cut to sks-release and never cuts releases itself",
-        "Body mentions the RC lane (validation unproven) as part of the sks-release hand-off"
+        "Body says that the loop does not cut releases itself"
       ]
     },
     {
