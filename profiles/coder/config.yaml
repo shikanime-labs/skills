@@ -15,6 +15,10 @@ agent:
   reasoning_effort: high
   verbose: false
   verify_on_stop: true
+auxiliary:
+  compression:
+    extra_body:
+      reasoning_budget_tokens: 2048
 browser:
   cloud_provider: nous
 compression:

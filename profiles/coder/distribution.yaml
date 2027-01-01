@@ -1,5 +1,5 @@
 name: coder
-version: 0.3.1
+version: 0.3.2
 description: Generalist software developer and DevOps engineer — covers the Implementation and Deployment phases of the SDLC. Builds and tests TypeScript/NestJS services, writes Rust code, manages NixOS and Kubernetes infrastructure, and handles CI/CD and git workflows.
 author: Automata <automata@shikanime.studio>
 license: Apache-2.0
