@@ -2,7 +2,7 @@
   "evals": [
     {
       "id": "pipeline-scaling",
-      "expected_output": "Every pass runs inline; fan-out is only for a diff above the cap, with at most two children, unattended or not.",
+      "expected_output": "Every pass runs inline; an unattended run never fans out, and an attended one only above the cap, with at most two children.",
       "prompt": "A webhook asks for an unattended review. The PR diff is 8k chars. Do you spawn four specialist subagents?",
       "assertions": [
         "'small diff runs every pass inline'",
@@ -11,9 +11,18 @@
       ]
     },
     {
+      "id": "unattended-large-diff",
+      "expected_output": "Reviews alone, riskiest files first, and names what was not checked.",
+      "prompt": "A webhook asks for an unattended review. The PR diff is 90k chars. How do you split the work?",
+      "assertions": [
+        "Body says an unattended run never fans out, whatever the size of the diff",
+        "Body says to read the riskiest files first"
+      ]
+    },
+    {
       "id": "specialist-fanout",
       "expected_output": "Each child gets the bundle for its files, applies all four lenses, and returns the fail-closed JSON contract.",
-      "prompt": "The diff is 60k chars. How many children review it, and what must they return?",
+      "prompt": "I am here with you, and the diff is 60k chars. How many children review it, and what must they return?",
       "assertions": [
         "'fail-closed json contract'",
         "'unparseable = fail'",

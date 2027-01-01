@@ -5,7 +5,7 @@ description: >-
   org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or
   catalog-skill topic.
 user-invocable: false
-version: 0.19.3
+version: 0.19.4
 author: Automata
 license: Apache-2.0
 metadata:
@@ -95,9 +95,9 @@ posting. Each one ends the review with a one-line result:
 
 ## Budget
 
-- One head reviews the whole diff. Fan out only above ~30k chars of diff, to at
-  most two subagents, each with its own files. Unattended runs follow the same
-  rule.
+- One head reviews the whole diff. An unattended run never fans out, whatever the
+  size: read the riskiest files first. Attended, fan out only above ~30k chars of
+  diff, to at most two subagents, each with its own files.
 - Load the one topic that matches, plus a second only for a contested surface.
   Load any other reference when its condition occurs, never up front.
 - Aim for 25 tool calls. At 40, post what is proven, name what was not checked,
