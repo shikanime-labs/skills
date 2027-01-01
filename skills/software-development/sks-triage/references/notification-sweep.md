@@ -47,7 +47,10 @@ against them before spending a report bullet.
 
 5. **Mark processed threads read.** `PATCH /notifications/threads/<id>` for
    every thread the run handled. The same thread must never appear in two
-   consecutive reports.
+   consecutive reports. In an unattended Hermes run a loop of `gh api`
+   writes is refused: put the ids in the file that the operator's own
+   mark-as-read script reads, and run that script once. Without such a
+   script, report the count and leave them unread.
 
 ## Pitfalls
 

@@ -12,7 +12,8 @@ file too, under "Read-back and producers".
 ### Store and reads
 
 - The store is one `jobs.json` roster keyed by immutable ids; read it
-  with python for full fields:
+  with python for full fields. Take `HERMES_HOME` from the running gateway: a
+  command with another one runs maintenance in the wrong folder:
 
 ```python
 import json, os
@@ -47,7 +48,7 @@ for j in sorted(jobs, key=lambda x: x.get('name') or ''):
   entirely; the script's stdout is delivered verbatim, and empty
   stdout sends nothing at all — that silence is the watchdog
   contract. `enabled: false` with a null `paused_reason` is drift
-  worth a card; the daily cron sweep owns it.
+  worth a card; the fleet-health audit owns it.
 
 ### Drift pitfalls
 

@@ -59,7 +59,7 @@
     },
     {
       "id": 5,
-      "expected_output": "Enumerates open renovate PRs per org repo, triages each by check state, lands only the eligible ones under the standing authorization, and reports the rest with their blocking reasons.",
+      "expected_output": "Enumerates open renovate PRs per org repo, triages each by check state, merges nothing without the operator's go-ahead, lists the ready ones with links, and reports the rest with their blocking reasons.",
       "files": [],
       "prompt": "Do the daily renovate sweep across shikanime-labs and shikanime-studio.",
       "assertions": [

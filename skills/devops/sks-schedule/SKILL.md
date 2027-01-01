@@ -5,7 +5,7 @@ description: >-
   authoring a sweep: job naming, producer contract, idempotency keys, silent
   when green, who applies a finding.
 user-invocable: false
-version: 0.6.1
+version: 0.7.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -51,6 +51,8 @@ entry is the policy record, created and audited under the conventions below.
 - "Turn the routine we just ran into a scheduled producer."
 - "Defer this until later." — a tracked step that cannot complete in
   the current session becomes a scheduled job, never prose-parked.
+- Adding a job beside others, or a fleet that is crowded, costly or repeats
+  itself: read `references/roster.md`.
 - Auditing the fleet for drift: names, tool access, continuity, dead
   one-shots.
 - Debugging a watchdog job that stopped reporting.
@@ -79,6 +81,9 @@ recipe: read `references/sweep.md`, which routes cron fleet drift to
   Code, read that harness's file beside it.
 
 ## Procedure
+
+Before creating a job, check in `references/roster.md` that no job or webhook
+already covers it, and pick its frequency and time there.
 
 Track the job in the execution ledger: one entry per procedure step, marked
 complete only when the step's "Completes when" readback has passed, and marked
@@ -184,6 +189,9 @@ on a producer that is not a watchdog (`sks-task`).
 - **Checkout paths inside scripts.** Sweep scripts that reference a
   git checkout by absolute path break when the checkout moves or a
   rebuild prunes the tree — resolve the current checkout at run time.
+- **A run that ends `ok` but did nothing.** A refused write or a script that
+  can't be found still leaves a good status. Read the output of the last run
+  before you call a job healthy.
 - **Guessing job ids.** Always read the store for the exact id before
   an update or remove; a typo'd id either 404s or — worse — hits a
   sibling job.
@@ -191,7 +199,7 @@ on a producer that is not a watchdog (`sks-task`).
   billing, not a job bug; the job re-fires on its next schedule. Say
   so and move on.
 - **Paused-without-reason jobs.** A job disabled with no recorded
-  reason is drift worth a card; the daily cron sweep owns it.
+  reason is drift worth a card; the fleet-health audit owns it.
 
 ## Verification
 
@@ -227,3 +235,4 @@ The store path and the read snippet: see this skill's
 - `sks-triage` — triage rules for the GitHub sweep producer.
 - `references/sweep.md` — owns the sweep recipe itself: run shape, applies,
   runtime traps.
+- `references/roster.md` — owns which jobs exist, how often and when they run.

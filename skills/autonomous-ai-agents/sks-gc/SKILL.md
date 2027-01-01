@@ -56,7 +56,7 @@ gates post-merge-or-close reclamation and loads this skill.
   isolation pass: worktrees and branches pile up.
 - "Clean up my dangling branches / orphan git worktrees."
 - "Delete the merged branches on GitHub" — the org-wide remote-branch sweep.
-- The daily GitHub cleanup cron for `shikanime-labs` / `shikanime-studio` /
+- The recurring GitHub cleanup cron for `shikanime-labs` / `shikanime-studio` /
   `cloud-pi-native` — the read-only enumerate-and-enqueue flow and the
   current blocked backlog live in `references/cron-sweep.md`.
 - Periodic hygiene on a repo worked across many parallel streams.

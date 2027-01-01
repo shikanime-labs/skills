@@ -71,13 +71,14 @@ Before working an item, read the `sks-plan` that produced it and use its
 unit table and dates. The plan owns Start date and Target date; never
 replace them with a guess. If no plan exists, say so and route the item
 back to `sks-plan` before proceeding. The dependency sweep over
-already-open renovate PRs is the one exception: it runs under standing
-authorization and reports per PR, it does not open new units.
+already-open renovate PRs is the one exception: it runs on a schedule
+without a plan and reports per PR. It opens no new units and merges only on
+the operator's go-ahead.
 
 ## When to Use
 
 - Renovate or Dependabot PRs to land, per language ecosystem — the
-  daily pass across the org's repos; which orgs live in
+  recurring pass across the org's repos; which orgs live in
   `references/shikanime.md`.
 - Judging green/red on renovate PRs from their checks (the read and its
   quirks: `references/renovate.md`).
@@ -297,9 +298,9 @@ picked up.
 
 - Maintenance units enter through the standard workflow
   (`docs/agent-workflow.md`): `sks-plan` cuts the unit, the board card is
-  picked up by `sks-iterate`, and this skill runs it. Dependency sweeps
-  over already-open renovate PRs keep their standing authorization (green
-  on the exact head, `references/renovate.md`); runtime upgrades are
+  picked up by `sks-iterate`, and this skill runs it. Dependency sweeps over
+  already-open renovate PRs need no plan, and land on the operator's go-ahead
+  (green on the exact head, `references/renovate.md`); runtime upgrades are
   deliberate, sequential, and one component per train, issue, and ledger.
 - Priority by blast radius: control plane > data > workloads > tooling.
 - Before escalating a chronic red as a new summary issue, check the
