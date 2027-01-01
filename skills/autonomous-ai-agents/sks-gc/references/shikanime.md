@@ -10,7 +10,7 @@ branch that an open PR uses: check both sides (`gh pr list --head <branch>`,
 
 ## Sweep scope
 
-- The daily cleanup cron covers `shikanime-labs`, `shikanime-studio`, and
+- The cleanup cron covers `shikanime-labs`, `shikanime-studio`, and
   `cloud-pi-native`.
 - `cloud-pi-native` is pull-only for yorha-operator (not even an org
   member; `permissions.push=false` spot-checked) — the remote-branch sweep

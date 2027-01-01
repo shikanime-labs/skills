@@ -101,6 +101,22 @@ CP-admin vantage (`ssh root@ashira`,
   history jobs from filing forever; longhorn cleanup jobs' retried
   `FailureTarget` pods still exhaust their limit and file.
 
+## Longhorn backups and trims
+
+A finished CronJob says only that the job ran, not that each volume was
+backed up. Once the CronJobs are read, check the result too, read-only:
+
+- `kubectl get recurringjobs.longhorn.io -n longhorn-system` names each job's
+  task, schedule and volume groups.
+- `kubectl get volumes.longhorn.io -n longhorn-system -o json`: for each
+  volume in a group with a backup job, `status.lastBackupAt` is younger than
+  two periods of that job. A volume only in groups without one has no backup
+  on purpose, so it is no finding.
+- A volume whose `status.robustness` is `degraded` or `faulted` is a finding.
+  A detached volume is skipped by every job: observe it, don't file.
+
+Dedup on volume name plus drift kind.
+
 ## State directory
 
 The filing sweeps keep dedup state under one state dir:

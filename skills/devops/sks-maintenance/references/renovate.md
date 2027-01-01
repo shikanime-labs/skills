@@ -7,8 +7,8 @@ the last section of this file.
 
 Every PR with green checks on its exact head lands; everything else gets one
 reported line with its blocking reason. Red-for-days PRs become summary
-issues. Landing runs only under standing operator authorization or an
-explicit go-ahead.
+issues. Landing runs only on the operator's explicit go-ahead; without
+one, every PR is reported and none is merged.
 
 ## Procedure
 
@@ -26,13 +26,15 @@ explicit go-ahead.
    repo quirk. Behind `main` with a conflict → drop from this pass; renovate
    rebases those itself.
 
-3. **Land eligible PRs.** Under standing authorization or explicit go-ahead:
+3. **Land eligible PRs.** With the operator's explicit go-ahead:
    `gh pr merge --squash --match-head-commit <sha>` after the human gate
    (the yorha-operator token is push-only — `--admin` is not available).
    Never merge past a red required check or a stale head — a head sha
-   that moved after the checks ran is re-checked, never merged. The
-   operator's standing policy treats green renovate PRs as authorized;
-   "merge all renovate" is the explicit go-ahead form. If the operator
+   that moved after the checks ran is re-checked, never merged. A
+   scheduled run has no go-ahead: it lists the ready PRs with links and
+   merges nothing. "merge all renovate" is the explicit go-ahead form.
+   A lock file update needs a real image build first, since PR checks may
+   skip it. If the operator
    merges first, a later `gh pr merge` returns "already merged" — convert
    to the retroactive audit (mergedBy, (#N) backref, main CI on the merge
    sha).
@@ -85,7 +87,7 @@ skips draft PRs in `machines`, so a stalled draft is readied (`gh pr ready
 
 ## Renovate Fleet Pass — Landing Mechanics
 
-Fleet-specific detail for the daily renovate landing pass across
+Fleet-specific detail for the recurring renovate landing pass across
 `shikanime-labs`, `shikanime-studio`, and `cloud-pi-native`. Load alongside
 `renovate.md`.
 

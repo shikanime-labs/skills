@@ -1,6 +1,6 @@
 # Automata Cron Sweep: Card Flow, Script Bugs, Backlog
 
-The daily GitHub cleanup cron for `shikanime-labs` / `shikanime-studio` /
+The recurring GitHub cleanup cron for `shikanime-labs` / `shikanime-studio` /
 `cloud-pi-native`. A cron run is READ-ONLY classify/enumerate only: it
 never deletes or mutates anything itself. Deletion belongs to the kanban
 cards the enumeration enqueues, which run `sks-gc` under its hard rules.

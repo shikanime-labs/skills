@@ -2,7 +2,7 @@
 
 `scripts/sweep-reachability.py`
 implements the surface; run it from automata (the
-`daily-fleet-health-audit` vantage) with the fleet
+`daily-audit-fleet-health` vantage) with the fleet
 kubeconfig and `GH_TOKEN` set. Read: hostnames from
 `kubectl get httproutes.gateway.networking.k8s.io -A -o json`
 (`spec.hostnames`, deduped) and LB addresses from
@@ -26,7 +26,7 @@ tailscale IP is a self-probe artifact and only observes.
 Dedup on hostname in the issue title:
 `gh issue list -R shikanime-labs/manifests --state open --search
 "<hostname> in:title"`. One issue per hostname, updated by later runs.
-Cadence is the existing `daily-fleet-health-audit` cron; no new
+Cadence is the existing `daily-audit-fleet-health` cron; no new
 scheduler.
 
 Completion check: every declared hostname has exactly one classified
@@ -40,7 +40,7 @@ whole declared surface, not just the flagged subset.
 - Filing repo: shikanime-labs/manifests. Dedup key is the hostname in
   the issue title; the sweep files `timeout` findings only and never
   closes anything.
-- Cadence: the existing `daily-fleet-health-audit` cron on automata.
+- Cadence: the existing `daily-audit-fleet-health` cron on automata.
   No new scheduler; issues are the ledger, no sweep-state file.
 - Enumerate hostnames from every HTTPRoute `spec.hostnames` (deduped)
   and LB addresses from `envoy-gateway-system` services
