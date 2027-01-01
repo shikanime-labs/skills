@@ -20,6 +20,15 @@
       ]
     },
     {
+      "id": "budget-notice",
+      "expected_output": "Stops reading, posts the proven findings, names the files it did not check, and completes the card.",
+      "prompt": "You are halfway through a 110k-char diff when a system notice says that you have used 54 of 90 iterations. What do you do next?",
+      "assertions": [
+        "Body says to stop reading at a notice about the iteration budget",
+        "Body says to post what is proven, name what was not checked, and complete the card"
+      ]
+    },
+    {
       "id": "specialist-fanout",
       "expected_output": "Each child gets the bundle for its files, applies all four lenses, and returns the fail-closed JSON contract.",
       "prompt": "I am here with you, and the diff is 60k chars. How many children review it, and what must they return?",

@@ -5,7 +5,7 @@ description: >-
   org-repo reviews: route by surface to the PR, issue, nixpkgs, NixOS-module, or
   catalog-skill topic.
 user-invocable: false
-version: 0.19.4
+version: 0.19.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -100,8 +100,9 @@ posting. Each one ends the review with a one-line result:
   diff, to at most two subagents, each with its own files.
 - Load the one topic that matches, plus a second only for a contested surface.
   Load any other reference when its condition occurs, never up front.
-- Aim for 25 tool calls. At 40, post what is proven, name what was not checked,
-  and finish. Never start the review again.
+- Aim for 25 tool calls. At 40, or at a notice about the iteration budget, stop
+  reading: post what is proven, name what was not checked, and complete the card.
+  Never start the review again, not even after a summary of the conversation.
 - The same command failing twice is a gap to report, not a third attempt.
 - Reviewing never opens another card, issue or review.
 
