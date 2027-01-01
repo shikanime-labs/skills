@@ -57,12 +57,14 @@ end as `ok`.
   is ready, with links.
 - When a write is refused, the run counts it, says so in its report and goes
   on. It never looks for another way.
-- Lifting a refusal is the operator's decision, for one action at a time. Put
-  that action in a small script with its target fixed and no arguments, tell
-  the operator it exists, and name it in the prompt. A `command_allowlist`
-  entry suits a single fixed command: it must match the whole command, so a
-  loop or `&&` stays refused, and a `*` lets extra options through.
-  Don't set `approvals.cron_mode` to `approve`: it opens every command in
+- Lifting a refusal is the operator's decision, for one action at a time.
+  Prefer a `command_allowlist` entry for a single fixed command. It must
+  match the whole command, so a loop or `&&` stays refused, and a `*` lets
+  extra options through.
+- Hermes doesn't look inside scripts, so a script that writes goes past the
+  refusal. Use one only when the operator said yes to that script, knowing
+  this. Fix its one action and target in it, and let it take no arguments.
+- Don't set `approvals.cron_mode` to `approve`: it opens every command in
   every job.
 
 ## Procedure
