@@ -89,8 +89,8 @@ new milestone; triage → converge → issue → board still apply.
    metadata. Field rules stay in `sks-triage`; never restate them here.
 
 2. Recall what is known about the goal, per `sks-doc`
-   `references/knowledge.md`. An idea that was refused or measured before
-   needs a new reason, not a new plan.
+   `references/knowledge.md`. An idea that was refused, or measured and
+   found not worth it, needs a new reason, not a new plan.
 
    Then converge the goal. Unconverged direction goes to `sks-issue`
    `references/discussion.md` first; units cut before the direction settles are

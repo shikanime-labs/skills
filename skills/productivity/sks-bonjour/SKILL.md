@@ -244,8 +244,10 @@ brief's figure — the count query lives in `references/github.md`.
 ## Memory loop
 
 Before collecting, recall per `sks-doc` `references/knowledge.md`: the standing
-snapshot may already answer part of the brief. After delivery, record one line
-per durable lesson, such as a noise class seen twice or a board schema change.
+snapshot may already answer part of the brief. After delivery, save one line
+per durable lesson in the memory of the harness, such as a noise class seen
+twice. The brief changes nothing else: a lesson for a repository or the
+knowledge base goes in the brief as a proposal.
 
 ## See also
 
